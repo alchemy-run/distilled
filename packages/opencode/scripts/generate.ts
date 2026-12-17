@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the OpenCode
  * Effect SDK.
@@ -12,7 +11,10 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * OpenCode keeps the wire's member names on the TS surface, so no member
  * renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamsSseEvents } from "@distilled.cloud/dev/codegen/members";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
@@ -36,15 +38,11 @@ const opencodeSpec: SdkSpec = {
   ],
 
   // Sensitive strings (passwords, tokens): the schema member carries
-  // T.SensitiveValue; the REST protocol delivers Redacted values and accepts
-  // string | Redacted on input.
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -63,10 +61,14 @@ const opencodeSpec: SdkSpec = {
     },
   },
 
+  // `GET /api/event` and the session log answer Server-Sent Events, read as
+  // streaming operations (`serverStreaming` in scripts/convert.ts).
+  streams: true,
   operationDecl: {
+    extraConfig: (ctx) => (streamsSseEvents(ctx.op.def.traits) ? ["framing: T.sseEvents"] : []),
     contextType: "OpencodeOpContext",
     commonErrorType: "OpencodeOpError",
-    commonErrorClasses: ["UnknownOpencodeError"],
+    serviceErrors: "OpencodeServiceErrors",
     protocol: "OpencodeProtocol",
     retry: "Retry.Retry",
   },
@@ -90,5 +92,6 @@ runGeneratorCli({
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: () => opencodeSpec,
 });

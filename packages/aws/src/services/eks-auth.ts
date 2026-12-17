@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials as Creds } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -155,10 +156,10 @@ export class ThrottlingException
     /*@__PURE__*/ T.HttpError(429),
   ).pipe(C.withThrottlingError, C.withRetryableError) {}
 export type ClusterName = string;
-export type JwtToken = string | redacted.Redacted<string>;
+export type JwtToken = redacted.Redacted<string>;
 export interface AssumeRoleForPodIdentityRequest {
   clusterName: string;
-  token: string | redacted.Redacted<string>;
+  token: redacted.Redacted<string>;
   eksNodeName?: string | undefined;
   instanceId?: string | undefined;
   zone?: string | undefined;
@@ -176,8 +177,8 @@ export interface AssumedRoleUser {
   assumeRoleId: string;
 }
 export interface Credentials {
-  sessionToken: string | redacted.Redacted<string>;
-  secretAccessKey: string | redacted.Redacted<string>;
+  sessionToken: redacted.Redacted<string>;
+  secretAccessKey: redacted.Redacted<string>;
   accessKeyId: string;
   expiration: Date;
 }
@@ -224,6 +225,7 @@ export const assumeRoleForPodIdentity: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssumeRoleForPodIdentity",

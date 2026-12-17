@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -112,14 +113,14 @@ export type Arn = string;
 export type UserID = string;
 export type NumResults = number;
 export type FilterAttributeName = string;
-export type FilterAttributeValue = string | redacted.Redacted<string>;
-export type FilterValues = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type FilterAttributeValue = redacted.Redacted<string>;
+export type FilterValues = { [key: string]: redacted.Redacted<string> | undefined };
 export interface GetActionRecommendationsRequest {
   campaignArn?: string | undefined;
   userId?: string | undefined;
   numResults?: number | undefined;
   filterArn?: string | undefined;
-  filterValues?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  filterValues?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type ActionID = string;
 export type Score = number;
@@ -136,8 +137,8 @@ export interface GetActionRecommendationsResponse {
 export type ItemID = string;
 export type InputList = string[];
 export type AttributeName = string;
-export type AttributeValue = string | redacted.Redacted<string>;
-export type Context = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type AttributeValue = redacted.Redacted<string>;
+export type Context = { [key: string]: redacted.Redacted<string> | undefined };
 export type DatasetType = string;
 export type ColumnName = string;
 export type ColumnNamesList = string[];
@@ -146,9 +147,9 @@ export interface GetPersonalizedRankingRequest {
   campaignArn: string;
   inputList: string[];
   userId: string;
-  context?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  context?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   filterArn?: string | undefined;
-  filterValues?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  filterValues?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   metadataColumns?: { [key: string]: string[] | undefined } | undefined;
 }
 export type Name = string;
@@ -173,7 +174,7 @@ export interface Promotion {
   name?: string | undefined;
   percentPromotedItems?: number | undefined;
   filterArn?: string | undefined;
-  filterValues?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  filterValues?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type PromotionList = Promotion[];
 export interface GetRecommendationsRequest {
@@ -181,9 +182,9 @@ export interface GetRecommendationsRequest {
   itemId?: string | undefined;
   userId?: string | undefined;
   numResults?: number | undefined;
-  context?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  context?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   filterArn?: string | undefined;
-  filterValues?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  filterValues?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   recommenderArn?: string | undefined;
   promotions?: Promotion[] | undefined;
   metadataColumns?: { [key: string]: string[] | undefined } | undefined;
@@ -214,6 +215,7 @@ export const getActionRecommendations: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<GetActionRecommendationsRequest>,
   output: __S(3, __c0, 3) as any as S.Schema<GetActionRecommendationsResponse>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetActionRecommendations",
@@ -241,6 +243,7 @@ export const getPersonalizedRanking: API.OperationMethod<
   input: __S(16, __c2, 0) as any as S.Schema<GetPersonalizedRankingRequest>,
   output: __S(17, __c2, 1) as any as S.Schema<GetPersonalizedRankingResponse>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPersonalizedRanking",
@@ -275,6 +278,7 @@ export const getRecommendations: API.OperationMethod<
   input: __S(34, __c4, 2) as any as S.Schema<GetRecommendationsRequest>,
   output: __S(35, __c4, 3) as any as S.Schema<GetRecommendationsResponse>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRecommendations",

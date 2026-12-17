@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -203,7 +204,7 @@ export class ValidationException
     },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type InquiryName = string | redacted.Redacted<string>;
+export type InquiryName = redacted.Redacted<string>;
 export type LongStringAttribute = string;
 export type ShortStringAttribute = string;
 export type FileSectionList = string[];
@@ -220,7 +221,7 @@ export type TagKey = string;
 export type TagValue = string;
 export type TagsMap = { [key: string]: string | undefined };
 export interface CreateComplianceInquiryRequest {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   inquiryContent: InquiryContent;
   clientToken?: string | undefined;
   supportMode?: InquirySupportMode | undefined;
@@ -257,9 +258,9 @@ export interface ExportComplianceInquiryRequest {
   queryIdentifiers?: number[] | undefined;
   includeCitations?: boolean | undefined;
 }
-export type PresignedUrl = string | redacted.Redacted<string>;
+export type PresignedUrl = redacted.Redacted<string>;
 export interface ExportComplianceInquiryResponse {
-  documentPresignedUrl?: string | redacted.Redacted<string> | undefined;
+  documentPresignedUrl?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface GetAccountSettingsRequest {}
@@ -478,14 +479,14 @@ export type FeedbackReasonCode =
   | "IRRELEVANT_RESPONSE"
   | (string & {});
 export type FeedbackReasonCodeList = FeedbackReasonCode[];
-export type FeedbackCommentAttribute = string | redacted.Redacted<string>;
+export type FeedbackCommentAttribute = redacted.Redacted<string>;
 export interface PutComplianceInquiryFeedbackRequest {
   complianceInquiryId: string;
   queryIdentifier?: number | undefined;
   rating: FeedbackRating;
   responseRevisionId?: number | undefined;
   reasonCodes?: FeedbackReasonCode[] | undefined;
-  comment?: string | redacted.Redacted<string> | undefined;
+  comment?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface PutComplianceInquiryFeedbackResponse {
@@ -533,6 +534,7 @@ export const createComplianceInquiry: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateComplianceInquiry",
@@ -565,6 +567,7 @@ export const exportComplianceInquiry: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportComplianceInquiry",
@@ -601,6 +604,7 @@ export const getAccountSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccountSettings",
@@ -633,6 +637,7 @@ export const getComplianceInquiryMetadata: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetComplianceInquiryMetadata",
@@ -669,6 +674,7 @@ export const getReport: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetReport",
@@ -703,6 +709,7 @@ export const getReportMetadata: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetReportMetadata",
@@ -739,6 +746,7 @@ export const getTermForReport: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTermForReport",
@@ -772,6 +780,7 @@ export const listComplianceInquiries: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListComplianceInquiries",
@@ -811,6 +820,7 @@ export const listComplianceInquiryQueries: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListComplianceInquiryQueries",
@@ -848,6 +858,7 @@ export const listCustomerAgreements: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCustomerAgreements",
@@ -889,6 +900,7 @@ export const listReports: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReports",
@@ -930,6 +942,7 @@ export const listReportVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReportVersions",
@@ -968,6 +981,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1004,6 +1018,7 @@ export const putAccountSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAccountSettings",
@@ -1038,6 +1053,7 @@ export const putComplianceInquiryFeedback: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutComplianceInquiryFeedback",
@@ -1070,6 +1086,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1102,6 +1119,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",

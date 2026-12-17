@@ -1,11 +1,10 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the Whop
  * Effect SDK.
  *
- * Input:  .generated-specs/<tag>.json  (one model per merged API tag,
- *         written by scripts/convert.ts from the two OpenAPI documents in
+ * Input:  .generated-specs/<tag>.json  (one model per API tag,
+ *         written by scripts/convert.ts from the OpenAPI document in
  *         specs/)
  * Output: src/services/<tag>.ts  +  src/services/index.ts
  *
@@ -21,6 +20,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * named after the tag slug (`checkout_configurations.ts`) while the barrel
  * exports them camelCased (`checkoutConfigurations.createPlan`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -53,16 +54,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (API keys minted by the API-keys endpoints, app
-  // secrets, card PANs): Redacted on the way out, `string | Redacted`
-  // accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings (API keys minted by the API-keys endpoints, app secrets,
+  // card PANs): Redacted both ways: decoded values arrive Redacted, and a
+  // caller sends Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Whop's oneOf/anyOf unions (polymorphic ledger `resource`, notification
   // targets, nullable alternates) are decoded passthrough: the TS type is
@@ -84,7 +81,7 @@ const spec: SdkSpec = {
     },
   },
 
-  sourceNote: ".generated-specs (specs/api-v1-native.json + api-v1-stable.json)",
+  sourceNote: ".generated-specs (specs/openapi.json)",
 
   operationDecl: {
     contextType: "WhopOpContext",
@@ -93,6 +90,7 @@ const spec: SdkSpec = {
     // (400/402/403/404/409/422); 401/429/5xx ride WhopOpError, dispatched
     // from the status by WhopProtocol.
     commonErrorClasses: [],
+    serviceErrors: "WhopServiceErrors",
     protocol: "WhopProtocol",
     retry: "Retry.Retry",
   },

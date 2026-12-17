@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the Slack
  * Effect SDK.
@@ -26,6 +25,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  *     answer `response_metadata.next_cursor`, which stays a plain response
  *     member for callers to thread.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -54,15 +55,11 @@ const spec: SdkSpec = {
   ],
 
   // Sensitive strings (OAuth access/refresh tokens, `client_secret`): the
-  // schema member carries T.SensitiveValue; the protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // schema member carries T.SensitiveValue; the protocol wraps decoded values
+  // in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // One pagination profile: Slack's cursor convention. The converter models
   // `response_metadata.next_cursor` on every cursor op's output and stamps
@@ -89,7 +86,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "SlackOpContext",
     commonErrorType: "SlackOpError",
-    commonErrorClasses: ["SlackError", "SlackRateLimited"],
+    serviceErrors: "SlackServiceErrors",
     protocol: "SlackProtocol",
     retry: "Retry.Retry",
   },

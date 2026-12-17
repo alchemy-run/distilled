@@ -1,0 +1,65 @@
+{
+  "description": "Add databaseAccounts properties.capacityMode, which the 2026-07-15 spec omits but the service requires for serverless accounts. A PUT with capabilities [{name: \"EnableServerless\"}] at api-version 2026-07-15 fails with 400 BadRequest \"Capability EnableServerless is not allowed in API version beyond 2024-05-15-preview. Used API Version: 2026-07-15. Use CapacityMode instead to serverless.\"; the same PUT with properties.capacityMode \"Serverless\" is accepted and the response returns capacityMode \"Serverless\". Values from the 2024-12-01-preview spec: None, Provisioned, Serverless.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cosmos_db#CapacityMode",
+      "value": {
+        "type": "enum",
+        "members": {
+          "NONE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "None"
+            }
+          },
+          "PROVISIONED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "Provisioned"
+            }
+          },
+          "SERVERLESS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "Serverless"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The capacity mode of a database account."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cosmos_db#DatabaseAccountCreateUpdatePropertiesInput/members/capacityMode",
+      "value": {
+        "target": "com.azure.cosmos_db#CapacityMode",
+        "traits": {
+          "smithy.api#documentation": "Indicates the capacity mode of the account: Provisioned (throughput you provision) or Serverless (billed per request unit). Set when the account is created."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cosmos_db#DatabaseAccountUpdatePropertiesInput/members/capacityMode",
+      "value": {
+        "target": "com.azure.cosmos_db#CapacityMode",
+        "traits": {
+          "smithy.api#documentation": "Indicates the capacity mode of the account: Provisioned (throughput you provision) or Serverless (billed per request unit). Set when the account is created."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cosmos_db#DatabaseAccountGetProperties/members/capacityMode",
+      "value": {
+        "target": "com.azure.cosmos_db#CapacityMode",
+        "traits": {
+          "smithy.api#documentation": "Indicates the capacity mode of the account: Provisioned (throughput you provision) or Serverless (billed per request unit). Set when the account is created."
+        }
+      }
+    }
+  ]
+}

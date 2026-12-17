@@ -1,0 +1,20 @@
+{
+  "description": "Align zero_trust#NetworksHostnameRoutesEdit with distilled cloudflare/zero-trust patchNetworkHostnameRoute",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.network#EditRouteHostname/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.network#HostnameRouteNotFound"
+        },
+        {
+          "target": "com.cloudflare.network#HostnameRouteAlreadyRouted"
+        },
+        {
+          "target": "com.cloudflare.network#Forbidden"
+        }
+      ]
+    }
+  ]
+}

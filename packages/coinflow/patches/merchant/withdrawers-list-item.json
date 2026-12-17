@@ -1,0 +1,153 @@
+{
+  "description": "GET /merchant/withdrawers returns the merchant's withdrawers. Since spec c66d25d its items are `WithMerchantRef<IWithdrawer, ObjectId>` (IWithdrawer with `merchant` narrowed to `{ _id, merchantId }`), but tsoa wrote that type out with only the `merchant` member, so every other withdrawer field was dropped from the decoded response. The previous spec (e339517) returned `IWithdrawer` items. This adds back the IWithdrawer members, as `merchant_accounts#IWithdrawer` still lists them, and keeps the narrowed `merchant`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#IWithdrawerWalletsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.coinflow.merchant#IWallet"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/wallet",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/blockchain",
+      "value": {
+        "target": "com.coinflow.merchant#Blockchain",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/wallets",
+      "value": {
+        "target": "com.coinflow.merchant#IWithdrawerWalletsList"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/email",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/availability",
+      "value": {
+        "target": "com.coinflow.merchant#IAvailability",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/currency",
+      "value": {
+        "target": "com.coinflow.merchant#Currency",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/originalCurrency",
+      "value": {
+        "target": "com.coinflow.merchant#WithdrawCurrency"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/verification",
+      "value": {
+        "target": "com.coinflow.merchant#Verification",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/riskScoreOverride",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/country",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/geoBlockOverride",
+      "value": {
+        "target": "com.coinflow.merchant#IGeoBlockOverride"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/blockCardReuseExempt",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "When true, this withdrawer is exempt from the merchant\n`banDuplicateAccounts` re-use check, so it may add an account that another\nwithdrawer already uses without being blocked (423 `PAYMENT_METHOD_IN_USE`)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/duplicateIdentityExempt",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "When true, the merchant's `duplicateWithdrawerPolicy` never blocks this\nwithdrawer for sharing a verified identity with another withdrawer. It\nstill counts as a match when checking other withdrawers."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.coinflow.merchant#WithMerchantRefIWithdrawerMongooseTypesObjectId/members/createdAt",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}

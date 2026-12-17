@@ -1,0 +1,29 @@
+{
+  "description": "What `POST /{page_id}/video_reels` answers. The Page node spec returns an `AdVideo`, which has neither field the start phase answers: `upload_phase=start` answers `{ \"video_id\": \"video-id\", \"upload_url\": \"https://rupload.facebook.com/video-upload/video-id\" }`, and `upload_phase=finish` answers `{ \"success\": true }` (https://developers.facebook.com/documentation/video-api/guides/reels-publishing). Typed as an `AdVideo`, the response had no `video_id` member, which every later step needs.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreatePageVideoReels/output/target",
+      "value": "com.meta.business#PageVideoReelsResult"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#PageVideoReelsResult",
+      "value": {
+        "type": "structure",
+        "members": {
+          "video_id": {
+            "target": "smithy.api#String"
+          },
+          "upload_url": {
+            "target": "smithy.api#String"
+          },
+          "success": {
+            "target": "smithy.api#Boolean"
+          }
+        },
+        "traits": {}
+      }
+    }
+  ]
+}

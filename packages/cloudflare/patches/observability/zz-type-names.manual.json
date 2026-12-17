@@ -1,0 +1,105 @@
+{
+  "description": "Name the Workers issue automation once. openapi.json repeats the same automation object inline in the responses of all five automation operations (list, create, get, update, delete), so the SDK emitted five copies (ListIssueAutomationsResponseAutomation, CreateIssueAutomationResponseAutomation, ...) and no type a caller can name. The copies are identical; every response now points at one IssueAutomation with IssueAutomationScope and IssueAutomationTriggerType (the SDK before #2807 exported it as ObservabilityIssueAutomation). The items of the destinations list are defined inline too, so the SDK named them `ListDestinationsResponseResultItem`; they are now `ObservabilityDestination`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#ListIssueAutomationsResponseAutomationsItem/members/scope/target",
+      "value": "com.cloudflare.observability#IssueAutomationScope"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#ListIssueAutomationsResponseAutomationsItem/members/triggerType/target",
+      "value": "com.cloudflare.observability#IssueAutomationTriggerType"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#ListIssueAutomationsResponseAutomationsList/member/target",
+      "value": "com.cloudflare.observability#IssueAutomation"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#CreateIssueAutomationResponseAutomation/members/scope/target",
+      "value": "com.cloudflare.observability#IssueAutomationScope"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#CreateIssueAutomationResponseAutomation/members/triggerType/target",
+      "value": "com.cloudflare.observability#IssueAutomationTriggerType"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#CreateIssueAutomationResponse/members/automation/target",
+      "value": "com.cloudflare.observability#IssueAutomation"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#GetIssueAutomationResponseAutomation/members/scope/target",
+      "value": "com.cloudflare.observability#IssueAutomationScope"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#GetIssueAutomationResponseAutomation/members/triggerType/target",
+      "value": "com.cloudflare.observability#IssueAutomationTriggerType"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#GetIssueAutomationResponse/members/automation/target",
+      "value": "com.cloudflare.observability#IssueAutomation"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#UpdateIssueAutomationResponseAutomation/members/scope/target",
+      "value": "com.cloudflare.observability#IssueAutomationScope"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#UpdateIssueAutomationResponseAutomation/members/triggerType/target",
+      "value": "com.cloudflare.observability#IssueAutomationTriggerType"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#UpdateIssueAutomationResponse/members/automation/target",
+      "value": "com.cloudflare.observability#IssueAutomation"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#DeleteIssueAutomationResponseAutomation/members/scope/target",
+      "value": "com.cloudflare.observability#IssueAutomationScope"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#DeleteIssueAutomationResponseAutomation/members/triggerType/target",
+      "value": "com.cloudflare.observability#IssueAutomationTriggerType"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#DeleteIssueAutomationResponse/members/automation/target",
+      "value": "com.cloudflare.observability#IssueAutomation"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.observability#ListIssueAutomationsResponseAutomationsItem",
+      "path": "/shapes/com.cloudflare.observability#IssueAutomation"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.observability#ListIssueAutomationsResponseAutomationsItemScope",
+      "path": "/shapes/com.cloudflare.observability#IssueAutomationScope"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.observability#ListIssueAutomationsResponseAutomationsItemTriggerType",
+      "path": "/shapes/com.cloudflare.observability#IssueAutomationTriggerType"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.observability#ListDestinationsResponseBodyList/member/target",
+      "value": "com.cloudflare.observability#ObservabilityDestination"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.observability#ListDestinationsResponseBodyItem",
+      "path": "/shapes/com.cloudflare.observability#ObservabilityDestination"
+    }
+  ]
+}

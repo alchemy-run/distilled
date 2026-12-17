@@ -10,14 +10,15 @@
  * The proto→Smithy converter lives in `@distilled.cloud/dev/codegen/proto`.
  * Operations are unary gRPC methods, stamped as
  * `POST /boxd.api.v1.BoxdApi/<Method>` with proto3 JSON field names.
- * Server-streaming RPCs are kept as operations that collect the stream
- * (`{ items }`); client- and bidi-streaming RPCs (`Exec`, `UploadFileStream`,
+ * Server-streaming RPCs are kept as streaming operations (`{ items }`, one
+ * item per message); client- and bidi-streaming RPCs (`Exec`, `UploadFileStream`,
  * `FsWrite`, `DesktopTunnel`) are skipped.
  *
  * boxd's API speaks binary gRPC, and gRPC-Web over HTTP/1.1. The model
  * describes the proto3 JSON shape; `src/descriptors.ts` lets the protocol
  * transcode it to protobuf on the wire.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
@@ -89,4 +90,4 @@ console.log(
 // One model: its patches sit at the root of patches/. boxd names its RPCs
 // verb first already (`CreateVm`); the `Fs*` family (`FsList`, `FsStat`)
 // keeps its prefix, as the official SDKs' `fs.list` does.
-await finalizeConvert({ root: ROOT, patchesFor: () => "", operationNaming: "as-is" });
+await finalizeConvert({ root: ROOT, operationNaming: "as-is" });

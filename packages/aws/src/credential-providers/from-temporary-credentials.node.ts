@@ -2,6 +2,7 @@
  * The assume-role provider with the full Node provider chain, rather than
  * the environment alone, as the credentials that call `sts:AssumeRole`.
  */
+
 import { createLazyProvider } from "../credentials-service.ts";
 import type { CredentialSource } from "./credential-source.ts";
 import { nodeProviderChainSource } from "./from-node-provider-chain.ts";

@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownStarburstGalaxyError } from "../errors.ts";
+import { StarburstGalaxyServiceErrors } from "../errors.ts";
 import { paginateToken } from "../pagination.ts";
 import {
   StarburstGalaxyProtocol,
@@ -39,7 +39,12 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -49,7 +54,12 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -59,7 +69,12 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +84,12 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CloudStorageCredentialsBasicAwsCredentialsCredentialsType = "basicAwsCredentials";
 /** AWS access key and secret credentials */
@@ -78,7 +98,7 @@ export interface CloudStorageCredentialsBasicAwsCredentials {
   /** AWS access key ID */
   accessKeyId: string;
   /** AWS secret access key */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 export type CloudStorageCredentialsExternalIamRoleCredentialsType = "externalIamRole";
 /** External IAM role credentials */
@@ -152,7 +172,7 @@ export interface CloudStorageCredentialsPatchBasicAwsCredentialsPatch {
   /** AWS access key ID */
   accessKeyId?: string | undefined;
   /** AWS secret access key */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 export type CloudStorageCredentialsPatchExternalIamRolePatchCredentialsType = "externalIamRole";
 /** External IAM role credentials */
@@ -229,7 +249,8 @@ export const createFileIngestSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<CreateFileIngestSourceRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<FileIngestSource>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -250,7 +271,8 @@ export const deleteFileIngestSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<DeleteFileIngestSourceRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<DeleteFileIngestSourceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -267,7 +289,8 @@ export const getFileIngestSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<GetFileIngestSourceRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<FileIngestSource>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -286,7 +309,8 @@ export const listFileIngestSources: API.PaginatedOperationMethod<
   () => ({
     input: __S(20, __c5, 0) as any as S.Schema<ListFileIngestSourcesRequest>,
     output: __S(22, __c5, 2) as any as S.Schema<PaginatedFileIngestSource>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -317,7 +341,8 @@ export const updateFileIngestSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(27, __c6, 3) as any as S.Schema<UpdateFileIngestSourceRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<UpdateFileIngestSourceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,

@@ -3,7 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownNotionError } from "../errors.ts";
+import { NotionServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import { NotionProtocol, type NotionOpError, type NotionOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
@@ -25,7 +25,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-/** Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. Search skips names or IDs that don't exist on a page. */
+/** Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property. Search skips names or IDs that don't exist on a page. */
 export type SearchByTitleRequestFilterPropertiesList = Array<string>;
 export type SearchByTitleRequestSortCase0Timestamp = "last_edited_time";
 export type SearchByTitleRequestSortCase0Direction = "ascending" | "descending";
@@ -229,6 +229,8 @@ export interface UserObjectResponse {
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
+  /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
+  agent_id?: string | undefined;
   /** Indicates this user is a person. */
   type?: string | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
@@ -466,7 +468,7 @@ export interface RichTextItemResponseEquation {
 }
 export interface RichTextItemResponse {
   /** The plain text content of the rich text object, without any styling. */
-  plain_text: string | Redacted.Redacted<string>;
+  plain_text: Redacted.Redacted<string>;
   /** A URL that the rich text object links to or mentions. */
   href: string | null;
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
@@ -661,6 +663,8 @@ export interface RelationArrayBasedPropertyValueResponse {
   /** Always `relation` */
   type: string;
   relation: RelationArrayBasedPropertyValueResponseRelationList;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
 }
 export type ArrayBasedPropertyValueResponse =
   | TitleArrayBasedPropertyValueResponse
@@ -708,6 +712,8 @@ export interface PagePropertyValueWithIdResponse {
   rich_text?: PagePropertyValueWithIdResponseRichTextList | undefined;
   people?: PagePropertyValueWithIdResponsePeopleList | undefined;
   relation?: PagePropertyValueWithIdResponseRelationList | undefined;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
   rollup?: PartialRollupValueResponse | undefined;
 }
 /** Property values of this page. */
@@ -785,6 +791,19 @@ export interface ExternalPageCoverResponse {
   external: InternalOrExternalFileWithNameResponseExternal;
 }
 export type PageCoverResponse = FilePageCoverResponse | ExternalPageCoverResponse;
+export type CustomBlockDataSourceResponsePropertyIdsByKeyMap = {
+  [key: string]: string | undefined;
+};
+export interface CustomBlockDataSourceResponse {
+  key: string;
+  data_source_id: string;
+  property_ids_by_key?: CustomBlockDataSourceResponsePropertyIdsByKeyMap | undefined;
+}
+export type CustomBlockConfigurationResponseDataSourcesList = Array<CustomBlockDataSourceResponse>;
+export interface CustomBlockConfigurationResponse {
+  data_sources: CustomBlockConfigurationResponseDataSourcesList;
+  definition_id?: string | undefined;
+}
 export interface PageObjectResponse {
   /** The page object type name. */
   object: string;
@@ -816,6 +835,8 @@ export interface PageObjectResponse {
   created_by: PartialUserObjectResponse;
   /** User who last edited the page. */
   last_edited_by: PartialUserObjectResponse;
+  /** Definition and data source bindings for a custom page. */
+  custom_page?: CustomBlockConfigurationResponse | undefined;
 }
 export interface PartialPageObjectResponse {
   /** The page object type name. */
@@ -1155,7 +1176,8 @@ export const searchByTitle: API.PaginatedOperationMethod<
   () => ({
     input: __S(1, __c0, 1) as any as S.Schema<SearchByTitleRequest>,
     output: __S(4, __c0, 4) as any as S.Schema<PageOrDataSourceListResponse>,
-    errors: [UnknownNotionError],
+    errors: [],
+    serviceErrors: NotionServiceErrors,
     protocol: NotionProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,

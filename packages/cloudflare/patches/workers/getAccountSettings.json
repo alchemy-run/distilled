@@ -1,0 +1,17 @@
+{
+  "description": "Align workers#AccountSettingsGet with distilled cloudflare/workers getAccountSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#GetAccountSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#InvalidRoute"
+        },
+        {
+          "target": "com.cloudflare.workers#Forbidden"
+        }
+      ]
+    }
+  ]
+}

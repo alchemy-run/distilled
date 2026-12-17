@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -327,22 +328,22 @@ export interface CreateStreamSessionAdminShellInput {
 }
 export type SessionId = string;
 export type StreamUrl = string;
-export type TokenValue = string | redacted.Redacted<string>;
+export type TokenValue = redacted.Redacted<string>;
 export interface CreateStreamSessionAdminShellOutput {
   SessionId?: string | undefined;
   StreamUrl?: string | undefined;
-  TokenValue?: string | redacted.Redacted<string> | undefined;
+  TokenValue?: redacted.Redacted<string> | undefined;
 }
-export type SignalRequest = string | redacted.Redacted<string>;
+export type SignalRequest = redacted.Redacted<string>;
 export interface CreateStreamSessionConnectionInput {
   ClientToken?: string | undefined;
   Identifier: string;
   StreamSessionIdentifier: string;
-  SignalRequest: string | redacted.Redacted<string>;
+  SignalRequest: redacted.Redacted<string>;
 }
-export type SignalResponse = string | redacted.Redacted<string>;
+export type SignalResponse = redacted.Redacted<string>;
 export interface CreateStreamSessionConnectionOutput {
-  SignalResponse?: string | redacted.Redacted<string> | undefined;
+  SignalResponse?: redacted.Redacted<string> | undefined;
 }
 export type Protocol = "WebRTC" | (string & {});
 export type UrlExpiresAfterMinutes = number;
@@ -351,7 +352,7 @@ export type LocationList = string[];
 export type SessionLengthSeconds = number;
 export type GameLaunchArgList = string[];
 export type EnvironmentVariables = { [key: string]: string | undefined };
-export type IamRoleArn = string | redacted.Redacted<string>;
+export type IamRoleArn = redacted.Redacted<string>;
 export type ResolutionWidth = number;
 export type ResolutionHeight = number;
 export interface Resolution {
@@ -372,11 +373,11 @@ export interface CreateStreamUrlInput {
   SessionLengthSeconds?: number | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   ClientToken?: string | undefined;
 }
-export type StreamSessionStreamUrl = string | redacted.Redacted<string>;
+export type StreamSessionStreamUrl = redacted.Redacted<string>;
 export type StreamUrlStatus = "ACTIVE" | "EXPIRED" | "REVOKED" | "LIMIT_REACHED" | (string & {});
 export type StreamUrlStatusReason =
   | "userRevoked"
@@ -389,7 +390,7 @@ export type RemainingUses = number;
 export interface CreateStreamUrlOutput {
   Arn: string;
   StreamUrlId?: string | undefined;
-  StreamUrl?: string | redacted.Redacted<string> | undefined;
+  StreamUrl?: redacted.Redacted<string> | undefined;
   Status?: StreamUrlStatus | undefined;
   StatusReason?: StreamUrlStatusReason | undefined;
   ExpiresAt?: Date | undefined;
@@ -404,7 +405,7 @@ export interface CreateStreamUrlOutput {
   Description?: string | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
 }
 export interface DeleteApplicationInput {
@@ -516,8 +517,8 @@ export interface GetStreamSessionOutput {
   StatusReason?: StreamSessionStatusReason | undefined;
   Protocol?: Protocol | undefined;
   Location?: string | undefined;
-  SignalRequest?: string | redacted.Redacted<string> | undefined;
-  SignalResponse?: string | redacted.Redacted<string> | undefined;
+  SignalRequest?: redacted.Redacted<string> | undefined;
+  SignalResponse?: redacted.Redacted<string> | undefined;
   ConnectionTimeoutSeconds?: number | undefined;
   SessionLengthSeconds?: number | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
@@ -529,7 +530,7 @@ export interface GetStreamSessionOutput {
   CreatedAt?: Date | undefined;
   ApplicationArn?: string | undefined;
   ExportFilesMetadata?: ExportFilesMetadata | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   ApplicationStartedAt?: Date | undefined;
   StreamingStartedAt?: Date | undefined;
@@ -550,13 +551,13 @@ export interface StreamSessionSummary {
   ApplicationArn?: string | undefined;
   ExportFilesMetadata?: ExportFilesMetadata | undefined;
   Location?: string | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
 }
 export type StreamSessionSummaryList = StreamSessionSummary[];
 export interface GetStreamUrlOutput {
   Arn: string;
   StreamUrlId?: string | undefined;
-  StreamUrl?: string | redacted.Redacted<string> | undefined;
+  StreamUrl?: redacted.Redacted<string> | undefined;
   Status?: StreamUrlStatus | undefined;
   StatusReason?: StreamUrlStatusReason | undefined;
   ExpiresAt?: Date | undefined;
@@ -571,7 +572,7 @@ export interface GetStreamUrlOutput {
   Description?: string | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   StreamSessions?: StreamSessionSummary[] | undefined;
 }
@@ -667,7 +668,7 @@ export interface ListStreamUrlsInput {
 export interface StreamUrlSummary {
   Arn: string;
   StreamUrlId?: string | undefined;
-  StreamUrl?: string | redacted.Redacted<string> | undefined;
+  StreamUrl?: redacted.Redacted<string> | undefined;
   Status?: StreamUrlStatus | undefined;
   StatusReason?: StreamUrlStatusReason | undefined;
   ExpiresAt?: Date | undefined;
@@ -708,7 +709,7 @@ export interface StartStreamSessionInput {
   Description?: string | undefined;
   Identifier: string;
   Protocol: Protocol;
-  SignalRequest: string | redacted.Redacted<string>;
+  SignalRequest: redacted.Redacted<string>;
   ApplicationIdentifier: string;
   UserId?: string | undefined;
   Locations?: string[] | undefined;
@@ -717,7 +718,7 @@ export interface StartStreamSessionInput {
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
   PerformanceStatsConfiguration?: PerformanceStatsConfiguration | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
 }
 export interface StartStreamSessionOutput {
@@ -729,8 +730,8 @@ export interface StartStreamSessionOutput {
   StatusReason?: StreamSessionStatusReason | undefined;
   Protocol?: Protocol | undefined;
   Location?: string | undefined;
-  SignalRequest?: string | redacted.Redacted<string> | undefined;
-  SignalResponse?: string | redacted.Redacted<string> | undefined;
+  SignalRequest?: redacted.Redacted<string> | undefined;
+  SignalResponse?: redacted.Redacted<string> | undefined;
   ConnectionTimeoutSeconds?: number | undefined;
   SessionLengthSeconds?: number | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
@@ -742,7 +743,7 @@ export interface StartStreamSessionOutput {
   CreatedAt?: Date | undefined;
   ApplicationArn?: string | undefined;
   ExportFilesMetadata?: ExportFilesMetadata | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   ApplicationStartedAt?: Date | undefined;
   StreamingStartedAt?: Date | undefined;
@@ -835,6 +836,7 @@ export const addStreamGroupLocations: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddStreamGroupLocations",
@@ -871,6 +873,7 @@ export const associateApplications: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateApplications",
@@ -913,6 +916,7 @@ export const createApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateApplication",
@@ -965,6 +969,7 @@ export const createStreamGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateStreamGroup",
@@ -1005,6 +1010,7 @@ export const createStreamSessionAdminShell: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateStreamSessionAdminShell",
@@ -1065,6 +1071,7 @@ export const createStreamSessionConnection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateStreamSessionConnection",
@@ -1105,6 +1112,7 @@ export const createStreamUrl: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateStreamUrl",
@@ -1151,6 +1159,7 @@ export const deleteApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteApplication",
@@ -1185,6 +1194,7 @@ export const deleteStreamGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteStreamGroup",
@@ -1219,6 +1229,7 @@ export const disassociateApplications: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateApplications",
@@ -1265,6 +1276,7 @@ export const exportStreamSessionFiles: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportStreamSessionFiles",
@@ -1297,6 +1309,7 @@ export const getApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetApplication",
@@ -1329,6 +1342,7 @@ export const getStreamGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetStreamGroup",
@@ -1361,6 +1375,7 @@ export const getStreamSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetStreamSession",
@@ -1395,6 +1410,7 @@ export const getStreamUrl: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetStreamUrl",
@@ -1426,6 +1442,7 @@ export const listApplications: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListApplications",
@@ -1466,6 +1483,7 @@ export const listApplicationShaderCaches: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListApplicationShaderCaches",
@@ -1497,6 +1515,7 @@ export const listStreamGroups: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListStreamGroups",
@@ -1540,6 +1559,7 @@ export const listStreamSessions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListStreamSessions",
@@ -1581,6 +1601,7 @@ export const listStreamSessionsByAccount: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListStreamSessionsByAccount",
@@ -1618,6 +1639,7 @@ export const listStreamUrls: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListStreamUrls",
@@ -1660,6 +1682,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1694,6 +1717,7 @@ export const removeStreamGroupLocations: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveStreamGroupLocations",
@@ -1728,6 +1752,7 @@ export const revokeStreamUrl: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RevokeStreamUrl",
@@ -1816,6 +1841,7 @@ export const startStreamSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartStreamSession",
@@ -1856,6 +1882,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1888,6 +1915,7 @@ export const terminateStreamSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TerminateStreamSession",
@@ -1918,6 +1946,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1952,6 +1981,7 @@ export const updateApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateApplication",
@@ -2000,6 +2030,7 @@ export const updateStreamGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateStreamGroup",

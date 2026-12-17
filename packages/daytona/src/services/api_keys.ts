@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownDaytonaError } from "../errors.ts";
+import { DaytonaServiceErrors } from "../errors.ts";
 import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -35,7 +35,12 @@ export class ApiKeyAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The api key does not exist (HTTP 404). */
 export class ApiKeyNotFound
@@ -46,7 +51,12 @@ export class ApiKeyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Managing API keys with an API key (the manage:api_keys permission) is not enabled for this organization; Daytona enables it on request. Sign in as a user instead (HTTP 403). */
 export class ManagedApiKeysNotEnabled
@@ -57,7 +67,12 @@ export class ManagedApiKeysNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Managing API keys with an API key is not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateApiKeyRequestPermissionsItem =
   | "write:registries"
@@ -123,7 +138,7 @@ export interface ApiKeyResponse {
   /** The name of the API key */
   name: string;
   /** The API key value */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** When the API key was created */
   createdAt: string;
   /** The list of organization resource permissions assigned to the API key */
@@ -177,7 +192,7 @@ export interface ApiKeyList {
   /** The name of the API key */
   name: string;
   /** The masked API key value */
-  value: string;
+  value: Redacted.Redacted<string>;
   /** When the API key was created */
   createdAt: string;
   /** The list of organization resource permissions assigned to the API key */
@@ -211,7 +226,8 @@ export const createApiKey: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateApiKeyRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<ApiKeyResponse>,
-  errors: [ApiKeyAlreadyExists, ManagedApiKeysNotEnabled, UnknownDaytonaError],
+  errors: [ApiKeyAlreadyExists, ManagedApiKeysNotEnabled],
+  serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -228,7 +244,8 @@ export const deleteApiKey: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<DeleteApiKeyRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<DeleteApiKeyResponse>,
-  errors: [ApiKeyNotFound, ManagedApiKeysNotEnabled, UnknownDaytonaError],
+  errors: [ApiKeyNotFound, ManagedApiKeysNotEnabled],
+  serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -245,7 +262,8 @@ export const deleteApiKeyForUser: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<DeleteApiKeyForUserRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<DeleteApiKeyForUserResponse>,
-  errors: [ApiKeyNotFound, UnknownDaytonaError],
+  errors: [ApiKeyNotFound],
+  serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -262,7 +280,8 @@ export const getApiKey: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<GetApiKeyRequest>,
   output: __S(24, __c6, 0) as any as S.Schema<ApiKeyList>,
-  errors: [ApiKeyNotFound, ManagedApiKeysNotEnabled, UnknownDaytonaError],
+  errors: [ApiKeyNotFound, ManagedApiKeysNotEnabled],
+  serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -279,7 +298,8 @@ export const getCurrentApiKey: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<GetCurrentApiKeyRequest>,
   output: __S(24, __c6, 0) as any as S.Schema<ApiKeyList>,
-  errors: [UnknownDaytonaError],
+  errors: [],
+  serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -296,7 +316,8 @@ export const listApiKeys: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<ListApiKeysRequest>,
   output: __S(34, __c8, 2) as any as S.Schema<ListApiKeysResponse>,
-  errors: [ManagedApiKeysNotEnabled, UnknownDaytonaError],
+  errors: [ManagedApiKeysNotEnabled],
+  serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -379,7 +400,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          value: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
           createdAt: S.String,
           permissions: __S(4, __c1, 0),
           lastUsedAt: S.NullOr(S.String),

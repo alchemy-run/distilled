@@ -1,0 +1,149 @@
+{
+  "description": "Add optional `ownerHandle` query parameter and `409 Conflict` error to skill-by-slug endpoints. Observed live on 2026-12-04: calling GET /api/v1/skills/self-improving-agent (and its /file, /moderation, /scan, /versions, /versions/{version}, /api/v1/download, /api/v1/resolve routes) returns 409 Conflict (`AMBIGUOUS_SKILL_SLUG` / `Ambiguous skill slug \"self-improving-agent\". Multiple publishers use this slug. Retry with ownerHandle`), and passing `?ownerHandle=pskoett` resolves the publisher and returns 200.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#Conflict",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [{ "status": 409 }]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugRequest/members/ownerHandle",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "ownerHandle",
+          "smithy.api#documentation": "Publisher handle to disambiguate slugs published by multiple owners."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlug/errors/-",
+      "value": { "target": "ai.clawhub.api#Conflict" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugFileRequest/members/ownerHandle",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "ownerHandle",
+          "smithy.api#documentation": "Publisher handle to disambiguate slugs published by multiple owners."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugFile/errors/-",
+      "value": { "target": "ai.clawhub.api#Conflict" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugModerationRequest/members/ownerHandle",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "ownerHandle",
+          "smithy.api#documentation": "Publisher handle to disambiguate slugs published by multiple owners."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugModeration/errors/-",
+      "value": { "target": "ai.clawhub.api#Conflict" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugScanRequest/members/ownerHandle",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "ownerHandle",
+          "smithy.api#documentation": "Publisher handle to disambiguate slugs published by multiple owners."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugScan/errors/-",
+      "value": { "target": "ai.clawhub.api#Conflict" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugVersionsRequest/members/ownerHandle",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "ownerHandle",
+          "smithy.api#documentation": "Publisher handle to disambiguate slugs published by multiple owners."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugVersions/errors",
+      "before": "traits",
+      "value": [{ "target": "ai.clawhub.api#Conflict" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugVersionsVersionRequest/members/ownerHandle",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "ownerHandle",
+          "smithy.api#documentation": "Publisher handle to disambiguate slugs published by multiple owners."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugVersionsVersion/errors",
+      "before": "traits",
+      "value": [{ "target": "ai.clawhub.api#Conflict" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1DownloadRequest/members/ownerHandle",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "ownerHandle",
+          "smithy.api#documentation": "Publisher handle to disambiguate slugs published by multiple owners."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1Download/errors",
+      "before": "traits",
+      "value": [{ "target": "ai.clawhub.api#Conflict" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1ResolveRequest/members/ownerHandle",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "ownerHandle",
+          "smithy.api#documentation": "Publisher handle to disambiguate slugs published by multiple owners."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1Resolve/errors/-",
+      "value": { "target": "ai.clawhub.api#Conflict" }
+    }
+  ]
+}

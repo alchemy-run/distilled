@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -232,12 +233,12 @@ export interface Circle {
   Center: number[];
   Radius: number;
 }
-export type Base64EncodedGeobuf = Uint8Array | redacted.Redacted<Uint8Array>;
+export type Base64EncodedGeobuf = redacted.Redacted<Uint8Array>;
 export type MultiLinearRings = number[][][][];
 export interface GeofenceGeometry {
   Polygon?: number[][][] | undefined;
   Circle?: Circle | undefined;
-  Geobuf?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Geobuf?: redacted.Redacted<Uint8Array> | undefined;
   MultiPolygon?: number[][][][] | undefined;
 }
 export type PropertyMap = { [key: string]: string | undefined };
@@ -306,7 +307,7 @@ export interface CalculateRouteTruckModeOptions {
   Weight?: TruckWeight | undefined;
 }
 export type OptimizationMode = string;
-export type ApiKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
 export interface CalculateRouteRequest {
   CalculatorName: string;
   DeparturePosition: number[];
@@ -321,7 +322,7 @@ export interface CalculateRouteRequest {
   TruckModeOptions?: CalculateRouteTruckModeOptions | undefined;
   ArrivalTime?: Date | undefined;
   OptimizeFor?: string | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export type LineString = number[][];
 export interface LegGeometry {
@@ -367,7 +368,7 @@ export interface CalculateRouteMatrixRequest {
   DistanceUnit?: string | undefined;
   CarModeOptions?: CalculateRouteCarModeOptions | undefined;
   TruckModeOptions?: CalculateRouteTruckModeOptions | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export type RouteMatrixErrorCode = string;
 export interface RouteMatrixEntryError {
@@ -427,8 +428,8 @@ export type ApiKeyAction = string;
 export type ApiKeyActionList = string[];
 export type GeoArnV2 = string;
 export type GeoArnList = string[];
-export type RefererPattern = string | redacted.Redacted<string>;
-export type RefererPatternList = (string | redacted.Redacted<string>)[];
+export type RefererPattern = redacted.Redacted<string>;
+export type RefererPatternList = redacted.Redacted<string>[];
 export type AndroidPackageName = string;
 export type Sha1CertificateFingerprint = string;
 export interface AndroidApp {
@@ -444,7 +445,7 @@ export type AppleAppList = AppleApp[];
 export interface ApiKeyRestrictions {
   AllowActions: string[];
   AllowResources: string[];
-  AllowReferers?: (string | redacted.Redacted<string>)[] | undefined;
+  AllowReferers?: redacted.Redacted<string>[] | undefined;
   AllowAndroidApps?: AndroidApp[] | undefined;
   AllowAppleApps?: AppleApp[] | undefined;
 }
@@ -457,18 +458,18 @@ export interface CreateKeyRequest {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateKeyResponse {
-  Key: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
   KeyArn: string;
   KeyName: string;
   CreateTime: Date;
 }
 export type MapStyle = string;
-export type CountryCode3 = string | redacted.Redacted<string>;
+export type CountryCode3 = redacted.Redacted<string>;
 export type CustomLayer = string;
 export type CustomLayerList = string[];
 export interface MapConfiguration {
   Style: string;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   CustomLayers?: string[] | undefined;
 }
 export interface CreateMapRequest {
@@ -573,7 +574,7 @@ export interface DescribeKeyRequest {
   KeyName: string;
 }
 export interface DescribeKeyResponse {
-  Key: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
   KeyArn: string;
   KeyName: string;
   Restrictions: ApiKeyRestrictions;
@@ -769,7 +770,7 @@ export interface GetMapGlyphsRequest {
   MapName: string;
   FontStack: string;
   FontUnicodeRange: string;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetMapGlyphsResponse {
   Blob?: Uint8Array | undefined;
@@ -779,7 +780,7 @@ export interface GetMapGlyphsResponse {
 export interface GetMapSpritesRequest {
   MapName: string;
   FileName: string;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetMapSpritesResponse {
   Blob?: Uint8Array | undefined;
@@ -788,64 +789,64 @@ export interface GetMapSpritesResponse {
 }
 export interface GetMapStyleDescriptorRequest {
   MapName: string;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetMapStyleDescriptorResponse {
   Blob?: Uint8Array | undefined;
   ContentType?: string | undefined;
   CacheControl?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface GetMapTileRequest {
   MapName: string;
-  Z: string | redacted.Redacted<string>;
-  X: string | redacted.Redacted<string>;
-  Y: string | redacted.Redacted<string>;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Z: redacted.Redacted<string>;
+  X: redacted.Redacted<string>;
+  Y: redacted.Redacted<string>;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetMapTileResponse {
   Blob?: Uint8Array | undefined;
   ContentType?: string | undefined;
   CacheControl?: string | undefined;
 }
-export type PlaceId = string | redacted.Redacted<string>;
+export type PlaceId = redacted.Redacted<string>;
 export type LanguageTag = string;
 export interface GetPlaceRequest {
   IndexName: string;
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   Language?: string | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface PlaceGeometry {
   Point?: number[] | undefined;
 }
 export type SensitiveInteger = number;
 export interface TimeZone {
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   Offset?: number | undefined;
 }
-export type PlaceCategory = string | redacted.Redacted<string>;
-export type PlaceCategoryList = (string | redacted.Redacted<string>)[];
-export type PlaceSupplementalCategory = string | redacted.Redacted<string>;
-export type PlaceSupplementalCategoryList = (string | redacted.Redacted<string>)[];
+export type PlaceCategory = redacted.Redacted<string>;
+export type PlaceCategoryList = redacted.Redacted<string>[];
+export type PlaceSupplementalCategory = redacted.Redacted<string>;
+export type PlaceSupplementalCategoryList = redacted.Redacted<string>[];
 export interface Place {
-  Label?: string | redacted.Redacted<string> | undefined;
+  Label?: redacted.Redacted<string> | undefined;
   Geometry: PlaceGeometry;
-  AddressNumber?: string | redacted.Redacted<string> | undefined;
-  Street?: string | redacted.Redacted<string> | undefined;
-  Neighborhood?: string | redacted.Redacted<string> | undefined;
-  Municipality?: string | redacted.Redacted<string> | undefined;
-  SubRegion?: string | redacted.Redacted<string> | undefined;
-  Region?: string | redacted.Redacted<string> | undefined;
-  Country?: string | redacted.Redacted<string> | undefined;
-  PostalCode?: string | redacted.Redacted<string> | undefined;
+  AddressNumber?: redacted.Redacted<string> | undefined;
+  Street?: redacted.Redacted<string> | undefined;
+  Neighborhood?: redacted.Redacted<string> | undefined;
+  Municipality?: redacted.Redacted<string> | undefined;
+  SubRegion?: redacted.Redacted<string> | undefined;
+  Region?: redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
+  PostalCode?: redacted.Redacted<string> | undefined;
   Interpolated?: boolean | undefined;
   TimeZone?: TimeZone | undefined;
-  UnitType?: string | redacted.Redacted<string> | undefined;
-  UnitNumber?: string | redacted.Redacted<string> | undefined;
-  Categories?: (string | redacted.Redacted<string>)[] | undefined;
-  SupplementalCategories?: (string | redacted.Redacted<string>)[] | undefined;
-  SubMunicipality?: string | redacted.Redacted<string> | undefined;
+  UnitType?: redacted.Redacted<string> | undefined;
+  UnitNumber?: redacted.Redacted<string> | undefined;
+  Categories?: redacted.Redacted<string>[] | undefined;
+  SupplementalCategories?: redacted.Redacted<string>[] | undefined;
+  SubMunicipality?: redacted.Redacted<string> | undefined;
 }
 export interface GetPlaceResponse {
   Place: Place;
@@ -1057,7 +1058,7 @@ export interface SearchPlaceIndexForPositionRequest {
   Position: number[];
   MaxResults?: number | undefined;
   Language?: string | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface SearchPlaceIndexForPositionSummary {
   Position: number[];
@@ -1068,41 +1069,41 @@ export interface SearchPlaceIndexForPositionSummary {
 export interface SearchForPositionResult {
   Place: Place;
   Distance: number;
-  PlaceId?: string | redacted.Redacted<string> | undefined;
+  PlaceId?: redacted.Redacted<string> | undefined;
 }
 export type SearchForPositionResultList = SearchForPositionResult[];
 export interface SearchPlaceIndexForPositionResponse {
   Summary: SearchPlaceIndexForPositionSummary;
   Results: SearchForPositionResult[];
 }
-export type CountryCodeList = (string | redacted.Redacted<string>)[];
-export type FilterPlaceCategoryList = (string | redacted.Redacted<string>)[];
+export type CountryCodeList = redacted.Redacted<string>[];
+export type FilterPlaceCategoryList = redacted.Redacted<string>[];
 export interface SearchPlaceIndexForSuggestionsRequest {
   IndexName: string;
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   BiasPosition?: number[] | undefined;
   FilterBBox?: number[] | undefined;
-  FilterCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCountries?: redacted.Redacted<string>[] | undefined;
   MaxResults?: number | undefined;
   Language?: string | undefined;
-  FilterCategories?: (string | redacted.Redacted<string>)[] | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  FilterCategories?: redacted.Redacted<string>[] | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface SearchPlaceIndexForSuggestionsSummary {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   BiasPosition?: number[] | undefined;
   FilterBBox?: number[] | undefined;
-  FilterCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCountries?: redacted.Redacted<string>[] | undefined;
   MaxResults?: number | undefined;
   DataSource: string;
   Language?: string | undefined;
-  FilterCategories?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCategories?: redacted.Redacted<string>[] | undefined;
 }
 export interface SearchForSuggestionsResult {
-  Text: string | redacted.Redacted<string>;
-  PlaceId?: string | redacted.Redacted<string> | undefined;
-  Categories?: (string | redacted.Redacted<string>)[] | undefined;
-  SupplementalCategories?: (string | redacted.Redacted<string>)[] | undefined;
+  Text: redacted.Redacted<string>;
+  PlaceId?: redacted.Redacted<string> | undefined;
+  Categories?: redacted.Redacted<string>[] | undefined;
+  SupplementalCategories?: redacted.Redacted<string>[] | undefined;
 }
 export type SearchForSuggestionsResultList = SearchForSuggestionsResult[];
 export interface SearchPlaceIndexForSuggestionsResponse {
@@ -1111,31 +1112,31 @@ export interface SearchPlaceIndexForSuggestionsResponse {
 }
 export interface SearchPlaceIndexForTextRequest {
   IndexName: string;
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   BiasPosition?: number[] | undefined;
   FilterBBox?: number[] | undefined;
-  FilterCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCountries?: redacted.Redacted<string>[] | undefined;
   MaxResults?: number | undefined;
   Language?: string | undefined;
-  FilterCategories?: (string | redacted.Redacted<string>)[] | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  FilterCategories?: redacted.Redacted<string>[] | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface SearchPlaceIndexForTextSummary {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   BiasPosition?: number[] | undefined;
   FilterBBox?: number[] | undefined;
-  FilterCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCountries?: redacted.Redacted<string>[] | undefined;
   MaxResults?: number | undefined;
   ResultBBox?: number[] | undefined;
   DataSource: string;
   Language?: string | undefined;
-  FilterCategories?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterCategories?: redacted.Redacted<string>[] | undefined;
 }
 export interface SearchForTextResult {
   Place: Place;
   Distance?: number | undefined;
   Relevance?: number | undefined;
-  PlaceId?: string | redacted.Redacted<string> | undefined;
+  PlaceId?: redacted.Redacted<string> | undefined;
 }
 export type SearchForTextResultList = SearchForTextResult[];
 export interface SearchPlaceIndexForTextResponse {
@@ -1194,9 +1195,9 @@ export interface UpdateKeyResponse {
   KeyName: string;
   UpdateTime: Date;
 }
-export type CountryCode3OrEmpty = string | redacted.Redacted<string>;
+export type CountryCode3OrEmpty = redacted.Redacted<string>;
 export interface MapConfigurationUpdate {
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   CustomLayers?: string[] | undefined;
 }
 export interface UpdateMapRequest {
@@ -1349,6 +1350,7 @@ export const associateTrackerConsumer: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateTrackerConsumer",
@@ -1382,6 +1384,7 @@ export const batchDeleteDevicePositionHistory: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchDeleteDevicePositionHistory",
@@ -1417,6 +1420,7 @@ export const batchDeleteGeofence: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchDeleteGeofence",
@@ -1462,6 +1466,7 @@ export const batchEvaluateGeofences: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchEvaluateGeofences",
@@ -1495,6 +1500,7 @@ export const batchGetDevicePosition: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetDevicePosition",
@@ -1528,6 +1534,7 @@ export const batchPutGeofence: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchPutGeofence",
@@ -1567,6 +1574,7 @@ export const batchUpdateDevicePosition: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchUpdateDevicePosition",
@@ -1622,6 +1630,7 @@ export const calculateRoute: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CalculateRoute",
@@ -1681,6 +1690,7 @@ export const calculateRouteMatrix: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CalculateRouteMatrix",
@@ -1716,6 +1726,7 @@ export const cancelJob: API.OperationMethod<
     ValidationException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelJob",
@@ -1751,6 +1762,7 @@ export const createGeofenceCollection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateGeofenceCollection",
@@ -1788,6 +1800,7 @@ export const createKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateKey",
@@ -1837,6 +1850,7 @@ export const createMap: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMap",
@@ -1886,6 +1900,7 @@ export const createPlaceIndex: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePlaceIndex",
@@ -1937,6 +1952,7 @@ export const createRouteCalculator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRouteCalculator",
@@ -1972,6 +1988,7 @@ export const createTracker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTracker",
@@ -2007,6 +2024,7 @@ export const deleteGeofenceCollection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteGeofenceCollection",
@@ -2042,6 +2060,7 @@ export const deleteKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteKey",
@@ -2089,6 +2108,7 @@ export const deleteMap: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMap",
@@ -2136,6 +2156,7 @@ export const deletePlaceIndex: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePlaceIndex",
@@ -2183,6 +2204,7 @@ export const deleteRouteCalculator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRouteCalculator",
@@ -2218,6 +2240,7 @@ export const deleteTracker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTracker",
@@ -2251,6 +2274,7 @@ export const describeGeofenceCollection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGeofenceCollection",
@@ -2286,6 +2310,7 @@ export const describeKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeKey",
@@ -2331,6 +2356,7 @@ export const describeMap: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeMap",
@@ -2376,6 +2402,7 @@ export const describePlaceIndex: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribePlaceIndex",
@@ -2421,6 +2448,7 @@ export const describeRouteCalculator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeRouteCalculator",
@@ -2454,6 +2482,7 @@ export const describeTracker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeTracker",
@@ -2489,6 +2518,7 @@ export const disassociateTrackerConsumer: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateTrackerConsumer",
@@ -2531,6 +2561,7 @@ export const forecastGeofenceEvents: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ForecastGeofenceEvents",
@@ -2572,6 +2603,7 @@ export const getDevicePosition: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDevicePosition",
@@ -2608,6 +2640,7 @@ export const getDevicePositionHistory: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDevicePositionHistory",
@@ -2649,6 +2682,7 @@ export const getGeofence: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetGeofence",
@@ -2684,6 +2718,7 @@ export const getJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetJob",
@@ -2729,6 +2764,7 @@ export const getMapGlyphs: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMapGlyphs",
@@ -2774,6 +2810,7 @@ export const getMapSprites: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMapSprites",
@@ -2821,6 +2858,7 @@ export const getMapStyleDescriptor: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMapStyleDescriptor",
@@ -2868,6 +2906,7 @@ export const getMapTile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMapTile",
@@ -2923,6 +2962,7 @@ export const getPlace: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPlace",
@@ -2955,6 +2995,7 @@ export const listDevicePositions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDevicePositions",
@@ -2993,6 +3034,7 @@ export const listGeofenceCollections: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGeofenceCollections",
@@ -3033,6 +3075,7 @@ export const listGeofences: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGeofences",
@@ -3073,6 +3116,7 @@ export const listJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListJobs",
@@ -3113,6 +3157,7 @@ export const listKeys: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKeys",
@@ -3163,6 +3208,7 @@ export const listMaps: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListMaps",
@@ -3213,6 +3259,7 @@ export const listPlaceIndexes: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPlaceIndexes",
@@ -3263,6 +3310,7 @@ export const listRouteCalculators: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRouteCalculators",
@@ -3302,6 +3350,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3336,6 +3385,7 @@ export const listTrackerConsumers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTrackerConsumers",
@@ -3374,6 +3424,7 @@ export const listTrackers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTrackers",
@@ -3415,6 +3466,7 @@ export const putGeofence: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutGeofence",
@@ -3458,6 +3510,7 @@ export const searchPlaceIndexForPosition: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchPlaceIndexForPosition",
@@ -3505,6 +3558,7 @@ export const searchPlaceIndexForSuggestions: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchPlaceIndexForSuggestions",
@@ -3554,6 +3608,7 @@ export const searchPlaceIndexForText: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchPlaceIndexForText",
@@ -3587,6 +3642,7 @@ export const startJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartJob",
@@ -3626,6 +3682,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -3659,6 +3716,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -3692,6 +3750,7 @@ export const updateGeofenceCollection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateGeofenceCollection",
@@ -3725,6 +3784,7 @@ export const updateKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateKey",
@@ -3770,6 +3830,7 @@ export const updateMap: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateMap",
@@ -3815,6 +3876,7 @@ export const updatePlaceIndex: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePlaceIndex",
@@ -3860,6 +3922,7 @@ export const updateRouteCalculator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRouteCalculator",
@@ -3893,6 +3956,7 @@ export const updateTracker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateTracker",
@@ -3928,6 +3992,7 @@ export const verifyDevicePosition: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "VerifyDevicePosition",

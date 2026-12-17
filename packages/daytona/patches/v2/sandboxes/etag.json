@@ -1,0 +1,27 @@
+{
+  "description": "Model the `ETag` response header of the network-policy and secrets reads and updates. The spec declares it on all four responses (`get_sandbox_network_policy` 200, `set_sandbox_network_policy` 202, `get_sandbox_secrets` 200, `set_sandbox_secrets` 202: \"Revision token for the next conditional update\"), and both updates require it back as `If-Match` (\"The `ETag` from the last read or update of these secrets\"), but the converter keeps only the JSON body, so a caller could not read the token the next update needs. `NetworkPolicy` and `SandboxSecrets` are only these operations' outputs, never a request body.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#NetworkPolicy/members/eTag",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "ETag",
+          "smithy.api#documentation": "Revision token for the next conditional update: send it as `ifMatch` (`ETag`)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.sandboxes#SandboxSecrets/members/eTag",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "ETag",
+          "smithy.api#documentation": "Revision token for the next conditional update: send it as `ifMatch` (`ETag`)."
+        }
+      }
+    }
+  ]
+}

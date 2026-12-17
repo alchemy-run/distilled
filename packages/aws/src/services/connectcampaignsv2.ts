@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -285,11 +286,11 @@ export interface SmsChannelSubtypeConfig {
   defaultOutboundConfig: SmsOutboundConfig;
 }
 export type EmailOutboundMode = { agentless: AgentlessConfig };
-export type EmailAddress = string | redacted.Redacted<string>;
-export type EmailDisplayName = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
+export type EmailDisplayName = redacted.Redacted<string>;
 export interface EmailOutboundConfig {
-  connectSourceEmailAddress: string | redacted.Redacted<string>;
-  sourceEmailAddressDisplayName?: string | redacted.Redacted<string> | undefined;
+  connectSourceEmailAddress: redacted.Redacted<string>;
+  sourceEmailAddressDisplayName?: redacted.Redacted<string> | undefined;
   wisdomTemplateArn: string;
 }
 export interface EmailChannelSubtypeConfig {
@@ -656,31 +657,31 @@ export interface PutInstanceCommunicationLimitsRequest {
 }
 export interface PutInstanceCommunicationLimitsResponse {}
 export type ClientToken = string;
-export type DestinationPhoneNumber = string | redacted.Redacted<string>;
+export type DestinationPhoneNumber = redacted.Redacted<string>;
 export type AttributeName = string;
 export type AttributeValue = string;
 export type Attributes = { [key: string]: string | undefined };
 export interface TelephonyChannelSubtypeParameters {
-  destinationPhoneNumber: string | redacted.Redacted<string>;
+  destinationPhoneNumber: redacted.Redacted<string>;
   attributes: { [key: string]: string | undefined };
   connectSourcePhoneNumber?: string | undefined;
   answerMachineDetectionConfig?: AnswerMachineDetectionConfig | undefined;
   ringTimeout?: number | undefined;
 }
 export interface SmsChannelSubtypeParameters {
-  destinationPhoneNumber: string | redacted.Redacted<string>;
+  destinationPhoneNumber: redacted.Redacted<string>;
   connectSourcePhoneNumberArn?: string | undefined;
   templateArn?: string | undefined;
   templateParameters: { [key: string]: string | undefined };
 }
 export interface EmailChannelSubtypeParameters {
-  destinationEmailAddress: string | redacted.Redacted<string>;
-  connectSourceEmailAddress?: string | redacted.Redacted<string> | undefined;
+  destinationEmailAddress: redacted.Redacted<string>;
+  connectSourceEmailAddress?: redacted.Redacted<string> | undefined;
   templateArn?: string | undefined;
   templateParameters: { [key: string]: string | undefined };
 }
 export interface WhatsAppChannelSubtypeParameters {
-  destinationPhoneNumber: string | redacted.Redacted<string>;
+  destinationPhoneNumber: redacted.Redacted<string>;
   connectSourcePhoneNumberArn?: string | undefined;
   templateArn?: string | undefined;
   templateParameters: { [key: string]: string | undefined };
@@ -880,6 +881,7 @@ export const createCampaign: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCampaign",
@@ -910,6 +912,7 @@ export const deleteCampaign: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCampaign",
@@ -942,6 +945,7 @@ export const deleteCampaignChannelSubtypeConfig: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCampaignChannelSubtypeConfig",
@@ -976,6 +980,7 @@ export const deleteCampaignCommunicationLimits: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCampaignCommunicationLimits",
@@ -1010,6 +1015,7 @@ export const deleteCampaignCommunicationTime: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCampaignCommunicationTime",
@@ -1044,6 +1050,7 @@ export const deleteCampaignEntryLimits: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCampaignEntryLimits",
@@ -1078,6 +1085,7 @@ export const deleteConnectInstanceConfig: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteConnectInstanceConfig",
@@ -1110,6 +1118,7 @@ export const deleteConnectInstanceIntegration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteConnectInstanceIntegration",
@@ -1142,6 +1151,7 @@ export const deleteInstanceOnboardingJob: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteInstanceOnboardingJob",
@@ -1172,6 +1182,7 @@ export const describeCampaign: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCampaign",
@@ -1204,6 +1215,7 @@ export const getCampaignState: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCampaignState",
@@ -1234,6 +1246,7 @@ export const getCampaignStateBatch: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCampaignStateBatch",
@@ -1264,6 +1277,7 @@ export const getConnectInstanceConfig: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetConnectInstanceConfig",
@@ -1294,6 +1308,7 @@ export const getInstanceCommunicationLimits: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetInstanceCommunicationLimits",
@@ -1324,6 +1339,7 @@ export const getInstanceOnboardingJobStatus: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetInstanceOnboardingJobStatus",
@@ -1349,6 +1365,7 @@ export const listCampaigns: API.PaginatedOperationMethod<
   input: __S(290, __c18, 2) as any as S.Schema<ListCampaignsRequest>,
   output: __S(293, __c18, 5) as any as S.Schema<ListCampaignsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCampaigns",
@@ -1388,6 +1405,7 @@ export const listConnectInstanceIntegrations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListConnectInstanceIntegrations",
@@ -1426,6 +1444,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1462,6 +1481,7 @@ export const pauseCampaign: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PauseCampaign",
@@ -1496,6 +1516,7 @@ export const putConnectInstanceIntegration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutConnectInstanceIntegration",
@@ -1528,6 +1549,7 @@ export const putInstanceCommunicationLimits: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutInstanceCommunicationLimits",
@@ -1564,6 +1586,7 @@ export const putOutboundRequestBatch: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutOutboundRequestBatch",
@@ -1600,6 +1623,7 @@ export const putProfileOutboundRequestBatch: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutProfileOutboundRequestBatch",
@@ -1636,6 +1660,7 @@ export const resumeCampaign: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ResumeCampaign",
@@ -1672,6 +1697,7 @@ export const startCampaign: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartCampaign",
@@ -1706,6 +1732,7 @@ export const startInstanceOnboardingJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartInstanceOnboardingJob",
@@ -1742,6 +1769,7 @@ export const stopCampaign: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopCampaign",
@@ -1774,6 +1802,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1806,6 +1835,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1838,6 +1868,7 @@ export const updateCampaignChannelSubtypeConfig: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCampaignChannelSubtypeConfig",
@@ -1872,6 +1903,7 @@ export const updateCampaignCommunicationLimits: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCampaignCommunicationLimits",
@@ -1906,6 +1938,7 @@ export const updateCampaignCommunicationTime: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCampaignCommunicationTime",
@@ -1940,6 +1973,7 @@ export const updateCampaignEntryLimits: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCampaignEntryLimits",
@@ -1974,6 +2008,7 @@ export const updateCampaignFlowAssociation: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCampaignFlowAssociation",
@@ -2006,6 +2041,7 @@ export const updateCampaignName: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCampaignName",
@@ -2040,6 +2076,7 @@ export const updateCampaignSchedule: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCampaignSchedule",
@@ -2074,6 +2111,7 @@ export const updateCampaignSource: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCampaignSource",

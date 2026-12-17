@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -533,6 +534,8 @@ export type BatchExecuteStatementError =
  *
  * - When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the `redshift:GetClusterCredentials` operation is required.
  *
+ * - Express configuration - to run SQL on Amazon Redshift Serverless with express configuration, omit `ClusterIdentifier` and `WorkgroupName`, or set `WorkgroupName` to `express-default`. The Data API signs in with your IAM identity. Also, permission to call the `redshift-serverless:GetCredentials` operation is required. `SecretArn` isn't supported. Omit `Database` to use `dev`, or specify `dev` or an external database in the format `database@catalog`.
+ *
  * For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the *Amazon Redshift Management Guide*.
  */
 export const batchExecuteStatement: API.OperationMethod<
@@ -551,6 +554,7 @@ export const batchExecuteStatement: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchExecuteStatement",
@@ -585,6 +589,7 @@ export const cancelStatement: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelStatement",
@@ -617,6 +622,7 @@ export const describeStatement: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeStatement",
@@ -644,6 +650,8 @@ export type DescribeTableError =
  *
  * - When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the `redshift:GetClusterCredentials` operation is required.
  *
+ * - Express configuration - to look up schemas, tables, or columns in Amazon Redshift Serverless with express configuration, set `Database` to the database that contains them, and omit `ClusterIdentifier` and `WorkgroupName` or set `WorkgroupName` to `express-default`. Access uses your IAM identity. Also, permission to call the `redshift-serverless:GetCredentials` operation is required. `SecretArn` and `ConnectedDatabase` aren't supported.
+ *
  * For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the *Amazon Redshift Management Guide*.
  */
 export const describeTable: API.PaginatedOperationMethod<
@@ -662,6 +670,7 @@ export const describeTable: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeTable",
@@ -696,6 +705,8 @@ export type ExecuteStatementError =
  *
  * - When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the `redshift:GetClusterCredentials` operation is required.
  *
+ * - Express configuration - to run SQL on Amazon Redshift Serverless with express configuration, omit `ClusterIdentifier` and `WorkgroupName`, or set `WorkgroupName` to `express-default`. The Data API signs in with your IAM identity. Also, permission to call the `redshift-serverless:GetCredentials` operation is required. `SecretArn` isn't supported. Omit `Database` to use `dev`, or specify `dev` or an external database in the format `database@catalog`.
+ *
  * For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the *Amazon Redshift Management Guide*.
  */
 export const executeStatement: API.OperationMethod<
@@ -714,6 +725,7 @@ export const executeStatement: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExecuteStatement",
@@ -747,6 +759,7 @@ export const getStatementResult: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetStatementResult",
@@ -781,6 +794,7 @@ export const getStatementResultV2: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetStatementResultV2",
@@ -809,6 +823,8 @@ export type ListDatabasesError =
  *
  * - When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the `redshift:GetClusterCredentials` operation is required.
  *
+ * - Express configuration - to list the databases in Amazon Redshift Serverless with express configuration, omit `ClusterIdentifier`, `WorkgroupName`, and `Database`, or set only `WorkgroupName` to `express-default`. The Data API uses your IAM identity, and `SecretArn` isn't supported. Also, permission to call the `redshift-serverless:GetCredentials` operation is required.
+ *
  * For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the *Amazon Redshift Management Guide*.
  */
 export const listDatabases: API.PaginatedOperationMethod<
@@ -827,6 +843,7 @@ export const listDatabases: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDatabases",
@@ -860,6 +877,8 @@ export type ListSchemasError =
  *
  * - When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the `redshift:GetClusterCredentials` operation is required.
  *
+ * - Express configuration - to look up schemas, tables, or columns in Amazon Redshift Serverless with express configuration, set `Database` to the database that contains them, and omit `ClusterIdentifier` and `WorkgroupName` or set `WorkgroupName` to `express-default`. Access uses your IAM identity. Also, permission to call the `redshift-serverless:GetCredentials` operation is required. `SecretArn` and `ConnectedDatabase` aren't supported.
+ *
  * For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the *Amazon Redshift Management Guide*.
  */
 export const listSchemas: API.PaginatedOperationMethod<
@@ -878,6 +897,7 @@ export const listSchemas: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSchemas",
@@ -911,6 +931,7 @@ export const listSessions: API.PaginatedOperationMethod<
   input: __S(104, __c13, 0) as any as S.Schema<ListSessionsRequest>,
   output: __S(107, __c13, 3) as any as S.Schema<ListSessionsResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSessions",
@@ -946,6 +967,7 @@ export const listStatements: API.PaginatedOperationMethod<
   input: __S(112, __c14, 0) as any as S.Schema<ListStatementsRequest>,
   output: __S(115, __c14, 3) as any as S.Schema<ListStatementsResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListStatements",
@@ -979,6 +1001,8 @@ export type ListTablesError =
  *
  * - When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the `redshift:GetClusterCredentials` operation is required.
  *
+ * - Express configuration - to look up schemas, tables, or columns in Amazon Redshift Serverless with express configuration, set `Database` to the database that contains them, and omit `ClusterIdentifier` and `WorkgroupName` or set `WorkgroupName` to `express-default`. Access uses your IAM identity. Also, permission to call the `redshift-serverless:GetCredentials` operation is required. `SecretArn` and `ConnectedDatabase` aren't supported.
+ *
  * For more information about the Amazon Redshift Data API and CLI usage examples, see Using the Amazon Redshift Data API in the *Amazon Redshift Management Guide*.
  */
 export const listTables: API.PaginatedOperationMethod<
@@ -997,6 +1021,7 @@ export const listTables: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTables",

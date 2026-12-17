@@ -1,0 +1,150 @@
+{
+  "description": "grant_access, revoke_access and share_dive_data fail with one status (McpProtocol's 400) whatever the cause. Observed live on 2026-12-10: an unknown username is `Unable to find user <name>` and an unknown role `Unable to find role <name>`; a caller whose role may not share (a `member` service account sharing its own Guide with the organization through grant_access, set_guide_access or create_guide with `access: organization`) gets `Caller is not authorized to share this Guide`, while the same account may share its own Dive or Flight; a permission the kind does not take is `Permission 'run' is not supported on a dive; it takes 'read'`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GranteeNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "No user has this username, or no role this name.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Unable to find (user|role) "
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GrantAccess/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#GranteeNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#RevokeAccess/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#GranteeNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ShareDiveData/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#GranteeNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ShareNotAuthorized",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The caller's role may not share this object with others.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Caller is not authorized to share this"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AuthError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GrantAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#ShareNotAuthorized"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#SetGuideAccess/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#ShareNotAuthorized"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateGuide/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#ShareNotAuthorized"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#PermissionNotSupported",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The object's kind does not take this permission: a Dive or Guide takes `read`, a Flight `run`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Permission '.*' is not supported on a "
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#GrantAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#PermissionNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#RevokeAccess/errors/-",
+      "value": {
+        "target": "com.motherduck.mcp#PermissionNotSupported"
+      }
+    }
+  ]
+}

@@ -18,10 +18,10 @@ import {
   BadRequest,
   NotFound,
   v1CreateAProject,
-  v1ExchangeOauthToken,
   v1GetASnippet,
   v1ListAllSnippets,
 } from "../src/services/supabase.ts";
+import { v1ExchangeOauthToken } from "../src/unstable-services/supabase.ts";
 
 interface Captured {
   readonly method: string;
@@ -74,7 +74,7 @@ const runFlip = <A, E>(
   );
 
 const createProject = v1CreateAProject({
-  db_pass: "pw",
+  db_pass: Redacted.make("pw"),
   name: "demo",
   organization_slug: "acme",
 });

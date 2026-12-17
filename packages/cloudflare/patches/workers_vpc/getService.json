@@ -1,0 +1,17 @@
+{
+  "description": "Align connectivity#DirectoryServicesGet with distilled cloudflare/connectivity getDirectoryService",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_vpc#GetService/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_vpc#VpcServiceNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_vpc#Forbidden"
+        }
+      ]
+    }
+  ]
+}

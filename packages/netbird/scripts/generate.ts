@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the NetBird
  * Effect SDK.
@@ -13,6 +12,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * member renaming or wire dictionaries appear here. No list operation pages,
  * so there is no pagination profile.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -36,16 +37,12 @@ const netbirdSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (connection URIs, passwords, API keys): the schema
-  // member carries T.SensitiveValue; the REST protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // Sensitive strings (connection URIs, passwords, API keys): the schema member
+  // carries T.SensitiveValue; the protocol wraps decoded values in Redacted and
+  // unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -58,7 +55,7 @@ const netbirdSpec: SdkSpec = {
   operationDecl: {
     contextType: "NetBirdOpContext",
     commonErrorType: "NetBirdOpError",
-    commonErrorClasses: ["UnknownNetBirdError"],
+    serviceErrors: "NetBirdServiceErrors",
     protocol: "NetBirdProtocol",
     retry: "Retry.Retry",
   },
@@ -82,5 +79,6 @@ runGeneratorCli({
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: () => netbirdSpec,
 });

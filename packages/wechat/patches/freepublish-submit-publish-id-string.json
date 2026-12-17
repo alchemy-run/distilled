@@ -1,0 +1,10 @@
+{
+  "description": "freepublish_submit types its response's publish_id as int, but the same page's response example returns it as a string, `\"publish_id\": \"100000001\"`, and freepublish_get takes and returns publish_id as a string with the same example value (https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_submit.html, https://developers.weixin.qq.com/doc/service/api/public/api_freepublish_get.html). Type it a string, so the id passes from submitFreepublish to getFreepublish as it is.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.qq.weixin.mp#FreepublishSubmitResponse/members/publish_id/target",
+      "value": "smithy.api#String"
+    }
+  ]
+}

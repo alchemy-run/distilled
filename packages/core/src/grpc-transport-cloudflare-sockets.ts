@@ -22,6 +22,7 @@
  * it ends. The server must accept gRPC over HTTP/1.1, as a bridging proxy
  * (envoy) does.
  */
+
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -49,24 +50,17 @@ interface Socket {
   close(): Promise<void>;
 }
 
-// A non-literal specifier keeps bundlers from resolving it for runtimes
-// other than workerd, which resolves its built-in modules at runtime.
-/** Run `f`, failing with what it throws as is. */
-const attempt = <A>(f: () => A): Effect.Effect<A, unknown> =>
-  Effect.try({ try: f, catch: (cause) => cause });
-
-/** Await `f`, failing with what it rejects with as is. */
-const attemptPromise = <A>(f: () => PromiseLike<A>): Effect.Effect<A, unknown> =>
-  Effect.tryPromise({ try: () => f(), catch: (cause) => cause });
-
+// A variable, and webpackIgnore, so bundlers leave this import for workerd.
 const SOCKETS_MODULE = "cloudflare:sockets";
 let connectFn: Connect | undefined;
 const loadConnect: Effect.Effect<Connect, unknown> = /*@__PURE__*/ Effect.suspend(() =>
   connectFn !== undefined
     ? Effect.succeed(connectFn)
-    : attemptPromise(() => import(SOCKETS_MODULE) as Promise<{ connect: Connect }>).pipe(
-        Effect.map((module) => (connectFn = module.connect)),
-      ),
+    : Effect.tryPromise({
+        try: () =>
+          import(/* webpackIgnore: true */ SOCKETS_MODULE) as Promise<{ connect: Connect }>,
+        catch: (cause) => cause,
+      }).pipe(Effect.map((module) => (connectFn = module.connect))),
 );
 
 /** Headers this transport sets itself. */
@@ -166,6 +160,7 @@ const chunkedDecoder = (): BodyDecoder => {
           const eol = indexOf(buf, CRLF);
           if (eol < 0) break;
           const size = Number.parseInt(decoder.decode(buf.subarray(0, eol)).split(";")[0]!, 16);
+          // oxlint-disable-next-line distilled/or-throw -- chunkedDecoder is private to this file, and `exchange` calls feed only inside Effect.try
           if (Number.isNaN(size)) throw new ProtocolViolation("invalid chunk size");
           buf = buf.subarray(eol + 2);
           if (size === 0) state = "trailers";
@@ -242,7 +237,7 @@ const closer = (socket: Socket, signal: AbortSignal): Effect.Effect<void> => {
   signal.addEventListener("abort", onAbort, { once: true });
   return Effect.suspend(() =>
     markClosed()
-      ? attemptPromise(() => socket.close()).pipe(
+      ? Effect.tryPromise({ try: () => socket.close(), catch: (cause) => cause }).pipe(
           Effect.ignore({ log: "Debug", message: "closing a cloudflare:sockets socket failed" }),
         )
       : Effect.void,
@@ -254,12 +249,14 @@ const send = (request: HttpClientRequest.HttpClientRequest, url: URL, signal: Ab
   Effect.gen(function* () {
     const connect = yield* loadConnect;
     const tls = url.protocol === "https:";
-    const socket = yield* attempt(() =>
-      connect(
-        { hostname: url.hostname, port: Number(url.port || (tls ? 443 : 80)) },
-        { secureTransport: tls ? "on" : "off", allowHalfOpen: false },
-      ),
-    );
+    const socket = yield* Effect.try({
+      try: () =>
+        connect(
+          { hostname: url.hostname, port: Number(url.port || (tls ? 443 : 80)) },
+          { secureTransport: tls ? "on" : "off", allowHalfOpen: false },
+        ),
+      catch: (cause) => cause,
+    });
     const close = closer(socket, signal);
     // A call that fails before it returns a body leaves no one else to close the socket.
     return yield* exchange(request, url, socket, close).pipe(Effect.onError(() => close));
@@ -279,11 +276,14 @@ const exchange = (
     }
     head.push(`content-length: ${body.length}`, "connection: close", "", "");
     const writer = socket.writable.getWriter();
-    yield* attemptPromise(() => writer.write(concat(encoder.encode(head.join("\r\n")), body)));
+    yield* Effect.tryPromise({
+      try: () => writer.write(concat(encoder.encode(head.join("\r\n")), body)),
+      catch: (cause) => cause,
+    });
     writer.releaseLock();
 
     const reader = socket.readable.getReader();
-    const read = attemptPromise(() => reader.read());
+    const read = Effect.tryPromise({ try: () => reader.read(), catch: (cause) => cause });
     let buf: Uint8Array<ArrayBufferLike> = new Uint8Array(0);
     let end = -1;
     while ((end = indexOf(buf, CRLFCRLF)) < 0) {
@@ -325,7 +325,10 @@ const exchange = (
           }
           input = value;
         }
-        const { data, done } = yield* attempt(() => framing.feed(input));
+        const { data, done } = yield* Effect.try({
+          try: () => framing.feed(input),
+          catch: (cause) => cause,
+        });
         if (done) {
           finished = true;
           yield* Deferred.succeed(trailers, framing.trailers);

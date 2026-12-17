@@ -12,16 +12,17 @@ import * as Stream from "effect/Stream";
 import * as Tracer from "effect/Tracer";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import * as API from "../src/api.ts";
+import { API_ERRORS } from "../src/errors.ts";
 import * as CloudflareSockets from "../src/grpc-transport-cloudflare-sockets.ts";
 import { trailersOf } from "../src/grpc-transport.ts";
 import {
-  decodeMessage,
-  encodeMessage,
+  decodeMessageOrThrow,
+  encodeMessageOrThrow,
   frame,
-  unframe,
+  unframeOrThrow,
   type ProtoDescriptors,
 } from "../src/protobuf.ts";
-import { makeGrpcProtocol } from "../src/protocol-grpc.ts";
+import { grpcProtocol } from "../src/protocol-grpc.ts";
 import * as S from "../src/schema.ts";
 import * as T from "../src/trait.ts";
 
@@ -74,14 +75,14 @@ const server = http.createServer((req, res) => {
   const chunks: Buffer[] = [];
   req.on("data", (chunk: Buffer) => chunks.push(chunk));
   req.on("end", async () => {
-    const [payload] = unframe(new Uint8Array(Buffer.concat(chunks)));
-    const { count } = decodeMessage(descriptors, "test.Req", payload!) as { count: number };
+    const [payload] = unframeOrThrow(new Uint8Array(Buffer.concat(chunks)));
+    const { count } = decodeMessageOrThrow(descriptors, "test.Req", payload!) as { count: number };
     res.writeHead(200, {
       "content-type": "application/grpc",
       trailer: "grpc-status, grpc-message",
     });
     for (let i = 1; i <= Math.max(count, 1); i++) {
-      const bytes = frame(encodeMessage(descriptors, "test.Reply", { index: i }));
+      const bytes = frame(encodeMessageOrThrow(descriptors, "test.Reply", { index: i }));
       res.write(bytes.subarray(0, 3));
       await new Promise((resolve) => setTimeout(resolve, 5));
       res.write(bytes.subarray(3));
@@ -109,7 +110,7 @@ class Gone extends T.applyErrorMatchers(
   [{ code: 5 }],
 ) {}
 
-const Protocol = makeGrpcProtocol({
+const Protocol = grpcProtocol({
   descriptors,
   credentials: Effect.gen(function* () {
     return yield* Endpoint;
@@ -127,6 +128,7 @@ const get: API.OperationMethod<{ count: number }, { index: number }, any, Endpoi
     input: S.Struct({ count: S.Number }).pipe(T.Http({ method: "POST", uri: "/test.Svc/Get" })),
     output: Reply,
     errors: [Gone] as const,
+    serviceErrors: API_ERRORS,
     protocol: Protocol,
   }),
 ) as any;
@@ -140,6 +142,7 @@ const count: API.StreamingOperationMethod<
   input: S.Struct({ count: S.Number }).pipe(T.Http({ method: "POST", uri: "/test.Svc/Count" })),
   output: S.Struct({ items: S.Array(Reply) }),
   errors: [Gone] as const,
+  serviceErrors: API_ERRORS,
   protocol: Protocol,
 })) as any;
 

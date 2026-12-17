@@ -1,12 +1,8 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { API_ERRORS, ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import { makeRestProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * XataProtocol -- hand-written.
  *
  * Xata's control plane speaks plain bearer-authenticated JSON REST (no
- * response envelope), so the whole protocol is one `makeRestProtocol` call
+ * response envelope), so the whole protocol is one `restProtocol` call
  * from `core/protocol-rest`:
  *
  *   request:  credentials -> `Authorization: Bearer <apiKey>` + base URL
@@ -18,36 +14,31 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  *             operation's typed error classes by status, then the shared
  *             HTTP-status classes, then {@link UnknownXataError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { UnknownXataError, XataParseError } from "./errors.ts";
+import { Credentials } from "./credentials.ts";
+import { UnknownXataError, XataParseError, type XataServiceError } from "./errors.ts";
 
 /**
- * Error channel shared by every generated Xata operation. Generated service
- * files annotate operations with `API.OperationMethod<I, O, XataOpError,
- * XataOpContext>` explicitly so the compiler never infers these back out of
- * the schema generics.
+ * What every generated Xata operation fails with besides its own errors: the
+ * service's errors, the protocol's, and what resolving the credentials fails
+ * with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, XataOpError, XataOpContext>` explicitly so the
+ * compiler never infers these back out of the schema generics.
  */
-export type XataOpError =
-  | InstanceType<(typeof API_ERRORS)[number]>
-  | UnknownXataError
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | XataParseError
-  | InvalidInput
-  | SdkError;
+export type XataOpError = XataServiceError | ErrorOf<typeof XataProtocol>;
 
 /** Context (requirements) shared by every generated Xata operation. */
 export type XataOpContext = Credentials | HttpClient.HttpClient;
 
-export const XataProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
+export const XataProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,

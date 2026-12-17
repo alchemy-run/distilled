@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { VercelServiceErrors } from "../errors.ts";
 import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -35,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +53,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +70,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +87,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateDrainRequestProjects = "some" | "all";
 export type CreateDrainRequestProjectIdsList = Array<string>;
@@ -109,8 +134,10 @@ export interface CreateDrainRequestFilterFilterCase1 {
   type: string;
   text: string;
 }
+export type CreateDrainRequestFilterFilterCase2 = CreateDrainRequestFilterFilterCase1;
 export type CreateDrainRequestFilterFilter =
   | CreateDrainRequestFilterFilterCase0
+  | CreateDrainRequestFilterFilterCase1
   | CreateDrainRequestFilterFilterCase1;
 export interface CreateDrainRequestFilter {
   version: string;
@@ -125,28 +152,53 @@ export type CreateDrainRequestSchemasMap = {
 export type CreateDrainRequestDeliveryCase0Compression = "gzip" | "none";
 export type CreateDrainRequestDeliveryCase0Encoding = "json" | "ndjson";
 export type CreateDrainRequestDeliveryCase0HeadersMap = { [key: string]: string | undefined };
+export interface CreateDrainRequestDeliveryCase0AuthCase0 {
+  type: string;
+  mode: string;
+  audience?: string | undefined;
+}
+export interface CreateDrainRequestDeliveryCase0AuthCase1 {
+  type: string;
+  mode: string;
+  tokenUrl: string;
+  audience?: string | undefined;
+  clientId?: string | undefined;
+  scope?: string | undefined;
+  resource?: string | undefined;
+  authorizationDetails?: string | undefined;
+}
+export type CreateDrainRequestDeliveryCase0Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface CreateDrainRequestDeliveryCase0 {
   type: string;
   endpoint: string;
   compression?: CreateDrainRequestDeliveryCase0Compression | (string & {}) | undefined;
   encoding: CreateDrainRequestDeliveryCase0Encoding | (string & {});
   headers: CreateDrainRequestDeliveryCase0HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  auth?: CreateDrainRequestDeliveryCase0Auth | undefined;
 }
 export interface CreateDrainRequestDeliveryCase1Endpoint {
   traces: string;
 }
 export type CreateDrainRequestDeliveryCase1Encoding = "proto" | "json";
 export type CreateDrainRequestDeliveryCase1HeadersMap = { [key: string]: string | undefined };
+export type CreateDrainRequestDeliveryCase1AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type CreateDrainRequestDeliveryCase1AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type CreateDrainRequestDeliveryCase1Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface CreateDrainRequestDeliveryCase1 {
   type: string;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   encoding: CreateDrainRequestDeliveryCase1Encoding | (string & {});
   headers: CreateDrainRequestDeliveryCase1HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  auth?: CreateDrainRequestDeliveryCase1Auth | undefined;
 }
 export type CreateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
-export type CreateDrainRequestDeliveryCase2Compression = "none";
+export type CreateDrainRequestDeliveryCase2Compression = "gzip" | "none";
 export type CreateDrainRequestDeliveryCase2FileStructure = "hive";
 export type CreateDrainRequestDeliveryCase2ServerSideEncryption =
   | "AES256"
@@ -160,7 +212,7 @@ export interface CreateDrainRequestDeliveryCase2 {
   type: string;
   endpoint: string;
   encoding: CreateDrainRequestDeliveryCase2Encoding | (string & {});
-  compression: CreateDrainRequestDeliveryCase2Compression;
+  compression: CreateDrainRequestDeliveryCase2Compression | (string & {});
   fileStructure: CreateDrainRequestDeliveryCase2FileStructure;
   roleArn: string;
   region: string;
@@ -168,6 +220,7 @@ export interface CreateDrainRequestDeliveryCase2 {
     | CreateDrainRequestDeliveryCase2ServerSideEncryption
     | (string & {})
     | undefined;
+  kmsKeyId?: string | undefined;
   objectAcl?: CreateDrainRequestDeliveryCase2ObjectAcl | (string & {}) | undefined;
 }
 export type CreateDrainRequestDelivery =
@@ -223,7 +276,34 @@ export interface CreateDrainRequest {
   sampling?: CreateDrainRequestSamplingList | undefined;
   transforms?: CreateDrainRequestTransformsList | undefined;
   source?: CreateDrainRequestSource | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way. */
+  enableAutoPause?: boolean | undefined;
 }
+export type CreateDrainResponseBodyCase0DeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type CreateDrainResponseBodyCase0DeliveryCase0AuthCase0Type = "oidc";
+export interface CreateDrainResponseBodyCase0DeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: CreateDrainResponseBodyCase0DeliveryCase0AuthCase0Mode;
+  type: CreateDrainResponseBodyCase0DeliveryCase0AuthCase0Type;
+}
+export type CreateDrainResponseBodyCase0DeliveryCase0AuthCase1Mode = "token_exchange";
+export type CreateDrainResponseBodyCase0DeliveryCase0AuthCase1Type = "oidc";
+export interface CreateDrainResponseBodyCase0DeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: CreateDrainResponseBodyCase0DeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: CreateDrainResponseBodyCase0DeliveryCase0AuthCase1Type;
+}
+export type CreateDrainResponseBodyCase0DeliveryCase0Auth =
+  | CreateDrainResponseBodyCase0DeliveryCase0AuthCase0
+  | CreateDrainResponseBodyCase0DeliveryCase0AuthCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase0Compression = "gzip" | "none";
 export type CreateDrainResponseBodyCase0DeliveryCase0Encoding = "json" | "ndjson";
 export type CreateDrainResponseBodyCase0DeliveryCase0HeadersMap = {
@@ -238,13 +318,41 @@ export type CreateDrainResponseBodyCase0DeliveryCase0Secret =
   | CreateDrainResponseBodyCase0DeliveryCase0SecretCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase0Type = "http";
 export interface CreateDrainResponseBodyCase0DeliveryCase0 {
+  auth?: CreateDrainResponseBodyCase0DeliveryCase0Auth | undefined;
   compression?: CreateDrainResponseBodyCase0DeliveryCase0Compression | undefined;
   encoding: CreateDrainResponseBodyCase0DeliveryCase0Encoding;
   endpoint: string;
   headers: CreateDrainResponseBodyCase0DeliveryCase0HeadersMap;
   secret?: CreateDrainResponseBodyCase0DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase0DeliveryCase0Type;
 }
+export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Type = "oidc";
+export interface CreateDrainResponseBodyCase0DeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode;
+  type: CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Type;
+}
+export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase1Mode = "token_exchange";
+export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase1Type = "oidc";
+export interface CreateDrainResponseBodyCase0DeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: CreateDrainResponseBodyCase0DeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: CreateDrainResponseBodyCase0DeliveryCase1AuthCase1Type;
+}
+export type CreateDrainResponseBodyCase0DeliveryCase1Auth =
+  | CreateDrainResponseBodyCase0DeliveryCase1AuthCase0
+  | CreateDrainResponseBodyCase0DeliveryCase1AuthCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase1Encoding = "json" | "proto";
 export type CreateDrainResponseBodyCase0DeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -260,10 +368,13 @@ export type CreateDrainResponseBodyCase0DeliveryCase1Secret =
   | CreateDrainResponseBodyCase0DeliveryCase1SecretCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase1Type = "otlphttp";
 export interface CreateDrainResponseBodyCase0DeliveryCase1 {
+  auth?: CreateDrainResponseBodyCase0DeliveryCase1Auth | undefined;
   encoding: CreateDrainResponseBodyCase0DeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: CreateDrainResponseBodyCase0DeliveryCase1HeadersMap;
   secret?: CreateDrainResponseBodyCase0DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase0DeliveryCase1Type;
 }
 export type CreateDrainResponseBodyCase0DeliveryCase2Type = "clickhouse";
@@ -272,7 +383,7 @@ export interface CreateDrainResponseBodyCase0DeliveryCase2 {
   table: string;
   type: CreateDrainResponseBodyCase0DeliveryCase2Type;
 }
-export type CreateDrainResponseBodyCase0DeliveryCase3Compression = "none";
+export type CreateDrainResponseBodyCase0DeliveryCase3Compression = "gzip" | "none";
 export type CreateDrainResponseBodyCase0DeliveryCase3Encoding = "json" | "ndjson";
 export type CreateDrainResponseBodyCase0DeliveryCase3FileStructure = "hive";
 export type CreateDrainResponseBodyCase0DeliveryCase3ObjectAcl =
@@ -293,6 +404,7 @@ export interface CreateDrainResponseBodyCase0DeliveryCase3 {
   encoding: CreateDrainResponseBodyCase0DeliveryCase3Encoding;
   endpoint: string;
   fileStructure: CreateDrainResponseBodyCase0DeliveryCase3FileStructure;
+  kmsKeyId?: string | undefined;
   objectAcl?: CreateDrainResponseBodyCase0DeliveryCase3ObjectAcl | undefined;
   region: string;
   roleArn: string;
@@ -313,6 +425,7 @@ export type CreateDrainResponseBodyCase0Delivery =
   | CreateDrainResponseBodyCase0DeliveryCase4;
 export type CreateDrainResponseBodyCase0DisabledReason =
   | "account-plan-downgrade"
+  | "auto-paused-delivery-errors"
   | "disabled-by-admin"
   | "disabled-by-owner"
   | "feature-not-available"
@@ -332,6 +445,7 @@ export interface CreateDrainResponseBodyCase0Schemas {
   ai_gateway?: unknown | undefined;
   analytics?: unknown | undefined;
   audit_log?: unknown | undefined;
+  cdn_request?: unknown | undefined;
   connect?: unknown | undefined;
   log?: unknown | undefined;
   speed_insights?: unknown | undefined;
@@ -359,13 +473,19 @@ export type CreateDrainResponseBodyCase0Source =
 export type CreateDrainResponseBodyCase0Status = "disabled" | "enabled" | "errored";
 export type CreateDrainResponseBodyCase0DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type CreateDrainResponseBodyCase0DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface CreateDrainResponseBodyCase0DeliveryStats {
-  /** All delivery attempts in the window. */
+  /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
-  /** Delivery attempts that did not succeed in the window. */
+  /** Deliveries that finally failed in the window. */
   failures: number;
   state: CreateDrainResponseBodyCase0DeliveryStatsState;
+  /** Deliveries that finally failed in the window, after any automatic retries. */
+  totalFailedDeliveries: number;
+  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
+  totalRetriedDeliveries: number;
+  /** Deliveries delivered in the window, on the first try or after automatic retries. */
+  totalSuccessfulDeliveries: number;
   window: CreateDrainResponseBodyCase0DeliveryStatsWindow;
 }
 export type CreateDrainResponseBodyCase0FilterV2FilterCase0DeploymentEnvironmentsItem =
@@ -408,9 +528,15 @@ export interface CreateDrainResponseBodyCase0FilterV2FilterCase1 {
   text: string;
   type: CreateDrainResponseBodyCase0FilterV2FilterCase1Type;
 }
+export type CreateDrainResponseBodyCase0FilterV2FilterCase2Type = "kql";
+export interface CreateDrainResponseBodyCase0FilterV2FilterCase2 {
+  text: string;
+  type: CreateDrainResponseBodyCase0FilterV2FilterCase2Type;
+}
 export type CreateDrainResponseBodyCase0FilterV2Filter =
   | CreateDrainResponseBodyCase0FilterV2FilterCase0
-  | CreateDrainResponseBodyCase0FilterV2FilterCase1;
+  | CreateDrainResponseBodyCase0FilterV2FilterCase1
+  | CreateDrainResponseBodyCase0FilterV2FilterCase2;
 export type CreateDrainResponseBodyCase0FilterV2Version = "v2";
 export interface CreateDrainResponseBodyCase0FilterV2 {
   filter: CreateDrainResponseBodyCase0FilterV2Filter;
@@ -433,10 +559,37 @@ export interface CreateDrainResponseBodyCase0 {
   status?: CreateDrainResponseBodyCase0Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: CreateDrainResponseBodyCase0DeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: CreateDrainResponseBodyCase0FilterV2 | undefined;
 }
+export type CreateDrainResponseBodyCase1DeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type CreateDrainResponseBodyCase1DeliveryCase0AuthCase0Type = "oidc";
+export interface CreateDrainResponseBodyCase1DeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: CreateDrainResponseBodyCase1DeliveryCase0AuthCase0Mode;
+  type: CreateDrainResponseBodyCase1DeliveryCase0AuthCase0Type;
+}
+export type CreateDrainResponseBodyCase1DeliveryCase0AuthCase1Mode = "token_exchange";
+export type CreateDrainResponseBodyCase1DeliveryCase0AuthCase1Type = "oidc";
+export interface CreateDrainResponseBodyCase1DeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: CreateDrainResponseBodyCase1DeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: CreateDrainResponseBodyCase1DeliveryCase0AuthCase1Type;
+}
+export type CreateDrainResponseBodyCase1DeliveryCase0Auth =
+  | CreateDrainResponseBodyCase1DeliveryCase0AuthCase0
+  | CreateDrainResponseBodyCase1DeliveryCase0AuthCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase0Compression = "gzip" | "none";
 export type CreateDrainResponseBodyCase1DeliveryCase0Encoding = "json" | "ndjson";
 export type CreateDrainResponseBodyCase1DeliveryCase0HeadersMap = {
@@ -451,13 +604,41 @@ export type CreateDrainResponseBodyCase1DeliveryCase0Secret =
   | CreateDrainResponseBodyCase1DeliveryCase0SecretCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase0Type = "http";
 export interface CreateDrainResponseBodyCase1DeliveryCase0 {
+  auth?: CreateDrainResponseBodyCase1DeliveryCase0Auth | undefined;
   compression?: CreateDrainResponseBodyCase1DeliveryCase0Compression | undefined;
   encoding: CreateDrainResponseBodyCase1DeliveryCase0Encoding;
   endpoint: string;
   headers: CreateDrainResponseBodyCase1DeliveryCase0HeadersMap;
   secret?: CreateDrainResponseBodyCase1DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase1DeliveryCase0Type;
 }
+export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Type = "oidc";
+export interface CreateDrainResponseBodyCase1DeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode;
+  type: CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Type;
+}
+export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase1Mode = "token_exchange";
+export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase1Type = "oidc";
+export interface CreateDrainResponseBodyCase1DeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: CreateDrainResponseBodyCase1DeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: CreateDrainResponseBodyCase1DeliveryCase1AuthCase1Type;
+}
+export type CreateDrainResponseBodyCase1DeliveryCase1Auth =
+  | CreateDrainResponseBodyCase1DeliveryCase1AuthCase0
+  | CreateDrainResponseBodyCase1DeliveryCase1AuthCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase1Encoding = "json" | "proto";
 export type CreateDrainResponseBodyCase1DeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -473,10 +654,13 @@ export type CreateDrainResponseBodyCase1DeliveryCase1Secret =
   | CreateDrainResponseBodyCase1DeliveryCase1SecretCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase1Type = "otlphttp";
 export interface CreateDrainResponseBodyCase1DeliveryCase1 {
+  auth?: CreateDrainResponseBodyCase1DeliveryCase1Auth | undefined;
   encoding: CreateDrainResponseBodyCase1DeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: CreateDrainResponseBodyCase1DeliveryCase1HeadersMap;
   secret?: CreateDrainResponseBodyCase1DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase1DeliveryCase1Type;
 }
 export type CreateDrainResponseBodyCase1DeliveryCase2Type = "clickhouse";
@@ -485,7 +669,7 @@ export interface CreateDrainResponseBodyCase1DeliveryCase2 {
   table: string;
   type: CreateDrainResponseBodyCase1DeliveryCase2Type;
 }
-export type CreateDrainResponseBodyCase1DeliveryCase3Compression = "none";
+export type CreateDrainResponseBodyCase1DeliveryCase3Compression = "gzip" | "none";
 export type CreateDrainResponseBodyCase1DeliveryCase3Encoding = "json" | "ndjson";
 export type CreateDrainResponseBodyCase1DeliveryCase3FileStructure = "hive";
 export type CreateDrainResponseBodyCase1DeliveryCase3ObjectAcl =
@@ -506,6 +690,7 @@ export interface CreateDrainResponseBodyCase1DeliveryCase3 {
   encoding: CreateDrainResponseBodyCase1DeliveryCase3Encoding;
   endpoint: string;
   fileStructure: CreateDrainResponseBodyCase1DeliveryCase3FileStructure;
+  kmsKeyId?: string | undefined;
   objectAcl?: CreateDrainResponseBodyCase1DeliveryCase3ObjectAcl | undefined;
   region: string;
   roleArn: string;
@@ -526,6 +711,7 @@ export type CreateDrainResponseBodyCase1Delivery =
   | CreateDrainResponseBodyCase1DeliveryCase4;
 export type CreateDrainResponseBodyCase1DisabledReason =
   | "account-plan-downgrade"
+  | "auto-paused-delivery-errors"
   | "disabled-by-admin"
   | "disabled-by-owner"
   | "feature-not-available"
@@ -564,13 +750,19 @@ export type CreateDrainResponseBodyCase1Source =
 export type CreateDrainResponseBodyCase1Status = "disabled" | "enabled" | "errored";
 export type CreateDrainResponseBodyCase1DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type CreateDrainResponseBodyCase1DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface CreateDrainResponseBodyCase1DeliveryStats {
-  /** All delivery attempts in the window. */
+  /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
-  /** Delivery attempts that did not succeed in the window. */
+  /** Deliveries that finally failed in the window. */
   failures: number;
   state: CreateDrainResponseBodyCase1DeliveryStatsState;
+  /** Deliveries that finally failed in the window, after any automatic retries. */
+  totalFailedDeliveries: number;
+  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
+  totalRetriedDeliveries: number;
+  /** Deliveries delivered in the window, on the first try or after automatic retries. */
+  totalSuccessfulDeliveries: number;
   window: CreateDrainResponseBodyCase1DeliveryStatsWindow;
 }
 export type CreateDrainResponseBodyCase1FilterV2FilterCase0DeploymentEnvironmentsItem =
@@ -613,9 +805,15 @@ export interface CreateDrainResponseBodyCase1FilterV2FilterCase1 {
   text: string;
   type: CreateDrainResponseBodyCase1FilterV2FilterCase1Type;
 }
+export type CreateDrainResponseBodyCase1FilterV2FilterCase2Type = "kql";
+export interface CreateDrainResponseBodyCase1FilterV2FilterCase2 {
+  text: string;
+  type: CreateDrainResponseBodyCase1FilterV2FilterCase2Type;
+}
 export type CreateDrainResponseBodyCase1FilterV2Filter =
   | CreateDrainResponseBodyCase1FilterV2FilterCase0
-  | CreateDrainResponseBodyCase1FilterV2FilterCase1;
+  | CreateDrainResponseBodyCase1FilterV2FilterCase1
+  | CreateDrainResponseBodyCase1FilterV2FilterCase2;
 export type CreateDrainResponseBodyCase1FilterV2Version = "v2";
 export interface CreateDrainResponseBodyCase1FilterV2 {
   filter: CreateDrainResponseBodyCase1FilterV2Filter;
@@ -655,8 +853,10 @@ export interface CreateDrainResponseBodyCase1 {
   status?: CreateDrainResponseBodyCase1Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: CreateDrainResponseBodyCase1DeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: CreateDrainResponseBodyCase1FilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -675,13 +875,39 @@ export interface DeleteDrainRequest {
 export interface DeleteDrainResponse {}
 export interface GetDrainRequest {
   id: string;
-  /** Include `deliveryStats` with the delivery health of the drain over the last 24 hours. */
+  includeMetadata?: boolean | undefined;
+  /** Include `deliveryStats` with the delivery health of the drain over the last 24 hours. Ignored for teams without drain delivery metrics. */
   includeDeliveryStats?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+export type GetDrainResponseDeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type GetDrainResponseDeliveryCase0AuthCase0Type = "oidc";
+export interface GetDrainResponseDeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainResponseDeliveryCase0AuthCase0Mode;
+  type: GetDrainResponseDeliveryCase0AuthCase0Type;
+}
+export type GetDrainResponseDeliveryCase0AuthCase1Mode = "token_exchange";
+export type GetDrainResponseDeliveryCase0AuthCase1Type = "oidc";
+export interface GetDrainResponseDeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainResponseDeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainResponseDeliveryCase0AuthCase1Type;
+}
+export type GetDrainResponseDeliveryCase0Auth =
+  | GetDrainResponseDeliveryCase0AuthCase0
+  | GetDrainResponseDeliveryCase0AuthCase1;
 export type GetDrainResponseDeliveryCase0Compression = "gzip" | "none";
 export type GetDrainResponseDeliveryCase0Encoding = "json" | "ndjson";
 export type GetDrainResponseDeliveryCase0HeadersMap = { [key: string]: string | undefined };
@@ -692,13 +918,41 @@ export interface GetDrainResponseDeliveryCase0SecretCase1 {
 export type GetDrainResponseDeliveryCase0Secret = string | GetDrainResponseDeliveryCase0SecretCase1;
 export type GetDrainResponseDeliveryCase0Type = "http";
 export interface GetDrainResponseDeliveryCase0 {
+  auth?: GetDrainResponseDeliveryCase0Auth | undefined;
   compression?: GetDrainResponseDeliveryCase0Compression | undefined;
   encoding: GetDrainResponseDeliveryCase0Encoding;
   endpoint: string;
   headers: GetDrainResponseDeliveryCase0HeadersMap;
   secret?: GetDrainResponseDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetDrainResponseDeliveryCase0Type;
 }
+export type GetDrainResponseDeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type GetDrainResponseDeliveryCase1AuthCase0Type = "oidc";
+export interface GetDrainResponseDeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainResponseDeliveryCase1AuthCase0Mode;
+  type: GetDrainResponseDeliveryCase1AuthCase0Type;
+}
+export type GetDrainResponseDeliveryCase1AuthCase1Mode = "token_exchange";
+export type GetDrainResponseDeliveryCase1AuthCase1Type = "oidc";
+export interface GetDrainResponseDeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainResponseDeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainResponseDeliveryCase1AuthCase1Type;
+}
+export type GetDrainResponseDeliveryCase1Auth =
+  | GetDrainResponseDeliveryCase1AuthCase0
+  | GetDrainResponseDeliveryCase1AuthCase1;
 export type GetDrainResponseDeliveryCase1Encoding = "json" | "proto";
 export type GetDrainResponseDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type GetDrainResponseDeliveryCase1HeadersMap = { [key: string]: string | undefined };
@@ -709,10 +963,13 @@ export interface GetDrainResponseDeliveryCase1SecretCase1 {
 export type GetDrainResponseDeliveryCase1Secret = string | GetDrainResponseDeliveryCase1SecretCase1;
 export type GetDrainResponseDeliveryCase1Type = "otlphttp";
 export interface GetDrainResponseDeliveryCase1 {
+  auth?: GetDrainResponseDeliveryCase1Auth | undefined;
   encoding: GetDrainResponseDeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainResponseDeliveryCase1HeadersMap;
   secret?: GetDrainResponseDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetDrainResponseDeliveryCase1Type;
 }
 export type GetDrainResponseDeliveryCase2Type = "clickhouse";
@@ -721,7 +978,7 @@ export interface GetDrainResponseDeliveryCase2 {
   table: string;
   type: GetDrainResponseDeliveryCase2Type;
 }
-export type GetDrainResponseDeliveryCase3Compression = "none";
+export type GetDrainResponseDeliveryCase3Compression = "gzip" | "none";
 export type GetDrainResponseDeliveryCase3Encoding = "json" | "ndjson";
 export type GetDrainResponseDeliveryCase3FileStructure = "hive";
 export type GetDrainResponseDeliveryCase3ObjectAcl =
@@ -742,6 +999,7 @@ export interface GetDrainResponseDeliveryCase3 {
   encoding: GetDrainResponseDeliveryCase3Encoding;
   endpoint: string;
   fileStructure: GetDrainResponseDeliveryCase3FileStructure;
+  kmsKeyId?: string | undefined;
   objectAcl?: GetDrainResponseDeliveryCase3ObjectAcl | undefined;
   region: string;
   roleArn: string;
@@ -762,6 +1020,7 @@ export type GetDrainResponseDelivery =
   | GetDrainResponseDeliveryCase4;
 export type GetDrainResponseDisabledReason =
   | "account-plan-downgrade"
+  | "auto-paused-delivery-errors"
   | "disabled-by-admin"
   | "disabled-by-owner"
   | "feature-not-available"
@@ -797,13 +1056,19 @@ export type GetDrainResponseSource = GetDrainResponseSourceCase0 | GetDrainRespo
 export type GetDrainResponseStatus = "disabled" | "enabled" | "errored";
 export type GetDrainResponseDeliveryStatsState = "failing" | "healthy" | "unknown";
 export type GetDrainResponseDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetDrainResponseDeliveryStats {
-  /** All delivery attempts in the window. */
+  /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
-  /** Delivery attempts that did not succeed in the window. */
+  /** Deliveries that finally failed in the window. */
   failures: number;
   state: GetDrainResponseDeliveryStatsState;
+  /** Deliveries that finally failed in the window, after any automatic retries. */
+  totalFailedDeliveries: number;
+  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
+  totalRetriedDeliveries: number;
+  /** Deliveries delivered in the window, on the first try or after automatic retries. */
+  totalSuccessfulDeliveries: number;
   window: GetDrainResponseDeliveryStatsWindow;
 }
 export type GetDrainResponseFilterV2FilterCase0DeploymentEnvironmentsItem =
@@ -844,9 +1109,15 @@ export interface GetDrainResponseFilterV2FilterCase1 {
   text: string;
   type: GetDrainResponseFilterV2FilterCase1Type;
 }
+export type GetDrainResponseFilterV2FilterCase2Type = "kql";
+export interface GetDrainResponseFilterV2FilterCase2 {
+  text: string;
+  type: GetDrainResponseFilterV2FilterCase2Type;
+}
 export type GetDrainResponseFilterV2Filter =
   | GetDrainResponseFilterV2FilterCase0
-  | GetDrainResponseFilterV2FilterCase1;
+  | GetDrainResponseFilterV2FilterCase1
+  | GetDrainResponseFilterV2FilterCase2;
 export type GetDrainResponseFilterV2Version = "v2";
 export interface GetDrainResponseFilterV2 {
   filter: GetDrainResponseFilterV2Filter;
@@ -869,8 +1140,10 @@ export interface GetDrainResponse {
   status?: GetDrainResponseStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainResponseDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetDrainResponseFilterV2 | undefined;
 }
 export interface GetDrainsRequest {
@@ -883,6 +1156,31 @@ export interface GetDrainsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0Type = "oidc";
+export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0Mode;
+  type: GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0Type;
+}
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1Mode = "token_exchange";
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1Type = "oidc";
+export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1Type;
+}
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Auth =
+  | GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0
+  | GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Compression = "gzip" | "none";
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Encoding = "json" | "ndjson";
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0HeadersMap = {
@@ -897,13 +1195,41 @@ export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Secret =
   | GetDrainsResponseDrainsCase0ItemDeliveryCase0SecretCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Type = "http";
 export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0 {
+  auth?: GetDrainsResponseDrainsCase0ItemDeliveryCase0Auth | undefined;
   compression?: GetDrainsResponseDrainsCase0ItemDeliveryCase0Compression | undefined;
   encoding: GetDrainsResponseDrainsCase0ItemDeliveryCase0Encoding;
   endpoint: string;
   headers: GetDrainsResponseDrainsCase0ItemDeliveryCase0HeadersMap;
   secret?: GetDrainsResponseDrainsCase0ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase0ItemDeliveryCase0Type;
 }
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Type = "oidc";
+export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Mode;
+  type: GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Type;
+}
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1Mode = "token_exchange";
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1Type = "oidc";
+export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1Type;
+}
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Auth =
+  | GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0
+  | GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Encoding = "json" | "proto";
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -919,10 +1245,13 @@ export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Secret =
   | GetDrainsResponseDrainsCase0ItemDeliveryCase1SecretCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Type = "otlphttp";
 export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1 {
+  auth?: GetDrainsResponseDrainsCase0ItemDeliveryCase1Auth | undefined;
   encoding: GetDrainsResponseDrainsCase0ItemDeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainsResponseDrainsCase0ItemDeliveryCase1HeadersMap;
   secret?: GetDrainsResponseDrainsCase0ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase0ItemDeliveryCase1Type;
 }
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase2Type = "clickhouse";
@@ -931,7 +1260,7 @@ export interface GetDrainsResponseDrainsCase0ItemDeliveryCase2 {
   table: string;
   type: GetDrainsResponseDrainsCase0ItemDeliveryCase2Type;
 }
-export type GetDrainsResponseDrainsCase0ItemDeliveryCase3Compression = "none";
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase3Compression = "gzip" | "none";
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase3Encoding = "json" | "ndjson";
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase3FileStructure = "hive";
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase3ObjectAcl =
@@ -952,6 +1281,7 @@ export interface GetDrainsResponseDrainsCase0ItemDeliveryCase3 {
   encoding: GetDrainsResponseDrainsCase0ItemDeliveryCase3Encoding;
   endpoint: string;
   fileStructure: GetDrainsResponseDrainsCase0ItemDeliveryCase3FileStructure;
+  kmsKeyId?: string | undefined;
   objectAcl?: GetDrainsResponseDrainsCase0ItemDeliveryCase3ObjectAcl | undefined;
   region: string;
   roleArn: string;
@@ -974,6 +1304,7 @@ export type GetDrainsResponseDrainsCase0ItemDelivery =
   | GetDrainsResponseDrainsCase0ItemDeliveryCase4;
 export type GetDrainsResponseDrainsCase0ItemDisabledReason =
   | "account-plan-downgrade"
+  | "auto-paused-delivery-errors"
   | "disabled-by-admin"
   | "disabled-by-owner"
   | "feature-not-available"
@@ -1014,13 +1345,19 @@ export type GetDrainsResponseDrainsCase0ItemSource =
 export type GetDrainsResponseDrainsCase0ItemStatus = "disabled" | "enabled" | "errored";
 export type GetDrainsResponseDrainsCase0ItemDeliveryStatsState = "failing" | "healthy" | "unknown";
 export type GetDrainsResponseDrainsCase0ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetDrainsResponseDrainsCase0ItemDeliveryStats {
-  /** All delivery attempts in the window. */
+  /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
-  /** Delivery attempts that did not succeed in the window. */
+  /** Deliveries that finally failed in the window. */
   failures: number;
   state: GetDrainsResponseDrainsCase0ItemDeliveryStatsState;
+  /** Deliveries that finally failed in the window, after any automatic retries. */
+  totalFailedDeliveries: number;
+  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
+  totalRetriedDeliveries: number;
+  /** Deliveries delivered in the window, on the first try or after automatic retries. */
+  totalSuccessfulDeliveries: number;
   window: GetDrainsResponseDrainsCase0ItemDeliveryStatsWindow;
 }
 export type GetDrainsResponseDrainsCase0ItemFilterV2FilterCase0DeploymentEnvironmentsItem =
@@ -1063,9 +1400,15 @@ export interface GetDrainsResponseDrainsCase0ItemFilterV2FilterCase1 {
   text: string;
   type: GetDrainsResponseDrainsCase0ItemFilterV2FilterCase1Type;
 }
+export type GetDrainsResponseDrainsCase0ItemFilterV2FilterCase2Type = "kql";
+export interface GetDrainsResponseDrainsCase0ItemFilterV2FilterCase2 {
+  text: string;
+  type: GetDrainsResponseDrainsCase0ItemFilterV2FilterCase2Type;
+}
 export type GetDrainsResponseDrainsCase0ItemFilterV2Filter =
   | GetDrainsResponseDrainsCase0ItemFilterV2FilterCase0
-  | GetDrainsResponseDrainsCase0ItemFilterV2FilterCase1;
+  | GetDrainsResponseDrainsCase0ItemFilterV2FilterCase1
+  | GetDrainsResponseDrainsCase0ItemFilterV2FilterCase2;
 export type GetDrainsResponseDrainsCase0ItemFilterV2Version = "v2";
 export interface GetDrainsResponseDrainsCase0ItemFilterV2 {
   filter: GetDrainsResponseDrainsCase0ItemFilterV2Filter;
@@ -1088,11 +1431,38 @@ export interface GetDrainsResponseDrainsCase0Item {
   status?: GetDrainsResponseDrainsCase0ItemStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainsResponseDrainsCase0ItemDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetDrainsResponseDrainsCase0ItemFilterV2 | undefined;
 }
 export type GetDrainsResponseDrainsCase0List = Array<GetDrainsResponseDrainsCase0Item>;
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0Type = "oidc";
+export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0Mode;
+  type: GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0Type;
+}
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1Mode = "token_exchange";
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1Type = "oidc";
+export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1Type;
+}
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Auth =
+  | GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0
+  | GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Compression = "gzip" | "none";
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Encoding = "json" | "ndjson";
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0HeadersMap = {
@@ -1107,13 +1477,41 @@ export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Secret =
   | GetDrainsResponseDrainsCase1ItemDeliveryCase0SecretCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Type = "http";
 export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0 {
+  auth?: GetDrainsResponseDrainsCase1ItemDeliveryCase0Auth | undefined;
   compression?: GetDrainsResponseDrainsCase1ItemDeliveryCase0Compression | undefined;
   encoding: GetDrainsResponseDrainsCase1ItemDeliveryCase0Encoding;
   endpoint: string;
   headers: GetDrainsResponseDrainsCase1ItemDeliveryCase0HeadersMap;
   secret?: GetDrainsResponseDrainsCase1ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase1ItemDeliveryCase0Type;
 }
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Type = "oidc";
+export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Mode;
+  type: GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Type;
+}
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1Mode = "token_exchange";
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1Type = "oidc";
+export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1Type;
+}
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Auth =
+  | GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0
+  | GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Encoding = "json" | "proto";
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -1129,10 +1527,13 @@ export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Secret =
   | GetDrainsResponseDrainsCase1ItemDeliveryCase1SecretCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Type = "otlphttp";
 export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1 {
+  auth?: GetDrainsResponseDrainsCase1ItemDeliveryCase1Auth | undefined;
   encoding: GetDrainsResponseDrainsCase1ItemDeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainsResponseDrainsCase1ItemDeliveryCase1HeadersMap;
   secret?: GetDrainsResponseDrainsCase1ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase1ItemDeliveryCase1Type;
 }
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase2Type = "clickhouse";
@@ -1141,7 +1542,7 @@ export interface GetDrainsResponseDrainsCase1ItemDeliveryCase2 {
   table: string;
   type: GetDrainsResponseDrainsCase1ItemDeliveryCase2Type;
 }
-export type GetDrainsResponseDrainsCase1ItemDeliveryCase3Compression = "none";
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase3Compression = "gzip" | "none";
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase3Encoding = "json" | "ndjson";
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase3FileStructure = "hive";
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase3ObjectAcl =
@@ -1162,6 +1563,7 @@ export interface GetDrainsResponseDrainsCase1ItemDeliveryCase3 {
   encoding: GetDrainsResponseDrainsCase1ItemDeliveryCase3Encoding;
   endpoint: string;
   fileStructure: GetDrainsResponseDrainsCase1ItemDeliveryCase3FileStructure;
+  kmsKeyId?: string | undefined;
   objectAcl?: GetDrainsResponseDrainsCase1ItemDeliveryCase3ObjectAcl | undefined;
   region: string;
   roleArn: string;
@@ -1184,6 +1586,7 @@ export type GetDrainsResponseDrainsCase1ItemDelivery =
   | GetDrainsResponseDrainsCase1ItemDeliveryCase4;
 export type GetDrainsResponseDrainsCase1ItemDisabledReason =
   | "account-plan-downgrade"
+  | "auto-paused-delivery-errors"
   | "disabled-by-admin"
   | "disabled-by-owner"
   | "feature-not-available"
@@ -1224,13 +1627,19 @@ export type GetDrainsResponseDrainsCase1ItemSource =
 export type GetDrainsResponseDrainsCase1ItemStatus = "disabled" | "enabled" | "errored";
 export type GetDrainsResponseDrainsCase1ItemDeliveryStatsState = "failing" | "healthy" | "unknown";
 export type GetDrainsResponseDrainsCase1ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetDrainsResponseDrainsCase1ItemDeliveryStats {
-  /** All delivery attempts in the window. */
+  /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
-  /** Delivery attempts that did not succeed in the window. */
+  /** Deliveries that finally failed in the window. */
   failures: number;
   state: GetDrainsResponseDrainsCase1ItemDeliveryStatsState;
+  /** Deliveries that finally failed in the window, after any automatic retries. */
+  totalFailedDeliveries: number;
+  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
+  totalRetriedDeliveries: number;
+  /** Deliveries delivered in the window, on the first try or after automatic retries. */
+  totalSuccessfulDeliveries: number;
   window: GetDrainsResponseDrainsCase1ItemDeliveryStatsWindow;
 }
 export type GetDrainsResponseDrainsCase1ItemFilterV2FilterCase0DeploymentEnvironmentsItem =
@@ -1273,9 +1682,15 @@ export interface GetDrainsResponseDrainsCase1ItemFilterV2FilterCase1 {
   text: string;
   type: GetDrainsResponseDrainsCase1ItemFilterV2FilterCase1Type;
 }
+export type GetDrainsResponseDrainsCase1ItemFilterV2FilterCase2Type = "kql";
+export interface GetDrainsResponseDrainsCase1ItemFilterV2FilterCase2 {
+  text: string;
+  type: GetDrainsResponseDrainsCase1ItemFilterV2FilterCase2Type;
+}
 export type GetDrainsResponseDrainsCase1ItemFilterV2Filter =
   | GetDrainsResponseDrainsCase1ItemFilterV2FilterCase0
-  | GetDrainsResponseDrainsCase1ItemFilterV2FilterCase1;
+  | GetDrainsResponseDrainsCase1ItemFilterV2FilterCase1
+  | GetDrainsResponseDrainsCase1ItemFilterV2FilterCase2;
 export type GetDrainsResponseDrainsCase1ItemFilterV2Version = "v2";
 export interface GetDrainsResponseDrainsCase1ItemFilterV2 {
   filter: GetDrainsResponseDrainsCase1ItemFilterV2Filter;
@@ -1315,8 +1730,10 @@ export interface GetDrainsResponseDrainsCase1Item {
   status?: GetDrainsResponseDrainsCase1ItemStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainsResponseDrainsCase1ItemDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetDrainsResponseDrainsCase1ItemFilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -1337,26 +1754,38 @@ export type TestDrainRequestSchemasMap = {
 export type TestDrainRequestDeliveryCase0Compression = "gzip" | "none";
 export type TestDrainRequestDeliveryCase0Encoding = "json" | "ndjson";
 export type TestDrainRequestDeliveryCase0HeadersMap = { [key: string]: string | undefined };
+export type TestDrainRequestDeliveryCase0AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type TestDrainRequestDeliveryCase0AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type TestDrainRequestDeliveryCase0Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface TestDrainRequestDeliveryCase0 {
   type: string;
   endpoint: string;
   compression?: TestDrainRequestDeliveryCase0Compression | (string & {}) | undefined;
   encoding: TestDrainRequestDeliveryCase0Encoding | (string & {});
   headers: TestDrainRequestDeliveryCase0HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  auth?: TestDrainRequestDeliveryCase0Auth | undefined;
 }
 export type TestDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type TestDrainRequestDeliveryCase1Encoding = "proto" | "json";
 export type TestDrainRequestDeliveryCase1HeadersMap = { [key: string]: string | undefined };
+export type TestDrainRequestDeliveryCase1AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type TestDrainRequestDeliveryCase1AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type TestDrainRequestDeliveryCase1Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface TestDrainRequestDeliveryCase1 {
   type: string;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   encoding: TestDrainRequestDeliveryCase1Encoding | (string & {});
   headers: TestDrainRequestDeliveryCase1HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  auth?: TestDrainRequestDeliveryCase1Auth | undefined;
 }
 export type TestDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
-export type TestDrainRequestDeliveryCase2Compression = "none";
+export type TestDrainRequestDeliveryCase2Compression = "gzip" | "none";
 export type TestDrainRequestDeliveryCase2FileStructure = "hive";
 export type TestDrainRequestDeliveryCase2ServerSideEncryption =
   | "AES256"
@@ -1370,7 +1799,7 @@ export interface TestDrainRequestDeliveryCase2 {
   type: string;
   endpoint: string;
   encoding: TestDrainRequestDeliveryCase2Encoding | (string & {});
-  compression: TestDrainRequestDeliveryCase2Compression;
+  compression: TestDrainRequestDeliveryCase2Compression | (string & {});
   fileStructure: TestDrainRequestDeliveryCase2FileStructure;
   roleArn: string;
   region: string;
@@ -1378,6 +1807,7 @@ export interface TestDrainRequestDeliveryCase2 {
     | TestDrainRequestDeliveryCase2ServerSideEncryption
     | (string & {})
     | undefined;
+  kmsKeyId?: string | undefined;
   objectAcl?: TestDrainRequestDeliveryCase2ObjectAcl | (string & {}) | undefined;
 }
 export type TestDrainRequestDelivery =
@@ -1435,8 +1865,10 @@ export interface UpdateDrainRequestFilterCase1FilterCase0 {
   deployment?: UpdateDrainRequestFilterCase1FilterCase0Deployment | undefined;
 }
 export type UpdateDrainRequestFilterCase1FilterCase1 = CreateDrainRequestFilterFilterCase1;
+export type UpdateDrainRequestFilterCase1FilterCase2 = CreateDrainRequestFilterFilterCase1;
 export type UpdateDrainRequestFilterCase1Filter =
   | UpdateDrainRequestFilterCase1FilterCase0
+  | CreateDrainRequestFilterFilterCase1
   | CreateDrainRequestFilterFilterCase1;
 export interface UpdateDrainRequestFilterCase1 {
   version: string;
@@ -1450,26 +1882,38 @@ export type UpdateDrainRequestSchemasMap = {
 export type UpdateDrainRequestDeliveryCase0Compression = "gzip" | "none";
 export type UpdateDrainRequestDeliveryCase0Encoding = "json" | "ndjson";
 export type UpdateDrainRequestDeliveryCase0HeadersMap = { [key: string]: string | undefined };
+export type UpdateDrainRequestDeliveryCase0AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type UpdateDrainRequestDeliveryCase0AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type UpdateDrainRequestDeliveryCase0Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface UpdateDrainRequestDeliveryCase0 {
   type: string;
   endpoint: string;
   compression?: UpdateDrainRequestDeliveryCase0Compression | (string & {}) | undefined;
   encoding: UpdateDrainRequestDeliveryCase0Encoding | (string & {});
   headers: UpdateDrainRequestDeliveryCase0HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  auth?: UpdateDrainRequestDeliveryCase0Auth | undefined;
 }
 export type UpdateDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type UpdateDrainRequestDeliveryCase1Encoding = "proto" | "json";
 export type UpdateDrainRequestDeliveryCase1HeadersMap = { [key: string]: string | undefined };
+export type UpdateDrainRequestDeliveryCase1AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type UpdateDrainRequestDeliveryCase1AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type UpdateDrainRequestDeliveryCase1Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface UpdateDrainRequestDeliveryCase1 {
   type: string;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   encoding: UpdateDrainRequestDeliveryCase1Encoding | (string & {});
   headers: UpdateDrainRequestDeliveryCase1HeadersMap;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  auth?: UpdateDrainRequestDeliveryCase1Auth | undefined;
 }
 export type UpdateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
-export type UpdateDrainRequestDeliveryCase2Compression = "none";
+export type UpdateDrainRequestDeliveryCase2Compression = "gzip" | "none";
 export type UpdateDrainRequestDeliveryCase2FileStructure = "hive";
 export type UpdateDrainRequestDeliveryCase2ServerSideEncryption =
   | "AES256"
@@ -1483,7 +1927,7 @@ export interface UpdateDrainRequestDeliveryCase2 {
   type: string;
   endpoint: string;
   encoding: UpdateDrainRequestDeliveryCase2Encoding | (string & {});
-  compression: UpdateDrainRequestDeliveryCase2Compression;
+  compression: UpdateDrainRequestDeliveryCase2Compression | (string & {});
   fileStructure: UpdateDrainRequestDeliveryCase2FileStructure;
   roleArn: string;
   region: string;
@@ -1491,6 +1935,7 @@ export interface UpdateDrainRequestDeliveryCase2 {
     | UpdateDrainRequestDeliveryCase2ServerSideEncryption
     | (string & {})
     | undefined;
+  kmsKeyId?: string | undefined;
   objectAcl?: UpdateDrainRequestDeliveryCase2ObjectAcl | (string & {}) | undefined;
 }
 export type UpdateDrainRequestDelivery =
@@ -1539,7 +1984,34 @@ export interface UpdateDrainRequest {
   transforms?: UpdateDrainRequestTransformsList | null | undefined;
   status?: UpdateDrainRequestStatus | (string & {}) | undefined;
   source?: UpdateDrainRequestSource | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way. */
+  enableAutoPause?: boolean | undefined;
 }
+export type UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0Type = "oidc";
+export interface UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0Mode;
+  type: UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0Type;
+}
+export type UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1Mode = "token_exchange";
+export type UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1Type = "oidc";
+export interface UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1Type;
+}
+export type UpdateDrainResponseBodyCase0DeliveryCase0Auth =
+  | UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0
+  | UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase0Compression = "gzip" | "none";
 export type UpdateDrainResponseBodyCase0DeliveryCase0Encoding = "json" | "ndjson";
 export type UpdateDrainResponseBodyCase0DeliveryCase0HeadersMap = {
@@ -1554,13 +2026,41 @@ export type UpdateDrainResponseBodyCase0DeliveryCase0Secret =
   | UpdateDrainResponseBodyCase0DeliveryCase0SecretCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase0Type = "http";
 export interface UpdateDrainResponseBodyCase0DeliveryCase0 {
+  auth?: UpdateDrainResponseBodyCase0DeliveryCase0Auth | undefined;
   compression?: UpdateDrainResponseBodyCase0DeliveryCase0Compression | undefined;
   encoding: UpdateDrainResponseBodyCase0DeliveryCase0Encoding;
   endpoint: string;
   headers: UpdateDrainResponseBodyCase0DeliveryCase0HeadersMap;
   secret?: UpdateDrainResponseBodyCase0DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase0DeliveryCase0Type;
 }
+export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Type = "oidc";
+export interface UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode;
+  type: UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Type;
+}
+export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1Mode = "token_exchange";
+export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1Type = "oidc";
+export interface UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1Type;
+}
+export type UpdateDrainResponseBodyCase0DeliveryCase1Auth =
+  | UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0
+  | UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase1Encoding = "json" | "proto";
 export type UpdateDrainResponseBodyCase0DeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -1576,10 +2076,13 @@ export type UpdateDrainResponseBodyCase0DeliveryCase1Secret =
   | UpdateDrainResponseBodyCase0DeliveryCase1SecretCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase1Type = "otlphttp";
 export interface UpdateDrainResponseBodyCase0DeliveryCase1 {
+  auth?: UpdateDrainResponseBodyCase0DeliveryCase1Auth | undefined;
   encoding: UpdateDrainResponseBodyCase0DeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: UpdateDrainResponseBodyCase0DeliveryCase1HeadersMap;
   secret?: UpdateDrainResponseBodyCase0DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase0DeliveryCase1Type;
 }
 export type UpdateDrainResponseBodyCase0DeliveryCase2Type = "clickhouse";
@@ -1588,7 +2091,7 @@ export interface UpdateDrainResponseBodyCase0DeliveryCase2 {
   table: string;
   type: UpdateDrainResponseBodyCase0DeliveryCase2Type;
 }
-export type UpdateDrainResponseBodyCase0DeliveryCase3Compression = "none";
+export type UpdateDrainResponseBodyCase0DeliveryCase3Compression = "gzip" | "none";
 export type UpdateDrainResponseBodyCase0DeliveryCase3Encoding = "json" | "ndjson";
 export type UpdateDrainResponseBodyCase0DeliveryCase3FileStructure = "hive";
 export type UpdateDrainResponseBodyCase0DeliveryCase3ObjectAcl =
@@ -1609,6 +2112,7 @@ export interface UpdateDrainResponseBodyCase0DeliveryCase3 {
   encoding: UpdateDrainResponseBodyCase0DeliveryCase3Encoding;
   endpoint: string;
   fileStructure: UpdateDrainResponseBodyCase0DeliveryCase3FileStructure;
+  kmsKeyId?: string | undefined;
   objectAcl?: UpdateDrainResponseBodyCase0DeliveryCase3ObjectAcl | undefined;
   region: string;
   roleArn: string;
@@ -1629,6 +2133,7 @@ export type UpdateDrainResponseBodyCase0Delivery =
   | UpdateDrainResponseBodyCase0DeliveryCase4;
 export type UpdateDrainResponseBodyCase0DisabledReason =
   | "account-plan-downgrade"
+  | "auto-paused-delivery-errors"
   | "disabled-by-admin"
   | "disabled-by-owner"
   | "feature-not-available"
@@ -1667,13 +2172,19 @@ export type UpdateDrainResponseBodyCase0Source =
 export type UpdateDrainResponseBodyCase0Status = "disabled" | "enabled" | "errored";
 export type UpdateDrainResponseBodyCase0DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type UpdateDrainResponseBodyCase0DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface UpdateDrainResponseBodyCase0DeliveryStats {
-  /** All delivery attempts in the window. */
+  /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
-  /** Delivery attempts that did not succeed in the window. */
+  /** Deliveries that finally failed in the window. */
   failures: number;
   state: UpdateDrainResponseBodyCase0DeliveryStatsState;
+  /** Deliveries that finally failed in the window, after any automatic retries. */
+  totalFailedDeliveries: number;
+  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
+  totalRetriedDeliveries: number;
+  /** Deliveries delivered in the window, on the first try or after automatic retries. */
+  totalSuccessfulDeliveries: number;
   window: UpdateDrainResponseBodyCase0DeliveryStatsWindow;
 }
 export type UpdateDrainResponseBodyCase0FilterV2FilterCase0DeploymentEnvironmentsItem =
@@ -1716,9 +2227,15 @@ export interface UpdateDrainResponseBodyCase0FilterV2FilterCase1 {
   text: string;
   type: UpdateDrainResponseBodyCase0FilterV2FilterCase1Type;
 }
+export type UpdateDrainResponseBodyCase0FilterV2FilterCase2Type = "kql";
+export interface UpdateDrainResponseBodyCase0FilterV2FilterCase2 {
+  text: string;
+  type: UpdateDrainResponseBodyCase0FilterV2FilterCase2Type;
+}
 export type UpdateDrainResponseBodyCase0FilterV2Filter =
   | UpdateDrainResponseBodyCase0FilterV2FilterCase0
-  | UpdateDrainResponseBodyCase0FilterV2FilterCase1;
+  | UpdateDrainResponseBodyCase0FilterV2FilterCase1
+  | UpdateDrainResponseBodyCase0FilterV2FilterCase2;
 export type UpdateDrainResponseBodyCase0FilterV2Version = "v2";
 export interface UpdateDrainResponseBodyCase0FilterV2 {
   filter: UpdateDrainResponseBodyCase0FilterV2Filter;
@@ -1741,10 +2258,37 @@ export interface UpdateDrainResponseBodyCase0 {
   status?: UpdateDrainResponseBodyCase0Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: UpdateDrainResponseBodyCase0DeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: UpdateDrainResponseBodyCase0FilterV2 | undefined;
 }
+export type UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0Type = "oidc";
+export interface UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0Mode;
+  type: UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0Type;
+}
+export type UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1Mode = "token_exchange";
+export type UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1Type = "oidc";
+export interface UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1Type;
+}
+export type UpdateDrainResponseBodyCase1DeliveryCase0Auth =
+  | UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0
+  | UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase0Compression = "gzip" | "none";
 export type UpdateDrainResponseBodyCase1DeliveryCase0Encoding = "json" | "ndjson";
 export type UpdateDrainResponseBodyCase1DeliveryCase0HeadersMap = {
@@ -1759,13 +2303,41 @@ export type UpdateDrainResponseBodyCase1DeliveryCase0Secret =
   | UpdateDrainResponseBodyCase1DeliveryCase0SecretCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase0Type = "http";
 export interface UpdateDrainResponseBodyCase1DeliveryCase0 {
+  auth?: UpdateDrainResponseBodyCase1DeliveryCase0Auth | undefined;
   compression?: UpdateDrainResponseBodyCase1DeliveryCase0Compression | undefined;
   encoding: UpdateDrainResponseBodyCase1DeliveryCase0Encoding;
   endpoint: string;
   headers: UpdateDrainResponseBodyCase1DeliveryCase0HeadersMap;
   secret?: UpdateDrainResponseBodyCase1DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase1DeliveryCase0Type;
 }
+export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Type = "oidc";
+export interface UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode;
+  type: UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Type;
+}
+export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1Mode = "token_exchange";
+export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1Type = "oidc";
+export interface UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1Type;
+}
+export type UpdateDrainResponseBodyCase1DeliveryCase1Auth =
+  | UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0
+  | UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase1Encoding = "json" | "proto";
 export type UpdateDrainResponseBodyCase1DeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -1781,10 +2353,13 @@ export type UpdateDrainResponseBodyCase1DeliveryCase1Secret =
   | UpdateDrainResponseBodyCase1DeliveryCase1SecretCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase1Type = "otlphttp";
 export interface UpdateDrainResponseBodyCase1DeliveryCase1 {
+  auth?: UpdateDrainResponseBodyCase1DeliveryCase1Auth | undefined;
   encoding: UpdateDrainResponseBodyCase1DeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: UpdateDrainResponseBodyCase1DeliveryCase1HeadersMap;
   secret?: UpdateDrainResponseBodyCase1DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase1DeliveryCase1Type;
 }
 export type UpdateDrainResponseBodyCase1DeliveryCase2Type = "clickhouse";
@@ -1793,7 +2368,7 @@ export interface UpdateDrainResponseBodyCase1DeliveryCase2 {
   table: string;
   type: UpdateDrainResponseBodyCase1DeliveryCase2Type;
 }
-export type UpdateDrainResponseBodyCase1DeliveryCase3Compression = "none";
+export type UpdateDrainResponseBodyCase1DeliveryCase3Compression = "gzip" | "none";
 export type UpdateDrainResponseBodyCase1DeliveryCase3Encoding = "json" | "ndjson";
 export type UpdateDrainResponseBodyCase1DeliveryCase3FileStructure = "hive";
 export type UpdateDrainResponseBodyCase1DeliveryCase3ObjectAcl =
@@ -1814,6 +2389,7 @@ export interface UpdateDrainResponseBodyCase1DeliveryCase3 {
   encoding: UpdateDrainResponseBodyCase1DeliveryCase3Encoding;
   endpoint: string;
   fileStructure: UpdateDrainResponseBodyCase1DeliveryCase3FileStructure;
+  kmsKeyId?: string | undefined;
   objectAcl?: UpdateDrainResponseBodyCase1DeliveryCase3ObjectAcl | undefined;
   region: string;
   roleArn: string;
@@ -1834,6 +2410,7 @@ export type UpdateDrainResponseBodyCase1Delivery =
   | UpdateDrainResponseBodyCase1DeliveryCase4;
 export type UpdateDrainResponseBodyCase1DisabledReason =
   | "account-plan-downgrade"
+  | "auto-paused-delivery-errors"
   | "disabled-by-admin"
   | "disabled-by-owner"
   | "feature-not-available"
@@ -1872,13 +2449,19 @@ export type UpdateDrainResponseBodyCase1Source =
 export type UpdateDrainResponseBodyCase1Status = "disabled" | "enabled" | "errored";
 export type UpdateDrainResponseBodyCase1DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type UpdateDrainResponseBodyCase1DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface UpdateDrainResponseBodyCase1DeliveryStats {
-  /** All delivery attempts in the window. */
+  /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
-  /** Delivery attempts that did not succeed in the window. */
+  /** Deliveries that finally failed in the window. */
   failures: number;
   state: UpdateDrainResponseBodyCase1DeliveryStatsState;
+  /** Deliveries that finally failed in the window, after any automatic retries. */
+  totalFailedDeliveries: number;
+  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
+  totalRetriedDeliveries: number;
+  /** Deliveries delivered in the window, on the first try or after automatic retries. */
+  totalSuccessfulDeliveries: number;
   window: UpdateDrainResponseBodyCase1DeliveryStatsWindow;
 }
 export type UpdateDrainResponseBodyCase1FilterV2FilterCase0DeploymentEnvironmentsItem =
@@ -1921,9 +2504,15 @@ export interface UpdateDrainResponseBodyCase1FilterV2FilterCase1 {
   text: string;
   type: UpdateDrainResponseBodyCase1FilterV2FilterCase1Type;
 }
+export type UpdateDrainResponseBodyCase1FilterV2FilterCase2Type = "kql";
+export interface UpdateDrainResponseBodyCase1FilterV2FilterCase2 {
+  text: string;
+  type: UpdateDrainResponseBodyCase1FilterV2FilterCase2Type;
+}
 export type UpdateDrainResponseBodyCase1FilterV2Filter =
   | UpdateDrainResponseBodyCase1FilterV2FilterCase0
-  | UpdateDrainResponseBodyCase1FilterV2FilterCase1;
+  | UpdateDrainResponseBodyCase1FilterV2FilterCase1
+  | UpdateDrainResponseBodyCase1FilterV2FilterCase2;
 export type UpdateDrainResponseBodyCase1FilterV2Version = "v2";
 export interface UpdateDrainResponseBodyCase1FilterV2 {
   filter: UpdateDrainResponseBodyCase1FilterV2Filter;
@@ -1963,8 +2552,10 @@ export interface UpdateDrainResponseBodyCase1 {
   status?: UpdateDrainResponseBodyCase1Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: UpdateDrainResponseBodyCase1DeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: UpdateDrainResponseBodyCase1FilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -1974,7 +2565,7 @@ export interface UpdateDrainResponseBodyCase1 {
 export type UpdateDrainResponseBody = UpdateDrainResponseBodyCase0 | UpdateDrainResponseBodyCase1;
 export type UpdateDrainResponse = UpdateDrainResponseBody;
 export type CreateDrainError = BadRequest | PaymentRequired | Forbidden | NotFound | VercelOpError;
-/** Create a new Drain Create a new Drain with the provided configuration. */
+/** Create a new Drain Create a new Drain with the provided configuration. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller. */
 export const createDrain: API.OperationMethod<
   CreateDrainRequest,
   CreateDrainResponse,
@@ -1984,6 +2575,7 @@ export const createDrain: API.OperationMethod<
   input: __S(1, __c0, 1) as any as S.Schema<CreateDrainRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<CreateDrainResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2001,6 +2593,7 @@ export const deleteDrain: API.OperationMethod<
   input: __S(32, __c4, 0) as any as S.Schema<DeleteDrainRequest>,
   output: __S(33, __c4, 1) as any as S.Schema<DeleteDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2008,7 +2601,7 @@ export const deleteDrain: API.OperationMethod<
 }));
 
 export type GetDrainError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Find a Drain by id Get the information for a specific Drain by passing the drain id in the URL. */
+/** Find a Drain by id Get the information for a specific Drain by passing the drain id in the URL. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller. */
 export const getDrain: API.OperationMethod<
   GetDrainRequest,
   GetDrainResponse,
@@ -2018,6 +2611,7 @@ export const getDrain: API.OperationMethod<
   input: __S(44, __c5, 4) as any as S.Schema<GetDrainRequest>,
   output: __S(46, __c5, 6) as any as S.Schema<GetDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2025,7 +2619,7 @@ export const getDrain: API.OperationMethod<
 }));
 
 export type GetDrainsError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Retrieve a list of all Drains Allows to retrieve the list of Drains of the authenticated team. */
+/** Retrieve a list of all Drains Allows to retrieve the list of Drains of the authenticated team. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller. */
 export const getDrains: API.OperationMethod<
   GetDrainsRequest,
   GetDrainsResponse,
@@ -2035,6 +2629,7 @@ export const getDrains: API.OperationMethod<
   input: __S(48, __c6, 0) as any as S.Schema<GetDrainsRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<GetDrainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2052,6 +2647,7 @@ export const testDrain: API.OperationMethod<
   input: __S(56, __c7, 0) as any as S.Schema<TestDrainRequest>,
   output: __S(57, __c7, 1) as any as S.Schema<TestDrainResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2059,7 +2655,7 @@ export const testDrain: API.OperationMethod<
 }));
 
 export type UpdateDrainError = BadRequest | PaymentRequired | Forbidden | NotFound | VercelOpError;
-/** Update an existing Drain Update the configuration of an existing drain. */
+/** Update an existing Drain Update the configuration of an existing drain. A `delivery` with masked values is rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller. */
 export const updateDrain: API.OperationMethod<
   UpdateDrainRequest,
   UpdateDrainResponse,
@@ -2069,6 +2665,7 @@ export const updateDrain: API.OperationMethod<
   input: __S(64, __c8, 0) as any as S.Schema<UpdateDrainRequest>,
   output: __S(65, __c8, 1) as any as S.Schema<UpdateDrainResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2099,6 +2696,7 @@ function __c0(j: number): any {
           sampling: S.optional(__S(25, __c3, 1)),
           transforms: S.optional(__S(27, __c3, 3)),
           source: S.optional(S.Unknown),
+          enableAutoPause: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/drains", code: 200 })),
       ).annotate({ identifier: "CreateDrainRequest" });
     case 2:
@@ -2181,6 +2779,7 @@ function __c5(j: number): any {
           ai_gateway: S.optional(S.Unknown),
           analytics: S.optional(S.Unknown),
           audit_log: S.optional(S.Unknown),
+          cdn_request: S.optional(S.Unknown),
           connect: S.optional(S.Unknown),
           log: S.optional(S.Unknown),
           speed_insights: S.optional(S.Unknown),
@@ -2193,6 +2792,9 @@ function __c5(j: number): any {
           attempts: S.Number,
           failures: S.Number,
           state: S.String,
+          totalFailedDeliveries: S.Number,
+          totalRetriedDeliveries: S.Number,
+          totalSuccessfulDeliveries: S.Number,
           window: S.String,
         }),
       ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryStats" });
@@ -2200,6 +2802,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          includeMetadata: S.optional(S.Boolean.pipe(T.Query())),
           includeDeliveryStats: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
@@ -2232,6 +2835,7 @@ function __c5(j: number): any {
           teamId: S.optional(S.NullOr(S.String)),
           updatedAt: S.Number,
           deliveryStats: S.optional(__S(43, __c5, 3)),
+          enableAutoPause: S.optional(S.Boolean),
           filterV2: S.optional(__S(45, __c5, 5)),
         }),
       ).annotate({ identifier: "GetDrainResponse" });
@@ -2292,6 +2896,7 @@ function __c8(j: number): any {
           transforms: S.optional(S.NullOr(__S(27, __c3, 3))),
           status: S.optional(S.String),
           source: S.optional(S.Unknown),
+          enableAutoPause: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/drains/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateDrainRequest" });
     case 1:

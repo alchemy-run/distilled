@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -193,20 +194,20 @@ export class UnauthorizedClientException
     },
     /*@__PURE__*/ T.HttpError(401),
   ).pipe(C.withAuthError) {}
-export type NonEmptyResourceName = string | redacted.Redacted<string>;
-export type Metadata = string | redacted.Redacted<string>;
+export type NonEmptyResourceName = redacted.Redacted<string>;
+export type Metadata = redacted.Redacted<string>;
 export type ClientRequestToken = string;
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  Key: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
 export interface CreateAppInstanceRequest {
-  Name: string | redacted.Redacted<string>;
-  Metadata?: string | redacted.Redacted<string> | undefined;
-  ClientRequestToken: string;
+  Name: redacted.Redacted<string>;
+  Metadata?: redacted.Redacted<string> | undefined;
+  ClientRequestToken?: string | undefined;
   Tags?: Tag[] | undefined;
 }
 export type ChimeArn = string;
@@ -217,10 +218,10 @@ export interface CreateAppInstanceAdminRequest {
   AppInstanceAdminArn: string;
   AppInstanceArn: string;
 }
-export type ResourceName = string | redacted.Redacted<string>;
+export type ResourceName = redacted.Redacted<string>;
 export interface Identity {
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export interface CreateAppInstanceAdminResponse {
   AppInstanceAdmin?: Identity | undefined;
@@ -247,17 +248,17 @@ export interface Configuration {
 }
 export interface CreateAppInstanceBotRequest {
   AppInstanceArn: string;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
-  ClientRequestToken: string;
+  Name?: redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
+  ClientRequestToken?: string | undefined;
   Tags?: Tag[] | undefined;
   Configuration: Configuration;
 }
 export interface CreateAppInstanceBotResponse {
   AppInstanceBotArn?: string | undefined;
 }
-export type UserId = string | redacted.Redacted<string>;
-export type UserName = string | redacted.Redacted<string>;
+export type UserId = redacted.Redacted<string>;
+export type UserName = redacted.Redacted<string>;
 export type ExpirationDays = number;
 export type ExpirationCriterion = "CREATED_TIMESTAMP" | (string & {});
 export interface ExpirationSettings {
@@ -266,10 +267,10 @@ export interface ExpirationSettings {
 }
 export interface CreateAppInstanceUserRequest {
   AppInstanceArn: string;
-  AppInstanceUserId: string | redacted.Redacted<string>;
-  Name: string | redacted.Redacted<string>;
-  Metadata?: string | redacted.Redacted<string> | undefined;
-  ClientRequestToken: string;
+  AppInstanceUserId: redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
+  Metadata?: redacted.Redacted<string> | undefined;
+  ClientRequestToken?: string | undefined;
   Tags?: Tag[] | undefined;
   ExpirationSettings?: ExpirationSettings | undefined;
 }
@@ -304,10 +305,10 @@ export interface DescribeAppInstanceRequest {
 }
 export interface AppInstance {
   AppInstanceArn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
 }
 export interface DescribeAppInstanceResponse {
   AppInstance?: AppInstance | undefined;
@@ -329,11 +330,11 @@ export interface DescribeAppInstanceBotRequest {
 }
 export interface AppInstanceBot {
   AppInstanceBotArn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Configuration?: Configuration | undefined;
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
 }
 export interface DescribeAppInstanceBotResponse {
   AppInstanceBot?: AppInstanceBot | undefined;
@@ -343,8 +344,8 @@ export interface DescribeAppInstanceUserRequest {
 }
 export interface AppInstanceUser {
   AppInstanceUserArn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
   ExpirationSettings?: ExpirationSettings | undefined;
@@ -357,12 +358,12 @@ export interface DescribeAppInstanceUserEndpointRequest {
   AppInstanceUserArn: string;
   EndpointId: string;
 }
-export type SensitiveString1600 = string | redacted.Redacted<string>;
+export type SensitiveString1600 = redacted.Redacted<string>;
 export type AppInstanceUserEndpointType = "APNS" | "APNS_SANDBOX" | "GCM" | (string & {});
-export type NonEmptySensitiveString1600 = string | redacted.Redacted<string>;
+export type NonEmptySensitiveString1600 = redacted.Redacted<string>;
 export interface EndpointAttributes {
-  DeviceToken: string | redacted.Redacted<string>;
-  VoipDeviceToken?: string | redacted.Redacted<string> | undefined;
+  DeviceToken: redacted.Redacted<string>;
+  VoipDeviceToken?: redacted.Redacted<string> | undefined;
 }
 export type AllowMessages = "ALL" | "NONE" | (string & {});
 export type EndpointStatus = "ACTIVE" | "INACTIVE" | (string & {});
@@ -374,7 +375,7 @@ export interface EndpointState {
 export interface AppInstanceUserEndpoint {
   AppInstanceUserArn?: string | undefined;
   EndpointId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Type?: AppInstanceUserEndpointType | undefined;
   ResourceArn?: string | undefined;
   EndpointAttributes?: EndpointAttributes | undefined;
@@ -401,11 +402,11 @@ export interface GetAppInstanceRetentionSettingsResponse {
   InitiateDeletionTimestamp?: Date | undefined;
 }
 export type MaxResults = number;
-export type NextToken = string | redacted.Redacted<string>;
+export type NextToken = redacted.Redacted<string>;
 export interface ListAppInstanceAdminsRequest {
   AppInstanceArn: string;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface AppInstanceAdminSummary {
   Admin?: Identity | undefined;
@@ -414,48 +415,48 @@ export type AppInstanceAdminList = AppInstanceAdminSummary[];
 export interface ListAppInstanceAdminsResponse {
   AppInstanceArn?: string | undefined;
   AppInstanceAdmins?: AppInstanceAdminSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListAppInstanceBotsRequest {
   AppInstanceArn: string;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface AppInstanceBotSummary {
   AppInstanceBotArn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
 }
 export type AppInstanceBotList = AppInstanceBotSummary[];
 export interface ListAppInstanceBotsResponse {
   AppInstanceArn?: string | undefined;
   AppInstanceBots?: AppInstanceBotSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListAppInstancesRequest {
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface AppInstanceSummary {
   AppInstanceArn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
 }
 export type AppInstanceList = AppInstanceSummary[];
 export interface ListAppInstancesResponse {
   AppInstances?: AppInstanceSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
-export type SensitiveChimeArn = string | redacted.Redacted<string>;
+export type SensitiveChimeArn = redacted.Redacted<string>;
 export interface ListAppInstanceUserEndpointsRequest {
-  AppInstanceUserArn: string | redacted.Redacted<string>;
+  AppInstanceUserArn: redacted.Redacted<string>;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface AppInstanceUserEndpointSummary {
   AppInstanceUserArn?: string | undefined;
   EndpointId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Type?: AppInstanceUserEndpointType | undefined;
   AllowMessages?: AllowMessages | undefined;
   EndpointState?: EndpointState | undefined;
@@ -463,23 +464,23 @@ export interface AppInstanceUserEndpointSummary {
 export type AppInstanceUserEndpointSummaryList = AppInstanceUserEndpointSummary[];
 export interface ListAppInstanceUserEndpointsResponse {
   AppInstanceUserEndpoints?: AppInstanceUserEndpointSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListAppInstanceUsersRequest {
   AppInstanceArn: string;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface AppInstanceUserSummary {
   AppInstanceUserArn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
 }
 export type AppInstanceUserList = AppInstanceUserSummary[];
 export interface ListAppInstanceUsersResponse {
   AppInstanceArn?: string | undefined;
   AppInstanceUsers?: AppInstanceUserSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListTagsForResourceRequest {
   ResourceARN: string;
@@ -504,12 +505,12 @@ export interface PutAppInstanceUserExpirationSettingsResponse {
   ExpirationSettings?: ExpirationSettings | undefined;
 }
 export interface RegisterAppInstanceUserEndpointRequest {
-  AppInstanceUserArn: string | redacted.Redacted<string>;
-  Name?: string | redacted.Redacted<string> | undefined;
+  AppInstanceUserArn: redacted.Redacted<string>;
+  Name?: redacted.Redacted<string> | undefined;
   Type: AppInstanceUserEndpointType;
   ResourceArn: string;
   EndpointAttributes: EndpointAttributes;
-  ClientRequestToken: string;
+  ClientRequestToken?: string | undefined;
   AllowMessages?: AllowMessages | undefined;
 }
 export interface RegisterAppInstanceUserEndpointResponse {
@@ -521,24 +522,24 @@ export interface TagResourceRequest {
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceARN: string;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateAppInstanceRequest {
   AppInstanceArn: string;
-  Name: string | redacted.Redacted<string>;
-  Metadata: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
+  Metadata: redacted.Redacted<string>;
 }
 export interface UpdateAppInstanceResponse {
   AppInstanceArn?: string | undefined;
 }
 export interface UpdateAppInstanceBotRequest {
   AppInstanceBotArn: string;
-  Name: string | redacted.Redacted<string>;
-  Metadata: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
+  Metadata: redacted.Redacted<string>;
   Configuration?: Configuration | undefined;
 }
 export interface UpdateAppInstanceBotResponse {
@@ -546,8 +547,8 @@ export interface UpdateAppInstanceBotResponse {
 }
 export interface UpdateAppInstanceUserRequest {
   AppInstanceUserArn: string;
-  Name: string | redacted.Redacted<string>;
-  Metadata: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
+  Metadata: redacted.Redacted<string>;
 }
 export interface UpdateAppInstanceUserResponse {
   AppInstanceUserArn?: string | undefined;
@@ -555,7 +556,7 @@ export interface UpdateAppInstanceUserResponse {
 export interface UpdateAppInstanceUserEndpointRequest {
   AppInstanceUserArn: string;
   EndpointId: string;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   AllowMessages?: AllowMessages | undefined;
 }
 export interface UpdateAppInstanceUserEndpointResponse {
@@ -614,6 +615,7 @@ export const createAppInstance: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAppInstance",
@@ -662,6 +664,7 @@ export const createAppInstanceAdmin: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAppInstanceAdmin",
@@ -701,6 +704,7 @@ export const createAppInstanceBot: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAppInstanceBot",
@@ -740,6 +744,7 @@ export const createAppInstanceUser: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAppInstanceUser",
@@ -776,6 +781,7 @@ export const deleteAppInstance: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAppInstance",
@@ -816,6 +822,7 @@ export const deleteAppInstanceAdmin: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAppInstanceAdmin",
@@ -854,6 +861,7 @@ export const deleteAppInstanceBot: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAppInstanceBot",
@@ -892,6 +900,7 @@ export const deleteAppInstanceUser: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAppInstanceUser",
@@ -926,6 +935,7 @@ export const deregisterAppInstanceUserEndpoint: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterAppInstanceUserEndpoint",
@@ -960,6 +970,7 @@ export const describeAppInstance: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAppInstance",
@@ -994,6 +1005,7 @@ export const describeAppInstanceAdmin: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAppInstanceAdmin",
@@ -1030,6 +1042,7 @@ export const describeAppInstanceBot: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAppInstanceBot",
@@ -1064,6 +1077,7 @@ export const describeAppInstanceUser: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAppInstanceUser",
@@ -1098,6 +1112,7 @@ export const describeAppInstanceUserEndpoint: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAppInstanceUserEndpoint",
@@ -1132,6 +1147,7 @@ export const getAppInstanceRetentionSettings: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAppInstanceRetentionSettings",
@@ -1169,6 +1185,7 @@ export const listAppInstanceAdmins: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAppInstanceAdmins",
@@ -1211,6 +1228,7 @@ export const listAppInstanceBots: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAppInstanceBots",
@@ -1252,6 +1270,7 @@ export const listAppInstances: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAppInstances",
@@ -1292,6 +1311,7 @@ export const listAppInstanceUserEndpoints: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAppInstanceUserEndpoints",
@@ -1333,6 +1353,7 @@ export const listAppInstanceUsers: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAppInstanceUsers",
@@ -1372,6 +1393,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1407,6 +1429,7 @@ export const putAppInstanceRetentionSettings: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAppInstanceRetentionSettings",
@@ -1449,6 +1472,7 @@ export const putAppInstanceUserExpirationSettings: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAppInstanceUserExpirationSettings",
@@ -1487,6 +1511,7 @@ export const registerAppInstanceUserEndpoint: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterAppInstanceUserEndpoint",
@@ -1523,6 +1548,7 @@ export const tagResource: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1557,6 +1583,7 @@ export const untagResource: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1593,6 +1620,7 @@ export const updateAppInstance: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAppInstance",
@@ -1631,6 +1659,7 @@ export const updateAppInstanceBot: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAppInstanceBot",
@@ -1670,6 +1699,7 @@ export const updateAppInstanceUser: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAppInstanceUser",
@@ -1706,6 +1736,7 @@ export const updateAppInstanceUserEndpoint: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAppInstanceUserEndpoint",
@@ -1757,7 +1788,7 @@ function __c2(j: number): any {
           AppInstanceArn: S.String,
           Name: S.optional(SensitiveString),
           Metadata: S.optional(SensitiveString),
-          ClientRequestToken: S.String.pipe(T.IdempotencyToken()),
+          ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(161, __c40, 1)),
           Configuration: __S(14, __c3, 2),
         }).pipe(
@@ -1812,7 +1843,7 @@ function __c5(j: number): any {
           AppInstanceUserId: SensitiveString,
           Name: SensitiveString,
           Metadata: S.optional(SensitiveString),
-          ClientRequestToken: S.String.pipe(T.IdempotencyToken()),
+          ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(161, __c40, 1)),
           ExpirationSettings: S.optional(__S(24, __c6, 0)),
         }).pipe(
@@ -2422,7 +2453,7 @@ function __c31(j: number): any {
           Type: S.String,
           ResourceArn: S.String,
           EndpointAttributes: __S(80, __c20, 0),
-          ClientRequestToken: S.String.pipe(T.IdempotencyToken()),
+          ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           AllowMessages: S.optional(S.String),
         }).pipe(
           T.all(
@@ -2577,7 +2608,7 @@ function __c39(j: number): any {
         S.Struct({
           Name: SensitiveString,
           Metadata: S.optional(SensitiveString),
-          ClientRequestToken: S.String.pipe(T.IdempotencyToken()),
+          ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(161, __c40, 1)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/app-instances" }), svc, auth, proto, ver, rules),

@@ -8,6 +8,7 @@ import type * as stream from "effect/Stream";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -746,10 +747,10 @@ export interface UpdateFHIRDatastoreRequest {
 export interface UpdateFHIRDatastoreResponse {
   DatastoreProperties: DatastoreProperties;
 }
-export type AgentMessageString = string | redacted.Redacted<string>;
+export type AgentMessageString = redacted.Redacted<string>;
 export type AgentInputMessageType = "normal" | "confirmation_response" | (string & {});
 export interface AgentInputMessage {
-  Body: string | redacted.Redacted<string>;
+  Body: redacted.Redacted<string>;
   Type: AgentInputMessageType;
 }
 export type ConversationIdString = string;
@@ -759,10 +760,10 @@ export interface UpdateProfileWithAgentRequest {
   ConversationId?: string | undefined;
 }
 export interface TextMessageEvent {
-  Message: string | redacted.Redacted<string>;
+  Message: redacted.Redacted<string>;
 }
 export interface ProgressEvent {
-  Message: string | redacted.Redacted<string>;
+  Message: redacted.Redacted<string>;
 }
 export interface HeartbeatEvent {}
 export type AgentErrorType =
@@ -774,13 +775,13 @@ export type AgentErrorType =
   | (string & {});
 export interface ErrorEvent {
   Error: AgentErrorType;
-  Message: string | redacted.Redacted<string>;
+  Message: redacted.Redacted<string>;
 }
-export type DataTransformationChatOptionString = string | redacted.Redacted<string>;
-export type DataTransformationChatOptionsList = (string | redacted.Redacted<string>)[];
+export type DataTransformationChatOptionString = redacted.Redacted<string>;
+export type DataTransformationChatOptionsList = redacted.Redacted<string>[];
 export interface EndOfOutputEvent {
-  FinalResponseMessage: string | redacted.Redacted<string>;
-  Options?: (string | redacted.Redacted<string>)[] | undefined;
+  FinalResponseMessage: redacted.Redacted<string>;
+  Options?: redacted.Redacted<string>[] | undefined;
   ConversationId?: string | undefined;
 }
 export type AgentOutputMessageStream =
@@ -851,6 +852,7 @@ export const createDataTransformationProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDataTransformationProfile",
@@ -885,6 +887,7 @@ export const createFHIRDatastore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFHIRDatastore",
@@ -917,6 +920,7 @@ export const deleteDataTransformationProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDataTransformationProfile",
@@ -955,6 +959,7 @@ export const deleteFHIRDatastore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFHIRDatastore",
@@ -987,6 +992,7 @@ export const describeDataTransformationJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeDataTransformationJob",
@@ -1021,6 +1027,7 @@ export const describeFHIRDatastore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFHIRDatastore",
@@ -1051,6 +1058,7 @@ export const describeFHIRExportJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFHIRExportJob",
@@ -1081,6 +1089,7 @@ export const describeFHIRImportJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFHIRImportJob",
@@ -1113,6 +1122,7 @@ export const getDataTransformationProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDataTransformationProfile",
@@ -1148,6 +1158,7 @@ export const listDataTransformationJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDataTransformationJobs",
@@ -1189,6 +1200,7 @@ export const listDataTransformationProfiles: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDataTransformationProfiles",
@@ -1232,6 +1244,7 @@ export const listDataTransformationProfileVersions: API.PaginatedOperationMethod
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDataTransformationProfileVersions",
@@ -1267,6 +1280,7 @@ export const listFHIRDatastores: API.PaginatedOperationMethod<
   input: __S(145, __c18, 1) as any as S.Schema<ListFHIRDatastoresRequest>,
   output: __S(147, __c18, 3) as any as S.Schema<ListFHIRDatastoresResponse>,
   errors: [InternalServerException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFHIRDatastores",
@@ -1305,6 +1319,7 @@ export const listFHIRExportJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFHIRExportJobs",
@@ -1343,6 +1358,7 @@ export const listFHIRImportJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFHIRImportJobs",
@@ -1371,6 +1387,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(168, __c21, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(169, __c21, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1405,6 +1422,7 @@ export const publishDataTransformationProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PublishDataTransformationProfile",
@@ -1425,7 +1443,7 @@ export type RestoreFHIRDatastoreError =
   | ValidationException
   | CommonErrors;
 /**
- * Restore a backup-enabled data store to a point in time. Creates a new data store from the backup.
+ * Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts.
  */
 export const restoreFHIRDatastore: API.OperationMethod<
   RestoreFHIRDatastoreRequest & RegionInput,
@@ -1443,6 +1461,7 @@ export const restoreFHIRDatastore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RestoreFHIRDatastore",
@@ -1475,6 +1494,7 @@ export const startDataTransformationJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartDataTransformationJob",
@@ -1513,6 +1533,7 @@ export const startFHIRExportJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartFHIRExportJob",
@@ -1547,6 +1568,7 @@ export const startFHIRImportJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartFHIRImportJob",
@@ -1567,6 +1589,7 @@ export const tagResource: API.OperationMethod<
   input: __S(224, __c28, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(232, __c29, 0) as any as S.Schema<TagResourceResponse>,
   errors: [ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1587,6 +1610,7 @@ export const untagResource: API.OperationMethod<
   input: __S(240, __c30, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(232, __c29, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1619,6 +1643,7 @@ export const updateDataTransformationProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDataTransformationProfile",
@@ -1657,6 +1682,7 @@ export const updateFHIRDatastore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFHIRDatastore",
@@ -1689,6 +1715,7 @@ export const updateProfileWithAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateProfileWithAgent",

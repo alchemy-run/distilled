@@ -1,0 +1,17 @@
+{
+  "description": "Align intel#IndicatorFeedsSnapshotsUpdate with distilled cloudflare/intel putIndicatorFeedSnapshot",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.intel#UpdateIndicatorFeedSnapshot/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.intel#IndicatorFeedNotFound"
+        },
+        {
+          "target": "com.cloudflare.intel#Forbidden"
+        }
+      ]
+    }
+  ]
+}

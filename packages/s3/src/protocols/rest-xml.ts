@@ -4,12 +4,14 @@
  * https://smithy.io/2.0/aws/protocols/aws-restxml-protocol.html
  */
 
-import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { fromBase64, toBase64 } from "@distilled.cloud/core/base64";
 import * as Effect from "effect/Effect";
 import type * as S from "effect/Schema";
 import type * as AST from "effect/SchemaAST";
 import type { Operation } from "../client/operation.ts";
 import {
+  ErrorDocument,
+  serializeError,
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
@@ -56,12 +58,11 @@ import {
   isStringAST,
   unwrapUnion,
 } from "../util/ast.ts";
-import { fromBase64, toBase64 } from "../util/base64.ts";
 import { errorBody, inputEncoderSync } from "../util/codec.ts";
 import { sanitizeErrorCode } from "../util/error.ts";
 import { headerReader, notBase64 } from "../util/headers.ts";
 import { extractStaticQueryParams } from "../util/query-params.ts";
-import { applyHttpTrait, bindInputToRequest } from "../util/serialize-input.ts";
+import { applyHttpTrait, bindInputToRequest, checkLabels } from "../util/serialize-input.ts";
 import {
   convertStreamingInput,
   readableToEffectStream,
@@ -74,7 +75,7 @@ import {
   elementText,
   escapeXml,
   parseXml,
-  parseXmlSync,
+  parseXmlOrThrow,
   readXml,
   readXmlMap,
   unwrapArrayValue,
@@ -145,6 +146,8 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
   const prefixHeaderProps: PrefixHeaderProp[] = [];
   let outputPayloadProp: PayloadProp | undefined;
   let responseCodePropName: string | undefined;
+  // Whether a member is read from the body's root element.
+  let hasBodyMembers = false;
 
   for (const prop of outputProps) {
     const name = String(prop.name);
@@ -180,59 +183,78 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         // (e.g., when using Schema.pipe to add HttpPayload annotation)
         xmlName: getXmlNameFromAST(prop.type) ?? getIdentifier(prop.type) ?? name,
       };
+    } else {
+      hasBodyMembers = true;
     }
   }
 
-  const serialize = (input: unknown): Request | InvalidInput => {
-    // Encode the input via schema - handles all transformations
-    const encoded = encodeInput(input);
+  const serialize = (input: unknown) =>
+    Effect.flatMap(
+      Effect.try({
+        // Encode the input via schema - handles all transformations
+        try: () => encodeInput(input) as Record<string, unknown>,
+        catch: serializeError,
+      }),
+      (encoded) => {
+        const built = Effect.try({
+          try: (): Request => {
+            const request: Request = {
+              method: "POST",
+              path: "/",
+              query: {},
+              headers: {},
+            };
 
-    const request: Request = {
-      method: "POST",
-      path: "/",
-      query: {},
-      headers: {},
-    };
+            applyHttpTrait(inputAst, request);
+            const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bindInputToRequest(
+              inputAst,
+              encoded,
+              request,
+            );
+            extractStaticQueryParams(request);
 
-    applyHttpTrait(inputAst, request);
-    const bound = bindInputToRequest(inputAst, encoded as Record<string, unknown>, request);
-    if (bound instanceof InvalidInput) return bound;
-    const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bound;
-    extractStaticQueryParams(request);
+            // Serialize body
+            if (payloadValue !== undefined && payloadAst !== undefined) {
+              if (payloadIsStreaming) {
+                request.body = convertStreamingInput(payloadValue as StreamingInputBody);
+                // A blob payload's @mediaType is its Content-Type, unless a header member set one.
+                if (
+                  payloadMediaType !== undefined &&
+                  request.headers["Content-Type"] === undefined
+                ) {
+                  request.headers["Content-Type"] = payloadMediaType;
+                }
+              } else if (payloadIsBlob) {
+                // The encoder made the bytes base64; the body is the bytes.
+                request.body = fromBase64(payloadValue as string);
+                if (request.headers["Content-Type"] === undefined) {
+                  request.headers["Content-Type"] = payloadMediaType ?? "application/octet-stream";
+                }
+              } else if (typeof payloadValue === "string") {
+                request.body = payloadValue;
+              } else {
+                request.headers["Content-Type"] = "application/xml";
+                request.body = serializeValue(
+                  payloadAst,
+                  payloadValue,
+                  payloadXmlName,
+                  payloadXmlNamespace,
+                );
+              }
+            } else if (hasBodyMembers) {
+              request.headers["Content-Type"] = "application/xml";
+              const tagName = getXmlNameFromAST(inputAst) ?? getIdentifier(inputAst);
+              request.body = serializeObject(inputAst, bodyMembers, tagName, inputXmlNamespace);
+            }
 
-    // Serialize body
-    if (payloadValue !== undefined && payloadAst !== undefined) {
-      if (payloadIsStreaming) {
-        request.body = convertStreamingInput(payloadValue as StreamingInputBody);
-        // A blob payload's @mediaType is its Content-Type, unless a header member set one.
-        if (payloadMediaType !== undefined && request.headers["Content-Type"] === undefined) {
-          request.headers["Content-Type"] = payloadMediaType;
-        }
-      } else if (payloadIsBlob) {
-        // The encoder made the bytes base64; the body is the bytes.
-        request.body = fromBase64(payloadValue as string);
-        if (request.headers["Content-Type"] === undefined) {
-          request.headers["Content-Type"] = payloadMediaType ?? "application/octet-stream";
-        }
-      } else if (typeof payloadValue === "string") {
-        request.body = payloadValue;
-      } else {
-        request.headers["Content-Type"] = "application/xml";
-        request.body = serializeValue(
-          payloadAst,
-          payloadValue,
-          payloadXmlName,
-          payloadXmlNamespace,
-        );
-      }
-    } else if (hasBodyMembers) {
-      request.headers["Content-Type"] = "application/xml";
-      const tagName = getXmlNameFromAST(inputAst) ?? getIdentifier(inputAst);
-      request.body = serializeObject(inputAst, bodyMembers, tagName, inputXmlNamespace);
-    }
-
-    return request;
-  };
+            return request;
+          },
+          catch: serializeError,
+        });
+        const checked = checkLabels(inputAst, encoded);
+        return checked === undefined ? built : Effect.andThen(checked, built);
+      },
+    );
 
   /**
    * The members bound to the status code and headers, or {@link Unreadable}
@@ -299,7 +321,8 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
           const text = new TextDecoder().decode(payload);
           if (!text) return {};
           try {
-            return parseXmlSync(text);
+            // oxlint-disable-next-line distilled/or-throw -- a plain try: Effect.try would add an Effect step to every event of a stream
+            return parseXmlOrThrow(text);
           } catch {
             // Not XML: the event carries the text as is.
             return { payload: text };
@@ -348,6 +371,11 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         // Check if this is an HTML error response (e.g., S3 503 Slow Down)
         // Format: <html>...<li>Code: SlowDown</li><li>Message: ...</li>...</html>
         if (bodyText.trimStart().toLowerCase().startsWith("<html")) {
+          if (bodyText.length > MAX_HTML_ERROR_LENGTH) {
+            return yield* new ParseError({
+              message: `HTML error response of ${bodyText.length} characters is over the ${MAX_HTML_ERROR_LENGTH}-character limit: ${errorBody(operation, bodyText)}`,
+            });
+          }
           const htmlError = parseHtmlError(bodyText);
           if (htmlError) {
             return htmlError;
@@ -427,6 +455,7 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         const parsed = readXml(bodyText);
         // Lenient mode returns the body as read.
         if (parsed instanceof Unreadable) return parsed;
+        if (isErrorDocument(parsed, outputPayloadProp.xmlName)) return new ErrorDocument(bodyText);
         // The payload is the document's root element, whatever its name.
         const root = outputPayloadProp.xmlName ? parsed[outputPayloadProp.xmlName] : undefined;
         result[outputPayloadProp.name] = deserializeValue(
@@ -441,7 +470,18 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
       const parsed = readXml(bodyText);
       // Lenient mode returns the body as read.
       if (parsed instanceof Unreadable) return parsed;
+      if (isErrorDocument(parsed, outputXmlName)) return new ErrorDocument(bodyText);
       const rawContent = outputXmlName ? parsed[outputXmlName] : parsed;
+      if (rawContent === undefined && hasBodyMembers) {
+        // Another document, such as a proxy's HTML page: none of its members
+        // are this output's. The message names no content, which can be secret.
+        return new Unreadable(
+          new ParseError({
+            message: `Expected the response's root element <${outputXmlName}>, got <${Object.keys(parsed)[0] ?? ""}>`,
+          }),
+          bodyText,
+        );
+      }
 
       if (isUnwrappedOutput && unwrappedPropName) {
         const textContent = extractTextContent(rawContent);
@@ -456,6 +496,13 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
     return result;
   }
 };
+
+/**
+ * Whether a 2xx document is S3's `<Error>` body, for an output whose own
+ * root element has another name.
+ */
+const isErrorDocument = (parsed: Record<string, unknown>, root: string | undefined): boolean =>
+  root !== "Error" && Object.hasOwn(parsed, "Error");
 
 // =============================================================================
 // XML Serialization
@@ -486,6 +533,85 @@ const memberNs = (prop: AST.PropertySignature): string =>
 const memberXmlName = (prop: AST.PropertySignature): string =>
   getMemberAnnotation<string>(prop, xmlNameSymbol) ?? String(prop.name);
 
+/** How a structure member serializes, read from the schema once per structure. */
+interface MemberWritePlan {
+  readonly key: string;
+  readonly type: AST.AST;
+  readonly xmlName: string;
+  readonly attribute: boolean;
+  readonly ns: string;
+  readonly map: boolean;
+  readonly flattened: boolean;
+  readonly elementAST: AST.AST | undefined;
+}
+
+const structPlans = /*@__PURE__*/ new WeakMap<AST.AST, ReadonlyArray<MemberWritePlan>>();
+const structPlanOf = (ast: AST.AST): ReadonlyArray<MemberWritePlan> => {
+  let plan = structPlans.get(ast);
+  if (plan === undefined) {
+    plan = getEncodedPropertySignatures(ast).map((prop) => ({
+      key: String(prop.name),
+      type: prop.type,
+      xmlName: memberXmlName(prop),
+      attribute: hasXmlAttribute(prop),
+      ns: memberNs(prop),
+      map: isMapAST(prop.type),
+      flattened: hasXmlFlattened(prop),
+      elementAST: getArrayElementAST(prop.type),
+    }));
+    structPlans.set(ast, plan);
+  }
+  return plan;
+};
+
+/** How a list's items serialize, read from the schema once per list. */
+interface ListWritePlan {
+  readonly elementAST: AST.AST | undefined;
+  readonly itemTag: string;
+  readonly itemNs: string;
+}
+
+const listPlans = /*@__PURE__*/ new WeakMap<AST.AST, ListWritePlan>();
+const listPlanOf = (ast: AST.AST): ListWritePlan => {
+  let plan = listPlans.get(ast);
+  if (plan === undefined) {
+    const elementAST = getArrayElementAST(ast);
+    plan = {
+      elementAST,
+      itemTag: (elementAST && getXmlNameFromAST(elementAST)) ?? "member",
+      itemNs: elementAST ? ownNs(elementAST) : "",
+    };
+    listPlans.set(ast, plan);
+  }
+  return plan;
+};
+
+/** How a map's entries serialize, read from the schema once per map. */
+interface MapWritePlan {
+  readonly kv: { keyAST: AST.AST; valueAST: AST.AST } | undefined;
+  readonly keyTag: string;
+  readonly valueTag: string;
+  readonly keyNs: string;
+  readonly valueNs: string;
+}
+
+const mapPlans = /*@__PURE__*/ new WeakMap<AST.AST, MapWritePlan>();
+const mapPlanOf = (ast: AST.AST): MapWritePlan => {
+  let plan = mapPlans.get(ast);
+  if (plan === undefined) {
+    const kv = getMapKeyValueAST(ast);
+    plan = {
+      kv,
+      keyTag: (kv && getXmlNameFromAST(kv.keyAST)) ?? "key",
+      valueTag: (kv && getXmlNameFromAST(kv.valueAST)) ?? "value",
+      keyNs: kv ? ownNs(kv.keyAST) : "",
+      valueNs: kv ? ownNs(kv.valueAST) : "",
+    };
+    mapPlans.set(ast, plan);
+  }
+  return plan;
+};
+
 const element = (tag: string, content: string, ns = ""): string =>
   `<${tag}${ns}>${content}</${tag}>`;
 
@@ -512,9 +638,7 @@ function serializeValue(ast: AST.AST, value: unknown, tagName?: string, ns = "")
   // Lists: <List><member>a</member><member>b</member></List>, the member
   // renamed by its `@xmlName`
   if (tagName && Array.isArray(value)) {
-    const elementAST = getArrayElementAST(ast);
-    const itemTag = (elementAST && getXmlNameFromAST(elementAST)) ?? "member";
-    const itemNs = elementAST ? ownNs(elementAST) : "";
+    const { elementAST, itemTag, itemNs } = listPlanOf(ast);
     const items = value.map((item) => serializeValue(elementAST ?? ast, item, itemTag, itemNs));
     return element(tagName, items.join(""), ns);
   }
@@ -542,46 +666,36 @@ function serializeObject(
   tagName?: string,
   ns = "",
 ): string {
-  const props = getEncodedPropertySignatures(ast);
   const attrs: string[] = [];
   const elems: string[] = [];
 
-  for (const prop of props) {
-    const key = String(prop.name);
-    const v = value[key];
+  for (const m of structPlanOf(ast)) {
+    const v = value[m.key];
     if (v === undefined) continue;
 
-    const xmlName = memberXmlName(prop);
-    if (hasXmlAttribute(prop)) {
+    const xmlName = m.xmlName;
+    if (m.attribute) {
       attrs.push(`${xmlName}="${escapeXml(String(v))}"`);
       continue;
     }
 
-    const propNs = memberNs(prop);
-    if (isMapAST(prop.type)) {
-      elems.push(
-        serializeMap(
-          prop.type,
-          v as Record<string, unknown>,
-          xmlName,
-          hasXmlFlattened(prop),
-          propNs,
-        ),
-      );
+    const propNs = m.ns;
+    if (m.map) {
+      elems.push(serializeMap(m.type, v as Record<string, unknown>, xmlName, m.flattened, propNs));
       continue;
     }
     if (!Array.isArray(v)) {
-      elems.push(serializeValue(prop.type, v, xmlName, propNs));
+      elems.push(serializeValue(m.type, v, xmlName, propNs));
       continue;
     }
 
-    if (hasXmlFlattened(prop)) {
-      const elementAST = getArrayElementAST(prop.type);
+    if (m.flattened) {
+      const elementAST = m.elementAST;
       elems.push(
-        v.map((item) => serializeValue(elementAST ?? prop.type, item, xmlName, propNs)).join(""),
+        v.map((item) => serializeValue(elementAST ?? m.type, item, xmlName, propNs)).join(""),
       );
     } else {
-      elems.push(serializeValue(prop.type, v, xmlName, propNs));
+      elems.push(serializeValue(m.type, v, xmlName, propNs));
     }
   }
 
@@ -604,11 +718,7 @@ function serializeMap(
   flattened: boolean,
   ns = "",
 ): string {
-  const kv = getMapKeyValueAST(ast);
-  const keyTag = (kv && getXmlNameFromAST(kv.keyAST)) ?? "key";
-  const valueTag = (kv && getXmlNameFromAST(kv.valueAST)) ?? "value";
-  const keyNs = kv ? ownNs(kv.keyAST) : "";
-  const valueNs = kv ? ownNs(kv.valueAST) : "";
+  const { kv, keyTag, valueTag, keyNs, valueNs } = mapPlanOf(ast);
   const entries: string[] = [];
   for (const [k, v] of Object.entries(value)) {
     if (v === undefined) continue;
@@ -844,6 +954,9 @@ function deserializeObject(ast: AST.AST, value: Record<string, unknown>): Record
   return result;
 }
 
+/** S3's HTML error pages are under 1 KiB; a longer HTML body is not one of them. */
+const MAX_HTML_ERROR_LENGTH = 64 * 1024;
+
 /**
  * Parse HTML error responses (e.g., S3 503 Slow Down rate limiting).
  * Format: <html>...<li>Code: SlowDown</li><li>Message: ...</li>...</html>
@@ -851,8 +964,9 @@ function deserializeObject(ast: AST.AST, value: Record<string, unknown>): Record
 function parseHtmlError(
   html: string,
 ): { errorCode: string; data: Record<string, unknown> } | undefined {
-  // Extract <li>Key: Value</li> pairs
-  const liPattern = /<li>([^:]+):\s*([^<]*)<\/li>/gi;
+  // Extract <li>Key: Value</li> pairs. Neither group crosses a `<`, so each
+  // attempt stops at the next tag and the scan stays linear.
+  const liPattern = /<li>([^:<]+):([^<]*)<\/li>/gi;
   const data: Record<string, string> = {};
   let errorCode: string | undefined;
 

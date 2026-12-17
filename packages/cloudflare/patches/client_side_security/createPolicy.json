@@ -1,0 +1,17 @@
+{
+  "description": "Align page_shield#PoliciesCreate with distilled cloudflare/page-shield createPolicy",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#CreatePolicy/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.client_side_security#PolicyQuotaExceeded"
+        },
+        {
+          "target": "com.cloudflare.client_side_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

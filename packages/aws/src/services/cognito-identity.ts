@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials as Creds } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -252,20 +253,20 @@ export interface IdentityDescription {
 export interface DescribeIdentityPoolInput {
   IdentityPoolId: string;
 }
-export type IdentityProviderToken = string | redacted.Redacted<string>;
-export type LoginsMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type IdentityProviderToken = redacted.Redacted<string>;
+export type LoginsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface GetCredentialsForIdentityInput {
   IdentityId: string;
-  Logins?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Logins?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   CustomRoleArn?: string | undefined;
 }
 export type AccessKeyString = string;
-export type SecretKeyString = string | redacted.Redacted<string>;
+export type SecretKeyString = redacted.Redacted<string>;
 export type SessionTokenString = string;
 export interface Credentials {
   AccessKeyId?: string | undefined;
-  SecretKey?: string | redacted.Redacted<string> | undefined;
-  SessionToken?: string | redacted.Redacted<string> | undefined;
+  SecretKey?: redacted.Redacted<string> | undefined;
+  SessionToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export interface GetCredentialsForIdentityResponse {
@@ -276,7 +277,7 @@ export type AccountId = string;
 export interface GetIdInput {
   AccountId?: string | undefined;
   IdentityPoolId: string;
-  Logins?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Logins?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetIdResponse {
   IdentityId?: string | undefined;
@@ -319,12 +320,12 @@ export interface GetIdentityPoolRolesResponse {
 }
 export interface GetOpenIdTokenInput {
   IdentityId: string;
-  Logins?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Logins?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
-export type OIDCToken = string | redacted.Redacted<string>;
+export type OIDCToken = redacted.Redacted<string>;
 export interface GetOpenIdTokenResponse {
   IdentityId?: string | undefined;
-  Token?: string | redacted.Redacted<string> | undefined;
+  Token?: redacted.Redacted<string> | undefined;
 }
 export type PrincipalTagID = string;
 export type PrincipalTagValue = string;
@@ -333,13 +334,13 @@ export type TokenDuration = number;
 export interface GetOpenIdTokenForDeveloperIdentityInput {
   IdentityPoolId: string;
   IdentityId?: string | undefined;
-  Logins: { [key: string]: string | redacted.Redacted<string> | undefined };
+  Logins: { [key: string]: redacted.Redacted<string> | undefined };
   PrincipalTags?: { [key: string]: string | undefined } | undefined;
   TokenDuration?: number | undefined;
 }
 export interface GetOpenIdTokenForDeveloperIdentityResponse {
   IdentityId?: string | undefined;
-  Token?: string | redacted.Redacted<string> | undefined;
+  Token?: redacted.Redacted<string> | undefined;
 }
 export interface GetPrincipalTagAttributeMapInput {
   IdentityPoolId: string;
@@ -441,7 +442,7 @@ export interface UnlinkDeveloperIdentityInput {
 export interface UnlinkDeveloperIdentityResponse {}
 export interface UnlinkIdentityInput {
   IdentityId: string;
-  Logins: { [key: string]: string | redacted.Redacted<string> | undefined };
+  Logins: { [key: string]: redacted.Redacted<string> | undefined };
   LoginsToRemove: string[];
 }
 export interface UnlinkIdentityResponse {}
@@ -497,6 +498,7 @@ export const createIdentityPool: API.OperationMethod<
     ResourceConflictException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateIdentityPool",
@@ -525,6 +527,7 @@ export const deleteIdentities: API.OperationMethod<
   input: __S(32, __c4, 0) as any as S.Schema<DeleteIdentitiesInput>,
   output: __S(35, __c4, 3) as any as S.Schema<DeleteIdentitiesResponse>,
   errors: [InternalErrorException, InvalidParameterException, TooManyRequestsException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIdentities",
@@ -561,6 +564,7 @@ export const deleteIdentityPool: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIdentityPool",
@@ -597,6 +601,7 @@ export const describeIdentity: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeIdentity",
@@ -633,6 +638,7 @@ export const describeIdentityPool: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeIdentityPool",
@@ -675,6 +681,7 @@ export const getCredentialsForIdentity: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCredentialsForIdentity",
@@ -716,6 +723,7 @@ export const getId: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetId",
@@ -753,6 +761,7 @@ export const getIdentityPoolRoles: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIdentityPoolRoles",
@@ -795,6 +804,7 @@ export const getOpenIdToken: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetOpenIdToken",
@@ -846,6 +856,7 @@ export const getOpenIdTokenForDeveloperIdentity: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetOpenIdTokenForDeveloperIdentity",
@@ -879,6 +890,7 @@ export const getPrincipalTagAttributeMap: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPrincipalTagAttributeMap",
@@ -914,6 +926,7 @@ export const listIdentities: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIdentities",
@@ -950,6 +963,7 @@ export const listIdentityPools: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIdentityPools",
@@ -993,6 +1007,7 @@ export const listTagsForResource: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1045,6 +1060,7 @@ export const lookupDeveloperIdentity: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "LookupDeveloperIdentity",
@@ -1094,6 +1110,7 @@ export const mergeDeveloperIdentities: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "MergeDeveloperIdentities",
@@ -1133,6 +1150,7 @@ export const setIdentityPoolRoles: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SetIdentityPoolRoles",
@@ -1166,6 +1184,7 @@ export const setPrincipalTagAttributeMap: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SetPrincipalTagAttributeMap",
@@ -1215,6 +1234,7 @@ export const tagResource: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1255,6 +1275,7 @@ export const unlinkDeveloperIdentity: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UnlinkDeveloperIdentity",
@@ -1295,6 +1316,7 @@ export const unlinkIdentity: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UnlinkIdentity",
@@ -1328,6 +1350,7 @@ export const untagResource: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1371,6 +1394,7 @@ export const updateIdentityPool: API.OperationMethod<
     ResourceNotFoundException,
     TooManyRequestsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateIdentityPool",
@@ -1517,7 +1541,9 @@ function __c10(j: number): any {
           IdentityId: S.String,
           Logins: S.optional(__S(88, __c11, 0)),
           CustomRoleArn: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "GetCredentialsForIdentityInput" });
     case 1:
       return S.suspend(() =>
@@ -1551,7 +1577,9 @@ function __c12(j: number): any {
           AccountId: S.optional(S.String),
           IdentityPoolId: S.String,
           Logins: S.optional(__S(88, __c11, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "GetIdInput" });
   }
 }
@@ -1610,7 +1638,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ IdentityId: S.String, Logins: S.optional(__S(88, __c11, 0)) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "GetOpenIdTokenInput" });
   }
@@ -1811,7 +1839,9 @@ function __c30(j: number): any {
           IdentityId: S.String,
           Logins: __S(88, __c11, 0),
           LoginsToRemove: __S(8, __c1, 0),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "UnlinkIdentityInput" });
   }
 }

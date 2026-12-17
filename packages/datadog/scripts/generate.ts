@@ -1,17 +1,19 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * Datadog Effect SDK.
  *
  * Input:  .generated-specs/{v1,v2}.json  (written by scripts/convert.ts)
- * Output: src/services/{v1,v2}.ts  +  src/services/index.ts
+ * Output: src/services/{v1,v2}.ts  +  src/services/index.ts, and the
+ *         operations convert marks unstable in src/unstable-services/v2.ts
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Datadog's provider spec.
  * Datadog keeps the wire's snake_case member names on the TS surface, so no
  * member renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -36,15 +38,11 @@ const datadogSpec: SdkSpec = {
   ],
 
   // Sensitive strings (API keys, tokens): the schema member carries
-  // T.SensitiveValue; the REST protocol delivers Redacted values and
-  // accepts string | Redacted on input.
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -64,7 +62,7 @@ const datadogSpec: SdkSpec = {
   operationDecl: {
     contextType: "DatadogOpContext",
     commonErrorType: "DatadogOpError",
-    commonErrorClasses: ["UnknownDatadogError"],
+    serviceErrors: "DatadogServiceErrors",
     protocol: "DatadogProtocol",
     retry: "Retry.Retry",
   },
@@ -88,5 +86,6 @@ runGeneratorCli({
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: () => datadogSpec,
 });

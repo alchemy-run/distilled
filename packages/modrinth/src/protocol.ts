@@ -1,11 +1,3 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { API_ERRORS, ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import {
-  makeRestProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * ModrinthProtocol -- hand-written.
  *
@@ -21,28 +13,27 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  *             the operation's typed error classes by status, then the shared
  *             HTTP-status classes, then {@link UnknownModrinthError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { UnknownModrinthError, ModrinthParseError } from "./errors.ts";
+import { Credentials } from "./credentials.ts";
+import { UnknownModrinthError, ModrinthParseError, type ModrinthServiceError } from "./errors.ts";
 
 /**
- * Error channel shared by every generated Modrinth operation. Generated
- * service files annotate operations with `API.OperationMethod<I, O,
- * ModrinthOpError, ModrinthOpContext>` explicitly so the compiler never
- * infers these back out of the schema generics.
+ * What every generated Modrinth operation fails with besides its own errors:
+ * the service's errors, the protocol's, and what resolving the credentials
+ * fails with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, ModrinthOpError, ModrinthOpContext>` explicitly
+ * so the compiler never infers these back out of the schema generics.
  */
-export type ModrinthOpError =
-  | InstanceType<(typeof API_ERRORS)[number]>
-  | UnknownModrinthError
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | ModrinthParseError
-  | InvalidInput
-  | SdkError;
+export type ModrinthOpError = ModrinthServiceError | ErrorOf<typeof ModrinthProtocol>;
 
 /** Context (requirements) shared by every generated Modrinth operation. */
 export type ModrinthOpContext = Credentials | HttpClient.HttpClient;
@@ -70,10 +61,10 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
-export const ModrinthProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeRestProtocol<Config>({
+export const ModrinthProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
-  credentials: /*@__PURE__*/ Effect.flatMap(Credentials, (resolve) => resolve),
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     "User-Agent": creds.userAgent,

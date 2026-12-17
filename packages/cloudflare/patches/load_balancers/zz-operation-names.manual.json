@@ -1,0 +1,65 @@
+{
+  "description": "Operation names the spec does not give: 12 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#AccountLoadBalancersListAccountLoadBalancers",
+      "path": "/shapes/com.cloudflare.load_balancers#ListLoadBalancersForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#AccountLoadBalancersCreateAccountLoadBalancer",
+      "path": "/shapes/com.cloudflare.load_balancers#CreateLoadBalancerForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#AccountLoadBalancersDeleteAccountLoadBalancer",
+      "path": "/shapes/com.cloudflare.load_balancers#DeleteLoadBalancerForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#AccountLoadBalancersAccountLoadBalancerDetails",
+      "path": "/shapes/com.cloudflare.load_balancers#GetLoadBalancerForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#AccountLoadBalancersPatchAccountLoadBalancer",
+      "path": "/shapes/com.cloudflare.load_balancers#EditLoadBalancerForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#AccountLoadBalancersUpdateAccountLoadBalancer",
+      "path": "/shapes/com.cloudflare.load_balancers#UpdateLoadBalancerForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#LoadBalancersListLoadBalancers",
+      "path": "/shapes/com.cloudflare.load_balancers#ListLoadBalancersForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#LoadBalancersCreateLoadBalancer",
+      "path": "/shapes/com.cloudflare.load_balancers#CreateLoadBalancerForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#LoadBalancersDeleteLoadBalancer",
+      "path": "/shapes/com.cloudflare.load_balancers#DeleteLoadBalancerForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#LoadBalancersLoadBalancerDetails",
+      "path": "/shapes/com.cloudflare.load_balancers#GetLoadBalancerForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#LoadBalancersPatchLoadBalancer",
+      "path": "/shapes/com.cloudflare.load_balancers#EditLoadBalancerForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.load_balancers#LoadBalancersUpdateLoadBalancer",
+      "path": "/shapes/com.cloudflare.load_balancers#UpdateLoadBalancerForZone"
+    }
+  ]
+}

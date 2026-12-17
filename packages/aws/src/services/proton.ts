@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -167,15 +168,15 @@ export interface AcceptEnvironmentAccountConnectionOutput {
 export interface CancelComponentDeploymentInput {
   componentName: string;
 }
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type ComponentArn = string;
 export type DeploymentStatus = string;
-export type StatusMessage = string | redacted.Redacted<string>;
-export type SpecContents = string | redacted.Redacted<string>;
+export type StatusMessage = redacted.Redacted<string>;
+export type SpecContents = redacted.Redacted<string>;
 export type DeploymentId = string;
 export interface Component {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   arn: string;
   environmentName: string;
   serviceName?: string | undefined;
@@ -185,8 +186,8 @@ export interface Component {
   lastDeploymentAttemptedAt?: Date | undefined;
   lastDeploymentSucceededAt?: Date | undefined;
   deploymentStatus: string;
-  deploymentStatusMessage?: string | redacted.Redacted<string> | undefined;
-  serviceSpec?: string | redacted.Redacted<string> | undefined;
+  deploymentStatusMessage?: redacted.Redacted<string> | undefined;
+  serviceSpec?: redacted.Redacted<string> | undefined;
   lastClientRequestToken?: string | undefined;
   lastAttemptedDeploymentId?: string | undefined;
   lastSucceededDeploymentId?: string | undefined;
@@ -212,7 +213,7 @@ export interface RepositoryBranch {
 }
 export interface Environment {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   lastDeploymentAttemptedAt: Date;
   lastDeploymentSucceededAt: Date;
@@ -221,11 +222,11 @@ export interface Environment {
   templateMajorVersion: string;
   templateMinorVersion: string;
   deploymentStatus: string;
-  deploymentStatusMessage?: string | redacted.Redacted<string> | undefined;
+  deploymentStatusMessage?: redacted.Redacted<string> | undefined;
   protonServiceRoleArn?: string | undefined;
   environmentAccountConnectionId?: string | undefined;
   environmentAccountId?: string | undefined;
-  spec?: string | redacted.Redacted<string> | undefined;
+  spec?: redacted.Redacted<string> | undefined;
   provisioning?: string | undefined;
   provisioningRepository?: RepositoryBranch | undefined;
   componentRoleArn?: string | undefined;
@@ -253,8 +254,8 @@ export interface ServiceInstance {
   templateMajorVersion: string;
   templateMinorVersion: string;
   deploymentStatus: string;
-  deploymentStatusMessage?: string | redacted.Redacted<string> | undefined;
-  spec?: string | redacted.Redacted<string> | undefined;
+  deploymentStatusMessage?: redacted.Redacted<string> | undefined;
+  spec?: redacted.Redacted<string> | undefined;
   lastClientRequestToken?: string | undefined;
   lastAttemptedDeploymentId?: string | undefined;
   lastSucceededDeploymentId?: string | undefined;
@@ -274,16 +275,16 @@ export interface ServicePipeline {
   templateMajorVersion: string;
   templateMinorVersion: string;
   deploymentStatus: string;
-  deploymentStatusMessage?: string | redacted.Redacted<string> | undefined;
-  spec?: string | redacted.Redacted<string> | undefined;
+  deploymentStatusMessage?: redacted.Redacted<string> | undefined;
+  spec?: redacted.Redacted<string> | undefined;
   lastAttemptedDeploymentId?: string | undefined;
   lastSucceededDeploymentId?: string | undefined;
 }
 export interface CancelServicePipelineDeploymentOutput {
   pipeline: ServicePipeline;
 }
-export type TemplateFileContents = string | redacted.Redacted<string>;
-export type TemplateManifestContents = string | redacted.Redacted<string>;
+export type TemplateFileContents = redacted.Redacted<string>;
+export type TemplateManifestContents = redacted.Redacted<string>;
 export type TagKey = string;
 export type TagValue = string;
 export interface Tag {
@@ -294,13 +295,13 @@ export type TagList = Tag[];
 export type ClientToken = string;
 export interface CreateComponentInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   serviceName?: string | undefined;
   serviceInstanceName?: string | undefined;
   environmentName?: string | undefined;
-  templateFile: string | redacted.Redacted<string>;
-  manifest: string | redacted.Redacted<string>;
-  serviceSpec?: string | redacted.Redacted<string> | undefined;
+  templateFile: redacted.Redacted<string>;
+  manifest: redacted.Redacted<string>;
+  serviceSpec?: redacted.Redacted<string> | undefined;
   tags?: Tag[] | undefined;
   clientToken?: string | undefined;
 }
@@ -317,8 +318,8 @@ export interface CreateEnvironmentInput {
   templateName: string;
   templateMajorVersion: string;
   templateMinorVersion?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  spec: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  spec: redacted.Redacted<string>;
   protonServiceRoleArn?: string | undefined;
   environmentAccountConnectionId?: string | undefined;
   tags?: Tag[] | undefined;
@@ -341,11 +342,11 @@ export interface CreateEnvironmentAccountConnectionInput {
 export interface CreateEnvironmentAccountConnectionOutput {
   environmentAccountConnection: EnvironmentAccountConnection;
 }
-export type DisplayName = string | redacted.Redacted<string>;
+export type DisplayName = redacted.Redacted<string>;
 export interface CreateEnvironmentTemplateInput {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   encryptionKey?: string | undefined;
   provisioning?: string | undefined;
   tags?: Tag[] | undefined;
@@ -357,8 +358,8 @@ export interface EnvironmentTemplate {
   arn: string;
   createdAt: Date;
   lastModifiedAt: Date;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   recommendedVersion?: string | undefined;
   encryptionKey?: string | undefined;
   provisioning?: string | undefined;
@@ -376,26 +377,26 @@ export type TemplateVersionSourceInput = { s3: S3ObjectSource };
 export interface CreateEnvironmentTemplateVersionInput {
   clientToken?: string | undefined;
   templateName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   majorVersion?: string | undefined;
   source: TemplateVersionSourceInput;
   tags?: Tag[] | undefined;
 }
 export type TemplateVersionStatus = string;
 export type EnvironmentTemplateVersionArn = string;
-export type TemplateSchema = string | redacted.Redacted<string>;
+export type TemplateSchema = redacted.Redacted<string>;
 export interface EnvironmentTemplateVersion {
   templateName: string;
   majorVersion: string;
   minorVersion: string;
   recommendedMinorVersion?: string | undefined;
   status: string;
-  statusMessage?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  statusMessage?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   arn: string;
   createdAt: Date;
   lastModifiedAt: Date;
-  schema?: string | redacted.Redacted<string> | undefined;
+  schema?: redacted.Redacted<string> | undefined;
 }
 export interface CreateEnvironmentTemplateVersionOutput {
   environmentTemplateVersion: EnvironmentTemplateVersion;
@@ -420,11 +421,11 @@ export interface CreateRepositoryOutput {
 export type RepositoryId = string;
 export interface CreateServiceInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   templateName: string;
   templateMajorVersion: string;
   templateMinorVersion?: string | undefined;
-  spec: string | redacted.Redacted<string>;
+  spec: redacted.Redacted<string>;
   repositoryConnectionArn?: string | undefined;
   repositoryId?: string | undefined;
   branchName?: string | undefined;
@@ -434,14 +435,14 @@ export type ServiceArn = string;
 export type ServiceStatus = string;
 export interface Service {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   arn: string;
   templateName: string;
   createdAt: Date;
   lastModifiedAt: Date;
   status: string;
-  statusMessage?: string | redacted.Redacted<string> | undefined;
-  spec: string | redacted.Redacted<string>;
+  statusMessage?: redacted.Redacted<string> | undefined;
+  spec: redacted.Redacted<string>;
   pipeline?: ServicePipeline | undefined;
   repositoryConnectionArn?: string | undefined;
   repositoryId?: string | undefined;
@@ -453,7 +454,7 @@ export interface CreateServiceOutput {
 export interface CreateServiceInstanceInput {
   name: string;
   serviceName: string;
-  spec: string | redacted.Redacted<string>;
+  spec: redacted.Redacted<string>;
   templateMajorVersion?: string | undefined;
   templateMinorVersion?: string | undefined;
   tags?: Tag[] | undefined;
@@ -482,8 +483,8 @@ export interface CreateServiceSyncConfigOutput {
 }
 export interface CreateServiceTemplateInput {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   encryptionKey?: string | undefined;
   pipelineProvisioning?: string | undefined;
   tags?: Tag[] | undefined;
@@ -494,8 +495,8 @@ export interface ServiceTemplate {
   arn: string;
   createdAt: Date;
   lastModifiedAt: Date;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   recommendedVersion?: string | undefined;
   encryptionKey?: string | undefined;
   pipelineProvisioning?: string | undefined;
@@ -513,7 +514,7 @@ export type ServiceTemplateSupportedComponentSourceInputList = string[];
 export interface CreateServiceTemplateVersionInput {
   clientToken?: string | undefined;
   templateName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   majorVersion?: string | undefined;
   source: TemplateVersionSourceInput;
   compatibleEnvironmentTemplates: CompatibleEnvironmentTemplateInput[];
@@ -532,13 +533,13 @@ export interface ServiceTemplateVersion {
   minorVersion: string;
   recommendedMinorVersion?: string | undefined;
   status: string;
-  statusMessage?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  statusMessage?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   arn: string;
   createdAt: Date;
   lastModifiedAt: Date;
   compatibleEnvironmentTemplates: CompatibleEnvironmentTemplate[];
-  schema?: string | redacted.Redacted<string> | undefined;
+  schema?: redacted.Redacted<string> | undefined;
   supportedComponentSources?: string[] | undefined;
 }
 export interface CreateServiceTemplateVersionOutput {
@@ -578,7 +579,7 @@ export type DeploymentArn = string;
 export type DeploymentTargetResourceType = string;
 export type ComponentDeploymentIdList = string[];
 export interface ServiceInstanceState {
-  spec: string | redacted.Redacted<string>;
+  spec: redacted.Redacted<string>;
   templateName: string;
   templateMajorVersion: string;
   templateMinorVersion: string;
@@ -587,13 +588,13 @@ export interface ServiceInstanceState {
   lastSuccessfulServicePipelineDeploymentId?: string | undefined;
 }
 export interface EnvironmentState {
-  spec?: string | redacted.Redacted<string> | undefined;
+  spec?: redacted.Redacted<string> | undefined;
   templateName: string;
   templateMajorVersion: string;
   templateMinorVersion: string;
 }
 export interface ServicePipelineState {
-  spec?: string | redacted.Redacted<string> | undefined;
+  spec?: redacted.Redacted<string> | undefined;
   templateName: string;
   templateMajorVersion: string;
   templateMinorVersion: string;
@@ -602,8 +603,8 @@ export type ResourceNameOrEmpty = string;
 export interface ComponentState {
   serviceName?: string | undefined;
   serviceInstanceName?: string | undefined;
-  serviceSpec?: string | redacted.Redacted<string> | undefined;
-  templateFile?: string | redacted.Redacted<string> | undefined;
+  serviceSpec?: redacted.Redacted<string> | undefined;
+  templateFile?: redacted.Redacted<string> | undefined;
 }
 export type DeploymentState =
   | {
@@ -641,7 +642,7 @@ export interface Deployment {
   serviceInstanceName?: string | undefined;
   componentName?: string | undefined;
   deploymentStatus: string;
-  deploymentStatusMessage?: string | redacted.Redacted<string> | undefined;
+  deploymentStatusMessage?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   lastModifiedAt: Date;
   completedAt?: Date | undefined;
@@ -988,7 +989,7 @@ export interface ComponentSummary {
   lastDeploymentAttemptedAt?: Date | undefined;
   lastDeploymentSucceededAt?: Date | undefined;
   deploymentStatus: string;
-  deploymentStatusMessage?: string | redacted.Redacted<string> | undefined;
+  deploymentStatusMessage?: redacted.Redacted<string> | undefined;
   lastAttemptedDeploymentId?: string | undefined;
   lastSucceededDeploymentId?: string | undefined;
 }
@@ -1082,7 +1083,7 @@ export interface ListEnvironmentsInput {
 }
 export interface EnvironmentSummary {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   lastDeploymentAttemptedAt: Date;
   lastDeploymentSucceededAt: Date;
@@ -1091,7 +1092,7 @@ export interface EnvironmentSummary {
   templateMajorVersion: string;
   templateMinorVersion: string;
   deploymentStatus: string;
-  deploymentStatusMessage?: string | redacted.Redacted<string> | undefined;
+  deploymentStatusMessage?: redacted.Redacted<string> | undefined;
   protonServiceRoleArn?: string | undefined;
   environmentAccountConnectionId?: string | undefined;
   environmentAccountId?: string | undefined;
@@ -1114,8 +1115,8 @@ export interface EnvironmentTemplateSummary {
   arn: string;
   createdAt: Date;
   lastModifiedAt: Date;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   recommendedVersion?: string | undefined;
   provisioning?: string | undefined;
 }
@@ -1136,8 +1137,8 @@ export interface EnvironmentTemplateVersionSummary {
   minorVersion: string;
   recommendedMinorVersion?: string | undefined;
   status: string;
-  statusMessage?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  statusMessage?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   arn: string;
   createdAt: Date;
   lastModifiedAt: Date;
@@ -1227,7 +1228,7 @@ export interface ServiceInstanceSummary {
   templateMajorVersion: string;
   templateMinorVersion: string;
   deploymentStatus: string;
-  deploymentStatusMessage?: string | redacted.Redacted<string> | undefined;
+  deploymentStatusMessage?: redacted.Redacted<string> | undefined;
   lastAttemptedDeploymentId?: string | undefined;
   lastSucceededDeploymentId?: string | undefined;
 }
@@ -1259,13 +1260,13 @@ export interface ListServicesInput {
 }
 export interface ServiceSummary {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   arn: string;
   templateName: string;
   createdAt: Date;
   lastModifiedAt: Date;
   status: string;
-  statusMessage?: string | redacted.Redacted<string> | undefined;
+  statusMessage?: redacted.Redacted<string> | undefined;
 }
 export type ServiceSummaryList = ServiceSummary[];
 export interface ListServicesOutput {
@@ -1281,8 +1282,8 @@ export interface ServiceTemplateSummary {
   arn: string;
   createdAt: Date;
   lastModifiedAt: Date;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   recommendedVersion?: string | undefined;
   pipelineProvisioning?: string | undefined;
 }
@@ -1303,8 +1304,8 @@ export interface ServiceTemplateVersionSummary {
   minorVersion: string;
   recommendedMinorVersion?: string | undefined;
   status: string;
-  statusMessage?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  statusMessage?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   arn: string;
   createdAt: Date;
   lastModifiedAt: Date;
@@ -1329,7 +1330,7 @@ export interface NotifyResourceDeploymentStatusChangeInput {
   status?: string | undefined;
   outputs?: Output[] | undefined;
   deploymentId?: string | undefined;
-  statusMessage?: string | redacted.Redacted<string> | undefined;
+  statusMessage?: redacted.Redacted<string> | undefined;
 }
 export interface NotifyResourceDeploymentStatusChangeOutput {}
 export interface RejectEnvironmentAccountConnectionInput {
@@ -1362,11 +1363,11 @@ export type ComponentDeploymentUpdateType = string;
 export interface UpdateComponentInput {
   name: string;
   deploymentType: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   serviceName?: string | undefined;
   serviceInstanceName?: string | undefined;
-  serviceSpec?: string | redacted.Redacted<string> | undefined;
-  templateFile?: string | redacted.Redacted<string> | undefined;
+  serviceSpec?: redacted.Redacted<string> | undefined;
+  templateFile?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface UpdateComponentOutput {
@@ -1375,8 +1376,8 @@ export interface UpdateComponentOutput {
 export type DeploymentUpdateType = string;
 export interface UpdateEnvironmentInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  spec?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  spec?: redacted.Redacted<string> | undefined;
   templateMajorVersion?: string | undefined;
   templateMinorVersion?: string | undefined;
   protonServiceRoleArn?: string | undefined;
@@ -1400,8 +1401,8 @@ export interface UpdateEnvironmentAccountConnectionOutput {
 }
 export interface UpdateEnvironmentTemplateInput {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateEnvironmentTemplateOutput {
   environmentTemplate: EnvironmentTemplate;
@@ -1410,7 +1411,7 @@ export interface UpdateEnvironmentTemplateVersionInput {
   templateName: string;
   majorVersion: string;
   minorVersion: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: string | undefined;
 }
 export interface UpdateEnvironmentTemplateVersionOutput {
@@ -1418,8 +1419,8 @@ export interface UpdateEnvironmentTemplateVersionOutput {
 }
 export interface UpdateServiceInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  spec?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  spec?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateServiceOutput {
   service: Service;
@@ -1428,7 +1429,7 @@ export interface UpdateServiceInstanceInput {
   name: string;
   serviceName: string;
   deploymentType: string;
-  spec?: string | redacted.Redacted<string> | undefined;
+  spec?: redacted.Redacted<string> | undefined;
   templateMajorVersion?: string | undefined;
   templateMinorVersion?: string | undefined;
   clientToken?: string | undefined;
@@ -1438,7 +1439,7 @@ export interface UpdateServiceInstanceOutput {
 }
 export interface UpdateServicePipelineInput {
   serviceName: string;
-  spec: string | redacted.Redacted<string>;
+  spec: redacted.Redacted<string>;
   deploymentType: string;
   templateMajorVersion?: string | undefined;
   templateMinorVersion?: string | undefined;
@@ -1467,8 +1468,8 @@ export interface UpdateServiceSyncConfigOutput {
 }
 export interface UpdateServiceTemplateInput {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateServiceTemplateOutput {
   serviceTemplate: ServiceTemplate;
@@ -1477,7 +1478,7 @@ export interface UpdateServiceTemplateVersionInput {
   templateName: string;
   majorVersion: string;
   minorVersion: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: string | undefined;
   compatibleEnvironmentTemplates?: CompatibleEnvironmentTemplateInput[] | undefined;
   supportedComponentSources?: string[] | undefined;
@@ -1496,7 +1497,7 @@ export interface UpdateTemplateSyncConfigInput {
 export interface UpdateTemplateSyncConfigOutput {
   templateSyncConfig?: TemplateSyncConfig | undefined;
 }
-export type ErrorMessage = string | redacted.Redacted<string>;
+export type ErrorMessage = redacted.Redacted<string>;
 export type AcceptEnvironmentAccountConnectionError =
   | AccessDeniedException
   | ConflictException
@@ -1528,6 +1529,7 @@ export const acceptEnvironmentAccountConnection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AcceptEnvironmentAccountConnection",
@@ -1566,6 +1568,7 @@ export const cancelComponentDeployment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelComponentDeployment",
@@ -1611,6 +1614,7 @@ export const cancelEnvironmentDeployment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelEnvironmentDeployment",
@@ -1659,6 +1663,7 @@ export const cancelServiceInstanceDeployment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelServiceInstanceDeployment",
@@ -1707,6 +1712,7 @@ export const cancelServicePipelineDeployment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelServicePipelineDeployment",
@@ -1747,6 +1753,7 @@ export const createComponent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateComponent",
@@ -1794,6 +1801,7 @@ export const createEnvironment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEnvironment",
@@ -1833,6 +1841,7 @@ export const createEnvironmentAccountConnection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEnvironmentAccountConnection",
@@ -1878,6 +1887,7 @@ export const createEnvironmentTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEnvironmentTemplate",
@@ -1916,6 +1926,7 @@ export const createEnvironmentTemplateVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEnvironmentTemplateVersion",
@@ -1956,6 +1967,7 @@ export const createRepository: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRepository",
@@ -1995,6 +2007,7 @@ export const createService: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateService",
@@ -2029,6 +2042,7 @@ export const createServiceInstance: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateServiceInstance",
@@ -2063,6 +2077,7 @@ export const createServiceSyncConfig: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateServiceSyncConfig",
@@ -2102,6 +2117,7 @@ export const createServiceTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateServiceTemplate",
@@ -2140,6 +2156,7 @@ export const createServiceTemplateVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateServiceTemplateVersion",
@@ -2179,6 +2196,7 @@ export const createTemplateSyncConfig: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTemplateSyncConfig",
@@ -2217,6 +2235,7 @@ export const deleteComponent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteComponent",
@@ -2249,6 +2268,7 @@ export const deleteDeployment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDeployment",
@@ -2283,6 +2303,7 @@ export const deleteEnvironment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEnvironment",
@@ -2324,6 +2345,7 @@ export const deleteEnvironmentAccountConnection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEnvironmentAccountConnection",
@@ -2358,6 +2380,7 @@ export const deleteEnvironmentTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEnvironmentTemplate",
@@ -2398,6 +2421,7 @@ export const deleteEnvironmentTemplateVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEnvironmentTemplateVersion",
@@ -2432,6 +2456,7 @@ export const deleteRepository: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRepository",
@@ -2473,6 +2498,7 @@ export const deleteService: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteService",
@@ -2507,6 +2533,7 @@ export const deleteServiceSyncConfig: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteServiceSyncConfig",
@@ -2542,6 +2569,7 @@ export const deleteServiceTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteServiceTemplate",
@@ -2585,6 +2613,7 @@ export const deleteServiceTemplateVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteServiceTemplateVersion",
@@ -2619,6 +2648,7 @@ export const deleteTemplateSyncConfig: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTemplateSyncConfig",
@@ -2651,6 +2681,7 @@ export const getAccountSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccountSettings",
@@ -2687,6 +2718,7 @@ export const getComponent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetComponent",
@@ -2719,6 +2751,7 @@ export const getDeployment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeployment",
@@ -2751,6 +2784,7 @@ export const getEnvironment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEnvironment",
@@ -2786,6 +2820,7 @@ export const getEnvironmentAccountConnection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEnvironmentAccountConnection",
@@ -2818,6 +2853,7 @@ export const getEnvironmentTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEnvironmentTemplate",
@@ -2850,6 +2886,7 @@ export const getEnvironmentTemplateVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEnvironmentTemplateVersion",
@@ -2882,6 +2919,7 @@ export const getRepository: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRepository",
@@ -2921,6 +2959,7 @@ export const getRepositorySyncStatus: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRepositorySyncStatus",
@@ -2964,6 +3003,7 @@ export const getResourcesSummary: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcesSummary",
@@ -2996,6 +3036,7 @@ export const getService: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetService",
@@ -3029,6 +3070,7 @@ export const getServiceInstance: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceInstance",
@@ -3061,6 +3103,7 @@ export const getServiceInstanceSyncStatus: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceInstanceSyncStatus",
@@ -3093,6 +3136,7 @@ export const getServiceSyncBlockerSummary: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceSyncBlockerSummary",
@@ -3125,6 +3169,7 @@ export const getServiceSyncConfig: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceSyncConfig",
@@ -3157,6 +3202,7 @@ export const getServiceTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceTemplate",
@@ -3189,6 +3235,7 @@ export const getServiceTemplateVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceTemplateVersion",
@@ -3221,6 +3268,7 @@ export const getTemplateSyncConfig: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTemplateSyncConfig",
@@ -3253,6 +3301,7 @@ export const getTemplateSyncStatus: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTemplateSyncStatus",
@@ -3290,6 +3339,7 @@ export const listComponentOutputs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListComponentOutputs",
@@ -3328,6 +3378,7 @@ export const listComponentProvisionedResources: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListComponentProvisionedResources",
@@ -3368,6 +3419,7 @@ export const listComponents: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListComponents",
@@ -3407,6 +3459,7 @@ export const listDeployments: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDeployments",
@@ -3447,6 +3500,7 @@ export const listEnvironmentAccountConnections: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEnvironmentAccountConnections",
@@ -3486,6 +3540,7 @@ export const listEnvironmentOutputs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEnvironmentOutputs",
@@ -3520,6 +3575,7 @@ export const listEnvironmentProvisionedResources: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEnvironmentProvisionedResources",
@@ -3558,6 +3614,7 @@ export const listEnvironments: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEnvironments",
@@ -3595,6 +3652,7 @@ export const listEnvironmentTemplates: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEnvironmentTemplates",
@@ -3634,6 +3692,7 @@ export const listEnvironmentTemplateVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEnvironmentTemplateVersions",
@@ -3673,6 +3732,7 @@ export const listRepositories: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRepositories",
@@ -3710,6 +3770,7 @@ export const listRepositorySyncDefinitions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRepositorySyncDefinitions",
@@ -3748,6 +3809,7 @@ export const listServiceInstanceOutputs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceInstanceOutputs",
@@ -3782,6 +3844,7 @@ export const listServiceInstanceProvisionedResources: API.PaginatedOperationMeth
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceInstanceProvisionedResources",
@@ -3821,6 +3884,7 @@ export const listServiceInstances: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceInstances",
@@ -3860,6 +3924,7 @@ export const listServicePipelineOutputs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServicePipelineOutputs",
@@ -3894,6 +3959,7 @@ export const listServicePipelineProvisionedResources: API.PaginatedOperationMeth
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServicePipelineProvisionedResources",
@@ -3930,6 +3996,7 @@ export const listServices: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServices",
@@ -3967,6 +4034,7 @@ export const listServiceTemplates: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceTemplates",
@@ -4006,6 +4074,7 @@ export const listServiceTemplateVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceTemplateVersions",
@@ -4046,6 +4115,7 @@ export const listTagsForResource: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -4090,6 +4160,7 @@ export const notifyResourceDeploymentStatusChange: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "NotifyResourceDeploymentStatusChange",
@@ -4132,6 +4203,7 @@ export const rejectEnvironmentAccountConnection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RejectEnvironmentAccountConnection",
@@ -4169,6 +4241,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -4206,6 +4279,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -4238,6 +4312,7 @@ export const updateAccountSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAccountSettings",
@@ -4283,6 +4358,7 @@ export const updateComponent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateComponent",
@@ -4359,6 +4435,7 @@ export const updateEnvironment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEnvironment",
@@ -4396,6 +4473,7 @@ export const updateEnvironmentAccountConnection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEnvironmentAccountConnection",
@@ -4430,6 +4508,7 @@ export const updateEnvironmentTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEnvironmentTemplate",
@@ -4464,6 +4543,7 @@ export const updateEnvironmentTemplateVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEnvironmentTemplateVersion",
@@ -4514,6 +4594,7 @@ export const updateService: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateService",
@@ -4558,6 +4639,7 @@ export const updateServiceInstance: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateServiceInstance",
@@ -4619,6 +4701,7 @@ export const updateServicePipeline: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateServicePipeline",
@@ -4653,6 +4736,7 @@ export const updateServiceSyncBlocker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateServiceSyncBlocker",
@@ -4687,6 +4771,7 @@ export const updateServiceSyncConfig: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateServiceSyncConfig",
@@ -4721,6 +4806,7 @@ export const updateServiceTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateServiceTemplate",
@@ -4755,6 +4841,7 @@ export const updateServiceTemplateVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateServiceTemplateVersion",
@@ -4791,6 +4878,7 @@ export const updateTemplateSyncConfig: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateTemplateSyncConfig",

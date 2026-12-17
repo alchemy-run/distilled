@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -210,10 +211,10 @@ export interface BatchCreateChannelMembershipRequest {
   ChimeBearer: string;
   SubChannelId?: string | undefined;
 }
-export type ResourceName = string | redacted.Redacted<string>;
+export type ResourceName = redacted.Redacted<string>;
 export interface Identity {
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export type Members = Identity[];
 export interface BatchChannelMemberships {
@@ -253,35 +254,35 @@ export interface BatchCreateChannelMembershipResponse {
 export type CallbackIdType = string;
 export type NonNullableBoolean = boolean;
 export type MessageId = string;
-export type NonEmptyContent = string | redacted.Redacted<string>;
-export type Metadata = string | redacted.Redacted<string>;
-export type PushNotificationTitle = string | redacted.Redacted<string>;
-export type PushNotificationBody = string | redacted.Redacted<string>;
+export type NonEmptyContent = redacted.Redacted<string>;
+export type Metadata = redacted.Redacted<string>;
+export type PushNotificationTitle = redacted.Redacted<string>;
+export type PushNotificationBody = redacted.Redacted<string>;
 export type PushNotificationType = "DEFAULT" | "VOIP" | (string & {});
 export interface PushNotificationConfiguration {
-  Title?: string | redacted.Redacted<string> | undefined;
-  Body?: string | redacted.Redacted<string> | undefined;
+  Title?: redacted.Redacted<string> | undefined;
+  Body?: redacted.Redacted<string> | undefined;
   Type?: PushNotificationType | undefined;
 }
-export type MessageAttributeName = string | redacted.Redacted<string>;
-export type MessageAttributeStringValue = string | redacted.Redacted<string>;
-export type MessageAttributeStringValues = (string | redacted.Redacted<string>)[];
+export type MessageAttributeName = redacted.Redacted<string>;
+export type MessageAttributeStringValue = redacted.Redacted<string>;
+export type MessageAttributeStringValues = redacted.Redacted<string>[];
 export interface MessageAttributeValue {
-  StringValues?: (string | redacted.Redacted<string>)[] | undefined;
+  StringValues?: redacted.Redacted<string>[] | undefined;
 }
 export type MessageAttributeMap = { [key: string]: MessageAttributeValue | undefined };
-export type ContentType = string | redacted.Redacted<string>;
+export type ContentType = redacted.Redacted<string>;
 export interface ChannelMessageCallback {
   MessageId: string;
-  Content?: string | redacted.Redacted<string> | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
   PushNotification?: PushNotificationConfiguration | undefined;
   MessageAttributes?: { [key: string]: MessageAttributeValue | undefined } | undefined;
   SubChannelId?: string | undefined;
-  ContentType?: string | redacted.Redacted<string> | undefined;
+  ContentType?: redacted.Redacted<string> | undefined;
 }
 export interface ChannelFlowCallbackRequest {
-  CallbackId: string;
+  CallbackId?: string | undefined;
   ChannelArn: string;
   DeleteResource?: boolean | undefined;
   ChannelMessage: ChannelMessageCallback;
@@ -290,18 +291,18 @@ export interface ChannelFlowCallbackResponse {
   ChannelArn?: string | undefined;
   CallbackId?: string | undefined;
 }
-export type NonEmptyResourceName = string | redacted.Redacted<string>;
+export type NonEmptyResourceName = redacted.Redacted<string>;
 export type ChannelMode = "UNRESTRICTED" | "RESTRICTED" | (string & {});
 export type ChannelPrivacy = "PUBLIC" | "PRIVATE" | (string & {});
-export type ClientRequestToken = string | redacted.Redacted<string>;
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type ClientRequestToken = redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  Key: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
-export type ChannelId = string | redacted.Redacted<string>;
+export type ChannelId = redacted.Redacted<string>;
 export type ChannelMemberArns = string[];
 export type ChannelModeratorArns = string[];
 export type MaximumSubChannels = number;
@@ -320,14 +321,14 @@ export interface ExpirationSettings {
 }
 export interface CreateChannelRequest {
   AppInstanceArn: string;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   Mode?: ChannelMode | undefined;
   Privacy?: ChannelPrivacy | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
-  ClientRequestToken: string | redacted.Redacted<string>;
+  Metadata?: redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
   ChimeBearer: string;
-  ChannelId?: string | redacted.Redacted<string> | undefined;
+  ChannelId?: redacted.Redacted<string> | undefined;
   MemberArns?: string[] | undefined;
   ModeratorArns?: string[] | undefined;
   ElasticChannelConfiguration?: ElasticChannelConfiguration | undefined;
@@ -357,7 +358,7 @@ export interface ProcessorConfiguration {
 export type ChannelFlowExecutionOrder = number;
 export type FallbackAction = "CONTINUE" | "ABORT" | (string & {});
 export interface Processor {
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   Configuration: ProcessorConfiguration;
   ExecutionOrder: number;
   FallbackAction: FallbackAction;
@@ -366,9 +367,9 @@ export type ProcessorList = Processor[];
 export interface CreateChannelFlowRequest {
   AppInstanceArn: string;
   Processors: Processor[];
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   Tags?: Tag[] | undefined;
-  ClientRequestToken: string | redacted.Redacted<string>;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
 }
 export interface CreateChannelFlowResponse {
   ChannelFlowArn?: string | undefined;
@@ -438,11 +439,11 @@ export interface DescribeChannelRequest {
   ChimeBearer: string;
 }
 export interface Channel {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ChannelArn?: string | undefined;
   Mode?: ChannelMode | undefined;
   Privacy?: ChannelPrivacy | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
   CreatedBy?: Identity | undefined;
   CreatedTimestamp?: Date | undefined;
   LastMessageTimestamp?: Date | undefined;
@@ -474,7 +475,7 @@ export interface DescribeChannelFlowRequest {
 export interface ChannelFlow {
   ChannelFlowArn?: string | undefined;
   Processors?: Processor[] | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
 }
@@ -505,11 +506,11 @@ export interface DescribeChannelMembershipForAppInstanceUserRequest {
   ChimeBearer: string;
 }
 export interface ChannelSummary {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ChannelArn?: string | undefined;
   Mode?: ChannelMode | undefined;
   Privacy?: ChannelPrivacy | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
   LastMessageTimestamp?: Date | undefined;
 }
 export interface AppInstanceUserMembershipSummary {
@@ -561,10 +562,10 @@ export interface GetChannelMembershipPreferencesRequest {
   ChimeBearer: string;
 }
 export type AllowNotifications = "ALL" | "NONE" | "FILTERED" | (string & {});
-export type FilterRule = string | redacted.Redacted<string>;
+export type FilterRule = redacted.Redacted<string>;
 export interface PushNotificationPreferences {
   AllowNotifications: AllowNotifications;
-  FilterRule?: string | redacted.Redacted<string> | undefined;
+  FilterRule?: redacted.Redacted<string> | undefined;
 }
 export interface ChannelMembershipPreferences {
   PushNotifications?: PushNotificationPreferences | undefined;
@@ -580,7 +581,7 @@ export interface GetChannelMessageRequest {
   ChimeBearer: string;
   SubChannelId?: string | undefined;
 }
-export type Content = string | redacted.Redacted<string>;
+export type Content = redacted.Redacted<string>;
 export type ChannelMessageType = "STANDARD" | "CONTROL" | (string & {});
 export type ChannelMessagePersistenceType = "PERSISTENT" | "NON_PERSISTENT" | (string & {});
 export type ChannelMessageStatus = "SENT" | "PENDING" | "FAILED" | "DENIED" | (string & {});
@@ -596,8 +597,8 @@ export type TargetList = Target[];
 export interface ChannelMessage {
   ChannelArn?: string | undefined;
   MessageId?: string | undefined;
-  Content?: string | redacted.Redacted<string> | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
   Type?: ChannelMessageType | undefined;
   CreatedTimestamp?: Date | undefined;
   LastEditedTimestamp?: Date | undefined;
@@ -608,7 +609,7 @@ export interface ChannelMessage {
   Status?: ChannelMessageStatusStructure | undefined;
   MessageAttributes?: { [key: string]: MessageAttributeValue | undefined } | undefined;
   SubChannelId?: string | undefined;
-  ContentType?: string | redacted.Redacted<string> | undefined;
+  ContentType?: redacted.Redacted<string> | undefined;
   Target?: Target[] | undefined;
 }
 export interface GetChannelMessageResponse {
@@ -647,11 +648,11 @@ export interface GetMessagingStreamingConfigurationsResponse {
   StreamingConfigurations?: StreamingConfiguration[] | undefined;
 }
 export type MaxResults = number;
-export type NextToken = string | redacted.Redacted<string>;
+export type NextToken = redacted.Redacted<string>;
 export interface ListChannelBansRequest {
   ChannelArn: string;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
 }
 export interface ChannelBanSummary {
@@ -660,29 +661,29 @@ export interface ChannelBanSummary {
 export type ChannelBanSummaryList = ChannelBanSummary[];
 export interface ListChannelBansResponse {
   ChannelArn?: string | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChannelBans?: ChannelBanSummary[] | undefined;
 }
 export interface ListChannelFlowsRequest {
   AppInstanceArn: string;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ChannelFlowSummary {
   ChannelFlowArn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Processors?: Processor[] | undefined;
 }
 export type ChannelFlowSummaryList = ChannelFlowSummary[];
 export interface ListChannelFlowsResponse {
   ChannelFlows?: ChannelFlowSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListChannelMembershipsRequest {
   ChannelArn: string;
   Type?: ChannelMembershipType | undefined;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
   SubChannelId?: string | undefined;
 }
@@ -693,19 +694,19 @@ export type ChannelMembershipSummaryList = ChannelMembershipSummary[];
 export interface ListChannelMembershipsResponse {
   ChannelArn?: string | undefined;
   ChannelMemberships?: ChannelMembershipSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListChannelMembershipsForAppInstanceUserRequest {
   AppInstanceUserArn?: string | undefined;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
 }
 export type ChannelMembershipForAppInstanceUserSummaryList =
   ChannelMembershipForAppInstanceUserSummary[];
 export interface ListChannelMembershipsForAppInstanceUserResponse {
   ChannelMemberships?: ChannelMembershipForAppInstanceUserSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export type SortOrder = "ASCENDING" | "DESCENDING" | (string & {});
 export interface ListChannelMessagesRequest {
@@ -714,14 +715,14 @@ export interface ListChannelMessagesRequest {
   NotBefore?: Date | undefined;
   NotAfter?: Date | undefined;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
   SubChannelId?: string | undefined;
 }
 export interface ChannelMessageSummary {
   MessageId?: string | undefined;
-  Content?: string | redacted.Redacted<string> | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
   Type?: ChannelMessageType | undefined;
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
@@ -730,20 +731,20 @@ export interface ChannelMessageSummary {
   Redacted?: boolean | undefined;
   Status?: ChannelMessageStatusStructure | undefined;
   MessageAttributes?: { [key: string]: MessageAttributeValue | undefined } | undefined;
-  ContentType?: string | redacted.Redacted<string> | undefined;
+  ContentType?: redacted.Redacted<string> | undefined;
   Target?: Target[] | undefined;
 }
 export type ChannelMessageSummaryList = ChannelMessageSummary[];
 export interface ListChannelMessagesResponse {
   ChannelArn?: string | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChannelMessages?: ChannelMessageSummary[] | undefined;
   SubChannelId?: string | undefined;
 }
 export interface ListChannelModeratorsRequest {
   ChannelArn: string;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
 }
 export interface ChannelModeratorSummary {
@@ -752,55 +753,55 @@ export interface ChannelModeratorSummary {
 export type ChannelModeratorSummaryList = ChannelModeratorSummary[];
 export interface ListChannelModeratorsResponse {
   ChannelArn?: string | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChannelModerators?: ChannelModeratorSummary[] | undefined;
 }
 export interface ListChannelsRequest {
   AppInstanceArn: string;
   Privacy?: ChannelPrivacy | undefined;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
 }
 export type ChannelSummaryList = ChannelSummary[];
 export interface ListChannelsResponse {
   Channels?: ChannelSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListChannelsAssociatedWithChannelFlowRequest {
   ChannelFlowArn: string;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ChannelAssociatedWithFlowSummary {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ChannelArn?: string | undefined;
   Mode?: ChannelMode | undefined;
   Privacy?: ChannelPrivacy | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
 }
 export type ChannelAssociatedWithFlowSummaryList = ChannelAssociatedWithFlowSummary[];
 export interface ListChannelsAssociatedWithChannelFlowResponse {
   Channels?: ChannelAssociatedWithFlowSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListChannelsModeratedByAppInstanceUserRequest {
   AppInstanceUserArn?: string | undefined;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
 }
 export type ChannelModeratedByAppInstanceUserSummaryList =
   ChannelModeratedByAppInstanceUserSummary[];
 export interface ListChannelsModeratedByAppInstanceUserResponse {
   Channels?: ChannelModeratedByAppInstanceUserSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListSubChannelsRequest {
   ChannelArn: string;
   ChimeBearer: string;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export type MembershipCount = number;
 export interface SubChannelSummary {
@@ -811,7 +812,7 @@ export type SubChannelSummaryList = SubChannelSummary[];
 export interface ListSubChannelsResponse {
   ChannelArn?: string | undefined;
   SubChannels?: SubChannelSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListTagsForResourceRequest {
   ResourceARN: string;
@@ -871,24 +872,24 @@ export interface SearchChannelsRequest {
   ChimeBearer?: string | undefined;
   Fields: SearchField[];
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface SearchChannelsResponse {
   Channels?: ChannelSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface SendChannelMessageRequest {
   ChannelArn: string;
-  Content: string | redacted.Redacted<string>;
+  Content: redacted.Redacted<string>;
   Type: ChannelMessageType;
   Persistence: ChannelMessagePersistenceType;
-  Metadata?: string | redacted.Redacted<string> | undefined;
-  ClientRequestToken: string | redacted.Redacted<string>;
+  Metadata?: redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
   PushNotification?: PushNotificationConfiguration | undefined;
   MessageAttributes?: { [key: string]: MessageAttributeValue | undefined } | undefined;
   SubChannelId?: string | undefined;
-  ContentType?: string | redacted.Redacted<string> | undefined;
+  ContentType?: redacted.Redacted<string> | undefined;
   Target?: Target[] | undefined;
 }
 export interface SendChannelMessageResponse {
@@ -902,17 +903,17 @@ export interface TagResourceRequest {
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceARN: string;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateChannelRequest {
   ChannelArn: string;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Mode?: ChannelMode | undefined;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Metadata?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
 }
 export interface UpdateChannelResponse {
@@ -921,7 +922,7 @@ export interface UpdateChannelResponse {
 export interface UpdateChannelFlowRequest {
   ChannelFlowArn: string;
   Processors: Processor[];
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
 }
 export interface UpdateChannelFlowResponse {
   ChannelFlowArn?: string | undefined;
@@ -929,11 +930,11 @@ export interface UpdateChannelFlowResponse {
 export interface UpdateChannelMessageRequest {
   ChannelArn: string;
   MessageId: string;
-  Content: string | redacted.Redacted<string>;
-  Metadata?: string | redacted.Redacted<string> | undefined;
+  Content: redacted.Redacted<string>;
+  Metadata?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
   SubChannelId?: string | undefined;
-  ContentType?: string | redacted.Redacted<string> | undefined;
+  ContentType?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateChannelMessageResponse {
   ChannelArn?: string | undefined;
@@ -985,6 +986,7 @@ export const associateChannelFlow: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateChannelFlow",
@@ -1023,6 +1025,7 @@ export const batchCreateChannelMembership: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchCreateChannelMembership",
@@ -1067,6 +1070,7 @@ export const channelFlowCallback: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ChannelFlowCallback",
@@ -1112,6 +1116,7 @@ export const createChannel: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateChannel",
@@ -1160,6 +1165,7 @@ export const createChannelBan: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateChannelBan",
@@ -1212,6 +1218,7 @@ export const createChannelFlow: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateChannelFlow",
@@ -1274,6 +1281,7 @@ export const createChannelMembership: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateChannelMembership",
@@ -1326,6 +1334,7 @@ export const createChannelModerator: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateChannelModerator",
@@ -1367,6 +1376,7 @@ export const deleteChannel: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannel",
@@ -1405,6 +1415,7 @@ export const deleteChannelBan: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannelBan",
@@ -1444,6 +1455,7 @@ export const deleteChannelFlow: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannelFlow",
@@ -1484,6 +1496,7 @@ export const deleteChannelMembership: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannelMembership",
@@ -1524,6 +1537,7 @@ export const deleteChannelMessage: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannelMessage",
@@ -1562,6 +1576,7 @@ export const deleteChannelModerator: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteChannelModerator",
@@ -1597,6 +1612,7 @@ export const deleteMessagingStreamingConfigurations: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMessagingStreamingConfigurations",
@@ -1636,6 +1652,7 @@ export const describeChannel: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannel",
@@ -1676,6 +1693,7 @@ export const describeChannelBan: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannelBan",
@@ -1710,6 +1728,7 @@ export const describeChannelFlow: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannelFlow",
@@ -1750,6 +1769,7 @@ export const describeChannelMembership: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannelMembership",
@@ -1793,6 +1813,7 @@ export const describeChannelMembershipForAppInstanceUser: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannelMembershipForAppInstanceUser",
@@ -1832,6 +1853,7 @@ export const describeChannelModeratedByAppInstanceUser: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannelModeratedByAppInstanceUser",
@@ -1872,6 +1894,7 @@ export const describeChannelModerator: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeChannelModerator",
@@ -1917,6 +1940,7 @@ export const disassociateChannelFlow: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateChannelFlow",
@@ -1959,6 +1983,7 @@ export const getChannelMembershipPreferences: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetChannelMembershipPreferences",
@@ -1999,6 +2024,7 @@ export const getChannelMessage: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetChannelMessage",
@@ -2060,6 +2086,7 @@ export const getChannelMessageStatus: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetChannelMessageStatus",
@@ -2092,6 +2119,7 @@ export const getMessagingSessionEndpoint: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMessagingSessionEndpoint",
@@ -2129,6 +2157,7 @@ export const getMessagingStreamingConfigurations: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMessagingStreamingConfigurations",
@@ -2168,6 +2197,7 @@ export const listChannelBans: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannelBans",
@@ -2208,6 +2238,7 @@ export const listChannelFlows: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannelFlows",
@@ -2255,6 +2286,7 @@ export const listChannelMemberships: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannelMemberships",
@@ -2300,6 +2332,7 @@ export const listChannelMembershipsForAppInstanceUser: API.PaginatedOperationMet
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannelMembershipsForAppInstanceUser",
@@ -2350,6 +2383,7 @@ export const listChannelMessages: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannelMessages",
@@ -2394,6 +2428,7 @@ export const listChannelModerators: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannelModerators",
@@ -2447,6 +2482,7 @@ export const listChannels: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannels",
@@ -2487,6 +2523,7 @@ export const listChannelsAssociatedWithChannelFlow: API.PaginatedOperationMethod
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannelsAssociatedWithChannelFlow",
@@ -2531,6 +2568,7 @@ export const listChannelsModeratedByAppInstanceUser: API.PaginatedOperationMetho
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChannelsModeratedByAppInstanceUser",
@@ -2571,6 +2609,7 @@ export const listSubChannels: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSubChannels",
@@ -2610,6 +2649,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -2656,6 +2696,7 @@ export const putChannelExpirationSettings: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutChannelExpirationSettings",
@@ -2700,6 +2741,7 @@ export const putChannelMembershipPreferences: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutChannelMembershipPreferences",
@@ -2739,6 +2781,7 @@ export const putMessagingStreamingConfigurations: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutMessagingStreamingConfigurations",
@@ -2780,6 +2823,7 @@ export const redactChannelMessage: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RedactChannelMessage",
@@ -2823,6 +2867,7 @@ export const searchChannels: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchChannels",
@@ -2873,6 +2918,7 @@ export const sendChannelMessage: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendChannelMessage",
@@ -2909,6 +2955,7 @@ export const tagResource: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -2943,6 +2990,7 @@ export const untagResource: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -2985,6 +3033,7 @@ export const updateChannel: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateChannel",
@@ -3021,6 +3070,7 @@ export const updateChannelFlow: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateChannelFlow",
@@ -3061,6 +3111,7 @@ export const updateChannelMessage: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateChannelMessage",
@@ -3101,6 +3152,7 @@ export const updateChannelReadMarker: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateChannelReadMarker",
@@ -3195,7 +3247,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          CallbackId: S.String.pipe(T.IdempotencyToken()),
+          CallbackId: S.optional(S.String).pipe(T.IdempotencyToken()),
           ChannelArn: S.String.pipe(T.HttpLabel("ChannelArn")),
           DeleteResource: S.optional(S.Boolean),
           ChannelMessage: __S(24, __c3, 0),
@@ -3257,7 +3309,7 @@ function __c7(j: number): any {
           Mode: S.optional(S.String),
           Privacy: S.optional(S.String),
           Metadata: S.optional(SensitiveString),
-          ClientRequestToken: SensitiveString.pipe(T.IdempotencyToken()),
+          ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(65, __c8, 1)),
           ChimeBearer: S.String.pipe(T.HttpHeader("x-amz-chime-bearer")),
           ChannelId: S.optional(SensitiveString),
@@ -3341,7 +3393,7 @@ function __c13(j: number): any {
           Processors: __S(115, __c14, 3),
           Name: SensitiveString,
           Tags: S.optional(__S(65, __c8, 1)),
-          ClientRequestToken: SensitiveString.pipe(T.IdempotencyToken()),
+          ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/channel-flows" }), svc, auth, proto, ver, rules),
         ),
@@ -4608,7 +4660,7 @@ function __c63(j: number): any {
           Type: S.String,
           Persistence: S.String,
           Metadata: S.optional(SensitiveString),
-          ClientRequestToken: SensitiveString.pipe(T.IdempotencyToken()),
+          ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
           ChimeBearer: S.String.pipe(T.HttpHeader("x-amz-chime-bearer")),
           PushNotification: S.optional(__S(48, __c6, 0)),
           MessageAttributes: S.optional(__S(33, __c4, 1)),

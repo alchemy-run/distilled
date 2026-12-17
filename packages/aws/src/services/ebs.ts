@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -267,7 +268,7 @@ export interface Tag {
 export type Tags = Tag[];
 export type Description = string;
 export type IdempotencyToken = string;
-export type KmsKeyArn = string | redacted.Redacted<string>;
+export type KmsKeyArn = redacted.Redacted<string>;
 export type Timeout = number;
 export interface StartSnapshotRequest {
   VolumeSize: number;
@@ -276,7 +277,7 @@ export interface StartSnapshotRequest {
   Description?: string | undefined;
   ClientToken?: string | undefined;
   Encrypted?: boolean | undefined;
-  KmsKeyArn?: string | redacted.Redacted<string> | undefined;
+  KmsKeyArn?: redacted.Redacted<string> | undefined;
   Timeout?: number | undefined;
 }
 export type OwnerId = string;
@@ -291,7 +292,7 @@ export interface StartSnapshotResponse {
   BlockSize?: number | undefined;
   Tags?: Tag[] | undefined;
   ParentSnapshotId?: string | undefined;
-  KmsKeyArn?: string | redacted.Redacted<string> | undefined;
+  KmsKeyArn?: redacted.Redacted<string> | undefined;
   SseType?: SSEType | undefined;
 }
 export type ErrorMessage = string;
@@ -366,6 +367,7 @@ export const completeSnapshot: API.OperationMethod<
     ValidationException,
     InvalidSignatureException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CompleteSnapshot",
@@ -405,6 +407,7 @@ export const getSnapshotBlock: API.OperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSnapshotBlock",
@@ -446,6 +449,7 @@ export const listChangedBlocks: API.PaginatedOperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListChangedBlocks",
@@ -491,6 +495,7 @@ export const listSnapshotBlocks: API.PaginatedOperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSnapshotBlocks",
@@ -541,6 +546,7 @@ export const putSnapshotBlock: API.OperationMethod<
     ValidationException,
     InvalidSignatureException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutSnapshotBlock",
@@ -588,6 +594,7 @@ export const startSnapshot: API.OperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartSnapshot",

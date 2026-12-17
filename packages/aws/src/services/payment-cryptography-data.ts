@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -135,11 +136,16 @@ export class ValidationException
 export class VerificationFailedException
   extends /*@__PURE__*/ S.TaggedError<VerificationFailedException>()(
     "VerificationFailedException",
-    { Reason: S.String, message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      Reason: /*@__PURE__*/ S.suspend(() => S.String).annotate({
+        identifier: "VerificationFailedReason",
+      }),
+      message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type KeyArnOrKeyAliasType = string;
-export type CipherTextType = string | redacted.Redacted<string>;
+export type CipherTextType = redacted.Redacted<string>;
 export type EncryptionMode =
   | "ECB"
   | "CBC"
@@ -150,11 +156,11 @@ export type EncryptionMode =
   | "CFB128"
   | "OFB"
   | (string & {});
-export type InitializationVectorType = string | redacted.Redacted<string>;
+export type InitializationVectorType = redacted.Redacted<string>;
 export type PaddingType = "PKCS1" | "OAEP_SHA1" | "OAEP_SHA256" | "OAEP_SHA512" | (string & {});
 export interface SymmetricEncryptionAttributes {
   Mode: EncryptionMode;
-  InitializationVector?: string | redacted.Redacted<string> | undefined;
+  InitializationVector?: redacted.Redacted<string> | undefined;
   PaddingType?: PaddingType | undefined;
 }
 export interface AsymmetricEncryptionAttributes {
@@ -175,20 +181,32 @@ export interface DukptEncryptionAttributes {
   Mode?: DukptEncryptionMode | undefined;
   DukptKeyDerivationType?: DukptDerivationType | undefined;
   DukptKeyVariant?: DukptKeyVariant | undefined;
-  InitializationVector?: string | redacted.Redacted<string> | undefined;
+  InitializationVector?: redacted.Redacted<string> | undefined;
 }
 export type EmvMajorKeyDerivationMode = "EMV_OPTION_A" | "EMV_OPTION_B" | (string & {});
-export type PrimaryAccountNumberType = string | redacted.Redacted<string>;
+export type PrimaryAccountNumberType = redacted.Redacted<string>;
 export type NumberLengthEquals2 = string;
-export type SessionDerivationDataType = string | redacted.Redacted<string>;
+export type SessionDerivationDataType = redacted.Redacted<string>;
 export type EmvEncryptionMode = "ECB" | "CBC" | (string & {});
 export interface EmvEncryptionAttributes {
   MajorKeyDerivationMode: EmvMajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
-  SessionDerivationData: string | redacted.Redacted<string>;
+  SessionDerivationData: redacted.Redacted<string>;
   Mode?: EmvEncryptionMode | undefined;
-  InitializationVector?: string | redacted.Redacted<string> | undefined;
+  InitializationVector?: redacted.Redacted<string> | undefined;
+}
+export type ZkaEncryptionMode = "CBC" | (string & {});
+export type ZkaRandomValue = redacted.Redacted<string>;
+export interface ZkaEncryptAttributes {
+  Mode: ZkaEncryptionMode;
+  RandomValue?: redacted.Redacted<string> | undefined;
+  InitializationVector?: redacted.Redacted<string> | undefined;
+}
+export interface ZkaDecryptAttributes {
+  Mode: ZkaEncryptionMode;
+  RandomValue: redacted.Redacted<string>;
+  InitializationVector?: redacted.Redacted<string> | undefined;
 }
 export type EncryptionDecryptionAttributes =
   | {
@@ -196,26 +214,50 @@ export type EncryptionDecryptionAttributes =
       Asymmetric?: undefined;
       Dukpt?: undefined;
       Emv?: undefined;
+      ZkaEncrypt?: undefined;
+      ZkaDecrypt?: undefined;
     }
   | {
       Symmetric?: undefined;
       Asymmetric: AsymmetricEncryptionAttributes;
       Dukpt?: undefined;
       Emv?: undefined;
+      ZkaEncrypt?: undefined;
+      ZkaDecrypt?: undefined;
     }
   | {
       Symmetric?: undefined;
       Asymmetric?: undefined;
       Dukpt: DukptEncryptionAttributes;
       Emv?: undefined;
+      ZkaEncrypt?: undefined;
+      ZkaDecrypt?: undefined;
     }
   | {
       Symmetric?: undefined;
       Asymmetric?: undefined;
       Dukpt?: undefined;
       Emv: EmvEncryptionAttributes;
+      ZkaEncrypt?: undefined;
+      ZkaDecrypt?: undefined;
+    }
+  | {
+      Symmetric?: undefined;
+      Asymmetric?: undefined;
+      Dukpt?: undefined;
+      Emv?: undefined;
+      ZkaEncrypt: ZkaEncryptAttributes;
+      ZkaDecrypt?: undefined;
+    }
+  | {
+      Symmetric?: undefined;
+      Asymmetric?: undefined;
+      Dukpt?: undefined;
+      Emv?: undefined;
+      ZkaEncrypt?: undefined;
+      ZkaDecrypt: ZkaDecryptAttributes;
     };
-export type Tr31WrappedKeyBlock = string | redacted.Redacted<string>;
+export type Tr31WrappedKeyBlock = redacted.Redacted<string>;
 export type CertificateType = string;
 export type SymmetricKeyAlgorithm =
   | "TDES_2KEY"
@@ -240,47 +282,48 @@ export interface EcdhDerivationAttributes {
   SharedInformation: string;
 }
 export type WrappedKeyMaterial =
-  | { Tr31KeyBlock: string | redacted.Redacted<string>; DiffieHellmanSymmetricKey?: undefined }
+  | { Tr31KeyBlock: redacted.Redacted<string>; DiffieHellmanSymmetricKey?: undefined }
   | { Tr31KeyBlock?: undefined; DiffieHellmanSymmetricKey: EcdhDerivationAttributes };
-export type KeyCheckValueAlgorithm = string;
+export type KeyCheckValueAlgorithm = "CMAC" | "ANSI_X9_24" | "HMAC" | "SHA_1" | (string & {});
 export interface WrappedKey {
   WrappedKeyMaterial: WrappedKeyMaterial;
-  KeyCheckValueAlgorithm?: string | undefined;
+  KeyCheckValueAlgorithm?: KeyCheckValueAlgorithm | undefined;
 }
 export interface DecryptDataInput {
   KeyIdentifier: string;
-  CipherText: string | redacted.Redacted<string>;
+  CipherText: redacted.Redacted<string>;
   DecryptionAttributes: EncryptionDecryptionAttributes;
   WrappedKey?: WrappedKey | undefined;
 }
 export type KeyArn = string;
 export type KeyCheckValue = string;
-export type PlainTextOutputType = string | redacted.Redacted<string>;
+export type PlainTextOutputType = redacted.Redacted<string>;
 export interface DecryptDataOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  PlainText: string | redacted.Redacted<string>;
+  PlainText: redacted.Redacted<string>;
 }
-export type PlainTextType = string | redacted.Redacted<string>;
+export type PlainTextType = redacted.Redacted<string>;
 export interface EncryptDataInput {
   KeyIdentifier: string;
-  PlainText: string | redacted.Redacted<string>;
+  PlainText: redacted.Redacted<string>;
   EncryptionAttributes: EncryptionDecryptionAttributes;
   WrappedKey?: WrappedKey | undefined;
 }
 export interface EncryptDataOutput {
   KeyArn: string;
   KeyCheckValue?: string | undefined;
-  CipherText: string | redacted.Redacted<string>;
+  CipherText: redacted.Redacted<string>;
+  RandomValue?: redacted.Redacted<string> | undefined;
 }
 export type RandomKeyMaxLength = "BYTES_8" | "BYTES_16" | "BYTES_24" | (string & {});
 export interface KekValidationRequest {
   DeriveKeyAlgorithm: SymmetricKeyAlgorithm;
   RandomKeyMaxLength?: RandomKeyMaxLength | undefined;
 }
-export type As2805RandomKeyMaterial = string | redacted.Redacted<string>;
+export type As2805RandomKeyMaterial = redacted.Redacted<string>;
 export interface KekValidationResponse {
-  RandomKeySend: string | redacted.Redacted<string>;
+  RandomKeySend: redacted.Redacted<string>;
 }
 export type As2805KekValidationType =
   | { KekValidationRequest: KekValidationRequest; KekValidationResponse?: undefined }
@@ -294,39 +337,39 @@ export interface GenerateAs2805KekValidationInput {
 export interface GenerateAs2805KekValidationOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  RandomKeySend: string | redacted.Redacted<string>;
-  RandomKeyReceive: string | redacted.Redacted<string>;
+  RandomKeySend: redacted.Redacted<string>;
+  RandomKeyReceive: redacted.Redacted<string>;
 }
-export type TransactionDataType = string | redacted.Redacted<string>;
+export type TransactionDataType = redacted.Redacted<string>;
 export type MajorKeyDerivationMode = "EMV_OPTION_A" | "EMV_OPTION_B" | (string & {});
 export type HexLengthEquals4 = string;
 export interface SessionKeyEmvCommon {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
 export type HexLengthEquals8 = string;
 export interface SessionKeyMastercard {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
   UnpredictableNumber: string;
 }
 export interface SessionKeyEmv2000 {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
 export interface SessionKeyAmex {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
 }
 export interface SessionKeyVisa {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
 }
 export interface SessionKeyUnionPay {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
@@ -381,31 +424,31 @@ export type SessionKeyDerivation =
     };
 export interface GenerateAuthRequestCryptogramInput {
   KeyIdentifier: string;
-  TransactionData: string | redacted.Redacted<string>;
+  TransactionData: redacted.Redacted<string>;
   MajorKeyDerivationMode: MajorKeyDerivationMode;
   SessionKeyDerivationAttributes: SessionKeyDerivation;
 }
-export type AuthRequestCryptogramType = string | redacted.Redacted<string>;
+export type AuthRequestCryptogramType = redacted.Redacted<string>;
 export interface GenerateAuthRequestCryptogramOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  AuthRequestCryptogram: string | redacted.Redacted<string>;
+  AuthRequestCryptogram: redacted.Redacted<string>;
 }
-export type CardExpiryDateType = string | redacted.Redacted<string>;
+export type CardExpiryDateType = redacted.Redacted<string>;
 export interface AmexCardSecurityCodeVersion1 {
-  CardExpiryDate: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
 }
-export type ServiceCodeType = string | redacted.Redacted<string>;
+export type ServiceCodeType = redacted.Redacted<string>;
 export interface AmexCardSecurityCodeVersion2 {
-  CardExpiryDate: string | redacted.Redacted<string>;
-  ServiceCode: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
+  ServiceCode: redacted.Redacted<string>;
 }
 export interface CardVerificationValue1 {
-  CardExpiryDate: string | redacted.Redacted<string>;
-  ServiceCode: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
+  ServiceCode: redacted.Redacted<string>;
 }
 export interface CardVerificationValue2 {
-  CardExpiryDate: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
 }
 export type HexLengthBetween2And8 = string;
 export type HexLengthBetween2And4 = string;
@@ -414,17 +457,17 @@ export interface CardHolderVerificationValue {
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
-export type TrackDataType = string | redacted.Redacted<string>;
+export type TrackDataType = redacted.Redacted<string>;
 export interface DynamicCardVerificationCode {
   UnpredictableNumber: string;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
-  TrackData: string | redacted.Redacted<string>;
+  TrackData: redacted.Redacted<string>;
 }
 export interface DynamicCardVerificationValue {
   PanSequenceNumber: string;
-  CardExpiryDate: string | redacted.Redacted<string>;
-  ServiceCode: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
+  ServiceCode: redacted.Redacted<string>;
   ApplicationTransactionCounter: string;
 }
 export type CardGenerationAttributes =
@@ -494,17 +537,17 @@ export type CardGenerationAttributes =
 export type IntegerRangeBetween3And5Type = number;
 export interface GenerateCardValidationDataInput {
   KeyIdentifier: string;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   GenerationAttributes: CardGenerationAttributes;
   ValidationDataLength?: number | undefined;
 }
-export type ValidationDataType = string | redacted.Redacted<string>;
+export type ValidationDataType = redacted.Redacted<string>;
 export interface GenerateCardValidationDataOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  ValidationData: string | redacted.Redacted<string>;
+  ValidationData: redacted.Redacted<string>;
 }
-export type MessageDataType = string | redacted.Redacted<string>;
+export type MessageDataType = redacted.Redacted<string>;
 export type MacAlgorithm =
   | "ISO9797_ALGORITHM1"
   | "ISO9797_ALGORITHM3"
@@ -524,16 +567,13 @@ export type SessionKeyDerivationMode =
   | "VISA"
   | "UNION_PAY"
   | (string & {});
-export type ApplicationCryptogramType = string | redacted.Redacted<string>;
+export type ApplicationCryptogramType = redacted.Redacted<string>;
 export type SessionKeyDerivationValue =
-  | {
-      ApplicationCryptogram: string | redacted.Redacted<string>;
-      ApplicationTransactionCounter?: undefined;
-    }
+  | { ApplicationCryptogram: redacted.Redacted<string>; ApplicationTransactionCounter?: undefined }
   | { ApplicationCryptogram?: undefined; ApplicationTransactionCounter: string };
 export interface MacAlgorithmEmv {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   SessionKeyDerivationMode: SessionKeyDerivationMode;
   SessionKeyDerivationValue: SessionKeyDerivationValue;
@@ -543,6 +583,15 @@ export interface MacAlgorithmDukpt {
   DukptKeyVariant: DukptKeyVariant;
   DukptDerivationType?: DukptDerivationType | undefined;
 }
+export type ZkaMacAlgorithm = "ISO9797_ALGORITHM3" | (string & {});
+export interface MacAlgorithmZkaGenerate {
+  Algorithm: ZkaMacAlgorithm;
+  RandomValue?: redacted.Redacted<string> | undefined;
+}
+export interface MacAlgorithmZkaVerify {
+  Algorithm: ZkaMacAlgorithm;
+  RandomValue: redacted.Redacted<string>;
+}
 export type MacAttributes =
   | {
       Algorithm: MacAlgorithm;
@@ -550,6 +599,8 @@ export type MacAttributes =
       DukptIso9797Algorithm1?: undefined;
       DukptIso9797Algorithm3?: undefined;
       DukptCmac?: undefined;
+      ZkaGenerate?: undefined;
+      ZkaVerify?: undefined;
     }
   | {
       Algorithm?: undefined;
@@ -557,6 +608,8 @@ export type MacAttributes =
       DukptIso9797Algorithm1?: undefined;
       DukptIso9797Algorithm3?: undefined;
       DukptCmac?: undefined;
+      ZkaGenerate?: undefined;
+      ZkaVerify?: undefined;
     }
   | {
       Algorithm?: undefined;
@@ -564,6 +617,8 @@ export type MacAttributes =
       DukptIso9797Algorithm1: MacAlgorithmDukpt;
       DukptIso9797Algorithm3?: undefined;
       DukptCmac?: undefined;
+      ZkaGenerate?: undefined;
+      ZkaVerify?: undefined;
     }
   | {
       Algorithm?: undefined;
@@ -571,6 +626,8 @@ export type MacAttributes =
       DukptIso9797Algorithm1?: undefined;
       DukptIso9797Algorithm3: MacAlgorithmDukpt;
       DukptCmac?: undefined;
+      ZkaGenerate?: undefined;
+      ZkaVerify?: undefined;
     }
   | {
       Algorithm?: undefined;
@@ -578,45 +635,66 @@ export type MacAttributes =
       DukptIso9797Algorithm1?: undefined;
       DukptIso9797Algorithm3?: undefined;
       DukptCmac: MacAlgorithmDukpt;
+      ZkaGenerate?: undefined;
+      ZkaVerify?: undefined;
+    }
+  | {
+      Algorithm?: undefined;
+      EmvMac?: undefined;
+      DukptIso9797Algorithm1?: undefined;
+      DukptIso9797Algorithm3?: undefined;
+      DukptCmac?: undefined;
+      ZkaGenerate: MacAlgorithmZkaGenerate;
+      ZkaVerify?: undefined;
+    }
+  | {
+      Algorithm?: undefined;
+      EmvMac?: undefined;
+      DukptIso9797Algorithm1?: undefined;
+      DukptIso9797Algorithm3?: undefined;
+      DukptCmac?: undefined;
+      ZkaGenerate?: undefined;
+      ZkaVerify: MacAlgorithmZkaVerify;
     };
 export type IntegerRangeBetween4And32 = number;
 export interface GenerateMacInput {
   KeyIdentifier: string;
-  MessageData: string | redacted.Redacted<string>;
+  MessageData: redacted.Redacted<string>;
   GenerationAttributes: MacAttributes;
   MacLength?: number | undefined;
 }
-export type MacOutputType = string | redacted.Redacted<string>;
+export type MacOutputType = redacted.Redacted<string>;
 export interface GenerateMacOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  Mac: string | redacted.Redacted<string>;
+  Mac: redacted.Redacted<string>;
+  RandomValue?: redacted.Redacted<string> | undefined;
 }
-export type PinBlockLengthEquals16 = string | redacted.Redacted<string>;
+export type PinBlockLengthEquals16 = redacted.Redacted<string>;
 export type PinBlockFormatForEmvPinChange =
   | "ISO_FORMAT_0"
   | "ISO_FORMAT_1"
   | "ISO_FORMAT_3"
   | (string & {});
-export type CommandMessageDataType = string | redacted.Redacted<string>;
+export type CommandMessageDataType = redacted.Redacted<string>;
 export type PinBlockPaddingType = "NO_PADDING" | "ISO_IEC_7816_4" | (string & {});
 export type PinBlockLengthPosition = "NONE" | "FRONT_OF_PIN_BLOCK" | (string & {});
 export interface EmvCommonAttributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
-  ApplicationCryptogram: string | redacted.Redacted<string>;
+  ApplicationCryptogram: redacted.Redacted<string>;
   Mode: EmvEncryptionMode;
   PinBlockPaddingType: PinBlockPaddingType;
   PinBlockLengthPosition: PinBlockLengthPosition;
 }
 export interface CurrentPinAttributes {
   CurrentPinPekIdentifier: string;
-  CurrentEncryptedPinBlock: string | redacted.Redacted<string>;
+  CurrentEncryptedPinBlock: redacted.Redacted<string>;
 }
 export interface AmexAttributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
   AuthorizationRequestKeyIdentifier: string;
@@ -624,7 +702,7 @@ export interface AmexAttributes {
 }
 export interface VisaAttributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
   AuthorizationRequestKeyIdentifier: string;
@@ -632,15 +710,15 @@ export interface VisaAttributes {
 }
 export interface Emv2000Attributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
 export interface MasterCardAttributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
-  ApplicationCryptogram: string | redacted.Redacted<string>;
+  ApplicationCryptogram: redacted.Redacted<string>;
 }
 export type DerivationMethodAttributes =
   | {
@@ -680,15 +758,15 @@ export type DerivationMethodAttributes =
     };
 export interface GenerateMacEmvPinChangeInput {
   NewPinPekIdentifier: string;
-  NewEncryptedPinBlock: string | redacted.Redacted<string>;
+  NewEncryptedPinBlock: redacted.Redacted<string>;
   PinBlockFormat: PinBlockFormatForEmvPinChange;
   SecureMessagingIntegrityKeyIdentifier: string;
   SecureMessagingConfidentialityKeyIdentifier: string;
-  MessageData: string | redacted.Redacted<string>;
+  MessageData: redacted.Redacted<string>;
   DerivationMethodAttributes: DerivationMethodAttributes;
 }
-export type PinChangeMacOutputType = string | redacted.Redacted<string>;
-export type EncryptedPinBlockType = string | redacted.Redacted<string>;
+export type PinChangeMacOutputType = redacted.Redacted<string>;
+export type EncryptedPinBlockType = redacted.Redacted<string>;
 export interface VisaAmexDerivationOutputs {
   AuthorizationRequestKeyArn: string;
   AuthorizationRequestKeyCheckValue: string;
@@ -699,8 +777,8 @@ export interface GenerateMacEmvPinChangeOutput {
   NewPinPekArn: string;
   SecureMessagingIntegrityKeyArn: string;
   SecureMessagingConfidentialityKeyArn: string;
-  Mac: string | redacted.Redacted<string>;
-  EncryptedPinBlock: string | redacted.Redacted<string>;
+  Mac: redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
   NewPinPekKeyCheckValue: string;
   SecureMessagingIntegrityKeyCheckValue: string;
   SecureMessagingConfidentialityKeyCheckValue: string;
@@ -711,34 +789,34 @@ export interface VisaPin {
   PinVerificationKeyIndex: number;
 }
 export interface VisaPinVerificationValue {
-  EncryptedPinBlock: string | redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
   PinVerificationKeyIndex: number;
 }
-export type DecimalizationTableType = string | redacted.Redacted<string>;
+export type DecimalizationTableType = redacted.Redacted<string>;
 export type HexLengthEquals1 = string;
-export type PinValidationDataType = string | redacted.Redacted<string>;
+export type PinValidationDataType = redacted.Redacted<string>;
 export interface Ibm3624PinOffset {
-  EncryptedPinBlock: string | redacted.Redacted<string>;
-  DecimalizationTable: string | redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
 }
 export interface Ibm3624NaturalPin {
-  DecimalizationTable: string | redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
 }
 export interface Ibm3624RandomPin {
-  DecimalizationTable: string | redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
 }
-export type PinOffsetType = string | redacted.Redacted<string>;
+export type PinOffsetType = redacted.Redacted<string>;
 export interface Ibm3624PinFromOffset {
-  DecimalizationTable: string | redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
-  PinOffset: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
+  PinOffset: redacted.Redacted<string>;
 }
 export type PinGenerationAttributes =
   | {
@@ -801,20 +879,20 @@ export interface GeneratePinDataInput {
   EncryptionKeyIdentifier: string;
   GenerationAttributes: PinGenerationAttributes;
   PinDataLength?: number | undefined;
-  PrimaryAccountNumber?: string | redacted.Redacted<string> | undefined;
+  PrimaryAccountNumber?: redacted.Redacted<string> | undefined;
   PinBlockFormat: PinBlockFormatForPinData;
   EncryptionWrappedKey?: WrappedKey | undefined;
 }
-export type VerificationValueType = string | redacted.Redacted<string>;
+export type VerificationValueType = redacted.Redacted<string>;
 export type PinData =
-  | { PinOffset: string | redacted.Redacted<string>; VerificationValue?: undefined }
-  | { PinOffset?: undefined; VerificationValue: string | redacted.Redacted<string> };
+  | { PinOffset: redacted.Redacted<string>; VerificationValue?: undefined }
+  | { PinOffset?: undefined; VerificationValue: redacted.Redacted<string> };
 export interface GeneratePinDataOutput {
   GenerationKeyArn: string;
   GenerationKeyCheckValue: string;
   EncryptionKeyArn: string;
   EncryptionKeyCheckValue: string;
-  EncryptedPinBlock: string | redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
   PinData: PinData;
 }
 export type ReEncryptionAttributes =
@@ -824,7 +902,7 @@ export type ReEncryptionAttributes =
 export interface ReEncryptDataInput {
   IncomingKeyIdentifier: string;
   OutgoingKeyIdentifier: string;
-  CipherText: string | redacted.Redacted<string>;
+  CipherText: redacted.Redacted<string>;
   IncomingEncryptionAttributes: ReEncryptionAttributes;
   OutgoingEncryptionAttributes: ReEncryptionAttributes;
   IncomingWrappedKey?: WrappedKey | undefined;
@@ -833,7 +911,7 @@ export interface ReEncryptDataInput {
 export interface ReEncryptDataOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  CipherText: string | redacted.Redacted<string>;
+  CipherText: redacted.Redacted<string>;
 }
 export type DiffieHellmanDerivationData = { SharedInformation: string };
 export interface IncomingDiffieHellmanTr31KeyBlock {
@@ -844,7 +922,7 @@ export interface IncomingDiffieHellmanTr31KeyBlock {
   KeyDerivationFunction: KeyDerivationFunction;
   KeyDerivationHashAlgorithm: KeyDerivationHashAlgorithm;
   DerivationData: DiffieHellmanDerivationData;
-  WrappedKeyBlock: string | redacted.Redacted<string>;
+  WrappedKeyBlock: redacted.Redacted<string>;
 }
 export type IncomingKeyMaterial = { DiffieHellmanTr31KeyBlock: IncomingDiffieHellmanTr31KeyBlock };
 export interface OutgoingTr31KeyBlock {
@@ -854,24 +932,28 @@ export type OutgoingKeyMaterial = { Tr31KeyBlock: OutgoingTr31KeyBlock };
 export interface TranslateKeyMaterialInput {
   IncomingKeyMaterial: IncomingKeyMaterial;
   OutgoingKeyMaterial: OutgoingKeyMaterial;
-  KeyCheckValueAlgorithm?: string | undefined;
+  KeyCheckValueAlgorithm?: KeyCheckValueAlgorithm | undefined;
 }
-export type KeyMaterial = string | redacted.Redacted<string>;
-export type WrappedKeyMaterialFormat = string;
+export type KeyMaterial = redacted.Redacted<string>;
+export type WrappedKeyMaterialFormat =
+  | "KEY_CRYPTOGRAM"
+  | "TR31_KEY_BLOCK"
+  | "TR34_KEY_BLOCK"
+  | (string & {});
 export interface WrappedWorkingKey {
-  WrappedKeyMaterial: string | redacted.Redacted<string>;
+  WrappedKeyMaterial: redacted.Redacted<string>;
   KeyCheckValue: string;
-  WrappedKeyMaterialFormat: string;
+  WrappedKeyMaterialFormat: WrappedKeyMaterialFormat;
 }
 export interface TranslateKeyMaterialOutput {
   WrappedKey: WrappedWorkingKey;
 }
 export interface TranslationPinDataIsoFormat034 {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
 }
 export interface TranslationPinDataIsoFormat1 {}
 export interface TranslationPinDataAs2805Format0 {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
 }
 export type TranslationIsoFormats =
   | {
@@ -909,7 +991,7 @@ export type TranslationIsoFormats =
       IsoFormat4?: undefined;
       As2805Format0: TranslationPinDataAs2805Format0;
     };
-export type HexEvenLengthBetween16And32 = string | redacted.Redacted<string>;
+export type HexEvenLengthBetween16And32 = redacted.Redacted<string>;
 export interface DukptDerivationAttributes {
   KeySerialNumber: string;
   DukptKeyDerivationType?: DukptDerivationType | undefined;
@@ -921,50 +1003,59 @@ export interface As2805PekDerivationAttributes {
   SystemTraceAuditNumber: string;
   TransactionAmount: string;
 }
+export interface IncomingZkaPekDerivationAttributes {
+  RandomValue: redacted.Redacted<string>;
+}
+export interface OutgoingZkaPekDerivationAttributes {
+  RandomValue?: redacted.Redacted<string> | undefined;
+}
 export interface TranslatePinDataInput {
   IncomingKeyIdentifier: string;
   OutgoingKeyIdentifier: string;
   IncomingTranslationAttributes: TranslationIsoFormats;
   OutgoingTranslationAttributes: TranslationIsoFormats;
-  EncryptedPinBlock: string | redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
   IncomingDukptAttributes?: DukptDerivationAttributes | undefined;
   OutgoingDukptAttributes?: DukptDerivationAttributes | undefined;
   IncomingWrappedKey?: WrappedKey | undefined;
   OutgoingWrappedKey?: WrappedKey | undefined;
   IncomingAs2805Attributes?: As2805PekDerivationAttributes | undefined;
+  IncomingZkaAttributes?: IncomingZkaPekDerivationAttributes | undefined;
+  OutgoingZkaAttributes?: OutgoingZkaPekDerivationAttributes | undefined;
 }
 export interface TranslatePinDataOutput {
-  PinBlock: string | redacted.Redacted<string>;
+  PinBlock: redacted.Redacted<string>;
   KeyArn: string;
   KeyCheckValue: string;
+  RandomValue?: redacted.Redacted<string> | undefined;
 }
 export interface CryptogramVerificationArpcMethod1 {
   AuthResponseCode: string;
 }
-export type ProprietaryAuthenticationDataType = string | redacted.Redacted<string>;
+export type ProprietaryAuthenticationDataType = redacted.Redacted<string>;
 export interface CryptogramVerificationArpcMethod2 {
   CardStatusUpdate: string;
-  ProprietaryAuthenticationData?: string | redacted.Redacted<string> | undefined;
+  ProprietaryAuthenticationData?: redacted.Redacted<string> | undefined;
 }
 export type CryptogramAuthResponse =
   | { ArpcMethod1: CryptogramVerificationArpcMethod1; ArpcMethod2?: undefined }
   | { ArpcMethod1?: undefined; ArpcMethod2: CryptogramVerificationArpcMethod2 };
 export interface VerifyAuthRequestCryptogramInput {
   KeyIdentifier: string;
-  TransactionData: string | redacted.Redacted<string>;
-  AuthRequestCryptogram: string | redacted.Redacted<string>;
+  TransactionData: redacted.Redacted<string>;
+  AuthRequestCryptogram: redacted.Redacted<string>;
   MajorKeyDerivationMode: MajorKeyDerivationMode;
   SessionKeyDerivationAttributes: SessionKeyDerivation;
   AuthResponseAttributes?: CryptogramAuthResponse | undefined;
 }
-export type AuthResponseValueType = string | redacted.Redacted<string>;
+export type AuthResponseValueType = redacted.Redacted<string>;
 export interface VerifyAuthRequestCryptogramOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  AuthResponseValue?: string | redacted.Redacted<string> | undefined;
+  AuthResponseValue?: redacted.Redacted<string> | undefined;
 }
 export interface DiscoverDynamicCardVerificationCode {
-  CardExpiryDate: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
   UnpredictableNumber: string;
   ApplicationTransactionCounter: string;
 }
@@ -1051,19 +1142,19 @@ export type CardVerificationAttributes =
     };
 export interface VerifyCardValidationDataInput {
   KeyIdentifier: string;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   VerificationAttributes: CardVerificationAttributes;
-  ValidationData: string | redacted.Redacted<string>;
+  ValidationData: redacted.Redacted<string>;
 }
 export interface VerifyCardValidationDataOutput {
   KeyArn: string;
   KeyCheckValue: string;
 }
-export type MacType = string | redacted.Redacted<string>;
+export type MacType = redacted.Redacted<string>;
 export interface VerifyMacInput {
   KeyIdentifier: string;
-  MessageData: string | redacted.Redacted<string>;
-  Mac: string | redacted.Redacted<string>;
+  MessageData: redacted.Redacted<string>;
+  Mac: redacted.Redacted<string>;
   VerificationAttributes: MacAttributes;
   MacLength?: number | undefined;
 }
@@ -1073,17 +1164,22 @@ export interface VerifyMacOutput {
 }
 export interface VisaPinVerification {
   PinVerificationKeyIndex: number;
-  VerificationValue: string | redacted.Redacted<string>;
+  VerificationValue: redacted.Redacted<string>;
 }
 export interface Ibm3624PinVerification {
-  DecimalizationTable: string | redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
-  PinOffset: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
+  PinOffset: redacted.Redacted<string>;
+}
+export interface StoredPinBlockVerification {
+  EncryptedPinBlock: redacted.Redacted<string>;
+  PinBlockFormat: PinBlockFormatForPinData;
 }
 export type PinVerificationAttributes =
-  | { VisaPin: VisaPinVerification; Ibm3624Pin?: undefined }
-  | { VisaPin?: undefined; Ibm3624Pin: Ibm3624PinVerification };
+  | { VisaPin: VisaPinVerification; Ibm3624Pin?: undefined; StoredPinBlock?: undefined }
+  | { VisaPin?: undefined; Ibm3624Pin: Ibm3624PinVerification; StoredPinBlock?: undefined }
+  | { VisaPin?: undefined; Ibm3624Pin?: undefined; StoredPinBlock: StoredPinBlockVerification };
 export interface DukptAttributes {
   KeySerialNumber: string;
   DukptDerivationType: DukptDerivationType;
@@ -1092,8 +1188,8 @@ export interface VerifyPinDataInput {
   VerificationKeyIdentifier: string;
   EncryptionKeyIdentifier: string;
   VerificationAttributes: PinVerificationAttributes;
-  EncryptedPinBlock: string | redacted.Redacted<string>;
-  PrimaryAccountNumber?: string | redacted.Redacted<string> | undefined;
+  EncryptedPinBlock: redacted.Redacted<string>;
+  PrimaryAccountNumber?: redacted.Redacted<string> | undefined;
   PinBlockFormat: PinBlockFormatForPinData;
   PinDataLength?: number | undefined;
   DukptAttributes?: DukptAttributes | undefined;
@@ -1110,7 +1206,12 @@ export interface ValidationExceptionField {
   message: string;
 }
 export type ValidationExceptionFieldList = ValidationExceptionField[];
-export type VerificationFailedReason = string;
+export type VerificationFailedReason =
+  | "INVALID_MAC"
+  | "INVALID_PIN"
+  | "INVALID_VALIDATION_DATA"
+  | "INVALID_AUTH_REQUEST_CRYPTOGRAM"
+  | (string & {});
 export type DecryptDataError =
   | AccessDeniedException
   | InternalServerException
@@ -1119,13 +1220,15 @@ export type DecryptDataError =
   | ValidationException
   | CommonErrors;
 /**
- * Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see Decrypt data in the *Amazon Web Services Payment Cryptography User Guide*.
+ * Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information, see Decrypt data in the *Amazon Web Services Payment Cryptography User Guide*.
  *
  * You can use an decryption key generated within Amazon Web Services Payment Cryptography, or you can import your own decryption key by calling ImportKey. For this operation, the key must have `KeyModesOfUse` set to `Decrypt`. In asymmetric decryption, Amazon Web Services Payment Cryptography decrypts the ciphertext using the private component of the asymmetric encryption key pair. For data encryption outside of Amazon Web Services Payment Cryptography, you can export the public component of the asymmetric key pair by calling GetPublicCertificate.
  *
  * This operation also supports dynamic keys, allowing you to pass a dynamic decryption key as a TR-31 WrappedKeyBlock. This can be used when key material is frequently rotated, such as during every card transaction, and there is need to avoid importing short-lived keys into Amazon Web Services Payment Cryptography. To decrypt using dynamic keys, the `keyARN` is the Key Encryption Key (KEK) of the TR-31 wrapped decryption key material. The incoming wrapped key shall have a key purpose of D0 with a mode of use of B or D. For more information, see Using Dynamic Keys in the *Amazon Web Services Payment Cryptography User Guide*.
  *
  * For symmetric and DUKPT decryption, Amazon Web Services Payment Cryptography supports `TDES` and `AES` algorithms. For EMV decryption, Amazon Web Services Payment Cryptography supports `TDES` algorithms. For asymmetric decryption, Amazon Web Services Payment Cryptography supports `RSA`.
+ *
+ * To decrypt using DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
  *
  * When you use TDES or TDES DUKPT, the ciphertext data length must be a multiple of 8 bytes. For AES or AES DUKPT, the ciphertext data length must be a multiple of 16 bytes. For RSA, it sould be equal to the key size unless padding is enabled.
  *
@@ -1156,6 +1259,7 @@ export const decryptData: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DecryptData",
@@ -1171,7 +1275,7 @@ export type EncryptDataError =
   | ValidationException
   | CommonErrors;
 /**
- * Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see Encrypt data in the *Amazon Web Services Payment Cryptography User Guide*.
+ * Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information, see Encrypt data in the *Amazon Web Services Payment Cryptography User Guide*.
  *
  * You can generate an encryption key within Amazon Web Services Payment Cryptography by calling CreateKey. You can import your own encryption key by calling ImportKey.
  *
@@ -1184,6 +1288,8 @@ export type EncryptDataError =
  * When you use TDES or TDES DUKPT, the plaintext data length must be a multiple of 8 bytes. For AES or AES DUKPT, the plaintext data length must be a multiple of 16 bytes. For RSA, it sould be equal to the key size unless padding is enabled.
  *
  * To encrypt using DUKPT, you must already have a BDK (Base Derivation Key) key in your account with `KeyModesOfUse` set to `DeriveKey`, or you can generate a new DUKPT key by calling CreateKey. To encrypt using EMV, you must already have an IMK (Issuer Master Key) key in your account with `KeyModesOfUse` set to `DeriveKey`.
+ *
+ * To encrypt using DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
  *
  * For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the *Amazon Web Services Payment Cryptography User Guide*.
  *
@@ -1214,6 +1320,7 @@ export const encryptData: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "EncryptData",
@@ -1256,6 +1363,7 @@ export const generateAs2805KekValidation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateAs2805KekValidation",
@@ -1300,6 +1408,7 @@ export const generateAuthRequestCryptogram: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateAuthRequestCryptogram",
@@ -1344,6 +1453,7 @@ export const generateCardValidationData: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateCardValidationData",
@@ -1364,6 +1474,8 @@ export type GenerateMacError =
  * You can use this operation to authenticate card-related data by using known data values to generate MAC for data validation between the sending and receiving parties. This operation uses message data, a secret encryption key and MAC algorithm to generate a unique MAC value for transmission. The receiving party of the MAC must use the same message data, secret encryption key and MAC algorithm to reproduce another MAC value for comparision.
  *
  * You can use this operation to generate a DUPKT, CMAC, HMAC or EMV MAC by setting generation attributes and algorithm to the associated values. The MAC generation encryption key must have valid values for `KeyUsage` such as `TR31_M7_HMAC_KEY` for HMAC generation, and the key must have `KeyModesOfUse` set to `Generate`.
+ *
+ * To generate a MAC using DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
  *
  * For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the *Amazon Web Services Payment Cryptography User Guide*.
  *
@@ -1388,6 +1500,7 @@ export const generateMac: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateMac",
@@ -1438,6 +1551,7 @@ export const generateMacEmvPinChange: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateMacEmvPinChange",
@@ -1486,6 +1600,7 @@ export const generatePinData: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GeneratePinData",
@@ -1544,6 +1659,7 @@ export const reEncryptData: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ReEncryptData",
@@ -1592,6 +1708,7 @@ export const translateKeyMaterial: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TranslateKeyMaterial",
@@ -1611,11 +1728,13 @@ export type TranslatePinDataError =
  *
  * PIN block translation involves changing a PIN block from one encryption key to another and optionally change its format. PIN block translation occurs entirely within the HSM boundary and PIN data never enters or leaves Amazon Web Services Payment Cryptography in clear text. The encryption key transformation can be from PEK (Pin Encryption Key) to BDK (Base Derivation Key) for DUKPT or from BDK for DUKPT to PEK.
  *
- * Amazon Web Services Payment Cryptography also supports use of dynamic keys and ECDH (Elliptic Curve Diffie-Hellman) based key exchange for this operation.
+ * Amazon Web Services Payment Cryptography also supports use of dynamic keys, ECDH (Elliptic Curve Diffie-Hellman) based key exchange, and DK (ZKA) PAC session key derivation for this operation.
  *
  * Dynamic keys allow you to pass a PEK as a TR-31 WrappedKeyBlock. They can be used when key material is frequently rotated, such as during every card transaction, and there is need to avoid importing short-lived keys into Amazon Web Services Payment Cryptography. To translate PIN block using dynamic keys, the `keyARN` is the Key Encryption Key (KEK) of the TR-31 wrapped PEK. The incoming wrapped key shall have a key purpose of P0 with a mode of use of B or D. For more information, see Using Dynamic Keys in the *Amazon Web Services Payment Cryptography User Guide*.
  *
  * Using ECDH key exchange, you can receive cardholder selectable PINs into Amazon Web Services Payment Cryptography. The ECDH derived key protects the incoming PIN block, which is translated to a PEK encrypted PIN block for use within the service. You can also use ECDH for reveal PIN, wherein the service translates the PIN block from PEK to a ECDH derived encryption key. For more information on establishing ECDH derived keys, see the Creating keys in the *Amazon Web Services Payment Cryptography User Guide*.
+ *
+ * To translate a PIN block using DK (ZKA), you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`. Only one side of the translation can use a DK (ZKA) key, and the PIN block on that side must use ISO 9564 format 0. You can't use a DK (ZKA) key in a translation that specifies `IncomingAs2805Attributes`.
  *
  * The allowed combinations of PIN block format translations are guided by PCI. It is important to note that not all encrypted PIN block formats (example, format 1) require PAN (Primary Account Number) as input. And as such, PIN block format that requires PAN (example, formats 0,3,4) cannot be translated to a format (format 1) that does not require a PAN for generation.
  *
@@ -1637,8 +1756,8 @@ export const translatePinData: API.OperationMethod<
   TranslatePinDataError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(149, __c9, 5) as any as S.Schema<TranslatePinDataInput>,
-  output: __S(150, __c9, 6) as any as S.Schema<TranslatePinDataOutput>,
+  input: __S(151, __c9, 7) as any as S.Schema<TranslatePinDataInput>,
+  output: __S(152, __c9, 8) as any as S.Schema<TranslatePinDataOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1646,6 +1765,7 @@ export const translatePinData: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TranslatePinData",
@@ -1692,6 +1812,7 @@ export const verifyAuthRequestCryptogram: API.OperationMethod<
     ValidationException,
     VerificationFailedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "VerifyAuthRequestCryptogram",
@@ -1740,6 +1861,7 @@ export const verifyCardValidationData: API.OperationMethod<
     ValidationException,
     VerificationFailedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "VerifyCardValidationData",
@@ -1759,6 +1881,8 @@ export type VerifyMacError =
  * Verifies a Message Authentication Code (MAC).
  *
  * You can use this operation to verify MAC for message data authentication such as . In this operation, you must use the same message data, secret encryption key and MAC algorithm that was used to generate MAC. You can use this operation to verify a DUPKT, CMAC, HMAC or EMV MAC by setting generation attributes and algorithm to the associated values.
+ *
+ * To verify a MAC using DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
  *
  * For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the *Amazon Web Services Payment Cryptography User Guide*.
  *
@@ -1784,6 +1908,7 @@ export const verifyMac: API.OperationMethod<
     ValidationException,
     VerificationFailedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "VerifyMac",
@@ -1800,9 +1925,9 @@ export type VerifyPinDataError =
   | VerificationFailedException
   | CommonErrors;
 /**
- * Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For more information, see Verify PIN data in the *Amazon Web Services Payment Cryptography User Guide*.
+ * Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV, IBM3624, and stored PIN block comparison. For more information, see Verify PIN data in the *Amazon Web Services Payment Cryptography User Guide*.
  *
- * This operation verifies PIN data for user payment card. A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation uses PIN Verification Key (PVK) for PIN or PIN Offset generation and then encrypts it using PIN Encryption Key (PEK) to create an `EncryptedPinBlock` for transmission from Amazon Web Services Payment Cryptography.
+ * A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. For VISA PVV and IBM3624 methods, this operation uses a PIN Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming `EncryptedPinBlock`. For the stored PIN block comparison method, both keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment Cryptography compares the PIN in the incoming `EncryptedPinBlock` with the PIN in the stored encrypted PIN block.
  *
  * For information about valid keys for this operation, see Understanding key attributes and Key types for specific data operations in the *Amazon Web Services Payment Cryptography User Guide*.
  *
@@ -1820,8 +1945,8 @@ export const verifyPinData: API.OperationMethod<
   VerifyPinDataError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(227, __c14, 3) as any as S.Schema<VerifyPinDataInput>,
-  output: __S(228, __c14, 4) as any as S.Schema<VerifyPinDataOutput>,
+  input: __S(228, __c14, 4) as any as S.Schema<VerifyPinDataInput>,
+  output: __S(229, __c14, 5) as any as S.Schema<VerifyPinDataOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1830,6 +1955,7 @@ export const verifyPinData: API.OperationMethod<
     ValidationException,
     VerificationFailedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "VerifyPinData",
@@ -1919,7 +2045,7 @@ function __c2(j: number): any {
         S.Struct({
           KeyIdentifier: S.String,
           MessageData: SensitiveString,
-          GenerationAttributes: __S(51, __c3, 3),
+          GenerationAttributes: __S(53, __c3, 5),
           MacLength: S.optional(S.Number),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/mac/generate" }), svc, auth, proto, ver, rules),
@@ -1927,7 +2053,12 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GenerateMacInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ KeyArn: S.String, KeyCheckValue: S.String, Mac: SensitiveString }),
+        S.Struct({
+          KeyArn: S.String,
+          KeyCheckValue: S.String,
+          Mac: SensitiveString,
+          RandomValue: S.optional(SensitiveString),
+        }),
       ).annotate({ identifier: "GenerateMacOutput" });
   }
 }
@@ -1957,12 +2088,22 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "MacAlgorithmDukpt" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({ Algorithm: S.String, RandomValue: S.optional(SensitiveString) }),
+      ).annotate({ identifier: "MacAlgorithmZkaGenerate" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ Algorithm: S.String, RandomValue: SensitiveString }),
+      ).annotate({ identifier: "MacAlgorithmZkaVerify" });
+    case 5:
       return S.Union([
         /*@__PURE__*/ S.Struct({ Algorithm: S.String }),
         /*@__PURE__*/ S.Struct({ EmvMac: __S(49, __c3, 1) }),
         /*@__PURE__*/ S.Struct({ DukptIso9797Algorithm1: __S(50, __c3, 2) }),
         /*@__PURE__*/ S.Struct({ DukptIso9797Algorithm3: __S(50, __c3, 2) }),
         /*@__PURE__*/ S.Struct({ DukptCmac: __S(50, __c3, 2) }),
+        /*@__PURE__*/ S.Struct({ ZkaGenerate: __S(51, __c3, 3) }),
+        /*@__PURE__*/ S.Struct({ ZkaVerify: __S(52, __c3, 4) }),
       ]);
   }
 }
@@ -2268,6 +2409,14 @@ function __c9(j: number): any {
         S.Struct({ SystemTraceAuditNumber: S.String, TransactionAmount: S.String }),
       ).annotate({ identifier: "As2805PekDerivationAttributes" });
     case 5:
+      return S.suspend(() => S.Struct({ RandomValue: SensitiveString })).annotate({
+        identifier: "IncomingZkaPekDerivationAttributes",
+      });
+    case 6:
+      return S.suspend(() => S.Struct({ RandomValue: S.optional(SensitiveString) })).annotate({
+        identifier: "OutgoingZkaPekDerivationAttributes",
+      });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           IncomingKeyIdentifier: S.String,
@@ -2280,6 +2429,8 @@ function __c9(j: number): any {
           IncomingWrappedKey: S.optional(__S(290, __c18, 2)),
           OutgoingWrappedKey: S.optional(__S(290, __c18, 2)),
           IncomingAs2805Attributes: S.optional(__S(148, __c9, 4)),
+          IncomingZkaAttributes: S.optional(__S(149, __c9, 5)),
+          OutgoingZkaAttributes: S.optional(__S(150, __c9, 6)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pindata/translate" }),
@@ -2291,9 +2442,14 @@ function __c9(j: number): any {
           ),
         ),
       ).annotate({ identifier: "TranslatePinDataInput" });
-    case 6:
+    case 8:
       return S.suspend(() =>
-        S.Struct({ PinBlock: SensitiveString, KeyArn: S.String, KeyCheckValue: S.String }),
+        S.Struct({
+          PinBlock: SensitiveString,
+          KeyArn: S.String,
+          KeyCheckValue: S.String,
+          RandomValue: S.optional(SensitiveString),
+        }),
       ).annotate({ identifier: "TranslatePinDataOutput" });
   }
 }
@@ -2402,7 +2558,7 @@ function __c13(j: number): any {
           KeyIdentifier: S.String,
           MessageData: SensitiveString,
           Mac: SensitiveString,
-          VerificationAttributes: __S(51, __c3, 3),
+          VerificationAttributes: __S(53, __c3, 5),
           MacLength: S.optional(S.Number),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/mac/verify" }), svc, auth, proto, ver, rules),
@@ -2417,31 +2573,36 @@ function __c14(j: number): any {
         S.Struct({ PinVerificationKeyIndex: S.Number, VerificationValue: SensitiveString }),
       ).annotate({ identifier: "VisaPinVerification" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({ EncryptedPinBlock: SensitiveString, PinBlockFormat: S.String }),
+      ).annotate({ identifier: "StoredPinBlockVerification" });
+    case 2:
       return S.Union([
         /*@__PURE__*/ S.Struct({ VisaPin: __S(224, __c14, 0) }),
         /*@__PURE__*/ S.Struct({ Ibm3624Pin: __S(96, __c6, 0) }),
+        /*@__PURE__*/ S.Struct({ StoredPinBlock: __S(225, __c14, 1) }),
       ]);
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({ KeySerialNumber: S.String, DukptDerivationType: S.String }),
       ).annotate({ identifier: "DukptAttributes" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           VerificationKeyIdentifier: S.String,
           EncryptionKeyIdentifier: S.String,
-          VerificationAttributes: __S(225, __c14, 1),
+          VerificationAttributes: __S(226, __c14, 2),
           EncryptedPinBlock: SensitiveString,
           PrimaryAccountNumber: S.optional(SensitiveString),
           PinBlockFormat: S.String,
           PinDataLength: S.optional(S.Number),
-          DukptAttributes: S.optional(__S(226, __c14, 2)),
+          DukptAttributes: S.optional(__S(227, __c14, 3)),
           EncryptionWrappedKey: S.optional(__S(290, __c18, 2)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/pindata/verify" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "VerifyPinDataInput" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           VerificationKeyArn: S.String,
@@ -2469,7 +2630,7 @@ function __c16(j: number): any {
         S.Struct({
           KeyIdentifier: S.String.pipe(T.HttpLabel("KeyIdentifier")),
           CipherText: SensitiveString,
-          DecryptionAttributes: __S(273, __c17, 1),
+          DecryptionAttributes: __S(275, __c17, 3),
           WrappedKey: S.optional(__S(290, __c18, 2)),
         }).pipe(
           T.all(
@@ -2502,11 +2663,29 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "EmvEncryptionAttributes" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Mode: S.String,
+          RandomValue: S.optional(SensitiveString),
+          InitializationVector: S.optional(SensitiveString),
+        }),
+      ).annotate({ identifier: "ZkaEncryptAttributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Mode: S.String,
+          RandomValue: SensitiveString,
+          InitializationVector: S.optional(SensitiveString),
+        }),
+      ).annotate({ identifier: "ZkaDecryptAttributes" });
+    case 3:
       return S.Union([
         /*@__PURE__*/ S.Struct({ Symmetric: __S(304, __c19, 0) }),
         /*@__PURE__*/ S.Struct({ Asymmetric: __S(305, __c19, 1) }),
         /*@__PURE__*/ S.Struct({ Dukpt: __S(306, __c19, 2) }),
         /*@__PURE__*/ S.Struct({ Emv: __S(272, __c17, 0) }),
+        /*@__PURE__*/ S.Struct({ ZkaEncrypt: __S(273, __c17, 1) }),
+        /*@__PURE__*/ S.Struct({ ZkaDecrypt: __S(274, __c17, 2) }),
       ]);
   }
 }
@@ -2570,7 +2749,7 @@ function __c20(j: number): any {
         S.Struct({
           KeyIdentifier: S.String.pipe(T.HttpLabel("KeyIdentifier")),
           PlainText: SensitiveString,
-          EncryptionAttributes: __S(273, __c17, 1),
+          EncryptionAttributes: __S(275, __c17, 3),
           WrappedKey: S.optional(__S(290, __c18, 2)),
         }).pipe(
           T.all(
@@ -2589,6 +2768,7 @@ function __c20(j: number): any {
           KeyArn: S.String,
           KeyCheckValue: S.optional(S.String),
           CipherText: SensitiveString,
+          RandomValue: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "EncryptDataOutput" });
   }

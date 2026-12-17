@@ -1,0 +1,10 @@
+{
+  "description": "Require validateAwsExternalId's roleArn: a body without it returns 400 'Missing roleArn parameter' before any other check (live, 2026-10-03 and 2026-12-13), though the spec lists it as optional.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ValidateAwsExternalIdRequest/members/roleArn/traits/smithy.api#required",
+      "value": {}
+    }
+  ]
+}

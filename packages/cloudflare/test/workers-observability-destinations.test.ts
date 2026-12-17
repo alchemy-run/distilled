@@ -8,7 +8,7 @@ import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { fromApiToken } from "../src/credentials.ts";
-import { listObservabilityDestinations } from "../src/services/workers.ts";
+import { listDestinations } from "../src/services/observability.ts";
 
 const destination = (index: number) => ({
   configuration: {
@@ -58,7 +58,7 @@ describe("Workers observability destination pagination", () => {
     );
 
     const destinations = await Effect.runPromise(
-      Stream.runCollect(listObservabilityDestinations.items({ accountId: "test-account" })).pipe(
+      Stream.runCollect(listDestinations.items({ accountId: "test-account" })).pipe(
         Effect.provide(
           Layer.mergeAll(http, fromApiToken({ apiToken: Redacted.make("test-token") })),
         ),

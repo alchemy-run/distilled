@@ -1,0 +1,45 @@
+{
+  "description": "Operation names the spec does not give: 8 share one SDK name with another operation of the module (url-scanner.response.get, url-scanner.scan.create, url-scanner.scan.har.get, url-scanner.scan.screenshot.get, url-scanner.scans.har, url-scanner.responses.get, url-scanner.scans.create, url-scanner.scans.screenshot). Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.url_scanner#UrlscannerGetResponseText",
+      "path": "/shapes/com.cloudflare.url_scanner#GetResponseText"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.url_scanner#UrlscannerCreateScan",
+      "path": "/shapes/com.cloudflare.url_scanner#CreateScan"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.url_scanner#UrlscannerGetScanHar",
+      "path": "/shapes/com.cloudflare.url_scanner#GetScanHar"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.url_scanner#UrlscannerGetScanScreenshot",
+      "path": "/shapes/com.cloudflare.url_scanner#GetScanScreenshot"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.url_scanner#UrlscannerGetScanHarV2",
+      "path": "/shapes/com.cloudflare.url_scanner#GetScanHarV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.url_scanner#UrlscannerGetResponseV2",
+      "path": "/shapes/com.cloudflare.url_scanner#GetResponseV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.url_scanner#UrlscannerCreateScanV2",
+      "path": "/shapes/com.cloudflare.url_scanner#CreateScanV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.url_scanner#UrlscannerGetScanScreenshotV2",
+      "path": "/shapes/com.cloudflare.url_scanner#GetScanScreenshotV2"
+    }
+  ]
+}

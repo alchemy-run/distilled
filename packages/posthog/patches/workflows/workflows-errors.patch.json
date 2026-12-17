@@ -1,0 +1,317 @@
+{
+  "description": "From workflows-errors.patch.json: Auto-generated PostHog error responses (400/403/404) for tag \"workflows\". See generate-error-patches.ts.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsList/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsCreate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsRetrieve/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsUpdate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsPartialUpdate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsDestroy/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsBatchJobsList/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsBatchJobsCreate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsInvocationsCreate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsLogsRetrieve/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsMetricsRetrieve/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsMetricsTotalsRetrieve/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsSchedulesList/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsSchedulesCreate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsSchedulesPartialUpdate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsSchedulesDestroy/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsBulkDeleteCreate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#HogFlowsUserBlastRadiusCreate/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.posthog.workflows#BadRequest"
+        },
+        {
+          "target": "com.posthog.workflows#Forbidden"
+        },
+        {
+          "target": "com.posthog.workflows#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#Forbidden",
+      "before": "com.posthog.workflows#Conflict",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.posthog.workflows#NotFound",
+      "before": "com.posthog.workflows#Conflict",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

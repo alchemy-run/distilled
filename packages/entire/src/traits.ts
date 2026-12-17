@@ -8,7 +8,9 @@
 export {
   Body,
   Header,
+  IdempotencyToken,
   Query,
+  CommaDelimited,
   Label,
   Http,
   ResponseCode,

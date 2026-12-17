@@ -3,6 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { HuggingFaceServiceErrors } from "../errors.ts";
 import {
   HuggingFaceProtocol,
   type HuggingFaceOpError,
@@ -79,7 +80,12 @@ export type CreateWebhookRequestJobCase0Flavor =
 export type CreateWebhookRequestJobCase0Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type CreateWebhookRequestJobCase0LabelsMap = { [key: string]: string | undefined };
-export type CreateWebhookRequestJobCase0VolumesItemType = "bucket" | "model" | "dataset" | "space";
+export type CreateWebhookRequestJobCase0VolumesItemType =
+  | "bucket"
+  | "model"
+  | "dataset"
+  | "space"
+  | "container-creds";
 export interface CreateWebhookRequestJobCase0VolumesItem {
   type: CreateWebhookRequestJobCase0VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -88,12 +94,12 @@ export interface CreateWebhookRequestJobCase0VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount (true for repos, false default for buckets) */
+  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount as volumes in the job container. */
+/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
 export type CreateWebhookRequestJobCase0VolumesList =
   Array<CreateWebhookRequestJobCase0VolumesItem>;
 export type CreateWebhookRequestJobCase0ExposePortsList = Array<number>;
@@ -128,11 +134,13 @@ export interface CreateWebhookRequestJobCase0 {
   flavor: CreateWebhookRequestJobCase0Flavor | (string & {});
   arch?: CreateWebhookRequestJobCase0Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookRequestJobCase0LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount as volumes in the job container. */
+  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
   volumes?: CreateWebhookRequestJobCase0VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: CreateWebhookRequestJobCase0Expose | undefined;
@@ -179,7 +187,12 @@ export type CreateWebhookRequestJobCase1Flavor =
 export type CreateWebhookRequestJobCase1Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type CreateWebhookRequestJobCase1LabelsMap = { [key: string]: string | undefined };
-export type CreateWebhookRequestJobCase1VolumesItemType = "bucket" | "model" | "dataset" | "space";
+export type CreateWebhookRequestJobCase1VolumesItemType =
+  | "bucket"
+  | "model"
+  | "dataset"
+  | "space"
+  | "container-creds";
 export interface CreateWebhookRequestJobCase1VolumesItem {
   type: CreateWebhookRequestJobCase1VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -188,12 +201,12 @@ export interface CreateWebhookRequestJobCase1VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount (true for repos, false default for buckets) */
+  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount as volumes in the job container. */
+/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
 export type CreateWebhookRequestJobCase1VolumesList =
   Array<CreateWebhookRequestJobCase1VolumesItem>;
 export type CreateWebhookRequestJobCase1ExposePortsList = Array<number>;
@@ -226,11 +239,13 @@ export interface CreateWebhookRequestJobCase1 {
   flavor: CreateWebhookRequestJobCase1Flavor | (string & {});
   arch?: CreateWebhookRequestJobCase1Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookRequestJobCase1LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount as volumes in the job container. */
+  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
   volumes?: CreateWebhookRequestJobCase1VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: CreateWebhookRequestJobCase1Expose | undefined;
@@ -255,7 +270,7 @@ export interface CreateWebhookRequest {
   /** Secrets of the job started by the webhook, used together with `jobSourceId`: the source job's own secrets are never copied. On update, listed keys are replaced, an empty value removes a secret, and omitted keys keep their stored value. */
   secrets?: CreateWebhookRequestSecretsMap | undefined;
   domains: CreateWebhookRequestDomainsList;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export type CreateWebhookResponseWebhookJobCase0EnvironmentMap = {
   [key: string]: string | undefined;
@@ -303,6 +318,8 @@ export interface CreateWebhookResponseWebhookJobCase0 {
   command?: CreateWebhookResponseWebhookJobCase0CommandList | undefined;
   flavor: CreateWebhookResponseWebhookJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookResponseWebhookJobCase0LabelsMap | undefined;
   secrets?: CreateWebhookResponseWebhookJobCase0SecretsList | undefined;
@@ -353,6 +370,8 @@ export interface CreateWebhookResponseWebhookJobCase1 {
   command?: CreateWebhookResponseWebhookJobCase1CommandList | undefined;
   flavor: CreateWebhookResponseWebhookJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookResponseWebhookJobCase1LabelsMap | undefined;
   secrets?: CreateWebhookResponseWebhookJobCase1SecretsList | undefined;
@@ -453,6 +472,8 @@ export interface EnableDisableWebhookResponseWebhookJobCase0 {
   command?: EnableDisableWebhookResponseWebhookJobCase0CommandList | undefined;
   flavor: EnableDisableWebhookResponseWebhookJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: EnableDisableWebhookResponseWebhookJobCase0LabelsMap | undefined;
   secrets?: EnableDisableWebhookResponseWebhookJobCase0SecretsList | undefined;
@@ -505,6 +526,8 @@ export interface EnableDisableWebhookResponseWebhookJobCase1 {
   command?: EnableDisableWebhookResponseWebhookJobCase1CommandList | undefined;
   flavor: EnableDisableWebhookResponseWebhookJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: EnableDisableWebhookResponseWebhookJobCase1LabelsMap | undefined;
   secrets?: EnableDisableWebhookResponseWebhookJobCase1SecretsList | undefined;
@@ -597,6 +620,8 @@ export interface GetWebhookResponseWebhookJobCase0 {
   command?: GetWebhookResponseWebhookJobCase0CommandList | undefined;
   flavor: GetWebhookResponseWebhookJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: GetWebhookResponseWebhookJobCase0LabelsMap | undefined;
   secrets?: GetWebhookResponseWebhookJobCase0SecretsList | undefined;
@@ -645,6 +670,8 @@ export interface GetWebhookResponseWebhookJobCase1 {
   command?: GetWebhookResponseWebhookJobCase1CommandList | undefined;
   flavor: GetWebhookResponseWebhookJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: GetWebhookResponseWebhookJobCase1LabelsMap | undefined;
   secrets?: GetWebhookResponseWebhookJobCase1SecretsList | undefined;
@@ -735,6 +762,8 @@ export interface ListWebhooksResponseBodyItemJobCase0 {
   command?: ListWebhooksResponseBodyItemJobCase0CommandList | undefined;
   flavor: ListWebhooksResponseBodyItemJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: ListWebhooksResponseBodyItemJobCase0LabelsMap | undefined;
   secrets?: ListWebhooksResponseBodyItemJobCase0SecretsList | undefined;
@@ -785,6 +814,8 @@ export interface ListWebhooksResponseBodyItemJobCase1 {
   command?: ListWebhooksResponseBodyItemJobCase1CommandList | undefined;
   flavor: ListWebhooksResponseBodyItemJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: ListWebhooksResponseBodyItemJobCase1LabelsMap | undefined;
   secrets?: ListWebhooksResponseBodyItemJobCase1SecretsList | undefined;
@@ -886,7 +917,12 @@ export type UpdateWebhookRequestJobCase0Flavor =
 export type UpdateWebhookRequestJobCase0Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type UpdateWebhookRequestJobCase0LabelsMap = { [key: string]: string | undefined };
-export type UpdateWebhookRequestJobCase0VolumesItemType = "bucket" | "model" | "dataset" | "space";
+export type UpdateWebhookRequestJobCase0VolumesItemType =
+  | "bucket"
+  | "model"
+  | "dataset"
+  | "space"
+  | "container-creds";
 export interface UpdateWebhookRequestJobCase0VolumesItem {
   type: UpdateWebhookRequestJobCase0VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -895,12 +931,12 @@ export interface UpdateWebhookRequestJobCase0VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount (true for repos, false default for buckets) */
+  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount as volumes in the job container. */
+/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
 export type UpdateWebhookRequestJobCase0VolumesList =
   Array<UpdateWebhookRequestJobCase0VolumesItem>;
 export type UpdateWebhookRequestJobCase0ExposePortsList = Array<number>;
@@ -933,11 +969,13 @@ export interface UpdateWebhookRequestJobCase0 {
   flavor: UpdateWebhookRequestJobCase0Flavor | (string & {});
   arch?: UpdateWebhookRequestJobCase0Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookRequestJobCase0LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount as volumes in the job container. */
+  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
   volumes?: UpdateWebhookRequestJobCase0VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: UpdateWebhookRequestJobCase0Expose | undefined;
@@ -984,7 +1022,12 @@ export type UpdateWebhookRequestJobCase1Flavor =
 export type UpdateWebhookRequestJobCase1Arch = "amd64" | "arm64";
 /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
 export type UpdateWebhookRequestJobCase1LabelsMap = { [key: string]: string | undefined };
-export type UpdateWebhookRequestJobCase1VolumesItemType = "bucket" | "model" | "dataset" | "space";
+export type UpdateWebhookRequestJobCase1VolumesItemType =
+  | "bucket"
+  | "model"
+  | "dataset"
+  | "space"
+  | "container-creds";
 export interface UpdateWebhookRequestJobCase1VolumesItem {
   type: UpdateWebhookRequestJobCase1VolumesItemType | (string & {});
   /** Source identifier, e.g. 'username/my-bucket' or 'username/my-model' */
@@ -993,12 +1036,12 @@ export interface UpdateWebhookRequestJobCase1VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount (true for repos, false default for buckets) */
+  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
 }
-/** HuggingFace Buckets or Repos to mount as volumes in the job container. */
+/** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
 export type UpdateWebhookRequestJobCase1VolumesList =
   Array<UpdateWebhookRequestJobCase1VolumesItem>;
 export type UpdateWebhookRequestJobCase1ExposePortsList = Array<number>;
@@ -1031,11 +1074,13 @@ export interface UpdateWebhookRequestJobCase1 {
   flavor: UpdateWebhookRequestJobCase1Flavor | (string & {});
   arch?: UpdateWebhookRequestJobCase1Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookRequestJobCase1LabelsMap | undefined;
-  /** HuggingFace Buckets or Repos to mount as volumes in the job container. */
+  /** HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false. */
   volumes?: UpdateWebhookRequestJobCase1VolumesList | undefined;
   /** Ports to expose publicly through the jobs proxy. Each port is reachable at `https://<job_id>--<port>.<jobs-public-domain>`. Access requires a HF token with read access to the job's namespace, except for ports also listed in `portsPublic`. */
   expose?: UpdateWebhookRequestJobCase1Expose | undefined;
@@ -1061,7 +1106,7 @@ export interface UpdateWebhookRequest {
   /** Secrets of the job started by the webhook, used together with `jobSourceId`: the source job's own secrets are never copied. On update, listed keys are replaced, an empty value removes a secret, and omitted keys keep their stored value. */
   secrets?: UpdateWebhookRequestSecretsMap | undefined;
   domains: UpdateWebhookRequestDomainsList;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateWebhookResponseWebhookJobCase0EnvironmentMap = {
   [key: string]: string | undefined;
@@ -1109,6 +1154,8 @@ export interface UpdateWebhookResponseWebhookJobCase0 {
   command?: UpdateWebhookResponseWebhookJobCase0CommandList | undefined;
   flavor: UpdateWebhookResponseWebhookJobCase0Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookResponseWebhookJobCase0LabelsMap | undefined;
   secrets?: UpdateWebhookResponseWebhookJobCase0SecretsList | undefined;
@@ -1159,6 +1206,8 @@ export interface UpdateWebhookResponseWebhookJobCase1 {
   command?: UpdateWebhookResponseWebhookJobCase1CommandList | undefined;
   flavor: UpdateWebhookResponseWebhookJobCase1Flavor;
   timeoutSeconds: number | null;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookResponseWebhookJobCase1LabelsMap | undefined;
   secrets?: UpdateWebhookResponseWebhookJobCase1SecretsList | undefined;
@@ -1215,6 +1264,7 @@ export const createWebhook: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<CreateWebhookRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<CreateWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1232,6 +1282,7 @@ export const deleteWebhook: API.OperationMethod<
   input: __S(12, __c3, 0) as any as S.Schema<DeleteWebhookRequest>,
   output: __S(13, __c3, 1) as any as S.Schema<DeleteWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1249,6 +1300,7 @@ export const enableDisableWebhook: API.OperationMethod<
   input: __S(16, __c4, 0) as any as S.Schema<EnableDisableWebhookRequest>,
   output: __S(18, __c4, 2) as any as S.Schema<EnableDisableWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1266,6 +1318,7 @@ export const getWebhook: API.OperationMethod<
   input: __S(20, __c5, 0) as any as S.Schema<GetWebhookRequest>,
   output: __S(22, __c5, 2) as any as S.Schema<GetWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1283,6 +1336,7 @@ export const listWebhooks: API.OperationMethod<
   input: __S(24, __c6, 0) as any as S.Schema<ListWebhooksRequest>,
   output: __S(27, __c6, 3) as any as S.Schema<ListWebhooksResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1300,6 +1354,7 @@ export const replayWebhookLog: API.OperationMethod<
   input: __S(28, __c7, 0) as any as S.Schema<ReplayWebhookLogRequest>,
   output: __S(29, __c7, 1) as any as S.Schema<ReplayWebhookLogResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1317,6 +1372,7 @@ export const updateWebhook: API.OperationMethod<
   input: __S(32, __c8, 0) as any as S.Schema<UpdateWebhookRequest>,
   output: __S(34, __c8, 2) as any as S.Schema<UpdateWebhookResponse>,
   errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,

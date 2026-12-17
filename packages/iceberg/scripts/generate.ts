@@ -1,6 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { readFileSync } from "node:fs";
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model scripts/convert.ts converts into the
  * Iceberg REST Catalog Effect SDK.
@@ -19,6 +17,9 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * snake_case (`metadata_location`) with a `jsonName` back to the wire,
  * which is also how PyIceberg names them.
  */
+
+import { readFileSync } from "node:fs";
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -62,16 +63,12 @@ const spec = (model: any): SdkSpec => ({
     },
   ],
 
-  // Sensitive strings (vended storage credentials, tokens): Redacted on the
-  // way out, `string | Redacted` accepted on the way in (the REST protocol
-  // unwraps).
+  // Sensitive strings (vended storage credentials, tokens): Redacted both ways:
+  // decoded values arrive Redacted, and a caller sends Redacted (the REST
+  // protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Iceberg's `oneOf` unions — table/view updates and requirements
   // (discriminated by `action` / `type`), schema types, planning results —
@@ -110,6 +107,7 @@ const spec = (model: any): SdkSpec => ({
     contextType: "IcebergOpContext",
     commonErrorType: "IcebergOpError",
     commonErrorClasses: [],
+    serviceErrors: "IcebergServiceErrors",
     protocol: "IcebergProtocol",
     retry: "Retry.Retry",
   },

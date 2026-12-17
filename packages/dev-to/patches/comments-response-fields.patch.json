@@ -1,0 +1,31 @@
+{
+  "description": "Add wire fields returned by live Forem comment endpoints on https://dev.to (observed 2026-12-05 on GET /api/comments?a_id=... and GET /api/comments/{id}): Comment includes body_html, user (SharedUser), and recursive children (Comment[]); GET /api/comments/{id} returns Comment rather than Unit.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Comment/members/body_html",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Comment/members/user",
+      "value": {
+        "target": "to.dev.api#SharedUser"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Comment/members/children",
+      "value": {
+        "target": "to.dev.api#GetCommentsByArticleIdResponseBodyList"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#GetCommentById/output/target",
+      "value": "to.dev.api#Comment"
+    }
+  ]
+}

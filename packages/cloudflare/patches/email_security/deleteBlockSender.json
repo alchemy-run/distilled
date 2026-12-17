@@ -1,0 +1,20 @@
+{
+  "description": "Align email_security#SettingsBlockSendersDelete with distilled cloudflare/email-security deleteSettingBlockSender",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_security#DeleteBlockSender/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.email_security#BlockSenderNotFound"
+        },
+        {
+          "target": "com.cloudflare.email_security#EmailSecurityNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.email_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

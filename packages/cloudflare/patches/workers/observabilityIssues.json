@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.workers#ScriptsSettingsEditRequestObservability/members/enabled/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.workers#EditLegacyScriptSettingsRequestObservability/members/enabled/traits/smithy.api#required"
     }
   ]
 }

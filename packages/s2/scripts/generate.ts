@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the S2
  * Effect SDK.
@@ -20,6 +19,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * after the tag slug (`access_tokens.ts`) while the barrel exports them
  * camelCased (`accessTokens.listAccessTokens`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -54,16 +55,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings — the `access_token` an issue call answers with:
-  // Redacted on the way out, `string | Redacted` accepted on the way in (the
+  // Sensitive strings — the `access_token` an issue call answers with: Redacted
+  // both ways: decoded values arrive Redacted, and a caller sends Redacted (the
   // REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // S2's `oneOf` unions — the Metric variants (discriminated by `type`),
   // RetentionPolicy (`infinite` vs `max_age`), the AppendConditionFailed
@@ -93,10 +90,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "S2OpContext",
     commonErrorType: "S2OpError",
-    // No per-operation error classes: the spec types every failure as the
-    // shared ErrorInfo envelope, so every status rides S2OpError and the
-    // protocol picks the class (see src/errors.ts).
-    commonErrorClasses: ["UnknownS2Error"],
+    serviceErrors: "S2ServiceErrors",
     protocol: "S2Protocol",
     retry: "Retry.Retry",
   },

@@ -125,22 +125,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.posthog.warehouse_tables#WarehouseTablesFileCreate/errors",
-      "before": "traits",
-      "value": [
-        {
-          "target": "com.posthog.warehouse_tables#BadRequest"
-        },
-        {
-          "target": "com.posthog.warehouse_tables#Forbidden"
-        },
-        {
-          "target": "com.posthog.warehouse_tables#NotFound"
-        }
-      ]
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.posthog.warehouse_tables#BadRequest",
       "before": "com.posthog.warehouse_tables#WarehouseTables",
       "value": {

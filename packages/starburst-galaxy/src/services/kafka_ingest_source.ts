@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownStarburstGalaxyError } from "../errors.ts";
+import { StarburstGalaxyServiceErrors } from "../errors.ts";
 import { paginateToken } from "../pagination.ts";
 import {
   StarburstGalaxyProtocol,
@@ -39,7 +39,12 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -49,7 +54,12 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -59,7 +69,12 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +84,12 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Kafka broker addresses */
 export type CreateKafkaIngestSourceRequestKafkaBrokersList = Array<string>;
@@ -85,20 +105,19 @@ export interface KafkaAuthSaslPlainAuth {
   /** SASL username */
   username: string;
   /** SASL password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type KafkaAuthSaslScramAuthAuthType = "saslScramAuth";
-/** SCRAM hash algorithm */
-export type KafkaAuthSaslScramAuthScramType = "Sha256" | "Sha512";
+export type ScramType = "Sha256" | "Sha512";
 /** SASL/SCRAM authentication over TLS */
 export interface KafkaAuthSaslScramAuth {
   authType: KafkaAuthSaslScramAuthAuthType;
   /** SASL username */
   username: string;
   /** SASL password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SCRAM hash algorithm */
-  scramType: KafkaAuthSaslScramAuthScramType | (string & {});
+  scramType: ScramType | (string & {});
 }
 export type KafkaAuthIamAuthAuthType = "iamAuth";
 /** AWS IAM role authentication */
@@ -174,20 +193,18 @@ export interface KafkaAuthPatchSaslPlainAuthPatch {
   /** SASL username */
   username?: string | undefined;
   /** SASL password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type KafkaAuthPatchSaslScramAuthPatchAuthType = "saslScramAuth";
-/** SCRAM hash algorithm */
-export type KafkaAuthPatchSaslScramAuthPatchScramType = "Sha256" | "Sha512";
 /** SASL/SCRAM authentication over TLS */
 export interface KafkaAuthPatchSaslScramAuthPatch {
   authType: KafkaAuthPatchSaslScramAuthPatchAuthType;
   /** SASL username */
   username?: string | undefined;
   /** SASL password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SCRAM hash algorithm */
-  scramType?: KafkaAuthPatchSaslScramAuthPatchScramType | (string & {}) | undefined;
+  scramType?: ScramType | (string & {}) | undefined;
 }
 export type KafkaAuthPatchIamAuthPatchAuthType = "iamAuth";
 /** AWS IAM role authentication */
@@ -266,7 +283,8 @@ export const createKafkaIngestSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<CreateKafkaIngestSourceRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<KafkaIngestSource>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -287,7 +305,8 @@ export const deleteKafkaIngestSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<DeleteKafkaIngestSourceRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<DeleteKafkaIngestSourceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -304,7 +323,8 @@ export const getKafkaIngestSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<GetKafkaIngestSourceRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<KafkaIngestSource>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -327,7 +347,8 @@ export const listKafkaIngestSources: API.PaginatedOperationMethod<
   () => ({
     input: __S(48, __c6, 0) as any as S.Schema<ListKafkaIngestSourcesRequest>,
     output: __S(50, __c6, 2) as any as S.Schema<PaginatedKafkaIngestSource>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -358,7 +379,8 @@ export const updateKafkaIngestSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(60, __c7, 4) as any as S.Schema<UpdateKafkaIngestSourceRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<UpdateKafkaIngestSourceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,

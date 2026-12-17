@@ -1,0 +1,20 @@
+{
+  "description": "Align vectorize#IndexesMetadataIndexDelete with distilled cloudflare/vectorize deleteIndexMetadataIndex",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.vectorize#DeleteMetadataIndex/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.vectorize#NotFound"
+        },
+        {
+          "target": "com.cloudflare.vectorize#Gone"
+        },
+        {
+          "target": "com.cloudflare.vectorize#MetadataIndexNotFound"
+        }
+      ]
+    }
+  ]
+}

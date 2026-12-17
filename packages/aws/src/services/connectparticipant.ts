@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -159,7 +160,7 @@ export type AttachmentIdList = string[];
 export type NonEmptyClientToken = string;
 export interface CompleteAttachmentUploadRequest {
   AttachmentIds: string[];
-  ClientToken: string;
+  ClientToken?: string | undefined;
   ConnectionToken: string;
 }
 export interface CompleteAttachmentUploadResponse {}
@@ -185,10 +186,10 @@ export interface ConnectionCredentials {
   Expiry?: string | undefined;
 }
 export type AttendeeId = string;
-export type JoinToken = string | redacted.Redacted<string>;
+export type JoinToken = redacted.Redacted<string>;
 export interface Attendee {
   AttendeeId?: string | undefined;
-  JoinToken?: string | redacted.Redacted<string> | undefined;
+  JoinToken?: redacted.Redacted<string> | undefined;
 }
 export type URI = string;
 export interface WebRTCMediaPlacement {
@@ -226,21 +227,21 @@ export interface DescribeViewRequest {
 }
 export type ViewId = string;
 export type ARN = string;
-export type ViewName = string | redacted.Redacted<string>;
+export type ViewName = redacted.Redacted<string>;
 export type ViewVersion = number;
-export type ViewInputSchema = string | redacted.Redacted<string>;
-export type ViewTemplate = string | redacted.Redacted<string>;
-export type ViewAction = string | redacted.Redacted<string>;
-export type ViewActions = (string | redacted.Redacted<string>)[];
+export type ViewInputSchema = redacted.Redacted<string>;
+export type ViewTemplate = redacted.Redacted<string>;
+export type ViewAction = redacted.Redacted<string>;
+export type ViewActions = redacted.Redacted<string>[];
 export interface ViewContent {
-  InputSchema?: string | redacted.Redacted<string> | undefined;
-  Template?: string | redacted.Redacted<string> | undefined;
-  Actions?: (string | redacted.Redacted<string>)[] | undefined;
+  InputSchema?: redacted.Redacted<string> | undefined;
+  Template?: redacted.Redacted<string> | undefined;
+  Actions?: redacted.Redacted<string>[] | undefined;
 }
 export interface View {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Version?: number | undefined;
   Content?: ViewContent | undefined;
 }
@@ -395,7 +396,7 @@ export interface StartAttachmentUploadRequest {
   ContentType: string;
   AttachmentSizeInBytes: number;
   AttachmentName: string;
-  ClientToken: string;
+  ClientToken?: string | undefined;
   ConnectionToken: string;
 }
 export type MetadataUrl = string;
@@ -457,6 +458,7 @@ export const cancelParticipantAuthentication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelParticipantAuthentication",
@@ -501,6 +503,7 @@ export const completeAttachmentUpload: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CompleteAttachmentUpload",
@@ -594,6 +597,7 @@ export const createParticipantConnection: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateParticipantConnection",
@@ -628,6 +632,7 @@ export const describeView: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeView",
@@ -666,6 +671,7 @@ export const disconnectParticipant: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisconnectParticipant",
@@ -710,6 +716,7 @@ export const getAttachment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAttachment",
@@ -755,6 +762,7 @@ export const getAuthenticationUrl: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAuthenticationUrl",
@@ -812,6 +820,7 @@ export const getTranscript: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTranscript",
@@ -864,6 +873,7 @@ export const sendEvent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendEvent",
@@ -902,6 +912,7 @@ export const sendMessage: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendMessage",
@@ -943,6 +954,7 @@ export const startAttachmentUpload: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartAttachmentUpload",
@@ -1227,7 +1239,7 @@ function __c7(j: number): any {
           ContentType: S.String,
           AttachmentSizeInBytes: S.Number,
           AttachmentName: S.String,
-          ClientToken: S.String.pipe(T.IdempotencyToken()),
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
@@ -1295,7 +1307,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AttachmentIds: __S(160, __c10, 0),
-          ClientToken: S.String.pipe(T.IdempotencyToken()),
+          ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(

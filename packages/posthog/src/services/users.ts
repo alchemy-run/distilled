@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { PosthogServiceErrors } from "../errors.ts";
 import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -34,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +52,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +69,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateUsersCredentialsReviewCompleteRequest {
   uuid: string;
@@ -64,11 +83,11 @@ export interface CreateUsersCredentialsReviewCompleteRequest {
 export interface CreateUsersCredentialsReviewCompleteResponse {}
 export interface UserCodexAuthTokens {
   /** The ChatGPT access token (a JWT) from the `tokens` object of the Codex `auth.json`. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The single-use ChatGPT refresh token from the same `tokens` object. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The OpenID id token from the same `tokens` object, when present. Used to read the account email. */
-  id_token?: string | null | undefined;
+  id_token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateUsersIntegrationsCodexRequest {
   uuid: string;
@@ -102,6 +121,8 @@ export interface CreateUsersOnboardingSkipRequest {
   /** Onboarding step key the user was on when skipping, for analytics only. */
   step_at_skip?: string | undefined;
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 /** Map of notification preferences. Keys include `plugin_disabled`, `all_weekly_report_disabled`, `project_weekly_digest_disabled`, `error_tracking_weekly_digest_project_enabled`, `web_analytics_weekly_digest_project_enabled`, `organization_member_join_email_disabled`, `data_pipeline_error_threshold` (number between 0.0 and 1.0), and other per-topic switches. Values are either booleans, or (for per-project/per-resource keys) a map of IDs to booleans. Only the keys you send are updated -- other preferences stay as-is. */
 export type UserOutputNotificationSettingsMap = { [key: string]: unknown | undefined };
 /** * `approval_requested` - approval_requested * `approval_resolved` - approval_resolved * `data_catalog_weekly_digest` - data_catalog_weekly_digest * `discussions_mentioned` - discussions_mentioned * `error_tracking_issue_assigned` - error_tracking_issue_assigned * `error_tracking_weekly_digest_project_enabled` - error_tracking_weekly_digest_project_enabled * `materialized_view_sync_failed` - materialized_view_sync_failed * `materialized_view_sync_failed_daily` - materialized_view_sync_failed_daily * `materialized_view_sync_failed_immediate` - materialized_view_sync_failed_immediate * `organization_member_join_email_disabled` - organization_member_join_email_disabled * `pipeline_notifications_disabled` - pipeline_notifications_disabled * `project_weekly_digest_disabled` - project_weekly_digest_disabled * `web_analytics_weekly_digest_project_enabled` - web_analytics_weekly_digest_project_enabled */
@@ -738,7 +759,7 @@ export interface TeamBasic {
   uuid?: string | undefined;
   organization?: string | undefined;
   project_id?: number | undefined;
-  api_token?: string | Redacted.Redacted<string> | undefined;
+  api_token?: Redacted.Redacted<string> | undefined;
   name?: string | undefined;
   completed_snippet_onboarding?: boolean | undefined;
   has_completed_onboarding_for?: unknown | undefined;
@@ -757,7 +778,7 @@ export interface OrganizationTeamBasic {
   uuid: string;
   organization: string;
   project_id: number;
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   name: string;
   completed_snippet_onboarding: boolean;
   has_completed_onboarding_for: unknown;
@@ -768,11 +789,11 @@ export interface OrganizationTeamBasic {
   /** The project group shown in the organization project switcher, or null if it has no group. */
   project_group: string | null;
 }
-export type OrganizationTeamsList = Array<OrganizationTeamBasic>;
-export type OrganizationProjectsItemMap = { [key: string]: unknown | undefined };
-export type OrganizationProjectsList = Array<OrganizationProjectsItemMap>;
-export type OrganizationAvailableProductFeaturesList = Array<unknown>;
-export type OrganizationMetadataMap = { [key: string]: string | undefined };
+export type OrganizationOutputTeamsList = Array<OrganizationTeamBasic>;
+export type OrganizationOutputProjectsItemMap = { [key: string]: unknown | undefined };
+export type OrganizationOutputProjectsList = Array<OrganizationOutputProjectsItemMap>;
+export type OrganizationOutputAvailableProductFeaturesList = Array<unknown>;
+export type OrganizationOutputMetadataMap = { [key: string]: string | undefined };
 export interface OrganizationMemberNoticeAction {
   /** Text on the button shown next to the notice. */
   label: string;
@@ -785,7 +806,25 @@ export interface OrganizationMemberNotice {
   /** Optional link button shown on the right of the banner. */
   action?: OrganizationMemberNoticeAction | null | undefined;
 }
-export interface Organization {
+/** IP addresses and CIDR blocks allowed to access this organization. Empty means every IP is allowed. */
+export type OrganizationOutputIpRestrictionsList = Array<string>;
+/** * `scim` - SCIM */
+export type IPRestrictionFeatureAreaEnum = "scim";
+/** Feature areas excluded from organization IP restrictions. */
+export type OrganizationOutputIpRestrictionsExcludedFeatureAreasList =
+  Array<IPRestrictionFeatureAreaEnum>;
+/** IDs of organization members excluded from IP restrictions. Visible to organization admins. */
+export type OrganizationOutputIpRestrictionsExcludedUserIdsList = Array<number>;
+export interface OrganizationExternalProjectLink {
+  id: string;
+  /** Name shown for the project in the project switcher. */
+  name: string;
+  /** Full URL of the project on the other PostHog instance. */
+  url: string;
+}
+/** Projects on other PostHog instances, such as another cloud region, shown in the project switcher. Set by PostHog staff. */
+export type OrganizationOutputExternalProjectLinksList = Array<OrganizationExternalProjectLink>;
+export interface OrganizationOutput {
   id?: string | undefined;
   name?: string | undefined;
   slug?: string | undefined;
@@ -796,16 +835,18 @@ export interface Organization {
   /** When the requesting user joined this organization. Null if the user is not a member. */
   membership_joined_at: string | null;
   plugins_access_level?: OrganizationPluginsAccessLevelEnum | undefined;
-  teams?: OrganizationTeamsList | undefined;
-  projects?: OrganizationProjectsList | undefined;
-  available_product_features?: OrganizationAvailableProductFeaturesList | null | undefined;
+  teams?: OrganizationOutputTeamsList | undefined;
+  projects?: OrganizationOutputProjectsList | undefined;
+  available_product_features?: OrganizationOutputAvailableProductFeaturesList | null | undefined;
   /** Legacy field; member-join emails are controlled per user in account notification settings. */
   is_member_join_email_enabled?: boolean | undefined;
-  metadata?: OrganizationMetadataMap | undefined;
+  metadata?: OrganizationOutputMetadataMap | undefined;
   customer_id?: string | null | undefined;
   enforce_2fa?: boolean | null | undefined;
   /** When True, logins, signups, and invites for this organization are restricted to email addresses on its verified domains. */
   enforce_verified_domains?: boolean | null | undefined;
+  /** When True and the organization has member governance, its members can't belong to any other organization. */
+  enforce_exclusive_membership?: boolean | undefined;
   members_can_invite?: boolean | null | undefined;
   /** When True, organization members (below admin) are allowed to create new projects. Admins and owners can always create projects. */
   members_can_create_projects?: boolean | null | undefined;
@@ -819,6 +860,8 @@ export interface Organization {
   member_notice?: OrganizationMemberNotice | null | undefined;
   member_count?: number | undefined;
   is_ai_data_processing_approved?: boolean | null | undefined;
+  /** When True, AI data processing cannot be turned on through the UI or API, and members cannot ask admins to turn it on. Set at the organization's request. */
+  is_ai_data_processing_locked: boolean | null;
   /** When True, this organization allows its data to be used to train PostHog AI models. */
   is_ai_training_opted_in?: boolean | null | undefined;
   /** When True, the AI training opt-out setting cannot be modified through the UI or API. */
@@ -839,6 +882,22 @@ export interface Organization {
   is_pending_deletion?: boolean | null | undefined;
   /** When True, access controls resolve with the most specific matching rule. When False, the legacy resolution order applies. */
   uses_most_specific_access_resolution?: boolean | null | undefined;
+  /** IP addresses and CIDR blocks allowed to access this organization. Empty means every IP is allowed. */
+  ip_restrictions?: OrganizationOutputIpRestrictionsList | undefined;
+  /** When False, the IP allowlist is kept but not enforced. */
+  ip_restrictions_enabled?: boolean | undefined;
+  /** Feature areas excluded from organization IP restrictions. */
+  ip_restrictions_excluded_feature_areas?:
+    | OrganizationOutputIpRestrictionsExcludedFeatureAreasList
+    | undefined;
+  /** IDs of organization members excluded from IP restrictions. Visible to organization admins. */
+  ip_restrictions_excluded_user_ids?:
+    | OrganizationOutputIpRestrictionsExcludedUserIdsList
+    | undefined;
+  /** A warning when the current request's IP address is not in the saved allowlist. */
+  ip_restrictions_warning: string | null;
+  /** Projects on other PostHog instances, such as another cloud region, shown in the project switcher. Set by PostHog staff. */
+  external_project_links: OrganizationOutputExternalProjectLinksList;
 }
 /** Serializer for `Organization` model with minimal attributes to speeed up loading and transfer times. Also used for nested serializers. */
 export interface OrganizationBasic {
@@ -878,13 +937,14 @@ export type RoleAtOrganizationEnum =
   | "sales"
   | "student"
   | "other";
-/** * `delegated` - Delegated to teammate * `later` - Skipped for later * `other` - Other * `provisioned` - Account provisioned by a partner * `connector` - Signed up through an OAuth connector */
+/** * `delegated` - Delegated to teammate * `later` - Skipped for later * `other` - Other * `provisioned` - Account provisioned by a partner * `connector` - Signed up through an OAuth connector * `device_login` - Signed up through an OAuth device login */
 export type OnboardingSkippedReasonEnum =
   | "delegated"
   | "later"
   | "other"
   | "provisioned"
-  | "connector";
+  | "connector"
+  | "device_login";
 /** Real-time notification types that currently have a live dispatch site. Drives the in-app notifications settings UI. Read-only. */
 export type UserOutputActiveRealtimeNotificationTypesList = Array<string>;
 /** Shape of each item in UserSerializer.pending_invites. */
@@ -900,6 +960,8 @@ export interface UserOutput {
   date_joined?: string | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -916,7 +978,7 @@ export interface UserOutput {
   has_password?: boolean | undefined;
   id?: number | undefined;
   /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
+  is_staff: boolean;
   is_impersonated?: boolean | null | undefined;
   is_impersonated_until?: string | null | undefined;
   is_impersonated_read_only?: boolean | null | undefined;
@@ -926,7 +988,7 @@ export interface UserOutput {
   /** When the last re-authentication stops counting as fresh. Changing `email` after this needs a new re-authentication. Null when the session has none on record. */
   fresh_reauth_expires_at?: string | null | undefined;
   team?: TeamBasic | undefined;
-  organization?: Organization | undefined;
+  organization?: OrganizationOutput | undefined;
   organizations?: UserOutputOrganizationsList | undefined;
   events_column_config?: unknown | undefined;
   is_2fa_enabled?: boolean | undefined;
@@ -953,6 +1015,8 @@ export interface UserOutput {
   onboarding_delegated_to_organization_id?: string | null | undefined;
   onboarding_delegation_accepted_at?: string | null | undefined;
   is_organization_first_user?: boolean | null | undefined;
+  /** Whether this user can create a new organization. Null unless the user is the requesting user. */
+  can_create_organization: boolean | null;
   /** Real-time notification types that currently have a live dispatch site. Drives the in-app notifications settings UI. Read-only. */
   active_realtime_notification_types?: UserOutputActiveRealtimeNotificationTypesList | undefined;
   pending_invites?: UserOutputPendingInvitesList | undefined;
@@ -966,7 +1030,7 @@ export type UserPushTokenPlatformEnum = "ios" | "android" | "web";
 export interface CreateUsersPushTokenRequest {
   uuid: string;
   /** Opaque push token issued by the device's platform push service (e.g. an Expo push token). */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** Device platform the token was issued for. One of `ios`, `android`, or `web`. * `ios` - iOS * `android` - Android * `web` - Web */
   platform: UserPushTokenPlatformEnum | (string & {});
 }
@@ -1001,13 +1065,11 @@ export interface CreateUsersRequestEmailVerificationRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: CreateUsersRequestEmailVerificationRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: CreateUsersRequestEmailVerificationRequestThemeMode | null | undefined;
@@ -1043,13 +1105,11 @@ export interface CreateUsersScenePersonalisationRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: CreateUsersScenePersonalisationRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: CreateUsersScenePersonalisationRequestThemeMode | null | undefined;
@@ -1078,6 +1138,8 @@ export interface CreateUsersSignalAutonomyRequest {
   slack_notification_direct_message?: boolean | undefined;
   /** P0 is highest. Null = notify for every priority. When set, reports without a priority judgment do not notify. * `P0` - P0 * `P1` - P1 * `P2` - P2 * `P3` - P3 * `P4` - P4 */
   slack_notification_min_priority?: AutonomyPriorityEnum | (string & {}) | null | undefined;
+  /** Set false to opt out of automatic Slack direct messages for P0 to P2 reports across all projects, or true to receive them again. True by default. */
+  slack_automatic_direct_messages?: boolean | undefined;
   /** Add this user as a GitHub assignee on implementation pull requests for reports that suggest them as reviewer. Off by default. Turning it off stops future assignment and never removes an existing assignee. */
   github_assign_on_pull_request?: boolean | undefined;
   /** Open implementation pull requests for reports that suggest this user as reviewer ready for review instead of draft, so the full CI matrix runs without anybody clicking Ready. Null follows the project default. A ready pull request runs the full matrix on every push. */
@@ -1106,6 +1168,8 @@ export interface SignalUserAutonomyConfig {
     | SignalUserAutonomyConfigSlackNotificationMinPriority
     | null
     | undefined;
+  /** Whether to receive automatic Slack direct messages for P0 to P2 reports assigned to this user across all projects. True by default; a missing config row also counts as true. */
+  slack_automatic_direct_messages?: boolean | undefined;
   /** Whether to add this user as a GitHub assignee on implementation pull requests for reports that suggest them as reviewer. Off by default. Assignment is additive, so turning it off never removes an assignee from a pull request that already has one. */
   github_assign_on_pull_request?: boolean | undefined;
   /** Whether implementation pull requests for reports that suggest this user as reviewer open ready for review instead of draft, so the full CI matrix starts right away. Null follows the project's default_open_pull_request_ready. Applies only when the pull request is created; a pull request somebody converts back to draft stays draft. */
@@ -1133,13 +1197,11 @@ export interface CreateUsersTwoFactorBackupCodeRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: CreateUsersTwoFactorBackupCodeRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: CreateUsersTwoFactorBackupCodeRequestThemeMode | null | undefined;
@@ -1173,13 +1235,11 @@ export interface CreateUsersValidate2faRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: CreateUsersValidate2faRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: CreateUsersValidate2faRequestThemeMode | null | undefined;
@@ -1459,13 +1519,11 @@ export interface UpdateUserRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UpdateUserRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UpdateUserRequestThemeMode | null | undefined;
@@ -1502,13 +1560,11 @@ export interface UpdateUsersHedgehogConfigPartialRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UpdateUsersHedgehogConfigPartialRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UpdateUsersHedgehogConfigPartialRequestThemeMode | null | undefined;
@@ -1542,13 +1598,11 @@ export interface UpdateUsersPartialRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UpdateUsersPartialRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UpdateUsersPartialRequestThemeMode | null | undefined;
@@ -1598,13 +1652,11 @@ export interface UsersCancelEmailChangeRequestPartialUpdateRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UsersCancelEmailChangeRequestPartialUpdateRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UsersCancelEmailChangeRequestPartialUpdateRequestThemeMode | null | undefined;
@@ -1685,6 +1737,10 @@ export interface UsersIntegrationsGithubStartCreateRequest {
   team_id?: number | null | undefined;
   /** Optional client hint (e.g. posthog_code) for return routing after OAuth. */
   connect_from?: string | undefined;
+  /** Sign in with GitHub and link the installations the account can already access, instead of opening GitHub's install page. That page never returns to PostHog for an account that already has the App installed. When the account can access no installation, the flow continues to the install page. */
+  discover?: boolean | undefined;
+  /** Relative path on this site to return to after linking. Only used with `discover`. */
+  next?: string | undefined;
 }
 export interface UserGitHubLinkStartResponse {
   /** URL to open in the browser to install or authorize the GitHub App for this user. */
@@ -1718,7 +1774,7 @@ export interface RevokeOtherSessionsResponse {
 export interface UsersPushTokensUnregisterCreateRequest {
   uuid: string;
   /** The opaque push token to remove for the authenticated user. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface UsersPushTokensUnregisterCreateResponse {}
 /** Map of notification preferences. Keys include `plugin_disabled`, `all_weekly_report_disabled`, `project_weekly_digest_disabled`, `error_tracking_weekly_digest_project_enabled`, `web_analytics_weekly_digest_project_enabled`, `organization_member_join_email_disabled`, `data_pipeline_error_threshold` (number between 0.0 and 1.0), and other per-topic switches. Values are either booleans, or (for per-project/per-resource keys) a map of IDs to booleans. Only the keys you send are updated -- other preferences stay as-is. */
@@ -1739,13 +1795,11 @@ export interface UsersTwoFactorDisableCreateRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UsersTwoFactorDisableCreateRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UsersTwoFactorDisableCreateRequestThemeMode | null | undefined;
@@ -1783,13 +1837,11 @@ export interface UsersTwoFactorValidateCreateRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UsersTwoFactorValidateCreateRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The user's current password. Required when changing `password` if the user already has a usable password set. */
-  current_password?: string | Redacted.Redacted<string> | undefined;
+  current_password?: Redacted.Redacted<string> | undefined;
   events_column_config?: unknown | undefined;
   has_seen_product_intro_for?: unknown | undefined;
   theme_mode?: UsersTwoFactorValidateCreateRequestThemeMode | null | undefined;
@@ -1823,6 +1875,7 @@ export const createUsersCredentialsReviewComplete: API.OperationMethod<
   input: __S(704, __c22, 0) as any as S.Schema<CreateUsersCredentialsReviewCompleteRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<CreateUsersCredentialsReviewCompleteResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1840,6 +1893,7 @@ export const createUsersIntegrationsCodex: API.OperationMethod<
   input: __S(1089, __c34, 1) as any as S.Schema<CreateUsersIntegrationsCodexRequest>,
   output: __S(1120, __c35, 0) as any as S.Schema<UserCodexIntegration>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1865,6 +1919,7 @@ export const createUsersIntegrationsGithubPrepareCallback: API.OperationMethod<
     0,
   ) as any as S.Schema<CreateUsersIntegrationsGithubPrepareCallbackResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1880,8 +1935,9 @@ export const createUsersOnboardingSkip: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<CreateUsersOnboardingSkipRequest>,
-  output: __S(1521, __c47, 17) as any as S.Schema<UserOutput>,
+  output: __S(1525, __c47, 21) as any as S.Schema<UserOutput>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1899,6 +1955,7 @@ export const createUsersPushToken: API.OperationMethod<
   input: __S(1568, __c49, 0) as any as S.Schema<CreateUsersPushTokenRequest>,
   output: __S(1569, __c49, 1) as any as S.Schema<UserPushTokenItem>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1915,6 +1972,7 @@ export const createUsersRequestEmailVerification: API.OperationMethod<
   input: __S(1600, __c50, 0) as any as S.Schema<CreateUsersRequestEmailVerificationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<CreateUsersRequestEmailVerificationResponse>,
   errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1935,6 +1993,7 @@ export const createUsersScenePersonalisation: API.OperationMethod<
   input: __S(1632, __c51, 0) as any as S.Schema<CreateUsersScenePersonalisationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<CreateUsersScenePersonalisationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1952,6 +2011,7 @@ export const createUsersSignalAutonomy: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<CreateUsersSignalAutonomyRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<SignalUserAutonomyConfig>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1973,6 +2033,7 @@ export const createUsersTwoFactorBackupCode: API.OperationMethod<
   input: __S(64, __c2, 0) as any as S.Schema<CreateUsersTwoFactorBackupCodeRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<CreateUsersTwoFactorBackupCodeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1989,6 +2050,7 @@ export const createUsersValidate2fa: API.OperationMethod<
   input: __S(96, __c3, 0) as any as S.Schema<CreateUsersValidate2faRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<CreateUsersValidate2faResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2004,8 +2066,9 @@ export const getUser: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(1521, __c47, 17) as any as S.Schema<UserOutput>,
+  output: __S(1525, __c47, 21) as any as S.Schema<UserOutput>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2022,6 +2085,7 @@ export const getUsersGithubLogin: API.OperationMethod<
   input: __S(160, __c5, 0) as any as S.Schema<GetUsersGithubLoginRequest>,
   output: __S(161, __c5, 1) as any as S.Schema<UserGithubLogin>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2038,6 +2102,7 @@ export const getUsersHedgehogConfig: API.OperationMethod<
   input: __S(192, __c6, 0) as any as S.Schema<GetUsersHedgehogConfigRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<GetUsersHedgehogConfigResponse>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2055,6 +2120,7 @@ export const getUsersIntegrationsCodex: API.OperationMethod<
   input: __S(224, __c7, 0) as any as S.Schema<GetUsersIntegrationsCodexRequest>,
   output: __S(1120, __c35, 0) as any as S.Schema<UserCodexIntegration>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2072,6 +2138,7 @@ export const getUsersIntegrationsGithubBranch: API.OperationMethod<
   input: __S(256, __c8, 0) as any as S.Schema<GetUsersIntegrationsGithubBranchRequest>,
   output: __S(257, __c8, 1) as any as S.Schema<GitHubBranchesResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2089,6 +2156,7 @@ export const getUsersIntegrationsGithubRepos: API.OperationMethod<
   input: __S(288, __c9, 0) as any as S.Schema<GetUsersIntegrationsGithubReposRequest>,
   output: __S(289, __c9, 1) as any as S.Schema<GitHubReposResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2106,6 +2174,7 @@ export const getUsersIntegrationsSlackLinkableWorkspace: API.OperationMethod<
   input: __S(352, __c11, 0) as any as S.Schema<GetUsersIntegrationsSlackLinkableWorkspaceRequest>,
   output: __S(355, __c11, 3) as any as S.Schema<UserSlackLinkableWorkspaceListResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2123,6 +2192,7 @@ export const getUsersSignalAutonomy: API.OperationMethod<
   input: __S(384, __c12, 0) as any as S.Schema<GetUsersSignalAutonomyRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<SignalUserAutonomyConfig>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2139,6 +2209,7 @@ export const getUsersStart2faSetup: API.OperationMethod<
   input: __S(416, __c13, 0) as any as S.Schema<GetUsersStart2faSetupRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<GetUsersStart2faSetupResponse>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2156,6 +2227,7 @@ export const getUsersTwoFactorStatus: API.OperationMethod<
   input: __S(448, __c14, 0) as any as S.Schema<GetUsersTwoFactorStatusRequest>,
   output: __S(449, __c14, 1) as any as S.Schema<TwoFactorStatus>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2181,6 +2253,7 @@ export const installUsersIntegrationsGithubRequestsDestroy: API.OperationMethod<
     0,
   ) as any as S.Schema<InstallUsersIntegrationsGithubRequestsDestroyResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2197,6 +2270,7 @@ export const listUsers: API.OperationMethod<
   input: __S(512, __c16, 0) as any as S.Schema<ListUsersRequest>,
   output: __S(514, __c16, 2) as any as S.Schema<PaginatedUserListOutput>,
   errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2214,6 +2288,7 @@ export const listUsersIntegrations: API.OperationMethod<
   input: __S(544, __c17, 0) as any as S.Schema<ListUsersIntegrationsRequest>,
   output: __S(550, __c17, 6) as any as S.Schema<PaginatedUserGitHubIntegrationListResponseList>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2231,6 +2306,7 @@ export const listUsersLoginSessions: API.OperationMethod<
   input: __S(576, __c18, 0) as any as S.Schema<ListUsersLoginSessionsRequest>,
   output: __S(579, __c18, 3) as any as S.Schema<ListUsersLoginSessionsResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2248,6 +2324,7 @@ export const loginUserSessionsDestroy: API.OperationMethod<
   input: __S(608, __c19, 0) as any as S.Schema<LoginUserSessionsDestroyRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<LoginUserSessionsDestroyResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2265,6 +2342,7 @@ export const signalUserAutonomyDestroy: API.OperationMethod<
   input: __S(640, __c20, 0) as any as S.Schema<SignalUserAutonomyDestroyRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<SignalUserAutonomyDestroyResponse>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2280,8 +2358,9 @@ export const updateUser: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(1521, __c47, 17) as any as S.Schema<UserOutput>,
+  output: __S(1525, __c47, 21) as any as S.Schema<UserOutput>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2302,6 +2381,7 @@ export const updateUsersHedgehogConfigPartial: API.OperationMethod<
   input: __S(768, __c24, 0) as any as S.Schema<UpdateUsersHedgehogConfigPartialRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UpdateUsersHedgehogConfigPartialResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2317,8 +2397,9 @@ export const updateUsersPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<UpdateUsersPartialRequest>,
-  output: __S(1521, __c47, 17) as any as S.Schema<UserOutput>,
+  output: __S(1525, __c47, 21) as any as S.Schema<UserOutput>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2336,6 +2417,7 @@ export const updateUsersProductIntroSeenPartial: API.OperationMethod<
   input: __S(832, __c26, 0) as any as S.Schema<UpdateUsersProductIntroSeenPartialRequest>,
   output: __S(834, __c26, 2) as any as S.Schema<UpdateUsersProductIntroSeenPartialResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2355,6 +2437,7 @@ export const usersCancelEmailChangeRequestPartialUpdate: API.OperationMethod<
   input: __S(864, __c27, 0) as any as S.Schema<UsersCancelEmailChangeRequestPartialUpdateRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersCancelEmailChangeRequestPartialUpdateResponse>,
   errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2371,6 +2454,7 @@ export const usersDestroy: API.OperationMethod<
   input: __S(896, __c28, 0) as any as S.Schema<UsersDestroyRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersDestroyResponse>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2388,6 +2472,7 @@ export const usersIntegrationsCodexDestroy: API.OperationMethod<
   input: __S(928, __c29, 0) as any as S.Schema<UsersIntegrationsCodexDestroyRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersIntegrationsCodexDestroyResponse>,
   errors: [Forbidden],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2405,6 +2490,7 @@ export const usersIntegrationsGithubDestroy: API.OperationMethod<
   input: __S(960, __c30, 0) as any as S.Schema<UsersIntegrationsGithubDestroyRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersIntegrationsGithubDestroyResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2426,6 +2512,7 @@ export const usersIntegrationsGithubInstallRequestsRetrieve: API.OperationMethod
   ) as any as S.Schema<UsersIntegrationsGithubInstallRequestsRetrieveRequest>,
   output: __S(995, __c31, 3) as any as S.Schema<GitHubInstallRequestListResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2443,6 +2530,7 @@ export const usersIntegrationsGithubReposRefreshCreate: API.OperationMethod<
   input: __S(1024, __c32, 0) as any as S.Schema<UsersIntegrationsGithubReposRefreshCreateRequest>,
   output: __S(1025, __c32, 1) as any as S.Schema<GitHubReposRefreshResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2450,7 +2538,7 @@ export const usersIntegrationsGithubReposRefreshCreate: API.OperationMethod<
 }));
 
 export type UsersIntegrationsGithubStartCreateError = PosthogOpError;
-/** Start GitHub personal integration linking Start GitHub linking: either full App install or OAuth-only (user-to-server). ``**_kwargs`` absorbs ``parent_lookup_uuid`` from the nested ``/api/users/{uuid}/integrations/`` router (same pattern as ``local_evaluation`` under projects). Usually returns ``install_url`` pointing at ``/installations/new`` so the user can pick any GitHub org (new or already connected). GitHub's install page handles both cases: orgs where the app is installed show "Configure" (no admin needed), orgs where it isn't show "Install" (needs admin). **OAuth fast path:** when the current project already has a team-level GitHub installation, and the user has no ``UserIntegration`` for that installation yet, we skip the org picker and redirect straight to ``/login/oauth/authorize`` so the user only authorizes themselves. ``connect_from`` is preserved for first-party clients so they return to the originating client immediately. In both cases the response key is ``install_url`` for compatibility with callers. */
+/** Start GitHub personal integration linking Start GitHub linking: either full App install or OAuth-only (user-to-server). ``**_kwargs`` absorbs ``parent_lookup_uuid`` from the nested ``/api/users/{uuid}/integrations/`` router (same pattern as ``local_evaluation`` under projects). Usually returns ``install_url`` pointing at ``/installations/new`` so the user can pick any GitHub org (new or already connected). GitHub's install page handles both cases: orgs where the app is installed show "Configure" (no admin needed), orgs where it isn't show "Install" (needs admin). **OAuth fast path:** when the current project already has a team-level GitHub installation, and the user has no ``UserIntegration`` for that installation yet, we skip the org picker and redirect straight to ``/login/oauth/authorize`` so the user only authorizes themselves. ``connect_from`` is preserved for first-party clients so they return to the originating client immediately. **Discover:** with ``discover``, skip the install page. The user signs in with GitHub, PostHog links every installation that account can access, and the browser returns to ``next``. In every case the response key is ``install_url`` for compatibility with callers. */
 export const usersIntegrationsGithubStartCreate: API.OperationMethod<
   UsersIntegrationsGithubStartCreateRequest,
   UserGitHubLinkStartResponse,
@@ -2460,6 +2548,7 @@ export const usersIntegrationsGithubStartCreate: API.OperationMethod<
   input: __S(1056, __c33, 0) as any as S.Schema<UsersIntegrationsGithubStartCreateRequest>,
   output: __S(1057, __c33, 1) as any as S.Schema<UserGitHubLinkStartResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2477,6 +2566,7 @@ export const usersIntegrationsSlackDestroy: API.OperationMethod<
   input: __S(1152, __c36, 0) as any as S.Schema<UsersIntegrationsSlackDestroyRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersIntegrationsSlackDestroyResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2494,6 +2584,7 @@ export const usersIntegrationsSlackStartCreate: API.OperationMethod<
   input: __S(1184, __c37, 0) as any as S.Schema<UsersIntegrationsSlackStartCreateRequest>,
   output: __S(1185, __c37, 1) as any as S.Schema<UserSlackLinkStartResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2511,6 +2602,7 @@ export const usersLoginSessionsRevokeOthersCreate: API.OperationMethod<
   input: __S(1216, __c38, 0) as any as S.Schema<UsersLoginSessionsRevokeOthersCreateRequest>,
   output: __S(1217, __c38, 1) as any as S.Schema<RevokeOtherSessionsResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2528,6 +2620,7 @@ export const usersPushTokensUnregisterCreate: API.OperationMethod<
   input: __S(1248, __c39, 0) as any as S.Schema<UsersPushTokensUnregisterCreateRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersPushTokensUnregisterCreateResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2545,6 +2638,7 @@ export const usersTwoFactorDisableCreate: API.OperationMethod<
   input: __S(1280, __c40, 0) as any as S.Schema<UsersTwoFactorDisableCreateRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersTwoFactorDisableCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2561,6 +2655,7 @@ export const usersTwoFactorStartSetupRetrieve: API.OperationMethod<
   input: __S(1312, __c41, 0) as any as S.Schema<UsersTwoFactorStartSetupRetrieveRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersTwoFactorStartSetupRetrieveResponse>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2577,6 +2672,7 @@ export const usersTwoFactorValidateCreate: API.OperationMethod<
   input: __S(1344, __c42, 0) as any as S.Schema<UsersTwoFactorValidateCreateRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersTwoFactorValidateCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2593,6 +2689,7 @@ export const usersVerifyEmailCreate: API.OperationMethod<
   input: __S(1376, __c43, 0) as any as S.Schema<UsersVerifyEmailCreateRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersVerifyEmailCreateResponse>,
   errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2611,6 +2708,7 @@ function __c0(j: number): any {
           slack_notification_channel: S.optional(S.NullOr(S.String)),
           slack_notification_direct_message: S.optional(S.Boolean),
           slack_notification_min_priority: S.optional(S.NullOr(S.String)),
+          slack_automatic_direct_messages: S.optional(S.Boolean),
           github_assign_on_pull_request: S.optional(S.Boolean),
           github_open_pull_request_ready: S.optional(S.NullOr(S.Boolean)),
         }).pipe(
@@ -2640,6 +2738,7 @@ function __c1(j: number): any {
           slack_notification_integration_id: S.optional(S.NullOr(S.Number)),
           slack_notification_channel: S.optional(S.NullOr(S.String)),
           slack_notification_min_priority: S.optional(S.NullOr(S.Unknown)),
+          slack_automatic_direct_messages: S.optional(S.Boolean),
           github_assign_on_pull_request: S.optional(S.Boolean),
           github_open_pull_request_ready: S.optional(S.NullOr(S.Boolean)),
           created_at: S.optional(S.String),
@@ -2661,7 +2760,6 @@ function __c2(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -2695,7 +2793,6 @@ function __c3(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -2947,7 +3044,7 @@ function __c16(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/users/", code: 200 })),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(1521, __c47, 17));
+      return S.Array(__S(1525, __c47, 21));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3087,7 +3184,6 @@ function __c21(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3143,7 +3239,6 @@ function __c24(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3175,7 +3270,6 @@ function __c25(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3226,7 +3320,6 @@ function __c27(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3356,6 +3449,8 @@ function __c33(j: number): any {
           uuid: S.String.pipe(T.Label()),
           team_id: S.optional(S.NullOr(S.Number)),
           connect_from: S.optional(S.String),
+          discover: S.optional(S.Boolean),
+          next: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3380,7 +3475,7 @@ function __c34(j: number): any {
         S.Struct({
           access_token: S.String.pipe(T.SensitiveValue({})),
           refresh_token: S.String.pipe(T.SensitiveValue({})),
-          id_token: S.optional(S.NullOr(S.String)),
+          id_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "UserCodexAuthTokens" });
     case 1:
@@ -3472,7 +3567,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/users/{uuid}/push_tokens/unregister/", code: 200 }),
         ),
@@ -3492,7 +3587,6 @@ function __c40(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3538,7 +3632,6 @@ function __c42(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3675,6 +3768,20 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationMemberNotice" });
     case 10:
+      return S.Array(S.String);
+    case 11:
+      return S.Array(S.Number);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "OrganizationExternalProjectLink" });
+    case 13:
+      return S.Array(__S(1516, __c47, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -3694,6 +3801,7 @@ function __c47(j: number): any {
           customer_id: S.optional(S.NullOr(S.String)),
           enforce_2fa: S.optional(S.NullOr(S.Boolean)),
           enforce_verified_domains: S.optional(S.NullOr(S.Boolean)),
+          enforce_exclusive_membership: S.optional(S.Boolean),
           members_can_invite: S.optional(S.NullOr(S.Boolean)),
           members_can_create_projects: S.optional(S.NullOr(S.Boolean)),
           members_can_use_personal_api_keys: S.optional(S.Boolean),
@@ -3703,6 +3811,7 @@ function __c47(j: number): any {
           member_notice: S.optional(S.NullOr(__S(1513, __c47, 9))),
           member_count: S.optional(S.Number),
           is_ai_data_processing_approved: S.optional(S.NullOr(S.Boolean)),
+          is_ai_data_processing_locked: S.NullOr(S.Boolean),
           is_ai_training_opted_in: S.optional(S.NullOr(S.Boolean)),
           is_ai_training_locked: S.optional(S.NullOr(S.Boolean)),
           is_ai_training_cta_shown: S.optional(S.NullOr(S.Boolean)),
@@ -3713,9 +3822,15 @@ function __c47(j: number): any {
           is_not_active_reason: S.optional(S.NullOr(S.String)),
           is_pending_deletion: S.optional(S.NullOr(S.Boolean)),
           uses_most_specific_access_resolution: S.optional(S.NullOr(S.Boolean)),
+          ip_restrictions: S.optional(__S(1472, __c46, 0)),
+          ip_restrictions_enabled: S.optional(S.Boolean),
+          ip_restrictions_excluded_feature_areas: S.optional(__S(1514, __c47, 10)),
+          ip_restrictions_excluded_user_ids: S.optional(__S(1515, __c47, 11)),
+          ip_restrictions_warning: S.NullOr(S.String),
+          external_project_links: __S(1517, __c47, 13),
         }),
-      ).annotate({ identifier: "Organization" });
-    case 11:
+      ).annotate({ identifier: "OrganizationOutput" });
+    case 15:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -3729,18 +3844,18 @@ function __c47(j: number): any {
           is_pending_deletion: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "OrganizationBasic" });
-    case 12:
-      return S.Array(__S(1515, __c47, 11));
-    case 13:
+    case 16:
+      return S.Array(__S(1519, __c47, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           scene: S.optional(S.String),
           dashboard: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ScenePersonalisationBasic" });
-    case 14:
-      return S.Array(__S(1517, __c47, 13));
-    case 15:
+    case 18:
+      return S.Array(__S(1521, __c47, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -3750,14 +3865,15 @@ function __c47(j: number): any {
           created_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "PendingInvite" });
-    case 16:
-      return S.Array(__S(1519, __c47, 15));
-    case 17:
+    case 20:
+      return S.Array(__S(1523, __c47, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           date_joined: S.optional(S.String),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),
@@ -3770,7 +3886,7 @@ function __c47(j: number): any {
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
           has_password: S.optional(S.Boolean),
           id: S.optional(S.Number),
-          is_staff: S.optional(S.Boolean),
+          is_staff: S.Boolean,
           is_impersonated: S.optional(S.NullOr(S.Boolean)),
           is_impersonated_until: S.optional(S.NullOr(S.String)),
           is_impersonated_read_only: S.optional(S.NullOr(S.Boolean)),
@@ -3778,14 +3894,14 @@ function __c47(j: number): any {
           sensitive_session_expires_at: S.optional(S.NullOr(S.String)),
           fresh_reauth_expires_at: S.optional(S.NullOr(S.String)),
           team: S.optional(__S(1506, __c47, 2)),
-          organization: S.optional(__S(1514, __c47, 10)),
-          organizations: S.optional(__S(1516, __c47, 12)),
+          organization: S.optional(__S(1518, __c47, 14)),
+          organizations: S.optional(__S(1520, __c47, 16)),
           events_column_config: S.optional(S.Unknown),
           is_2fa_enabled: S.optional(S.Boolean),
           has_social_auth: S.optional(S.Boolean),
           has_sso_enforcement: S.optional(S.Boolean),
           has_seen_product_intro_for: S.optional(S.Unknown),
-          scene_personalisation: S.optional(__S(1518, __c47, 14)),
+          scene_personalisation: S.optional(__S(1522, __c47, 18)),
           theme_mode: S.optional(S.NullOr(S.Unknown)),
           hedgehog_config: S.optional(S.Unknown),
           allow_sidebar_suggestions: S.optional(S.NullOr(S.Boolean)),
@@ -3801,8 +3917,9 @@ function __c47(j: number): any {
           onboarding_delegated_to_organization_id: S.optional(S.NullOr(S.String)),
           onboarding_delegation_accepted_at: S.optional(S.NullOr(S.String)),
           is_organization_first_user: S.optional(S.NullOr(S.Boolean)),
+          can_create_organization: S.NullOr(S.Boolean),
           active_realtime_notification_types: S.optional(__S(1472, __c46, 0)),
-          pending_invites: S.optional(__S(1520, __c47, 16)),
+          pending_invites: S.optional(__S(1524, __c47, 20)),
           requires_credential_review: S.optional(S.Boolean),
           personal_api_keys_limit: S.Number,
         }),
@@ -3821,7 +3938,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           platform: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/api/users/{uuid}/push_tokens/", code: 200 })),
       ).annotate({ identifier: "CreateUsersPushTokenRequest" });
@@ -3848,7 +3965,6 @@ function __c50(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3882,7 +3998,6 @@ function __c51(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),

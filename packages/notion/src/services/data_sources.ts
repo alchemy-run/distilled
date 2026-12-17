@@ -3,7 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownNotionError } from "../errors.ts";
+import { NotionServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import { NotionProtocol, type NotionOpError, type NotionOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
@@ -609,6 +609,8 @@ export interface UserObjectResponse {
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
+  /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
+  agent_id?: string | undefined;
   /** Indicates this user is a person. */
   type?: string | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
@@ -744,7 +746,7 @@ export type RichTextItemResponseMention =
 export type RichTextItemResponseEquation = RichTextItemRequestEquation;
 export interface RichTextItemResponse {
   /** The plain text content of the rich text object, without any styling. */
-  plain_text: string | Redacted.Redacted<string>;
+  plain_text: Redacted.Redacted<string>;
   /** A URL that the rich text object links to or mentions. */
   href: string | null;
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
@@ -1048,7 +1050,7 @@ export interface ListDataSourceTemplatesResponse {
   /** Cursor to use for the next page of results. Null if there are no more results. */
   next_cursor: string | null;
 }
-/** Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. */
+/** Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property. */
 export type QueryDataSourceRequestFilterPropertiesList = Array<string>;
 export type ViewSortRequestCase0Direction = "ascending" | "descending";
 export interface ViewSortRequestCase0 {
@@ -1204,15 +1206,15 @@ export interface PropertyFilterCase6 {
   property: string;
   type?: string | undefined;
 }
-export type RelativeDateValue =
+export type DateOrRelativeDate =
   | "today"
   | "tomorrow"
   | "yesterday"
   | "one_week_ago"
   | "one_week_from_now"
   | "one_month_ago"
-  | "one_month_from_now";
-export type DateOrRelativeDate = string | RelativeDateValue;
+  | "one_month_from_now"
+  | (string & {});
 export interface DatePropertyFilterCase0Case0 {
   equals: DateOrRelativeDate;
 }
@@ -1268,9 +1270,16 @@ export interface PropertyFilterCase7 {
   property: string;
   type?: string | undefined;
 }
-export type PeoplePropertyFilterCase0Case0 = TextPropertyFilterCase0Case2;
-export type PeoplePropertyFilterCase0Case1 = TextPropertyFilterCase0Case3;
-export type PeoplePropertyFilterCase0 = TextPropertyFilterCase0Case2 | TextPropertyFilterCase0Case3;
+export type PersonIdOrMe = "me" | (string & {});
+export interface PeoplePropertyFilterCase0Case0 {
+  contains: PersonIdOrMe;
+}
+export interface PeoplePropertyFilterCase0Case1 {
+  does_not_contain: PersonIdOrMe;
+}
+export type PeoplePropertyFilterCase0 =
+  | PeoplePropertyFilterCase0Case0
+  | PeoplePropertyFilterCase0Case1;
 export type PeoplePropertyFilter = PeoplePropertyFilterCase0 | ExistencePropertyFilter;
 export interface PropertyFilterCase8 {
   people: PeoplePropertyFilter;
@@ -1486,6 +1495,8 @@ export interface ViewFilterRequestCase0Case1 {
 export type ViewFilterRequestCase0 = ViewFilterRequestCase0Case0 | ViewFilterRequestCase0Case1;
 /** A property filter, timestamp filter, or compound and/or filter. */
 export type ViewFilterRequest = ViewFilterRequestCase0 | PropertyFilter | TimestampFilter;
+/** Select active pages, archived pages, or both. Defaults to active. Takes precedence over is_archived. Trashed pages remain excluded, and permissions still apply. */
+export type QueryDataSourceRequestArchiveStatus = "active" | "archived" | "all";
 /** Optionally filter the results to only include pages or data sources. Regular, non-wiki databases only support page children. The default behavior is no result type filtering, in other words, returning both pages and data sources for wikis. */
 export type QueryDataSourceRequestResultType = "page" | "data_source";
 export interface QueryDataSourceRequest {
@@ -1495,7 +1506,9 @@ export interface QueryDataSourceRequest {
   filter?: ViewFilterRequest | undefined;
   start_cursor?: string | undefined;
   page_size?: number | undefined;
-  /** Whether to return archived pages. When omitted or false, returns non-archived pages. When true, returns archived pages. */
+  /** Select active pages, archived pages, or both. Defaults to active. Takes precedence over is_archived. Trashed pages remain excluded, and permissions still apply. */
+  archive_status?: QueryDataSourceRequestArchiveStatus | (string & {}) | undefined;
+  /** Legacy archive selector. False selects active pages. True selects archived pages. Ignored when archive_status is provided. */
   is_archived?: boolean | undefined;
   /** Optionally filter the results to only include pages or data sources. Regular, non-wiki databases only support page children. The default behavior is no result type filtering, in other words, returning both pages and data sources for wikis. */
   result_type?: QueryDataSourceRequestResultType | (string & {}) | undefined;
@@ -1763,6 +1776,8 @@ export interface RelationArrayBasedPropertyValueResponse {
   /** Always `relation` */
   type: string;
   relation: RelationArrayBasedPropertyValueResponseRelationList;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
 }
 export type ArrayBasedPropertyValueResponse =
   | TitleArrayBasedPropertyValueResponse
@@ -1810,12 +1825,27 @@ export interface PagePropertyValueWithIdResponse {
   rich_text?: PagePropertyValueWithIdResponseRichTextList | undefined;
   people?: PagePropertyValueWithIdResponsePeopleList | undefined;
   relation?: PagePropertyValueWithIdResponseRelationList | undefined;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
   rollup?: PartialRollupValueResponse | undefined;
 }
 /** Property values of this page. */
 export type PageObjectResponsePropertiesMap = {
   [key: string]: PagePropertyValueWithIdResponse | undefined;
 };
+export type CustomBlockDataSourceResponsePropertyIdsByKeyMap = {
+  [key: string]: string | undefined;
+};
+export interface CustomBlockDataSourceResponse {
+  key: string;
+  data_source_id: string;
+  property_ids_by_key?: CustomBlockDataSourceResponsePropertyIdsByKeyMap | undefined;
+}
+export type CustomBlockConfigurationResponseDataSourcesList = Array<CustomBlockDataSourceResponse>;
+export interface CustomBlockConfigurationResponse {
+  data_sources: CustomBlockConfigurationResponseDataSourcesList;
+  definition_id?: string | undefined;
+}
 export interface PageObjectResponse {
   /** The page object type name. */
   object: string;
@@ -1847,6 +1877,8 @@ export interface PageObjectResponse {
   created_by: PartialUserObjectResponse;
   /** User who last edited the page. */
   last_edited_by: PartialUserObjectResponse;
+  /** Definition and data source bindings for a custom page. */
+  custom_page?: CustomBlockConfigurationResponse | undefined;
 }
 export interface PartialPageObjectResponse {
   /** The page object type name. */
@@ -1991,7 +2023,8 @@ export const createDataSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14, __c0, 14) as any as S.Schema<CreateDataSourceRequest>,
   output: __S(15, __c0, 15) as any as S.Schema<CreateDataSourceResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2008,7 +2041,8 @@ export const getDataSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<GetDataSourceRequest>,
   output: __S(33, __c2, 1) as any as S.Schema<GetDataSourceResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2027,7 +2061,8 @@ export const listDataSourceTemplates: API.PaginatedOperationMethod<
   () => ({
     input: __S(48, __c3, 0) as any as S.Schema<ListDataSourceTemplatesRequest>,
     output: __S(51, __c3, 3) as any as S.Schema<ListDataSourceTemplatesResponse>,
-    errors: [UnknownNotionError],
+    errors: [],
+    serviceErrors: NotionServiceErrors,
     protocol: NotionProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -2054,7 +2089,8 @@ export const queryDataSource: API.PaginatedOperationMethod<
   () => ({
     input: __S(66, __c4, 2) as any as S.Schema<QueryDataSourceRequest>,
     output: __S(69, __c4, 5) as any as S.Schema<PageOrDataSourceListResponse>,
-    errors: [UnknownNotionError],
+    errors: [],
+    serviceErrors: NotionServiceErrors,
     protocol: NotionProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -2079,7 +2115,8 @@ export const updateDataSource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(81, __c5, 1) as any as S.Schema<UpdateDataSourceRequest>,
   output: __S(82, __c5, 2) as any as S.Schema<UpdateDataSourceResponse>,
-  errors: [UnknownNotionError],
+  errors: [],
+  serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2331,6 +2368,7 @@ function __c4(j: number): any {
           filter: S.optional(S.Unknown),
           start_cursor: S.optional(S.String),
           page_size: S.optional(S.Number),
+          archive_status: S.optional(S.String),
           is_archived: S.optional(S.Boolean),
           result_type: S.optional(S.String),
         }).pipe(

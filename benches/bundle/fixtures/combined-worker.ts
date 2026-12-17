@@ -27,7 +27,7 @@ const program = Effect.gen(function* () {
     Bucket: "bench-bucket",
     Key: "bench-key",
   });
-  const scripts = yield* workers.listScripts
+  const scripts = yield* workers.listLegacyScripts
     .items({ accountId: "bench-account" })
     .pipe(Stream.runCount);
   return { size: object.ContentLength ?? 0, scripts };

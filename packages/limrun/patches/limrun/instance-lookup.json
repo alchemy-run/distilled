@@ -1,0 +1,251 @@
+{
+  "description": "Instance lookups refuse a malformed id with 400, a missing instance with 404, and a malformed label selector with 400, which the spec omits. Observed on 2026-12-04 for every instance kind (android, ios, xcode, gradle, macos): `GET /v1/{kind}_instances/{id}` for a well-formed unknown id answered 404 `{\"message\":\"instance {id} for organization {org} is not found\"}`; `GET`, `PATCH` and `DELETE` on `/v1/{kind}_instances/nope` answered 400 `{\"message\":\"failed to parse id nope: typeid: suffix length must be 26, got 4\"}`; `DELETE` of a well-formed unknown id answered 200 with an empty body, so delete gets no not-found error; `GET /v1/{kind}_instances?labelSelector=alchemy::stack=x` answered 400 `{\"message\":\"invalid label key \\\"alchemy::stack\\\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character ...\"}`, `labelSelector=a` 400 `{\"message\":\"invalid label format: a (expected key=value)\"}` and `labelSelector==b` 400 `{\"message\":\"empty label key in: =b\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#InstanceNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The organization has no instance with this id, or it has ended and can no longer be updated.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/message": {
+                  "matches": "^instance .*not found$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#InvalidInstanceId",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The id is not an instance id (a TypeID such as `macos_useb_01m909bbhnf3r8jzgp6vdftmmx`).",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/message": {
+                  "matches": "^failed to parse id "
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#InvalidLabelSelector",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "`labelSelector` is not a list of `key=value` pairs with valid label keys. Keys may hold only alphanumerics, `-`, `_` and `.`, and start and end with an alphanumeric, although creation accepts other keys such as `alchemy::stack`.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/message": {
+                  "matches": "^(invalid label (key|format)|empty label key)"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AndroidInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceNotFound"
+        },
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteV1AndroidInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AndroidInstances/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidLabelSelector"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1IosInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceNotFound"
+        },
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteV1IosInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1IosInstances/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidLabelSelector"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1XcodeInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceNotFound"
+        },
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteV1XcodeInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1XcodeInstances/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidLabelSelector"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1GradleInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceNotFound"
+        },
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteV1GradleInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1GradleInstances/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidLabelSelector"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1MacosInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceNotFound"
+        },
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteV1MacosInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidInstanceId"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1MacosInstances/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InvalidLabelSelector"
+        }
+      ]
+    }
+  ]
+}

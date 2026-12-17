@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownDokployError } from "../errors.ts";
+import { DokployServiceErrors } from "../errors.ts";
 import { DokployProtocol, type DokployOpError, type DokployOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,12 +76,15 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ChangeRedisPasswordRequest {
   redisId: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type ChangeRedisPasswordResponse = unknown;
 export type ChangeRedisStatusRequestApplicationStatus = "idle" | "running" | "done" | "error";
@@ -87,7 +96,7 @@ export type ChangeRedisStatusResponse = unknown;
 export interface CreateRedisRequest {
   name: string;
   appName?: string | undefined;
-  databasePassword: string | Redacted.Redacted<string>;
+  databasePassword: Redacted.Redacted<string>;
   dockerImage?: string | undefined;
   environmentId: string;
   description?: string | null | undefined;
@@ -236,6 +245,11 @@ export interface UpdateRedisRequestEndpointSpecSwarm {
   Mode?: string | undefined;
   Ports?: UpdateRedisRequestEndpointSpecSwarmPortsList | undefined;
 }
+export type UpdateRedisRequestLogDriverSwarmOptionsMap = { [key: string]: string | undefined };
+export interface UpdateRedisRequestLogDriverSwarm {
+  Name?: string | undefined;
+  Options?: UpdateRedisRequestLogDriverSwarmOptionsMap | undefined;
+}
 export interface UpdateRedisRequestUlimitsSwarmItem {
   Name: string;
   Soft: number;
@@ -248,7 +262,7 @@ export interface UpdateRedisRequest {
   name?: string | undefined;
   appName?: string | undefined;
   description?: string | null | undefined;
-  databasePassword?: string | Redacted.Redacted<string> | undefined;
+  databasePassword?: Redacted.Redacted<string> | undefined;
   dockerImage?: string | undefined;
   command?: string | null | undefined;
   args?: UpdateRedisRequestArgsList | null | undefined;
@@ -257,6 +271,7 @@ export interface UpdateRedisRequest {
   memoryLimit?: string | null | undefined;
   cpuReservation?: string | null | undefined;
   cpuLimit?: string | null | undefined;
+  shmSize?: string | null | undefined;
   externalPort?: number | null | undefined;
   createdAt?: string | undefined;
   applicationStatus?: UpdateRedisRequestApplicationStatus | (string & {}) | undefined;
@@ -270,6 +285,7 @@ export interface UpdateRedisRequest {
   networkSwarm?: UpdateRedisRequestNetworkSwarmList | null | undefined;
   stopGracePeriodSwarm?: number | null | undefined;
   endpointSpecSwarm?: UpdateRedisRequestEndpointSpecSwarm | null | undefined;
+  logDriverSwarm?: UpdateRedisRequestLogDriverSwarm | null | undefined;
   ulimitsSwarm?: UpdateRedisRequestUlimitsSwarmList | null | undefined;
   replicas?: number | undefined;
   networkIds?: UpdateRedisRequestNetworkIdsList | null | undefined;
@@ -323,7 +339,8 @@ export const changeRedisPassword: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ChangeRedisPasswordRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ChangeRedisPasswordResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -339,7 +356,8 @@ export const changeRedisStatus: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ChangeRedisStatusRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ChangeRedisStatusResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -355,7 +373,8 @@ export const createRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<CreateRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<CreateRedisResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -371,7 +390,8 @@ export const deleteRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<DeleteRedisResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -387,7 +407,8 @@ export const deployRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeployRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<DeployRedisResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -403,7 +424,8 @@ export const getRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<GetRedisResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -419,7 +441,8 @@ export const moveRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<MoveRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<MoveRedisResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -435,7 +458,8 @@ export const readRedisLogs: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<ReadRedisLogsRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ReadRedisLogsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -451,7 +475,8 @@ export const rebuildRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<RebuildRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<RebuildRedisResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -467,7 +492,8 @@ export const reloadRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<ReloadRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ReloadRedisResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -483,7 +509,8 @@ export const saveRedisEnvironment: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<SaveRedisEnvironmentRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<SaveRedisEnvironmentResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -499,7 +526,8 @@ export const saveRedisExternalPort: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<SaveRedisExternalPortRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<SaveRedisExternalPortResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -515,7 +543,8 @@ export const searchRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<SearchRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<SearchRedisResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownDokployError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -531,7 +560,8 @@ export const startRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<StartRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<StartRedisResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -547,7 +577,8 @@ export const stopRedis: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<StopRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<StopRedisResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -561,9 +592,10 @@ export const updateRedis: API.OperationMethod<
   UpdateRedisError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(309, __c9, 21) as any as S.Schema<UpdateRedisRequest>,
+  input: __S(310, __c9, 22) as any as S.Schema<UpdateRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<UpdateRedisResponse>,
-  errors: [BadRequest, Forbidden, UnknownDokployError],
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -805,14 +837,21 @@ function __c9(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          Options: S.optional(__S(301, __c9, 13)),
+        }),
+      ).annotate({ identifier: "UpdateRedisRequestLogDriverSwarm" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           Soft: S.Number,
           Hard: S.Number,
         }),
       ).annotate({ identifier: "UpdateRedisRequestUlimitsSwarmItem" });
-    case 20:
-      return S.Array(__S(307, __c9, 19));
     case 21:
+      return S.Array(__S(308, __c9, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           redisId: S.String,
@@ -828,6 +867,7 @@ function __c9(j: number): any {
           memoryLimit: S.optional(S.NullOr(S.String)),
           cpuReservation: S.optional(S.NullOr(S.String)),
           cpuLimit: S.optional(S.NullOr(S.String)),
+          shmSize: S.optional(S.NullOr(S.String)),
           externalPort: S.optional(S.NullOr(S.Number)),
           createdAt: S.optional(S.String),
           applicationStatus: S.optional(S.String),
@@ -841,7 +881,8 @@ function __c9(j: number): any {
           networkSwarm: S.optional(S.NullOr(__S(303, __c9, 15))),
           stopGracePeriodSwarm: S.optional(S.NullOr(S.Number)),
           endpointSpecSwarm: S.optional(S.NullOr(__S(306, __c9, 18))),
-          ulimitsSwarm: S.optional(S.NullOr(__S(308, __c9, 20))),
+          logDriverSwarm: S.optional(S.NullOr(__S(307, __c9, 19))),
+          ulimitsSwarm: S.optional(S.NullOr(__S(309, __c9, 21))),
           replicas: S.optional(S.Number),
           networkIds: S.optional(S.NullOr(__S(288, __c9, 0))),
           detachDokployNetwork: S.optional(S.Boolean),

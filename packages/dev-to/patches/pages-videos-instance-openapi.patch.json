@@ -1,0 +1,134 @@
+{
+  "description": "Align VideoArticle, Page, GET /api/instance, and GET /api/v1/openapi.json with live https://dev.to responses (observed 2026-12-05): VideoArticle.cloudinary_video_url is nullable and VideoArticle includes video; Page includes id, landing_page, processed_html, subforem_id, page_template_id, template_data, and redirect_to_url; GET /api/instance returns a typed InstanceInfo payload instead of Unit; GET /api/v1/openapi.json returns the full OpenAPI document including servers, security, and components.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#VideoArticle/members/cloudinary_video_url/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#VideoArticle/members/video",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Page/members/id",
+      "value": { "target": "smithy.api#Integer" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Page/members/landing_page",
+      "value": { "target": "smithy.api#Boolean" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Page/members/processed_html",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Page/members/subforem_id",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Page/members/page_template_id",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Page/members/template_data",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#Page/members/redirect_to_url",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#InstanceInfo",
+      "value": {
+        "type": "structure",
+        "members": {
+          "context": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "cover_image_url": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "description": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "display_in_directory": { "target": "smithy.api#Boolean" },
+          "domain": { "target": "smithy.api#String" },
+          "logo_image_url": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "name": { "target": "smithy.api#String" },
+          "tagline": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "version": { "target": "smithy.api#String" },
+          "visibility": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#documentation": "Public configuration details for a Forem instance"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#GetApiInstance/output/target",
+      "value": "to.dev.api#InstanceInfo"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#GetOpenAPIDescriptionResponse/members/servers",
+      "value": { "target": "smithy.api#Document" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#GetOpenAPIDescriptionResponse/members/security",
+      "value": { "target": "smithy.api#Document" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#GetOpenAPIDescriptionResponse/members/components",
+      "value": { "target": "smithy.api#Document" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#GetOpenAPIDescriptionResponse/traits/com.distilled.openapi#additionalProperties",
+      "value": {}
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#ScriptsTailDelete with distilled cloudflare/workers deleteScriptTail",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#DeleteTail/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

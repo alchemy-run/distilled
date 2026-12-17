@@ -1,0 +1,76 @@
+{
+  "description": "Instance updates return 412 when `If-Match` is stale, which the spec omits. On 2026-12-03, `PATCH /v1/android_instances/{id}` with the ETag from before an earlier update answered 412 `{\"message\":\"instance changed; GET its current state and retry\"}`. The Go SDK documents the same 412 for every instance kind (go-sdk macosinstance.go:97-100).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#InstanceChanged",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 412,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 412
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1AndroidInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceChanged"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1IosInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceChanged"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1XcodeInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceChanged"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1GradleInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceChanged"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1MacosInstancesId/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceChanged"
+        }
+      ]
+    }
+  ]
+}

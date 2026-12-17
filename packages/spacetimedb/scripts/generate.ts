@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the
  * SpacetimeDB Effect SDK.
@@ -15,6 +14,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * as a raw `body` payload and this spec stamps `bodyMediaType` on the Http
  * trait so the REST protocol sends bytes/text verbatim.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -49,14 +50,14 @@ const spacetimedbSpec: SdkSpec = {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
   memberTsType: (m, tsRef) => {
-    if (SENSITIVE_TRAIT in m.traits) {
-      return `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`;
-    }
+    // A raw body (a module upload, SQL text): what core sends verbatim.
     if (m.binding === "rawBody" && tsRef(m.target) === "string") {
-      return `string | Uint8Array | Blob${m.nullable ? " | null" : ""}`;
+      return `RawBody${m.nullable ? " | null" : ""}`;
     }
     return undefined;
   },
+  memberSchema: (m, ref) =>
+    m.binding === "rawBody" && ref(m.target) === "S.String" ? "RawBody" : undefined,
 
   union: ({ name, caseTargets, tsRef }) => [
     `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
@@ -85,7 +86,7 @@ const spacetimedbSpec: SdkSpec = {
   operationDecl: {
     contextType: "SpacetimeDBOpContext",
     commonErrorType: "SpacetimeDBOpError",
-    commonErrorClasses: ["UnknownSpacetimeDBError"],
+    serviceErrors: "SpacetimeDBServiceErrors",
     protocol: "SpacetimeDBProtocol",
     retry: "Retry.Retry",
   },

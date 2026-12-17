@@ -1,0 +1,245 @@
+{
+  "description": "ARM has not rolled out api-version 2026-09-01 for Microsoft.FileShares (InvalidResourceType on 2026-09-01; the registered versions are 2025-06-01-preview, 2025-09-01-preview, 2026-06-01). Pin every operation to the latest deployed GA version, 2026-06-01. Remove this patch once ARM serves 2026-09-01.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesCheckNameAvailability/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesCheckNameAvailability/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateEndpointConnectionsCreate/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateEndpointConnectionsCreate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateEndpointConnectionsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateEndpointConnectionsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesCreateOrUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesCreateOrUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareGetLimits/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareGetLimits/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareGetProvisioningRecommendation/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareGetProvisioningRecommendation/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesGetRedundancyConversionStatus/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesGetRedundancyConversionStatus/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareGetUsageData/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareGetUsageData/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateEndpointConnectionsGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateEndpointConnectionsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateLinkResourcesGet/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateLinkResourcesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesListByParent/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesListByParent/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesListBySubscription/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesListBySubscription/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotList/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#OperationsList/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#OperationsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateEndpointConnectionsListByFileShare/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateEndpointConnectionsListByFileShare/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateLinkResourcesList/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#PrivateLinkResourcesList/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesStartRedundancyConversion/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesStartRedundancyConversion/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileSharesUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2026-06-01"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.fileshares#FileShareSnapshotUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2026-06-01"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "description": "Ingest source responses include fields omitted from the OpenAPI spec, observed on live sandbox calls on 2026-12-04: (1) GET /sources (getSources) returns top-level `links: {}` and `meta: { next: null }` alongside `data`; (2) GET /sources/{id} (getSource) and GET /sources return `filesize` (e.g. 5701) while `importing` and when `ready`, `extension` (e.g. \"mp4\") when `ready`, and `error` (e.g. \"[HTTP undefined] Request failed with status code 403\") when `failed` inside `attributes`; (3) failed renditions return `error` (e.g. \"Unsupported format (mp3)\") on RenditionResponseAttributes, and in-flight renditions return `status` values `waiting` and `processing` (documented in the enum description but omitted from its enum list); (4) sources requested with `outputs.transcription` return `outputs.transcription` (`{ status: \"waiting\" }`, then `{ status: \"ready\", url: \"https://.../transcript.srt\" }`) on OutputsResponse.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#SourceListResponseMeta",
+      "value": {
+        "type": "structure",
+        "members": {
+          "next": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Cursor token for the next page of sources, or `null` when there are no more results.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Pagination metadata for the source list response.",
+          "com.distilled.openapi#additionalProperties": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#SourceListResponse/members/links",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#documentation": "JSON:API links object for the source list response."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#SourceListResponse/members/meta",
+      "value": {
+        "target": "com.shotstack.ingest#SourceListResponseMeta",
+        "traits": {
+          "smithy.api#documentation": "Metadata including pagination cursor for the source list response."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#SourceResponseAttributes/members/error",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "An error message, displayed when ingestion failed."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#SourceResponseAttributes/members/extension",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The file extension of the ingested source file, such as `mp4`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#SourceResponseAttributes/members/filesize",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "The size of the ingested source file in bytes."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#RenditionResponseAttributes/members/error",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "An error message, displayed when the rendition failed."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#RenditionResponseAttributesStatus/members/WAITING",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "waiting"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#RenditionResponseAttributesStatus/members/PROCESSING",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "processing"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#TranscriptionResponseAttributes",
+      "value": {
+        "type": "structure",
+        "members": {
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The status of the transcription task, such as `waiting`, `processing`, `ready`, or `failed`."
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The URL of the generated transcription file once ready."
+            }
+          },
+          "error": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "An error message, displayed when transcription failed."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Status and output URL of a source transcription job.",
+          "com.distilled.openapi#additionalProperties": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.ingest#OutputsResponse/members/transcription",
+      "value": {
+        "target": "com.shotstack.ingest#TranscriptionResponseAttributes",
+        "traits": {
+          "smithy.api#documentation": "The transcription output generated from the source file, when requested."
+        }
+      }
+    }
+  ]
+}

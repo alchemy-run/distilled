@@ -1,0 +1,35 @@
+{
+  "description": "Keep `provided_equipment` and `provided_training` nullable on the engagement agreement details (POST /v1 and /v2 /employments/{employment_id}/engagement-agreement-details and the GET response). The spec at spec-mirror-remote df48756 changed each field from `{ type: array, nullable: true }` to `anyOf: [{ type: array, nullable: true }, { type: string, enum: [\"\"] }]`, so the API still allows null. The OpenAPI converter keeps a `nullable` only from a null branch or the anyOf itself and drops it from a non-null branch, so the generated type lost `| null`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.remote.api#PostV1EmploymentsEmploymentIdEngagementAgreementDetailsRequestEngagementAgreementDetailsCase1/members/provided_equipment/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.remote.api#PostV1EmploymentsEmploymentIdEngagementAgreementDetailsRequestEngagementAgreementDetailsCase1/members/provided_training/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.remote.api#PostV2EmploymentsEmploymentIdEngagementAgreementDetailsRequestEngagementAgreementDetailsCase1/members/provided_equipment/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.remote.api#PostV2EmploymentsEmploymentIdEngagementAgreementDetailsRequestEngagementAgreementDetailsCase1/members/provided_training/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.remote.api#EmploymentEngagementAgreementDetailsResponseDataDetailsCase1/members/provided_equipment/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.remote.api#EmploymentEngagementAgreementDetailsResponseDataDetailsCase1/members/provided_training/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    }
+  ]
+}

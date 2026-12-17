@@ -1,0 +1,731 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Limrun macOS instance guest API",
+    "version": "1.0.0",
+    "description": "The API inside a running macOS instance, served at the instance's `status.apiUrl` and authorized with its `status.token` as a bearer token. Limrun publishes no description of it: this one follows the official TypeScript SDK (limrun-inc/typescript-sdk src/exec-client.ts, src/internal/file-transfer.ts, src/internal/trusted-ca.ts, src/internal/destination-tunnel-management.ts, src/internal/daemon-snapshot.ts, src/resources/macos-instances-helpers.ts) and the live API, probed 2026-12-04."
+  },
+  "paths": {
+    "/exec": {
+      "post": {
+        "operationId": "createExec",
+        "description": "Start a command in the instance. It runs in a zsh login shell as the guest user (`limrun`); follow it with `streamExecEvents`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The execution started.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exec"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/GuestError"
+          }
+        }
+      }
+    },
+    "/exec/{execId}/events": {
+      "get": {
+        "operationId": "getExecEvents",
+        "description": "The execution's events as raw Server-Sent Events, replayed from the start on every request. `streamExecEvents` decodes them.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ExecId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`meta`, `command`, then `stdout`/`stderr` lines, then one `exitCode`.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/GuestError"
+          }
+        }
+      }
+    },
+    "/exec/{execId}/cancel": {
+      "post": {
+        "operationId": "cancelExec",
+        "description": "Cancel an execution. Its events end with stderr `cancelled` and exit code -1. Cancelling a finished execution succeeds.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ExecId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/GuestError"
+          }
+        }
+      }
+    },
+    "/files": {
+      "get": {
+        "operationId": "getFile",
+        "description": "Download a file. A folder downloads only as a tar (`archive: \"tar\"`).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Path"
+          },
+          {
+            "name": "archive",
+            "in": "query",
+            "description": "`tar` sends the path, file or folder, as a tar archive.",
+            "schema": {
+              "type": "string",
+              "enum": ["tar"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file's bytes, or a tar of the path.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/x-tar": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/GuestError"
+          },
+          "404": {
+            "$ref": "#/components/responses/GuestError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "putFile",
+        "description": "Write a file, creating its parent folders and replacing an existing file.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Written.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WrittenFile"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteFile",
+        "description": "Delete a file, or a folder with everything in it.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/GuestError"
+          }
+        }
+      }
+    },
+    "/files/list": {
+      "get": {
+        "operationId": "listFiles",
+        "description": "List a folder's entries.",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "description": "The folder, absolute, `~/`-prefixed, or relative to the guest user's home. Defaults to the home folder.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The folder's entries.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileList"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/GuestError"
+          }
+        }
+      }
+    },
+    "/trusted-cas": {
+      "post": {
+        "operationId": "addTrustedCaCertificate",
+        "description": "Add a CA certificate to the instance's trust store, so programs in it trust servers that certificate signed. Adding a certificate the instance already trusts succeeds again.",
+        "responses": {
+          "200": {
+            "description": "The instance trusts the certificate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustedCaCertificate"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/GuestError"
+          }
+        }
+      }
+    },
+    "/tunnel/status": {
+      "get": {
+        "operationId": "getTunnelStatus",
+        "description": "Read the instance's destination tunnel: the one running, and the last tunnel and dial failures. An instance that never ran a tunnel answers `{}`.",
+        "responses": {
+          "200": {
+            "description": "The tunnel status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TunnelStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tunnel/{tunnelId}": {
+      "delete": {
+        "operationId": "stopTunnel",
+        "description": "Stop the destination tunnel running under this id.",
+        "parameters": [
+          {
+            "name": "tunnelId",
+            "in": "path",
+            "required": true,
+            "description": "The `tunnelId` the tunnel reported when it was ready (`tun-...`).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The tunnel is stopping."
+          },
+          "404": {
+            "description": "No tunnel runs under this id."
+          }
+        }
+      }
+    },
+    "/snapshot": {
+      "get": {
+        "operationId": "getSnapshotStatus",
+        "description": "Read the disk snapshot restore and the save the instance runs when it terminates.",
+        "responses": {
+          "200": {
+            "description": "The snapshot status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnapshotStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "restoreSnapshot",
+        "description": "Restore a disk snapshot into the guest and set the key the instance saves under when it terminates. It answers with the status at once; follow the restore with `getSnapshotStatus`. A snapshot is an asset of kind `MacOSSnapshot`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request is taken.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnapshotStatus"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/GuestError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "ExecId": {
+        "name": "execId",
+        "in": "path",
+        "required": true,
+        "description": "The `execId` `createExec` returned.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Path": {
+        "name": "path",
+        "in": "query",
+        "required": true,
+        "description": "Absolute, `~/`-prefixed, or relative to the guest user's home (`/Users/limrun`).",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "GuestError": {
+        "description": "A refused request.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GuestError"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ExecRequest": {
+        "type": "object",
+        "required": ["command", "commandLine"],
+        "properties": {
+          "command": {
+            "type": "string",
+            "enum": ["run"],
+            "description": "The kind of execution. macOS instances run shell command lines only."
+          },
+          "commandLine": {
+            "type": "string",
+            "description": "The command line, run by zsh."
+          },
+          "cwd": {
+            "type": "string",
+            "description": "Working directory, relative to the guest user's home. A missing folder fails the command with exit code 127."
+          },
+          "env": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`KEY=VALUE` entries added to the command's environment, in order. Server-managed variables (`PATH`, `HOME`, ...) cannot be overridden."
+          },
+          "envFromSecret": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Environment variables resolved from Limrun secrets, by variable name."
+          },
+          "fileFromSecret": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Files written from Limrun secrets, by path."
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 21600,
+            "description": "Seconds before the command is stopped with exit code 124. Defaults to 3600."
+          }
+        }
+      },
+      "Exec": {
+        "type": "object",
+        "required": ["execId"],
+        "properties": {
+          "execId": {
+            "type": "string"
+          }
+        }
+      },
+      "Ok": {
+        "type": "object",
+        "required": ["ok"],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WrittenFile": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The absolute path written."
+          }
+        }
+      },
+      "FileList": {
+        "type": "object",
+        "required": ["entries"],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileEntry"
+            }
+          }
+        }
+      },
+      "FileEntry": {
+        "type": "object",
+        "required": ["name", "path", "isDirectory"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "The listed path joined with `name`."
+          },
+          "isDirectory": {
+            "type": "boolean"
+          },
+          "size": {
+            "type": "integer",
+            "description": "Size in bytes, on regular files only."
+          }
+        }
+      },
+      "GuestError": {
+        "type": "object",
+        "required": ["reason", "error"],
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "error": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TrustedCaCertificate": {
+        "type": "object",
+        "required": ["sha256"],
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "description": "The SHA-256 of the certificate's DER encoding, in hex."
+          }
+        }
+      },
+      "TunnelStatus": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "$ref": "#/components/schemas/ActiveTunnel"
+          },
+          "lastFailure": {
+            "$ref": "#/components/schemas/TunnelFailure"
+          },
+          "lastDialFailure": {
+            "$ref": "#/components/schemas/TunnelDialFailure"
+          }
+        }
+      },
+      "ActiveTunnel": {
+        "type": "object",
+        "required": ["tunnelId", "state", "selectors", "inspection"],
+        "properties": {
+          "tunnelId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "The private tunnel the session serves; absent for a one-instance tunnel."
+          },
+          "state": {
+            "type": "string",
+            "description": "`starting`, `ready` or `stopping`."
+          },
+          "selectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TunnelSelectorReport"
+            }
+          },
+          "inspection": {
+            "$ref": "#/components/schemas/TunnelInspection"
+          }
+        }
+      },
+      "TunnelSelectorReport": {
+        "type": "object",
+        "required": ["id", "kind", "value"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`selector-<n>`, the n-th selector of the request."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`route` or `domain`."
+          },
+          "value": {
+            "type": "string"
+          },
+          "binds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TunnelBindReport"
+            }
+          }
+        }
+      },
+      "TunnelBindReport": {
+        "type": "object",
+        "required": ["address", "status"],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "`ok`, `conflict` or `error`."
+          },
+          "osCode": {
+            "type": "string"
+          }
+        }
+      },
+      "TunnelInspection": {
+        "type": "object",
+        "required": ["enabled", "captureBodies", "maxBodyBytes", "persist", "ttlSeconds"],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "captureBodies": {
+            "type": "boolean"
+          },
+          "maxBodyBytes": {
+            "type": "integer"
+          },
+          "persist": {
+            "type": "boolean"
+          },
+          "ttlSeconds": {
+            "type": "integer"
+          }
+        }
+      },
+      "TunnelFailure": {
+        "type": "object",
+        "required": ["tunnelId", "code"],
+        "properties": {
+          "tunnelId": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "TunnelDialFailure": {
+        "type": "object",
+        "required": ["tunnelId", "connectionId", "selectorId", "reason"],
+        "properties": {
+          "tunnelId": {
+            "type": "string"
+          },
+          "connectionId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "selectorId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "osCode": {
+            "type": "string"
+          }
+        }
+      },
+      "SnapshotRequest": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The asset name the instance saves its changes under when it terminates. Set once."
+          },
+          "restoreKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Asset names, or name prefixes, to restore from, in order. Defaults to `key`."
+          },
+          "encryptionKey": {
+            "type": "string",
+            "x-sensitive": true,
+            "description": "A base64 AES-256 key, 32 random bytes, that encrypts the save and decrypts the restore. Limrun stores no copy."
+          },
+          "excludePaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Guest paths the save under `key` leaves out, absolute or relative to the guest user's home, with `*`, `?`, `[...]` and `**` globs. Up to 100; they need `key`."
+          }
+        }
+      },
+      "SnapshotStatus": {
+        "type": "object",
+        "required": ["restore", "save"],
+        "properties": {
+          "restore": {
+            "$ref": "#/components/schemas/SnapshotRestoreStatus"
+          },
+          "save": {
+            "$ref": "#/components/schemas/SnapshotSaveStatus"
+          }
+        }
+      },
+      "SnapshotRestoreStatus": {
+        "type": "object",
+        "required": ["phase"],
+        "properties": {
+          "phase": {
+            "type": "string",
+            "description": "`disabled`, `resolving`, `downloading`, `extracting`, `restored`, `skipped` or `failed`."
+          },
+          "key": {
+            "type": "string",
+            "description": "The asset name the restore matched."
+          },
+          "matchKind": {
+            "type": "string",
+            "description": "`exact_hit` or `prefix_hit`."
+          },
+          "source": {
+            "type": "string",
+            "description": "`tag` (the regional accelerator) or `direct` (storage)."
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "doneBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the restore was `skipped` or `failed`: `no_match` when no snapshot matches the restore keys (as when the role may not read the one that exists), `transport` when the asset API was unreachable, as for an instance without delegated permissions."
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "SnapshotSaveStatus": {
+        "type": "object",
+        "required": ["phase"],
+        "properties": {
+          "phase": {
+            "type": "string",
+            "description": "The save's phase, such as `idle`."
+          },
+          "key": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

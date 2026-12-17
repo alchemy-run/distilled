@@ -1,0 +1,25 @@
+{
+  "description": "Align images#V1List with distilled cloudflare/images listV1s",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#ListV1/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "resultInfo.page",
+        "items": "result.items",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#ListV1/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        }
+      ]
+    }
+  ]
+}

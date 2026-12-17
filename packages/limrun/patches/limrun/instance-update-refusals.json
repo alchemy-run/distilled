@@ -1,0 +1,137 @@
+{
+  "description": "Instance updates also refuse a malformed id with 400, an instance that is missing or has ended with 404, and a terminating instance with 409, which the spec omits; `instance-update-precondition.json` adds the `errors` list this appends to. Observed on 2026-12-04 for every instance kind: `PATCH /v1/{kind}_instances/{id}` for a well-formed unknown id answered 404 `{\"message\":\"instance not found\"}`, as did a PATCH of a macOS instance after it terminated, and `PATCH /v1/{kind}_instances/nope` answered 400 `{\"message\":\"failed to parse id nope: ...\"}`. A PATCH of a macOS instance right after `DELETE /v1/macos_instances/{id}`, while its GET already showed `status.state: \"terminated\"` with an ETag, answered 409 `{\"message\":\"terminating instances cannot be updated\"}` (with that ETag as `If-Match`); five seconds later the GET had no ETag and a PATCH answered 404 `{\"message\":\"instance not found\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#InstanceTerminating",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The instance is terminating, and a terminating instance cannot be updated.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/message": {
+                  "includes": "terminating instances cannot be updated"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1AndroidInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1AndroidInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InvalidInstanceId"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1AndroidInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceTerminating"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1IosInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1IosInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InvalidInstanceId"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1IosInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceTerminating"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1XcodeInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1XcodeInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InvalidInstanceId"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1XcodeInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceTerminating"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1GradleInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1GradleInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InvalidInstanceId"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1GradleInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceTerminating"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1MacosInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1MacosInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InvalidInstanceId"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PatchV1MacosInstancesId/errors/-",
+      "value": {
+        "target": "com.limrun#InstanceTerminating"
+      }
+    }
+  ]
+}

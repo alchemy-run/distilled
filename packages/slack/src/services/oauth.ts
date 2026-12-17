@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { SlackError, SlackRateLimited } from "../errors.ts";
+import { SlackServiceErrors } from "../errors.ts";
 import { SlackProtocol, type SlackOpError, type SlackOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -37,7 +37,14 @@ export class AppNotAdminApproved
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "app_not_admin_approved" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `app_not_org_installed` -- The app is not installed at the organization level. Using the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant type requires org level app installs. */
 export class AppNotOrgInstalled
@@ -50,7 +57,14 @@ export class AppNotOrgInstalled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "app_not_org_installed" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `authorization_not_found` -- The underlying authorization for this token was revoked or is invalid. */
 export class AuthorizationNotFound
@@ -63,7 +77,14 @@ export class AuthorizationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
     [{ body: { "/error": "authorization_not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `bad_client_secret` -- Value passed for `client_secret` was invalid. */
 export class BadClientSecret
@@ -76,7 +97,14 @@ export class BadClientSecret
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "bad_client_secret" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `bad_redirect_uri` -- Value passed for `redirect_uri` did not match the `redirect_uri` in the original request. */
 export class BadRedirectUri
@@ -89,7 +117,14 @@ export class BadRedirectUri
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "bad_redirect_uri" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `cannot_install_an_org_installed_app` -- Returned when the the org-installed app cannot be installed on a workspace. */
 export class CannotInstallAnOrgInstalledApp
@@ -105,7 +140,14 @@ export class CannotInstallAnOrgInstalledApp
       },
     ),
     [{ body: { "/error": "cannot_install_an_org_installed_app" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `client_id_mismatch` -- Value passed for `client_id` did not match the `client_id` in the assertion. */
 export class ClientIdMismatch
@@ -118,7 +160,14 @@ export class ClientIdMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "client_id_mismatch" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `code_already_used` -- Value passed for `code` was already exchanged. */
 export class CodeAlreadyUsed
@@ -131,7 +180,34 @@ export class CodeAlreadyUsed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "code_already_used" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `code_expired` -- Value passed for `code` has expired. Codes are valid for 10 minutes after the user approves the install; start the OAuth flow again to get a new one. */
+export class CodeExpired
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<CodeExpired>()("CodeExpired", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "code_expired" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `ema_disabled` -- Enterprise-managed auth is disabled. */
 export class EmaDisabled
@@ -144,7 +220,14 @@ export class EmaDisabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "ema_disabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `ema_issuer_mismatch` -- The issuer in the assertion did not match the issuer configured for enterprise-managed auth. */
 export class EmaIssuerMismatch
@@ -157,7 +240,14 @@ export class EmaIssuerMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "ema_issuer_mismatch" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `ema_tenant_mismatch` -- The `aud_tenant` in an assertion without a `sub_id` is missing, or is not the ID of the organization or workspace whose identity provider issued it. */
 export class EmaTenantMismatch
@@ -170,7 +260,54 @@ export class EmaTenantMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "ema_tenant_mismatch" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `expired_token` -- The assertion has expired: its `exp` is in the past. Request a new assertion from the identity provider. */
+export class ExpiredToken
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ExpiredToken>()("ExpiredToken", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "expired_token" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `idp_keys_unavailable` -- Slack could not fetch the OpenID Connect discovery document (`/.well-known/openid-configuration`) or the `jwks_uri` of the identity provider named by the `iss` in the assertion: the request failed or returned an HTTP error status. Retry, and if it keeps failing, check that both are served over HTTPS. */
+export class IdpKeysUnavailable
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<IdpKeysUnavailable>()("IdpKeysUnavailable", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "idp_keys_unavailable" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_audience` -- The audience in the assertion is not one this token endpoint supports. */
 export class InvalidAudience
@@ -183,7 +320,14 @@ export class InvalidAudience
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_audience" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_aud_tenant` -- The `aud_tenant` in the assertion is not a string. It must be the ID of the organization or workspace whose identity provider issued the assertion. */
 export class InvalidAudTenant
@@ -196,7 +340,14 @@ export class InvalidAudTenant
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_aud_tenant" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_client_id` -- Value passed for `client_id` was invalid. */
 export class InvalidClientId
@@ -209,7 +360,14 @@ export class InvalidClientId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_client_id" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_code` -- Value passed for `code` was invalid. */
 export class InvalidCode
@@ -222,7 +380,14 @@ export class InvalidCode
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_code" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_code_verifier` -- The code_verifier is invalid. */
 export class InvalidCodeVerifier
@@ -235,7 +400,14 @@ export class InvalidCodeVerifier
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_code_verifier" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_email` -- The `email` in the assertion is not a string. */
 export class InvalidEmail
@@ -248,7 +420,34 @@ export class InvalidEmail
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_email" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `invalid_exp` -- The `exp` in the assertion is not an integer. It must be the assertion's expiration time, in seconds since the epoch. */
+export class InvalidExp
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidExp>()("InvalidExp", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_exp" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_grant_type` -- Value passed for `grant_type` was invalid. */
 export class InvalidGrantType
@@ -261,7 +460,34 @@ export class InvalidGrantType
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_grant_type" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `invalid_header_encoding` -- The header of the assertion is not base64url-encoded JSON. */
+export class InvalidHeaderEncoding
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidHeaderEncoding>()("InvalidHeaderEncoding", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_header_encoding" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_issuer` -- The `iss` in the assertion is not a string. It must be the issuer URL of the identity provider that issued the assertion. */
 export class InvalidIssuer
@@ -274,7 +500,14 @@ export class InvalidIssuer
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_issuer" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_jti` -- The `jti` in the assertion is not a string. It must be a unique identifier for the assertion. */
 export class InvalidJti
@@ -287,7 +520,94 @@ export class InvalidJti
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_jti" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `invalid_jwks` -- The identity provider's `jwks_uri` did not return a JSON Web Key Set with a `keys` array. */
+export class InvalidJwks
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidJwks>()("InvalidJwks", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_jwks" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `invalid_jwt_format` -- Value passed for `assertion` is not a JWT in compact serialization. It must have exactly three segments separated by `.`. */
+export class InvalidJwtFormat
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidJwtFormat>()("InvalidJwtFormat", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_jwt_format" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `invalid_openid_provider_metadata` -- The identity provider's OpenID Connect discovery document (`/.well-known/openid-configuration`) is not JSON with string `issuer` and `jwks_uri` fields. */
+export class InvalidOpenidProviderMetadata
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidOpenidProviderMetadata>()("InvalidOpenidProviderMetadata", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_openid_provider_metadata" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `invalid_payload_encoding` -- The payload of the assertion is not base64url-encoded JSON. */
+export class InvalidPayloadEncoding
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidPayloadEncoding>()("InvalidPayloadEncoding", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_payload_encoding" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_refresh_token` -- The given refresh token is invalid. */
 export class InvalidRefreshToken
@@ -300,7 +620,14 @@ export class InvalidRefreshToken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_refresh_token" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_resource` -- The `resource` in the assertion is malformed, or is not a resource tokens can be issued for. */
 export class InvalidResource
@@ -313,7 +640,14 @@ export class InvalidResource
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_resource" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_scope` -- The `scope` in the assertion is not a string. It must be a space-delimited list of scopes. */
 export class InvalidScope
@@ -326,7 +660,34 @@ export class InvalidScope
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_scope" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `invalid_signature` -- The signature of the assertion does not verify against the identity provider's signing key named by its `kid`. */
+export class InvalidSignature
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidSignature>()("InvalidSignature", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_signature" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_sub` -- The `sub` in the assertion is not a string. */
 export class InvalidSub
@@ -339,7 +700,34 @@ export class InvalidSub
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_sub" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `invalid_sub_id` -- The `sub_id` in the assertion is not a JSON object. It must identify the user in the `saml-nameid` format. */
+export class InvalidSubId
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidSubId>()("InvalidSubId", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_sub_id" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_sub_id_format` -- The `format` of the `sub_id` in the assertion is not a string. The only supported format is `saml-nameid`. */
 export class InvalidSubIdFormat
@@ -352,7 +740,14 @@ export class InvalidSubIdFormat
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_sub_id_format" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_token` -- Invalid refresh token. */
 export class InvalidToken
@@ -365,7 +760,94 @@ export class InvalidToken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_token" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `invalid_typ_header` -- The `typ` in the header of the assertion is not `oauth-id-jag+jwt`. */
+export class InvalidTypHeader
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidTypHeader>()("InvalidTypHeader", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_typ_header" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `jwks_uri_not_https` -- The `jwks_uri` in the identity provider's OpenID Connect discovery document is not an `https` URL. */
+export class JwksUriNotHttps
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<JwksUriNotHttps>()("JwksUriNotHttps", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "jwks_uri_not_https" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `jwt_already_used` -- The assertion has already been exchanged for a token. An assertion can be used only once: request a new one, with a new `jti`, from the identity provider. */
+export class JwtAlreadyUsed
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<JwtAlreadyUsed>()("JwtAlreadyUsed", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "jwt_already_used" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `jwt_expired` -- The assertion was presented before and has since expired. Request a new assertion, with a new `jti`, from the identity provider. */
+export class JwtExpired
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<JwtExpired>()("JwtExpired", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "jwt_expired" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `missing_audience` -- Missing `aud` in the assertion. It must name this token endpoint as an audience. */
 export class MissingAudience
@@ -378,7 +860,14 @@ export class MissingAudience
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "missing_audience" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `missing_client_id` -- Missing `client_id` in the assertion. It must match the `client_id` of the app requesting the token. */
 export class MissingClientId
@@ -391,7 +880,94 @@ export class MissingClientId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "missing_client_id" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_email` -- Missing `email` in an assertion without a `sub_id`, or it is empty. It must be the email address of the user the token is for. */
+export class MissingEmail
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingEmail>()("MissingEmail", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_email" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_exp` -- Missing `exp` in the assertion. It must be the assertion's expiration time, in seconds since the epoch. */
+export class MissingExp
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingExp>()("MissingExp", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_exp" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_issuer` -- Missing `iss` in the assertion. It must be the issuer URL of the identity provider that issued the assertion. */
+export class MissingIssuer
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingIssuer>()("MissingIssuer", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_issuer" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_jti` -- Missing `jti` in the assertion, or it is empty. It must be a unique identifier for the assertion. */
+export class MissingJti
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingJti>()("MissingJti", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_jti" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `missing_resource` -- Missing permission resource. */
 export class MissingResource
@@ -404,7 +980,14 @@ export class MissingResource
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "missing_resource" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `missing_scope` -- Missing `scope` in the assertion. The identity assertion JWT must carry a space-delimited `scope` claim. */
 export class MissingScope
@@ -417,7 +1000,134 @@ export class MissingScope
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "missing_scope" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_sub` -- Missing `sub` in the assertion, or it is empty. */
+export class MissingSub
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingSub>()("MissingSub", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_sub" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_sub_id` -- Missing `sub_id` in the assertion. It must identify the user with a `sub_id` in the `saml-nameid` format, unless it carries an `aud_tenant` for an organization set up to accept assertions without one. */
+export class MissingSubId
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingSubId>()("MissingSubId", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_sub_id" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_sub_id_format` -- Missing `format` in the `sub_id` of the assertion. The only supported format is `saml-nameid`. */
+export class MissingSubIdFormat
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingSubIdFormat>()("MissingSubIdFormat", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_sub_id_format" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_sub_id_issuer` -- Missing `issuer` in the `sub_id` of the assertion, or it is not a string. It must be the SAML EntityID of the identity provider. */
+export class MissingSubIdIssuer
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingSubIdIssuer>()("MissingSubIdIssuer", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_sub_id_issuer" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_sub_id_nameid` -- Missing `nameid` in the `sub_id` of the assertion, or it is not a string. It must be the user's SAML NameID. */
+export class MissingSubIdNameid
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingSubIdNameid>()("MissingSubIdNameid", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_sub_id_nameid" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `missing_typ_header` -- Missing `typ` in the header of the assertion. It must be `oauth-id-jag+jwt`. */
+export class MissingTypHeader
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingTypHeader>()("MissingTypHeader", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_typ_header" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `no_approved_scopes_requested` -- The app is approved by org admins, but none of the requested scopes are approved ones. Ask an org admin to approve the requested scopes. */
 export class NoApprovedScopesRequested
@@ -430,7 +1140,14 @@ export class NoApprovedScopesRequested
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "no_approved_scopes_requested" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `no_app_scopes_requested` -- None of the scopes requested in the identity assertion are configured on the app. Request only scopes the app already declares. */
 export class NoAppScopesRequested
@@ -443,7 +1160,14 @@ export class NoAppScopesRequested
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "no_app_scopes_requested" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `no_assertion` -- Missing `assertion` in the request. */
 export class NoAssertion
@@ -456,7 +1180,14 @@ export class NoAssertion
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "no_assertion" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `no_idp_config_for_entity_id` -- No Enterprise-Managed Authorization (cross-app access) configuration is bound to the identity provider's SAML EntityID carried in the assertion's `sub_id`. An org admin must configure External Identity / cross-app access for that identity provider before requesting a token with the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant. */
 export class NoIdpConfigForEntityId
@@ -469,7 +1200,14 @@ export class NoIdpConfigForEntityId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "no_idp_config_for_entity_id" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `no_scopes` -- Missing `scope` in the request. */
 export class NoScopes
@@ -482,7 +1220,14 @@ export class NoScopes
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "no_scopes" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `not_implemented` -- Method not yet supported */
 export class NotImplemented
@@ -495,7 +1240,14 @@ export class NotImplemented
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "not_implemented" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `no_user_scopes` -- Missing user `scope` in the auth request. */
 export class NoUserScopes
@@ -508,7 +1260,14 @@ export class NoUserScopes
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "no_user_scopes" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization url. The flow must be initiated via /oauth/authorize. */
 export class OauthAuthorizationUrlMismatch
@@ -521,7 +1280,34 @@ export class OauthAuthorizationUrlMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "oauth_authorization_url_mismatch" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `openid_provider_issuer_mismatch` -- The `issuer` in the identity provider's OpenID Connect discovery document does not exactly match the `iss` in the assertion. */
+export class OpenidProviderIssuerMismatch
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<OpenidProviderIssuerMismatch>()("OpenidProviderIssuerMismatch", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "openid_provider_issuer_mismatch" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `pkce_not_allowed` -- The app is not allowed to use the PKCE flow. */
 export class PkceNotAllowed
@@ -534,7 +1320,14 @@ export class PkceNotAllowed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "pkce_not_allowed" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `preview_feature_not_available` -- Returned when the API method is not yet available on the team in context. */
 export class PreviewFeatureNotAvailable
@@ -547,7 +1340,14 @@ export class PreviewFeatureNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "preview_feature_not_available" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `rotation_not_found` -- No pending rotation was found for this token. Call oauth.v2.beginShortTokenRotation first, or the pending rotation may have expired. */
 export class RotationNotFound
@@ -560,7 +1360,14 @@ export class RotationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
     [{ body: { "/error": "rotation_not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `token_already_exchanged` -- This token has already been exchanged for a pair of token credentials. */
 export class TokenAlreadyExchanged
@@ -573,7 +1380,34 @@ export class TokenAlreadyExchanged
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "token_already_exchanged" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `token_not_yet_valid` -- The assertion is not valid yet: its `nbf` or `iat` is in the future. Check the identity provider's clock. */
+export class TokenNotYetValid
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<TokenNotYetValid>()("TokenNotYetValid", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "token_not_yet_valid" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `token_rotation_not_enabled` -- The app does not have token rotation enabled. */
 export class TokenRotationNotEnabled
@@ -586,7 +1420,14 @@ export class TokenRotationNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "token_rotation_not_enabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `token_too_long` -- This token is not short enough to be rotated. */
 export class TokenTooLong
@@ -599,7 +1440,74 @@ export class TokenTooLong
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "token_too_long" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `unknown_kid` -- The `kid` in the header of the assertion does not match any signing key published at the identity provider's `jwks_uri`. */
+export class UnknownKid
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UnknownKid>()("UnknownKid", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "unknown_kid" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `unknown_saml_issuer_for_team` -- The `issuer` in the `sub_id` of the assertion is not a SAML identity provider configured for the organization or workspace. */
+export class UnknownSamlIssuerForTeam
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UnknownSamlIssuerForTeam>()("UnknownSamlIssuerForTeam", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "unknown_saml_issuer_for_team" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `unsupported_sub_id_format` -- The `format` of the `sub_id` in the assertion is not supported. The only supported format is `saml-nameid`. */
+export class UnsupportedSubIdFormat
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UnsupportedSubIdFormat>()("UnsupportedSubIdFormat", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "unsupported_sub_id_format" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `user_email_unverified` -- The users email is unverified */
 export class UserEmailUnverified
@@ -612,7 +1520,14 @@ export class UserEmailUnverified
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "user_email_unverified" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `user_not_authenticated` -- The user has never authenticated via single sign-on. */
 export class UserNotAuthenticated
@@ -625,39 +1540,106 @@ export class UserNotAuthenticated
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "user_not_authenticated" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `user_not_found` -- No active user in the organization or workspace matches the user the assertion identifies by its `sub_id` NameID or, without a `sub_id`, its `email`. External guests can't be identified this way. */
+export class UserNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UserNotFound>()("UserNotFound", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ body: { "/error": "user_not_found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `well_known_url_not_https` -- The `iss` in the assertion is not an `https` URL, so the identity provider's OpenID Connect discovery document can't be fetched. */
+export class WellKnownUrlNotHttps
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<WellKnownUrlNotHttps>()("WellKnownUrlNotHttps", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "well_known_url_not_https" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** `workspace_denied_app` -- Returned when the org-installed app is denied for a workspace the install would add it to, by that workspace or by the org, so it can't be added there. */
+export class WorkspaceDeniedApp
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<WorkspaceDeniedApp>()("WorkspaceDeniedApp", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "workspace_denied_app" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface BeginShortTokenRotationRequest {
   /** Issued when you created your application. Must be the app the token being rotated was issued to. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface BeginShortTokenRotationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** A new xoxp access token to replace the token with a shorter secret. Not yet active until completeShortTokenRotation is called. */
-  new_token: string;
+  new_token: Redacted.Redacted<string>;
 }
 export interface CompleteShortTokenRotationRequest {
   /** Issued when you created your application. Must be the app the token being rotated was issued to. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The new xoxp token returned by oauth.v2.beginShortTokenRotation. */
-  new_token: string;
+  new_token: Redacted.Redacted<string>;
 }
 export interface CompleteShortTokenRotationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** The new xoxp access token, now active. The previous token is no longer valid. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface OauthAccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
   client_id?: string | undefined;
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** This must match the originally submitted URI (if one was sent). */
@@ -686,7 +1668,7 @@ export interface OauthAccessResponseScopes {
 }
 export interface OauthAccessResponseBot {
   bot_user_id?: string | undefined;
-  bot_access_token?: string | undefined;
+  bot_access_token?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
 }
 export interface OauthAccessResponseUser {
@@ -700,7 +1682,7 @@ export interface OauthAccessResponseUser {
   image_192?: string | undefined;
   image_512?: string | undefined;
   scope?: string | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
 }
 export interface OauthAccessResponseTeam {
@@ -731,14 +1713,14 @@ export interface OauthAccessResponse {
   app_user_id?: string | undefined;
   team_name?: string | undefined;
   team_id: string;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   authorizing_user?: OauthAccessResponseAuthorizingUser | undefined;
   installer_user?: OauthAccessResponseAuthorizingUser | undefined;
   scopes?: OauthAccessResponseScopes | undefined;
   scope?: string | undefined;
   user_id?: string | undefined;
   bot?: OauthAccessResponseBot | undefined;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   expires_in?: number | undefined;
   user?: OauthAccessResponseUser | undefined;
   team?: OauthAccessResponseTeam | undefined;
@@ -750,7 +1732,7 @@ export interface V2AccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
   client_id?: string | undefined;
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
@@ -760,12 +1742,12 @@ export interface V2AccessRequest {
   /** The `grant_type` param as described in the OAuth spec. */
   grant_type?: string | undefined;
   /** The `refresh_token` param as described in the OAuth spec. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Identity assertion JWT authorization grant */
   assertion?: string | undefined;
 }
 /** The type of access token. Only present if a bot token was requested at the start of the auth flow. */
-export type V2AccessResponseTokenType = "granular_bot";
+export type V2AccessResponseTokenType = "bot";
 /** Details about the installing user, and the user token if one was requested at the start of the auth flow. */
 export interface V2AccessResponseTeam {
   /** ID of the team into which the app is being installed or re-installed. */
@@ -787,7 +1769,7 @@ export interface V2AccessResponseAuthedUser {
   /** ID of the installing user. If a user token was requested, this is also the ID of the user to which the user token authenticates. */
   id: string;
   /** A user token. Only presented if requested at the start of the auth flow. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of the access token. Only present if a user token was requested at the start of the auth flow. */
   token_type?: V2AccessResponseAuthedUserTokenType | undefined;
   /** Comma-separated list of scopes granted to the user token. Only present if a user token was requested at the start of the auth flow. */
@@ -795,7 +1777,7 @@ export interface V2AccessResponseAuthedUser {
   /** Time until this credential expires, if it expires at all. */
   expires_in?: number | undefined;
   /** Refresh token for this credential. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 /** Details about a newly-created incoming webhook. Only present if an incoming webhook was requested at the start of the auth flow. */
 export interface V2AccessResponseIncomingWebhook {
@@ -812,7 +1794,7 @@ export interface V2AccessResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** A bot access token. Only present if requested at the start of the auth flow. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of access token. Only present if a bot token was requested at the start of the auth flow. */
   token_type?: V2AccessResponseTokenType | undefined;
   /** Comma-separated list of scopes granted to the token. Only present if a bot token was requested at the start of the auth flow. */
@@ -828,7 +1810,7 @@ export interface V2AccessResponse {
   /** Time until this credential expires, if it expires at all. */
   expires_in?: number | undefined;
   /** Refresh token for this credential. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   team: V2AccessResponseTeam | null;
   enterprise: V2AccessResponseEnterprise | null;
   /** Details about the installing user, and the user token if one was requested at the start of the auth flow. */
@@ -840,7 +1822,7 @@ export interface V2ExchangeRequest {
   /** Issued when you created your application. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** The type of access token. */
 export type V2ExchangeResponseTokenType = "bot" | "user";
@@ -857,11 +1839,11 @@ export interface V2ExchangeResponse {
   /** The user ID of the user corresponding to the token. Only present if a legacy user access token is being exchanged. */
   user_id?: string | undefined;
   /** A new xoxe.xox(b|p) expiring access token to replace the legacy token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Duration (in seconds) until the new access token expires. */
   expires_in: number;
   /** The xoxe refresh token to obtain a new access token after the one returned expires. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   team?: unknown | null | undefined;
   enterprise?: unknown | null | undefined;
 }
@@ -869,7 +1851,7 @@ export interface V2UserAccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
   client_id?: string | undefined;
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
@@ -879,12 +1861,12 @@ export interface V2UserAccessRequest {
   /** The `grant_type` param as described in the OAuth spec. */
   grant_type?: string | undefined;
   /** The `refresh_token` param as described in the OAuth spec. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Identity assertion JWT authorization grant. */
   assertion?: string | undefined;
 }
 /** The type of access token. */
-export type V2UserAccessResponseTokenType = "user";
+export type V2UserAccessResponseTokenType = "Bearer";
 /** Details about the team. */
 export type V2UserAccessResponseTeam = V2AccessResponseTeam;
 /** Details about the enterprise. */
@@ -893,7 +1875,7 @@ export interface V2UserAccessResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** A user access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The type of access token. */
   token_type: V2UserAccessResponseTokenType;
   /** Comma-separated list of scopes granted to the token. */
@@ -907,7 +1889,7 @@ export interface V2UserAccessResponse {
   /** Time until this credential expires, if it expires at all */
   expires_in?: number | undefined;
   /** Refresh token for this credential */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   team: V2AccessResponseTeam | null;
   enterprise: V2AccessResponseEnterprise | null;
 }
@@ -926,14 +1908,8 @@ export const beginShortTokenRotation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<BeginShortTokenRotationRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<BeginShortTokenRotationResponse>,
-  errors: [
-    BadClientSecret,
-    InvalidClientId,
-    InvalidToken,
-    TokenTooLong,
-    SlackError,
-    SlackRateLimited,
-  ],
+  errors: [BadClientSecret, InvalidClientId, InvalidToken, TokenTooLong],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -956,15 +1932,8 @@ export const completeShortTokenRotation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<CompleteShortTokenRotationRequest>,
   output: __S(17, __c1, 1) as any as S.Schema<CompleteShortTokenRotationResponse>,
-  errors: [
-    BadClientSecret,
-    InvalidClientId,
-    InvalidToken,
-    RotationNotFound,
-    TokenTooLong,
-    SlackError,
-    SlackRateLimited,
-  ],
+  errors: [BadClientSecret, InvalidClientId, InvalidToken, RotationNotFound, TokenTooLong],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1001,9 +1970,8 @@ export const oauthAccess: API.OperationMethod<
     MissingResource,
     OauthAuthorizationUrlMismatch,
     UserEmailUnverified,
-    SlackError,
-    SlackRateLimited,
   ],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1014,6 +1982,7 @@ export type V2AccessError =
   | BadClientSecret
   | BadRedirectUri
   | CannotInstallAnOrgInstalledApp
+  | CodeExpired
   | InvalidClientId
   | InvalidCode
   | InvalidCodeVerifier
@@ -1024,8 +1993,9 @@ export type V2AccessError =
   | PkceNotAllowed
   | PreviewFeatureNotAvailable
   | UserEmailUnverified
+  | WorkspaceDeniedApp
   | SlackOpError;
-/** Exchanges a temporary OAuth verifier code for an access token. Rate limit tier: 5 Method-specific errors (each a typed error named after its slug): - `bad_client_secret` -- Value passed for `client_secret` was invalid. - `bad_redirect_uri` -- Value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- Returned when the the org-installed app cannot be installed on a workspace. - `invalid_client_id` -- Value passed for `client_id` was invalid. - `invalid_code` -- Value passed for `code` was invalid. - `invalid_grant_type` -- Value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `no_scopes` -- Missing `scope` in the request. - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization url. The flow must be initiated via /oauth/v2/authorize. - `preview_feature_not_available` -- Returned when the API method is not yet available on the team in context. - `user_email_unverified` -- The users email is unverified. - `pkce_not_allowed` -- The app is not allowed to use the PKCE flow. - `invalid_code_verifier` -- The code_verifier is invalid. See https://docs.slack.dev/reference/methods/oauth.v2.access */
+/** Exchanges a temporary OAuth verifier code for an access token. Rate limit tier: 5 Method-specific errors (each a typed error named after its slug): - `bad_client_secret` -- Value passed for `client_secret` was invalid. - `bad_redirect_uri` -- Value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- Returned when the the org-installed app cannot be installed on a workspace. - `workspace_denied_app` -- Returned when the org-installed app is denied for a workspace the install would add it to, by that workspace or by the org, so it can't be added there. - `invalid_client_id` -- Value passed for `client_id` was invalid. - `invalid_code` -- Value passed for `code` was invalid. - `invalid_grant_type` -- Value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `no_scopes` -- Missing `scope` in the request. - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization url. The flow must be initiated via /oauth/v2/authorize. - `preview_feature_not_available` -- Returned when the API method is not yet available on the team in context. - `user_email_unverified` -- The users email is unverified. - `pkce_not_allowed` -- The app is not allowed to use the PKCE flow. - `invalid_code_verifier` -- The code_verifier is invalid. - `code_expired` -- Value passed for `code` has expired. Codes are valid for 10 minutes after the user approves the install; start the OAuth flow again to get a new one. See https://docs.slack.dev/reference/methods/oauth.v2.access */
 export const v2Access: API.OperationMethod<
   V2AccessRequest,
   V2AccessResponse,
@@ -1038,6 +2008,7 @@ export const v2Access: API.OperationMethod<
     BadClientSecret,
     BadRedirectUri,
     CannotInstallAnOrgInstalledApp,
+    CodeExpired,
     InvalidClientId,
     InvalidCode,
     InvalidCodeVerifier,
@@ -1048,9 +2019,9 @@ export const v2Access: API.OperationMethod<
     PkceNotAllowed,
     PreviewFeatureNotAvailable,
     UserEmailUnverified,
-    SlackError,
-    SlackRateLimited,
+    WorkspaceDeniedApp,
   ],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1081,9 +2052,8 @@ export const v2Exchange: API.OperationMethod<
     InvalidToken,
     TokenAlreadyExchanged,
     TokenRotationNotEnabled,
-    SlackError,
-    SlackRateLimited,
   ],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1100,22 +2070,48 @@ export type V2UserAccessError =
   | EmaDisabled
   | EmaIssuerMismatch
   | EmaTenantMismatch
+  | ExpiredToken
+  | IdpKeysUnavailable
   | InvalidAudTenant
   | InvalidAudience
   | InvalidClientId
   | InvalidCode
+  | InvalidCodeVerifier
   | InvalidEmail
+  | InvalidExp
   | InvalidGrantType
+  | InvalidHeaderEncoding
   | InvalidIssuer
   | InvalidJti
+  | InvalidJwks
+  | InvalidJwtFormat
+  | InvalidOpenidProviderMetadata
+  | InvalidPayloadEncoding
   | InvalidRefreshToken
   | InvalidResource
   | InvalidScope
+  | InvalidSignature
   | InvalidSub
+  | InvalidSubId
   | InvalidSubIdFormat
+  | InvalidToken
+  | InvalidTypHeader
+  | JwksUriNotHttps
+  | JwtAlreadyUsed
+  | JwtExpired
   | MissingAudience
   | MissingClientId
+  | MissingEmail
+  | MissingExp
+  | MissingIssuer
+  | MissingJti
   | MissingScope
+  | MissingSub
+  | MissingSubId
+  | MissingSubIdFormat
+  | MissingSubIdIssuer
+  | MissingSubIdNameid
+  | MissingTypHeader
   | NoAppScopesRequested
   | NoApprovedScopesRequested
   | NoAssertion
@@ -1124,11 +2120,20 @@ export type V2UserAccessError =
   | NoUserScopes
   | NotImplemented
   | OauthAuthorizationUrlMismatch
+  | OpenidProviderIssuerMismatch
+  | PkceNotAllowed
   | PreviewFeatureNotAvailable
+  | TokenNotYetValid
+  | UnknownKid
+  | UnknownSamlIssuerForTeam
+  | UnsupportedSubIdFormat
   | UserEmailUnverified
   | UserNotAuthenticated
+  | UserNotFound
+  | WellKnownUrlNotHttps
+  | WorkspaceDeniedApp
   | SlackOpError;
-/** Exchanges a temporary OAuth verifier code for a user access token. Rate limit tier: 5 Method-specific errors (each a typed error named after its slug): - `bad_client_secret` -- Value passed for `client_secret` was invalid. - `bad_redirect_uri` -- Value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- Returned when the the org-installed app cannot be installed on a workspace. - `invalid_client_id` -- Value passed for `client_id` was invalid, or the `client_id` in the assertion is not a string. - `invalid_code` -- Value passed for `code` was invalid. - `invalid_grant_type` -- Value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `invalid_resource` -- The `resource` in the assertion is malformed, or is not a resource tokens can be issued for. - `no_scopes` -- Missing `scope` in the request. - `no_user_scopes` -- Missing user `scope` in the auth request. - `not_implemented` -- Method not yet supported - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization url. The flow must be initiated via /oauth/v2/authorize . - `preview_feature_not_available` -- Returned when the API method is not yet available on the team in context. - `user_email_unverified` -- The users email is unverified - `app_not_admin_approved` -- The app has not been approved by an org admin, so no tokens can be issued for this user. Ask an org admin to approve the app before requesting a token with the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant. - `app_not_org_installed` -- The app is not installed at the organization level. Using the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant type requires org level app installs. - `client_id_mismatch` -- Value passed for `client_id` did not match the `client_id` in the assertion. - `ema_disabled` -- Enterprise-managed auth is disabled. - `ema_issuer_mismatch` -- The issuer in the assertion did not match the issuer configured for enterprise-managed auth. - `invalid_audience` -- The audience in the assertion is not one this token endpoint supports. - `missing_scope` -- Missing `scope` in the assertion. The identity assertion JWT must carry a space-delimited `scope` claim. - `no_app_scopes_requested` -- None of the scopes requested in the identity assertion are configured on the app. Request only scopes the app already declares. - `no_approved_scopes_requested` -- The app is approved by org admins, but none of the requested scopes are approved ones. Ask an org admin to approve the requested scopes. - `no_assertion` -- Missing `assertion` in the request. - `user_not_authenticated` -- The user has never authenticated via single sign-on. - `no_idp_config_for_entity_id` -- No Enterprise-Managed Authorization (cross-app access) configuration is bound to the identity provider's SAML EntityID carried in the assertion's `sub_id`. An org admin must configure External Identity / cross-app access for that identity provider before requesting a token with the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant. - `ema_tenant_mismatch` -- The `aud_tenant` in an assertion without a `sub_id` is missing, or is not the ID of the organization or workspace whose identity provider issued it. - `invalid_aud_tenant` -- The `aud_tenant` in the assertion is not a string. It must be the ID of the organization or workspace whose identity provider issued the assertion. - `invalid_email` -- The `email` in the assertion is not a string. - `invalid_issuer` -- The `iss` in the assertion is not a string. It must be the issuer URL of the identity provider that issued the assertion. - `invalid_jti` -- The `jti` in the assertion is not a string. It must be a unique identifier for the assertion. - `invalid_scope` -- The `scope` in the assertion is not a string. It must be a space-delimited list of scopes. - `invalid_sub` -- The `sub` in the assertion is not a string. - `invalid_sub_id_format` -- The `format` of the `sub_id` in the assertion is not a string. The only supported format is `saml-nameid`. - `missing_audience` -- Missing `aud` in the assertion. It must name this token endpoint as an audience. - `missing_client_id` -- Missing `client_id` in the assertion. It must match the `client_id` of the app requesting the token. See https://docs.slack.dev/reference/methods/oauth.v2.user.access */
+/** Exchanges a temporary OAuth verifier code for a user access token. Rate limit tier: 5 Method-specific errors (each a typed error named after its slug): - `bad_client_secret` -- Value passed for `client_secret` was invalid. - `bad_redirect_uri` -- Value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- Returned when the the org-installed app cannot be installed on a workspace. - `workspace_denied_app` -- Returned when the org-installed app is denied for a workspace the install would add it to, by that workspace or by the org, so it can't be added there. - `invalid_client_id` -- Value passed for `client_id` was invalid, or the `client_id` in the assertion is not a string. - `invalid_code` -- Value passed for `code` was invalid. - `invalid_grant_type` -- Value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `invalid_resource` -- The `resource` in the assertion is malformed, or is not a resource tokens can be issued for. - `no_scopes` -- Missing `scope` in the request. - `no_user_scopes` -- Missing user `scope` in the auth request. - `not_implemented` -- Method not yet supported - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization url. The flow must be initiated via /oauth/v2/authorize . - `preview_feature_not_available` -- Returned when the API method is not yet available on the team in context. - `user_email_unverified` -- The users email is unverified - `app_not_admin_approved` -- The app has not been approved by an org admin, so no tokens can be issued for this user. Ask an org admin to approve the app before requesting a token with the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant. - `app_not_org_installed` -- The app is not installed at the organization level. Using the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant type requires org level app installs. - `client_id_mismatch` -- Value passed for `client_id` did not match the `client_id` in the assertion. - `ema_disabled` -- Enterprise-managed auth is disabled. - `ema_issuer_mismatch` -- The issuer in the assertion did not match the issuer configured for enterprise-managed auth. - `invalid_audience` -- The audience in the assertion is not one this token endpoint supports. - `missing_scope` -- Missing `scope` in the assertion. The identity assertion JWT must carry a space-delimited `scope` claim. - `missing_sub_id` -- Missing `sub_id` in the assertion. It must identify the user with a `sub_id` in the `saml-nameid` format, unless it carries an `aud_tenant` for an organization set up to accept assertions without one. - `no_app_scopes_requested` -- None of the scopes requested in the identity assertion are configured on the app. Request only scopes the app already declares. - `no_approved_scopes_requested` -- The app is approved by org admins, but none of the requested scopes are approved ones. Ask an org admin to approve the requested scopes. - `no_assertion` -- Missing `assertion` in the request. - `user_not_authenticated` -- The user has never authenticated via single sign-on. - `no_idp_config_for_entity_id` -- No Enterprise-Managed Authorization (cross-app access) configuration is bound to the identity provider's SAML EntityID carried in the assertion's `sub_id`. An org admin must configure External Identity / cross-app access for that identity provider before requesting a token with the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant. - `ema_tenant_mismatch` -- The `aud_tenant` in an assertion without a `sub_id` is missing, or is not the ID of the organization or workspace whose identity provider issued it. - `invalid_aud_tenant` -- The `aud_tenant` in the assertion is not a string. It must be the ID of the organization or workspace whose identity provider issued the assertion. - `invalid_email` -- The `email` in the assertion is not a string. - `invalid_issuer` -- The `iss` in the assertion is not a string. It must be the issuer URL of the identity provider that issued the assertion. - `invalid_jti` -- The `jti` in the assertion is not a string. It must be a unique identifier for the assertion. - `invalid_scope` -- The `scope` in the assertion is not a string. It must be a space-delimited list of scopes. - `invalid_sub` -- The `sub` in the assertion is not a string. - `invalid_sub_id_format` -- The `format` of the `sub_id` in the assertion is not a string. The only supported format is `saml-nameid`. - `missing_audience` -- Missing `aud` in the assertion. It must name this token endpoint as an audience. - `missing_client_id` -- Missing `client_id` in the assertion. It must match the `client_id` of the app requesting the token. - `expired_token` -- The assertion has expired: its `exp` is in the past. Request a new assertion from the identity provider. - `idp_keys_unavailable` -- Slack could not fetch the OpenID Connect discovery document (`/.well-known/openid-configuration`) or the `jwks_uri` of the identity provider named by the `iss` in the assertion: the request failed or returned an HTTP error status. Retry, and if it keeps failing, check that both are served over HTTPS. - `invalid_exp` -- The `exp` in the assertion is not an integer. It must be the assertion's expiration time, in seconds since the epoch. - `invalid_header_encoding` -- The header of the assertion is not base64url-encoded JSON. - `invalid_jwks` -- The identity provider's `jwks_uri` did not return a JSON Web Key Set with a `keys` array. - `invalid_jwt_format` -- Value passed for `assertion` is not a JWT in compact serialization. It must have exactly three segments separated by `.`. - `invalid_openid_provider_metadata` -- The identity provider's OpenID Connect discovery document (`/.well-known/openid-configuration`) is not JSON with string `issuer` and `jwks_uri` fields. - `invalid_payload_encoding` -- The payload of the assertion is not base64url-encoded JSON. - `invalid_signature` -- The signature of the assertion does not verify against the identity provider's signing key named by its `kid`. - `invalid_sub_id` -- The `sub_id` in the assertion is not a JSON object. It must identify the user in the `saml-nameid` format. - `invalid_token` -- The assertion could not be verified. For example, its header has no `alg` or `kid`, its `alg` is not supported or doesn't match the signing key, or its `nbf`, `iat`, or `exp` is not a number. - `invalid_typ_header` -- The `typ` in the header of the assertion is not `oauth-id-jag+jwt`. - `invalid_code_verifier` -- The code_verifier is invalid. - `jwks_uri_not_https` -- The `jwks_uri` in the identity provider's OpenID Connect discovery document is not an `https` URL. - `jwt_already_used` -- The assertion has already been exchanged for a token. An assertion can be used only once: request a new one, with a new `jti`, from the identity provider. - `jwt_expired` -- The assertion was presented before and has since expired. Request a new assertion, with a new `jti`, from the identity provider. - `missing_email` -- Missing `email` in an assertion without a `sub_id`, or it is empty. It must be the email address of the user the token is for. - `missing_exp` -- Missing `exp` in the assertion. It must be the assertion's expiration time, in seconds since the epoch. - `missing_issuer` -- Missing `iss` in the assertion. It must be the issuer URL of the identity provider that issued the assertion. - `missing_jti` -- Missing `jti` in the assertion, or it is empty. It must be a unique identifier for the assertion. - `missing_sub` -- Missing `sub` in the assertion, or it is empty. - `missing_sub_id_format` -- Missing `format` in the `sub_id` of the assertion. The only supported format is `saml-nameid`. - `missing_sub_id_issuer` -- Missing `issuer` in the `sub_id` of the assertion, or it is not a string. It must be the SAML EntityID of the identity provider. - `missing_sub_id_nameid` -- Missing `nameid` in the `sub_id` of the assertion, or it is not a string. It must be the user's SAML NameID. - `missing_typ_header` -- Missing `typ` in the header of the assertion. It must be `oauth-id-jag+jwt`. - `openid_provider_issuer_mismatch` -- The `issuer` in the identity provider's OpenID Connect discovery document does not exactly match the `iss` in the assertion. - `pkce_not_allowed` -- The app is not allowed to use the PKCE flow. - `token_not_yet_valid` -- The assertion is not valid yet: its `nbf` or `iat` is in the future. Check the identity provider's clock. - `unknown_kid` -- The `kid` in the header of the assertion does not match any signing key published at the identity provider's `jwks_uri`. - `unknown_saml_issuer_for_team` -- The `issuer` in the `sub_id` of the assertion is not a SAML identity provider configured for the organization or workspace. - `unsupported_sub_id_format` -- The `format` of the `sub_id` in the assertion is not supported. The only supported format is `saml-nameid`. - `user_not_found` -- No active user in the organization or workspace matches the user the assertion identifies by its `sub_id` NameID or, without a `sub_id`, its `email`. External guests can't be identified this way. - `well_known_url_not_https` -- The `iss` in the assertion is not an `https` URL, so the identity provider's OpenID Connect discovery document can't be fetched. See https://docs.slack.dev/reference/methods/oauth.v2.user.access */
 export const v2UserAccess: API.OperationMethod<
   V2UserAccessRequest,
   V2UserAccessResponse,
@@ -1147,22 +2152,48 @@ export const v2UserAccess: API.OperationMethod<
     EmaDisabled,
     EmaIssuerMismatch,
     EmaTenantMismatch,
+    ExpiredToken,
+    IdpKeysUnavailable,
     InvalidAudTenant,
     InvalidAudience,
     InvalidClientId,
     InvalidCode,
+    InvalidCodeVerifier,
     InvalidEmail,
+    InvalidExp,
     InvalidGrantType,
+    InvalidHeaderEncoding,
     InvalidIssuer,
     InvalidJti,
+    InvalidJwks,
+    InvalidJwtFormat,
+    InvalidOpenidProviderMetadata,
+    InvalidPayloadEncoding,
     InvalidRefreshToken,
     InvalidResource,
     InvalidScope,
+    InvalidSignature,
     InvalidSub,
+    InvalidSubId,
     InvalidSubIdFormat,
+    InvalidToken,
+    InvalidTypHeader,
+    JwksUriNotHttps,
+    JwtAlreadyUsed,
+    JwtExpired,
     MissingAudience,
     MissingClientId,
+    MissingEmail,
+    MissingExp,
+    MissingIssuer,
+    MissingJti,
     MissingScope,
+    MissingSub,
+    MissingSubId,
+    MissingSubIdFormat,
+    MissingSubIdIssuer,
+    MissingSubIdNameid,
+    MissingTypHeader,
     NoAppScopesRequested,
     NoApprovedScopesRequested,
     NoAssertion,
@@ -1171,12 +2202,20 @@ export const v2UserAccess: API.OperationMethod<
     NoUserScopes,
     NotImplemented,
     OauthAuthorizationUrlMismatch,
+    OpenidProviderIssuerMismatch,
+    PkceNotAllowed,
     PreviewFeatureNotAvailable,
+    TokenNotYetValid,
+    UnknownKid,
+    UnknownSamlIssuerForTeam,
+    UnsupportedSubIdFormat,
     UserEmailUnverified,
     UserNotAuthenticated,
-    SlackError,
-    SlackRateLimited,
+    UserNotFound,
+    WellKnownUrlNotHttps,
+    WorkspaceDeniedApp,
   ],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1204,7 +2243,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          new_token: S.String,
+          new_token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "BeginShortTokenRotationResponse" });
   }
@@ -1216,7 +2255,7 @@ function __c1(j: number): any {
         S.Struct({
           client_id: S.String,
           client_secret: S.String.pipe(T.SensitiveValue({})),
-          new_token: S.String,
+          new_token: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1230,7 +2269,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CompleteShortTokenRotationResponse" });
   }
@@ -1278,7 +2317,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bot_user_id: S.optional(S.String),
-          bot_access_token: S.optional(S.String),
+          bot_access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           scope: S.optional(S.String),
         }),
       ).annotate({ identifier: "OauthAccessResponseBot" });

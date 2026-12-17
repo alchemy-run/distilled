@@ -1,0 +1,15 @@
+{
+  "description": "Serve access tokens from Limrun's token service. The spec declares no servers, so every operation would go to the control plane, but `POST /v1/access_tokens` and `DELETE /v1/access_tokens/{tokenId}` live on https://sts.limrun.com: the official TypeScript SDK sends both there (limrun-inc/typescript-sdk@ad8496e src/resources/access-tokens.ts:10, `defaultBaseURL: 'https://sts.limrun.com'`, overridable with LIMRUN_STS_BASE_URL). The operations carry the host name `sts`, which the protocol maps to the credentials' `stsBaseUrl`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PostV1AccessTokens/traits/smithy.api#http/server",
+      "value": "sts"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteV1AccessTokensTokenId/traits/smithy.api#http/server",
+      "value": "sts"
+    }
+  ]
+}

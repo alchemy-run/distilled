@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { VercelServiceErrors } from "../errors.ts";
 import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -35,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +53,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,10 +70,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateWebhookRequestEventsItem =
-  | "budget.reached"
   | "domain.created"
   | "domain.dns.records.changed"
   | "domain.transfer-in.started"
@@ -99,15 +117,22 @@ export type CreateWebhookRequestEventsItem =
   | "function.archival-required"
   | "function.removal-required"
   | "alerts.triggered"
+  | "alert.action_triggered"
   | "integration-configuration.permission-upgraded"
   | "integration-configuration.removed"
   | "integration-configuration.scope-change-confirmed"
   | "integration-configuration.transferred"
   | "integration-resource.project-connected"
   | "integration-resource.project-disconnected"
+  | "sandbox.session.expiring"
+  | "sandbox.session.started"
+  | "sandbox.session.stopped"
   | "project.created"
   | "project.removed"
   | "project.renamed"
+  | "project.connection.created"
+  | "project.connection.updated"
+  | "project.connection.deleted"
   | "project.env-variable.created"
   | "project.env-variable.updated"
   | "project.env-variable.deleted"
@@ -145,6 +170,11 @@ export type CreateWebhookRequestEventsItem =
   | "ai-gateway.balance-depleted"
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.budget.updated"
+  | "page-integrity.script.detected"
+  | "page-integrity.script.changed"
+  | "page-integrity.connect-src.detected"
+  | "page-integrity.header.changed"
+  | "page-integrity.runtime-warning.detected"
   | "observability.anomaly"
   | "observability.anomaly-error"
   | "observability.usage-anomaly"
@@ -190,6 +220,7 @@ export type CreateWebhookResponseEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -279,8 +310,16 @@ export type CreateWebhookResponseEventsItem =
   | "observability.anomaly-error"
   | "observability.error-anomaly"
   | "observability.usage-anomaly"
+  | "page-integrity.connect-src.detected"
+  | "page-integrity.header.changed"
+  | "page-integrity.runtime-warning.detected"
+  | "page-integrity.script.changed"
+  | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -297,6 +336,9 @@ export type CreateWebhookResponseEventsItem =
   | "project.rolling-release.approved"
   | "project.rolling-release.completed"
   | "project.rolling-release.started"
+  | "sandbox.session.expiring"
+  | "sandbox.session.started"
+  | "sandbox.session.stopped"
   | "test-webhook"
   | "thread.resolved"
   | "thread.unresolved";
@@ -317,7 +359,7 @@ export interface CreateWebhookResponse {
   /** The ID of the projects the webhook is associated with */
   projectIds?: CreateWebhookResponseProjectIdsList | undefined;
   /** The webhook secret used to sign the payload */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** A number containing the date when the webhook was updated in in milliseconds */
   updatedAt: number;
   /** A string with the URL of the webhook */
@@ -344,6 +386,7 @@ export type GetWebhookResponseEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -433,8 +476,16 @@ export type GetWebhookResponseEventsItem =
   | "observability.anomaly-error"
   | "observability.error-anomaly"
   | "observability.usage-anomaly"
+  | "page-integrity.connect-src.detected"
+  | "page-integrity.header.changed"
+  | "page-integrity.runtime-warning.detected"
+  | "page-integrity.script.changed"
+  | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -451,6 +502,9 @@ export type GetWebhookResponseEventsItem =
   | "project.rolling-release.approved"
   | "project.rolling-release.completed"
   | "project.rolling-release.started"
+  | "sandbox.session.expiring"
+  | "sandbox.session.started"
+  | "sandbox.session.stopped"
   | "test-webhook"
   | "thread.resolved"
   | "thread.unresolved";
@@ -488,6 +542,7 @@ export type GetWebhooksResponseBodyCase0ItemEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -577,8 +632,16 @@ export type GetWebhooksResponseBodyCase0ItemEventsItem =
   | "observability.anomaly-error"
   | "observability.error-anomaly"
   | "observability.usage-anomaly"
+  | "page-integrity.connect-src.detected"
+  | "page-integrity.header.changed"
+  | "page-integrity.runtime-warning.detected"
+  | "page-integrity.script.changed"
+  | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -595,6 +658,9 @@ export type GetWebhooksResponseBodyCase0ItemEventsItem =
   | "project.rolling-release.approved"
   | "project.rolling-release.completed"
   | "project.rolling-release.started"
+  | "sandbox.session.expiring"
+  | "sandbox.session.started"
+  | "sandbox.session.stopped"
   | "test-webhook"
   | "thread.resolved"
   | "thread.unresolved";
@@ -711,6 +777,7 @@ export type GetWebhooksResponseBodyCase1ItemEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -800,8 +867,16 @@ export type GetWebhooksResponseBodyCase1ItemEventsItem =
   | "observability.anomaly-error"
   | "observability.error-anomaly"
   | "observability.usage-anomaly"
+  | "page-integrity.connect-src.detected"
+  | "page-integrity.header.changed"
+  | "page-integrity.runtime-warning.detected"
+  | "page-integrity.script.changed"
+  | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -818,6 +893,9 @@ export type GetWebhooksResponseBodyCase1ItemEventsItem =
   | "project.rolling-release.approved"
   | "project.rolling-release.completed"
   | "project.rolling-release.started"
+  | "sandbox.session.expiring"
+  | "sandbox.session.started"
+  | "sandbox.session.stopped"
   | "test-webhook"
   | "thread.resolved"
   | "thread.unresolved";
@@ -859,6 +937,7 @@ export const createWebhook: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<CreateWebhookRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<CreateWebhookResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -876,6 +955,7 @@ export const deleteWebhook: API.OperationMethod<
   input: __S(4, __c2, 0) as any as S.Schema<DeleteWebhookRequest>,
   output: __S(5, __c2, 1) as any as S.Schema<DeleteWebhookResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -893,6 +973,7 @@ export const getWebhook: API.OperationMethod<
   input: __S(6, __c3, 0) as any as S.Schema<GetWebhookRequest>,
   output: __S(7, __c3, 1) as any as S.Schema<GetWebhookResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -910,6 +991,7 @@ export const getWebhooks: API.OperationMethod<
   input: __S(8, __c4, 0) as any as S.Schema<GetWebhooksRequest>,
   output: __S(9, __c4, 1) as any as S.Schema<GetWebhooksResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,

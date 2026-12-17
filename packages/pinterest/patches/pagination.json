@@ -1,0 +1,718 @@
+{
+  "description": "Page Pinterest list operations, which the converter's detection does not recognise. A Pinterest API v5 list answers `{ items, bookmark }` and takes `bookmark` back as a query parameter, with `page_size` as the page size; `bookmark` is null on the last page. Read off the spec: every list response schema has `bookmark` (nullable string) beside `items`, and the shared `Pinterest.Lib.BookmarkParams.bookmark` query parameter reads \"Cursor used to fetch the next page of items\". Every operation whose request takes `bookmark` and whose response returns `bookmark` and `items` is listed (65).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AbTestsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AdAccountsAudiencesSharedAccountsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AdAccountsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AdAccountsSubscriptionsGetList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AdGroupsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AdsCreditsDiscountsGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AdsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#AudiencesList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BillingInvoicesGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BillingProfilesGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BoardSectionsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BoardSectionsListPins/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BoardsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BoardsListPins/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BoardsUserFollowsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BusinessAccountAudiencesSharedAccountsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BusinessAssetMembersGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BusinessAssetPartnersGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BusinessAssetsGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BusinessMemberAssetsGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#BusinessPartnerAssetAccessGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#CampaignsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#CatalogsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#CatalogsLocalStoresList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#CatalogsProductGroupPinsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#CatalogsProductGroupsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#CatalogsTranslationsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#ConversionDeletionRequestList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#CustomerListsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#CustomerSegmentList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#EntityHistoryGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#FeedProcessingResultsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#FeedsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#FollowersList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#GetAdGroupsByPromotionIdsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#GetBusinessEmployers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#GetBusinessMembers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#GetBusinessPartners/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#GetInvites/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#IntegrationsGetList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#ItemsIssuesList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#KeywordsGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#LabelsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#LeadFormsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#MediaList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#OrderLinesList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#OverlaysList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#PageVisitConversionTagsGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#PinsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#ProductGroupPromotionsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#ProductsByProductGroupFilterList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#PromotionsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#ReportsStats/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#SchedulesList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#SearchPartnerPins/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#SearchUserBoardsGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#SearchUserPinsList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#SharedAudiencesForBusinessList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#SsioInsertionOrdersStatusGetByAdAccount/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#SsioOrderLinesGetByAdAccount/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#TargetingTemplateList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#TemplatesList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#UserAccountFollowedInterests/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#UserFollowingGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.pinterest#UserWebsitesGet/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "bookmark",
+        "outputToken": "bookmark",
+        "items": "items",
+        "pageSize": "page_size"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "description": "PUT /templates/{id} (putTemplate) omits `response.id` on the wire: a live call on 2026-12-04 returned `{\"success\":true,\"message\":\"OK\",\"response\":{\"message\":\"Template Successfully Updated\"}}`, whereas POST /templates (createTemplate) returns `response.id`. Split PutTemplate's output into TemplateUpdateResponse/TemplateUpdateResponseData with optional `id` so createTemplate keeps `response.id` required while putTemplate validates strictly against the wire.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.edit#TemplateUpdateResponseData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Success response message or error details.",
+              "smithy.api#required": {}
+            }
+          },
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The unique id of the template in UUID format, when returned."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The response data returned after updating a template."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.edit#TemplateUpdateResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "`true` if successfully updated, else `false`.",
+              "smithy.api#required": {}
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "`OK`, `Bad Request` or an error message.",
+              "smithy.api#required": {}
+            }
+          },
+          "response": {
+            "target": "com.shotstack.edit#TemplateUpdateResponseData",
+            "traits": {
+              "smithy.api#documentation": "`TemplateUpdateResponseData` or an error message.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The response received after updating a template."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.shotstack.edit#PutTemplate/output/target",
+      "value": "com.shotstack.edit#TemplateUpdateResponse"
+    }
+  ]
+}

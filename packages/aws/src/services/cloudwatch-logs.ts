@@ -7,6 +7,7 @@ import type * as stream from "effect/Stream";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -142,7 +143,7 @@ export class LimitExceededException
 export class MalformedQueryException
   extends /*@__PURE__*/ S.TaggedError<MalformedQueryException>()("MalformedQueryException", {
     queryCompileError: /*@__PURE__*/ S.optional(
-      /*@__PURE__*/ S.suspend(() => __S(4001, __c125, 1)).annotate({
+      /*@__PURE__*/ S.suspend(() => __S(4033, __c126, 1)).annotate({
         identifier: "QueryCompileError",
       }),
     ),
@@ -1122,6 +1123,36 @@ export interface DescribeSubscriptionFiltersRequest {
 }
 export type DestinationArn = string;
 export type Distribution = "Random" | "ByLogStream" | (string & {});
+export type HttpEndpointUrl = string;
+export type HttpMaxPayloadSizeInBytes = number;
+export type HttpHeaderName = string;
+export type HttpHeaderValue = string;
+export type HttpHeaders = { [key: string]: string | undefined };
+export type SecretArn = string;
+export interface ApiKeyAuthentication {
+  headerName: string;
+  secretArn: string;
+}
+export interface BearerTokenAuthentication {
+  secretArn: string;
+}
+export type HttpBasicUsername = string;
+export interface HttpBasicAuthentication {
+  username: string;
+  secretArn: string;
+}
+export type HttpAuthentication =
+  | { apiKey: ApiKeyAuthentication; bearerToken?: undefined; httpBasic?: undefined }
+  | { apiKey?: undefined; bearerToken: BearerTokenAuthentication; httpBasic?: undefined }
+  | { apiKey?: undefined; bearerToken?: undefined; httpBasic: HttpBasicAuthentication };
+export interface OtlpDestinationConfiguration {
+  endpoint?: string | undefined;
+  logsEndpoint?: string | undefined;
+  tracesEndpoint?: string | undefined;
+  maxPayloadSizeInBytes?: number | undefined;
+  headers?: { [key: string]: string | undefined } | undefined;
+  authentication: HttpAuthentication;
+}
 export interface SubscriptionFilter {
   filterName?: string | undefined;
   logGroupName?: string | undefined;
@@ -1133,6 +1164,7 @@ export interface SubscriptionFilter {
   creationTime?: number | undefined;
   fieldSelectionCriteria?: string | undefined;
   emitSystemFields?: string[] | undefined;
+  otlpDestination?: OtlpDestinationConfiguration | undefined;
 }
 export type SubscriptionFilters = SubscriptionFilter[];
 export interface DescribeSubscriptionFiltersResponse {
@@ -2191,12 +2223,13 @@ export interface PutSubscriptionFilterRequest {
   logGroupName: string;
   filterName: string;
   filterPattern: string;
-  destinationArn: string;
+  destinationArn?: string | undefined;
   roleArn?: string | undefined;
   distribution?: Distribution | undefined;
   applyOnTransformedLogs?: boolean | undefined;
   fieldSelectionCriteria?: string | undefined;
   emitSystemFields?: string[] | undefined;
+  otlpDestination?: OtlpDestinationConfiguration | undefined;
 }
 export interface PutSubscriptionFilterResponse {}
 export interface PutSyslogConfigurationRequest {
@@ -2506,6 +2539,7 @@ export const associateKmsKey: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateKmsKey",
@@ -2540,6 +2574,7 @@ export const associateSourceToS3TableIntegration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateSourceToS3TableIntegration",
@@ -2572,6 +2607,7 @@ export const cancelExportTask: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelExportTask",
@@ -2604,6 +2640,7 @@ export const cancelImportTask: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelImportTask",
@@ -2669,6 +2706,7 @@ export const createDelivery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDelivery",
@@ -2730,6 +2768,7 @@ export const createExportTask: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateExportTask",
@@ -2800,6 +2839,7 @@ export const createImportTask: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateImportTask",
@@ -2859,6 +2899,7 @@ export const createLogAnomalyDetector: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLogAnomalyDetector",
@@ -2921,6 +2962,7 @@ export const createLogGroup: API.OperationMethod<
     ResourceAlreadyExistsException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLogGroup",
@@ -2965,6 +3007,7 @@ export const createLogStream: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLogStream",
@@ -3006,6 +3049,7 @@ export const createLookupTable: API.OperationMethod<
     ServiceUnavailableException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLookupTable",
@@ -3045,6 +3089,7 @@ export const createScheduledQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateScheduledQuery",
@@ -3113,6 +3158,7 @@ export const deleteAccountPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAccountPolicy",
@@ -3145,6 +3191,7 @@ export const deleteDataProtectionPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDataProtectionPolicy",
@@ -3183,6 +3230,7 @@ export const deleteDelivery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDelivery",
@@ -3223,6 +3271,7 @@ export const deleteDeliveryDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDeliveryDestination",
@@ -3254,6 +3303,7 @@ export const deleteDeliveryDestinationPolicy: API.OperationMethod<
     ServiceUnavailableException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDeliveryDestinationPolicy",
@@ -3294,6 +3344,7 @@ export const deleteDeliverySource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDeliverySource",
@@ -3326,6 +3377,7 @@ export const deleteDestination: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDestination",
@@ -3372,6 +3424,7 @@ export const deleteIndexPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIndexPolicy",
@@ -3407,6 +3460,7 @@ export const deleteIntegration: API.OperationMethod<
     ServiceUnavailableException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIntegration",
@@ -3437,6 +3491,7 @@ export const deleteLogAnomalyDetector: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLogAnomalyDetector",
@@ -3470,6 +3525,7 @@ export const deleteLogGroup: API.OperationMethod<
     ServiceUnavailableException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLogGroup",
@@ -3503,6 +3559,7 @@ export const deleteLogStream: API.OperationMethod<
     ServiceUnavailableException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLogStream",
@@ -3536,6 +3593,7 @@ export const deleteLookupTable: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLookupTable",
@@ -3566,6 +3624,7 @@ export const deleteMetricFilter: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMetricFilter",
@@ -3596,6 +3655,7 @@ export const deleteQueryDefinition: API.OperationMethod<
   input: __S(2400, __c75, 0) as any as S.Schema<DeleteQueryDefinitionRequest>,
   output: __S(2432, __c76, 0) as any as S.Schema<DeleteQueryDefinitionResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteQueryDefinition",
@@ -3627,6 +3687,7 @@ export const deleteResourcePolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourcePolicy",
@@ -3664,6 +3725,7 @@ export const deleteRetentionPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRetentionPolicy",
@@ -3697,6 +3759,7 @@ export const deleteScheduledQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteScheduledQuery",
@@ -3727,6 +3790,7 @@ export const deleteSubscriptionFilter: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSubscriptionFilter",
@@ -3764,6 +3828,7 @@ export const deleteSyslogConfiguration: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSyslogConfiguration",
@@ -3802,6 +3867,7 @@ export const deleteTransformer: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTransformer",
@@ -3852,6 +3918,7 @@ export const describeAccountPolicies: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAccountPolicies",
@@ -3885,6 +3952,7 @@ export const describeConfigurationTemplates: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeConfigurationTemplates",
@@ -3934,6 +4002,7 @@ export const describeDeliveries: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeDeliveries",
@@ -3972,6 +4041,7 @@ export const describeDeliveryDestinations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeDeliveryDestinations",
@@ -4009,6 +4079,7 @@ export const describeDeliverySources: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeDeliverySources",
@@ -4040,6 +4111,7 @@ export const describeDestinations: API.PaginatedOperationMethod<
   input: __S(2944, __c92, 0) as any as S.Schema<DescribeDestinationsRequest>,
   output: __S(2946, __c92, 2) as any as S.Schema<DescribeDestinationsResponse>,
   errors: [InvalidParameterException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeDestinations",
@@ -4070,6 +4142,7 @@ export const describeExportTasks: API.OperationMethod<
   input: __S(3008, __c94, 0) as any as S.Schema<DescribeExportTasksRequest>,
   output: __S(3013, __c94, 5) as any as S.Schema<DescribeExportTasksResponse>,
   errors: [InvalidParameterException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeExportTasks",
@@ -4106,6 +4179,7 @@ export const describeFieldIndexes: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFieldIndexes",
@@ -4139,6 +4213,7 @@ export const describeImportTaskBatches: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeImportTaskBatches",
@@ -4171,6 +4246,7 @@ export const describeImportTasks: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeImportTasks",
@@ -4212,6 +4288,7 @@ export const describeIndexPolicies: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeIndexPolicies",
@@ -4256,6 +4333,7 @@ export const describeLogGroups: API.PaginatedOperationMethod<
   input: __S(3200, __c100, 0) as any as S.Schema<DescribeLogGroupsRequest>,
   output: __S(3203, __c100, 3) as any as S.Schema<DescribeLogGroupsResponse>,
   errors: [InvalidParameterException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeLogGroups",
@@ -4299,6 +4377,7 @@ export const describeLogStreams: API.PaginatedOperationMethod<
   input: __S(3232, __c101, 0) as any as S.Schema<DescribeLogStreamsRequest>,
   output: __S(3235, __c101, 3) as any as S.Schema<DescribeLogStreamsResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeLogStreams",
@@ -4336,6 +4415,7 @@ export const describeLookupTables: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeLookupTables",
@@ -4363,6 +4443,7 @@ export const describeMetricFilters: API.PaginatedOperationMethod<
   input: __S(3296, __c103, 0) as any as S.Schema<DescribeMetricFiltersRequest>,
   output: __S(3299, __c103, 3) as any as S.Schema<DescribeMetricFiltersResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeMetricFilters",
@@ -4400,6 +4481,7 @@ export const describeQueries: API.OperationMethod<
   input: __S(3360, __c105, 0) as any as S.Schema<DescribeQueriesRequest>,
   output: __S(3363, __c105, 3) as any as S.Schema<DescribeQueriesResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeQueries",
@@ -4428,6 +4510,7 @@ export const describeQueryDefinitions: API.OperationMethod<
   input: __S(3392, __c106, 0) as any as S.Schema<DescribeQueryDefinitionsRequest>,
   output: __S(3395, __c106, 3) as any as S.Schema<DescribeQueryDefinitionsResponse>,
   errors: [InvalidParameterException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeQueryDefinitions",
@@ -4451,6 +4534,7 @@ export const describeResourcePolicies: API.OperationMethod<
   input: __S(3456, __c108, 0) as any as S.Schema<DescribeResourcePoliciesRequest>,
   output: __S(3458, __c108, 2) as any as S.Schema<DescribeResourcePoliciesResponse>,
   errors: [InvalidParameterException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeResourcePolicies",
@@ -4478,6 +4562,7 @@ export const describeSubscriptionFilters: API.PaginatedOperationMethod<
   input: __S(3520, __c110, 0) as any as S.Schema<DescribeSubscriptionFiltersRequest>,
   output: __S(3523, __c110, 3) as any as S.Schema<DescribeSubscriptionFiltersResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSubscriptionFilters",
@@ -4526,7 +4611,7 @@ export const disassociateKmsKey: API.OperationMethod<
   DisassociateKmsKeyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<DisassociateKmsKeyRequest>,
+  input: __S(3584, __c112, 0) as any as S.Schema<DisassociateKmsKeyRequest>,
   output: __S(1216, __c38, 0) as any as S.Schema<DisassociateKmsKeyResponse>,
   errors: [
     InvalidParameterException,
@@ -4534,6 +4619,7 @@ export const disassociateKmsKey: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateKmsKey",
@@ -4558,7 +4644,7 @@ export const disassociateSourceFromS3TableIntegration: API.OperationMethod<
   DisassociateSourceFromS3TableIntegrationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<DisassociateSourceFromS3TableIntegrationRequest>,
+  input: __S(3616, __c113, 0) as any as S.Schema<DisassociateSourceFromS3TableIntegrationRequest>,
   output: __S(1280, __c40, 0) as any as S.Schema<DisassociateSourceFromS3TableIntegrationResponse>,
   errors: [
     AccessDeniedException,
@@ -4567,6 +4653,7 @@ export const disassociateSourceFromS3TableIntegration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateSourceFromS3TableIntegration",
@@ -4635,9 +4722,10 @@ export const filterLogEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<FilterLogEventsRequest>,
-  output: __S(3621, __c113, 5) as any as S.Schema<FilterLogEventsResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<FilterLogEventsRequest>,
+  output: __S(3653, __c114, 5) as any as S.Schema<FilterLogEventsResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "FilterLogEvents",
@@ -4661,14 +4749,15 @@ export const getDataProtectionPolicy: API.OperationMethod<
   GetDataProtectionPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<GetDataProtectionPolicyRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<GetDataProtectionPolicyResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<GetDataProtectionPolicyRequest>,
+  output: __S(3712, __c116, 0) as any as S.Schema<GetDataProtectionPolicyResponse>,
   errors: [
     InvalidParameterException,
     OperationAbortedException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDataProtectionPolicy",
@@ -4706,7 +4795,7 @@ export const getDelivery: API.OperationMethod<
   GetDeliveryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<GetDeliveryRequest>,
+  input: __S(3744, __c117, 0) as any as S.Schema<GetDeliveryRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<GetDeliveryResponse>,
   errors: [
     ResourceNotFoundException,
@@ -4715,6 +4804,7 @@ export const getDelivery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDelivery",
@@ -4738,8 +4828,8 @@ export const getDeliveryDestination: API.OperationMethod<
   GetDeliveryDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetDeliveryDestinationRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<GetDeliveryDestinationResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetDeliveryDestinationRequest>,
+  output: __S(3808, __c119, 0) as any as S.Schema<GetDeliveryDestinationResponse>,
   errors: [
     ResourceNotFoundException,
     ServiceQuotaExceededException,
@@ -4747,6 +4837,7 @@ export const getDeliveryDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeliveryDestination",
@@ -4769,9 +4860,10 @@ export const getDeliveryDestinationPolicy: API.OperationMethod<
   GetDeliveryDestinationPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<GetDeliveryDestinationPolicyRequest>,
-  output: __S(3841, __c120, 1) as any as S.Schema<GetDeliveryDestinationPolicyResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<GetDeliveryDestinationPolicyRequest>,
+  output: __S(3873, __c121, 1) as any as S.Schema<GetDeliveryDestinationPolicyResponse>,
   errors: [ResourceNotFoundException, ServiceUnavailableException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeliveryDestinationPolicy",
@@ -4795,8 +4887,8 @@ export const getDeliverySource: API.OperationMethod<
   GetDeliverySourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<GetDeliverySourceRequest>,
-  output: __S(3904, __c122, 0) as any as S.Schema<GetDeliverySourceResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<GetDeliverySourceRequest>,
+  output: __S(3936, __c123, 0) as any as S.Schema<GetDeliverySourceResponse>,
   errors: [
     ResourceNotFoundException,
     ServiceQuotaExceededException,
@@ -4804,6 +4896,7 @@ export const getDeliverySource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeliverySource",
@@ -4825,9 +4918,10 @@ export const getIntegration: API.OperationMethod<
   GetIntegrationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<GetIntegrationRequest>,
-  output: __S(3945, __c123, 9) as any as S.Schema<GetIntegrationResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<GetIntegrationRequest>,
+  output: __S(3977, __c124, 9) as any as S.Schema<GetIntegrationResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIntegration",
@@ -4850,14 +4944,15 @@ export const getLogAnomalyDetector: API.OperationMethod<
   GetLogAnomalyDetectorError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<GetLogAnomalyDetectorRequest>,
-  output: __S(3969, __c124, 1) as any as S.Schema<GetLogAnomalyDetectorResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<GetLogAnomalyDetectorRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<GetLogAnomalyDetectorResponse>,
   errors: [
     InvalidParameterException,
     OperationAbortedException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLogAnomalyDetector",
@@ -4912,9 +5007,10 @@ export const getLogEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   OutputLogEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<GetLogEventsRequest>,
-  output: __S(4035, __c126, 3) as any as S.Schema<GetLogEventsResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<GetLogEventsRequest>,
+  output: __S(4067, __c127, 3) as any as S.Schema<GetLogEventsResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLogEvents",
@@ -4944,14 +5040,15 @@ export const getLogFields: API.OperationMethod<
   GetLogFieldsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<GetLogFieldsRequest>,
-  output: __S(4068, __c127, 4) as any as S.Schema<GetLogFieldsResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<GetLogFieldsRequest>,
+  output: __S(4100, __c128, 4) as any as S.Schema<GetLogFieldsResponse>,
   errors: [
     InvalidParameterException,
     OperationAbortedException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLogFields",
@@ -4995,14 +5092,15 @@ export const getLogGroupFields: API.OperationMethod<
   GetLogGroupFieldsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<GetLogGroupFieldsRequest>,
-  output: __S(4099, __c128, 3) as any as S.Schema<GetLogGroupFieldsResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<GetLogGroupFieldsRequest>,
+  output: __S(4131, __c129, 3) as any as S.Schema<GetLogGroupFieldsResponse>,
   errors: [
     InvalidParameterException,
     LimitExceededException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLogGroupFields",
@@ -5041,8 +5139,8 @@ export const getLogObject: API.OperationMethod<
   GetLogObjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<GetLogObjectRequest>,
-  output: __S(4131, __c129, 3) as any as S.Schema<GetLogObjectResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<GetLogObjectRequest>,
+  output: __S(4163, __c130, 3) as any as S.Schema<GetLogObjectResponse>,
   errors: [
     AccessDeniedException,
     InvalidOperationException,
@@ -5050,6 +5148,7 @@ export const getLogObject: API.OperationMethod<
     LimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLogObject",
@@ -5077,14 +5176,15 @@ export const getLogRecord: API.OperationMethod<
   GetLogRecordError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<GetLogRecordRequest>,
-  output: __S(4193, __c131, 1) as any as S.Schema<GetLogRecordResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<GetLogRecordRequest>,
+  output: __S(4225, __c132, 1) as any as S.Schema<GetLogRecordResponse>,
   errors: [
     InvalidParameterException,
     LimitExceededException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLogRecord",
@@ -5107,14 +5207,15 @@ export const getLookupTable: API.OperationMethod<
   GetLookupTableError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<GetLookupTableRequest>,
-  output: __S(4225, __c132, 1) as any as S.Schema<GetLookupTableResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<GetLookupTableRequest>,
+  output: __S(4257, __c133, 1) as any as S.Schema<GetLookupTableResponse>,
   errors: [
     AccessDeniedException,
     InvalidParameterException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLookupTable",
@@ -5163,9 +5264,10 @@ export const getQueryResults: API.OperationMethod<
   GetQueryResultsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<GetQueryResultsRequest>,
-  output: __S(4261, __c133, 5) as any as S.Schema<GetQueryResultsResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<GetQueryResultsRequest>,
+  output: __S(4293, __c134, 5) as any as S.Schema<GetQueryResultsResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetQueryResults",
@@ -5190,8 +5292,8 @@ export const getScheduledQuery: API.OperationMethod<
   GetScheduledQueryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<GetScheduledQueryRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<GetScheduledQueryResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<GetScheduledQueryRequest>,
+  output: __S(4352, __c136, 0) as any as S.Schema<GetScheduledQueryResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5199,6 +5301,7 @@ export const getScheduledQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetScheduledQuery",
@@ -5224,8 +5327,8 @@ export const getScheduledQueryHistory: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TriggerHistoryRecord
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetScheduledQueryHistoryRequest>,
-  output: __S(4357, __c136, 5) as any as S.Schema<GetScheduledQueryHistoryResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<GetScheduledQueryHistoryRequest>,
+  output: __S(4389, __c137, 5) as any as S.Schema<GetScheduledQueryHistoryResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5233,6 +5336,7 @@ export const getScheduledQueryHistory: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetScheduledQueryHistory",
@@ -5262,8 +5366,8 @@ export const getStorageTierPolicy: API.OperationMethod<
   GetStorageTierPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetStorageTierPolicyRequest>,
-  output: __S(4416, __c138, 0) as any as S.Schema<GetStorageTierPolicyResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<GetStorageTierPolicyRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<GetStorageTierPolicyResponse>,
   errors: [
     AccessDeniedException,
     InvalidParameterException,
@@ -5271,6 +5375,7 @@ export const getStorageTierPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetStorageTierPolicy",
@@ -5296,14 +5401,15 @@ export const getTransformer: API.OperationMethod<
   GetTransformerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<GetTransformerRequest>,
-  output: __S(4449, __c139, 1) as any as S.Schema<GetTransformerResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<GetTransformerRequest>,
+  output: __S(4481, __c140, 1) as any as S.Schema<GetTransformerResponse>,
   errors: [
     InvalidOperationException,
     InvalidParameterException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTransformer",
@@ -5337,9 +5443,10 @@ export const listAggregateLogGroupSummaries: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AggregateLogGroupSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<ListAggregateLogGroupSummariesRequest>,
-  output: __S(4517, __c141, 5) as any as S.Schema<ListAggregateLogGroupSummariesResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<ListAggregateLogGroupSummariesRequest>,
+  output: __S(4549, __c142, 5) as any as S.Schema<ListAggregateLogGroupSummariesResponse>,
   errors: [InvalidParameterException, ServiceUnavailableException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAggregateLogGroupSummaries",
@@ -5371,14 +5478,15 @@ export const listAnomalies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Anomaly
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<ListAnomaliesRequest>,
-  output: __S(4584, __c143, 8) as any as S.Schema<ListAnomaliesResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<ListAnomaliesRequest>,
+  output: __S(4616, __c144, 8) as any as S.Schema<ListAnomaliesResponse>,
   errors: [
     InvalidParameterException,
     OperationAbortedException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAnomalies",
@@ -5407,9 +5515,10 @@ export const listIntegrations: API.OperationMethod<
   ListIntegrationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<ListIntegrationsRequest>,
-  output: __S(4611, __c144, 3) as any as S.Schema<ListIntegrationsResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<ListIntegrationsRequest>,
+  output: __S(4643, __c145, 3) as any as S.Schema<ListIntegrationsResponse>,
   errors: [InvalidParameterException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIntegrations",
@@ -5433,14 +5542,15 @@ export const listLogAnomalyDetectors: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AnomalyDetector
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<ListLogAnomalyDetectorsRequest>,
-  output: __S(4643, __c145, 3) as any as S.Schema<ListLogAnomalyDetectorsResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<ListLogAnomalyDetectorsRequest>,
+  output: __S(4675, __c146, 3) as any as S.Schema<ListLogAnomalyDetectorsResponse>,
   errors: [
     InvalidParameterException,
     OperationAbortedException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLogAnomalyDetectors",
@@ -5478,9 +5588,10 @@ export const listLogGroups: API.OperationMethod<
   ListLogGroupsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4674, __c146, 2) as any as S.Schema<ListLogGroupsRequest>,
-  output: __S(4677, __c146, 5) as any as S.Schema<ListLogGroupsResponse>,
+  input: __S(4706, __c147, 2) as any as S.Schema<ListLogGroupsRequest>,
+  output: __S(4709, __c147, 5) as any as S.Schema<ListLogGroupsResponse>,
   errors: [InvalidParameterException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLogGroups",
@@ -5510,14 +5621,15 @@ export const listLogGroupsForQuery: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   LogGroupIdentifier
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<ListLogGroupsForQueryRequest>,
-  output: __S(4705, __c147, 1) as any as S.Schema<ListLogGroupsForQueryResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<ListLogGroupsForQueryRequest>,
+  output: __S(4737, __c148, 1) as any as S.Schema<ListLogGroupsForQueryResponse>,
   errors: [
     AccessDeniedException,
     InvalidParameterException,
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLogGroupsForQuery",
@@ -5548,14 +5660,15 @@ export const listScheduledQueries: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ScheduledQuerySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<ListScheduledQueriesRequest>,
-  output: __S(4739, __c148, 3) as any as S.Schema<ListScheduledQueriesResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<ListScheduledQueriesRequest>,
+  output: __S(4771, __c149, 3) as any as S.Schema<ListScheduledQueriesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListScheduledQueries",
@@ -5587,8 +5700,8 @@ export const listSourcesForS3TableIntegration: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   S3TableIntegrationSource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ListSourcesForS3TableIntegrationRequest>,
-  output: __S(4771, __c149, 3) as any as S.Schema<ListSourcesForS3TableIntegrationResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<ListSourcesForS3TableIntegrationRequest>,
+  output: __S(4803, __c150, 3) as any as S.Schema<ListSourcesForS3TableIntegrationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5596,6 +5709,7 @@ export const listSourcesForS3TableIntegration: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSourcesForS3TableIntegration",
@@ -5627,8 +5741,8 @@ export const listSyslogConfigurations: API.OperationMethod<
   ListSyslogConfigurationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ListSyslogConfigurationsRequest>,
-  output: __S(4803, __c150, 3) as any as S.Schema<ListSyslogConfigurationsResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<ListSyslogConfigurationsRequest>,
+  output: __S(4835, __c151, 3) as any as S.Schema<ListSyslogConfigurationsResponse>,
   errors: [
     AccessDeniedException,
     InvalidOperationException,
@@ -5637,6 +5751,7 @@ export const listSyslogConfigurations: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSyslogConfigurations",
@@ -5662,6 +5777,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -5688,6 +5804,7 @@ export const listTagsLogGroup: API.OperationMethod<
   input: __S(64, __c2, 0) as any as S.Schema<ListTagsLogGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ListTagsLogGroupResponse>,
   errors: [ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsLogGroup",
@@ -5726,7 +5843,7 @@ export type PutAccountPolicyError =
  * term specified in either the account-level or the log-group-level policy is masked.
  *
  * - *Subscription filters* -- Account-level and log-group-level
- * subscription filters are additive. A log group can have up to 1 account-level and up to 2
+ * subscription filters are additive. A log group can have up to 1 account-level and up to 5
  * log-group-level subscription filters.
  *
  * - *Transformers* -- A log-group-level transformer overrides the
@@ -6123,6 +6240,7 @@ export const putAccountPolicy: API.OperationMethod<
     OperationAbortedException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAccountPolicy",
@@ -6161,6 +6279,7 @@ export const putBearerTokenAuthentication: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutBearerTokenAuthentication",
@@ -6208,7 +6327,7 @@ export const putDataProtectionPolicy: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<PutDataProtectionPolicyRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<PutDataProtectionPolicyResponse>,
+  output: __S(3712, __c116, 0) as any as S.Schema<PutDataProtectionPolicyResponse>,
   errors: [
     InvalidParameterException,
     LimitExceededException,
@@ -6216,6 +6335,7 @@ export const putDataProtectionPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutDataProtectionPolicy",
@@ -6274,7 +6394,7 @@ export const putDeliveryDestination: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<PutDeliveryDestinationRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<PutDeliveryDestinationResponse>,
+  output: __S(3808, __c119, 0) as any as S.Schema<PutDeliveryDestinationResponse>,
   errors: [
     ConflictException,
     ResourceNotFoundException,
@@ -6283,6 +6403,7 @@ export const putDeliveryDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutDeliveryDestination",
@@ -6329,13 +6450,14 @@ export const putDeliveryDestinationPolicy: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<PutDeliveryDestinationPolicyRequest>,
-  output: __S(3841, __c120, 1) as any as S.Schema<PutDeliveryDestinationPolicyResponse>,
+  output: __S(3873, __c121, 1) as any as S.Schema<PutDeliveryDestinationPolicyResponse>,
   errors: [
     ConflictException,
     ResourceNotFoundException,
     ServiceUnavailableException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutDeliveryDestinationPolicy",
@@ -6390,7 +6512,7 @@ export const putDeliverySource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<PutDeliverySourceRequest>,
-  output: __S(3904, __c122, 0) as any as S.Schema<PutDeliverySourceResponse>,
+  output: __S(3936, __c123, 0) as any as S.Schema<PutDeliverySourceResponse>,
   errors: [
     ConflictException,
     ResourceNotFoundException,
@@ -6399,6 +6521,7 @@ export const putDeliverySource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutDeliverySource",
@@ -6436,6 +6559,7 @@ export const putDestination: API.OperationMethod<
   input: __S(288, __c9, 0) as any as S.Schema<PutDestinationRequest>,
   output: __S(289, __c9, 1) as any as S.Schema<PutDestinationResponse>,
   errors: [InvalidParameterException, OperationAbortedException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutDestination",
@@ -6463,6 +6587,7 @@ export const putDestinationPolicy: API.OperationMethod<
   input: __S(320, __c10, 0) as any as S.Schema<PutDestinationPolicyRequest>,
   output: __S(1216, __c38, 0) as any as S.Schema<PutDestinationPolicyResponse>,
   errors: [InvalidParameterException, OperationAbortedException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutDestinationPolicy",
@@ -6555,6 +6680,7 @@ export const putIndexPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutIndexPolicy",
@@ -6594,6 +6720,7 @@ export const putIntegration: API.OperationMethod<
     ServiceUnavailableException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutIntegration",
@@ -6668,6 +6795,7 @@ export const putLogEvents: API.OperationMethod<
     ServiceUnavailableException,
     UnrecognizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutLogEvents",
@@ -6706,6 +6834,7 @@ export const putLogGroupDeletionProtection: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutLogGroupDeletionProtection",
@@ -6766,6 +6895,7 @@ export const putMetricFilter: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutMetricFilter",
@@ -6808,6 +6938,7 @@ export const putQueryDefinition: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutQueryDefinition",
@@ -6857,6 +6988,7 @@ export const putResourcePolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutResourcePolicy",
@@ -6916,6 +7048,7 @@ export const putRetentionPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutRetentionPolicy",
@@ -6942,7 +7075,7 @@ export const putStorageTierPolicy: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<PutStorageTierPolicyRequest>,
-  output: __S(4416, __c138, 0) as any as S.Schema<PutStorageTierPolicyResponse>,
+  output: __S(4448, __c139, 0) as any as S.Schema<PutStorageTierPolicyResponse>,
   errors: [
     AccessDeniedException,
     InvalidParameterException,
@@ -6950,6 +7083,7 @@ export const putStorageTierPolicy: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutStorageTierPolicy",
@@ -6969,8 +7103,10 @@ export type PutSubscriptionFilterError =
  * Creates or updates a subscription filter and associates it with the specified log
  * group. With subscription filters, you can subscribe to a real-time stream of log events
  * ingested through PutLogEvents
- * and have them delivered to a specific destination. When log events are sent to the receiving
- * service, they are Base64 encoded and compressed with the GZIP format.
+ * and have them delivered to a specific destination. CloudWatch Logs Base64 encodes log
+ * events and compresses them with the GZIP format before it sends them to an Amazon Web Services
+ * destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch Logs sends OTLP
+ * protobuf payloads compressed with the GZIP format.
  *
  * The following destinations are supported for subscription filters:
  *
@@ -6987,18 +7123,25 @@ export type PutSubscriptionFilterError =
  * - An Lambda function that belongs to the same account as the
  * subscription filter, for same-account delivery.
  *
- * Each log group can have up to two subscription filters associated with it. If you are
+ * - An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a
+ * third-party observability platform. Specify it with `otlpDestination` instead
+ * of `destinationArn`.
+ *
+ * Each log group can have up to five subscription filters associated with it. If you are
  * updating an existing filter, you must specify the correct name in `filterName`.
  *
  * Using regular expressions in filter patterns is supported. For these filters, there is a
- * quotas of quota of two regular expression patterns within a single filter pattern. There is
+ * quota of two regular expression patterns within a single filter pattern. There is
  * also a quota of five regular expression patterns per log group. For more information about
  * using regular expressions in filter patterns, see Filter pattern syntax for
  * metric filters, subscription filters, filter log events, and Live Tail.
  *
  * To perform a `PutSubscriptionFilter` operation for any destination except a
- * Lambda function, you must also have the `iam:PassRole`
- * permission.
+ * Lambda function or an OTLP endpoint, you must also have the
+ * `iam:PassRole` permission. For an OTLP endpoint, you don't need
+ * `iam:PassRole`. Instead, you must also have permission to read the secret
+ * referenced in `otlpDestination`: `secretsmanager:GetSecretValue` on the
+ * secret and `kms:Decrypt` on its key.
  */
 export const putSubscriptionFilter: API.OperationMethod<
   PutSubscriptionFilterRequest & RegionInput,
@@ -7016,6 +7159,7 @@ export const putSubscriptionFilter: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutSubscriptionFilter",
@@ -7053,6 +7197,7 @@ export const putSyslogConfiguration: API.OperationMethod<
     ServiceUnavailableException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutSyslogConfiguration",
@@ -7117,6 +7262,7 @@ export const putTransformer: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutTransformer",
@@ -7191,6 +7337,7 @@ export const startLiveTail: API.OperationMethod<
     LimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartLiveTail",
@@ -7269,6 +7416,7 @@ export const startQuery: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartQuery",
@@ -7300,6 +7448,7 @@ export const stopQuery: API.OperationMethod<
   input: __S(800, __c25, 0) as any as S.Schema<StopQueryRequest>,
   output: __S(2432, __c76, 0) as any as S.Schema<StopQueryResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopQuery",
@@ -7335,6 +7484,7 @@ export const tagLogGroup: API.OperationMethod<
   input: __S(832, __c26, 0) as any as S.Schema<TagLogGroupRequest>,
   output: __S(1216, __c38, 0) as any as S.Schema<TagLogGroupResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagLogGroup",
@@ -7381,6 +7531,7 @@ export const tagResource: API.OperationMethod<
     ServiceUnavailableException,
     TooManyTagsException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -7405,6 +7556,7 @@ export const testMetricFilter: API.OperationMethod<
   input: __S(896, __c28, 0) as any as S.Schema<TestMetricFilterRequest>,
   output: __S(899, __c28, 3) as any as S.Schema<TestMetricFilterResponse>,
   errors: [InvalidParameterException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TestMetricFilter",
@@ -7431,6 +7583,7 @@ export const testTransformer: API.OperationMethod<
   input: __S(928, __c29, 0) as any as S.Schema<TestTransformerRequest>,
   output: __S(931, __c29, 3) as any as S.Schema<TestTransformerResponse>,
   errors: [InvalidOperationException, InvalidParameterException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TestTransformer",
@@ -7460,6 +7613,7 @@ export const untagLogGroup: API.OperationMethod<
   input: __S(960, __c30, 0) as any as S.Schema<UntagLogGroupRequest>,
   output: __S(1216, __c38, 0) as any as S.Schema<UntagLogGroupResponse>,
   errors: [ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagLogGroup",
@@ -7484,6 +7638,7 @@ export const untagResource: API.OperationMethod<
   input: __S(992, __c31, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(1216, __c38, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [InvalidParameterException, ResourceNotFoundException, ServiceUnavailableException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -7525,6 +7680,7 @@ export const updateAnomaly: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAnomaly",
@@ -7561,6 +7717,7 @@ export const updateDeliveryConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDeliveryConfiguration",
@@ -7591,6 +7748,7 @@ export const updateLogAnomalyDetector: API.OperationMethod<
     ResourceNotFoundException,
     ServiceUnavailableException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLogAnomalyDetector",
@@ -7628,6 +7786,7 @@ export const updateLookupTable: API.OperationMethod<
     ServiceUnavailableException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLookupTable",
@@ -7654,7 +7813,7 @@ export const updateScheduledQuery: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<UpdateScheduledQueryRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<UpdateScheduledQueryResponse>,
+  output: __S(4352, __c136, 0) as any as S.Schema<UpdateScheduledQueryResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -7663,6 +7822,7 @@ export const updateScheduledQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateScheduledQuery",
@@ -7996,12 +8156,13 @@ function __c20(j: number): any {
           logGroupName: S.String,
           filterName: S.String,
           filterPattern: S.String,
-          destinationArn: S.String,
+          destinationArn: S.optional(S.String),
           roleArn: S.optional(S.String),
           distribution: S.optional(S.String),
           applyOnTransformedLogs: S.optional(S.Boolean),
           fieldSelectionCriteria: S.optional(S.String),
           emitSystemFields: S.optional(__S(1504, __c47, 0)),
+          otlpDestination: S.optional(__S(3556, __c111, 4)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "PutSubscriptionFilterRequest" });
   }
@@ -8020,7 +8181,7 @@ function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ logGroupIdentifier: S.String, transformerConfig: __S(4508, __c140, 28) }).pipe(
+        S.Struct({ logGroupIdentifier: S.String, transformerConfig: __S(4540, __c141, 28) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "PutTransformerRequest" });
@@ -8076,8 +8237,8 @@ function __c23(j: number): any {
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.Struct({ sessionStart: __S(737, __c23, 1) }),
           /*@__PURE__*/ S.Struct({ sessionUpdate: __S(741, __c23, 5) }),
-          /*@__PURE__*/ S.Struct({ SessionTimeoutException: __S(4160, __c130, 0) }),
-          /*@__PURE__*/ S.Struct({ SessionStreamingException: __S(4160, __c130, 0) }),
+          /*@__PURE__*/ S.Struct({ SessionTimeoutException: __S(4192, __c131, 0) }),
+          /*@__PURE__*/ S.Struct({ SessionStreamingException: __S(4192, __c131, 0) }),
         ]),
       );
     case 7:
@@ -8166,7 +8327,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          transformerConfig: __S(4508, __c140, 28),
+          transformerConfig: __S(4540, __c141, 28),
           logEventMessages: __S(1504, __c47, 0),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "TestTransformerRequest" });
@@ -9613,6 +9774,7 @@ function __c110(j: number): any {
           creationTime: S.optional(S.Number),
           fieldSelectionCriteria: S.optional(S.String),
           emitSystemFields: S.optional(__S(1504, __c47, 0)),
+          otlpDestination: S.optional(__S(3556, __c111, 4)),
         }),
       ).annotate({ identifier: "SubscriptionFilter" });
     case 2:
@@ -9629,6 +9791,39 @@ function __c110(j: number): any {
 function __c111(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ headerName: S.String, secretArn: S.String })).annotate({
+        identifier: "ApiKeyAuthentication",
+      });
+    case 1:
+      return S.suspend(() => S.Struct({ secretArn: S.String })).annotate({
+        identifier: "BearerTokenAuthentication",
+      });
+    case 2:
+      return S.suspend(() => S.Struct({ username: S.String, secretArn: S.String })).annotate({
+        identifier: "HttpBasicAuthentication",
+      });
+    case 3:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ apiKey: __S(3552, __c111, 0) }),
+        /*@__PURE__*/ S.Struct({ bearerToken: __S(3553, __c111, 1) }),
+        /*@__PURE__*/ S.Struct({ httpBasic: __S(3554, __c111, 2) }),
+      ]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.optional(S.String),
+          logsEndpoint: S.optional(S.String),
+          tracesEndpoint: S.optional(S.String),
+          maxPayloadSizeInBytes: S.optional(S.Number),
+          headers: S.optional(__S(1472, __c46, 0)),
+          authentication: __S(3555, __c111, 3),
+        }),
+      ).annotate({ identifier: "OtlpDestinationConfiguration" });
+  }
+}
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           logGroupName: S.optional(S.String),
@@ -9637,7 +9832,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "DisassociateKmsKeyRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9647,7 +9842,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "DisassociateSourceFromS3TableIntegrationRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9677,7 +9872,7 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "FilteredLogEvent" });
     case 2:
-      return S.Array(__S(3617, __c113, 1));
+      return S.Array(__S(3649, __c114, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9686,18 +9881,18 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "SearchedLogStream" });
     case 4:
-      return S.Array(__S(3619, __c113, 3));
+      return S.Array(__S(3651, __c114, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          events: S.optional(__S(3618, __c113, 2)),
-          searchedLogStreams: S.optional(__S(3620, __c113, 4)),
+          events: S.optional(__S(3650, __c114, 2)),
+          searchedLogStreams: S.optional(__S(3652, __c114, 4)),
           nextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "FilterLogEventsResponse" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9707,7 +9902,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "GetDataProtectionPolicyRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9719,7 +9914,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetDataProtectionPolicyResponse" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9729,7 +9924,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetDeliveryRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9739,7 +9934,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "GetDeliveryDestinationRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9747,7 +9942,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GetDeliveryDestinationResponse" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9757,7 +9952,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetDeliveryDestinationPolicyRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9765,11 +9960,11 @@ function __c120(j: number): any {
       ).annotate({ identifier: "Policy" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ policy: S.optional(__S(3840, __c120, 0)) }).pipe(ns),
+        S.Struct({ policy: S.optional(__S(3872, __c121, 0)) }).pipe(ns),
       ).annotate({ identifier: "GetDeliveryDestinationPolicyResponse" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9779,7 +9974,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetDeliverySourceRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9787,7 +9982,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetDeliverySourceResponse" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9803,7 +9998,7 @@ function __c123(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataSourceName: S.optional(S.String),
-          status: S.optional(__S(3937, __c123, 1)),
+          status: S.optional(__S(3969, __c124, 1)),
         }),
       ).annotate({ identifier: "OpenSearchDataSource" });
     case 3:
@@ -9812,7 +10007,7 @@ function __c123(j: number): any {
           applicationEndpoint: S.optional(S.String),
           applicationArn: S.optional(S.String),
           applicationId: S.optional(S.String),
-          status: S.optional(__S(3937, __c123, 1)),
+          status: S.optional(__S(3969, __c124, 1)),
         }),
       ).annotate({ identifier: "OpenSearchApplication" });
     case 4:
@@ -9820,33 +10015,33 @@ function __c123(j: number): any {
         S.Struct({
           collectionEndpoint: S.optional(S.String),
           collectionArn: S.optional(S.String),
-          status: S.optional(__S(3937, __c123, 1)),
+          status: S.optional(__S(3969, __c124, 1)),
         }),
       ).annotate({ identifier: "OpenSearchCollection" });
     case 5:
       return S.suspend(() =>
-        S.Struct({ workspaceId: S.optional(S.String), status: S.optional(__S(3937, __c123, 1)) }),
+        S.Struct({ workspaceId: S.optional(S.String), status: S.optional(__S(3969, __c124, 1)) }),
       ).annotate({ identifier: "OpenSearchWorkspace" });
     case 6:
       return S.suspend(() =>
-        S.Struct({ policyName: S.optional(S.String), status: S.optional(__S(3937, __c123, 1)) }),
+        S.Struct({ policyName: S.optional(S.String), status: S.optional(__S(3969, __c124, 1)) }),
       ).annotate({ identifier: "OpenSearchEncryptionPolicy" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          dataSource: S.optional(__S(3938, __c123, 2)),
-          application: S.optional(__S(3939, __c123, 3)),
-          collection: S.optional(__S(3940, __c123, 4)),
-          workspace: S.optional(__S(3941, __c123, 5)),
-          encryptionPolicy: S.optional(__S(3942, __c123, 6)),
-          networkPolicy: S.optional(__S(3942, __c123, 6)),
-          accessPolicy: S.optional(__S(3942, __c123, 6)),
-          lifecyclePolicy: S.optional(__S(3942, __c123, 6)),
+          dataSource: S.optional(__S(3970, __c124, 2)),
+          application: S.optional(__S(3971, __c124, 3)),
+          collection: S.optional(__S(3972, __c124, 4)),
+          workspace: S.optional(__S(3973, __c124, 5)),
+          encryptionPolicy: S.optional(__S(3974, __c124, 6)),
+          networkPolicy: S.optional(__S(3974, __c124, 6)),
+          accessPolicy: S.optional(__S(3974, __c124, 6)),
+          lifecyclePolicy: S.optional(__S(3974, __c124, 6)),
         }),
       ).annotate({ identifier: "OpenSearchIntegrationDetails" });
     case 8:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ openSearchIntegrationDetails: __S(3943, __c123, 7) }),
+        /*@__PURE__*/ S.Struct({ openSearchIntegrationDetails: __S(3975, __c124, 7) }),
       ]);
     case 9:
       return S.suspend(() =>
@@ -9854,12 +10049,12 @@ function __c123(j: number): any {
           integrationName: S.optional(S.String),
           integrationType: S.optional(S.String),
           integrationStatus: S.optional(S.String),
-          integrationDetails: S.optional(__S(3944, __c123, 8)),
+          integrationDetails: S.optional(__S(3976, __c124, 8)),
         }).pipe(ns),
       ).annotate({ identifier: "GetIntegrationResponse" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9883,7 +10078,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "GetLogAnomalyDetectorResponse" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9891,11 +10086,11 @@ function __c125(j: number): any {
       ).annotate({ identifier: "QueryCompileErrorLocation" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ location: S.optional(__S(4000, __c125, 0)), message: S.optional(S.String) }),
+        S.Struct({ location: S.optional(__S(4032, __c126, 0)), message: S.optional(S.String) }),
       ).annotate({ identifier: "QueryCompileError" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9920,18 +10115,18 @@ function __c126(j: number): any {
         }),
       ).annotate({ identifier: "OutputLogEvent" });
     case 2:
-      return S.Array(__S(4033, __c126, 1));
+      return S.Array(__S(4065, __c127, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          events: S.optional(__S(4034, __c126, 2)),
+          events: S.optional(__S(4066, __c127, 2)),
           nextForwardToken: S.optional(S.String),
           nextBackwardToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "GetLogEventsResponse" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9944,12 +10139,12 @@ function __c127(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           element: S.optional(
-            S.suspend((): S.Schema<LogFieldType> => __S(4065, __c127, 1)).annotate({
+            S.suspend((): S.Schema<LogFieldType> => __S(4097, __c128, 1)).annotate({
               identifier: "LogFieldType",
             }),
           ),
           fields: S.optional(
-            S.suspend(() => __S(4067, __c127, 3)).annotate({ identifier: "LogFieldsList" }),
+            S.suspend(() => __S(4099, __c128, 3)).annotate({ identifier: "LogFieldsList" }),
           ),
         }),
       ).annotate({ identifier: "LogFieldType" });
@@ -9958,7 +10153,7 @@ function __c127(j: number): any {
         S.Struct({
           logFieldName: S.optional(S.String),
           logFieldType: S.optional(
-            S.suspend((): S.Schema<LogFieldType> => __S(4065, __c127, 1)).annotate({
+            S.suspend((): S.Schema<LogFieldType> => __S(4097, __c128, 1)).annotate({
               identifier: "LogFieldType",
             }),
           ),
@@ -9966,17 +10161,17 @@ function __c127(j: number): any {
       ).annotate({ identifier: "LogFieldsListItem" });
     case 3:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<LogFieldsListItem> => __S(4066, __c127, 2)).annotate({
+        /*@__PURE__*/ S.suspend((): S.Schema<LogFieldsListItem> => __S(4098, __c128, 2)).annotate({
           identifier: "LogFieldsListItem",
         }),
       );
     case 4:
       return S.suspend(() =>
-        S.Struct({ logFields: S.optional(__S(4067, __c127, 3)) }).pipe(ns),
+        S.Struct({ logFields: S.optional(__S(4099, __c128, 3)) }).pipe(ns),
       ).annotate({ identifier: "GetLogFieldsResponse" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9991,14 +10186,14 @@ function __c128(j: number): any {
         S.Struct({ name: S.optional(S.String), percent: S.optional(S.Number) }),
       ).annotate({ identifier: "LogGroupField" });
     case 2:
-      return S.Array(__S(4097, __c128, 1));
+      return S.Array(__S(4129, __c129, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ logGroupFields: S.optional(__S(4098, __c128, 2)) }).pipe(ns),
+        S.Struct({ logGroupFields: S.optional(__S(4130, __c129, 2)) }).pipe(ns),
       ).annotate({ identifier: "GetLogGroupFieldsResponse" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10013,17 +10208,17 @@ function __c129(j: number): any {
     case 2:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ fields: __S(4129, __c129, 1) }),
-          /*@__PURE__*/ S.Struct({ InternalStreamingException: __S(4160, __c130, 0) }),
+          /*@__PURE__*/ S.Struct({ fields: __S(4161, __c130, 1) }),
+          /*@__PURE__*/ S.Struct({ InternalStreamingException: __S(4192, __c131, 0) }),
         ]),
       );
     case 3:
       return S.suspend(() =>
-        S.Struct({ fieldStream: S.optional(__S(4130, __c129, 2)) }).pipe(ns),
+        S.Struct({ fieldStream: S.optional(__S(4162, __c130, 2)) }).pipe(ns),
       ).annotate({ identifier: "GetLogObjectResponse" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ message: S.optional(S.String) })).annotate({
@@ -10031,7 +10226,7 @@ function __c130(j: number): any {
       });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10045,7 +10240,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "GetLogRecordResponse" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10067,7 +10262,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "GetLookupTableResponse" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10082,9 +10277,9 @@ function __c133(j: number): any {
         S.Struct({ field: S.optional(S.String), value: S.optional(S.String) }),
       ).annotate({ identifier: "ResultField" });
     case 2:
-      return S.Array(__S(4257, __c133, 1));
+      return S.Array(__S(4289, __c134, 1));
     case 3:
-      return S.Array(__S(4258, __c133, 2));
+      return S.Array(__S(4290, __c134, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -10101,8 +10296,8 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           queryLanguage: S.optional(S.String),
-          results: S.optional(__S(4259, __c133, 3)),
-          statistics: S.optional(__S(4260, __c133, 4)),
+          results: S.optional(__S(4291, __c134, 3)),
+          statistics: S.optional(__S(4292, __c134, 4)),
           status: S.optional(S.String),
           encryptionKey: S.optional(S.String),
           nextToken: S.optional(S.String),
@@ -10110,7 +10305,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "GetQueryResultsResponse" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10120,7 +10315,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "GetScheduledQueryRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10149,7 +10344,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "GetScheduledQueryResponse" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10173,7 +10368,7 @@ function __c136(j: number): any {
         }),
       ).annotate({ identifier: "ScheduledQueryDestination" });
     case 2:
-      return S.Array(__S(4353, __c136, 1));
+      return S.Array(__S(4385, __c137, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10181,23 +10376,23 @@ function __c136(j: number): any {
           executionStatus: S.optional(S.String),
           triggeredTimestamp: S.optional(S.Number),
           errorMessage: S.optional(S.String),
-          destinations: S.optional(__S(4354, __c136, 2)),
+          destinations: S.optional(__S(4386, __c137, 2)),
         }),
       ).annotate({ identifier: "TriggerHistoryRecord" });
     case 4:
-      return S.Array(__S(4355, __c136, 3));
+      return S.Array(__S(4387, __c137, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           scheduledQueryArn: S.optional(S.String),
-          triggerHistory: S.optional(__S(4356, __c136, 4)),
+          triggerHistory: S.optional(__S(4388, __c137, 4)),
           nextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "GetScheduledQueryHistoryResponse" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10207,7 +10402,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "GetStorageTierPolicyRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10217,7 +10412,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "GetStorageTierPolicyResponse" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10231,21 +10426,21 @@ function __c139(j: number): any {
           logGroupIdentifier: S.optional(S.String),
           creationTime: S.optional(S.Number),
           lastModifiedTime: S.optional(S.Number),
-          transformerConfig: S.optional(__S(4508, __c140, 28)),
+          transformerConfig: S.optional(__S(4540, __c141, 28)),
         }).pipe(ns),
       ).annotate({ identifier: "GetTransformerResponse" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ key: S.String, value: S.String, overwriteIfExists: S.optional(S.Boolean) }),
       ).annotate({ identifier: "AddKeyEntry" });
     case 1:
-      return S.Array(__S(4480, __c140, 0));
+      return S.Array(__S(4512, __c141, 0));
     case 2:
-      return S.suspend(() => S.Struct({ entries: __S(4481, __c140, 1) })).annotate({
+      return S.suspend(() => S.Struct({ entries: __S(4513, __c141, 1) })).annotate({
         identifier: "AddKeys",
       });
     case 3:
@@ -10253,9 +10448,9 @@ function __c140(j: number): any {
         S.Struct({ source: S.String, target: S.String, overwriteIfExists: S.optional(S.Boolean) }),
       ).annotate({ identifier: "CopyValueEntry" });
     case 4:
-      return S.Array(__S(4483, __c140, 3));
+      return S.Array(__S(4515, __c141, 3));
     case 5:
-      return S.suspend(() => S.Struct({ entries: __S(4484, __c140, 4) })).annotate({
+      return S.suspend(() => S.Struct({ entries: __S(4516, __c141, 4) })).annotate({
         identifier: "CopyValue",
       });
     case 6:
@@ -10333,9 +10528,9 @@ function __c140(j: number): any {
         S.Struct({ key: S.String, renameTo: S.String, overwriteIfExists: S.optional(S.Boolean) }),
       ).annotate({ identifier: "RenameKeyEntry" });
     case 16:
-      return S.Array(__S(4495, __c140, 15));
+      return S.Array(__S(4527, __c141, 15));
     case 17:
-      return S.suspend(() => S.Struct({ entries: __S(4496, __c140, 16) })).annotate({
+      return S.suspend(() => S.Struct({ entries: __S(4528, __c141, 16) })).annotate({
         identifier: "RenameKeys",
       });
     case 18:
@@ -10343,9 +10538,9 @@ function __c140(j: number): any {
         identifier: "SplitStringEntry",
       });
     case 19:
-      return S.Array(__S(4498, __c140, 18));
+      return S.Array(__S(4530, __c141, 18));
     case 20:
-      return S.suspend(() => S.Struct({ entries: __S(4499, __c140, 19) })).annotate({
+      return S.suspend(() => S.Struct({ entries: __S(4531, __c141, 19) })).annotate({
         identifier: "SplitString",
       });
     case 21:
@@ -10353,9 +10548,9 @@ function __c140(j: number): any {
         { identifier: "SubstituteStringEntry" },
       );
     case 22:
-      return S.Array(__S(4501, __c140, 21));
+      return S.Array(__S(4533, __c141, 21));
     case 23:
-      return S.suspend(() => S.Struct({ entries: __S(4502, __c140, 22) })).annotate({
+      return S.suspend(() => S.Struct({ entries: __S(4534, __c141, 22) })).annotate({
         identifier: "SubstituteString",
       });
     case 24:
@@ -10363,44 +10558,44 @@ function __c140(j: number): any {
         identifier: "TypeConverterEntry",
       });
     case 25:
-      return S.Array(__S(4504, __c140, 24));
+      return S.Array(__S(4536, __c141, 24));
     case 26:
-      return S.suspend(() => S.Struct({ entries: __S(4505, __c140, 25) })).annotate({
+      return S.suspend(() => S.Struct({ entries: __S(4537, __c141, 25) })).annotate({
         identifier: "TypeConverter",
       });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          addKeys: S.optional(__S(4482, __c140, 2)),
-          copyValue: S.optional(__S(4485, __c140, 5)),
-          csv: S.optional(__S(4486, __c140, 6)),
-          dateTimeConverter: S.optional(__S(4487, __c140, 7)),
-          deleteKeys: S.optional(__S(4488, __c140, 8)),
-          grok: S.optional(__S(4489, __c140, 9)),
-          listToMap: S.optional(__S(4490, __c140, 10)),
-          lowerCaseString: S.optional(__S(4488, __c140, 8)),
-          moveKeys: S.optional(__S(4485, __c140, 5)),
-          parseCloudfront: S.optional(__S(4491, __c140, 11)),
-          parseJSON: S.optional(__S(4492, __c140, 12)),
-          parseKeyValue: S.optional(__S(4493, __c140, 13)),
-          parseRoute53: S.optional(__S(4491, __c140, 11)),
-          parseToOCSF: S.optional(__S(4494, __c140, 14)),
-          parsePostgres: S.optional(__S(4491, __c140, 11)),
-          parseVPC: S.optional(__S(4491, __c140, 11)),
-          parseWAF: S.optional(__S(4491, __c140, 11)),
-          renameKeys: S.optional(__S(4497, __c140, 17)),
-          splitString: S.optional(__S(4500, __c140, 20)),
-          substituteString: S.optional(__S(4503, __c140, 23)),
-          trimString: S.optional(__S(4488, __c140, 8)),
-          typeConverter: S.optional(__S(4506, __c140, 26)),
-          upperCaseString: S.optional(__S(4488, __c140, 8)),
+          addKeys: S.optional(__S(4514, __c141, 2)),
+          copyValue: S.optional(__S(4517, __c141, 5)),
+          csv: S.optional(__S(4518, __c141, 6)),
+          dateTimeConverter: S.optional(__S(4519, __c141, 7)),
+          deleteKeys: S.optional(__S(4520, __c141, 8)),
+          grok: S.optional(__S(4521, __c141, 9)),
+          listToMap: S.optional(__S(4522, __c141, 10)),
+          lowerCaseString: S.optional(__S(4520, __c141, 8)),
+          moveKeys: S.optional(__S(4517, __c141, 5)),
+          parseCloudfront: S.optional(__S(4523, __c141, 11)),
+          parseJSON: S.optional(__S(4524, __c141, 12)),
+          parseKeyValue: S.optional(__S(4525, __c141, 13)),
+          parseRoute53: S.optional(__S(4523, __c141, 11)),
+          parseToOCSF: S.optional(__S(4526, __c141, 14)),
+          parsePostgres: S.optional(__S(4523, __c141, 11)),
+          parseVPC: S.optional(__S(4523, __c141, 11)),
+          parseWAF: S.optional(__S(4523, __c141, 11)),
+          renameKeys: S.optional(__S(4529, __c141, 17)),
+          splitString: S.optional(__S(4532, __c141, 20)),
+          substituteString: S.optional(__S(4535, __c141, 23)),
+          trimString: S.optional(__S(4520, __c141, 8)),
+          typeConverter: S.optional(__S(4538, __c141, 26)),
+          upperCaseString: S.optional(__S(4520, __c141, 8)),
         }),
       ).annotate({ identifier: "Processor" });
     case 28:
-      return S.Array(__S(4507, __c140, 27));
+      return S.Array(__S(4539, __c141, 27));
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10409,7 +10604,7 @@ function __c141(j: number): any {
           includeLinkedAccounts: S.optional(S.Boolean),
           logGroupClass: S.optional(S.String),
           logGroupNamePattern: S.optional(S.String),
-          dataSources: S.optional(__S(4544, __c142, 0)),
+          dataSources: S.optional(__S(4576, __c143, 0)),
           groupBy: S.String,
           nextToken: S.optional(S.String),
           limit: S.optional(S.Number),
@@ -10420,32 +10615,32 @@ function __c141(j: number): any {
         S.Struct({ key: S.optional(S.String), value: S.optional(S.String) }),
       ).annotate({ identifier: "GroupingIdentifier" });
     case 2:
-      return S.Array(__S(4513, __c141, 1));
+      return S.Array(__S(4545, __c142, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           logGroupCount: S.optional(S.Number),
-          groupingIdentifiers: S.optional(__S(4514, __c141, 2)),
+          groupingIdentifiers: S.optional(__S(4546, __c142, 2)),
         }),
       ).annotate({ identifier: "AggregateLogGroupSummary" });
     case 4:
-      return S.Array(__S(4515, __c141, 3));
+      return S.Array(__S(4547, __c142, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          aggregateLogGroupSummaries: S.optional(__S(4516, __c141, 4)),
+          aggregateLogGroupSummaries: S.optional(__S(4548, __c142, 4)),
           nextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAggregateLogGroupSummariesResponse" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1312, __c41, 0));
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10463,19 +10658,19 @@ function __c143(j: number): any {
         S.Struct({ timestamp: S.optional(S.Number), message: S.optional(S.String) }),
       ).annotate({ identifier: "LogEvent" });
     case 3:
-      return S.Array(__S(4578, __c143, 2));
+      return S.Array(__S(4610, __c144, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           dynamicTokenPosition: S.optional(S.Number),
           isDynamic: S.optional(S.Boolean),
           tokenString: S.optional(S.String),
-          enumerations: S.optional(__S(4577, __c143, 1)),
+          enumerations: S.optional(__S(4609, __c144, 1)),
           inferredTokenName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PatternToken" });
     case 5:
-      return S.Array(__S(4580, __c143, 4));
+      return S.Array(__S(4612, __c144, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -10490,9 +10685,9 @@ function __c143(j: number): any {
           description: S.String,
           active: S.Boolean,
           state: S.String,
-          histogram: __S(4577, __c143, 1),
-          logSamples: __S(4579, __c143, 3),
-          patternTokens: __S(4581, __c143, 5),
+          histogram: __S(4609, __c144, 1),
+          logSamples: __S(4611, __c144, 3),
+          patternTokens: __S(4613, __c144, 5),
           logGroupArnList: __S(1504, __c47, 0),
           suppressed: S.optional(S.Boolean),
           suppressedDate: S.optional(S.Number),
@@ -10501,17 +10696,17 @@ function __c143(j: number): any {
         }),
       ).annotate({ identifier: "Anomaly" });
     case 7:
-      return S.Array(__S(4582, __c143, 6));
+      return S.Array(__S(4614, __c144, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          anomalies: S.optional(__S(4583, __c143, 7)),
+          anomalies: S.optional(__S(4615, __c144, 7)),
           nextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAnomaliesResponse" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10530,14 +10725,14 @@ function __c144(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationSummary" });
     case 2:
-      return S.Array(__S(4609, __c144, 1));
+      return S.Array(__S(4641, __c145, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ integrationSummaries: S.optional(__S(4610, __c144, 2)) }).pipe(ns),
+        S.Struct({ integrationSummaries: S.optional(__S(4642, __c145, 2)) }).pipe(ns),
       ).annotate({ identifier: "ListIntegrationsResponse" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10563,24 +10758,24 @@ function __c145(j: number): any {
         }),
       ).annotate({ identifier: "AnomalyDetector" });
     case 2:
-      return S.Array(__S(4641, __c145, 1));
+      return S.Array(__S(4673, __c146, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          anomalyDetectors: S.optional(__S(4642, __c145, 2)),
+          anomalyDetectors: S.optional(__S(4674, __c146, 2)),
           nextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListLogAnomalyDetectorsResponse" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ key: S.String, values: S.optional(__S(1504, __c47, 0)) }),
       ).annotate({ identifier: "TagFilter" });
     case 1:
-      return S.Array(__S(4672, __c146, 0));
+      return S.Array(__S(4704, __c147, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10590,9 +10785,9 @@ function __c146(j: number): any {
           accountIdentifiers: S.optional(__S(1504, __c47, 0)),
           nextToken: S.optional(S.String),
           limit: S.optional(S.Number),
-          dataSources: S.optional(__S(4544, __c142, 0)),
+          dataSources: S.optional(__S(4576, __c143, 0)),
           fieldIndexNames: S.optional(__S(1504, __c47, 0)),
-          logGroupTags: S.optional(__S(4673, __c146, 1)),
+          logGroupTags: S.optional(__S(4705, __c147, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListLogGroupsRequest" });
     case 3:
@@ -10604,17 +10799,17 @@ function __c146(j: number): any {
         }),
       ).annotate({ identifier: "LogGroupSummary" });
     case 4:
-      return S.Array(__S(4675, __c146, 3));
+      return S.Array(__S(4707, __c147, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          logGroups: S.optional(__S(4676, __c146, 4)),
+          logGroups: S.optional(__S(4708, __c147, 4)),
           nextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListLogGroupsResponse" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10633,7 +10828,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "ListLogGroupsForQueryResponse" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10661,17 +10856,17 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "ScheduledQuerySummary" });
     case 2:
-      return S.Array(__S(4737, __c148, 1));
+      return S.Array(__S(4769, __c149, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextToken: S.optional(S.String),
-          scheduledQueries: S.optional(__S(4738, __c148, 2)),
+          scheduledQueries: S.optional(__S(4770, __c149, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListScheduledQueriesResponse" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10693,17 +10888,17 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "S3TableIntegrationSource" });
     case 2:
-      return S.Array(__S(4769, __c149, 1));
+      return S.Array(__S(4801, __c150, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sources: S.optional(__S(4770, __c149, 2)),
+          sources: S.optional(__S(4802, __c150, 2)),
           nextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListSourcesForS3TableIntegrationResponse" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10724,11 +10919,11 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "SyslogConfiguration" });
     case 2:
-      return S.Array(__S(4801, __c150, 1));
+      return S.Array(__S(4833, __c151, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          syslogConfigurations: S.optional(__S(4802, __c150, 2)),
+          syslogConfigurations: S.optional(__S(4834, __c151, 2)),
           nextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListSyslogConfigurationsResponse" });

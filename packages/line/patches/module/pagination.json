@@ -1,0 +1,16 @@
+{
+  "description": "Page the LINE lists the converter does not recognise. Each answers a continuation token in `next` and takes it back as the `start` query parameter; `next` is absent on the last page. Read off the spec: `start` reads \"Value of the continuation token found in the next property of the JSON object returned in the response\" (getFollowers), and `next` \"A continuation token to get the next array of ...\". Every operation whose request takes `start` and whose response returns `next` is listed (getModules here, 6 in patches/messaging/).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.line.module#GetModules/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "start",
+        "outputToken": "next",
+        "items": "bots",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

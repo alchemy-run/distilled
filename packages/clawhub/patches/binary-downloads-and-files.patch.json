@@ -1,0 +1,98 @@
+{
+  "description": "Model raw binary and file download responses as streaming BinaryStream + contentType outputs. Observed live on 2026-12-04: GET /api/v1/download?slug=douyin-open-cli-companion returns 200 application/zip (PK\\x03\\x04...) even though the spec also lists application/json (GitHubSkillDownloadHandoff), which causes the OpenAPI converter to pick JSON and corrupt binary ZIP payloads; GET /api/v1/skills/{slug}/file?path=SKILL.md returns 200 text/markdown and GET /api/v1/packages/@deniai%2Fopenclaw-flixa/file?path=package.json returns 200 application/octet-stream, which the converter drops to Unit because the spec declares text/plain.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#DownloadSkillResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the body, from the response's `Content-Type` header (`application/zip` for hosted archives or `application/json` for a GitHub handoff descriptor)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/ai.clawhub.api#GetApiV1Download/output/target",
+      "value": "ai.clawhub.api#DownloadSkillResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetSkillFileResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the raw skill file, from the response's `Content-Type` header (e.g. `text/markdown`, `application/octet-stream`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugFile/output/target",
+      "value": "ai.clawhub.api#GetSkillFileResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetPackageFileResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the raw package file, from the response's `Content-Type` header (e.g. `application/octet-stream`, `text/markdown`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/ai.clawhub.api#GetApiV1PackagesNameFile/output/target",
+      "value": "ai.clawhub.api#GetPackageFileResponse"
+    }
+  ]
+}

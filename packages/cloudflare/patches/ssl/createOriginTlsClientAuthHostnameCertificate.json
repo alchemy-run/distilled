@@ -1,0 +1,20 @@
+{
+  "description": "Align origin_tls_client_auth#HostnameCertificatesCreate with distilled cloudflare/origin-tls-client-auth createHostnameCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#CreateOriginTlsClientAuthHostnameCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#CertificateAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.ssl#InvalidCertificate"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

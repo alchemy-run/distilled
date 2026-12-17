@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -161,18 +162,18 @@ export class UnsupportedRegionException
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export type MatchmakingIdStringModel = string;
-export type PlayerId = string | redacted.Redacted<string>;
-export type PlayerIdsForAcceptMatch = (string | redacted.Redacted<string>)[];
+export type PlayerId = redacted.Redacted<string>;
+export type PlayerIdsForAcceptMatch = redacted.Redacted<string>[];
 export type AcceptanceType = "ACCEPT" | "REJECT" | (string & {});
 export interface AcceptMatchInput {
   TicketId?: string | undefined;
-  PlayerIds?: (string | redacted.Redacted<string>)[] | undefined;
+  PlayerIds?: redacted.Redacted<string>[] | undefined;
   AcceptanceType?: AcceptanceType | undefined;
 }
 export interface AcceptMatchOutput {}
 export type GameServerGroupNameOrArn = string;
 export type GameServerId = string;
-export type GameServerData = string | redacted.Redacted<string>;
+export type GameServerData = redacted.Redacted<string>;
 export type FilterInstanceStatus = "ACTIVE" | "DRAINING" | (string & {});
 export type FilterInstanceStatuses = FilterInstanceStatus[];
 export interface ClaimFilterOption {
@@ -181,7 +182,7 @@ export interface ClaimFilterOption {
 export interface ClaimGameServerInput {
   GameServerGroupName?: string | undefined;
   GameServerId?: string | undefined;
-  GameServerData?: string | redacted.Redacted<string> | undefined;
+  GameServerData?: redacted.Redacted<string> | undefined;
   FilterOption?: ClaimFilterOption | undefined;
 }
 export type GameServerGroupName = string;
@@ -196,7 +197,7 @@ export interface GameServer {
   GameServerId?: string | undefined;
   InstanceId?: string | undefined;
   ConnectionInfo?: string | undefined;
-  GameServerData?: string | redacted.Redacted<string> | undefined;
+  GameServerData?: redacted.Redacted<string> | undefined;
   ClaimStatus?: GameServerClaimStatus | undefined;
   UtilizationStatus?: GameServerUtilizationStatus | undefined;
   RegistrationTime?: Date | undefined;
@@ -299,12 +300,12 @@ export interface ConnectionPortRange {
   FromPort?: number | undefined;
   ToPort?: number | undefined;
 }
-export type IpRange = string | redacted.Redacted<string>;
+export type IpRange = redacted.Redacted<string>;
 export type IpProtocol = "TCP" | "UDP" | (string & {});
 export interface IpPermission {
   FromPort?: number | undefined;
   ToPort?: number | undefined;
-  IpRange?: string | redacted.Redacted<string> | undefined;
+  IpRange?: redacted.Redacted<string> | undefined;
   Protocol?: IpProtocol | undefined;
 }
 export type IpPermissionsList = IpPermission[];
@@ -1490,14 +1491,14 @@ export interface CreateGameServerGroupOutput {
 }
 export type AliasIdOrArn = string;
 export type GamePropertyKey = string;
-export type GamePropertyValue = string | redacted.Redacted<string>;
+export type GamePropertyValue = redacted.Redacted<string>;
 export interface GameProperty {
   Key?: string | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
 }
 export type GamePropertyList = GameProperty[];
 export type IdStringModel = string;
-export type LargeGameSessionData = string | redacted.Redacted<string>;
+export type LargeGameSessionData = redacted.Redacted<string>;
 export interface CreateGameSessionInput {
   FleetId?: string | undefined;
   AliasId?: string | undefined;
@@ -1507,7 +1508,7 @@ export interface CreateGameSessionInput {
   CreatorId?: string | undefined;
   GameSessionId?: string | undefined;
   IdempotencyToken?: string | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   Location?: string | undefined;
 }
 export type GameSessionStatus =
@@ -1522,10 +1523,10 @@ export type GameSessionStatusReason =
   | "TRIGGERED_ON_PROCESS_TERMINATE"
   | "FORCE_TERMINATED"
   | (string & {});
-export type IpAddress = string | redacted.Redacted<string>;
+export type IpAddress = redacted.Redacted<string>;
 export type DnsName = string;
 export type PlayerSessionCreationPolicy = "ACCEPT_ALL" | "DENY_ALL" | (string & {});
-export type MatchmakerData = string | redacted.Redacted<string>;
+export type MatchmakerData = redacted.Redacted<string>;
 export type ComputeName = string;
 export interface GameSession {
   GameSessionId?: string | undefined;
@@ -1539,13 +1540,13 @@ export interface GameSession {
   Status?: GameSessionStatus | undefined;
   StatusReason?: GameSessionStatusReason | undefined;
   GameProperties?: GameProperty[] | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   Port?: number | undefined;
   PlayerSessionCreationPolicy?: PlayerSessionCreationPolicy | undefined;
   CreatorId?: string | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
-  MatchmakerData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
+  MatchmakerData?: redacted.Redacted<string> | undefined;
   Location?: string | undefined;
   ComputeName?: string | undefined;
   PlayerGatewayStatus?: PlayerGatewayStatus | undefined;
@@ -1578,7 +1579,7 @@ export interface PriorityConfiguration {
   PriorityOrder?: PriorityType[] | undefined;
   LocationOrder?: string[] | undefined;
 }
-export type QueueCustomEventData = string | redacted.Redacted<string>;
+export type QueueCustomEventData = redacted.Redacted<string>;
 export type QueueSnsArnStringModel = string;
 export type LogDeliveryDestinationType = "CLOUDWATCH" | "S3" | "FIREHOSE" | (string & {});
 export type DeliveryDestinationArnStringModel = string;
@@ -1597,7 +1598,7 @@ export interface CreateGameSessionQueueInput {
   Destinations?: GameSessionQueueDestination[] | undefined;
   FilterConfiguration?: FilterConfiguration | undefined;
   PriorityConfiguration?: PriorityConfiguration | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   NotificationTarget?: string | undefined;
   Tags?: Tag[] | undefined;
   LogConfiguration?: GameSessionQueueLogConfiguration | undefined;
@@ -1611,7 +1612,7 @@ export interface GameSessionQueue {
   Destinations?: GameSessionQueueDestination[] | undefined;
   FilterConfiguration?: FilterConfiguration | undefined;
   PriorityConfiguration?: PriorityConfiguration | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   NotificationTarget?: string | undefined;
   LogConfiguration?: GameSessionQueueLogConfiguration | undefined;
 }
@@ -1652,8 +1653,8 @@ export type MatchmakingRequestTimeoutInteger = number;
 export type MatchmakingAcceptanceTimeoutInteger = number;
 export type MatchmakingRuleSetName = string;
 export type SnsArnStringModel = string;
-export type CustomEventData = string | redacted.Redacted<string>;
-export type GameSessionData = string | redacted.Redacted<string>;
+export type CustomEventData = redacted.Redacted<string>;
+export type GameSessionData = redacted.Redacted<string>;
 export type BackfillMode = "AUTOMATIC" | "MANUAL" | (string & {});
 export type FlexMatchMode = "STANDALONE" | "WITH_QUEUE" | (string & {});
 export interface CreateMatchmakingConfigurationInput {
@@ -1666,9 +1667,9 @@ export interface CreateMatchmakingConfigurationInput {
   RuleSetName?: string | undefined;
   NotificationTarget?: string | undefined;
   AdditionalPlayerCount?: number | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   GameProperties?: GameProperty[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   BackfillMode?: BackfillMode | undefined;
   FlexMatchMode?: FlexMatchMode | undefined;
   Tags?: Tag[] | undefined;
@@ -1687,10 +1688,10 @@ export interface MatchmakingConfiguration {
   RuleSetArn?: string | undefined;
   NotificationTarget?: string | undefined;
   AdditionalPlayerCount?: number | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   CreationTime?: Date | undefined;
   GameProperties?: GameProperty[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   BackfillMode?: BackfillMode | undefined;
   FlexMatchMode?: FlexMatchMode | undefined;
 }
@@ -1716,37 +1717,37 @@ export interface MatchmakingRuleSet {
 export interface CreateMatchmakingRuleSetOutput {
   RuleSet: MatchmakingRuleSet & { RuleSetBody: RuleSetBody };
 }
-export type PlayerData = string | redacted.Redacted<string>;
+export type PlayerData = redacted.Redacted<string>;
 export interface CreatePlayerSessionInput {
   GameSessionId?: string | undefined;
-  PlayerId?: string | redacted.Redacted<string> | undefined;
-  PlayerData?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
+  PlayerData?: redacted.Redacted<string> | undefined;
 }
 export type PlayerSessionId = string;
 export type PlayerSessionStatus = "RESERVED" | "ACTIVE" | "COMPLETED" | "TIMEDOUT" | (string & {});
 export interface PlayerSession {
   PlayerSessionId?: string | undefined;
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   GameSessionId?: string | undefined;
   FleetId?: string | undefined;
   FleetArn?: string | undefined;
   CreationTime?: Date | undefined;
   TerminationTime?: Date | undefined;
   Status?: PlayerSessionStatus | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   Port?: number | undefined;
-  PlayerData?: string | redacted.Redacted<string> | undefined;
+  PlayerData?: redacted.Redacted<string> | undefined;
 }
 export interface CreatePlayerSessionOutput {
   PlayerSession?: PlayerSession | undefined;
 }
-export type PlayerIdList = (string | redacted.Redacted<string>)[];
-export type PlayerDataMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type PlayerIdList = redacted.Redacted<string>[];
+export type PlayerDataMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreatePlayerSessionsInput {
   GameSessionId?: string | undefined;
-  PlayerIds?: (string | redacted.Redacted<string>)[] | undefined;
-  PlayerDataMap?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  PlayerIds?: redacted.Redacted<string>[] | undefined;
+  PlayerDataMap?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type PlayerSessionList = PlayerSession[];
 export interface CreatePlayerSessionsOutput {
@@ -1918,7 +1919,7 @@ export interface Compute {
   FleetArn?: string | undefined;
   ComputeName?: string | undefined;
   ComputeArn?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   ComputeStatus?: ComputeStatus | undefined;
   Location?: string | undefined;
@@ -2364,13 +2365,13 @@ export type GameSessionPlacementState =
   | "FAILED"
   | (string & {});
 export interface PlayerLatency {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   RegionIdentifier?: string | undefined;
   LatencyInMilliseconds?: number | undefined;
 }
 export type PlayerLatencyList = PlayerLatency[];
 export interface PlacedPlayerSession {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   PlayerSessionId?: string | undefined;
 }
 export type PlacedPlayerSessionList = PlacedPlayerSession[];
@@ -2393,12 +2394,12 @@ export interface GameSessionPlacement {
   PlayerLatencies?: PlayerLatency[] | undefined;
   StartTime?: Date | undefined;
   EndTime?: Date | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   Port?: number | undefined;
   PlacedPlayerSessions?: PlacedPlayerSession[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
-  MatchmakerData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
+  MatchmakerData?: redacted.Redacted<string> | undefined;
   PriorityConfigurationOverride?: PriorityConfigurationOverride | undefined;
   PlayerGatewayStatus?: PlayerGatewayStatus | undefined;
 }
@@ -2461,7 +2462,7 @@ export interface Instance {
   FleetId?: string | undefined;
   FleetArn?: string | undefined;
   InstanceId?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   OperatingSystem?: OperatingSystem | undefined;
   Type?: EC2InstanceType | undefined;
@@ -2502,20 +2503,20 @@ export interface AttributeValue {
 export type PlayerAttributeMap = { [key: string]: AttributeValue | undefined };
 export type LatencyMap = { [key: string]: number | undefined };
 export interface Player {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   PlayerAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
   Team?: string | undefined;
   LatencyInMs?: { [key: string]: number | undefined } | undefined;
 }
 export type PlayerList = Player[];
 export interface MatchedPlayerSession {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   PlayerSessionId?: string | undefined;
 }
 export type MatchedPlayerSessionList = MatchedPlayerSession[];
 export interface GameSessionConnectionInfo {
   GameSessionArn?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   Port?: number | undefined;
   MatchedPlayerSessions?: MatchedPlayerSession[] | undefined;
@@ -2568,7 +2569,7 @@ export interface DescribeMatchmakingRuleSetsOutput {
 }
 export interface DescribePlayerSessionsInput {
   GameSessionId?: string | undefined;
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   PlayerSessionId?: string | undefined;
   PlayerSessionStatusFilter?: string | undefined;
   Limit?: number | undefined;
@@ -2739,7 +2740,7 @@ export interface InstanceCredentials {
 export interface InstanceAccess {
   FleetId?: string | undefined;
   InstanceId?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   OperatingSystem?: OperatingSystem | undefined;
   Credentials?: InstanceCredentials | undefined;
 }
@@ -2748,16 +2749,16 @@ export interface GetInstanceAccessOutput {
 }
 export interface GetPlayerConnectionDetailsInput {
   GameSessionId?: string | undefined;
-  PlayerIds?: (string | redacted.Redacted<string>)[] | undefined;
+  PlayerIds?: redacted.Redacted<string>[] | undefined;
 }
 export interface PlayerConnectionEndpoint {
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
 }
 export type PlayerConnectionEndpointList = PlayerConnectionEndpoint[];
 export type MaxString = string;
 export interface PlayerConnectionDetail {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   Endpoints?: PlayerConnectionEndpoint[] | undefined;
   PlayerGatewayToken?: string | undefined;
   Expiration?: Date | undefined;
@@ -3024,7 +3025,7 @@ export interface RegisterComputeInput {
   ComputeName?: string | undefined;
   CertificatePath?: string | undefined;
   DnsName?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   Location?: string | undefined;
 }
 export interface RegisterComputeOutput {
@@ -3035,7 +3036,7 @@ export interface RegisterGameServerInput {
   GameServerId?: string | undefined;
   InstanceId?: string | undefined;
   ConnectionInfo?: string | undefined;
-  GameServerData?: string | redacted.Redacted<string> | undefined;
+  GameServerData?: redacted.Redacted<string> | undefined;
 }
 export interface RegisterGameServerOutput {
   GameServer?: GameServer | undefined;
@@ -3092,8 +3093,8 @@ export interface StartFleetActionsOutput {
   FleetArn?: string | undefined;
 }
 export interface DesiredPlayerSession {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
-  PlayerData?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
+  PlayerData?: redacted.Redacted<string> | undefined;
 }
 export type DesiredPlayerSessionList = DesiredPlayerSession[];
 export interface StartGameSessionPlacementInput {
@@ -3104,7 +3105,7 @@ export interface StartGameSessionPlacementInput {
   GameSessionName?: string | undefined;
   PlayerLatencies?: PlayerLatency[] | undefined;
   DesiredPlayerSessions?: DesiredPlayerSession[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   PriorityConfigurationOverride?: PriorityConfigurationOverride | undefined;
 }
 export interface StartGameSessionPlacementOutput {
@@ -3344,7 +3345,7 @@ export type GameServerHealthCheck = "HEALTHY" | (string & {});
 export interface UpdateGameServerInput {
   GameServerGroupName?: string | undefined;
   GameServerId?: string | undefined;
-  GameServerData?: string | redacted.Redacted<string> | undefined;
+  GameServerData?: redacted.Redacted<string> | undefined;
   UtilizationStatus?: GameServerUtilizationStatus | undefined;
   HealthCheck?: GameServerHealthCheck | undefined;
 }
@@ -3387,7 +3388,7 @@ export interface UpdateGameSessionQueueInput {
   Destinations?: GameSessionQueueDestination[] | undefined;
   FilterConfiguration?: FilterConfiguration | undefined;
   PriorityConfiguration?: PriorityConfiguration | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   NotificationTarget?: string | undefined;
   AddLogDeliveryDestinations?: LogDeliveryDestination[] | undefined;
   RemoveLogDeliveryDestinations?: LogDeliveryDestination[] | undefined;
@@ -3413,9 +3414,9 @@ export interface UpdateMatchmakingConfigurationInput {
   RuleSetName?: string | undefined;
   NotificationTarget?: string | undefined;
   AdditionalPlayerCount?: number | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   GameProperties?: GameProperty[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   BackfillMode?: BackfillMode | undefined;
   FlexMatchMode?: FlexMatchMode | undefined;
 }
@@ -3510,6 +3511,7 @@ export const acceptMatch: API.OperationMethod<
     NotFoundException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AcceptMatch",
@@ -3581,6 +3583,7 @@ export const claimGameServer: API.OperationMethod<
     OutOfCapacityException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ClaimGameServer",
@@ -3636,6 +3639,7 @@ export const createAlias: API.OperationMethod<
     TaggingFailedException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAlias",
@@ -3705,6 +3709,7 @@ export const createBuild: API.OperationMethod<
     TaggingFailedException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateBuild",
@@ -3815,6 +3820,7 @@ export const createContainerFleet: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateContainerFleet",
@@ -3944,6 +3950,7 @@ export const createContainerGroupDefinition: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateContainerGroupDefinition",
@@ -4057,6 +4064,7 @@ export const createFleet: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFleet",
@@ -4122,6 +4130,7 @@ export const createFleetLocations: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFleetLocations",
@@ -4191,6 +4200,7 @@ export const createGameServerGroup: API.OperationMethod<
     LimitExceededException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateGameServerGroup",
@@ -4275,6 +4285,7 @@ export const createGameSession: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateGameSession",
@@ -4391,6 +4402,7 @@ export const createGameSessionQueue: API.OperationMethod<
     TaggingFailedException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateGameSessionQueue",
@@ -4429,6 +4441,7 @@ export const createLocation: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLocation",
@@ -4489,6 +4502,7 @@ export const createMatchmakingConfiguration: API.OperationMethod<
     TaggingFailedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMatchmakingConfiguration",
@@ -4543,6 +4557,7 @@ export const createMatchmakingRuleSet: API.OperationMethod<
     TaggingFailedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMatchmakingRuleSet",
@@ -4599,6 +4614,7 @@ export const createPlayerSession: API.OperationMethod<
     TerminalRoutingStrategyException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePlayerSession",
@@ -4655,6 +4671,7 @@ export const createPlayerSessions: API.OperationMethod<
     TerminalRoutingStrategyException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePlayerSessions",
@@ -4720,6 +4737,7 @@ export const createScript: API.OperationMethod<
     TaggingFailedException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateScript",
@@ -4795,6 +4813,7 @@ export const createVpcPeeringAuthorization: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVpcPeeringAuthorization",
@@ -4865,6 +4884,7 @@ export const createVpcPeeringConnection: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVpcPeeringConnection",
@@ -4905,6 +4925,7 @@ export const deleteAlias: API.OperationMethod<
     TaggingFailedException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAlias",
@@ -4950,6 +4971,7 @@ export const deleteBuild: API.OperationMethod<
     TaggingFailedException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBuild",
@@ -4996,6 +5018,7 @@ export const deleteContainerFleet: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteContainerFleet",
@@ -5060,6 +5083,7 @@ export const deleteContainerGroupDefinition: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteContainerGroupDefinition",
@@ -5111,6 +5135,7 @@ export const deleteFleet: API.OperationMethod<
     TaggingFailedException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFleet",
@@ -5158,6 +5183,7 @@ export const deleteFleetLocations: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFleetLocations",
@@ -5217,6 +5243,7 @@ export const deleteGameServerGroup: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteGameServerGroup",
@@ -5252,6 +5279,7 @@ export const deleteGameSessionQueue: API.OperationMethod<
     TaggingFailedException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteGameSessionQueue",
@@ -5289,6 +5317,7 @@ export const deleteLocation: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLocation",
@@ -5325,6 +5354,7 @@ export const deleteMatchmakingConfiguration: API.OperationMethod<
     TaggingFailedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMatchmakingConfiguration",
@@ -5366,6 +5396,7 @@ export const deleteMatchmakingRuleSet: API.OperationMethod<
     TaggingFailedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMatchmakingRuleSet",
@@ -5405,6 +5436,7 @@ export const deleteScalingPolicy: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteScalingPolicy",
@@ -5454,6 +5486,7 @@ export const deleteScript: API.OperationMethod<
     TaggingFailedException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteScript",
@@ -5491,6 +5524,7 @@ export const deleteVpcPeeringAuthorization: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVpcPeeringAuthorization",
@@ -5532,6 +5566,7 @@ export const deleteVpcPeeringConnection: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVpcPeeringConnection",
@@ -5572,6 +5607,7 @@ export const deregisterCompute: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterCompute",
@@ -5615,6 +5651,7 @@ export const deregisterGameServer: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterGameServer",
@@ -5655,6 +5692,7 @@ export const describeAlias: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAlias",
@@ -5695,6 +5733,7 @@ export const describeBuild: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeBuild",
@@ -5757,6 +5796,7 @@ export const describeCompute: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCompute",
@@ -5806,6 +5846,7 @@ export const describeContainerFleet: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeContainerFleet",
@@ -5858,6 +5899,7 @@ export const describeContainerGroupDefinition: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeContainerGroupDefinition",
@@ -5926,6 +5968,7 @@ export const describeContainerGroupPortMappings: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeContainerGroupPortMappings",
@@ -6007,6 +6050,7 @@ export const describeEC2InstanceLimits: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeEC2InstanceLimits",
@@ -6062,6 +6106,7 @@ export const describeFleetAttributes: API.PaginatedOperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFleetAttributes",
@@ -6134,6 +6179,7 @@ export const describeFleetCapacity: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFleetCapacity",
@@ -6186,6 +6232,7 @@ export const describeFleetDeployment: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFleetDeployment",
@@ -6234,6 +6281,7 @@ export const describeFleetEvents: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFleetEvents",
@@ -6297,6 +6345,7 @@ export const describeFleetLocationAttributes: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFleetLocationAttributes",
@@ -6353,6 +6402,7 @@ export const describeFleetLocationCapacity: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFleetLocationCapacity",
@@ -6405,6 +6455,7 @@ export const describeFleetLocationUtilization: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFleetLocationUtilization",
@@ -6460,6 +6511,7 @@ export const describeFleetPortSettings: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFleetPortSettings",
@@ -6522,6 +6574,7 @@ export const describeFleetUtilization: API.PaginatedOperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFleetUtilization",
@@ -6570,6 +6623,7 @@ export const describeGameServer: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGameServer",
@@ -6614,6 +6668,7 @@ export const describeGameServerGroup: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGameServerGroup",
@@ -6666,6 +6721,7 @@ export const describeGameServerInstances: API.PaginatedOperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGameServerInstances",
@@ -6738,6 +6794,7 @@ export const describeGameSessionDetails: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGameSessionDetails",
@@ -6787,6 +6844,7 @@ export const describeGameSessionPlacement: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGameSessionPlacement",
@@ -6827,6 +6885,7 @@ export const describeGameSessionQueues: API.PaginatedOperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGameSessionQueues",
@@ -6906,6 +6965,7 @@ export const describeGameSessions: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGameSessions",
@@ -6980,6 +7040,7 @@ export const describeInstances: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeInstances",
@@ -7030,6 +7091,7 @@ export const describeMatchmaking: API.OperationMethod<
   input: __S(2448, __c153, 0) as any as S.Schema<DescribeMatchmakingInput>,
   output: __S(2450, __c153, 2) as any as S.Schema<DescribeMatchmakingOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnsupportedRegionException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeMatchmaking",
@@ -7069,6 +7131,7 @@ export const describeMatchmakingConfigurations: API.PaginatedOperationMethod<
   input: __S(2480, __c155, 0) as any as S.Schema<DescribeMatchmakingConfigurationsInput>,
   output: __S(2482, __c155, 2) as any as S.Schema<DescribeMatchmakingConfigurationsOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnsupportedRegionException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeMatchmakingConfigurations",
@@ -7116,6 +7179,7 @@ export const describeMatchmakingRuleSets: API.PaginatedOperationMethod<
     NotFoundException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeMatchmakingRuleSets",
@@ -7178,6 +7242,7 @@ export const describePlayerSessions: API.PaginatedOperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribePlayerSessions",
@@ -7234,6 +7299,7 @@ export const describeRuntimeConfiguration: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeRuntimeConfiguration",
@@ -7277,6 +7343,7 @@ export const describeScalingPolicies: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeScalingPolicies",
@@ -7326,6 +7393,7 @@ export const describeScript: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeScript",
@@ -7358,6 +7426,7 @@ export const describeVpcPeeringAuthorizations: API.OperationMethod<
   input: __S(2592, __c162, 0) as any as S.Schema<DescribeVpcPeeringAuthorizationsInput>,
   output: __S(2594, __c162, 2) as any as S.Schema<DescribeVpcPeeringAuthorizationsOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnauthorizedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeVpcPeeringAuthorizations",
@@ -7401,6 +7470,7 @@ export const describeVpcPeeringConnections: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeVpcPeeringConnections",
@@ -7458,6 +7528,7 @@ export const getComputeAccess: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetComputeAccess",
@@ -7519,6 +7590,7 @@ export const getComputeAuthToken: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetComputeAuthToken",
@@ -7559,6 +7631,7 @@ export const getGameSessionLogUrl: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetGameSessionLogUrl",
@@ -7620,6 +7693,7 @@ export const getInstanceAccess: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetInstanceAccess",
@@ -7668,6 +7742,7 @@ export const getPlayerConnectionDetails: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPlayerConnectionDetails",
@@ -7703,6 +7778,7 @@ export const listAliases: API.PaginatedOperationMethod<
   input: __S(2704, __c169, 0) as any as S.Schema<ListAliasesInput>,
   output: __S(2706, __c169, 2) as any as S.Schema<ListAliasesOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnauthorizedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAliases",
@@ -7747,6 +7823,7 @@ export const listBuilds: API.PaginatedOperationMethod<
   input: __S(2720, __c170, 0) as any as S.Schema<ListBuildsInput>,
   output: __S(2722, __c170, 2) as any as S.Schema<ListBuildsOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnauthorizedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBuilds",
@@ -7809,6 +7886,7 @@ export const listCompute: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCompute",
@@ -7869,6 +7947,7 @@ export const listContainerFleets: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListContainerFleets",
@@ -7926,6 +8005,7 @@ export const listContainerGroupDefinitions: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListContainerGroupDefinitions",
@@ -7986,6 +8066,7 @@ export const listContainerGroupDefinitionVersions: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListContainerGroupDefinitionVersions",
@@ -8042,6 +8123,7 @@ export const listFleetDeployments: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFleetDeployments",
@@ -8103,6 +8185,7 @@ export const listFleets: API.PaginatedOperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFleets",
@@ -8136,6 +8219,7 @@ export const listGameServerGroups: API.PaginatedOperationMethod<
   input: __S(2848, __c178, 0) as any as S.Schema<ListGameServerGroupsInput>,
   output: __S(2850, __c178, 2) as any as S.Schema<ListGameServerGroupsOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnauthorizedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGameServerGroups",
@@ -8177,6 +8261,7 @@ export const listGameServers: API.PaginatedOperationMethod<
   input: __S(2864, __c179, 0) as any as S.Schema<ListGameServersInput>,
   output: __S(2866, __c179, 2) as any as S.Schema<ListGameServersOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnauthorizedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGameServers",
@@ -8217,6 +8302,7 @@ export const listLocations: API.PaginatedOperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<ListLocationsInput>,
   output: __S(2, __c0, 2) as any as S.Schema<ListLocationsOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnauthorizedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLocations",
@@ -8259,6 +8345,7 @@ export const listScripts: API.PaginatedOperationMethod<
   input: __S(16, __c1, 0) as any as S.Schema<ListScriptsInput>,
   output: __S(18, __c1, 2) as any as S.Schema<ListScriptsOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnauthorizedException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListScripts",
@@ -8314,6 +8401,7 @@ export const listTagsForResource: API.OperationMethod<
     TaggingFailedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -8415,6 +8503,7 @@ export const putScalingPolicy: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutScalingPolicy",
@@ -8480,6 +8569,7 @@ export const registerCompute: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterCompute",
@@ -8533,6 +8623,7 @@ export const registerGameServer: API.OperationMethod<
     LimitExceededException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterGameServer",
@@ -8577,6 +8668,7 @@ export const requestUploadCredentials: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RequestUploadCredentials",
@@ -8620,6 +8712,7 @@ export const resolveAlias: API.OperationMethod<
     TerminalRoutingStrategyException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ResolveAlias",
@@ -8667,6 +8760,7 @@ export const resumeGameServerGroup: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ResumeGameServerGroup",
@@ -8772,6 +8866,7 @@ export const searchGameSessions: API.PaginatedOperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchGameSessions",
@@ -8831,6 +8926,7 @@ export const startFleetActions: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartFleetActions",
@@ -8940,6 +9036,7 @@ export const startGameSessionPlacement: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartGameSessionPlacement",
@@ -9007,6 +9104,7 @@ export const startMatchBackfill: API.OperationMethod<
     NotFoundException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartMatchBackfill",
@@ -9064,6 +9162,7 @@ export const startMatchmaking: API.OperationMethod<
     NotFoundException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartMatchmaking",
@@ -9122,6 +9221,7 @@ export const stopFleetActions: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopFleetActions",
@@ -9164,6 +9264,7 @@ export const stopGameSessionPlacement: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopGameSessionPlacement",
@@ -9211,6 +9312,7 @@ export const stopMatchmaking: API.OperationMethod<
     NotFoundException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopMatchmaking",
@@ -9264,6 +9366,7 @@ export const suspendGameServerGroup: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SuspendGameServerGroup",
@@ -9316,6 +9419,7 @@ export const tagResource: API.OperationMethod<
     TaggingFailedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -9394,6 +9498,7 @@ export const terminateGameSession: API.OperationMethod<
     NotReadyException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TerminateGameSession",
@@ -9445,6 +9550,7 @@ export const untagResource: API.OperationMethod<
     TaggingFailedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -9485,6 +9591,7 @@ export const updateAlias: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAlias",
@@ -9526,6 +9633,7 @@ export const updateBuild: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateBuild",
@@ -9611,6 +9719,7 @@ export const updateContainerFleet: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateContainerFleet",
@@ -9688,6 +9797,7 @@ export const updateContainerGroupDefinition: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateContainerGroupDefinition",
@@ -9742,6 +9852,7 @@ export const updateFleetAttributes: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFleetAttributes",
@@ -9830,6 +9941,7 @@ export const updateFleetCapacity: API.OperationMethod<
     UnauthorizedException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFleetCapacity",
@@ -9885,6 +9997,7 @@ export const updateFleetPortSettings: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFleetPortSettings",
@@ -9945,6 +10058,7 @@ export const updateGameServer: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateGameServer",
@@ -9996,6 +10110,7 @@ export const updateGameServerGroup: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateGameServerGroup",
@@ -10041,6 +10156,7 @@ export const updateGameSession: API.OperationMethod<
     NotReadyException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateGameSession",
@@ -10080,6 +10196,7 @@ export const updateGameSessionQueue: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateGameSessionQueue",
@@ -10119,6 +10236,7 @@ export const updateMatchmakingConfiguration: API.OperationMethod<
     NotFoundException,
     UnsupportedRegionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateMatchmakingConfiguration",
@@ -10174,6 +10292,7 @@ export const updateRuntimeConfiguration: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRuntimeConfiguration",
@@ -10226,6 +10345,7 @@ export const updateScript: API.OperationMethod<
     NotFoundException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateScript",
@@ -10259,6 +10379,7 @@ export const validateMatchmakingRuleSet: API.OperationMethod<
   input: __S(592, __c37, 0) as any as S.Schema<ValidateMatchmakingRuleSetInput>,
   output: __S(593, __c37, 1) as any as S.Schema<ValidateMatchmakingRuleSetOutput>,
   errors: [InternalServiceException, InvalidRequestException, UnsupportedRegionException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ValidateMatchmakingRuleSet",

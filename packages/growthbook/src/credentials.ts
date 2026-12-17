@@ -1,12 +1,13 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * GrowthBook credentials -- hand-written.
  *
  * The `Credentials` service holds an *effect* that resolves the current
- * credentials on every request (the protocol layer resolves it per request
+ * credentials on every request (the protocol resolves it per request
  * on the calling fiber). GrowthBook authenticates REST calls with a secret
  * key or personal access token as `Authorization: Bearer <apiKey>`.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -20,7 +21,7 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "GrowthBookCredentials",
   ) {}
 
@@ -37,21 +38,29 @@ export const fromApiKey = (config: {
     }),
   );
 
-/** Reads GROWTHBOOK_API_KEY (required) and GROWTHBOOK_API_BASE_URL (optional). */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
+/**
+ * Reads GROWTHBOOK_API_KEY (required) and GROWTHBOOK_API_BASE_URL (optional).
+ *
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
+ */
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey = process.env.GROWTHBOOK_API_KEY;
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ Effect.gen(function* () {
+      const apiKey = process.env.GROWTHBOOK_API_KEY;
 
-    if (!apiKey) {
-      return yield* new ConfigError({
-        message: "GROWTHBOOK_API_KEY environment variable is required",
-      });
-    }
+      if (!apiKey) {
+        return yield* new ConfigError({
+          message: "GROWTHBOOK_API_KEY environment variable is required",
+        });
+      }
 
-    return {
-      apiKey: Redacted.make(apiKey),
-      apiBaseUrl: process.env.GROWTHBOOK_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-    };
-  }),
+      return {
+        apiKey: Redacted.make(apiKey),
+        apiBaseUrl: process.env.GROWTHBOOK_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+      };
+    }),
+    (config) => Effect.succeed(config),
+  ),
 );

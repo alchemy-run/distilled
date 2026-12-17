@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
-import { dnsSuffix } from "@distilled.cloud/s3/rules-engine/aws-functions";
+import { isHostLabel } from "@distilled.cloud/core/protocol-http";
+import { additionalProperties } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
@@ -19,6 +20,7 @@ import {
   AwsCredentialProviderError,
   ConflictingSSORegion,
   ConflictingSSOStartUrl,
+  Credentials,
   ExpiredSSOToken,
   fromAwsCredentialIdentity,
   InvalidSSOProfile,
@@ -28,8 +30,10 @@ import {
   SsoPortalError,
   SsoRegion,
   SsoStartUrl,
+  isBlankSecret,
   type ResolvedCredentials,
 } from "./credentials-service.ts";
+import { Endpoint } from "./endpoint.ts";
 import { parseSSOSessionData } from "./util/parse-ini.ts";
 import {
   getConfigFilepath,
@@ -109,6 +113,23 @@ export const makeAuthService = () =>
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const client = yield* HttpClient.HttpClient;
+
+    /**
+     * Write an SSO cache file that only its owner can read: the file is 600,
+     * like the AWS CLI's own cache files, and a missing folder is made 700.
+     * `mode` applies only when the write creates the file, so an existing
+     * file is tightened first.
+     */
+    const writePrivateFile = (file: string, data: string) =>
+      fs.chmod(file, 0o600).pipe(
+        Effect.catchReason("PlatformError", "NotFound", () => Effect.void),
+        Effect.andThen(fs.writeFileString(file, data, { mode: 0o600 })),
+        Effect.catchReason("PlatformError", "NotFound", () =>
+          fs
+            .makeDirectory(path.dirname(file), { recursive: true, mode: 0o700 })
+            .pipe(Effect.andThen(fs.writeFileString(file, data, { mode: 0o600 }))),
+        ),
+      );
 
     const loadProfile = Effect.fn(function* (profileName: string) {
       // One read of both files: profiles come from the merged map, and
@@ -191,6 +212,14 @@ export const makeAuthService = () =>
               )}\nReference: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html`,
           });
         }
+        // The SSO OIDC and portal hosts are built from it.
+        if (!isHostLabel(profile.sso_region)) {
+          return yield* new InvalidSSOProfile({
+            profile: profileName,
+            missingFields: [],
+            message: `Profile ${profileName} sets sso_region = ${JSON.stringify(String(profile.sso_region))}, which is not a region: it must be one DNS label, such as "us-east-1".`,
+          });
+        }
         // Every field in `ssoFields` was just checked to be present.
         return profile as SsoProfileConfig;
       }
@@ -226,7 +255,7 @@ export const makeAuthService = () =>
       const message = `The SSO session token associated with profile=${profileName} was not found or is invalid. ${REFRESH_MESSAGE}`;
       const giveUp = (cause?: unknown) =>
         stillValid
-          ? Effect.succeed(ssoToken.accessToken)
+          ? Effect.succeed(Redacted.make(ssoToken.accessToken))
           : Console.log(message).pipe(
               Effect.andThen(
                 Effect.fail(new ExpiredSSOToken({ message, profile: profileName, cause })),
@@ -243,73 +272,72 @@ export const makeAuthService = () =>
         );
       }
 
-      const refreshed = yield* client
-        .post(`https://oidc.${ssoRegion}.${dnsSuffix(ssoRegion)}/token`, {
-          headers: { "User-Agent": "alchemy.run" },
-          body: HttpBody.jsonUnsafe({
+      const refreshed = yield* loadModule(() => import("./sso-operations.ts")).pipe(
+        Effect.flatMap(({ createToken }) =>
+          createToken({
             clientId,
-            clientSecret,
+            clientSecret: Redacted.make(clientSecret),
             grantType: "refresh_token",
-            refreshToken,
-          }),
-        })
-        .pipe(
-          Effect.flatMap((response) =>
-            Effect.map(
-              response.json,
-              (json) =>
-                ({
-                  status: response.status,
-                  // A body that is not a JSON object carries no token.
-                  body: typeof json === "object" && json !== null ? json : {},
-                }) as {
-                  status: number;
-                  body: {
-                    accessToken?: string;
-                    expiresIn?: number;
-                    refreshToken?: string;
-                    error?: string;
-                    error_description?: string;
-                  };
-                },
-            ),
-          ),
-          Effect.flatMap(({ status, body }) => {
-            if (status < 200 || status >= 300 || typeof body.accessToken !== "string") {
-              return Effect.fail(
-                new Error(
-                  `SSO OIDC CreateToken failed (status=${status}${body.error ? `, ${body.error}` : ""}${body.error_description ? `: ${body.error_description}` : ""}).`,
+            refreshToken: Redacted.make(refreshToken),
+            region: ssoRegion,
+          }).pipe(
+            Effect.provide(additionalProperties),
+            Effect.provideService(Endpoint, Effect.succeed(undefined)),
+            Effect.provideService(
+              Credentials,
+              Effect.succeed(
+                fromAwsCredentialIdentity(
+                  { accessKeyId: "", secretAccessKey: Redacted.make("") },
+                  ssoRegion,
                 ),
-              );
-            }
-            // The OIDC default lifetime is one hour.
-            const expiresAt = new Date(Date.now() + (body.expiresIn ?? 3600) * 1000);
-            return Number.isNaN(expiresAt.getTime())
+              ),
+            ),
+            Effect.provideService(HttpClient.HttpClient, client),
+          ),
+        ),
+        Effect.flatMap((token) => {
+          const accessToken = token.accessToken;
+          // The OIDC default lifetime is one hour.
+          const expiresAt = new Date(Date.now() + (token.expiresIn ?? 3600) * 1000);
+          return accessToken === undefined
+            ? Effect.fail(new Error("SSO OIDC CreateToken returned no accessToken."))
+            : Number.isNaN(expiresAt.getTime())
               ? Effect.fail(
                   new Error(
-                    `SSO OIDC CreateToken returned an invalid expiresIn (${String(body.expiresIn)}).`,
+                    `SSO OIDC CreateToken returned an invalid expiresIn (${String(token.expiresIn)}).`,
                   ),
                 )
-              : Effect.succeed({ ...body, accessToken: body.accessToken, expiresAt });
-          }),
-          Effect.result,
-        );
+              : Effect.succeed({
+                  accessToken,
+                  expiresAt,
+                  refreshToken: token.refreshToken,
+                });
+        }),
+        Effect.result,
+      );
       if (refreshed._tag === "Failure") {
         return yield* giveUp(refreshed.failure);
       }
 
       const { accessToken, expiresAt, refreshToken: newRefreshToken } = refreshed.success;
+      // The cache file holds the plain tokens, as the AWS CLI writes them.
       const updated: SSOToken = {
         ...ssoToken,
-        accessToken,
+        accessToken: Redacted.value(accessToken),
         expiresAt: expiresAt.toISOString(),
-        refreshToken: newRefreshToken ?? refreshToken,
+        refreshToken: newRefreshToken ? Redacted.value(newRefreshToken) : refreshToken,
       };
       // Other processes (the AWS CLI, other SDKs) read the same file. A
-      // failed write still leaves this process with a valid token.
-      yield* fs
-        .writeFileString(ssoTokenFilepath, JSON.stringify(updated, null, 2))
-        .pipe(Effect.ignore);
+      // failed write still leaves this process with a valid token. So does a
+      // token JSON cannot write: the cache file is not checked member by
+      // member, and it can hold a value nested too deep.
+      yield* Effect.try({
+        try: () => JSON.stringify(updated, null, 2),
+        catch: (cause) => cause,
+      }).pipe(
+        Effect.flatMap((text) => writePrivateFile(ssoTokenFilepath, text)),
+        Effect.ignore,
+      );
       return accessToken;
     });
 
@@ -446,65 +474,89 @@ export const makeAuthService = () =>
               ssoToken,
               ssoTokenFilepath,
             })
-          : ssoToken.accessToken;
+          : Redacted.make(ssoToken.accessToken);
 
-        const response = yield* client.get(
-          `https://portal.sso.${profile.sso_region}.${dnsSuffix(profile.sso_region!)}/federation/credentials?account_id=${profile.sso_account_id}&role_name=${profile.sso_role_name}`,
-          {
-            headers: {
-              "User-Agent": "alchemy.run",
-              "Content-Type": "application/json",
-              "x-amz-sso_bearer_token": accessToken,
-            },
-          },
-        );
-
-        const json = yield* response.json;
-        // A body that is not a JSON object carries no credentials.
-        const body = (typeof json === "object" && json !== null ? json : {}) as {
-          roleCredentials?: {
-            accessKeyId: string;
-            secretAccessKey: string;
-            sessionToken: string;
-            expiration: number;
-          };
-          message?: string;
-          __type?: string;
-        };
-
-        // On non-200 responses (e.g. ForbiddenException when an IAM Identity
-        // Center role assignment is in a stale state) the portal returns a
-        // body without `roleCredentials`. Surface the real error instead of
-        // letting `.accessKeyId` throw `undefined is not an object`.
-        if (!body.roleCredentials) {
-          return yield* new SsoPortalError({
-            message: `AWS SSO portal did not return roleCredentials for profile=${profileName} (account=${profile.sso_account_id} role=${profile.sso_role_name}, status=${response.status}${body.message ? `, ${body.message}` : ""}${body.__type ? `, ${body.__type}` : ""}). ${REFRESH_MESSAGE}`,
+        let status: number | undefined;
+        const failed = (detail?: string) =>
+          new SsoPortalError({
+            message: `AWS SSO portal did not return roleCredentials for profile=${profileName} (account=${sso_account_id} role=${sso_role_name}${status ? `, status=${status}` : ""}${detail ? `, ${detail}` : ""}). ${REFRESH_MESSAGE}`,
             profile: profileName,
-            account_id: profile.sso_account_id,
-            role_name: profile.sso_role_name,
-            status: response.status,
+            account_id: sso_account_id,
+            role_name: sso_role_name,
+            status,
           });
-        }
-        const credentials = body.roleCredentials;
 
-        yield* fs.writeFileString(
-          cachedCredsFilePath,
-          JSON.stringify({
-            accessKeyId: credentials.accessKeyId,
-            secretAccessKey: credentials.secretAccessKey,
-            sessionToken: credentials.sessionToken,
-            expiry: credentials.expiration,
-            sso_account_id,
-            sso_role_name,
-          } satisfies CachedSsoRoleCredentials),
+        const { roleCredentials } = yield* loadModule(() => import("./services/sso.ts")).pipe(
+          Effect.flatMap((SSO) =>
+            SSO.getRoleCredentials({
+              roleName: sso_role_name,
+              accountId: sso_account_id,
+              accessToken,
+              region: profile.sso_region,
+            }).pipe(
+              Effect.provide(additionalProperties),
+              Effect.provideService(Endpoint, Effect.succeed(undefined)),
+              Effect.provideService(
+                Credentials,
+                Effect.succeed(
+                  fromAwsCredentialIdentity(
+                    { accessKeyId: "", secretAccessKey: Redacted.make("") },
+                    profile.sso_region!,
+                  ),
+                ),
+              ),
+              Effect.provideService(
+                HttpClient.HttpClient,
+                HttpClient.tap(client, (response) =>
+                  Effect.sync(() => {
+                    status = response.status;
+                  }),
+                ),
+              ),
+            ),
+          ),
+          Effect.mapError((cause) =>
+            failed(
+              `${"code" in cause ? cause.code : cause._tag}${cause.message ? `: ${cause.message}` : ""}`,
+            ),
+          ),
         );
+        const accessKeyId = roleCredentials?.accessKeyId;
+        const secretAccessKey = roleCredentials?.secretAccessKey;
+        const sessionToken = roleCredentials?.sessionToken;
+        const expiration = roleCredentials?.expiration;
+        if (
+          !accessKeyId ||
+          !secretAccessKey ||
+          isBlankSecret(secretAccessKey) ||
+          !sessionToken ||
+          isBlankSecret(sessionToken) ||
+          !expiration
+        ) {
+          return yield* failed();
+        }
+
+        const cached = yield* Effect.try({
+          try: () =>
+            // The cache file holds the plain keys, as the AWS CLI writes them.
+            JSON.stringify({
+              accessKeyId,
+              secretAccessKey: Redacted.value(secretAccessKey),
+              sessionToken: Redacted.value(sessionToken),
+              expiry: expiration,
+              sso_account_id,
+              sso_role_name,
+            } satisfies CachedSsoRoleCredentials),
+          catch: () => failed(),
+        });
+        yield* writePrivateFile(cachedCredsFilePath, cached);
 
         return {
-          accessKeyId: Redacted.make(credentials.accessKeyId),
-          secretAccessKey: Redacted.make(credentials.secretAccessKey),
-          sessionToken: Redacted.make(credentials.sessionToken),
+          accessKeyId: Redacted.make(accessKeyId),
+          secretAccessKey,
+          sessionToken,
           region,
-          expiration: credentials.expiration,
+          expiration,
         } satisfies ResolvedCredentials;
       }
 

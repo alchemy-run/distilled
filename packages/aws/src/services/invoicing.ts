@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -178,7 +179,7 @@ export class ValidationException
         }),
       ),
       fieldList: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(321, __c20, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(337, __c21, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
         }),
       ),
@@ -206,14 +207,14 @@ export interface ReceiverAddress {
   CompanyName?: string | undefined;
   PostalCode?: string | undefined;
 }
-export type SensitiveBasicStringWithoutSpace = string | redacted.Redacted<string>;
+export type SensitiveBasicStringWithoutSpace = redacted.Redacted<string>;
 export interface InvoiceProfile {
   AccountId?: string | undefined;
   ReceiverName?: string | undefined;
   ReceiverAddress?: ReceiverAddress | undefined;
-  ReceiverEmail?: string | redacted.Redacted<string> | undefined;
+  ReceiverEmail?: redacted.Redacted<string> | undefined;
   Issuer?: string | undefined;
-  TaxRegistrationNumber?: string | redacted.Redacted<string> | undefined;
+  TaxRegistrationNumber?: redacted.Redacted<string> | undefined;
 }
 export type ProfileList = InvoiceProfile[];
 export interface BatchGetInvoiceProfileResponse {
@@ -247,8 +248,14 @@ export type InvoiceUnitArnString = string;
 export interface CreateInvoiceUnitResponse {
   InvoiceUnitArn?: string | undefined;
 }
-export type ProcurementPortalName = "SAP_BUSINESS_NETWORK" | "COUPA" | (string & {});
+export type ProcurementPortalName =
+  | "SAP_BUSINESS_NETWORK"
+  | "COUPA"
+  | "ZIP"
+  | "CUSTOM"
+  | (string & {});
 export type BuyerDomain = "NetworkID" | (string & {});
+export type EmailString = redacted.Redacted<string>;
 export type SupplierDomain = "NetworkID" | (string & {});
 export type InvoiceUnitArns = string[];
 export type SellerOfRecords = string[];
@@ -263,6 +270,7 @@ export interface TestEnvPreferenceInput {
   SupplierIdentifier: string;
   ProcurementPortalSharedSecret?: string | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
+  EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
 }
 export type EinvoiceDeliveryDocumentType =
   | "AWS_CLOUD_INVOICE"
@@ -274,7 +282,7 @@ export type EinvoiceDeliveryDocumentType =
 export type EinvoiceDeliveryDocumentTypes = EinvoiceDeliveryDocumentType[];
 export type EinvoiceDeliveryAttachmentType = "INVOICE_PDF" | "RFP_PDF" | (string & {});
 export type EinvoiceDeliveryAttachmentTypes = EinvoiceDeliveryAttachmentType[];
-export type Protocol = "CXML" | (string & {});
+export type Protocol = "CXML" | "UBL" | (string & {});
 export type PurchaseOrderDataSourceType =
   | "ASSOCIATED_PURCHASE_ORDER_REQUIRED"
   | "PURCHASE_ORDER_NOT_REQUIRED"
@@ -299,20 +307,20 @@ export interface EinvoiceDeliveryPreference {
 export interface MarketplacePunchOutPreference {
   ApprovalRequestRedirectUrl?: string | undefined;
 }
-export type EmailString = string;
 export interface Contact {
   Name?: string | undefined;
-  Email?: string | undefined;
+  Email?: redacted.Redacted<string> | undefined;
 }
 export type Contacts = Contact[];
 export interface CreateProcurementPortalPreferenceRequest {
   ProcurementPortalName: ProcurementPortalName;
   BuyerDomain: BuyerDomain;
   BuyerIdentifier: string;
+  EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
-  ProcurementPortalSharedSecret?: string | redacted.Redacted<string> | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   TestEnvPreference?: TestEnvPreferenceInput | undefined;
   EinvoiceDeliveryEnabled: boolean;
@@ -320,7 +328,7 @@ export interface CreateProcurementPortalPreferenceRequest {
   PurchaseOrderRetrievalEnabled: boolean;
   MarketplacePunchOutEnabled?: boolean | undefined;
   MarketplacePunchOutPreference?: MarketplacePunchOutPreference | undefined;
-  Contacts: Contact[];
+  Contacts?: Contact[] | undefined;
   ResourceTags?: ResourceTag[] | undefined;
   ClientToken?: string | undefined;
 }
@@ -341,6 +349,18 @@ export interface DeleteProcurementPortalPreferenceRequest {
 }
 export interface DeleteProcurementPortalPreferenceResponse {
   ProcurementPortalPreferenceArn: string;
+}
+export type EinvoiceIdString = string;
+export type DocumentFormat = "UBL_2_1" | "CXML_1_2" | (string & {});
+export interface GetEinvoiceDocumentRequest {
+  EinvoiceId: string;
+  DocumentFormat: DocumentFormat;
+}
+export type DocumentContent = redacted.Redacted<string>;
+export interface GetEinvoiceDocumentResponse {
+  EinvoiceId: string;
+  DocumentFormat: DocumentFormat;
+  Document: redacted.Redacted<string>;
 }
 export type StringWithoutNewLine = string;
 export interface GetInvoicePDFRequest {
@@ -394,6 +414,7 @@ export interface TestEnvPreference {
   ProcurementPortalSharedSecret?: string | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   PurchaseOrderRetrievalEndpoint?: string | undefined;
+  EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
 }
 export type ProcurementPortalPreferenceStatus =
   | "PENDING_VERIFICATION"
@@ -410,6 +431,7 @@ export interface ProcurementPortalPreference {
   ProcurementPortalName: ProcurementPortalName;
   BuyerDomain: BuyerDomain;
   BuyerIdentifier: string;
+  EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
@@ -472,7 +494,13 @@ export interface Entity {
 }
 export type InvoiceFrequency = "ONE_TIME" | "RECURRING" | (string & {});
 export type BillType = "ANNIVERSARY" | "PURCHASE" | "REFUND" | (string & {});
-export type InvoiceType = "INVOICE" | "CREDIT_MEMO" | "PAYMENT_RECEIPT" | (string & {});
+export type InvoiceType =
+  | "INVOICE"
+  | "CREDIT_MEMO"
+  | "PAYMENT_RECEIPT"
+  | "SETTLEMENT_STATEMENT"
+  | "SETTLEMENT_STATEMENT_CREDIT"
+  | (string & {});
 export type EinvoiceDeliveryStatus = "DELIVERED" | "NOT_DELIVERED" | (string & {});
 export type TaxAuthorityStatus = "ISSUED" | "CANCELLED" | (string & {});
 export type CurrencyCode = string;
@@ -661,7 +689,7 @@ export interface ListTagsForResourceResponse {
 export interface PutProcurementPortalPreferenceRequest {
   ProcurementPortalPreferenceArn: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
-  ProcurementPortalSharedSecret?: string | redacted.Redacted<string> | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   TestEnvPreference?: TestEnvPreferenceInput | undefined;
   EinvoiceDeliveryEnabled: boolean;
@@ -669,7 +697,7 @@ export interface PutProcurementPortalPreferenceRequest {
   PurchaseOrderRetrievalEnabled: boolean;
   MarketplacePunchOutEnabled?: boolean | undefined;
   MarketplacePunchOutPreference?: MarketplacePunchOutPreference | undefined;
-  Contacts: Contact[];
+  Contacts?: Contact[] | undefined;
   ClientToken?: string | undefined;
 }
 export interface PutProcurementPortalPreferenceResponse {
@@ -759,8 +787,8 @@ export const batchGetInvoiceProfile: API.OperationMethod<
   BatchGetInvoiceProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<BatchGetInvoiceProfileRequest>,
-  output: __S(340, __c21, 4) as any as S.Schema<BatchGetInvoiceProfileResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<BatchGetInvoiceProfileRequest>,
+  output: __S(356, __c22, 4) as any as S.Schema<BatchGetInvoiceProfileResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -768,6 +796,7 @@ export const batchGetInvoiceProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetInvoiceProfile",
@@ -790,14 +819,15 @@ export const createInvoiceUnit: API.OperationMethod<
   CreateInvoiceUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<CreateInvoiceUnitRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<CreateInvoiceUnitResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<CreateInvoiceUnitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<CreateInvoiceUnitResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateInvoiceUnit",
@@ -817,6 +847,8 @@ export type CreateProcurementPortalPreferenceError =
  * * **This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).** *
  *
  * Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.
+ *
+ * A `CUSTOM` preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an `Einvoice Issued` event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A `CUSTOM` preference supports e-invoice delivery only. Some required members don't apply to `CUSTOM` and take placeholder values, as described for each member. A `CUSTOM` preference doesn't support Marketplace PunchOut. If you set `MarketplacePunchOutEnabled` to `true` or specify `MarketplacePunchOutPreference`, the request fails with a `ValidationException`.
  */
 export const createProcurementPortalPreference: API.OperationMethod<
   CreateProcurementPortalPreferenceRequest & RegionInput,
@@ -824,8 +856,8 @@ export const createProcurementPortalPreference: API.OperationMethod<
   CreateProcurementPortalPreferenceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateProcurementPortalPreferenceRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<CreateProcurementPortalPreferenceResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<CreateProcurementPortalPreferenceRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<CreateProcurementPortalPreferenceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -834,6 +866,7 @@ export const createProcurementPortalPreference: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateProcurementPortalPreference",
@@ -858,7 +891,7 @@ export const deleteInvoiceUnit: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteInvoiceUnitRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<DeleteInvoiceUnitResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<DeleteInvoiceUnitResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -866,6 +899,7 @@ export const deleteInvoiceUnit: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteInvoiceUnit",
@@ -894,7 +928,7 @@ export const deleteProcurementPortalPreference: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<DeleteProcurementPortalPreferenceRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<DeleteProcurementPortalPreferenceResponse>,
+  output: __S(464, __c29, 0) as any as S.Schema<DeleteProcurementPortalPreferenceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -904,11 +938,49 @@ export const deleteProcurementPortalPreference: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteProcurementPortalPreference",
   telemetry: TELEMETRY,
   span: "DeleteProcurementPortalPreference",
+}));
+
+export type GetEinvoiceDocumentError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * * **This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).** *
+ *
+ * Returns one of your e-invoices as a document in a standard e-invoicing format. You can import the document into procurement or accounts payable systems that accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These systems can then process your Amazon Web Services invoices without manual data entry.
+ *
+ * You can get only the e-invoices that belong to the Amazon Web Services account that makes the request. If the e-invoice doesn't exist or belongs to another account, you receive a `ResourceNotFoundException`. E-invoices for billing periods that start before January 1, 2024 (UTC) aren't supported, and you receive a `ValidationException`.
+ */
+export const getEinvoiceDocument: API.OperationMethod<
+  GetEinvoiceDocumentRequest & RegionInput,
+  GetEinvoiceDocumentResponse,
+  GetEinvoiceDocumentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c2, 0) as any as S.Schema<GetEinvoiceDocumentRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<GetEinvoiceDocumentResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetEinvoiceDocument",
+  telemetry: TELEMETRY,
+  span: "GetEinvoiceDocument",
 }));
 
 export type GetInvoicePDFError =
@@ -927,8 +999,8 @@ export const getInvoicePDF: API.OperationMethod<
   GetInvoicePDFError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetInvoicePDFRequest>,
-  output: __S(36, __c2, 4) as any as S.Schema<GetInvoicePDFResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetInvoicePDFRequest>,
+  output: __S(52, __c3, 4) as any as S.Schema<GetInvoicePDFResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -936,6 +1008,7 @@ export const getInvoicePDF: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetInvoicePDF",
@@ -959,8 +1032,8 @@ export const getInvoiceUnit: API.OperationMethod<
   GetInvoiceUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetInvoiceUnitRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetInvoiceUnitResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetInvoiceUnitRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<GetInvoiceUnitResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -968,6 +1041,7 @@ export const getInvoiceUnit: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetInvoiceUnit",
@@ -995,8 +1069,8 @@ export const getProcurementPortalPreference: API.OperationMethod<
   GetProcurementPortalPreferenceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetProcurementPortalPreferenceRequest>,
-  output: __S(83, __c5, 3) as any as S.Schema<GetProcurementPortalPreferenceResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetProcurementPortalPreferenceRequest>,
+  output: __S(99, __c6, 3) as any as S.Schema<GetProcurementPortalPreferenceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1006,6 +1080,7 @@ export const getProcurementPortalPreference: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetProcurementPortalPreference",
@@ -1030,8 +1105,8 @@ export const listInvoiceSummaries: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InvoiceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(100, __c6, 4) as any as S.Schema<ListInvoiceSummariesRequest>,
-  output: __S(110, __c6, 14) as any as S.Schema<ListInvoiceSummariesResponse>,
+  input: __S(116, __c7, 4) as any as S.Schema<ListInvoiceSummariesRequest>,
+  output: __S(126, __c7, 14) as any as S.Schema<ListInvoiceSummariesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1039,6 +1114,7 @@ export const listInvoiceSummaries: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInvoiceSummaries",
@@ -1068,14 +1144,15 @@ export const listInvoiceUnits: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InvoiceUnit
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(113, __c7, 1) as any as S.Schema<ListInvoiceUnitsRequest>,
-  output: __S(115, __c7, 3) as any as S.Schema<ListInvoiceUnitsResponse>,
+  input: __S(129, __c8, 1) as any as S.Schema<ListInvoiceUnitsRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<ListInvoiceUnitsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListInvoiceUnits",
@@ -1109,8 +1186,8 @@ export const listProcurementPortalPreferences: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ProcurementPortalPreferenceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ListProcurementPortalPreferencesRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<ListProcurementPortalPreferencesResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<ListProcurementPortalPreferencesRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<ListProcurementPortalPreferencesResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1119,6 +1196,7 @@ export const listProcurementPortalPreferences: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListProcurementPortalPreferences",
@@ -1148,14 +1226,15 @@ export const listProcurementPortals: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ProcurementPortal
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListProcurementPortalsRequest>,
-  output: __S(149, __c9, 5) as any as S.Schema<ListProcurementPortalsResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<ListProcurementPortalsRequest>,
+  output: __S(165, __c10, 5) as any as S.Schema<ListProcurementPortalsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListProcurementPortals",
@@ -1177,7 +1256,7 @@ export type ListProcurementPortalSuppliersError =
   | ValidationException
   | CommonErrors;
 /**
- * Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.
+ * Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.
  */
 export const listProcurementPortalSuppliers: API.PaginatedOperationMethod<
   ListProcurementPortalSuppliersRequest & RegionInput,
@@ -1186,8 +1265,8 @@ export const listProcurementPortalSuppliers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ProcurementPortalSupplier
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ListProcurementPortalSuppliersRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<ListProcurementPortalSuppliersResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<ListProcurementPortalSuppliersRequest>,
+  output: __S(179, __c11, 3) as any as S.Schema<ListProcurementPortalSuppliersResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1195,6 +1274,7 @@ export const listProcurementPortalSuppliers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListProcurementPortalSuppliers",
@@ -1224,8 +1304,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1233,6 +1313,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1260,8 +1341,8 @@ export const putProcurementPortalPreference: API.OperationMethod<
   PutProcurementPortalPreferenceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<PutProcurementPortalPreferenceRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<PutProcurementPortalPreferenceResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<PutProcurementPortalPreferenceRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<PutProcurementPortalPreferenceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1271,6 +1352,7 @@ export const putProcurementPortalPreference: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutProcurementPortalPreference",
@@ -1296,8 +1378,8 @@ export const sendProcurementPortalValidation: API.OperationMethod<
   SendProcurementPortalValidationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<SendProcurementPortalValidationRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<SendProcurementPortalValidationResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<SendProcurementPortalValidationRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<SendProcurementPortalValidationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1305,6 +1387,7 @@ export const sendProcurementPortalValidation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendProcurementPortalValidation",
@@ -1329,8 +1412,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1339,6 +1422,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1362,8 +1446,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1371,6 +1455,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1394,8 +1479,8 @@ export const updateInvoiceUnit: API.OperationMethod<
   UpdateInvoiceUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<UpdateInvoiceUnitRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<UpdateInvoiceUnitResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<UpdateInvoiceUnitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<UpdateInvoiceUnitResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1403,6 +1488,7 @@ export const updateInvoiceUnit: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateInvoiceUnit",
@@ -1430,8 +1516,8 @@ export const updateProcurementPortalPreferenceStatus: API.OperationMethod<
   UpdateProcurementPortalPreferenceStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<UpdateProcurementPortalPreferenceStatusRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<UpdateProcurementPortalPreferenceStatusResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<UpdateProcurementPortalPreferenceStatusRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<UpdateProcurementPortalPreferenceStatusResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1441,6 +1527,7 @@ export const updateProcurementPortalPreferenceStatus: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateProcurementPortalPreferenceStatus",
@@ -1466,8 +1553,8 @@ export const verifyProcurementPortalValidation: API.OperationMethod<
   VerifyProcurementPortalValidationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<VerifyProcurementPortalValidationRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<VerifyProcurementPortalValidationResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<VerifyProcurementPortalValidationRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<VerifyProcurementPortalValidationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1475,6 +1562,7 @@ export const verifyProcurementPortalValidation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "VerifyProcurementPortalValidation",
@@ -1509,6 +1597,20 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({ EinvoiceId: S.String, DocumentFormat: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetEinvoiceDocumentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ EinvoiceId: S.String, DocumentFormat: S.String, Document: SensitiveString }),
+      ).annotate({ identifier: "GetEinvoiceDocumentResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({ InvoiceId: S.String }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
@@ -1523,23 +1625,23 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "SupplementalDocument" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(49, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           InvoiceId: S.optional(S.String),
           DocumentUrl: S.optional(S.String),
           DocumentUrlExpirationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          SupplementalDocuments: S.optional(__S(34, __c2, 2)),
+          SupplementalDocuments: S.optional(__S(50, __c3, 2)),
         }),
       ).annotate({ identifier: "InvoicePDF" });
     case 4:
-      return S.suspend(() => S.Struct({ InvoicePDF: S.optional(__S(35, __c2, 3)) })).annotate({
+      return S.suspend(() => S.Struct({ InvoicePDF: S.optional(__S(51, __c3, 3)) })).annotate({
         identifier: "GetInvoicePDFResponse",
       });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1550,7 +1652,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetInvoiceUnitRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1560,13 +1662,13 @@ function __c4(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           TaxInheritanceDisabled: S.optional(S.Boolean),
-          Rule: S.optional(__S(400, __c25, 0)),
+          Rule: S.optional(__S(416, __c26, 0)),
           LastModified: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "GetInvoiceUnitResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1584,6 +1686,7 @@ function __c5(j: number): any {
           ProcurementPortalSharedSecret: S.optional(S.String),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
           PurchaseOrderRetrievalEndpoint: S.optional(S.String),
+          EinvoiceDeliveryEmail: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "TestEnvPreference" });
     case 2:
@@ -1594,19 +1697,20 @@ function __c5(j: number): any {
           ProcurementPortalName: S.String,
           BuyerDomain: S.String,
           BuyerIdentifier: S.String,
+          EinvoiceDeliveryEmail: S.optional(SensitiveString),
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
-          Selector: S.optional(__S(464, __c29, 0)),
+          Selector: S.optional(__S(480, __c30, 0)),
           ProcurementPortalSharedSecret: S.optional(S.String),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
           PurchaseOrderRetrievalEndpoint: S.optional(S.String),
-          TestEnvPreference: S.optional(__S(81, __c5, 1)),
+          TestEnvPreference: S.optional(__S(97, __c6, 1)),
           EinvoiceDeliveryEnabled: S.Boolean,
-          EinvoiceDeliveryPreference: S.optional(__S(498, __c31, 2)),
+          EinvoiceDeliveryPreference: S.optional(__S(514, __c32, 2)),
           PurchaseOrderRetrievalEnabled: S.Boolean,
           MarketplacePunchOutEnabled: S.optional(S.Boolean),
-          MarketplacePunchOutPreference: S.optional(__S(499, __c31, 3)),
-          Contacts: S.optional(__S(501, __c31, 5)),
+          MarketplacePunchOutPreference: S.optional(__S(515, __c32, 3)),
+          Contacts: S.optional(__S(517, __c32, 5)),
           EinvoiceDeliveryPreferenceStatus: S.optional(S.String),
           EinvoiceDeliveryPreferenceStatusReason: S.optional(S.String),
           PurchaseOrderRetrievalPreferenceStatus: S.optional(S.String),
@@ -1617,12 +1721,12 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ProcurementPortalPreference" });
     case 3:
-      return S.suspend(() => S.Struct({ ProcurementPortalPreference: __S(82, __c5, 2) })).annotate({
+      return S.suspend(() => S.Struct({ ProcurementPortalPreference: __S(98, __c6, 2) })).annotate({
         identifier: "GetProcurementPortalPreferenceResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ResourceType: S.String, Value: S.String })).annotate({
@@ -1642,8 +1746,8 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TimeInterval: S.optional(__S(97, __c6, 1)),
-          BillingPeriod: S.optional(__S(98, __c6, 2)),
+          TimeInterval: S.optional(__S(113, __c7, 1)),
+          BillingPeriod: S.optional(__S(114, __c7, 2)),
           InvoicingEntity: S.optional(S.String),
           ReceiverRole: S.optional(S.String),
         }),
@@ -1651,8 +1755,8 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Selector: __S(96, __c6, 0),
-          Filter: S.optional(__S(99, __c6, 3)),
+          Selector: __S(112, __c7, 0),
+          Filter: S.optional(__S(115, __c7, 3)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -1670,18 +1774,18 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "DiscountsBreakdownAmount" });
     case 7:
-      return S.Array(__S(102, __c6, 6));
+      return S.Array(__S(118, __c7, 6));
     case 8:
       return S.suspend(() =>
-        S.Struct({ Breakdown: S.optional(__S(103, __c6, 7)), TotalAmount: S.optional(S.String) }),
+        S.Struct({ Breakdown: S.optional(__S(119, __c7, 7)), TotalAmount: S.optional(S.String) }),
       ).annotate({ identifier: "DiscountsBreakdown" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           SubTotalAmount: S.optional(S.String),
-          Discounts: S.optional(__S(104, __c6, 8)),
-          Taxes: S.optional(__S(104, __c6, 8)),
-          Fees: S.optional(__S(104, __c6, 8)),
+          Discounts: S.optional(__S(120, __c7, 8)),
+          Taxes: S.optional(__S(120, __c7, 8)),
+          Fees: S.optional(__S(120, __c7, 8)),
         }),
       ).annotate({ identifier: "AmountBreakdown" });
     case 10:
@@ -1698,8 +1802,8 @@ function __c6(j: number): any {
           TotalAmount: S.optional(S.String),
           TotalAmountBeforeTax: S.optional(S.String),
           CurrencyCode: S.optional(S.String),
-          AmountBreakdown: S.optional(__S(105, __c6, 9)),
-          CurrencyExchangeDetails: S.optional(__S(106, __c6, 10)),
+          AmountBreakdown: S.optional(__S(121, __c7, 9)),
+          CurrencyExchangeDetails: S.optional(__S(122, __c7, 10)),
         }),
       ).annotate({ identifier: "InvoiceCurrencyAmount" });
     case 12:
@@ -1709,11 +1813,11 @@ function __c6(j: number): any {
           InvoiceId: S.optional(S.String),
           IssuedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DueDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          BillSourceAccounts: S.optional(__S(352, __c22, 0)),
+          BillSourceAccounts: S.optional(__S(368, __c23, 0)),
           BillSourceAccountsTotalCount: S.optional(S.Number),
           ReceiverRole: S.optional(S.String),
-          Entity: S.optional(__S(101, __c6, 5)),
-          BillingPeriod: S.optional(__S(98, __c6, 2)),
+          Entity: S.optional(__S(117, __c7, 5)),
+          BillingPeriod: S.optional(__S(114, __c7, 2)),
           InvoiceFrequency: S.optional(S.String),
           BillType: S.optional(S.String),
           InvoiceType: S.optional(S.String),
@@ -1722,48 +1826,48 @@ function __c6(j: number): any {
           PurchaseOrderNumber: S.optional(S.String),
           EinvoiceDeliveryStatus: S.optional(S.String),
           TaxAuthorityStatus: S.optional(S.String),
-          BaseCurrencyAmount: S.optional(__S(107, __c6, 11)),
-          TaxCurrencyAmount: S.optional(__S(107, __c6, 11)),
-          PaymentCurrencyAmount: S.optional(__S(107, __c6, 11)),
+          BaseCurrencyAmount: S.optional(__S(123, __c7, 11)),
+          TaxCurrencyAmount: S.optional(__S(123, __c7, 11)),
+          PaymentCurrencyAmount: S.optional(__S(123, __c7, 11)),
         }),
       ).annotate({ identifier: "InvoiceSummary" });
     case 13:
-      return S.Array(__S(108, __c6, 12));
+      return S.Array(__S(124, __c7, 12));
     case 14:
       return S.suspend(() =>
-        S.Struct({ InvoiceSummaries: __S(109, __c6, 13), NextToken: S.optional(S.String) }),
+        S.Struct({ InvoiceSummaries: __S(125, __c7, 13), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListInvoiceSummariesResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Names: S.optional(__S(352, __c22, 0)),
-          InvoiceReceivers: S.optional(__S(352, __c22, 0)),
-          Accounts: S.optional(__S(352, __c22, 0)),
-          BillSourceAccounts: S.optional(__S(352, __c22, 0)),
+          Names: S.optional(__S(368, __c23, 0)),
+          InvoiceReceivers: S.optional(__S(368, __c23, 0)),
+          Accounts: S.optional(__S(368, __c23, 0)),
+          BillSourceAccounts: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "Filters" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(112, __c7, 0)),
+          Filters: S.optional(__S(128, __c8, 0)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           AsOf: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListInvoiceUnitsRequest" });
     case 2:
-      return S.Array(__S(64, __c4, 0));
+      return S.Array(__S(80, __c5, 0));
     case 3:
       return S.suspend(() =>
-        S.Struct({ InvoiceUnits: S.optional(__S(114, __c7, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ InvoiceUnits: S.optional(__S(130, __c8, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListInvoiceUnitsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1781,7 +1885,7 @@ function __c8(j: number): any {
           BuyerIdentifier: S.String,
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
-          Selector: S.optional(__S(464, __c29, 0)),
+          Selector: S.optional(__S(480, __c30, 0)),
           EinvoiceDeliveryEnabled: S.Boolean,
           PurchaseOrderRetrievalEnabled: S.Boolean,
           MarketplacePunchOutEnabled: S.optional(S.Boolean),
@@ -1795,17 +1899,17 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "ProcurementPortalPreferenceSummary" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(145, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ProcurementPortalPreferences: S.optional(__S(130, __c8, 2)),
+          ProcurementPortalPreferences: S.optional(__S(146, __c9, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListProcurementPortalPreferencesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1816,13 +1920,13 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          DocumentTypes: S.optional(__S(480, __c30, 0)),
-          AttachmentTypes: S.optional(__S(480, __c30, 0)),
+          DocumentTypes: S.optional(__S(496, __c31, 0)),
+          AttachmentTypes: S.optional(__S(496, __c31, 0)),
         }),
       ).annotate({ identifier: "InvoiceConfiguration" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ InvoiceConfiguration: S.optional(__S(145, __c9, 1)) }),
+        S.Struct({ InvoiceConfiguration: S.optional(__S(161, __c10, 1)) }),
       ).annotate({ identifier: "FeatureConfigurations" });
     case 3:
       return S.suspend(() =>
@@ -1830,18 +1934,18 @@ function __c9(j: number): any {
           PortalIdentifier: S.String,
           PortalName: S.String,
           PortalDisplayName: S.optional(S.String),
-          DefaultFeatureConfigurations: S.optional(__S(146, __c9, 2)),
+          DefaultFeatureConfigurations: S.optional(__S(162, __c10, 2)),
         }),
       ).annotate({ identifier: "ProcurementPortal" });
     case 4:
-      return S.Array(__S(147, __c9, 3));
+      return S.Array(__S(163, __c10, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ ProcurementPortals: __S(148, __c9, 4), NextToken: S.optional(S.String) }),
+        S.Struct({ ProcurementPortals: __S(164, __c10, 4), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListProcurementPortalsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1861,17 +1965,17 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ProcurementPortalSupplier" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(177, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ProcurementPortalSuppliers: __S(162, __c10, 2),
+          ProcurementPortalSuppliers: __S(178, __c11, 2),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListProcurementPortalSuppliersResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1880,33 +1984,33 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ ResourceTags: S.optional(__S(417, __c26, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ ResourceTags: S.optional(__S(433, __c27, 1)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ProcurementPortalPreferenceArn: S.String,
-          Selector: S.optional(__S(464, __c29, 0)),
+          Selector: S.optional(__S(480, __c30, 0)),
           ProcurementPortalSharedSecret: S.optional(SensitiveString),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
-          TestEnvPreference: S.optional(__S(512, __c32, 0)),
+          TestEnvPreference: S.optional(__S(528, __c33, 0)),
           EinvoiceDeliveryEnabled: S.Boolean,
-          EinvoiceDeliveryPreference: S.optional(__S(498, __c31, 2)),
+          EinvoiceDeliveryPreference: S.optional(__S(514, __c32, 2)),
           PurchaseOrderRetrievalEnabled: S.Boolean,
           MarketplacePunchOutEnabled: S.optional(S.Boolean),
-          MarketplacePunchOutPreference: S.optional(__S(499, __c31, 3)),
-          Contacts: __S(501, __c31, 5),
+          MarketplacePunchOutPreference: S.optional(__S(515, __c32, 3)),
+          Contacts: S.optional(__S(517, __c32, 5)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "PutProcurementPortalPreferenceRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1917,33 +2021,33 @@ function __c13(j: number): any {
       ).annotate({ identifier: "SendProcurementPortalValidationRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceArn: S.String, ResourceTags: __S(417, __c26, 1) }).pipe(
+        S.Struct({ ResourceArn: S.String, ResourceTags: __S(433, __c27, 1) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "TagResourceResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceArn: S.String, ResourceTagKeys: __S(352, __c22, 0) }).pipe(
+        S.Struct({ ResourceArn: S.String, ResourceTagKeys: __S(368, __c23, 0) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1951,13 +2055,13 @@ function __c17(j: number): any {
           InvoiceUnitArn: S.String,
           Description: S.optional(S.String),
           TaxInheritanceDisabled: S.optional(S.Boolean),
-          Rule: S.optional(__S(400, __c25, 0)),
+          Rule: S.optional(__S(416, __c26, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateInvoiceUnitRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1972,7 +2076,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "UpdateProcurementPortalPreferenceStatusRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1984,21 +2088,21 @@ function __c19(j: number): any {
       ).annotate({ identifier: "VerifyProcurementPortalValidationRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: S.String, message: S.String })).annotate({
         identifier: "ValidationExceptionField",
       });
     case 1:
-      return S.Array(__S(320, __c20, 0));
+      return S.Array(__S(336, __c21, 0));
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AccountIds: __S(352, __c22, 0) }).pipe(
+        S.Struct({ AccountIds: __S(368, __c23, 0) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "BatchGetInvoiceProfileRequest" });
@@ -2021,27 +2125,27 @@ function __c21(j: number): any {
         S.Struct({
           AccountId: S.optional(S.String),
           ReceiverName: S.optional(S.String),
-          ReceiverAddress: S.optional(__S(337, __c21, 1)),
+          ReceiverAddress: S.optional(__S(353, __c22, 1)),
           ReceiverEmail: S.optional(SensitiveString),
           Issuer: S.optional(S.String),
           TaxRegistrationNumber: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "InvoiceProfile" });
     case 3:
-      return S.Array(__S(338, __c21, 2));
+      return S.Array(__S(354, __c22, 2));
     case 4:
-      return S.suspend(() => S.Struct({ Profiles: S.optional(__S(339, __c21, 3)) })).annotate({
+      return S.suspend(() => S.Struct({ Profiles: S.optional(__S(355, __c22, 3)) })).annotate({
         identifier: "BatchGetInvoiceProfileResponse",
       });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2050,14 +2154,14 @@ function __c23(j: number): any {
           InvoiceReceiver: S.String,
           Description: S.optional(S.String),
           TaxInheritanceDisabled: S.optional(S.Boolean),
-          Rule: __S(400, __c25, 0),
-          ResourceTags: S.optional(__S(417, __c26, 1)),
+          Rule: __S(416, __c26, 0),
+          ResourceTags: S.optional(__S(433, __c27, 1)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateInvoiceUnitRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ InvoiceUnitArn: S.optional(S.String) })).annotate({
@@ -2065,28 +2169,28 @@ function __c24(j: number): any {
       });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          LinkedAccounts: S.optional(__S(352, __c22, 0)),
-          BillSourceAccounts: S.optional(__S(352, __c22, 0)),
+          LinkedAccounts: S.optional(__S(368, __c23, 0)),
+          BillSourceAccounts: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "InvoiceUnitRule" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Key: S.String, Value: S.String })).annotate({
         identifier: "ResourceTag",
       });
     case 1:
-      return S.Array(__S(416, __c26, 0));
+      return S.Array(__S(432, __c27, 0));
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2094,25 +2198,26 @@ function __c27(j: number): any {
           ProcurementPortalName: S.String,
           BuyerDomain: S.String,
           BuyerIdentifier: S.String,
+          EinvoiceDeliveryEmail: S.optional(SensitiveString),
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
-          Selector: S.optional(__S(464, __c29, 0)),
+          Selector: S.optional(__S(480, __c30, 0)),
           ProcurementPortalSharedSecret: S.optional(SensitiveString),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
-          TestEnvPreference: S.optional(__S(512, __c32, 0)),
+          TestEnvPreference: S.optional(__S(528, __c33, 0)),
           EinvoiceDeliveryEnabled: S.Boolean,
-          EinvoiceDeliveryPreference: S.optional(__S(498, __c31, 2)),
+          EinvoiceDeliveryPreference: S.optional(__S(514, __c32, 2)),
           PurchaseOrderRetrievalEnabled: S.Boolean,
           MarketplacePunchOutEnabled: S.optional(S.Boolean),
-          MarketplacePunchOutPreference: S.optional(__S(499, __c31, 3)),
-          Contacts: __S(501, __c31, 5),
-          ResourceTags: S.optional(__S(417, __c26, 1)),
+          MarketplacePunchOutPreference: S.optional(__S(515, __c32, 3)),
+          Contacts: S.optional(__S(517, __c32, 5)),
+          ResourceTags: S.optional(__S(433, __c27, 1)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateProcurementPortalPreferenceRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ProcurementPortalPreferenceArn: S.String })).annotate({
@@ -2120,24 +2225,24 @@ function __c28(j: number): any {
       });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          InvoiceUnitArns: S.optional(__S(352, __c22, 0)),
-          SellerOfRecords: S.optional(__S(352, __c22, 0)),
+          InvoiceUnitArns: S.optional(__S(368, __c23, 0)),
+          SellerOfRecords: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "ProcurementPortalPreferenceSelector" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2147,14 +2252,14 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "PurchaseOrderDataSource" });
     case 1:
-      return S.Array(__S(496, __c31, 0));
+      return S.Array(__S(512, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          EinvoiceDeliveryDocumentTypes: __S(480, __c30, 0),
-          EinvoiceDeliveryAttachmentTypes: S.optional(__S(480, __c30, 0)),
+          EinvoiceDeliveryDocumentTypes: __S(496, __c31, 0),
+          EinvoiceDeliveryAttachmentTypes: S.optional(__S(496, __c31, 0)),
           Protocol: S.String,
-          PurchaseOrderDataSources: __S(497, __c31, 1),
+          PurchaseOrderDataSources: __S(513, __c32, 1),
           ConnectionTestingMethod: S.String,
           EinvoiceDeliveryActivationDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
@@ -2165,13 +2270,13 @@ function __c31(j: number): any {
       ).annotate({ identifier: "MarketplacePunchOutPreference" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ Name: S.optional(S.String), Email: S.optional(S.String) }),
+        S.Struct({ Name: S.optional(S.String), Email: S.optional(SensitiveString) }),
       ).annotate({ identifier: "Contact" });
     case 5:
-      return S.Array(__S(500, __c31, 4));
+      return S.Array(__S(516, __c32, 4));
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2182,6 +2287,7 @@ function __c32(j: number): any {
           SupplierIdentifier: S.String,
           ProcurementPortalSharedSecret: S.optional(S.String),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
+          EinvoiceDeliveryEmail: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "TestEnvPreferenceInput" });
   }

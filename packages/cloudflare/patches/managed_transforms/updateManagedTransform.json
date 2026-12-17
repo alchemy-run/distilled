@@ -1,0 +1,14 @@
+{
+  "description": "Align managed_transforms#Edit with distilled cloudflare/managed-transforms patchManagedTransform",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.managed_transforms#UpdateManagedTransform/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.managed_transforms#Forbidden"
+        }
+      ]
+    }
+  ]
+}

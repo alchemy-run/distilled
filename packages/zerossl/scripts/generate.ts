@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the ZeroSSL Smithy model into the Effect ZeroSSL SDK.
  *
@@ -7,6 +6,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  *         the ZeroSSL API reference (Markdown) in the spec mirror.
  * Output: src/services/zerossl.ts  +  src/services/index.ts
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -28,10 +29,6 @@ const spec: SdkSpec = {
   memberTraitPipes: {
     "smithy.api#sensitive": "T.SensitiveValue",
   },
-  memberTsType: (member, tsRef) =>
-    "smithy.api#sensitive" in member.traits
-      ? `import("effect/Redacted").Redacted<${tsRef(member.target)}>`
-      : undefined,
   errors: {
     field: (name, target) =>
       `${JSON.stringify(name)}: ${target === "smithy.api#Integer" ? "S.Number" : "S.String"},`,
@@ -41,6 +38,7 @@ const spec: SdkSpec = {
     contextType: "ZeroSslOpContext",
     commonErrorType: "ZeroSslOpError",
     commonErrorClasses: [],
+    serviceErrors: "ZeroSslServiceErrors",
     protocol: "ZeroSslProtocol",
     retry: "Retry.Retry",
   },

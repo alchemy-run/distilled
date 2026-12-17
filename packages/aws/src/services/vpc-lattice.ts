@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -466,6 +467,7 @@ export type ServiceCustomDomainName = string;
 export type CertificateArn = string;
 export type AuthType = string;
 export type IdleTimeoutSeconds = number;
+export type MaxRequestDurationSeconds = number;
 export interface CreateServiceRequest {
   clientToken?: string | undefined;
   name: string;
@@ -474,6 +476,7 @@ export interface CreateServiceRequest {
   certificateArn?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
 }
 export type ServiceStatus = string;
 export interface DnsEntry {
@@ -489,6 +492,7 @@ export interface CreateServiceResponse {
   status?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
   dnsEntry?: DnsEntry | undefined;
 }
 export type ServiceNetworkName = string;
@@ -892,6 +896,7 @@ export interface GetServiceResponse {
   status?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
   failureCode?: string | undefined;
   failureMessage?: string | undefined;
 }
@@ -1474,6 +1479,7 @@ export interface UpdateServiceRequest {
   certificateArn?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
 }
 export interface UpdateServiceResponse {
   id?: string | undefined;
@@ -1483,6 +1489,7 @@ export interface UpdateServiceResponse {
   certificateArn?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
 }
 export interface UpdateServiceNetworkRequest {
   serviceNetworkIdentifier: string;
@@ -1558,6 +1565,7 @@ export const batchUpdateRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchUpdateRule",
@@ -1592,6 +1600,7 @@ export const createAccessLogSubscription: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAccessLogSubscription",
@@ -1628,6 +1637,7 @@ export const createListener: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateListener",
@@ -1664,6 +1674,7 @@ export const createResourceConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateResourceConfiguration",
@@ -1700,6 +1711,7 @@ export const createResourceGateway: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateResourceGateway",
@@ -1736,6 +1748,7 @@ export const createRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRule",
@@ -1774,6 +1787,7 @@ export const createService: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateService",
@@ -1812,6 +1826,7 @@ export const createServiceNetwork: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateServiceNetwork",
@@ -1848,6 +1863,7 @@ export const createServiceNetworkResourceAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateServiceNetworkResourceAssociation",
@@ -1890,6 +1906,7 @@ export const createServiceNetworkServiceAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateServiceNetworkServiceAssociation",
@@ -1932,6 +1949,7 @@ export const createServiceNetworkVpcAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateServiceNetworkVpcAssociation",
@@ -1970,6 +1988,7 @@ export const createTargetGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTargetGroup",
@@ -2002,6 +2021,7 @@ export const deleteAccessLogSubscription: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAccessLogSubscription",
@@ -2034,6 +2054,7 @@ export const deleteAuthPolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAuthPolicy",
@@ -2066,6 +2087,7 @@ export const deleteDomainVerification: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDomainVerification",
@@ -2100,6 +2122,7 @@ export const deleteListener: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteListener",
@@ -2134,6 +2157,7 @@ export const deleteResourceConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourceConfiguration",
@@ -2166,6 +2190,7 @@ export const deleteResourceEndpointAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourceEndpointAssociation",
@@ -2200,6 +2225,7 @@ export const deleteResourceGateway: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourceGateway",
@@ -2232,6 +2258,7 @@ export const deleteResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourcePolicy",
@@ -2268,6 +2295,7 @@ export const deleteRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRule",
@@ -2302,6 +2330,7 @@ export const deleteService: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteService",
@@ -2336,6 +2365,7 @@ export const deleteServiceNetwork: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteServiceNetwork",
@@ -2370,6 +2400,7 @@ export const deleteServiceNetworkResourceAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteServiceNetworkResourceAssociation",
@@ -2404,6 +2435,7 @@ export const deleteServiceNetworkServiceAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteServiceNetworkServiceAssociation",
@@ -2438,6 +2470,7 @@ export const deleteServiceNetworkVpcAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteServiceNetworkVpcAssociation",
@@ -2470,6 +2503,7 @@ export const deleteTargetGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTargetGroup",
@@ -2504,6 +2538,7 @@ export const deregisterTargets: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterTargets",
@@ -2536,6 +2571,7 @@ export const getAccessLogSubscription: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccessLogSubscription",
@@ -2568,6 +2604,7 @@ export const getAuthPolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAuthPolicy",
@@ -2600,6 +2637,7 @@ export const getDomainVerification: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDomainVerification",
@@ -2632,6 +2670,7 @@ export const getListener: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetListener",
@@ -2664,6 +2703,7 @@ export const getResourceConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourceConfiguration",
@@ -2696,6 +2736,7 @@ export const getResourceGateway: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourceGateway",
@@ -2728,6 +2769,7 @@ export const getResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcePolicy",
@@ -2760,6 +2802,7 @@ export const getRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRule",
@@ -2792,6 +2835,7 @@ export const getService: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetService",
@@ -2824,6 +2868,7 @@ export const getServiceNetwork: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceNetwork",
@@ -2856,6 +2901,7 @@ export const getServiceNetworkResourceAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceNetworkResourceAssociation",
@@ -2888,6 +2934,7 @@ export const getServiceNetworkServiceAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceNetworkServiceAssociation",
@@ -2920,6 +2967,7 @@ export const getServiceNetworkVpcAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceNetworkVpcAssociation",
@@ -2952,6 +3000,7 @@ export const getTargetGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTargetGroup",
@@ -2985,6 +3034,7 @@ export const listAccessLogSubscriptions: API.PaginatedOperationMethod<
     ValidationException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAccessLogSubscriptions",
@@ -3024,6 +3074,7 @@ export const listDomainVerifications: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDomainVerifications",
@@ -3063,6 +3114,7 @@ export const listListeners: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListListeners",
@@ -3100,6 +3152,7 @@ export const listResourceConfigurations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResourceConfigurations",
@@ -3137,6 +3190,7 @@ export const listResourceEndpointAssociations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResourceEndpointAssociations",
@@ -3174,6 +3228,7 @@ export const listResourceGateways: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResourceGateways",
@@ -3213,6 +3268,7 @@ export const listRules: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRules",
@@ -3250,6 +3306,7 @@ export const listServiceNetworkResourceAssociations: API.PaginatedOperationMetho
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceNetworkResourceAssociations",
@@ -3287,6 +3344,7 @@ export const listServiceNetworks: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceNetworks",
@@ -3326,6 +3384,7 @@ export const listServiceNetworkServiceAssociations: API.PaginatedOperationMethod
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceNetworkServiceAssociations",
@@ -3363,6 +3422,7 @@ export const listServiceNetworkVpcAssociations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceNetworkVpcAssociations",
@@ -3400,6 +3460,7 @@ export const listServiceNetworkVpcEndpointAssociations: API.PaginatedOperationMe
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServiceNetworkVpcEndpointAssociations",
@@ -3437,6 +3498,7 @@ export const listServices: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServices",
@@ -3473,6 +3535,7 @@ export const listTagsForResource: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3504,6 +3567,7 @@ export const listTargetGroups: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTargetGroups",
@@ -3543,6 +3607,7 @@ export const listTargets: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTargets",
@@ -3583,6 +3648,7 @@ export const putAuthPolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutAuthPolicy",
@@ -3615,6 +3681,7 @@ export const putResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutResourcePolicy",
@@ -3651,6 +3718,7 @@ export const registerTargets: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterTargets",
@@ -3685,6 +3753,7 @@ export const startDomainVerification: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartDomainVerification",
@@ -3717,6 +3786,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -3747,6 +3817,7 @@ export const untagResource: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -3781,6 +3852,7 @@ export const updateAccessLogSubscription: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAccessLogSubscription",
@@ -3817,6 +3889,7 @@ export const updateListener: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateListener",
@@ -3826,6 +3899,7 @@ export const updateListener: API.OperationMethod<
 
 export type UpdateResourceConfigurationError =
   | AccessDeniedException
+  | ConflictException
   | InternalServerException
   | ResourceNotFoundException
   | ServiceQuotaExceededException
@@ -3845,12 +3919,14 @@ export const updateResourceConfiguration: API.OperationMethod<
   output: __S(673, __c84, 1) as any as S.Schema<UpdateResourceConfigurationResponse>,
   errors: [
     AccessDeniedException,
+    ConflictException,
     InternalServerException,
     ResourceNotFoundException,
     ServiceQuotaExceededException,
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateResourceConfiguration",
@@ -3885,6 +3961,7 @@ export const updateResourceGateway: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateResourceGateway",
@@ -3921,6 +3998,7 @@ export const updateRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRule",
@@ -3957,6 +4035,7 @@ export const updateService: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateService",
@@ -3991,6 +4070,7 @@ export const updateServiceNetwork: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateServiceNetwork",
@@ -4025,6 +4105,7 @@ export const updateServiceNetworkVpcAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateServiceNetworkVpcAssociation",
@@ -4061,6 +4142,7 @@ export const updateTargetGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateTargetGroup",
@@ -4242,6 +4324,7 @@ function __c5(j: number): any {
           certificateArn: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/services" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateServiceRequest" });
     case 1:
@@ -4255,6 +4338,7 @@ function __c5(j: number): any {
           status: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
           dnsEntry: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "CreateServiceResponse" });
@@ -5235,6 +5319,7 @@ function __c49(j: number): any {
           status: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
           failureCode: S.optional(S.String),
           failureMessage: S.optional(S.String),
         }),
@@ -6521,6 +6606,7 @@ function __c87(j: number): any {
           certificateArn: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/services/{serviceIdentifier}" }),
@@ -6542,6 +6628,7 @@ function __c87(j: number): any {
           certificateArn: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateServiceResponse" });
   }

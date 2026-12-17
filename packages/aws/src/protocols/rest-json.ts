@@ -9,20 +9,20 @@
  * - Default timestamp format is epoch-seconds
  */
 
-import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { fromBase64, toBase64 } from "@distilled.cloud/core/base64";
+import type { SdkError } from "@distilled.cloud/core/sdk-error";
 import type { Operation } from "@distilled.cloud/s3/client/operation";
 import {
+  serializeError,
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
-  type Serialized,
   type TextResponse,
 } from "@distilled.cloud/s3/client/protocol";
 import type { Request } from "@distilled.cloud/s3/client/request";
 import type { Response } from "@distilled.cloud/s3/client/response";
 import type { InputEvent } from "@distilled.cloud/s3/eventstream/serializer";
 import { getEncodedPropertySignatures, getIdentifier } from "@distilled.cloud/s3/util/ast";
-import { fromBase64 } from "@distilled.cloud/s3/util/base64";
 import { inputEncoderSync, outputBody } from "@distilled.cloud/s3/util/codec";
 import {
   extractJsonErrorCode,
@@ -31,7 +31,11 @@ import {
 } from "@distilled.cloud/s3/util/error";
 import { headerReader, notBase64 } from "@distilled.cloud/s3/util/headers";
 import { extractStaticQueryParams } from "@distilled.cloud/s3/util/query-params";
-import { applyHttpTrait, bindInputToRequest } from "@distilled.cloud/s3/util/serialize-input";
+import {
+  applyHttpTrait,
+  bindInputToRequest,
+  checkLabels,
+} from "@distilled.cloud/s3/util/serialize-input";
 import {
   convertStreamingInput,
   isEffectStream,
@@ -184,107 +188,129 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
   // members (AWS SDK v3; Smithy RestJsonHttpWithEmptyStructurePayload).
   const payloadIsStructure = payloadMember !== undefined && isStructure(payloadMember.type);
 
-  const serialize = (input: unknown): Serialized => {
-    const encoded = encodeInput(input);
+  const serialize = (input: unknown) =>
+    Effect.flatMap(
+      Effect.try({
+        try: () => encodeInput(input) as Record<string, unknown>,
+        catch: serializeError,
+      }),
+      (encoded) => {
+        const built = Effect.flatten(
+          Effect.try({
+            try: (): Effect.Effect<Request, SdkError> => {
+              // Start without Content-Type - we'll set it based on the body type
+              // unless user explicitly provides one via httpHeader binding
+              let request: Request = {
+                method: "POST",
+                path: "/",
+                query: {},
+                headers: {},
+              };
 
-    // Start without Content-Type - we'll set it based on the body type
-    // unless user explicitly provides one via httpHeader binding
-    let request: Request = {
-      method: "POST",
-      path: "/",
-      query: {},
-      headers: {},
-    };
+              applyHttpTrait(inputAst, request);
+              const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bindInputToRequest(
+                inputAst,
+                encoded,
+                request,
+              );
+              extractStaticQueryParams(request);
 
-    applyHttpTrait(inputAst, request);
-    const bound = bindInputToRequest(inputAst, encoded as Record<string, unknown>, request);
-    if (bound instanceof InvalidInput) return bound;
-    const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bound;
-    extractStaticQueryParams(request);
+              // Track if user set Content-Type explicitly via httpHeader binding
+              const userSetContentType = request.headers["Content-Type"] !== undefined;
+              // An input event stream's body, once its codec has loaded.
+              let eventBody:
+                | Effect.Effect<Stream.Stream<Uint8Array, unknown>, SdkError>
+                | undefined;
 
-    // Track if user set Content-Type explicitly via httpHeader binding
-    const userSetContentType = request.headers["Content-Type"] !== undefined;
-    // An input event stream's body, once its codec has loaded.
-    let eventBody: Effect.Effect<Stream.Stream<Uint8Array, unknown>> | undefined;
+              // Serialize body
+              if (payloadValue !== undefined && payloadAst !== undefined) {
+                // Check for input event stream - only when the schema explicitly marks it as an event stream
+                // (not for regular streaming blobs like S3 putObject or EBS putSnapshotBlock)
+                const isInputEventStreamPayload =
+                  isInputEventStream(payloadAst) && isEffectStream(payloadValue);
 
-    // Serialize body
-    if (payloadValue !== undefined && payloadAst !== undefined) {
-      // Check for input event stream - only when the schema explicitly marks it as an event stream
-      // (not for regular streaming blobs like S3 putObject or EBS putSnapshotBlock)
-      const isInputEventStreamPayload =
-        isInputEventStream(payloadAst) && isEffectStream(payloadValue);
+                if (isInputEventStreamPayload) {
+                  // Input event stream - frame each event per its eventPayload /
+                  // eventHeader member annotations (as the output side does).
+                  eventBody = eventStreamBody(getEventSchema(payloadAst), (codec) =>
+                    codec.serializeInputEventStreamWithSchema(
+                      payloadValue as Stream.Stream<InputEvent, unknown>,
+                      getEventSchema(payloadAst),
+                      getEventPayloadMap(payloadAst),
+                    ),
+                  );
+                  // Set content type for event streams (always override)
+                  request.headers["Content-Type"] = "application/vnd.amazon.eventstream";
+                } else if (isStreamingType(payloadAst)) {
+                  request.body = convertStreamingInput(payloadValue as StreamingInputBody);
+                  // Streaming-input operations are signed UNSIGNED-PAYLOAD (see
+                  // Request.hasStreamingInput) -- some services (Lex Runtime V2)
+                  // reject payload-hash signatures on these routes.
+                  request.hasStreamingInput = true;
+                  // Default to octet-stream for streaming payloads, unless user set explicitly
+                  if (!userSetContentType) {
+                    request.headers["Content-Type"] =
+                      payloadMediaType ?? "application/octet-stream";
+                  }
+                } else if (isBlobPayload(payloadAst)) {
+                  // A non-streaming blob payload is the body's raw bytes; the encoder
+                  // made it base64.
+                  request.body = fromBase64(payloadValue as string);
+                  if (!userSetContentType) {
+                    request.headers["Content-Type"] =
+                      payloadMediaType ?? "application/octet-stream";
+                  }
+                } else if (isRawPayload(payloadAst)) {
+                  request.body = payloadValue as string;
+                  // A string payload is text unless its @mediaType says otherwise.
+                  if (!userSetContentType) {
+                    request.headers["Content-Type"] = payloadMediaType ?? "text/plain";
+                  }
+                } else {
+                  request.body = JSON.stringify(payloadValue);
+                  // Default to JSON for structured payloads
+                  if (!userSetContentType) {
+                    request.headers["Content-Type"] = "application/json";
+                  }
+                }
+              } else if (hasBodyMembers) {
+                request.body = JSON.stringify(bodyMembers);
+                // Default to JSON for body members
+                if (!userSetContentType) {
+                  request.headers["Content-Type"] = "application/json";
+                }
+              } else if (hasBodyCapableInputMembers || payloadIsStructure) {
+                // Body-capable members exist but none were set: send an explicit
+                // empty JSON document, matching AWS SDK v3 / botocore.
+                request.body = "{}";
+                if (!userSetContentType) {
+                  request.headers["Content-Type"] = "application/json";
+                }
+              }
+              // A request with no body has no Content-Type.
 
-      if (isInputEventStreamPayload) {
-        // Input event stream - frame each event per its eventPayload /
-        // eventHeader member annotations (as the output side does).
-        eventBody = eventStreamBody(getEventSchema(payloadAst), (codec) =>
-          codec.serializeInputEventStreamWithSchema(
-            payloadValue as Stream.Stream<InputEvent, unknown>,
-            getEventSchema(payloadAst),
-            getEventPayloadMap(payloadAst),
-          ),
+              // Apply API Gateway customizations
+              if (isApiGatewayService) {
+                request = applyApiGatewayCustomizations(request);
+              }
+
+              // Apply Glacier customizations
+              if (isGlacierService && serviceVersion) {
+                request = applyGlacierCustomizations(request, serviceVersion);
+              }
+
+              const built = request;
+              return eventBody === undefined
+                ? Effect.succeed(built)
+                : Effect.map(eventBody, (body) => ({ ...built, body }));
+            },
+            catch: serializeError,
+          }),
         );
-        // Set content type for event streams (always override)
-        request.headers["Content-Type"] = "application/vnd.amazon.eventstream";
-      } else if (isStreamingType(payloadAst)) {
-        request.body = convertStreamingInput(payloadValue as StreamingInputBody);
-        // Streaming-input operations are signed UNSIGNED-PAYLOAD (see
-        // Request.hasStreamingInput) -- some services (Lex Runtime V2)
-        // reject payload-hash signatures on these routes.
-        request.hasStreamingInput = true;
-        // Default to octet-stream for streaming payloads, unless user set explicitly
-        if (!userSetContentType) {
-          request.headers["Content-Type"] = payloadMediaType ?? "application/octet-stream";
-        }
-      } else if (isBlobPayload(payloadAst)) {
-        // A non-streaming blob payload is the body's raw bytes; the encoder
-        // made it base64.
-        request.body = fromBase64(payloadValue as string);
-        if (!userSetContentType) {
-          request.headers["Content-Type"] = payloadMediaType ?? "application/octet-stream";
-        }
-      } else if (isRawPayload(payloadAst)) {
-        request.body = payloadValue as string;
-        // A string payload is text unless its @mediaType says otherwise.
-        if (!userSetContentType) {
-          request.headers["Content-Type"] = payloadMediaType ?? "text/plain";
-        }
-      } else {
-        request.body = JSON.stringify(payloadValue);
-        // Default to JSON for structured payloads
-        if (!userSetContentType) {
-          request.headers["Content-Type"] = "application/json";
-        }
-      }
-    } else if (hasBodyMembers) {
-      request.body = JSON.stringify(bodyMembers);
-      // Default to JSON for body members
-      if (!userSetContentType) {
-        request.headers["Content-Type"] = "application/json";
-      }
-    } else if (hasBodyCapableInputMembers || payloadIsStructure) {
-      // Body-capable members exist but none were set: send an explicit
-      // empty JSON document, matching AWS SDK v3 / botocore.
-      request.body = "{}";
-      if (!userSetContentType) {
-        request.headers["Content-Type"] = "application/json";
-      }
-    }
-    // A request with no body has no Content-Type.
-
-    // Apply API Gateway customizations
-    if (isApiGatewayService) {
-      request = applyApiGatewayCustomizations(request);
-    }
-
-    // Apply Glacier customizations
-    if (isGlacierService && serviceVersion) {
-      request = applyGlacierCustomizations(request, serviceVersion);
-    }
-
-    const built = request;
-    return eventBody === undefined ? built : Effect.map(eventBody, (body) => ({ ...built, body }));
-  };
+        const checked = checkLabels(inputAst, encoded);
+        return checked === undefined ? built : Effect.andThen(checked, built);
+      },
+    );
 
   /**
    * The members bound to the status code and headers, or {@link Unreadable}
@@ -365,7 +391,7 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
       // The body is binary, not a JSON document, so JSON parsing is skipped.
       return Effect.map(readStreamAsBytes(response.body), (bytes) => {
         if (bytes.byteLength > 0) {
-          result[outputPayloadProp.name] = bytesToBase64(bytes);
+          result[outputPayloadProp.name] = toBase64(bytes);
         }
         return result;
       });
@@ -491,14 +517,4 @@ function isRawPayload(ast: AST.AST): boolean {
 function isBlobPayload(ast: AST.AST): boolean {
   if (ast._tag === "Union") return ast.types.some(isBlobPayload);
   return getIdentifier(ast) === "Blob";
-}
-
-/** Base64-encode bytes without blowing the stack on large payloads. */
-function bytesToBase64(bytes: Uint8Array): string {
-  let binary = "";
-  const chunkSize = 0x2000;
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-  }
-  return btoa(binary);
 }

@@ -1,12 +1,13 @@
-import * as Data from "effect/Data";
-import * as Effect from "effect/Effect";
-import * as Redacted from "effect/Redacted";
 /**
  * What every provider in this directory produces -- an
  * `Effect<AwsCredentialIdentity, CredentialSourceError>` that needs nothing
  * from the environment it runs in -- and how several of them are combined
  * into a chain.
  */
+
+import * as Data from "effect/Data";
+import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 
 /**
@@ -52,10 +53,8 @@ export const env = (name: string): string | undefined =>
   typeof process !== "undefined" ? process.env?.[name] : undefined;
 
 /** Re-run `effect` up to `maxRetries` more times after a failure. */
-export const retry = <A, E>(
-  effect: Effect.Effect<A, E>,
-  maxRetries: number,
-): Effect.Effect<A, E> => (maxRetries > 0 ? Effect.retry(effect, { times: maxRetries }) : effect);
+export const retry = <A, E>(effect: Effect.Effect<A, E>, maxRetries: number): Effect.Effect<A, E> =>
+  maxRetries > 0 ? Effect.retry(effect, { times: maxRetries }) : effect;
 
 /**
  * Try each source in order. A source failing with `tryNextLink: false` stops

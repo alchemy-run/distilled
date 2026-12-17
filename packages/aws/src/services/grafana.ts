@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -179,11 +180,11 @@ export interface AssociateLicenseRequest {
 export type AccountAccessType = string;
 export type DataSourceType = string;
 export type DataSourceTypesList = string[];
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type Endpoint = string;
 export type GrafanaVersion = string;
-export type WorkspaceName = string | redacted.Redacted<string>;
-export type OrganizationRoleName = string | redacted.Redacted<string>;
+export type WorkspaceName = redacted.Redacted<string>;
+export type OrganizationRoleName = redacted.Redacted<string>;
 export type NotificationDestinationType = string;
 export type NotificationDestinationsList = string[];
 export type OrganizationalUnit = string;
@@ -191,7 +192,7 @@ export type OrganizationalUnitList = string[];
 export type PermissionType = string;
 export type StackSetName = string;
 export type WorkspaceStatus = string;
-export type IamRoleArn = string | redacted.Redacted<string>;
+export type IamRoleArn = redacted.Redacted<string>;
 export type AuthenticationProviderTypes = string;
 export type AuthenticationProviders = string[];
 export type SamlConfigurationStatus = string;
@@ -225,19 +226,19 @@ export interface WorkspaceDescription {
   accountAccessType?: string | undefined;
   created: Date;
   dataSources: string[];
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   endpoint: string;
   grafanaVersion: string;
   id: string;
   modified: Date;
-  name?: string | redacted.Redacted<string> | undefined;
-  organizationRoleName?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  organizationRoleName?: redacted.Redacted<string> | undefined;
   notificationDestinations?: string[] | undefined;
   organizationalUnits?: string[] | undefined;
   permissionType?: string | undefined;
   stackSetName?: string | undefined;
   status: string;
-  workspaceRoleArn?: string | redacted.Redacted<string> | undefined;
+  workspaceRoleArn?: redacted.Redacted<string> | undefined;
   licenseType?: string | undefined;
   freeTrialConsumed?: boolean | undefined;
   licenseExpiration?: Date | undefined;
@@ -259,15 +260,15 @@ export type OverridableConfigurationJson = string;
 export interface CreateWorkspaceRequest {
   accountAccessType: string;
   clientToken?: string | undefined;
-  organizationRoleName?: string | redacted.Redacted<string> | undefined;
+  organizationRoleName?: redacted.Redacted<string> | undefined;
   permissionType: string;
   stackSetName?: string | undefined;
   workspaceDataSources?: string[] | undefined;
-  workspaceDescription?: string | redacted.Redacted<string> | undefined;
-  workspaceName?: string | redacted.Redacted<string> | undefined;
+  workspaceDescription?: redacted.Redacted<string> | undefined;
+  workspaceName?: redacted.Redacted<string> | undefined;
   workspaceNotificationDestinations?: string[] | undefined;
   workspaceOrganizationalUnits?: string[] | undefined;
-  workspaceRoleArn?: string | redacted.Redacted<string> | undefined;
+  workspaceRoleArn?: redacted.Redacted<string> | undefined;
   authenticationProviders: string[];
   tags?: { [key: string]: string | undefined } | undefined;
   vpcConfiguration?: VpcConfiguration | undefined;
@@ -287,10 +288,10 @@ export interface CreateWorkspaceApiKeyRequest {
   secondsToLive: number;
   workspaceId: string;
 }
-export type ApiKeyToken = string | redacted.Redacted<string>;
+export type ApiKeyToken = redacted.Redacted<string>;
 export interface CreateWorkspaceApiKeyResponse {
   keyName: string;
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
   workspaceId: string;
 }
 export type ServiceAccountName = string;
@@ -313,11 +314,11 @@ export interface CreateWorkspaceServiceAccountTokenRequest {
   serviceAccountId: string;
   workspaceId: string;
 }
-export type ServiceAccountTokenKey = string | redacted.Redacted<string>;
+export type ServiceAccountTokenKey = redacted.Redacted<string>;
 export interface ServiceAccountTokenSummaryWithKey {
   id: string;
   name: string;
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
 }
 export interface CreateWorkspaceServiceAccountTokenResponse {
   serviceAccountToken: ServiceAccountTokenSummaryWithKey;
@@ -468,12 +469,12 @@ export interface ListWorkspacesRequest {
 }
 export interface WorkspaceSummary {
   created: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   endpoint: string;
   grafanaVersion: string;
   id: string;
   modified: Date;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   notificationDestinations?: string[] | undefined;
   status: string;
   authentication: AuthenticationSummary;
@@ -557,16 +558,16 @@ export interface UpdatePermissionsResponse {
 }
 export interface UpdateWorkspaceRequest {
   accountAccessType?: string | undefined;
-  organizationRoleName?: string | redacted.Redacted<string> | undefined;
+  organizationRoleName?: redacted.Redacted<string> | undefined;
   permissionType?: string | undefined;
   stackSetName?: string | undefined;
   workspaceDataSources?: string[] | undefined;
-  workspaceDescription?: string | redacted.Redacted<string> | undefined;
+  workspaceDescription?: redacted.Redacted<string> | undefined;
   workspaceId: string;
-  workspaceName?: string | redacted.Redacted<string> | undefined;
+  workspaceName?: redacted.Redacted<string> | undefined;
   workspaceNotificationDestinations?: string[] | undefined;
   workspaceOrganizationalUnits?: string[] | undefined;
-  workspaceRoleArn?: string | redacted.Redacted<string> | undefined;
+  workspaceRoleArn?: redacted.Redacted<string> | undefined;
   vpcConfiguration?: VpcConfiguration | undefined;
   removeVpcConfiguration?: boolean | undefined;
   networkAccessControl?: NetworkAccessConfiguration | undefined;
@@ -621,6 +622,7 @@ export const associateLicense: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateLicense",
@@ -657,6 +659,7 @@ export const createWorkspace: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWorkspace",
@@ -695,6 +698,7 @@ export const createWorkspaceApiKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWorkspaceApiKey",
@@ -737,6 +741,7 @@ export const createWorkspaceServiceAccount: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWorkspaceServiceAccount",
@@ -779,6 +784,7 @@ export const createWorkspaceServiceAccountToken: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWorkspaceServiceAccountToken",
@@ -813,6 +819,7 @@ export const deleteWorkspace: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteWorkspace",
@@ -849,6 +856,7 @@ export const deleteWorkspaceApiKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteWorkspaceApiKey",
@@ -887,6 +895,7 @@ export const deleteWorkspaceServiceAccount: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteWorkspaceServiceAccount",
@@ -925,6 +934,7 @@ export const deleteWorkspaceServiceAccountToken: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteWorkspaceServiceAccountToken",
@@ -957,6 +967,7 @@ export const describeWorkspace: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspace",
@@ -991,6 +1002,7 @@ export const describeWorkspaceAuthentication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspaceAuthentication",
@@ -1021,6 +1033,7 @@ export const describeWorkspaceConfiguration: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWorkspaceConfiguration",
@@ -1053,6 +1066,7 @@ export const disassociateLicense: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateLicense",
@@ -1086,6 +1100,7 @@ export const listPermissions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPermissions",
@@ -1124,6 +1139,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1157,6 +1173,7 @@ export const listVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVersions",
@@ -1188,6 +1205,7 @@ export const listWorkspaces: API.PaginatedOperationMethod<
   input: __S(120, __c15, 0) as any as S.Schema<ListWorkspacesRequest>,
   output: __S(123, __c15, 3) as any as S.Schema<ListWorkspacesResponse>,
   errors: [AccessDeniedException, InternalServerException, ThrottlingException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListWorkspaces",
@@ -1231,6 +1249,7 @@ export const listWorkspaceServiceAccounts: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListWorkspaceServiceAccounts",
@@ -1276,6 +1295,7 @@ export const listWorkspaceServiceAccountTokens: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListWorkspaceServiceAccountTokens",
@@ -1316,6 +1336,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1348,6 +1369,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1380,6 +1402,7 @@ export const updatePermissions: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePermissions",
@@ -1418,6 +1441,7 @@ export const updateWorkspace: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateWorkspace",
@@ -1454,6 +1478,7 @@ export const updateWorkspaceAuthentication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateWorkspaceAuthentication",
@@ -1488,6 +1513,7 @@ export const updateWorkspaceConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateWorkspaceConfiguration",

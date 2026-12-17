@@ -13,6 +13,7 @@
  * and the rest are set through `TINYBIRD_API_BASE_URL` or `apiBaseUrl`. A
  * token sent to another region's host answers `404`.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -30,7 +31,7 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, ConfigError>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "TinybirdCredentials",
   ) {}
 
@@ -41,16 +42,24 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
   ),
 });
 
-/** Reads `TINYBIRD_TOKEN` and, optionally, `TINYBIRD_API_BASE_URL`. */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.succeed(
+/**
+ * Reads `TINYBIRD_TOKEN` and, optionally, `TINYBIRD_API_BASE_URL`.
+ *
+ * Its configuration is read and checked once, when the layer is built: a
+ * problem there fails the layer with `ConfigError`.
+ */
+export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ envConfig.pipe(
-    /*@__PURE__*/ Effect.mapError(
-      () =>
-        new ConfigError({
-          message: "TINYBIRD_TOKEN environment variable is required",
-        }),
+  /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ envConfig.pipe(
+      /*@__PURE__*/ Effect.mapError(
+        () =>
+          new ConfigError({
+            message: "TINYBIRD_TOKEN environment variable is required",
+          }),
+      ),
     ),
+    (config) => Effect.succeed(config),
   ),
 );
 

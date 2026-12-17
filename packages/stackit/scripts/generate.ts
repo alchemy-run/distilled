@@ -1,12 +1,12 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * STACKIT Effect SDK.
  *
  * Input:  .generated-specs/<service>.json  (one model per STACKIT product,
  *         written by scripts/convert.ts)
- * Output: src/services/<service>.ts  +  src/services/index.ts
+ * Output: src/services/<service>.ts  +  src/services/index.ts, and
+ *         src/unstable-services/ for the alpha and beta product versions
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is STACKIT's provider spec:
@@ -20,6 +20,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * after the product slug (`postgres_flex.ts`) while the barrel exports them
  * camelCased (`postgresFlex.listInstances`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -56,10 +58,6 @@ const spec: SdkSpec = {
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -85,7 +83,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "StackitOpContext",
     commonErrorType: "StackitOpError",
-    commonErrorClasses: ["UnknownStackitError"],
+    serviceErrors: "StackitServiceErrors",
     protocol: "StackitProtocol",
     retry: "Retry.Retry",
   },
@@ -106,5 +104,6 @@ runGeneratorCli({
   patchesDir: false,
   barrelExportName: camel,
   continueOnModelError: true,
+  unstableOutDir: "src/unstable-services",
   spec: () => spec,
 });

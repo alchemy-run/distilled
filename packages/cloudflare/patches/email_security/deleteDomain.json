@@ -1,0 +1,20 @@
+{
+  "description": "Align email_security#SettingsDomainsDelete with distilled cloudflare/email-security deleteSettingDomain",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_security#DeleteDomain/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.email_security#EmailSecurityDomainNotFound"
+        },
+        {
+          "target": "com.cloudflare.email_security#EmailSecurityNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.email_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

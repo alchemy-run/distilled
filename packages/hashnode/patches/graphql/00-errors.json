@@ -1,0 +1,84 @@
+{
+  "description": "Hashnode GraphQL error contracts observed live against https://gql-beta.hashnode.com/ (2026-12-05). Hashnode returns HTTP 200 with GraphQL errors carrying extensions.code: UNAUTHENTICATED (me / publishPost without token), FORBIDDEN (publication without Pro plan), NOT_FOUND (unknown post id), BAD_USER_INPUT (publication with neither id nor host), and GRAPHQL_VALIDATION_FAILED (invalid field selection or missing required args).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/HashnodeUnauthenticated",
+      "value": {
+        "description": "Authentication token missing or rejected.",
+        "category": "auth",
+        "matchers": [
+          {
+            "code": "UNAUTHENTICATED"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/errors/HashnodeForbidden",
+      "value": {
+        "description": "Caller lacks permission or the publication does not have an active Pro plan.",
+        "category": "auth",
+        "matchers": [
+          {
+            "code": "FORBIDDEN"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/errors/HashnodeNotFound",
+      "value": {
+        "description": "The requested Hashnode post, draft, publication, or user does not exist.",
+        "category": "notFound",
+        "matchers": [
+          {
+            "code": "NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/errors/HashnodeBadUserInput",
+      "value": {
+        "description": "Invalid argument, input value, or GraphQL document validation failure.",
+        "category": "badRequest",
+        "matchers": [
+          {
+            "code": "BAD_USER_INPUT"
+          },
+          {
+            "code": "GRAPHQL_VALIDATION_FAILED"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/errors/HashnodeInternalError",
+      "value": {
+        "description": "Hashnode server reported an internal GraphQL error.",
+        "category": "server",
+        "matchers": [
+          {
+            "code": "INTERNAL_SERVER_ERROR"
+          }
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/globalErrors",
+      "value": [
+        "HashnodeUnauthenticated",
+        "HashnodeForbidden",
+        "HashnodeNotFound",
+        "HashnodeBadUserInput",
+        "HashnodeInternalError"
+      ]
+    }
+  ]
+}

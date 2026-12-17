@@ -1,0 +1,21 @@
+{
+  "description": "appManagement.create declares files as an array whose only allOf entry is a description, so convert reads it as an untyped document. The wire takes the same non-empty list of { path, content, encoding: \"base64\" }, { path, object, size } or { path, content } as apps.deploy (observed 2026-12-02 on executor-selfhost 2.0.0-beta.79).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.executor.api#CreateAppRequestFilesList",
+      "value": {
+        "type": "list",
+        "member": { "target": "com.executor.api#DeployNewAppRequestFilesItem" },
+        "traits": {
+          "smithy.api#documentation": "The complete source: a root index.ts and a package.json whose dependencies.apps is the exact version framework.release returns."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.executor.api#AppManagementCreateRequest/members/files/target",
+      "value": "com.executor.api#CreateAppRequestFilesList"
+    }
+  ]
+}

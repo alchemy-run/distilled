@@ -11,5 +11,5 @@
     "rewriteRelativeImportExtensions": false,
     "customConditions": ["bun"]
   },
-  "references": [{ "path": "../core" }, { "path": "../dev" }]
+  "references": [{ "path": "./tsconfig.json" }, { "path": "../core" }, { "path": "../dev" }]
 }

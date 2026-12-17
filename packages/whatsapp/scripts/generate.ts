@@ -22,6 +22,7 @@
  * operation reaches it, so every tagged shape is rooted here and emitted
  * as a type, like packages/github's webhook payloads.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -92,15 +93,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings: Redacted on the way out, `string | Redacted`
-  // accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings: Redacted both ways: decoded values arrive Redacted, and
+  // a caller sends Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — wire names ARE
   // the TS names, so no runtime case discrimination is needed.
@@ -125,7 +122,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "WhatsAppOpContext",
     commonErrorType: "WhatsAppOpError",
-    commonErrorClasses: ["UnknownWhatsAppError"],
+    serviceErrors: "WhatsAppServiceErrors",
     protocol: "WhatsAppProtocol",
     retry: "Retry.Retry",
   },

@@ -1,0 +1,17 @@
+{
+  "description": "`web_analytics_token` is the Web Analytics site token that Pages puts in the public beacon snippet of every page it serves, so it is not a secret. The shared secret-name rule marks names that end in `token`; this removes the mark.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.pages#CreatePageRequestBuildConfig/members/web_analytics_token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.pages#PagesBuildConfig/members/web_analytics_token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.pages#EditPageRequestBuildConfig/members/web_analytics_token/traits/smithy.api#sensitive"
+    }
+  ]
+}

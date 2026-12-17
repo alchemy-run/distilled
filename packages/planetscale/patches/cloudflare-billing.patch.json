@@ -1,0 +1,36 @@
+{
+  "description": "CreateDatabase: the spec omits the Cloudflare billing proof that creates a database billed through Cloudflare. Transcribed from the official clients: planetscale-go CreateDatabaseRequest (cloudflare_account_id, cloudflare_timestamp, cloudflare_signature) and pscale `database create --cloudflare-billing`. The values come from Cloudflare's create-hyperdrive-database-signature; the signature is a credential.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.planetscale.api#CreateDatabaseRequest/members/cloudflare_account_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The Cloudflare account that pays for the database. Set with `cloudflare_timestamp` and `cloudflare_signature`, from Cloudflare's create database signature call."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.planetscale.api#CreateDatabaseRequest/members/cloudflare_timestamp",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The Unix timestamp, in seconds, at which Cloudflare issued the signature."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.planetscale.api#CreateDatabaseRequest/members/cloudflare_signature",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "Cloudflare's signed authorization to bill the database to `cloudflare_account_id`."
+        }
+      }
+    }
+  ]
+}

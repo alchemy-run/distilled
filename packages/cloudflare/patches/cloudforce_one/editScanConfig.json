@@ -1,0 +1,14 @@
+{
+  "description": "Align cloudforce_one#ScansConfigEdit with distilled cloudflare/cloudforce-one patchScanConfig",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cloudforce_one#EditScanConfig/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.cloudforce_one#ScanConfigNotFound"
+        }
+      ]
+    }
+  ]
+}

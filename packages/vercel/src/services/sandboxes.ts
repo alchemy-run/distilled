@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { VercelServiceErrors } from "../errors.ts";
 import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -35,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -79,7 +104,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -90,16 +121,22 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesByNameForkV2RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesByNameForkV2RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesByNameForkV2RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -177,11 +214,11 @@ export interface CreateSandboxesByNameForkV2RequestNetworkPolicyCase0InjectionRu
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesByNameForkV2RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesByNameForkV2RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesByNameForkV2RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesByNameForkV2RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?:
     | CreateSandboxesByNameForkV2RequestNetworkPolicyCase0AllowedDomainsList
     | undefined;
@@ -320,6 +357,8 @@ export type CreateSandboxesByNameForkV2RequestMountsValueMode = "snapshot" | "re
 export interface CreateSandboxesByNameForkV2RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesByNameForkV2RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -419,6 +458,8 @@ export interface CreateSandboxesByNameForkV2Request {
   persistent?: boolean | undefined;
   /** Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox. */
   snapshotExpiration?: CreateSandboxesByNameForkV2RequestSnapshotExpiration | undefined;
+  /** How long before a session expires, in milliseconds, the `sandbox.session.expiring` webhook is sent. Defaults to the source sandbox setting. */
+  expiryNotificationLeadTime?: number | undefined;
   /** Protect the N most recent snapshots with different expiration/deletion behavior. */
   keepLastSnapshots?: CreateSandboxesByNameForkV2RequestKeepLastSnapshots | undefined;
   /** Key-value tags to associate with the sandbox. Maximum 5 tags. */
@@ -438,6 +479,13 @@ export interface SandboxPublicRoute {
 export type CreateSandboxesByNameForkV2ResponseRoutesList = Array<SandboxPublicRoute>;
 /** CPU architecture of the sandbox. This value does not change. */
 export type NamedSandboxArchitecture = "amd64" | "arm64";
+/** The Vercel managed credentials the sandbox has configured. Absent when it has none. */
+export interface NamedSandboxCredentials {
+  /** The sandbox can call AI Gateway models. */
+  aiGateway?: boolean | undefined;
+  /** The sandbox can install the team's private npm packages. */
+  npm?: boolean | undefined;
+}
 /** The regions the sandbox fails over to. Empty when it does not fail over. */
 export type NamedSandboxFailoverRegionsItem =
   | "arn1"
@@ -508,6 +556,8 @@ export interface NamedSandbox {
   architecture?: NamedSandboxArchitecture | undefined;
   /** The time when the named sandbox was created, in milliseconds since the epoch. */
   createdAt: number;
+  /** The Vercel managed credentials the sandbox has configured. Absent when it has none. */
+  credentials?: NamedSandboxCredentials | undefined;
   /** Current session ID the sandbox is pointing to. */
   currentSessionId: string;
   /** Current snapshot ID that the named sandbox is pointing to. */
@@ -516,6 +566,8 @@ export interface NamedSandbox {
   cwd?: string | undefined;
   /** The time at which the currently running sandbox will time out, in milliseconds since the epoch. Only present while a session is running. */
   expiresAt?: number | undefined;
+  /** How long before a session expires, in milliseconds, the `sandbox.session.expiring` webhook is sent. It affects only that webhook. When a deadline is closer than the lead time, the webhook is sent right away: at the start of a session whose timeout is shorter, and after each extension that leaves the deadline within the lead time. */
+  expiryNotificationLeadTime: number;
   /** The regions the sandbox fails over to. Empty when it does not fail over. */
   failoverRegions?: NamedSandboxFailoverRegionsList | undefined;
   /** Owner-qualified, digest-pinned reference of the container image the sandbox was created from ("{team}/{project}/{repository}@{manifestDigest}"). */
@@ -645,6 +697,8 @@ export type SessionStatus =
   | "snapshotting"
   | "stopped"
   | "stopping";
+/** Why the sandbox stopped: `requested` for a stop requested through the API, `snapshot` for a stop to take a snapshot, `timeout` when the sandbox reached its timeout, `exited` when its main process exited on its own, and `error` when it failed or was stopped by the platform. */
+export type SessionStopReason = "error" | "exited" | "requested" | "snapshot" | "timeout";
 /** The workload type of this sandbox. */
 export type SessionWorkloadType = "sandbox" | "v0";
 /** This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of "sandbox" as the response wrapper key. */
@@ -690,6 +744,8 @@ export interface Session {
   status: SessionStatus;
   /** The time when the sandbox was stopped, in milliseconds since the epoch. */
   stoppedAt?: number | undefined;
+  /** Why the sandbox stopped: `requested` for a stop requested through the API, `snapshot` for a stop to take a snapshot, `timeout` when the sandbox reached its timeout, `exited` when its main process exited on its own, and `error` when it failed or was stopped by the platform. */
+  stopReason?: SessionStopReason | undefined;
   /** The maximum amount of time the sandbox will run for in milliseconds. */
   timeout: number;
   /** The last time the sandbox was updated, in milliseconds since the epoch. */
@@ -704,14 +760,14 @@ export interface CreateSandboxesByNameForkV2Response {
   sandbox: NamedSandbox;
   session: Session;
 }
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesByNameForkV3RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesByNameForkV3RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesByNameForkV3RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -779,11 +835,11 @@ export interface CreateSandboxesByNameForkV3RequestNetworkPolicyCase0InjectionRu
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesByNameForkV3RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesByNameForkV3RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesByNameForkV3RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesByNameForkV3RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?:
     | CreateSandboxesByNameForkV3RequestNetworkPolicyCase0AllowedDomainsList
     | undefined;
@@ -918,6 +974,8 @@ export type CreateSandboxesByNameForkV3RequestMountsValueMode = "snapshot" | "re
 export interface CreateSandboxesByNameForkV3RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesByNameForkV3RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -1020,6 +1078,8 @@ export interface CreateSandboxesByNameForkV3Request {
   persistent?: boolean | undefined;
   /** Default snapshot expiration time in milliseconds. Defaults to 7 days. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox. */
   snapshotExpiration?: CreateSandboxesByNameForkV3RequestSnapshotExpiration | undefined;
+  /** How long before a session expires, in milliseconds, the `sandbox.session.expiring` webhook is sent. Defaults to the source sandbox setting. */
+  expiryNotificationLeadTime?: number | undefined;
   /** Protect the N most recent snapshots with different expiration/deletion behavior. Persistent sandboxes default to keeping only the last snapshot (evicted snapshots are deleted). Set to null to disable the limit. */
   keepLastSnapshots?: CreateSandboxesByNameForkV3RequestKeepLastSnapshots | undefined;
   /** Key-value tags to associate with the sandbox. Maximum 5 tags. */
@@ -1104,14 +1164,14 @@ export interface CreateSandboxesSessionsBySessionIdSnapshotV3Response {
   session: Session;
   snapshot: Snapshot;
 }
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesV2RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesV2RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesV2RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -1177,11 +1237,11 @@ export interface CreateSandboxesV2RequestNetworkPolicyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesV2RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesV2RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesV2RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesV2RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: CreateSandboxesV2RequestNetworkPolicyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: CreateSandboxesV2RequestNetworkPolicyCase0AllowedCIDRsList | undefined;
@@ -1298,7 +1358,6 @@ export type CreateSandboxesV2RequestNetworkPolicy =
   | CreateSandboxesV2RequestNetworkPolicyCase1;
 /** The runtime environment for the sandbox. Determines the pre-installed language runtimes and tools available. */
 export type CreateSandboxesV2RequestRuntime = "node22" | "node24" | "node26" | "python3.13";
-/** CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes default to amd64. Must match the source. ARM64 creation requires API v3 or v4 without runtime and team access. */
 export type CreateSandboxesV2RequestArchitecture = "amd64" | "arm64";
 /** Resources to define the VM */
 export type CreateSandboxesV2RequestResources = CreateSandboxesByNameForkV2RequestResources;
@@ -1311,7 +1370,7 @@ export interface CreateSandboxesV2RequestSourceCase0 {
   /** Username for Git authentication. Required together with password for private repositories. */
   username?: string | undefined;
   /** Password or personal access token for Git authentication. Required together with username for private repositories. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Create a shallow clone with history truncated to the specified number of commits. Useful for faster cloning of large repositories. */
   depth?: number | undefined;
   /** The specific commit SHA, branch name, or tag to checkout after cloning. */
@@ -1336,6 +1395,13 @@ export type CreateSandboxesV2RequestSource =
   | CreateSandboxesV2RequestSourceCase0
   | CreateSandboxesV2RequestSourceCase1
   | CreateSandboxesV2RequestSourceCase2;
+/** Managed credentials to provision for the sandbox. */
+export interface CreateSandboxesV2RequestCredentials {
+  /** The sandbox can install the team's private npm packages. */
+  npm?: unknown | undefined;
+  /** The sandbox can call AI Gateway models. */
+  aiGateway?: unknown | undefined;
+}
 /** List of ports to expose from the sandbox. Each port will be accessible via a unique URL. Maximum of 15 ports can be exposed. */
 export type CreateSandboxesV2RequestPortsList = Array<number>;
 /** Default environment variables for the sandbox. These are inherited by all commands unless overridden. */
@@ -1345,6 +1411,8 @@ export type CreateSandboxesV2RequestMountsValueMode = "snapshot" | "read-write";
 export interface CreateSandboxesV2RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesV2RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -1420,13 +1488,14 @@ export interface CreateSandboxesV2Request {
   networkPolicy?: CreateSandboxesV2RequestNetworkPolicy | undefined;
   /** The runtime environment for the sandbox. Determines the pre-installed language runtimes and tools available. */
   runtime?: CreateSandboxesV2RequestRuntime | (string & {}) | undefined;
-  /** CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes default to amd64. Must match the source. ARM64 creation requires API v3 or v4 without runtime and team access. */
   architecture?: CreateSandboxesV2RequestArchitecture | (string & {}) | undefined;
   /** Resources to define the VM */
   resources?: CreateSandboxesByNameForkV2RequestResources | undefined;
   /** The source from which to initialize the sandbox filesystem. Can be a Git repository, a tarball URL, or an existing snapshot. */
   source?: CreateSandboxesV2RequestSource | undefined;
-  /** The target project slug or ID in which the sandbox will be assigned to. */
+  /** Managed credentials to provision for the sandbox. */
+  credentials?: CreateSandboxesV2RequestCredentials | undefined;
+  /** The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project. */
   projectId?: string | undefined;
   /** List of ports to expose from the sandbox. Each port will be accessible via a unique URL. Maximum of 15 ports can be exposed. */
   ports?: CreateSandboxesV2RequestPortsList | undefined;
@@ -1450,6 +1519,8 @@ export interface CreateSandboxesV2Request {
   persistent?: boolean | undefined;
   /** Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox. */
   snapshotExpiration?: CreateSandboxesV2RequestSnapshotExpiration | undefined;
+  /** How long before a session expires, in milliseconds, the `sandbox.session.expiring` webhook is sent. It affects only that webhook. When a deadline is closer than the lead time, the webhook is sent right away: at the start of a session whose timeout is shorter, and after each extension that leaves the deadline within the lead time. Defaults to 1 minute. Takes effect from the next session. */
+  expiryNotificationLeadTime?: number | undefined;
   /** Protect the N most recent snapshots with different expiration/deletion behavior. */
   keepLastSnapshots?: CreateSandboxesV2RequestKeepLastSnapshots | undefined;
   /** Key-value tags to associate with the sandbox. Maximum 5 tags. */
@@ -1461,14 +1532,14 @@ export interface CreateSandboxesV2Response {
   sandbox: NamedSandbox;
   session: Session;
 }
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesV3RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesV3RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesV3RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -1534,11 +1605,11 @@ export interface CreateSandboxesV3RequestNetworkPolicyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesV3RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesV3RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesV3RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesV3RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: CreateSandboxesV3RequestNetworkPolicyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: CreateSandboxesV3RequestNetworkPolicyCase0AllowedCIDRsList | undefined;
@@ -1653,7 +1724,6 @@ export interface CreateSandboxesV3RequestNetworkPolicyCase1 {
 export type CreateSandboxesV3RequestNetworkPolicy =
   | CreateSandboxesV3RequestNetworkPolicyCase0
   | CreateSandboxesV3RequestNetworkPolicyCase1;
-/** CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes default to amd64. Must match the source. ARM64 creation requires API v3 or v4 without runtime and team access. */
 export type CreateSandboxesV3RequestArchitecture = "amd64" | "arm64";
 /** Resources to define the VM */
 export type CreateSandboxesV3RequestResources = CreateSandboxesByNameForkV2RequestResources;
@@ -1668,6 +1738,8 @@ export type CreateSandboxesV3RequestSource =
   | CreateSandboxesV2RequestSourceCase0
   | CreateSandboxesV2RequestSourceCase1
   | CreateSandboxesV2RequestSourceCase2;
+/** Managed credentials to provision for the sandbox. */
+export type CreateSandboxesV3RequestCredentials = CreateSandboxesV2RequestCredentials;
 /** List of ports to expose from the sandbox. Each port will be accessible via a unique URL. Maximum of 15 ports can be exposed. */
 export type CreateSandboxesV3RequestPortsList = Array<number>;
 /** Default environment variables for the sandbox. These are inherited by all commands unless overridden. */
@@ -1677,6 +1749,8 @@ export type CreateSandboxesV3RequestMountsValueMode = "snapshot" | "read-write";
 export interface CreateSandboxesV3RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesV3RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -1750,13 +1824,14 @@ export interface CreateSandboxesV3Request {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   networkPolicy?: CreateSandboxesV3RequestNetworkPolicy | undefined;
-  /** CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes default to amd64. Must match the source. ARM64 creation requires API v3 or v4 without runtime and team access. */
   architecture?: CreateSandboxesV3RequestArchitecture | (string & {}) | undefined;
   /** Resources to define the VM */
   resources?: CreateSandboxesByNameForkV2RequestResources | undefined;
   /** The source from which to initialize the sandbox filesystem. Can be a Git repository, a tarball URL, or an existing snapshot. */
   source?: CreateSandboxesV3RequestSource | undefined;
-  /** The target project slug or ID in which the sandbox will be assigned to. */
+  /** Managed credentials to provision for the sandbox. */
+  credentials?: CreateSandboxesV2RequestCredentials | undefined;
+  /** The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project. */
   projectId?: string | undefined;
   /** List of ports to expose from the sandbox. Each port will be accessible via a unique URL. Maximum of 15 ports can be exposed. */
   ports?: CreateSandboxesV3RequestPortsList | undefined;
@@ -1780,6 +1855,8 @@ export interface CreateSandboxesV3Request {
   persistent?: boolean | undefined;
   /** Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox. */
   snapshotExpiration?: CreateSandboxesV3RequestSnapshotExpiration | undefined;
+  /** How long before a session expires, in milliseconds, the `sandbox.session.expiring` webhook is sent. It affects only that webhook. When a deadline is closer than the lead time, the webhook is sent right away: at the start of a session whose timeout is shorter, and after each extension that leaves the deadline within the lead time. Defaults to 1 minute. Takes effect from the next session. */
+  expiryNotificationLeadTime?: number | undefined;
   /** Protect the N most recent snapshots with different expiration/deletion behavior. */
   keepLastSnapshots?: CreateSandboxesV3RequestKeepLastSnapshots | undefined;
   /** Key-value tags to associate with the sandbox. Maximum 5 tags. */
@@ -1791,14 +1868,14 @@ export interface CreateSandboxesV3Response {
   sandbox: NamedSandbox;
   session: Session;
 }
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesV4RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesV4RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesV4RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -1864,11 +1941,11 @@ export interface CreateSandboxesV4RequestNetworkPolicyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesV4RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesV4RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesV4RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesV4RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: CreateSandboxesV4RequestNetworkPolicyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: CreateSandboxesV4RequestNetworkPolicyCase0AllowedCIDRsList | undefined;
@@ -1983,7 +2060,6 @@ export interface CreateSandboxesV4RequestNetworkPolicyCase1 {
 export type CreateSandboxesV4RequestNetworkPolicy =
   | CreateSandboxesV4RequestNetworkPolicyCase0
   | CreateSandboxesV4RequestNetworkPolicyCase1;
-/** CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes default to amd64. Must match the source. ARM64 creation requires API v3 or v4 without runtime and team access. */
 export type CreateSandboxesV4RequestArchitecture = "amd64" | "arm64";
 /** Resources to define the VM */
 export type CreateSandboxesV4RequestResources = CreateSandboxesByNameForkV2RequestResources;
@@ -1998,6 +2074,8 @@ export type CreateSandboxesV4RequestSource =
   | CreateSandboxesV2RequestSourceCase0
   | CreateSandboxesV2RequestSourceCase1
   | CreateSandboxesV2RequestSourceCase2;
+/** Managed credentials to provision for the sandbox. */
+export type CreateSandboxesV4RequestCredentials = CreateSandboxesV2RequestCredentials;
 /** List of ports to expose from the sandbox. Each port will be accessible via a unique URL. Maximum of 15 ports can be exposed. */
 export type CreateSandboxesV4RequestPortsList = Array<number>;
 /** Default environment variables for the sandbox. These are inherited by all commands unless overridden. */
@@ -2007,6 +2085,8 @@ export type CreateSandboxesV4RequestMountsValueMode = "snapshot" | "read-write";
 export interface CreateSandboxesV4RequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: CreateSandboxesV4RequestMountsValueMode | (string & {}) | undefined;
 }
@@ -2083,13 +2163,14 @@ export interface CreateSandboxesV4Request {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   networkPolicy?: CreateSandboxesV4RequestNetworkPolicy | undefined;
-  /** CPU architecture. Inherits a snapshot or single image manifest when omitted. Image indexes default to amd64. Must match the source. ARM64 creation requires API v3 or v4 without runtime and team access. */
   architecture?: CreateSandboxesV4RequestArchitecture | (string & {}) | undefined;
   /** Resources to define the VM */
   resources?: CreateSandboxesByNameForkV2RequestResources | undefined;
   /** The source from which to initialize the sandbox filesystem. Can be a Git repository, a tarball URL, or an existing snapshot. */
   source?: CreateSandboxesV4RequestSource | undefined;
-  /** The target project slug or ID in which the sandbox will be assigned to. */
+  /** Managed credentials to provision for the sandbox. */
+  credentials?: CreateSandboxesV2RequestCredentials | undefined;
+  /** The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project. */
   projectId?: string | undefined;
   /** List of ports to expose from the sandbox. Each port will be accessible via a unique URL. Maximum of 15 ports can be exposed. */
   ports?: CreateSandboxesV4RequestPortsList | undefined;
@@ -2113,6 +2194,8 @@ export interface CreateSandboxesV4Request {
   persistent?: boolean | undefined;
   /** Default snapshot expiration time in milliseconds. Defaults to 7 days. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox. */
   snapshotExpiration?: CreateSandboxesV4RequestSnapshotExpiration | undefined;
+  /** How long before a session expires, in milliseconds, the `sandbox.session.expiring` webhook is sent. It affects only that webhook. When a deadline is closer than the lead time, the webhook is sent right away: at the start of a session whose timeout is shorter, and after each extension that leaves the deadline within the lead time. Defaults to 1 minute. Takes effect from the next session. */
+  expiryNotificationLeadTime?: number | undefined;
   /** Protect the N most recent snapshots with different expiration/deletion behavior. Persistent sandboxes default to keeping only the last snapshot (evicted snapshots are deleted). Set to null to disable the limit. */
   keepLastSnapshots?: CreateSandboxesV4RequestKeepLastSnapshots | undefined;
   /** Key-value tags to associate with the sandbox. Maximum 5 tags. */
@@ -2139,48 +2222,6 @@ export interface CreateSessionDirectoryRequest {
   recursive?: boolean | undefined;
 }
 export type CreateSessionDirectoryResponse = unknown;
-export interface DeleteDriveRequest {
-  /** Name for the drive. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores). */
-  name: string;
-  /** The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project. */
-  projectId?: string | undefined;
-  /** The Team identifier to perform the request on behalf of. */
-  teamId?: string | undefined;
-  /** The Team slug to perform the request on behalf of. */
-  slug?: string | undefined;
-}
-/** The workload type of this drive. */
-export type DriveWorkloadType = "sandbox" | "v0";
-/** This object contains information related to a Vercel Sandbox Drive. */
-export interface Drive {
-  /** The time when the drive was created, in milliseconds since the epoch. */
-  createdAt: number;
-  /** Current sandbox name the drive is attached to, if any. */
-  currentSandboxName?: string | undefined;
-  /** Current session ID the drive is attached to, if any. */
-  currentSessionId?: string | undefined;
-  /** The unique drive ID. */
-  id: string;
-  /** The maximum drive size in bytes. */
-  maxSizeBytes: number;
-  /** The unique drive name within the project. */
-  name: string;
-  /** The ID of the source drive when this drive is a fork. */
-  parentDriveId?: string | undefined;
-  /** The project that owns the drive. */
-  projectId: string;
-  /** The region where the drive is stored. */
-  region: string;
-  /** The ID of the original drive at the root of this fork. */
-  rootDriveId?: string | undefined;
-  /** The last time the drive was updated, in milliseconds since the epoch. */
-  updatedAt: number;
-  /** The workload type of this drive. */
-  workloadType?: DriveWorkloadType | undefined;
-}
-export interface DeleteDriveResponse {
-  drive: Drive;
-}
 export interface DeleteSandboxRequest {
   /** The sandbox name to delete. */
   name: string;
@@ -2220,32 +2261,6 @@ export interface ExtendSessionTimeoutRequest {
 export interface ExtendSessionTimeoutResponse {
   session: Session;
 }
-export interface ForkDriveRequest {
-  /** Name of the source drive to fork. */
-  name: string;
-  /** The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project. */
-  projectId?: string | undefined;
-  /** The Team identifier to perform the request on behalf of. */
-  teamId?: string | undefined;
-  /** The Team slug to perform the request on behalf of. */
-  slug?: string | undefined;
-}
-export interface ForkDriveResponse {
-  drive: Drive;
-}
-export interface GetDriveRequest {
-  /** The drive name or ID. */
-  nameOrId: string;
-  /** The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project. */
-  projectId?: string | undefined;
-  /** The Team identifier to perform the request on behalf of. */
-  teamId?: string | undefined;
-  /** The Team slug to perform the request on behalf of. */
-  slug?: string | undefined;
-}
-export interface GetDriveResponse {
-  drive: Drive;
-}
 export interface GetNamedSandboxRequest {
   /** Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores). */
   name: string;
@@ -2265,44 +2280,6 @@ export interface GetNamedSandboxResponse {
   sandbox: NamedSandbox;
   session: Session;
 }
-/** Region where the drive is stored. Defaults to iad1. */
-export type GetOrCreateDriveRequestRegion =
-  | "iad1"
-  | "sfo1"
-  | "cle1"
-  | "cdg1"
-  | "fra1"
-  | "arn1"
-  | "sin1"
-  | "pdx1"
-  | "lhr1"
-  | "icn1"
-  | "bom1"
-  | "cpt1"
-  | "dub1"
-  | "gru1"
-  | "hkg1"
-  | "syd1"
-  | "yul1"
-  | "hnd1"
-  | "kix1";
-export interface GetOrCreateDriveRequest {
-  /** Name for the drive. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores). */
-  name: string;
-  /** The Team identifier to perform the request on behalf of. */
-  teamId?: string | undefined;
-  /** The Team slug to perform the request on behalf of. */
-  slug?: string | undefined;
-  /** The project ID or name to associate the drive with. Required unless using a Vercel OIDC token scoped to a project. */
-  projectId?: string | undefined;
-  /** Maximum drive size in bytes. Must be a multiple of 4096 bytes. Defaults to 1 TiB when omitted (1 GiB for Hobby). The maximum quota is 16 TiB. Request a quota above 16 TiB at https://vercel.com/help. */
-  maxSizeBytes?: number | undefined;
-  /** Region where the drive is stored. Defaults to iad1. */
-  region?: GetOrCreateDriveRequestRegion | (string & {}) | undefined;
-}
-export interface GetOrCreateDriveResponse {
-  drive: Drive;
-}
 export interface GetSessionRequest {
   /** The unique identifier of the session to retrieve. */
   sessionId: string;
@@ -2321,7 +2298,7 @@ export interface GetSessionCommandRequest {
   sessionId: string;
   /** The unique identifier of the command to retrieve. */
   cmdId: string;
-  /** If set to "true", the request will block until the command finishes execution. Useful for synchronously waiting for command completion. */
+  /** If set to "true", the request will block until the command finishes execution and the response will include its exit code. Otherwise, `exitCode` is `null` unless a previous request waited for the command to finish. */
   wait?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -2338,7 +2315,7 @@ export interface SessionCommand {
   cwd: string;
   /** Duration of the command execution in milliseconds. */
   durationMs?: number | undefined;
-  /** If the command did finish, the exit code. */
+  /** The exit code of the command, or `null` if no exit code has been recorded. The exit code is recorded only when a request waits for the command to finish (`wait=true` when running or getting the command). Polling without `wait=true` returns `null` until such a request records it, even if the command has already finished. */
   exitCode: number | null;
   /** The ID of the command. */
   id: string;
@@ -2389,37 +2366,6 @@ export interface KillSessionCommandRequest {
 export interface KillSessionCommandResponse {
   command: SessionCommand;
 }
-/** Field to sort drives by. */
-export type ListDrivesRequestSortBy = "createdAt" | "updatedAt" | "name";
-/** Sort direction for results. */
-export type ListDrivesRequestSortOrder = "asc" | "desc";
-export interface ListDrivesRequest {
-  /** The project ID or name associated with the drives. Required unless using a Vercel OIDC token scoped to a project. */
-  projectId?: string | undefined;
-  /** Maximum number of drives to return in the response. Used for pagination. */
-  limit?: number | undefined;
-  /** Opaque pagination cursor from a previous response. */
-  cursor?: string | undefined;
-  /** Field to sort drives by. */
-  sortBy?: ListDrivesRequestSortBy | (string & {}) | undefined;
-  /** Filter drives whose name starts with this prefix. Only valid when sortBy=name. */
-  namePrefix?: string | undefined;
-  /** Sort direction for results. */
-  sortOrder?: ListDrivesRequestSortOrder | (string & {}) | undefined;
-  /** The Team identifier to perform the request on behalf of. */
-  teamId?: string | undefined;
-  /** The Team slug to perform the request on behalf of. */
-  slug?: string | undefined;
-}
-export type ListDrivesResponseDrivesList = Array<Drive>;
-export interface ListDrivesResponsePagination {
-  count: number;
-  next: string | null;
-}
-export interface ListDrivesResponse {
-  drives: ListDrivesResponseDrivesList;
-  pagination: ListDrivesResponsePagination;
-}
 /** Field to sort by. */
 export type ListNamedSandboxesRequestSortBy =
   | "createdAt"
@@ -2431,10 +2377,10 @@ export type ListNamedSandboxesRequestSortOrder = "asc" | "desc";
 /** Filter named sandboxes by status. Only valid when sortBy is createdAt. */
 export type ListNamedSandboxesRequestStatus = "running" | "stopping" | "stopped";
 export type ListNamedSandboxesRequestTagsCase1List = Array<string>;
-/** Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time. */
+/** Filter sandboxes by tag. Format: "key:value". Only one tag filter is supported at a time. */
 export type ListNamedSandboxesRequestTags = string | ListNamedSandboxesRequestTagsCase1List;
 export interface ListNamedSandboxesRequest {
-  /** The unique identifier or name of the project to list named sandboxes for. */
+  /** The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project. */
   project?: string | undefined;
   /** Maximum number of named sandboxes to return in the response. Used for pagination. */
   limit?: number | undefined;
@@ -2448,17 +2394,20 @@ export interface ListNamedSandboxesRequest {
   sortOrder?: ListNamedSandboxesRequestSortOrder | (string & {}) | undefined;
   /** Filter named sandboxes by status. Only valid when sortBy is createdAt. */
   status?: ListNamedSandboxesRequestStatus | (string & {}) | undefined;
-  /** Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time. */
+  /** Filter sandboxes by tag. Format: "key:value". Only one tag filter is supported at a time. */
   tags?: ListNamedSandboxesRequestTags | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type ListNamedSandboxesResponsePagination = ListDrivesResponsePagination;
+export interface ListNamedSandboxesResponsePagination {
+  count: number;
+  next: string | null;
+}
 export type ListNamedSandboxesResponseSandboxesList = Array<NamedSandbox>;
 export interface ListNamedSandboxesResponse {
-  pagination: ListDrivesResponsePagination;
+  pagination: ListNamedSandboxesResponsePagination;
   sandboxes: ListNamedSandboxesResponseSandboxesList;
 }
 export interface ListSessionCommandsRequest {
@@ -2491,10 +2440,10 @@ export interface ListSessionsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type ListSessionsResponseBodyCase1Pagination = ListDrivesResponsePagination;
+export type ListSessionsResponseBodyCase1Pagination = ListNamedSandboxesResponsePagination;
 export type ListSessionsResponseBodyCase1SessionsList = Array<Session>;
 export interface ListSessionsResponseBodyCase1 {
-  pagination: ListDrivesResponsePagination;
+  pagination: ListNamedSandboxesResponsePagination;
   sessions: ListSessionsResponseBodyCase1SessionsList;
 }
 export type ListSessionsResponseBody = unknown | ListSessionsResponseBodyCase1;
@@ -2517,10 +2466,10 @@ export interface ListSessionSnapshotsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type ListSessionSnapshotsResponseBodyCase1Pagination = ListDrivesResponsePagination;
+export type ListSessionSnapshotsResponseBodyCase1Pagination = ListNamedSandboxesResponsePagination;
 export type ListSessionSnapshotsResponseBodyCase1SnapshotsList = Array<Snapshot>;
 export interface ListSessionSnapshotsResponseBodyCase1 {
-  pagination: ListDrivesResponsePagination;
+  pagination: ListNamedSandboxesResponsePagination;
   snapshots: ListSessionSnapshotsResponseBodyCase1SnapshotsList;
 }
 export type ListSessionSnapshotsResponseBody = unknown | ListSessionSnapshotsResponseBodyCase1;
@@ -2609,14 +2558,14 @@ export interface UpdateSandboxRequestKeepLastSnapshotsCase1 {
 export type UpdateSandboxRequestKeepLastSnapshots =
   | string
   | UpdateSandboxRequestKeepLastSnapshotsCase1;
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type UpdateSandboxRequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type UpdateSandboxRequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type UpdateSandboxRequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -2679,11 +2628,11 @@ export interface UpdateSandboxRequestNetworkPolicyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type UpdateSandboxRequestNetworkPolicyCase0InjectionRulesList =
   Array<UpdateSandboxRequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface UpdateSandboxRequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: UpdateSandboxRequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: UpdateSandboxRequestNetworkPolicyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: UpdateSandboxRequestNetworkPolicyCase0AllowedCIDRsList | undefined;
@@ -2842,6 +2791,8 @@ export type UpdateSandboxRequestMountsValueMode = "snapshot" | "read-write";
 export interface UpdateSandboxRequestMountsValue {
   /** Name of the drive to mount. The drive must already exist. */
   drive: string;
+  /** Named snapshot from the drive to mount as read-only. */
+  snapshot?: string | undefined;
   /** Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time. */
   mode?: UpdateSandboxRequestMountsValueMode | (string & {}) | undefined;
 }
@@ -2876,6 +2827,8 @@ export interface UpdateSandboxRequest {
   persistent?: boolean | undefined;
   /** Default snapshot expiration time in milliseconds. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox. */
   snapshotExpiration?: UpdateSandboxRequestSnapshotExpiration | undefined;
+  /** How long before a session expires, in milliseconds, the `sandbox.session.expiring` webhook is sent. It affects only that webhook. When a deadline is closer than the lead time, the webhook is sent right away: at the start of a session whose timeout is shorter, and after each extension that leaves the deadline within the lead time. Defaults to 1 minute. Takes effect from the next session. */
+  expiryNotificationLeadTime?: number | undefined;
   /** Protect the N most recent snapshots with different expiration/deletion behavior. Set to null to clear. */
   keepLastSnapshots?: UpdateSandboxRequestKeepLastSnapshots | undefined;
   networkPolicy?: UpdateSandboxRequestNetworkPolicy | undefined;
@@ -2912,14 +2865,14 @@ export type UpdateSandboxResponseBody =
   | UpdateSandboxResponseBodyCase0
   | UpdateSandboxResponseBodyCase1;
 export type UpdateSandboxResponse = UpdateSandboxResponseBody;
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type UpdateSessionNetworkPolicyRequestBodyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type UpdateSessionNetworkPolicyRequestBodyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type UpdateSessionNetworkPolicyRequestBodyCase0AllowedCIDRsList = Array<string>;
@@ -2985,11 +2938,11 @@ export interface UpdateSessionNetworkPolicyRequestBodyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type UpdateSessionNetworkPolicyRequestBodyCase0InjectionRulesList =
   Array<UpdateSessionNetworkPolicyRequestBodyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface UpdateSessionNetworkPolicyRequestBodyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: UpdateSessionNetworkPolicyRequestBodyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: UpdateSessionNetworkPolicyRequestBodyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: UpdateSessionNetworkPolicyRequestBodyCase0AllowedCIDRsList | undefined;
@@ -3152,19 +3105,19 @@ export type CreateSandboxesByNameForkV2Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
-/** Fork a named sandbox Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and -- unlike the SDK-side fork -- environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. */
+/** Fork a named sandbox Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and -- unlike the SDK-side fork -- environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. */
 export const createSandboxesByNameForkV2: API.OperationMethod<
   CreateSandboxesByNameForkV2Request,
   CreateSandboxesByNameForkV2Response,
   CreateSandboxesByNameForkV2Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(609, __c38, 1) as any as S.Schema<CreateSandboxesByNameForkV2Request>,
-  output: __S(624, __c39, 0) as any as S.Schema<CreateSandboxesByNameForkV2Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  input: __S(497, __c31, 1) as any as S.Schema<CreateSandboxesByNameForkV2Request>,
+  output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesByNameForkV2Response>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3176,19 +3129,19 @@ export type CreateSandboxesByNameForkV3Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
-/** Fork a named sandbox Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and -- unlike the SDK-side fork -- environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit). */
+/** Fork a named sandbox Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and -- unlike the SDK-side fork -- environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit). */
 export const createSandboxesByNameForkV3: API.OperationMethod<
   CreateSandboxesByNameForkV3Request,
   CreateSandboxesByNameForkV3Response,
   CreateSandboxesByNameForkV3Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<CreateSandboxesByNameForkV3Request>,
-  output: __S(624, __c39, 0) as any as S.Schema<CreateSandboxesByNameForkV3Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  input: __S(640, __c40, 0) as any as S.Schema<CreateSandboxesByNameForkV3Request>,
+  output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesByNameForkV3Response>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3209,13 +3162,14 @@ export const createSandboxesSessionsBySessionIdSnapshotV2: API.OperationMethod<
   CreateSandboxesSessionsBySessionIdSnapshotV2Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<CreateSandboxesSessionsBySessionIdSnapshotV2Request>,
+  input: __S(656, __c41, 0) as any as S.Schema<CreateSandboxesSessionsBySessionIdSnapshotV2Request>,
   output: __S(
-    784,
-    __c49,
+    672,
+    __c42,
     0,
   ) as any as S.Schema<CreateSandboxesSessionsBySessionIdSnapshotV2Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3236,13 +3190,14 @@ export const createSandboxesSessionsBySessionIdSnapshotV3: API.OperationMethod<
   CreateSandboxesSessionsBySessionIdSnapshotV3Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<CreateSandboxesSessionsBySessionIdSnapshotV3Request>,
+  input: __S(704, __c44, 0) as any as S.Schema<CreateSandboxesSessionsBySessionIdSnapshotV3Request>,
   output: __S(
-    784,
-    __c49,
+    672,
+    __c42,
     0,
   ) as any as S.Schema<CreateSandboxesSessionsBySessionIdSnapshotV3Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3254,7 +3209,6 @@ export type CreateSandboxesV2Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
 /** Create a named sandbox Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. */
@@ -3265,8 +3219,9 @@ export const createSandboxesV2: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<CreateSandboxesV2Request>,
-  output: __S(624, __c39, 0) as any as S.Schema<CreateSandboxesV2Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesV2Response>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3278,7 +3233,6 @@ export type CreateSandboxesV3Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
 /** Create a named sandbox Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. Unlike v2, this version has no `runtime` parameter: when no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. */
@@ -3288,9 +3242,10 @@ export const createSandboxesV3: API.OperationMethod<
   CreateSandboxesV3Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c1, 1) as any as S.Schema<CreateSandboxesV3Request>,
-  output: __S(624, __c39, 0) as any as S.Schema<CreateSandboxesV3Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  input: __S(33, __c2, 1) as any as S.Schema<CreateSandboxesV3Request>,
+  output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesV3Response>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3302,7 +3257,6 @@ export type CreateSandboxesV4Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
 /** Create a named sandbox Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. When no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. Unlike v3, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot unless `keepLastSnapshots` is configured otherwise (or set to `null` to disable the limit). */
@@ -3312,9 +3266,10 @@ export const createSandboxesV4: API.OperationMethod<
   CreateSandboxesV4Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<CreateSandboxesV4Request>,
-  output: __S(624, __c39, 0) as any as S.Schema<CreateSandboxesV4Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  input: __S(48, __c3, 0) as any as S.Schema<CreateSandboxesV4Request>,
+  output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesV4Response>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3334,36 +3289,14 @@ export const createSessionDirectory: API.OperationMethod<
   CreateSessionDirectoryError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CreateSessionDirectoryRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<CreateSessionDirectoryResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateSessionDirectoryRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<CreateSessionDirectoryResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSessionDirectory",
-}));
-
-export type DeleteDriveError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | Conflict
-  | UnprocessableEntity
-  | VercelOpError;
-/** Delete a drive Deletes a drive by project and name. Attached drives cannot be deleted. Stop or replace the session currently using the drive before retrying deletion. */
-export const deleteDrive: API.OperationMethod<
-  DeleteDriveRequest,
-  DeleteDriveResponse,
-  DeleteDriveError,
-  VercelOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<DeleteDriveRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<DeleteDriveResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
-  protocol: VercelProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteDrive",
 }));
 
 export type DeleteSandboxError =
@@ -3372,16 +3305,17 @@ export type DeleteSandboxError =
   | NotFound
   | UnprocessableEntity
   | VercelOpError;
-/** Delete a sandbox Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata. When the config item is already missing, the returned sandbox uses stored metadata and defaults; config fields may be stale. */
+/** Delete a sandbox Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale. */
 export const deleteSandbox: API.OperationMethod<
   DeleteSandboxRequest,
   DeleteSandboxResponse,
   DeleteSandboxError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DeleteSandboxRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<DeleteSandboxResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<DeleteSandboxRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<DeleteSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3401,9 +3335,10 @@ export const deleteSessionSnapshot: API.OperationMethod<
   DeleteSessionSnapshotError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DeleteSessionSnapshotRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<DeleteSessionSnapshotResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DeleteSessionSnapshotRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<DeleteSessionSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3423,54 +3358,14 @@ export const extendSessionTimeout: API.OperationMethod<
   ExtendSessionTimeoutError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ExtendSessionTimeoutRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<ExtendSessionTimeoutResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<ExtendSessionTimeoutRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<ExtendSessionTimeoutResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExtendSessionTimeout",
-}));
-
-export type ForkDriveError =
-  | BadRequest
-  | PaymentRequired
-  | Forbidden
-  | NotFound
-  | Conflict
-  | UnprocessableEntity
-  | VercelOpError;
-/** Fork a drive Fork the provided drive into a new one with the provided name, inheriting the region and max size. */
-export const forkDrive: API.OperationMethod<
-  ForkDriveRequest,
-  ForkDriveResponse,
-  ForkDriveError,
-  VercelOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ForkDriveRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<ForkDriveResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
-  protocol: VercelProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ForkDrive",
-}));
-
-export type GetDriveError = BadRequest | Forbidden | NotFound | UnprocessableEntity | VercelOpError;
-/** Get a drive Gets an existing drive by project and name or drive ID. Returns 404 if doesn't exist. */
-export const getDrive: API.OperationMethod<
-  GetDriveRequest,
-  GetDriveResponse,
-  GetDriveError,
-  VercelOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetDriveRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<GetDriveResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
-  protocol: VercelProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetDrive",
 }));
 
 export type GetNamedSandboxError =
@@ -3488,37 +3383,14 @@ export const getNamedSandbox: API.OperationMethod<
   GetNamedSandboxError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetNamedSandboxRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<GetNamedSandboxResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetNamedSandboxRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<GetNamedSandboxResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetNamedSandbox",
-}));
-
-export type GetOrCreateDriveError =
-  | BadRequest
-  | PaymentRequired
-  | Forbidden
-  | NotFound
-  | Conflict
-  | UnprocessableEntity
-  | VercelOpError;
-/** Get or create a drive Gets an existing drive by project and name, or creates it when it does not exist. */
-export const getOrCreateDrive: API.OperationMethod<
-  GetOrCreateDriveRequest,
-  GetOrCreateDriveResponse,
-  GetOrCreateDriveError,
-  VercelOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetOrCreateDriveRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<GetOrCreateDriveResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
-  protocol: VercelProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetOrCreateDrive",
 }));
 
 export type GetSessionError =
@@ -3534,9 +3406,10 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<GetSessionResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetSessionRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GetSessionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3549,16 +3422,17 @@ export type GetSessionCommandError =
   | NotFound
   | UnprocessableEntity
   | VercelOpError;
-/** Get a command Retrieves the current status and details of a command executed in a session. Use the `wait` parameter to block until the command finishes execution. */
+/** Get a command Retrieves the current status and details of a command executed in a session. Without `wait`, the stored command is returned as-is: its `exitCode` is `null` unless a previous request waited for the command to finish. Set `wait` to `true` to block until the command finishes and get its exit code. */
 export const getSessionCommand: API.OperationMethod<
   GetSessionCommandRequest,
   GetSessionCommandResponse,
   GetSessionCommandError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetSessionCommandRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<GetSessionCommandResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetSessionCommandRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<GetSessionCommandResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3571,16 +3445,17 @@ export type GetSessionCommandLogsError =
   | NotFound
   | UnprocessableEntity
   | VercelOpError;
-/** Stream command logs Streams the output of a command in real-time using newline-delimited JSON (ND-JSON). Each entry includes the output data and stream type. Stream types include `stdout`, `stderr`, and `error` (for stream failures). */
+/** Stream command logs Streams the output of a command in real-time using newline-delimited JSON (ND-JSON). Each entry includes the output data and stream type. Stream types include `stdout`, `stderr`, and `error` (for stream failures). Send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the raw output bytes as a CBOR Sequence (RFC 8742) instead. Each item is a two-element array `[TYPE, PAYLOAD]`, where `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, or `3` for a stream failure with a `{ code, message }` map. */
 export const getSessionCommandLogs: API.OperationMethod<
   GetSessionCommandLogsRequest,
   GetSessionCommandLogsResponse,
   GetSessionCommandLogsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetSessionCommandLogsRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<GetSessionCommandLogsResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetSessionCommandLogsRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetSessionCommandLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3600,9 +3475,10 @@ export const getSessionSnapshot: API.OperationMethod<
   GetSessionSnapshotError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetSessionSnapshotRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<GetSessionSnapshotResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetSessionSnapshotRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<GetSessionSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3622,35 +3498,14 @@ export const killSessionCommand: API.OperationMethod<
   KillSessionCommandError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<KillSessionCommandRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<KillSessionCommandResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<KillSessionCommandRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<KillSessionCommandResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "KillSessionCommand",
-}));
-
-export type ListDrivesError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | UnprocessableEntity
-  | VercelOpError;
-/** List drives Retrieves a paginated list of drives belonging to a specific project. */
-export const listDrives: API.OperationMethod<
-  ListDrivesRequest,
-  ListDrivesResponse,
-  ListDrivesError,
-  VercelOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ListDrivesRequest>,
-  output: __S(402, __c25, 2) as any as S.Schema<ListDrivesResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
-  protocol: VercelProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListDrives",
 }));
 
 export type ListNamedSandboxesError =
@@ -3666,9 +3521,10 @@ export const listNamedSandboxes: API.OperationMethod<
   ListNamedSandboxesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<ListNamedSandboxesRequest>,
-  output: __S(434, __c27, 2) as any as S.Schema<ListNamedSandboxesResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<ListNamedSandboxesRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<ListNamedSandboxesResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3681,16 +3537,17 @@ export type ListSessionCommandsError =
   | NotFound
   | UnprocessableEntity
   | VercelOpError;
-/** List commands Retrieves a list of all commands that have been executed in a session, including their current status, exit codes, and execution times, ordered from the most recent to the oldest. */
+/** List commands Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first. */
 export const listSessionCommands: API.OperationMethod<
   ListSessionCommandsRequest,
   ListSessionCommandsResponse,
   ListSessionCommandsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ListSessionCommandsRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<ListSessionCommandsResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<ListSessionCommandsRequest>,
+  output: __S(338, __c21, 2) as any as S.Schema<ListSessionCommandsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3710,9 +3567,10 @@ export const listSessions: API.OperationMethod<
   ListSessionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<ListSessionsRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<ListSessionsResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<ListSessionsRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<ListSessionsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3732,9 +3590,10 @@ export const listSessionSnapshots: API.OperationMethod<
   ListSessionSnapshotsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ListSessionSnapshotsRequest>,
-  output: __S(481, __c30, 1) as any as S.Schema<ListSessionSnapshotsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<ListSessionSnapshotsRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<ListSessionSnapshotsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3754,9 +3613,10 @@ export const readSessionFile: API.OperationMethod<
   ReadSessionFileError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<ReadSessionFileRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<ReadSessionFileResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<ReadSessionFileRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<ReadSessionFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3769,16 +3629,17 @@ export type RunSessionCommandError =
   | NotFound
   | UnprocessableEntity
   | VercelOpError;
-/** Execute a command Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter to stream the command status until completion. */
+/** Execute a command Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter to stream the command status until completion. When `wait` is true, send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the stream as a CBOR Sequence (RFC 8742) instead of ND-JSON. Each item is a two-element array `[TYPE, PAYLOAD]`. `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, `3` for a stream failure with a `{ code, message }` map, or `128` for the `SessionCommand` as a map, sent when the command starts and again when it finishes. */
 export const runSessionCommand: API.OperationMethod<
   RunSessionCommandRequest,
   RunSessionCommandResponse,
   RunSessionCommandError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<RunSessionCommandRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<RunSessionCommandResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<RunSessionCommandRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<RunSessionCommandResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3798,9 +3659,10 @@ export const stopSession: API.OperationMethod<
   StopSessionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<StopSessionRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<StopSessionResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<StopSessionRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<StopSessionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3821,9 +3683,10 @@ export const updateSandbox: API.OperationMethod<
   UpdateSandboxError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<UpdateSandboxRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<UpdateSandboxResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<UpdateSandboxRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<UpdateSandboxResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3843,9 +3706,10 @@ export const updateSessionNetworkPolicy: API.OperationMethod<
   UpdateSessionNetworkPolicyError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<UpdateSessionNetworkPolicyRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<UpdateSessionNetworkPolicyResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<UpdateSessionNetworkPolicyRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<UpdateSessionNetworkPolicyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3866,9 +3730,10 @@ export const writeSessionCommandStdin: API.OperationMethod<
   WriteSessionCommandStdinError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<WriteSessionCommandStdinRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<WriteSessionCommandStdinResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<WriteSessionCommandStdinRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<WriteSessionCommandStdinResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3888,9 +3753,10 @@ export const writeSessionFiles: API.OperationMethod<
   WriteSessionFilesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<WriteSessionFilesRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<WriteSessionFilesResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<WriteSessionFilesRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<WriteSessionFilesResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3916,27 +3782,40 @@ function __c0(j: number): any {
           networkPolicy: S.optional(S.Unknown),
           runtime: S.optional(S.String),
           architecture: S.optional(S.String),
-          resources: S.optional(__S(704, __c44, 0)),
+          resources: S.optional(__S(592, __c37, 0)),
           source: S.optional(S.Unknown),
+          credentials: S.optional(__S(16, __c1, 0)),
           projectId: S.optional(S.String),
-          ports: S.optional(__S(705, __c44, 1)),
+          ports: S.optional(__S(593, __c37, 1)),
           image: S.optional(S.String),
           timeout: S.optional(S.Number),
-          env: S.optional(__S(656, __c41, 0)),
-          mounts: S.optional(__S(707, __c44, 3)),
+          env: S.optional(__S(544, __c34, 0)),
+          mounts: S.optional(__S(595, __c37, 3)),
           region: S.optional(S.String),
-          failoverRegions: S.optional(__S(672, __c42, 0)),
+          failoverRegions: S.optional(__S(560, __c35, 0)),
           networkId: S.optional(S.String),
           name: S.optional(S.String),
           persistent: S.optional(S.Boolean),
           snapshotExpiration: S.optional(S.Unknown),
+          expiryNotificationLeadTime: S.optional(S.Number),
           keepLastSnapshots: S.optional(__S(0, __c0, 0)),
-          tags: S.optional(__S(656, __c41, 0)),
+          tags: S.optional(__S(544, __c34, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateSandboxesV2Request" });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          npm: S.optional(S.Unknown),
+          aiGateway: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateSandboxesV2RequestCredentials" });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3953,27 +3832,29 @@ function __c1(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           networkPolicy: S.optional(S.Unknown),
           architecture: S.optional(S.String),
-          resources: S.optional(__S(704, __c44, 0)),
+          resources: S.optional(__S(592, __c37, 0)),
           source: S.optional(S.Unknown),
+          credentials: S.optional(__S(16, __c1, 0)),
           projectId: S.optional(S.String),
-          ports: S.optional(__S(705, __c44, 1)),
+          ports: S.optional(__S(593, __c37, 1)),
           image: S.optional(S.String),
           timeout: S.optional(S.Number),
-          env: S.optional(__S(656, __c41, 0)),
-          mounts: S.optional(__S(707, __c44, 3)),
+          env: S.optional(__S(544, __c34, 0)),
+          mounts: S.optional(__S(595, __c37, 3)),
           region: S.optional(S.String),
-          failoverRegions: S.optional(__S(672, __c42, 0)),
+          failoverRegions: S.optional(__S(560, __c35, 0)),
           networkId: S.optional(S.String),
           name: S.optional(S.String),
           persistent: S.optional(S.Boolean),
           snapshotExpiration: S.optional(S.Unknown),
-          keepLastSnapshots: S.optional(__S(16, __c1, 0)),
-          tags: S.optional(__S(656, __c41, 0)),
+          expiryNotificationLeadTime: S.optional(S.Number),
+          keepLastSnapshots: S.optional(__S(32, __c2, 0)),
+          tags: S.optional(__S(544, __c34, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v3/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateSandboxesV3Request" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3982,27 +3863,29 @@ function __c2(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           networkPolicy: S.optional(S.Unknown),
           architecture: S.optional(S.String),
-          resources: S.optional(__S(704, __c44, 0)),
+          resources: S.optional(__S(592, __c37, 0)),
           source: S.optional(S.Unknown),
+          credentials: S.optional(__S(16, __c1, 0)),
           projectId: S.optional(S.String),
-          ports: S.optional(__S(705, __c44, 1)),
+          ports: S.optional(__S(593, __c37, 1)),
           image: S.optional(S.String),
           timeout: S.optional(S.Number),
-          env: S.optional(__S(656, __c41, 0)),
-          mounts: S.optional(__S(707, __c44, 3)),
+          env: S.optional(__S(544, __c34, 0)),
+          mounts: S.optional(__S(595, __c37, 3)),
           region: S.optional(S.String),
-          failoverRegions: S.optional(__S(672, __c42, 0)),
+          failoverRegions: S.optional(__S(560, __c35, 0)),
           networkId: S.optional(S.String),
           name: S.optional(S.String),
           persistent: S.optional(S.Boolean),
           snapshotExpiration: S.optional(S.Unknown),
+          expiryNotificationLeadTime: S.optional(S.Number),
           keepLastSnapshots: S.optional(S.Unknown),
-          tags: S.optional(__S(656, __c41, 0)),
+          tags: S.optional(__S(544, __c34, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v4/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateSandboxesV4Request" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4019,7 +3902,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateSessionDirectoryRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -4027,51 +3910,7 @@ function __c4(j: number): any {
       });
   }
 }
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          projectId: S.optional(S.String.pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v2/sandboxes/drives/{name}", code: 200 })),
-      ).annotate({ identifier: "DeleteDriveRequest" });
-  }
-}
 function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          drive: __S(112, __c7, 0),
-        }),
-      ).annotate({ identifier: "DeleteDriveResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          currentSandboxName: S.optional(S.String),
-          currentSessionId: S.optional(S.String),
-          id: S.String,
-          maxSizeBytes: S.Number,
-          name: S.String,
-          parentDriveId: S.optional(S.String),
-          projectId: S.String,
-          region: S.String,
-          rootDriveId: S.optional(S.String),
-          updatedAt: S.Number,
-          workloadType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Drive" });
-  }
-}
-function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4086,12 +3925,12 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sandbox: __S(644, __c40, 4),
+          sandbox: __S(533, __c33, 5),
         }),
       ).annotate({ identifier: "DeleteSandboxResponse" });
   }
 }
-function __c9(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4105,17 +3944,17 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteSessionSnapshotRequest" });
   }
 }
-function __c10(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          snapshot: __S(800, __c50, 0),
+          snapshot: __S(688, __c43, 0),
         }),
       ).annotate({ identifier: "DeleteSessionSnapshotResponse" });
   }
 }
-function __c11(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4134,43 +3973,17 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ExtendSessionTimeoutRequest" });
   }
 }
-function __c12(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          session: __S(744, __c46, 8),
+          session: __S(632, __c39, 8),
         }),
       ).annotate({ identifier: "ExtendSessionTimeoutResponse" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          projectId: S.optional(S.String.pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes/drives/{name}/fork", code: 200 })),
-      ).annotate({ identifier: "ForkDriveRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          nameOrId: S.String.pipe(T.Label()),
-          projectId: S.optional(S.String.pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/sandboxes/drives/{nameOrId}", code: 200 })),
-      ).annotate({ identifier: "GetDriveRequest" });
-  }
-}
-function __c15(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4186,29 +3999,14 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resumed: S.Boolean,
-          routes: __S(689, __c43, 1),
-          sandbox: __S(644, __c40, 4),
-          session: __S(744, __c46, 8),
+          routes: __S(577, __c36, 1),
+          sandbox: __S(533, __c33, 5),
+          session: __S(632, __c39, 8),
         }),
       ).annotate({ identifier: "GetNamedSandboxResponse" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          projectId: S.optional(S.String),
-          maxSizeBytes: S.optional(S.Number),
-          region: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes/drives/{name}", code: 200 })),
-      ).annotate({ identifier: "GetOrCreateDriveRequest" });
-  }
-}
-function __c17(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4221,13 +4019,13 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          routes: __S(689, __c43, 1),
-          session: __S(744, __c46, 8),
+          routes: __S(577, __c36, 1),
+          session: __S(632, __c39, 8),
         }),
       ).annotate({ identifier: "GetSessionResponse" });
   }
 }
-function __c18(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4247,12 +4045,12 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetSessionCommandRequest" });
   }
 }
-function __c19(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          args: __S(720, __c45, 0),
+          args: __S(608, __c38, 0),
           cwd: S.String,
           durationMs: S.optional(S.Number),
           exitCode: S.NullOr(S.Number),
@@ -4264,17 +4062,17 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SessionCommand" });
   }
 }
-function __c20(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          command: __S(304, __c19, 0),
+          command: __S(224, __c14, 0),
         }),
       ).annotate({ identifier: "GetSessionCommandResponse" });
   }
 }
-function __c21(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4293,7 +4091,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetSessionCommandLogsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4301,7 +4099,7 @@ function __c22(j: number): any {
       });
   }
 }
-function __c23(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4313,7 +4111,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetSessionSnapshotRequest" });
   }
 }
-function __c24(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4333,44 +4131,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "KillSessionCommandRequest" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          sortBy: S.optional(S.String.pipe(T.Query())),
-          namePrefix: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/sandboxes/drives", code: 200 })),
-      ).annotate({ identifier: "ListDrivesRequest" });
-    case 1:
-      return S.Array(__S(112, __c7, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          drives: __S(401, __c25, 1),
-          pagination: __S(416, __c26, 0),
-        }),
-      ).annotate({ identifier: "ListDrivesResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          next: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ListDrivesResponsePagination" });
-  }
-}
-function __c27(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4388,17 +4149,24 @@ function __c27(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/sandboxes", code: 200 })),
       ).annotate({ identifier: "ListNamedSandboxesRequest" });
     case 1:
-      return S.Array(__S(644, __c40, 4));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(416, __c26, 0),
-          sandboxes: __S(433, __c27, 1),
+          count: S.Number,
+          next: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListNamedSandboxesResponsePagination" });
+    case 2:
+      return S.Array(__S(533, __c33, 5));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(321, __c20, 1),
+          sandboxes: __S(322, __c20, 2),
         }),
       ).annotate({ identifier: "ListNamedSandboxesResponse" });
   }
 }
-function __c28(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4411,16 +4179,16 @@ function __c28(j: number): any {
         ),
       ).annotate({ identifier: "ListSessionCommandsRequest" });
     case 1:
-      return S.Array(__S(304, __c19, 0));
+      return S.Array(__S(224, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          commands: __S(449, __c28, 1),
+          commands: __S(337, __c21, 1),
         }),
       ).annotate({ identifier: "ListSessionCommandsResponse" });
   }
 }
-function __c29(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4440,7 +4208,7 @@ function __c29(j: number): any {
       });
   }
 }
-function __c30(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4460,7 +4228,7 @@ function __c30(j: number): any {
       });
   }
 }
-function __c31(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4476,7 +4244,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ReadSessionFileRequest" });
   }
 }
-function __c32(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4485,9 +4253,9 @@ function __c32(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           command: S.String,
-          args: S.optional(__S(720, __c45, 0)),
+          args: S.optional(__S(608, __c38, 0)),
           cwd: S.optional(S.String),
-          env: S.optional(__S(656, __c41, 0)),
+          env: S.optional(__S(544, __c34, 0)),
           sudo: S.optional(S.Boolean),
           wait: S.optional(S.Boolean),
           logs: S.optional(S.Boolean),
@@ -4499,7 +4267,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "RunSessionCommandRequest" });
   }
 }
-function __c33(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4517,7 +4285,7 @@ function __c33(j: number): any {
       });
   }
 }
-function __c34(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4527,21 +4295,22 @@ function __c34(j: number): any {
           resume: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          resources: S.optional(__S(704, __c44, 0)),
+          resources: S.optional(__S(592, __c37, 0)),
           runtime: S.optional(S.String),
           timeout: S.optional(S.Number),
           persistent: S.optional(S.Boolean),
           snapshotExpiration: S.optional(S.Unknown),
+          expiryNotificationLeadTime: S.optional(S.Number),
           keepLastSnapshots: S.optional(S.Unknown),
           networkPolicy: S.optional(S.Unknown),
           region: S.optional(S.String),
-          failoverRegions: S.optional(__S(672, __c42, 0)),
-          mounts: S.optional(__S(707, __c44, 3)),
+          failoverRegions: S.optional(__S(560, __c35, 0)),
+          mounts: S.optional(__S(595, __c37, 3)),
           networkId: S.optional(S.String),
-          env: S.optional(__S(656, __c41, 0)),
-          ports: S.optional(__S(705, __c44, 1)),
+          env: S.optional(__S(544, __c34, 0)),
+          ports: S.optional(__S(593, __c37, 1)),
           currentSnapshotId: S.optional(S.String),
-          tags: S.optional(__S(656, __c41, 0)),
+          tags: S.optional(__S(544, __c34, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v2/sandboxes/{name}", code: 200 })),
       ).annotate({ identifier: "UpdateSandboxRequest" });
     case 1:
@@ -4550,7 +4319,7 @@ function __c34(j: number): any {
       });
   }
 }
-function __c35(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4569,7 +4338,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "UpdateSessionNetworkPolicyRequest" });
   }
 }
-function __c36(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4593,12 +4362,12 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bytesWritten: S.optional(S.Number),
-          command: __S(304, __c19, 0),
+          command: __S(224, __c14, 0),
         }),
       ).annotate({ identifier: "WriteSessionCommandStdinResponse" });
   }
 }
-function __c37(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4613,7 +4382,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "WriteSessionFilesRequest" });
   }
 }
-function __c38(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4631,38 +4400,46 @@ function __c38(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           networkPolicy: S.optional(S.Unknown),
-          resources: S.optional(__S(704, __c44, 0)),
-          ports: S.optional(__S(705, __c44, 1)),
+          resources: S.optional(__S(592, __c37, 0)),
+          ports: S.optional(__S(593, __c37, 1)),
           image: S.optional(S.String),
           timeout: S.optional(S.Number),
-          env: S.optional(__S(656, __c41, 0)),
-          mounts: S.optional(__S(707, __c44, 3)),
+          env: S.optional(__S(544, __c34, 0)),
+          mounts: S.optional(__S(595, __c37, 3)),
           region: S.optional(S.String),
-          failoverRegions: S.optional(__S(672, __c42, 0)),
+          failoverRegions: S.optional(__S(560, __c35, 0)),
           networkId: S.optional(S.String),
           persistent: S.optional(S.Boolean),
           snapshotExpiration: S.optional(S.Unknown),
-          keepLastSnapshots: S.optional(__S(608, __c38, 0)),
-          tags: S.optional(__S(656, __c41, 0)),
+          expiryNotificationLeadTime: S.optional(S.Number),
+          keepLastSnapshots: S.optional(__S(496, __c31, 0)),
+          tags: S.optional(__S(544, __c34, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes/{name}/fork", code: 200 })),
       ).annotate({ identifier: "CreateSandboxesByNameForkV2Request" });
   }
 }
-function __c39(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          routes: __S(689, __c43, 1),
-          sandbox: __S(644, __c40, 4),
-          session: __S(744, __c46, 8),
+          routes: __S(577, __c36, 1),
+          sandbox: __S(533, __c33, 5),
+          session: __S(632, __c39, 8),
         }),
       ).annotate({ identifier: "CreateSandboxesByNameForkV2Response" });
   }
 }
-function __c40(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aiGateway: S.optional(S.Boolean),
+          npm: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "NamedSandboxCredentials" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
@@ -4670,7 +4447,7 @@ function __c40(j: number): any {
           expiration: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NamedSandboxKeepLastSnapshots" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           drive: S.String,
@@ -4678,42 +4455,44 @@ function __c40(j: number): any {
           snapshot: S.optional(S.String),
         }),
       ).annotate({ identifier: "NamedSandboxMountsValue" });
-    case 2:
-      return S.Record(S.String, __S(641, __c40, 1));
     case 3:
+      return S.Record(S.String, __S(530, __c33, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          allowedCIDRs: S.optional(__S(720, __c45, 0)),
-          allowedDomains: S.optional(__S(720, __c45, 0)),
-          deniedCIDRs: S.optional(__S(720, __c45, 0)),
+          allowedCIDRs: S.optional(__S(608, __c38, 0)),
+          allowedDomains: S.optional(__S(608, __c38, 0)),
+          deniedCIDRs: S.optional(__S(608, __c38, 0)),
           mode: S.String,
           s3Key: S.optional(S.String),
         }),
       ).annotate({ identifier: "NamedSandboxNetworkPolicy" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           architecture: S.optional(S.String),
           createdAt: S.Number,
+          credentials: S.optional(__S(528, __c33, 0)),
           currentSessionId: S.String,
           currentSnapshotId: S.optional(S.String),
           cwd: S.optional(S.String),
           expiresAt: S.optional(S.Number),
-          failoverRegions: S.optional(__S(672, __c42, 0)),
+          expiryNotificationLeadTime: S.Number,
+          failoverRegions: S.optional(__S(560, __c35, 0)),
           image: S.optional(S.String),
-          keepLastSnapshots: S.optional(__S(640, __c40, 0)),
+          keepLastSnapshots: S.optional(__S(529, __c33, 1)),
           memory: S.optional(S.Number),
-          mounts: S.optional(__S(642, __c40, 2)),
+          mounts: S.optional(__S(531, __c33, 3)),
           name: S.String,
           networkId: S.optional(S.String),
-          networkPolicy: S.optional(__S(643, __c40, 3)),
+          networkPolicy: S.optional(__S(532, __c33, 4)),
           persistent: S.Boolean,
           region: S.optional(S.String),
           runtime: S.optional(S.String),
           snapshotExpiration: S.optional(S.Number),
           status: S.String,
           statusUpdatedAt: S.Number,
-          tags: S.optional(__S(656, __c41, 0)),
+          tags: S.optional(__S(544, __c34, 0)),
           timeout: S.optional(S.Number),
           totalActiveCpuDurationMs: S.optional(S.Number),
           totalDurationMs: S.optional(S.Number),
@@ -4726,19 +4505,19 @@ function __c40(j: number): any {
       ).annotate({ identifier: "NamedSandbox" });
   }
 }
-function __c41(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c42(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c43(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4750,10 +4529,10 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "SandboxPublicRoute" });
     case 1:
-      return S.Array(__S(688, __c43, 0));
+      return S.Array(__S(576, __c36, 0));
   }
 }
-function __c44(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4768,61 +4547,62 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           drive: S.String,
+          snapshot: S.optional(S.String),
           mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSandboxesByNameForkV2RequestMountsValue" });
     case 3:
-      return S.Record(S.String, __S(706, __c44, 2));
+      return S.Record(S.String, __S(594, __c37, 2));
   }
 }
-function __c45(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c46(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String,
           forwardURL: S.String,
-          matchDimensions: S.optional(__S(720, __c45, 0)),
+          matchDimensions: S.optional(__S(608, __c38, 0)),
         }),
       ).annotate({ identifier: "SandboxForwardRule" });
     case 1:
-      return S.Array(__S(736, __c46, 0));
+      return S.Array(__S(624, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           domain: S.String,
-          headerNames: S.optional(__S(720, __c45, 0)),
-          matchDimensions: S.optional(__S(720, __c45, 0)),
+          headerNames: S.optional(__S(608, __c38, 0)),
+          matchDimensions: S.optional(__S(608, __c38, 0)),
         }),
       ).annotate({ identifier: "SandboxInjectionRule" });
     case 3:
-      return S.Array(__S(738, __c46, 2));
+      return S.Array(__S(626, __c39, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           domain: S.String,
-          matchDimensions: S.optional(__S(720, __c45, 0)),
+          matchDimensions: S.optional(__S(608, __c38, 0)),
           statusCode: S.Number,
         }),
       ).annotate({ identifier: "SandboxResponseRule" });
     case 5:
-      return S.Array(__S(740, __c46, 4));
+      return S.Array(__S(628, __c39, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          allowedCIDRs: S.optional(__S(720, __c45, 0)),
-          allowedDomains: S.optional(__S(720, __c45, 0)),
-          deniedCIDRs: S.optional(__S(720, __c45, 0)),
-          forwardRules: S.optional(__S(737, __c46, 1)),
-          injectionRules: S.optional(__S(739, __c46, 3)),
+          allowedCIDRs: S.optional(__S(608, __c38, 0)),
+          allowedDomains: S.optional(__S(608, __c38, 0)),
+          deniedCIDRs: S.optional(__S(608, __c38, 0)),
+          forwardRules: S.optional(__S(625, __c39, 1)),
+          injectionRules: S.optional(__S(627, __c39, 3)),
           mode: S.String,
-          responseRules: S.optional(__S(741, __c46, 5)),
+          responseRules: S.optional(__S(629, __c39, 5)),
         }),
       ).annotate({ identifier: "SandboxNetworkPolicy" });
     case 7:
@@ -4843,8 +4623,8 @@ function __c46(j: number): any {
           duration: S.optional(S.Number),
           id: S.String,
           memory: S.Number,
-          networkPolicy: S.optional(__S(742, __c46, 6)),
-          networkTransfer: S.optional(__S(743, __c46, 7)),
+          networkPolicy: S.optional(__S(630, __c39, 6)),
+          networkTransfer: S.optional(__S(631, __c39, 7)),
           projectId: S.String,
           region: S.String,
           requestedAt: S.Number,
@@ -4856,6 +4636,7 @@ function __c46(j: number): any {
           startedAt: S.optional(S.Number),
           status: S.String,
           stoppedAt: S.optional(S.Number),
+          stopReason: S.optional(S.String),
           timeout: S.Number,
           updatedAt: S.Number,
           vcpus: S.Number,
@@ -4864,7 +4645,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "Session" });
   }
 }
-function __c47(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4874,24 +4655,25 @@ function __c47(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           networkPolicy: S.optional(S.Unknown),
-          resources: S.optional(__S(704, __c44, 0)),
-          ports: S.optional(__S(705, __c44, 1)),
+          resources: S.optional(__S(592, __c37, 0)),
+          ports: S.optional(__S(593, __c37, 1)),
           image: S.optional(S.String),
           timeout: S.optional(S.Number),
-          env: S.optional(__S(656, __c41, 0)),
-          mounts: S.optional(__S(707, __c44, 3)),
+          env: S.optional(__S(544, __c34, 0)),
+          mounts: S.optional(__S(595, __c37, 3)),
           region: S.optional(S.String),
-          failoverRegions: S.optional(__S(672, __c42, 0)),
+          failoverRegions: S.optional(__S(560, __c35, 0)),
           networkId: S.optional(S.String),
           persistent: S.optional(S.Boolean),
           snapshotExpiration: S.optional(S.Unknown),
+          expiryNotificationLeadTime: S.optional(S.Number),
           keepLastSnapshots: S.optional(S.Unknown),
-          tags: S.optional(__S(656, __c41, 0)),
+          tags: S.optional(__S(544, __c34, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v3/sandboxes/{name}/fork", code: 200 })),
       ).annotate({ identifier: "CreateSandboxesByNameForkV3Request" });
   }
 }
-function __c48(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4906,18 +4688,18 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CreateSandboxesSessionsBySessionIdSnapshotV2Request" });
   }
 }
-function __c49(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          session: __S(744, __c46, 8),
-          snapshot: __S(800, __c50, 0),
+          session: __S(632, __c39, 8),
+          snapshot: __S(688, __c43, 0),
         }),
       ).annotate({ identifier: "CreateSandboxesSessionsBySessionIdSnapshotV2Response" });
   }
 }
-function __c50(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4930,7 +4712,7 @@ function __c50(j: number): any {
           lastUsedAt: S.Number,
           parentId: S.optional(S.String),
           region: S.optional(S.String),
-          regions: S.optional(__S(720, __c45, 0)),
+          regions: S.optional(__S(608, __c38, 0)),
           sizeBytes: S.Number,
           sourceSessionId: S.String,
           status: S.String,
@@ -4940,7 +4722,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "Snapshot" });
   }
 }
-function __c51(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

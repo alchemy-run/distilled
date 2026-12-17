@@ -1,0 +1,14 @@
+{
+  "description": "Align dns#SettingsAccountViewsGet with distilled cloudflare/dns getSettingAccountView",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns#GetView/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.dns#ViewNotFound"
+        }
+      ]
+    }
+  ]
+}

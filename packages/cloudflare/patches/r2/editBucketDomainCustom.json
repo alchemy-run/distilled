@@ -1,0 +1,19 @@
+{
+  "description": "Align r2#BucketsDomainsCustomUpdate with distilled cloudflare/r2 updateBucketDomainCustom",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2#EditBucketDomainCustom/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.r2#NoSuchBucket"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#EditBucketDomainCustomRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#EditBucketDomainCustomRequest/members/jurisdiction"
+    }
+  ]
+}

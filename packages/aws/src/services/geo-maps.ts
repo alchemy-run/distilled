@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -235,15 +236,15 @@ export interface GetSpritesResponse {
   CacheControl?: string | undefined;
   ETag?: string | undefined;
 }
-export type PositionListString = string | redacted.Redacted<string>;
-export type PositionString = string | redacted.Redacted<string>;
-export type CompactOverlay = string | redacted.Redacted<string>;
-export type GeoJsonOverlay = string | redacted.Redacted<string>;
+export type PositionListString = redacted.Redacted<string>;
+export type PositionString = redacted.Redacted<string>;
+export type CompactOverlay = redacted.Redacted<string>;
+export type GeoJsonOverlay = redacted.Redacted<string>;
 export type SensitiveInteger = number;
-export type ApiKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
 export type LabelSize = "Small" | "Large" | (string & {});
 export type LanguageTag = string;
-export type CountryCode = string | redacted.Redacted<string>;
+export type CountryCode = redacted.Redacted<string>;
 export type MapFeatureMode = "Enabled" | "Disabled" | (string & {});
 export type DistanceMeters = number;
 export type ScaleBarUnit =
@@ -255,19 +256,19 @@ export type ScaleBarUnit =
 export type StaticMapStyle = "Satellite" | "Standard" | (string & {});
 export type SensitiveFloat = number;
 export interface GetStaticMapRequest {
-  BoundingBox?: string | redacted.Redacted<string> | undefined;
-  BoundedPositions?: string | redacted.Redacted<string> | undefined;
-  Center?: string | redacted.Redacted<string> | undefined;
+  BoundingBox?: redacted.Redacted<string> | undefined;
+  BoundedPositions?: redacted.Redacted<string> | undefined;
+  Center?: redacted.Redacted<string> | undefined;
   ColorScheme?: ColorScheme | undefined;
-  CompactOverlay?: string | redacted.Redacted<string> | undefined;
+  CompactOverlay?: redacted.Redacted<string> | undefined;
   CropLabels?: boolean | undefined;
-  GeoJsonOverlay?: string | redacted.Redacted<string> | undefined;
+  GeoJsonOverlay?: redacted.Redacted<string> | undefined;
   Height: number;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
   LabelSize?: LabelSize | undefined;
   Language?: string | undefined;
   Padding?: number | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   PointsOfInterests?: MapFeatureMode | undefined;
   Radius?: number | undefined;
   FileName: string;
@@ -312,7 +313,7 @@ export type PoiCategoryList = PoiCategory[];
 export interface GetStyleDescriptorRequest {
   Style: MapStyle;
   ColorScheme?: ColorScheme | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   Terrain?: Terrain | undefined;
   ContourDensity?: ContourDensity | undefined;
   Traffic?: Traffic | undefined;
@@ -320,7 +321,7 @@ export interface GetStyleDescriptorRequest {
   Buildings?: Buildings | undefined;
   PoiDensity?: PoiDensity | undefined;
   PoiCategories?: PoiCategory[] | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetStyleDescriptorResponse {
   Blob?: Uint8Array | undefined;
@@ -336,14 +337,14 @@ export type TileAdditionalFeature =
   | (string & {});
 export type TileAdditionalFeatureList = TileAdditionalFeature[];
 export type Tileset = string;
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface GetTileRequest {
   AdditionalFeatures?: TileAdditionalFeature[] | undefined;
   Tileset: string;
-  Z: string | redacted.Redacted<string>;
-  X: string | redacted.Redacted<string>;
-  Y: string | redacted.Redacted<string>;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Z: redacted.Redacted<string>;
+  X: redacted.Redacted<string>;
+  Y: redacted.Redacted<string>;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface GetTileResponse {
   Blob?: Uint8Array | undefined;
@@ -380,6 +381,7 @@ export const getGlyphs: API.OperationMethod<
   input: __S(2, __c1, 0) as any as S.Schema<GetGlyphsRequest>,
   output: __S(4, __c2, 0) as any as S.Schema<GetGlyphsResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetGlyphs",
@@ -402,6 +404,7 @@ export const getSprites: API.OperationMethod<
   input: __S(6, __c3, 0) as any as S.Schema<GetSpritesRequest>,
   output: __S(4, __c2, 0) as any as S.Schema<GetSpritesResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSprites",
@@ -440,6 +443,7 @@ export const getStaticMap: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetStaticMap",
@@ -462,6 +466,7 @@ export const getStyleDescriptor: API.OperationMethod<
   input: __S(12, __c6, 0) as any as S.Schema<GetStyleDescriptorRequest>,
   output: __S(4, __c2, 0) as any as S.Schema<GetStyleDescriptorResponse>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetStyleDescriptor",
@@ -496,6 +501,7 @@ export const getTile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTile",

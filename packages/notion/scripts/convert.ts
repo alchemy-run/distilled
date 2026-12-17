@@ -22,6 +22,7 @@
  * envelope and are dispatched at runtime by NotionProtocol from the status
  * plus core's shared HTTP status map (`statusToErrorClass: {}`).
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
@@ -86,6 +87,8 @@ const OPERATION_NAMES: Record<string, string> = {
   "POST /v1/file_uploads/{file_upload_id}/complete": "completeFileUpload",
   "GET /v1/file_uploads/{file_upload_id}": "getFileUpload",
   "GET /v1/custom_emojis": "listCustomEmojis",
+  "GET /v1/custom_block_definitions/{id}": "getCustomBlockDefinition",
+  "PATCH /v1/custom_block_definitions/{id}": "updateCustomBlockDefinition",
   "GET /v1/views": "listViews",
   "POST /v1/views": "createView",
   "GET /v1/views/{view_id}": "getView",
@@ -96,6 +99,8 @@ const OPERATION_NAMES: Record<string, string> = {
   "DELETE /v1/views/{view_id}/queries/{query_id}": "deleteViewQuery",
   "POST /v1/blocks/meeting_notes": "createMeetingNote",
   "POST /v1/blocks/meeting_notes/query": "queryMeetingNotes",
+  "POST /v1/meeting_notes": "createMeetingNotePage",
+  "PATCH /v1/meeting_notes/{meeting_note_id}": "updateMeetingNotePage",
   "POST /v1/agents/query": "queryAgents",
   "GET /v1/agents/{agent_id}": "getAgent",
   "DELETE /v1/agents/{agent_id}": "deleteAgent",

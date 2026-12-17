@@ -1,0 +1,29 @@
+{
+  "description": "createMedia sends the AES-256 key and IV that encrypt the uploaded media file (https://developers.snap.com/api/marketing-api/Public-Profile-API/ProfileAssetManagement, Create Media: `key`, \"32 byte key with which the media is encrypted. Should be base64 encoded.\", and `iv`, \"16 byte Initial vector used to encrypt the media\"). Anyone with both can decrypt the media, and neither name matches a secret-name rule, so mark both sensitive.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.snapchat.publicprofile#CreateMediaRequest/members/key/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.publicprofile#CreateMediaRequest/members/key/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.snapchat.publicprofile#CreateMediaRequest/members/iv/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.publicprofile#CreateMediaRequest/members/iv/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

@@ -14,8 +14,10 @@
  * apply to the Smithy models via finalizeConvert in scripts/convert.ts —
  * never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamMediaTypeOf } from "@distilled.cloud/dev/codegen/members";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -58,28 +60,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (API keys, tokens, signing secrets): Redacted on the
-  // way out, `string | Redacted` accepted on the way in.
+  // Sensitive strings (API keys, tokens, signing secrets): Redacted both ways:
+  // decoded values arrive Redacted, and a caller sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
-
-  // A raw `Blob` response (file and skill downloads, batch results — see
-  // patches/) is returned as the response bytes.
-  shapeOverride: ({ name, def }) =>
-    def.type === "structure" &&
-    Object.keys(def.members ?? {}).length === 1 &&
-    def.members.body?.target === "smithy.api#Blob" &&
-    RAW_RESPONSE_TRAIT in (def.members.body.traits ?? {})
-      ? [
-          `export type ${name} = Uint8Array;`,
-          `export const ${name} = /*@__PURE__*/ S.instanceOf(Uint8Array).pipe(T.BinaryResponse()) as S.Schema<${name}>;`,
-        ]
-      : undefined,
 
   // The spec's `oneOf`s (content blocks, tools, events) are discriminated
   // by a `type` member whose wire name is the TS name, so the TS type is
@@ -106,12 +91,13 @@ const spec: SdkSpec = {
 
   sourceNote: ".generated-specs (specs/spec-mirror-anthropic/specs/openapi.json)",
 
+  streams: true,
   operationDecl: {
+    extraConfig: (ctx) =>
+      streamMediaTypeOf(ctx.op.def.traits) === "text/event-stream" ? ["framing: T.sse"] : [],
     contextType: "AnthropicOpContext",
     commonErrorType: "AnthropicOpError",
-    // No per-operation error classes: every failure shares one envelope,
-    // so every status rides AnthropicOpError and the protocol picks the class.
-    commonErrorClasses: ["UnknownAnthropicError"],
+    serviceErrors: "AnthropicServiceErrors",
     protocol: "AnthropicProtocol",
     retry: "Retry.Retry",
   },
@@ -132,6 +118,7 @@ runGeneratorCli({
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   barrelExportName: camel,
   spec: () => spec,
 });

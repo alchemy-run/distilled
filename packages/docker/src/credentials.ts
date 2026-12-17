@@ -2,12 +2,13 @@
  * Docker credentials -- hand-written.
  *
  * The `Credentials` service holds an *effect* that resolves the current
- * credentials on every request (the protocol layer resolves it per request
+ * credentials on every request (the protocol resolves it per request
  * on the calling fiber). The Engine API is typically unauthenticated over a
  * local socket or TCP port; an optional bearer token covers TLS-proxied
  * remotes. Registry auth is a per-call `X-Registry-Auth` header, not a
  * credential here.
  */
+
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

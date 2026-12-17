@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#IdentityProvidersDeleteForAccount with distilled cloudflare/zero-trust deleteIdentityProviderForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessIdentityProvidersDeleteAnAccessIdentityProvider/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#AccessIdentityProviderNotFound"
+        }
+      ]
+    }
+  ]
+}

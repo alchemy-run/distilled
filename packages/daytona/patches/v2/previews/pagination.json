@@ -1,0 +1,16 @@
+{
+  "description": "Page the previews lists by cursor. The API document says \"Lists use `limit` and an opaque `cursor`, and return `next_cursor` when another page exists\" (info.description), and each of these GET operations takes the shared `Limit` and `Cursor` parameters and answers `next_cursor` (`null` on the last page) beside the page's items: ListSandboxPorts (`ports`). The converter's detection does not read `next_cursor`. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.previews#ListSandboxPorts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "ports",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

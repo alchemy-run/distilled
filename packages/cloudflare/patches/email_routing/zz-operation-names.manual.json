@@ -1,0 +1,35 @@
+{
+  "description": "Operation names the spec does not give: 2 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId; 4 share one SDK name with another operation of the module (email-routing.disable, email-routing.enable). Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.email_routing#EmailRoutingRoutingRulesListAccountRoutingRules",
+      "path": "/shapes/com.cloudflare.email_routing#ListRulesForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.email_routing#EmailRoutingSettingsDisableEmailRouting",
+      "path": "/shapes/com.cloudflare.email_routing#DisableEmailRouting"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.email_routing#EmailRoutingSettingsDisableEmailRoutingDns",
+      "path": "/shapes/com.cloudflare.email_routing#DeleteDns"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.email_routing#EmailRoutingSettingsEnableEmailRoutingDns",
+      "path": "/shapes/com.cloudflare.email_routing#CreateDns"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.email_routing#EmailRoutingSettingsEnableEmailRouting",
+      "path": "/shapes/com.cloudflare.email_routing#EnableEmailRouting"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.email_routing#EmailRoutingRoutingRulesListRoutingRules",
+      "path": "/shapes/com.cloudflare.email_routing#ListRulesForZone"
+    }
+  ]
+}

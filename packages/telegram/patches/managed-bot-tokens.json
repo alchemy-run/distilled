@@ -1,0 +1,15 @@
+{
+  "description": "getManagedBotToken and replaceManagedBotToken return a managed bot's token as a bare String (\"Returns the token as *String* on success\", \"Returns the new token as *String* on success\", https://core.telegram.org/bots/api#getmanagedbottoken). A bot token gives full control of that bot, so mark the result sensitive: it comes back Redacted and stays out of logs. The converter catches secret_token and provider_token by name, but a bare result has no name to match.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/org.telegram.bot#GetManagedBotTokenResponse/members/body/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/org.telegram.bot#ReplaceManagedBotTokenResponse/members/body/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

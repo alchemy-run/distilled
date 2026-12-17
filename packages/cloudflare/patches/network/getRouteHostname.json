@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#NetworksHostnameRoutesGet with distilled cloudflare/zero-trust getNetworkHostnameRoute",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.network#GetRouteHostname/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.network#HostnameRouteNotFound"
+        },
+        {
+          "target": "com.cloudflare.network#Forbidden"
+        }
+      ]
+    }
+  ]
+}

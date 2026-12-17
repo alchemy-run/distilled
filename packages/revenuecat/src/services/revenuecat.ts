@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownRevenueCatError } from "../errors.ts";
+import { RevenueCatServiceErrors } from "../errors.ts";
 import { paginateNextPage } from "../pagination.ts";
 import {
   RevenueCatProtocol,
@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -60,7 +63,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -76,7 +82,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -92,7 +101,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -108,7 +120,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error422Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ArchiveEntitlementRequest {
@@ -433,7 +448,7 @@ export interface PaddleAppPaddle {
   /** Whether the app is tied to the sandbox environment. */
   paddle_is_sandbox?: boolean | undefined;
   /** Paddle Server-side API key provided on the Paddle dashboard, masked for security. Only a short recognizable prefix is returned, followed by ****. Null when no key is configured. */
-  paddle_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  paddle_api_key?: Redacted.Redacted<string> | null | undefined;
   [key: string]: unknown;
 }
 export interface PaddleApp {
@@ -1069,7 +1084,7 @@ export interface Package {
   position: number | null;
   /** The date the package was created at in ms since epoch */
   created_at: number;
-  products?: PackageProducts | null | undefined;
+  products?: PackageProducts | undefined;
 }
 /** Details about each object. */
 export type OfferingPackagesItemsList = Array<Package>;
@@ -1232,7 +1247,6 @@ export type StateDeclaration =
   | StateDeclarationIntegerVariant
   | StateDeclarationDoubleVariant
   | StateDeclarationStringVariant;
-/** State declarations for this version, keyed by state key name. An empty object when the paywall has no state declarations; null for paywalls not written to since before state declarations were introduced. */
 export type PaywallComponentsVersionStateDeclarationsMap = {
   [key: string]: StateDeclaration | undefined;
 };
@@ -1279,9 +1293,9 @@ export interface Paywall {
   /** The paywall's current revision. Used on updates to reject stale writes (if another update has bumped the revision in the meantime). */
   revision: number;
   /** The offering associated with this paywall. Expandable. */
-  offering?: Offering | null | undefined;
+  offering?: Offering | undefined;
   /** Published and draft components configurations for this paywall. Expandable. */
-  components?: PaywallComponents | null | undefined;
+  components?: PaywallComponents | undefined;
 }
 /** IDs of the products to be attached to the entitlement. */
 export type AttachProductsToEntitlementRequestProductIdsList = Array<string>;
@@ -1321,7 +1335,7 @@ export interface Authentication {
   /** String representing the object's type. Objects of the same type share the same value. Always has the value `authentication`. */
   object: AuthenticationObject;
   /** A short-lived RevenueCat access token authenticating the given `app_user_id`. Present it as a Bearer token on behalf of the subscriber. It is not backed by an IAM user and cannot be refreshed. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The date when the access token expires, in ms since epoch. */
   expires_at: number;
 }
@@ -1423,7 +1437,7 @@ export type SubscriptionPendingChangesStatus =
 /** Expected changes to the subscription that will occur at the end of the current period. Present when the subscription has a pending product change, has already renewed for the next period, or has a failed upcoming renewal. Only fields that differ from the current subscription state are included. */
 export interface SubscriptionPendingChanges {
   /** The product that will be active as of the next renewal */
-  product?: Product | null | undefined;
+  product?: Product | undefined;
   /** Expected start of the next billing period in ms since epoch. Omitted when unchanged from the current subscription. */
   current_period_starts_at?: number | null | undefined;
   /** Expected end of the next billing period in ms since epoch. Omitted when unchanged from the current subscription. */
@@ -1431,9 +1445,9 @@ export interface SubscriptionPendingChanges {
   /** Expected store subscription identifier for the next period. Omitted when unchanged from the current subscription. */
   store_subscription_identifier?: string | null | undefined;
   /** Expected auto renewal status for the next period. Omitted when unchanged from the current subscription. */
-  auto_renewal_status?: SubscriptionPendingChangesAutoRenewalStatus | null | undefined;
+  auto_renewal_status?: SubscriptionPendingChangesAutoRenewalStatus | undefined;
   /** Expected subscription status for the next period. Omitted when unchanged from the current subscription. */
-  status?: SubscriptionPendingChangesStatus | null | undefined;
+  status?: SubscriptionPendingChangesStatus | undefined;
   /** Expected pending payment flag for the next period. Omitted when unchanged from the current subscription. */
   pending_payment?: boolean | null | undefined;
   /** Expected access flag for the next period. Omitted when unchanged from the current subscription. */
@@ -1510,6 +1524,37 @@ export interface Subscription {
   /** The outcome of a product change request. Only present in the response to the change product endpoint. `applied` means this subscription reflects the new product; for Stripe that is a new subscription, so its `id` differs from the one the change was requested for and that one is now expired. `pending` means the change was accepted but this subscription does not reflect it yet. */
   product_change?: SubscriptionProductChange | undefined;
 }
+/** The App Store Connect environment whose notification URL to set. One environment per request. */
+export type ConfigureAppStoreServerNotificationsRequestEnvironment = "sandbox" | "production";
+export interface ConfigureAppStoreServerNotificationsRequest {
+  /** ID of the project */
+  project_id: string;
+  /** ID of the app */
+  app_id: string;
+  /** The App Store Connect environment whose notification URL to set. One environment per request. */
+  environment?: ConfigureAppStoreServerNotificationsRequestEnvironment | (string & {}) | undefined;
+  /** If true, replace a notification URL for `environment` that App Store Connect already has and that is not this app's, including another RevenueCat app's, which then stops receiving the notifications. If false, such a URL makes the request fail with a 409 and nothing is changed. */
+  overwrite?: boolean | undefined;
+}
+/** Object type. Always `app_store_server_notifications_configuration`. */
+export type AppStoreServerNotificationsConfigurationObject =
+  "app_store_server_notifications_configuration";
+/** The App Store Connect environment that was configured. */
+export type AppStoreServerNotificationsConfigurationEnvironment = "sandbox" | "production";
+/** `updated` if the URL was set by this request, `unchanged` if App Store Connect already had RevenueCat's URL. */
+export type AppStoreServerNotificationsConfigurationStatus = "updated" | "unchanged";
+/** The result of setting RevenueCat's App Store Server Notifications URL in App Store Connect for one environment. */
+export interface AppStoreServerNotificationsConfiguration {
+  /** Object type. Always `app_store_server_notifications_configuration`. */
+  object: AppStoreServerNotificationsConfigurationObject;
+  /** ID of the app whose App Store Connect app was configured. */
+  app_id: string;
+  /** The App Store Connect environment that was configured. */
+  environment: AppStoreServerNotificationsConfigurationEnvironment;
+  /** `updated` if the URL was set by this request, `unchanged` if App Store Connect already had RevenueCat's URL. */
+  status: AppStoreServerNotificationsConfigurationStatus;
+  [key: string]: unknown;
+}
 /** The platform of the app. Mac App Store is disabled by default. See [Legacy Mac Apps](https://www.revenuecat.com/docs/legacy-mac-apps) for more details. */
 export type AmazonAppCreateType = "amazon";
 /** Amazon type details. Should only be used when type is amazon. */
@@ -1517,7 +1562,7 @@ export interface AmazonAppCreateAmazon {
   /** The package name of the app */
   package_name: string;
   /** Your Amazon Developer Identity Shared Key */
-  shared_secret?: string | Redacted.Redacted<string> | undefined;
+  shared_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface AmazonAppCreate {
   /** The name of the app */
@@ -1534,15 +1579,15 @@ export interface AppStoreAppCreateAppStore {
   /** The bundle ID of the app */
   bundle_id: string;
   /** The shared secret of the app */
-  shared_secret?: string | Redacted.Redacted<string> | undefined;
+  shared_secret?: Redacted.Redacted<string> | undefined;
   /** PKCS /#8 In App Key downloaded from App Store Connect in PEM format. Copy the contents of the file in this field. Mutually exclusive with copy_subscription_key_from_app_id. See instructions on how to get it in: https://www.revenuecat.com/docs/in-app-purchase-key-configuration */
-  subscription_private_key?: string | Redacted.Redacted<string> | undefined;
+  subscription_private_key?: Redacted.Redacted<string> | undefined;
   /** In App Key id. The ID of the downloaded in app key. You can get it from App Store Connect */
   subscription_key_id?: string | undefined;
   /** The key Issuer id. See instructions on how to obtain this in: https://www.revenuecat.com/docs/in-app-purchase-key-configuration#3-providing-the-issuer-id-to-revenuecat */
   subscription_key_issuer?: string | undefined;
   /** App Store Connect API Key downloaded from App Store Connect in PEM format. Copy the contents of the file in this field. Mutually exclusive with copy_app_store_connect_api_key_from_app_id. */
-  app_store_connect_api_key?: string | Redacted.Redacted<string> | undefined;
+  app_store_connect_api_key?: Redacted.Redacted<string> | undefined;
   /** App Store Connect API Key ID. The ID of the downloaded API key. You can get it from App Store Connect. */
   app_store_connect_api_key_id?: string | undefined;
   /** App Store Connect API Key Issuer ID. */
@@ -1569,7 +1614,7 @@ export interface MacAppStoreAppCreateMacAppStore {
   /** The bundle ID of the app */
   bundle_id: string;
   /** The shared secret of the app */
-  shared_secret?: string | Redacted.Redacted<string> | undefined;
+  shared_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface MacAppStoreAppCreate {
   /** The name of the app */
@@ -1586,7 +1631,7 @@ export interface PlayStoreAppCreatePlayStore {
   /** The package name of the app */
   package_name: string;
   /** Contents of the Google Cloud service account key JSON file. Copy the whole file into this field. See instructions on how to create it in: https://www.revenuecat.com/docs/creating-play-service-credentials */
-  play_service_account_credentials_json?: string | Redacted.Redacted<string> | undefined;
+  play_service_account_credentials_json?: Redacted.Redacted<string> | undefined;
 }
 export interface PlayStoreAppCreate {
   /** The name of the app */
@@ -1600,7 +1645,7 @@ export interface PlayStoreAppCreate {
 export type StripeAppCreateType = "stripe";
 /** Stripe type details. Should only be used when type is stripe. */
 export interface StripeAppCreateStripe {
-  /** It needs to be connected to your RevenueCat account. It can be omitted if you only have a single Stripe account connected to your RevenueCat account. */
+  /** The ID of a Stripe account connected to your RevenueCat account, starting with `acct_`. You can find it in your Stripe dashboard, or in the `stripe_account_id` of an existing Web Billing or Stripe app. It can be omitted if you only have a single Stripe account connected to your RevenueCat account. */
   stripe_account_id?: string | null | undefined;
 }
 export interface StripeAppCreate {
@@ -1615,7 +1660,7 @@ export interface StripeAppCreate {
 export type RCBillingAppCreateType = "rc_billing";
 /** Web Billing type details. Web Billing requires the Pro plan or higher. On other plans, creating a Web Billing app returns an authorization error. */
 export interface RCBillingAppCreateRcBilling {
-  /** It needs to be connected to your RevenueCat account. It can be omitted if you only have a single Stripe account connected to your RevenueCat account. */
+  /** The ID of a Stripe account connected to your RevenueCat account, starting with `acct_`. You can find it in your Stripe dashboard, or in the `stripe_account_id` of an existing Web Billing or Stripe app. It can be omitted if you only have a single Stripe account connected to your RevenueCat account. */
   stripe_account_id?: string | null | undefined;
   /** Shown in checkout, emails, and receipts sent to customers. */
   app_name: string;
@@ -1636,7 +1681,7 @@ export type RokuAppCreateType = "roku";
 /** Roku Channel Store details. Should only be used when type is roku. */
 export interface RokuAppCreateRoku {
   /** Roku Pay API key provided on the Roku Pay Web Services page. */
-  roku_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  roku_api_key?: Redacted.Redacted<string> | null | undefined;
   /** Channel ID provided on the Roku Channel page. */
   roku_channel_id?: string | null | undefined;
   /** Channel name that is displayed on the Roku Channel page. */
@@ -1655,7 +1700,7 @@ export type PaddleAppCreateType = "paddle";
 /** Paddle Billing details. Should only be used when type is paddle. */
 export interface PaddleAppCreatePaddle {
   /** Paddle Server-side API key provided on the Paddle dashboard. */
-  paddle_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  paddle_api_key?: Redacted.Redacted<string> | null | undefined;
   /** [Deprecated] Whether the app is tied to the sandbox environment. This field is deprecated and will be removed in the future. The environment is determined by the `paddle_api_key` format. */
   paddle_is_sandbox?: boolean | null | undefined;
 }
@@ -1682,7 +1727,8 @@ export interface CreateAppRequest {
   body: AppCreate;
 }
 export type CreateAppResponse = App;
-export type AudienceRuleConditionFieldCase0 =
+/** The subscriber field evaluated by the condition. Custom subscriber attributes are referenced as `customAttribute:<key>` (e.g. `customAttribute:plan_tier`). */
+export type AudienceRuleConditionField =
   | "country"
   | "customerId"
   | "status"
@@ -1713,6 +1759,7 @@ export type AudienceRuleConditionFieldCase0 =
   | "lastAdImpressionAt"
   | "lastRewardedAdCompletionAt"
   | "latestProduct"
+  | "latestSubscriptionGroup"
   | "latestOffer"
   | "latestOfferType"
   | "email"
@@ -1748,9 +1795,8 @@ export type AudienceRuleConditionFieldCase0 =
   | "appConfigId"
   | "lastSeenAppConfigId"
   | "appConfigName"
-  | "appConfigStore";
-/** The subscriber field evaluated by the condition. Custom subscriber attributes are referenced as `customAttribute:<key>` (e.g. `customAttribute:plan_tier`). */
-export type AudienceRuleConditionField = AudienceRuleConditionFieldCase0 | string;
+  | "appConfigStore"
+  | (string & {});
 /** The comparison operator applied to the field. */
 export type AudienceRuleConditionOperator =
   | "is"
@@ -1792,14 +1838,26 @@ export type AudienceRuleConditionCurrency =
   | "SEK"
   | "PLN"
   | "NZD"
-  | "CHF";
+  | "CHF"
+  | "DKK"
+  | "HKD"
+  | "IDR"
+  | "INR"
+  | "KES"
+  | "MYR"
+  | "NOK"
+  | "PKR"
+  | "SGD"
+  | "TRY"
+  | "TWD"
+  | "ZAR";
 /** A single Audience rule condition. */
 export interface AudienceRuleCondition {
   /** The subscriber field evaluated by the condition. Custom subscriber attributes are referenced as `customAttribute:<key>` (e.g. `customAttribute:plan_tier`). */
   field: AudienceRuleConditionField;
   /** The comparison operator applied to the field. */
   operator: AudienceRuleConditionOperator | (string & {});
-  /** The value the field is compared against. May be empty for operators that do not take a value (e.g. `isEmpty`, `isNotEmpty`). Multi-value operators (`isAnyOf`, `isNotAnyOf`, `containsAnyOf`) take comma-separated values. For `latestProduct`, equality operators use product ids (`prod...`), while substring operators use raw product identifier text. For `anyActiveStore`, use store identifiers such as `app_store`. */
+  /** The value the field is compared against. May be empty for operators that do not take a value (e.g. `isEmpty`, `isNotEmpty`). Multi-value operators (`isAnyOf`, `isNotAnyOf`, `containsAnyOf`) take comma-separated values. For `latestProduct`, equality operators use product ids (`prod...`), while substring operators use raw product identifier text. For `latestSubscriptionGroup`, use product group ids (`pgrp...`). For `anyActiveStore`, use store identifiers such as `app_store`. */
   value?: string | undefined;
   /** Currency for a `totalSpent` or `totalAdRevenue` comparison. Omitted values are interpreted as USD. Must be omitted for `isEmpty` and `isNotEmpty`. */
   currency?: AudienceRuleConditionCurrency | (string & {}) | undefined;
@@ -1918,6 +1976,31 @@ export interface Audience {
   /** Targeting rules and experiments that use this Audience. Only present when requested with `expand=used_by`. */
   used_by?: AudienceUsedBy | undefined;
 }
+export interface CreateChartAnnotationRequest {
+  /** ID of the project */
+  project_id: string;
+  /** Human-readable description of the event this annotation represents. */
+  description: string;
+  /** The start date of the annotated period (ISO 8601 date format). */
+  start_date: string;
+  /** The end date of the annotated period (ISO 8601 date format), or null for a single-day event. */
+  end_date?: string | null | undefined;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type ChartAnnotationObject = "chart_annotation";
+/** A chart annotation marking a significant event on charts. */
+export interface ChartAnnotation {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: ChartAnnotationObject;
+  /** The ID of the chart annotation. */
+  id: string;
+  /** Human-readable description of the event this annotation represents. */
+  description: string;
+  /** The start date of the annotated period (ISO 8601 date format). */
+  start_date: string;
+  /** The end date of the annotated period (ISO 8601 date format), or null if the annotation is a single-day event. */
+  end_date: string | null;
+}
 export type CreateChartSubscriberListExportRequestChartName =
   | "actives"
   | "actives_movement"
@@ -1955,11 +2038,15 @@ export type CreateChartSubscriberListExportRequestChartName =
   | "ad_rpm"
   | "ad_fill_rate"
   | "ad_ctr"
+  | "ad_reward_grants"
+  | "ad_reward_acceptance_rate"
+  | "ad_reward_completion_rate"
   | "paywall_encounter"
   | "paywall_conversion"
   | "paywall_ltv"
   | "paywall_abandonment"
-  | "app_store_save_outcomes";
+  | "app_store_save_outcomes"
+  | "app_store_save_rate_conversion";
 /** Values to match for the filter dimension. */
 export type CreateChartSubscriberListExportRequestFiltersItemValuesList = Array<string>;
 export interface CreateChartSubscriberListExportRequestFiltersItem {
@@ -1978,7 +2065,7 @@ export type CreateChartSubscriberListExportRequestSelectorsMap = {
 export interface CreateChartSubscriberListExportRequest {
   /** ID of the project */
   project_id: string;
-  /** Name of the chart to retrieve: - actives: Active (paying) subscriptions - actives_movement: Period-over-period delta of active (paying) subscriptions - actives_new: New paying subscriptions, including trial conversions, resubscriptions, and product changes - arr: Annual recurring revenue - churn: Churn rate: active and expired subscriptions per period - cohort_explorer: allows measuring the performance of various cohort definitions over time for revenue, retained subscriptions, subscriptions that are still set to renew (not cancelled), and cohort LTV - conversion_to_paying: Conversion of new customers to paying - customers_new: Newly seen customers - initial_conversion: Initial conversion of new customers to paying within fixed windows (0, 3, 7, 14, 30 days, and unbounded) - ltv_per_customer: Realized LTV per customer, also known as ARPU, cohorted by first seen date - ltv_per_paying_customer: Realized LTV per paying customer, also known as ARPPU, cohorted by first seen date - mrr: Monthly recurring revenue - mrr_movement: Period-over-period delta of monthly recurring revenue - prediction_explorer: similar to cohort_explorer but including future predictions - refund_rate: transactions per period, refunds, refund rate - refund_request: App Store and Google Play refund and chargeback events per period, broken down by resolution status (granted, declined, reversed, pending) - refunds: Refunded revenue and number of refunded transactions per period, by refund date (realtime only) - revenue: revenue (gross, net of taxes, or proceeds net of taxes and commissions) and number of transactions (subscriptions and non-subscriptions) per period - subscription_retention: Per-period retention of paying subscriptions by duration - subscription_status: Break down paying subscriptions, trials, MRR, ARR, or revenue by whether the subscription is set to renew, cancelled, or in billing recovery - trials: Active trials - trials_movement: Movement of active trials - trials_new: New trials - customers_active: Customers seen during the period (also known as DAU/MAU/WAU/etc.) (realtime only) - trial_conversion: Trial conversion funnel from new customers to trials started to paying subscriptions, cohorted by first seen date - trial_conversion_rate: Number of trials started in a period and ratio of them converting to paying (realtime only) - trial_cancellation: Portion of trials started in a period that were cancelled and expired without converting to paid (realtime only) - non-subscription_purchases: Number of non-subscription purchases per period - ad_revenue: Estimated ad revenue per period (realtime only) - ad_impressions: Number of ad impressions per period (realtime only) - ad_clicks: Number of ad clicks per period (realtime only) - ad_monetized_customers: Customers who saw at least one monetized ad during the period, also known as daily ad-monetized users (realtime only) - ad_arpdau: Average ad revenue per daily ad-monetized customer (realtime only) - ad_rpm: Effective cost per mille (eCPM): ad revenue per thousand impressions (realtime only) - ad_fill_rate: Ratio of ad requests that were filled with an ad (realtime only) - ad_ctr: Ad click-through rate: clicks over impressions (realtime only) - paywall_encounter: Share of new customers who encounter a paywall within 0, 1, 3, 7, or 14 days, cohorted by first seen date (realtime only) - paywall_conversion: Conversion of paywall impressions into initial, paid, and trial conversions, cohorted by first impression date (realtime only) - paywall_ltv: Realized LTV attributed to paywall impressions that led to an initial conversion, cohorted by first impression date (realtime only) - paywall_abandonment: Share of paywall impressions with no initial conversion, split into bounces and purchase cancellations (realtime only) - app_store_save_outcomes: Saved Apple retention messages per period, broken down by outcome (promotional offer redeemed, alternate plan redeemed, no purchase) (realtime only) Charts marked as realtime only are served exclusively by Charts v3 and require `realtime=true` (the default). */
+  /** Name of the chart to retrieve: - actives: Active (paying) subscriptions - actives_movement: Period-over-period delta of active (paying) subscriptions - actives_new: New paying subscriptions, including trial conversions, resubscriptions, and product changes - arr: Annual recurring revenue - churn: Churn rate: active and expired subscriptions per period - cohort_explorer: allows measuring the performance of various cohort definitions over time for revenue, retained subscriptions, subscriptions that are still set to renew (not cancelled), and cohort LTV - conversion_to_paying: Conversion of new customers to paying - customers_new: Newly seen customers - initial_conversion: Initial conversion of new customers to paying within fixed windows (0, 3, 7, 14, 30 days, and unbounded) - ltv_per_customer: Realized LTV per customer, also known as ARPU, cohorted by first seen date - ltv_per_paying_customer: Realized LTV per paying customer, also known as ARPPU, cohorted by first seen date - mrr: Monthly recurring revenue - mrr_movement: Period-over-period delta of monthly recurring revenue - prediction_explorer: similar to cohort_explorer but including future predictions - refund_rate: transactions per period, refunds, refund rate - refund_request: App Store and Google Play refund and chargeback events per period, broken down by resolution status (granted, declined, reversed, pending) - refunds: Refunded revenue and number of refunded transactions per period, by refund date (realtime only) - revenue: revenue (gross, net of taxes, or proceeds net of taxes and commissions) and number of transactions (subscriptions and non-subscriptions) per period - subscription_retention: Per-period retention of paying subscriptions by duration - subscription_status: Break down paying subscriptions, trials, MRR, ARR, or revenue by whether the subscription is set to renew, cancelled, or in billing recovery - trials: Active trials - trials_movement: Movement of active trials - trials_new: New trials - customers_active: Customers seen during the period (also known as DAU/MAU/WAU/etc.) (realtime only) - trial_conversion: Trial conversion funnel from new customers to trials started to paying subscriptions, cohorted by first seen date - trial_conversion_rate: Number of trials started in a period and ratio of them converting to paying (realtime only) - trial_cancellation: Portion of trials started in a period that were cancelled and expired without converting to paid (realtime only) - non-subscription_purchases: Number of non-subscription purchases per period - ad_revenue: Estimated ad revenue per period (realtime only) - ad_impressions: Number of ad impressions per period (realtime only) - ad_clicks: Number of ad clicks per period (realtime only) - ad_monetized_customers: Customers who saw at least one monetized ad during the period, also known as daily ad-monetized users (realtime only) - ad_arpdau: Average ad revenue per daily ad-monetized customer (realtime only) - ad_rpm: Effective cost per mille (eCPM): ad revenue per thousand impressions (realtime only) - ad_fill_rate: Ratio of ad requests that were filled with an ad (realtime only) - ad_ctr: Ad click-through rate: clicks over impressions (realtime only) - ad_reward_grants: Number of rewards granted after verified rewarded ad views; each reward item counts as one grant (realtime only) - ad_reward_acceptance_rate: Reward prompts shown and accepted per period, and the share of them that were accepted (realtime only) - ad_reward_completion_rate: Rewarded ad impressions and verified completed views per period, and the share of impressions watched to completion (realtime only) - paywall_encounter: Share of new customers who encounter a paywall within 0, 1, 3, 7, or 14 days, cohorted by first seen date (realtime only) - paywall_conversion: Conversion of paywall impressions into initial, paid, and trial conversions, cohorted by first impression date (realtime only) - paywall_ltv: Realized LTV attributed to paywall impressions that led to an initial conversion, cohorted by first impression date (realtime only) - paywall_abandonment: Share of paywall impressions with no initial conversion, split into bounces and purchase cancellations (realtime only) - app_store_save_outcomes: Saved Apple retention messages per period, broken down by outcome (promotional offer redeemed, alternate plan redeemed, no purchase) (realtime only) - app_store_save_rate_conversion: Apple retention messages sent per period and the share of them that were saved (save rate) (realtime only) Charts marked as realtime only are served exclusively by Charts v3 and require `realtime=true` (the default). */
   chart_name: CreateChartSubscriberListExportRequestChartName | (string & {});
   /** Time resolution for the chart data. Use the chart options endpoint to discover available resolutions and their IDs. */
   resolution?: string | undefined;
@@ -1994,10 +2081,12 @@ export interface CreateChartSubscriberListExportRequest {
   selectors?: CreateChartSubscriberListExportRequestSelectorsMap | undefined;
 }
 export interface CreateChartSubscriberListExportResponse {}
-export type CustomerAttributeReservedName =
+/** The name of the attribute */
+export type CreateCustomerRequestAttributesItemName =
   | "$ad"
   | "$adGroup"
   | "$adjustId"
+  | "$adjustWebUuid"
   | "$airbridgeDeviceId"
   | "$airshipChannelId"
   | "$amazonAdId"
@@ -2064,9 +2153,8 @@ export type CustomerAttributeReservedName =
   | "$fbp"
   | "$intercomContactId"
   | "$pageUrl"
-  | "$userAgent";
-/** The name of the attribute */
-export type CreateCustomerRequestAttributesItemName = CustomerAttributeReservedName | string;
+  | "$userAgent"
+  | (string & {});
 export interface CreateCustomerRequestAttributesItem {
   /** The name of the attribute */
   name: CreateCustomerRequestAttributesItemName;
@@ -2163,11 +2251,11 @@ export interface Customer {
   /** The last platform version the customer was seen on */
   last_seen_platform_version: string | null;
   /** List of the entitlements currently active for the customer. This property is only available in the "Get a customer" endpoint. */
-  active_entitlements?: CustomerActiveEntitlementList | null | undefined;
+  active_entitlements?: CustomerActiveEntitlementList | undefined;
   /** The experiment enrollment object */
   experiment?: ExperimentEnrollment | null | undefined;
   /** List of the attributes of the customer. This is an expandable property, only available in the "Get a customer" endpoint. */
-  attributes?: CustomerAttributeList | null | undefined;
+  attributes?: CustomerAttributeList | undefined;
 }
 /** The type of discount to apply. */
 export type CreateDiscountRequestType = "percentage" | "fixed_amount";
@@ -2206,7 +2294,7 @@ export interface CreateDiscountRequest {
   duration_mode: CreateDiscountRequestDurationMode | (string & {});
   /** Eligibility criteria for this discount. */
   eligibility: CreateDiscountRequestEligibility | (string & {});
-  /** ISO-8601 duration when using time window duration mode. */
+  /** Positive ISO-8601 duration when using time window duration mode. */
   time_window?: string | undefined;
   /** Product identifiers that this discount applies to. */
   product_identifiers?: CreateDiscountRequestProductIdentifiersList | undefined;
@@ -2391,7 +2479,6 @@ export interface CreateIAMMagicLinkAuthenticationMethodRequest {
 export type CreateIAMOidcAuthenticationMethodRequestType = "oidc";
 /** OAuth scopes requested from the identity provider in addition to `openid`, which is always requested. */
 export type CreateIAMOidcAuthenticationMethodRequestRequestedScopesList = Array<string>;
-/** Static query parameters added to the authorize URL of the identity provider during interactive login. OAuth and PKCE parameters cannot be overridden. */
 export type CreateIAMOidcAuthenticationMethodRequestAuthorizationParamsMap = {
   [key: string]: string | undefined;
 };
@@ -2405,7 +2492,7 @@ export interface CreateIAMOidcAuthenticationMethodRequest {
   /** Client id expected in the `aud` claim of the ID token. */
   client_id?: string | null | undefined;
   /** Client secret used for interactive login. It is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** OAuth scopes requested from the identity provider in addition to `openid`, which is always requested. */
   requested_scopes?: CreateIAMOidcAuthenticationMethodRequestRequestedScopesList | null | undefined;
   /** Dot-path selector of the ID token claim used as the app user id. When null, the `sub` claim is used. Cannot be changed after users signed in. */
@@ -2425,24 +2512,26 @@ export interface CreateIAMGoogleAuthenticationMethodRequest {
   name: string;
   /** The type of the authentication method. */
   type: CreateIAMGoogleAuthenticationMethodRequestType;
-  /** Google OAuth client id, matched against the `aud` claim of the ID token. */
+  /** Google OAuth web client ID, matched against the `aud` claim of the ID token. Use the web client ID on every platform. iOS and Android apps must pass it to the Google Sign-In SDK as the server client ID (`GIDServerClientID` on iOS, `setServerClientId` on Android) so the ID token's `aud` matches. */
   client_id: string;
   /** Maximum age in seconds of the `iat` claim of the external ID token, used for replay protection. When omitted, 5 seconds are used. */
   id_token_iat_freshness_seconds?: number | null | undefined;
 }
 /** The type of the authentication method. */
 export type CreateIAMAppleAuthenticationMethodRequestType = "apple";
-/** Ids of the Apple apps that form the Apple App ID group of the method. Omit or set to null to cover every Apple app of the project. */
+/** Ids of the Apple apps that form the Apple App ID group of the method. Omit or set to null to cover every Apple app of the project. Include the app that the Services ID is grouped with in Apple. Set to an empty list for a web-only method, whose Services ID is grouped with no app of the project; it then needs a `services_id`. */
 export type CreateIAMAppleAuthenticationMethodRequestAppIdsList = Array<string>;
 export interface CreateIAMAppleAuthenticationMethodRequest {
   /** The display name of the authentication method. */
   name: string;
   /** The type of the authentication method. */
   type: CreateIAMAppleAuthenticationMethodRequestType;
-  /** Ids of the Apple apps that form the Apple App ID group of the method. Omit or set to null to cover every Apple app of the project. */
+  /** Ids of the Apple apps that form the Apple App ID group of the method. Omit or set to null to cover every Apple app of the project. Include the app that the Services ID is grouped with in Apple. Set to an empty list for a web-only method, whose Services ID is grouped with no app of the project; it then needs a `services_id`. */
   app_ids?: CreateIAMAppleAuthenticationMethodRequestAppIdsList | null | undefined;
   /** Id of the Apple app whose App ID is the primary one in the Apple Developer account. */
   primary_app_id?: string | null | undefined;
+  /** Apple Services ID used by Sign in with Apple on the web and on Android. Matched against the `aud` claim of the ID token. */
+  services_id?: string | null | undefined;
   /** Maximum age in seconds of the `iat` claim of the external ID token, used for replay protection. When omitted, 5 seconds are used. */
   id_token_iat_freshness_seconds?: number | null | undefined;
 }
@@ -2456,7 +2545,7 @@ export interface CreateIAMFacebookAuthenticationMethodRequest {
   /** Meta app id, matched against the token audience. */
   facebook_app_id: string;
   /** Meta app secret, used to verify Android access tokens. It is never returned. */
-  app_secret?: string | Redacted.Redacted<string> | null | undefined;
+  app_secret?: Redacted.Redacted<string> | null | undefined;
   /** Maximum age in seconds of the `iat` claim of the external ID token, used for replay protection. When omitted, 5 seconds are used. */
   id_token_iat_freshness_seconds?: number | null | undefined;
 }
@@ -2470,7 +2559,7 @@ export interface CreateIAMFirebaseAuthenticationMethodRequest {
   /** Firebase project id, matched against the `aud` claim of the ID token. */
   firebase_project_id: string;
   /** Firebase web API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Firebase auth domain. */
   auth_domain: string;
 }
@@ -2601,7 +2690,7 @@ export interface IAMGoogleAuthenticationMethod {
   updated_at: number;
   /** The type of the authentication method. */
   type: IAMGoogleAuthenticationMethodType;
-  /** Google OAuth client id. */
+  /** Google OAuth web client ID, matched against the `aud` claim of the ID token. */
   client_id: string;
   /** Maximum age in seconds of the `iat` claim of the external ID token, used for replay protection. */
   id_token_iat_freshness_seconds: number | null;
@@ -2611,7 +2700,7 @@ export interface IAMGoogleAuthenticationMethod {
 export type IAMAppleAuthenticationMethodObject = "iam_authentication_method";
 /** The type of the authentication method. */
 export type IAMAppleAuthenticationMethodType = "apple";
-/** Ids of the Apple apps that form the Apple App ID group of the method. Null when the method covers every Apple app of the project. */
+/** Ids of the Apple apps that form the Apple App ID group of the method. Null when the method covers every Apple app of the project, empty for a web-only method. */
 export type IAMAppleAuthenticationMethodAppIdsList = Array<string>;
 export interface IAMAppleAuthenticationMethod {
   /** String representing the object's type. Objects of the same type share the same value. */
@@ -2626,10 +2715,12 @@ export interface IAMAppleAuthenticationMethod {
   updated_at: number;
   /** The type of the authentication method. */
   type: IAMAppleAuthenticationMethodType;
-  /** Ids of the Apple apps that form the Apple App ID group of the method. Null when the method covers every Apple app of the project. */
+  /** Ids of the Apple apps that form the Apple App ID group of the method. Null when the method covers every Apple app of the project, empty for a web-only method. */
   app_ids: IAMAppleAuthenticationMethodAppIdsList | null;
   /** Id of the Apple app whose App ID is the primary one in the Apple Developer account. */
   primary_app_id: string | null;
+  /** Apple Services ID used by Sign in with Apple on the web and on Android. */
+  services_id: string | null;
   /** Maximum age in seconds of the `iat` claim of the external ID token, used for replay protection. */
   id_token_iat_freshness_seconds: number | null;
   [key: string]: unknown;
@@ -2679,7 +2770,7 @@ export interface IAMFirebaseAuthenticationMethod {
   /** Firebase project id. */
   firebase_project_id: string;
   /** Firebase web API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Firebase auth domain. */
   auth_domain: string;
   [key: string]: unknown;
@@ -2693,6 +2784,3992 @@ export type IAMAuthenticationMethod =
   | IAMFacebookAuthenticationMethod
   | IAMFirebaseAuthenticationMethod;
 export type CreateIamAuthenticationMethodResponse = IAMAuthenticationMethod;
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateAirbridgeIntegrationRequestVendor = "airbridge";
+/** Whether the integration sends events. On create it is `active` unless sent. An integration can be created `disabled` without its credentials, to be completed later; setting it to `active` is refused while a credential it needs is missing, or while no event would be sent. */
+export type IntegrationStatusInput = "active" | "disabled";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AirbridgeIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Airbridge that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface AirbridgeIntegrationSettingsInput {
+  /** The subdomain of the app in Airbridge, also called its app name, such as `testapp`. Events are sent to the postback URL of that app. It has no spaces and no slashes. An active integration needs it. */
+  app_name?: string | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | AirbridgeIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The Airbridge API token events are sent with. An active integration needs it. */
+  token?: Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateAirbridgeIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateAirbridgeIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: AirbridgeIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateAirshipIntegrationRequestVendor = "airship";
+/** A first purchase of a subscription that does not start a trial. */
+export interface AirshipIntegrationSettingsInputEventsInitialPurchaseEvent {
+  /** The name the event is sent under. */
+  name?: string | null | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** A first purchase of a subscription that starts a free trial. */
+export type AirshipIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type AirshipIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type AirshipIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type AirshipIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type AirshipIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type AirshipIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type AirshipIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type AirshipIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type AirshipIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type AirshipIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type AirshipIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface AirshipIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription paused by the customer. */
+  subscription_paused_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The cloud site of the Airship project, which decides where events are sent. `"US"` on create unless sent. */
+export type AirshipIntegrationSettingsInputInstance = "US" | "EU";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AirshipIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Airship that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface AirshipIntegrationSettingsInput {
+  /** The app key of the Airship project production events are sent to. Without it they are not sent. */
+  app_key?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** The cloud site of the Airship project, which decides where events are sent. `"US"` on create unless sent. */
+  instance?: AirshipIntegrationSettingsInputInstance | (string & {}) | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | AirshipIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The app key of the Airship project sandbox events are sent to. Without it they are not sent. */
+  sandbox_app_key?: Redacted.Redacted<string> | null | undefined;
+  /** The bearer token sandbox events are sent with. Without it they are not sent. */
+  sandbox_token?: Redacted.Redacted<string> | null | undefined;
+  /** The bearer token production events are sent with. Without it they are not sent. A token and an app key for at least one environment are required. */
+  token?: Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateAirshipIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateAirshipIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: AirshipIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateAppsflyerIntegrationRequestVendor = "appsflyer";
+/** A first purchase of a subscription that does not start a trial. */
+export type AppsflyerIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type AppsflyerIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type AppsflyerIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type AppsflyerIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type AppsflyerIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type AppsflyerIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type AppsflyerIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type AppsflyerIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type AppsflyerIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type AppsflyerIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+export interface AppsflyerIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  [key: string]: unknown;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AppsflyerIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** Where a web purchase is sent when the web credentials of its environment are set. `appsflyer_id_presence_prevails`: to the mobile app when the customer has the `$appsflyerId` attribute, and to the web app otherwise. `web_store_origin_prevails`: always to the web app. A purchase is never sent to both the mobile app and the web app. A Stripe purchase is sent to the web app twice when both sets of web credentials of its environment are set: once with `web_developer_key` and `web_bundle_id`, and once with `web_s2s_api_token` and `web_sdk_id`. Mobile store purchases are not affected. `"appsflyer_id_presence_prevails"` on create unless sent. */
+export type AppsflyerIntegrationSettingsInputWebS2sRoutingMode =
+  | "appsflyer_id_presence_prevails"
+  | "web_store_origin_prevails";
+/** The settings of an integration with AppsFlyer that can be written. Only events that have a price are sent. An App Store, Play Store or Amazon Appstore event is sent for a customer that has the `$appsflyerId` attribute, with the dev key and the app ID of its platform and environment. A purchase from Stripe, Paddle or RevenueCat Web Billing is sent to the web app when the web credentials of its environment are set and `web_s2s_routing_mode` sends it there. A Stripe purchase that is not sent to the web app is sent as an event of the platform the customer was last seen on. It too needs the customer to have the `$appsflyerId` attribute, and the dev key and the app ID of that platform and environment. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface AppsflyerIntegrationSettingsInput {
+  /** The store Amazon Appstore events are reported as installed from, sent as `install_app_store`. Not sent when not set. */
+  amazon_app_store?: string | null | undefined;
+  /** The package name of the Android app, such as `com.example.app`. Production Android and Amazon Appstore events are sent to it; without it they are not sent. */
+  android_app_id?: string | null | undefined;
+  /** The dev key of the Android app. Production Android and Amazon Appstore events are sent with it; without it they are sent with `developer_key`. */
+  android_developer_key?: Redacted.Redacted<string> | null | undefined;
+  /** The dev key of the AppsFlyer account. Production events of the mobile apps are sent with it, for a platform that has no dev key of its own. They also need the app ID of their platform, `ios_app_id` or `android_app_id`. */
+  developer_key?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+  events?: AppsflyerIntegrationSettingsInputEvents | undefined;
+  /** The ID of the iOS app in AppsFlyer, with its `id` prefix, such as `id1150492051`. Production iOS events are sent to it; without it they are not sent. */
+  ios_app_id?: string | null | undefined;
+  /** The dev key of the iOS app. Production iOS events are sent with it; without it they are sent with `developer_key`. */
+  ios_developer_key?: Redacted.Redacted<string> | null | undefined;
+  /** Whether the dev keys are S2S keys. Events of the mobile apps are then sent to the `api3.appsflyer.com` endpoint, which takes them. `false` on create unless sent. */
+  is_server_to_server_key?: boolean | undefined;
+  /** Whether a renewal paid before it is due is reported when it is paid, instead of when it was due. `false` on create unless sent. */
+  report_early_renewals?: boolean | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | AppsflyerIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The package name of the Android app sandbox events are sent to. Without it sandbox Android and Amazon Appstore events are not sent. */
+  sandbox_android_app_id?: string | null | undefined;
+  /** The dev key sandbox Android and Amazon Appstore events are sent with; without it they are sent with `sandbox_developer_key`. */
+  sandbox_android_developer_key?: Redacted.Redacted<string> | null | undefined;
+  /** The dev key sandbox events of the mobile apps are sent with, for a platform that has no sandbox dev key of its own. They also need the sandbox app ID of their platform. */
+  sandbox_developer_key?: Redacted.Redacted<string> | null | undefined;
+  /** The ID of the iOS app sandbox events are sent to, with its `id` prefix. Without it sandbox iOS events are not sent. */
+  sandbox_ios_app_id?: string | null | undefined;
+  /** The dev key sandbox iOS events are sent with; without it they are sent with `sandbox_developer_key`. */
+  sandbox_ios_developer_key?: Redacted.Redacted<string> | null | undefined;
+  /** The Web (PBA) bundle ID sandbox Stripe purchases are sent to, with `sandbox_web_developer_key`. */
+  sandbox_web_bundle_id?: string | null | undefined;
+  /** The Web (PBA) dev key sandbox Stripe purchases are sent with, along with `sandbox_web_bundle_id`; without both they are not sent there. */
+  sandbox_web_developer_key?: Redacted.Redacted<string> | null | undefined;
+  /** The S2S API token sandbox purchases from Stripe, Paddle and RevenueCat Web Billing are sent with, along with `sandbox_web_sdk_id`; without both they are not sent there. */
+  sandbox_web_s2s_api_token?: Redacted.Redacted<string> | null | undefined;
+  /** The ID of the web app sandbox web purchases are sent to, with `sandbox_web_s2s_api_token`. */
+  sandbox_web_sdk_id?: string | null | undefined;
+  /** The Web (PBA) bundle ID of the web app. Production Stripe purchases are sent to it with `web_developer_key`. */
+  web_bundle_id?: string | null | undefined;
+  /** The Web (PBA) dev key. Production Stripe purchases are sent to AppsFlyer People-Based Attribution with it and `web_bundle_id`; without both they are not sent there. */
+  web_developer_key?: Redacted.Redacted<string> | null | undefined;
+  /** An AppsFlyer S2S API token. Production purchases from Stripe, Paddle and RevenueCat Web Billing are sent to the web app with it and `web_sdk_id`; without both they are not sent there. */
+  web_s2s_api_token?: Redacted.Redacted<string> | null | undefined;
+  /** Where a web purchase is sent when the web credentials of its environment are set. `appsflyer_id_presence_prevails`: to the mobile app when the customer has the `$appsflyerId` attribute, and to the web app otherwise. `web_store_origin_prevails`: always to the web app. A purchase is never sent to both the mobile app and the web app. A Stripe purchase is sent to the web app twice when both sets of web credentials of its environment are set: once with `web_developer_key` and `web_bundle_id`, and once with `web_s2s_api_token` and `web_sdk_id`. Mobile store purchases are not affected. `"appsflyer_id_presence_prevails"` on create unless sent. */
+  web_s2s_routing_mode?:
+    | AppsflyerIntegrationSettingsInputWebS2sRoutingMode
+    | (string & {})
+    | undefined;
+  /** The ID of the web app in AppsFlyer: `website-` followed by the domain of the website, such as `website-www.example.com`. Production web purchases are sent to it with `web_s2s_api_token`. */
+  web_sdk_id?: string | null | undefined;
+}
+export interface CreateAppsflyerIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateAppsflyerIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: AppsflyerIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateAppstackIntegrationRequestVendor = "appstack";
+/** The settings of an integration with Appstack that can be written. Sandbox events and redeemed purchases are sent only for the apps RevenueCat has turned them on for. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface AppstackIntegrationSettingsInput {
+  /** The value of the Authorization header events are sent with. An active integration needs it. */
+  authorization_header?: Redacted.Redacted<string> | null | undefined;
+  /** The webhook URL Appstack gives for RevenueCat events. It starts with `https://api.event.appstack.tech/revenuecat/webhook/`. An active integration needs it. */
+  webhook_url?: string | null | undefined;
+}
+export interface CreateAppstackIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateAppstackIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: AppstackIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateAsaptyIntegrationRequestVendor = "asapty";
+/** A first purchase of a subscription that does not start a trial. */
+export type AsaptyIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type AsaptyIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type AsaptyIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type AsaptyIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type AsaptyIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type AsaptyIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type AsaptyIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type AsaptyIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type AsaptyIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type AsaptyIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type AsaptyIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type AsaptyIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type AsaptyIntegrationSettingsInputEvents = AirshipIntegrationSettingsInputEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AsaptyIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Asapty that can be written. Only production App Store events of customers attributed to Apple Search Ads are sent. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface AsaptyIntegrationSettingsInput {
+  /** The ID of the Asapty account events are sent to. An active integration needs it. */
+  asapty_id?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | AsaptyIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+}
+export interface CreateAsaptyIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateAsaptyIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: AsaptyIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateBranchIntegrationRequestVendor = "branch";
+/** A first purchase of a subscription that does not start a trial. */
+export type BranchIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type BranchIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type BranchIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type BranchIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type BranchIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type BranchIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type BranchIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type BranchIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type BranchIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface BranchIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type BranchIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Branch that can be written. Only events that have a price are sent: from the App Store, the Play Store, the Amazon Appstore or the Galaxy Store, or from another store for a customer last seen on iOS or Android. A trial start is sent as the `START_TRIAL` event of Branch. An initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are sent as its `PURCHASE` event, with their name as its alias. The other events are sent as custom events under their name. An event named like one of those is sent the way that one is. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface BranchIntegrationSettingsInput {
+  /** The live key of the Branch app, which production events are sent with. Without it they are not sent. An active integration needs the key of at least one environment. */
+  branch_key_live?: Redacted.Redacted<string> | null | undefined;
+  /** The test key of the Branch app, which sandbox events are sent with. Without it they are not sent. */
+  branch_key_test?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: BranchIntegrationSettingsInputEvents | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | BranchIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+}
+export interface CreateBranchIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateBranchIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: BranchIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateBrazeIntegrationRequestVendor = "braze";
+/** A first purchase of a subscription that does not start a trial. */
+export type BrazeIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type BrazeIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type BrazeIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type BrazeIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type BrazeIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type BrazeIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type BrazeIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type BrazeIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type BrazeIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type BrazeIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type BrazeIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type BrazeIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** Purchases moved from one customer to another. */
+export type BrazeIntegrationSettingsInputEventsTransferEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+export interface BrazeIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription paused by the customer. */
+  subscription_paused_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** Purchases moved from one customer to another. */
+  transfer_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  [key: string]: unknown;
+}
+/** The Braze instance of the workspace, which decides the REST endpoint events are sent to. `"US-01"` on create unless sent. */
+export type BrazeIntegrationSettingsInputInstance =
+  | "AU-01"
+  | "EU-01"
+  | "EU-02"
+  | "IN-01"
+  | "KR-01"
+  | "US-01"
+  | "US-02"
+  | "US-03"
+  | "US-04"
+  | "US-05"
+  | "US-06"
+  | "US-07"
+  | "US-08"
+  | "US-10";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type BrazeIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Braze that can be written. An event that should have a price and has none is not sent, and a transfer is sent only for the customer it was transferred to. `event_format` says what events are sent as. With `custom_events` every event is a Braze custom event. With `purchase_events` an initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are Braze purchase objects. With `ecommerce_events`, which only the projects RevenueCat has turned it on for can choose, those and refunds are Braze eCommerce events. Every other event is a custom event. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface BrazeIntegrationSettingsInput {
+  /** The REST API key production events are sent with. Without it they are not sent. A key for at least one environment is required. */
+  api_key?: Redacted.Redacted<string> | null | undefined;
+  /** What events are sent to Braze as. `custom_events`: every event is a custom event. `purchase_events`: purchases are purchase objects. `ecommerce_events`: purchases and refunds are eCommerce events, only in the projects RevenueCat has turned them on for. An integration set to it in another project sends custom events. `"custom_events"` on create unless sent. One of `custom_events`, `purchase_events`. A project can have choices that are not listed here. Read the choices of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing one. */
+  event_format?: string | undefined;
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+  events?: BrazeIntegrationSettingsInputEvents | undefined;
+  /** The Braze instance of the workspace, which decides the REST endpoint events are sent to. `"US-01"` on create unless sent. */
+  instance?: BrazeIntegrationSettingsInputInstance | (string & {}) | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | BrazeIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The REST API key sandbox events are sent with. Without it they are not sent. */
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateBrazeIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateBrazeIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: BrazeIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateClevertapIntegrationRequestVendor = "clevertap";
+/** A first purchase of a subscription that does not start a trial. */
+export type ClevertapIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type ClevertapIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type ClevertapIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type ClevertapIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type ClevertapIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type ClevertapIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type ClevertapIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type ClevertapIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type ClevertapIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type ClevertapIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type ClevertapIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface ClevertapIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The region of the CleverTap account, which decides where events are sent. When not set: Europe. */
+export type ClevertapIntegrationSettingsInputRegion =
+  | "in1"
+  | "sg1"
+  | "us1"
+  | "sk1"
+  | "mec1"
+  | "aps3";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type ClevertapIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with CleverTap that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface ClevertapIntegrationSettingsInput {
+  /** The id of the CleverTap account events are sent to. Sandbox events use it too unless `sandbox_account_id` is set. An active integration needs it. */
+  account_id?: string | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: ClevertapIntegrationSettingsInputEvents | undefined;
+  /** The passcode production events are sent with. Without it they are not sent. A passcode for at least one environment is required. */
+  passcode?: Redacted.Redacted<string> | null | undefined;
+  /** The region of the CleverTap account, which decides where events are sent. When not set: Europe. */
+  region?: ClevertapIntegrationSettingsInputRegion | (string & {}) | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | ClevertapIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The id of the CleverTap account sandbox events are sent to, when it is not the one in `account_id`. */
+  sandbox_account_id?: string | null | undefined;
+  /** The passcode sandbox events are sent with. Without it they are not sent. */
+  sandbox_passcode?: Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateClevertapIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateClevertapIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: ClevertapIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateCustomerioIntegrationRequestVendor = "customerio";
+/** The region of the Customer.io account, which decides where events are sent. `"US"` on create unless sent. */
+export type CustomerioIntegrationSettingsInputDomain = "US" | "EU";
+/** A first purchase of a subscription that does not start a trial. */
+export type CustomerioIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type CustomerioIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type CustomerioIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type CustomerioIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type CustomerioIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type CustomerioIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type CustomerioIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type CustomerioIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type CustomerioIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type CustomerioIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type CustomerioIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type CustomerioIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type CustomerioIntegrationSettingsInputEvents = AirshipIntegrationSettingsInputEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type CustomerioIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** How the dates in the attributes of an event are written: as ISO 8601 text or as seconds since the Unix epoch. `"iso"` on create unless sent. */
+export type CustomerioIntegrationSettingsInputTimestampFormat = "iso" | "epoch_seconds";
+/** The settings of an integration with Customer.io that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface CustomerioIntegrationSettingsInput {
+  /** The Track API key production events are sent with. Without it they are not sent. A site id and an API key for at least one environment are required. */
+  api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The region of the Customer.io account, which decides where events are sent. `"US"` on create unless sent. */
+  domain?: CustomerioIntegrationSettingsInputDomain | (string & {}) | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | CustomerioIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The Track API key sandbox events are sent with. Without it they are not sent. */
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The site id of the Customer.io workspace sandbox events are sent to. Without it they are not sent. */
+  sandbox_site_id?: string | null | undefined;
+  /** The site id of the Customer.io workspace production events are sent to. Without it they are not sent. */
+  site_id?: string | null | undefined;
+  /** How the dates in the attributes of an event are written: as ISO 8601 text or as seconds since the Unix epoch. `"iso"` on create unless sent. */
+  timestamp_format?: CustomerioIntegrationSettingsInputTimestampFormat | (string & {}) | undefined;
+}
+export interface CreateCustomerioIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateCustomerioIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: CustomerioIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateDiscordIntegrationRequestVendor = "discord";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type DiscordIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Discord that can be written. A message is posted only for events that have a price. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface DiscordIntegrationSettingsInput {
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | DiscordIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** Whether sandbox events are posted too. `false` on create unless sent. */
+  sandbox_enabled?: boolean | undefined;
+  /** The URL of the Discord webhook events are posted to. It looks like `https://discord.com/api/webhooks/.../...`. An active integration needs it. */
+  webhook_url?: Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateDiscordIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateDiscordIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: DiscordIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateFirebaseIntegrationRequestVendor = "firebase";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type FirebaseIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Firebase that can be written. Google Analytics is sent an event only when its customer has the `$firebaseAppInstanceId` attribute set and the API secret and ID of its platform are set. The function at `extension_function_url` is sent events whatever those say. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface FirebaseIntegrationSettingsInput {
+  /** The Measurement Protocol API secret of the Android app in Google Analytics. Events of Play Store and Amazon purchases are sent to Google Analytics with it and `android_firebase_app_id`, and are not sent there without both. */
+  android_api_secret?: Redacted.Redacted<string> | null | undefined;
+  /** The Firebase app ID of the Android app. */
+  android_firebase_app_id?: string | null | undefined;
+  /** The HTTPS URL of the function that handles RevenueCat events in the Firebase project, deployed by the Firebase extension. When set, every event is also sent there, signed with a shared secret that RevenueCat generates and the dashboard shows. */
+  extension_function_url?: string | null | undefined;
+  /** The Measurement Protocol API secret of the iOS app in Google Analytics. Events of App Store purchases are sent to Google Analytics with it and `ios_firebase_app_id`, and are not sent there without both. */
+  ios_api_secret?: Redacted.Redacted<string> | null | undefined;
+  /** The Firebase app ID of the iOS app. */
+  ios_firebase_app_id?: string | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | FirebaseIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** Whether Google Analytics is sent sandbox events too. The function at `extension_function_url` is sent them either way. `false` on create unless sent. */
+  sandbox_enabled?: boolean | null | undefined;
+  /** Whether Google Analytics is sent the SHA-256 hash of the email of the customer. `false` on create unless sent. */
+  send_hashed_email?: boolean | undefined;
+  /** Whether Google Analytics is sent revenue in the currency of the purchase. When off it is sent in US dollars. `false` on create unless sent. */
+  use_purchased_currency?: boolean | undefined;
+  /** The Measurement Protocol API secret of the web stream in Google Analytics. Events of Stripe purchases are sent to Google Analytics with it and `web_measurement_id`, and are not sent there without both. */
+  web_api_secret?: Redacted.Redacted<string> | null | undefined;
+  /** The measurement ID of the web stream in Google Analytics. */
+  web_measurement_id?: string | null | undefined;
+}
+export interface CreateFirebaseIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateFirebaseIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: FirebaseIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateIterableIntegrationRequestVendor = "iterable";
+/** A first purchase of a subscription that does not start a trial. */
+export type IterableIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type IterableIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type IterableIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type IterableIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type IterableIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type IterableIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type IterableIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type IterableIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type IterableIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type IterableIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type IterableIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type IterableIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type IterableIntegrationSettingsInputEvents = AirshipIntegrationSettingsInputEvents;
+export type IterableIntegrationSettingsInputPurchaseTrackingApisItem =
+  | "track_purchase"
+  | "track_custom_event";
+/** The Iterable APIs a purchase is sent to: the purchase API, the custom event API, or both. Without one, purchases are not sent. An active integration needs it. */
+export type IterableIntegrationSettingsInputPurchaseTrackingApisList = Array<
+  IterableIntegrationSettingsInputPurchaseTrackingApisItem | (string & {})
+>;
+/** The region of the account, which decides where events are sent. When not set: US. */
+export type IterableIntegrationSettingsInputRegion = "US" | "EU";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type IterableIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Iterable that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface IterableIntegrationSettingsInput {
+  /** The API key production events are sent with. Without it they are not sent. An API key for at least one environment is required. */
+  api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** The Iterable APIs a purchase is sent to: the purchase API, the custom event API, or both. Without one, purchases are not sent. An active integration needs it. */
+  purchase_tracking_apis?:
+    | IterableIntegrationSettingsInputPurchaseTrackingApisList
+    | null
+    | undefined;
+  /** The region of the account, which decides where events are sent. When not set: US. */
+  region?: IterableIntegrationSettingsInputRegion | (string & {}) | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | IterableIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The API key sandbox events are sent with. Without it they are not sent. */
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateIterableIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateIterableIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: IterableIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateKochavaIntegrationRequestVendor = "kochava";
+/** A first purchase of a subscription that does not start a trial. */
+export type KochavaIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type KochavaIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type KochavaIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type KochavaIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type KochavaIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type KochavaIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type KochavaIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type KochavaIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type KochavaIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type KochavaIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface KochavaIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type KochavaIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Kochava that can be written. Only App Store, Play Store, Amazon Appstore and web events that have a price are sent, to the app GUID set for the platform and the environment of the event. A web event takes the platform its customer was last seen on, and an Amazon Appstore one counts as Android. The customer needs the `$ip` and `$deviceVersion` attributes and a device identifier of the platform: `$idfa` or `$idfv` on iOS, `$gpsAdId` or `$androidId` on Android. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface KochavaIntegrationSettingsInput {
+  /** The Kochava app GUID of the Android app. Production Play Store and Amazon Appstore events are sent to it; without it they are not sent. */
+  android_app_id?: string | null | undefined;
+  /** The Kochava app GUID sandbox Play Store and Amazon Appstore events are sent to. Without it they are not sent. */
+  android_test_app_id?: string | null | undefined;
+  /** The Kochava API key every event is sent with. An active integration needs it. */
+  app_key?: Redacted.Redacted<string> | null | undefined;
+  /** The Kochava secret key each request is signed with. Only an account with strict authentication turned on in Kochava needs it. */
+  app_secret?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: KochavaIntegrationSettingsInputEvents | undefined;
+  /** The Kochava app GUID of the iOS app. Production App Store events are sent to it; without it they are not sent. An active integration needs at least one of the four app GUIDs. */
+  ios_app_id?: string | null | undefined;
+  /** The Kochava app GUID sandbox App Store events are sent to. Without it they are not sent. */
+  ios_test_app_id?: string | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | KochavaIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+}
+export interface CreateKochavaIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateKochavaIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: KochavaIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateMetaIntegrationRequestVendor = "meta";
+/** The Meta API events are sent to. `events`: the App Events API, with `client_token` and `meta_app_id`. `conversion` and `only_conversion`: the Conversions API, with `conversions_api_token` and `dataset_id`; with `only_conversion` the dashboard does not offer the App Events API. Meta no longer maintains the App Events API, so send `conversion` for a new integration. `null` is `events`. `"events"` on create unless sent. */
+export type MetaIntegrationSettingsInputApiVersion = "events" | "conversion" | "only_conversion";
+/** A purchase made in a funnel. */
+export type MetaIntegrationSettingsInputEventsWorkflowsPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel step completed. */
+export type MetaIntegrationSettingsInputEventsWorkflowsStepCompletedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel step started. */
+export type MetaIntegrationSettingsInputEventsWorkflowsStepStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel completed without a checkout. */
+export type MetaIntegrationSettingsInputEventsWorkflowsNonCheckoutCompletionEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that does not start a trial. */
+export type MetaIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type MetaIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type MetaIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type MetaIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type MetaIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+export interface MetaIntegrationSettingsInputEvents {
+  /** A purchase made in a funnel. */
+  workflows_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A funnel step completed. */
+  workflows_step_completed_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A funnel step started. */
+  workflows_step_started_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A funnel completed without a checkout. */
+  workflows_non_checkout_completion_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  [key: string]: unknown;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type MetaIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Meta that can be written. Events go to the API in `api_version`, with the token and the ID of their environment; without both they are not sent. Initial purchases, renewals and non-subscription purchases are sent when they have a price and are not promotional. The customer needs the advertising ID of their platform (`$idfa` on iOS, `$gpsAdId` on Android) or the `$fbAnonId` attribute; a web purchase is also sent to the Conversions API for a customer that has `$fbp`, `$fbc` or `$email`. An iOS event is sent only for a customer that authorized tracking, unless `skip_att` is on and the API is the Conversions API. A funnel event needs only the token and the ID. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface MetaIntegrationSettingsInput {
+  /** The Meta API events are sent to. `events`: the App Events API, with `client_token` and `meta_app_id`. `conversion` and `only_conversion`: the Conversions API, with `conversions_api_token` and `dataset_id`; with `only_conversion` the dashboard does not offer the App Events API. Meta no longer maintains the App Events API, so send `conversion` for a new integration. `null` is `events`. `"events"` on create unless sent. */
+  api_version?: MetaIntegrationSettingsInputApiVersion | (string & {}) | null | undefined;
+  /** The client token of the Meta app. Production events are sent to the App Events API with it and `meta_app_id`; without both they are not sent there. */
+  client_token?: Redacted.Redacted<string> | null | undefined;
+  /** A Conversions API access token of the dataset. Production events are sent to the Conversions API with it and `dataset_id`; without both they are not sent there. */
+  conversions_api_token?: Redacted.Redacted<string> | null | undefined;
+  /** The ID of the dataset (pixel), from Meta Events Manager. Production events are sent to it on the Conversions API. */
+  dataset_id?: string | null | undefined;
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+  events?: MetaIntegrationSettingsInputEvents | undefined;
+  /** The ID of the Meta app. Production events are sent to it on the App Events API. */
+  meta_app_id?: string | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | MetaIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The client token sandbox events are sent to the App Events API with, along with `sandbox_meta_app_id`; without both they are not sent there. */
+  sandbox_client_token?: Redacted.Redacted<string> | null | undefined;
+  /** The Conversions API access token sandbox events are sent with, along with `sandbox_dataset_id`; without both they are not sent there. */
+  sandbox_conversions_api_token?: Redacted.Redacted<string> | null | undefined;
+  /** The ID of the dataset sandbox events are sent to on the Conversions API. */
+  sandbox_dataset_id?: string | null | undefined;
+  /** The ID of the Meta app sandbox events are sent to on the App Events API. */
+  sandbox_meta_app_id?: string | null | undefined;
+  /** Whether funnel events are sent. While off, none of them is sent, even one that is enabled. `false` on create unless sent. */
+  should_send_workflows_events?: boolean | undefined;
+  /** Whether iOS events are sent to the Conversions API for customers that have not authorized tracking (App Tracking Transparency). When off, only events of customers that authorized it are sent. The App Events API is never sent the others. `false` on create unless sent. */
+  skip_att?: boolean | null | undefined;
+}
+export interface CreateMetaIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateMetaIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: MetaIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateMixpanelIntegrationRequestVendor = "mixpanel";
+/** The engage endpoint, for a project with EU or India data residency. The US endpoint when not set. */
+export type MixpanelIntegrationSettingsInputEngageUrl =
+  | "https://api.mixpanel.com/engage/"
+  | "https://api-eu.mixpanel.com/engage/"
+  | "https://api-in.mixpanel.com/engage/";
+/** A first purchase of a subscription that does not start a trial. */
+export type MixpanelIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type MixpanelIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type MixpanelIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type MixpanelIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type MixpanelIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type MixpanelIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type MixpanelIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type MixpanelIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type MixpanelIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type MixpanelIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type MixpanelIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type MixpanelIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A paywall shown. */
+export type MixpanelIntegrationSettingsInputEventsPaywallImpressionEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A paywall closed. */
+export type MixpanelIntegrationSettingsInputEventsPaywallCloseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase cancelled from a paywall. */
+export type MixpanelIntegrationSettingsInputEventsPaywallCancelEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** An interaction with a paywall component. */
+export type MixpanelIntegrationSettingsInputEventsPaywallComponentInteractedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** An exit offer shown on a paywall. */
+export type MixpanelIntegrationSettingsInputEventsPaywallExitOfferEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase made in a funnel. */
+export type MixpanelIntegrationSettingsInputEventsWorkflowsPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel step completed. */
+export type MixpanelIntegrationSettingsInputEventsWorkflowsStepCompletedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel step started. */
+export type MixpanelIntegrationSettingsInputEventsWorkflowsStepStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel completed without a checkout. */
+export type MixpanelIntegrationSettingsInputEventsWorkflowsNonCheckoutCompletionEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A web purchase redeemed in the app. */
+export type MixpanelIntegrationSettingsInputEventsPurchaseRedeemedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface MixpanelIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription paused by the customer. */
+  subscription_paused_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A paywall shown. */
+  paywall_impression_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A paywall closed. */
+  paywall_close_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase cancelled from a paywall. */
+  paywall_cancel_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** An interaction with a paywall component. */
+  paywall_component_interacted_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** An exit offer shown on a paywall. */
+  paywall_exit_offer_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase made in a funnel. */
+  workflows_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A funnel step completed. */
+  workflows_step_completed_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A funnel step started. */
+  workflows_step_started_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A funnel completed without a checkout. */
+  workflows_non_checkout_completion_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A web purchase redeemed in the app. */
+  purchase_redeemed_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type MixpanelIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The track endpoint, for a project with EU or India data residency. The US endpoint when not set. */
+export type MixpanelIntegrationSettingsInputTrackUrl =
+  | "https://api.mixpanel.com/track/"
+  | "https://api-eu.mixpanel.com/track/"
+  | "https://api-in.mixpanel.com/track/";
+/** The settings of an integration with Mixpanel that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface MixpanelIntegrationSettingsInput {
+  /** The engage endpoint, for a project with EU or India data residency. The US endpoint when not set. */
+  engage_url?: MixpanelIntegrationSettingsInputEngageUrl | (string & {}) | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: MixpanelIntegrationSettingsInputEvents | undefined;
+  /** The project token sandbox events are sent with. Without it they are not sent. */
+  mixpanel_sandbox_token?: Redacted.Redacted<string> | null | undefined;
+  /** The project token production events are sent with. Without it they are not sent. A token for at least one environment is required. */
+  mixpanel_token?: Redacted.Redacted<string> | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | MixpanelIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** Whether paywall events are sent. While off, none of them is sent, even one that is enabled. `false` on create unless sent. */
+  should_send_paywall_events?: boolean | undefined;
+  /** Whether funnel events are sent. While off, none of them is sent, even one that is enabled. `false` on create unless sent. */
+  should_send_workflows_events?: boolean | undefined;
+  /** The user property that accumulates a customer's revenue in USD. Not sent when empty. `"total_spent_user_property"` on create unless sent. */
+  total_spent_user_property?: string | null | undefined;
+  /** The track endpoint, for a project with EU or India data residency. The US endpoint when not set. */
+  track_url?: MixpanelIntegrationSettingsInputTrackUrl | (string & {}) | null | undefined;
+}
+export interface CreateMixpanelIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateMixpanelIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: MixpanelIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateMparticleIntegrationRequestVendor = "mparticle";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type MparticleIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with mParticle that can be written. Only App Store, Play Store and Amazon Appstore events are sent, and only for customers that have the `$mparticleId` attribute or the device identifier of the platform: `$idfa` or `$idfv` on iOS, `$gpsAdId` on Android. Amazon Appstore events need `$mparticleId`. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface MparticleIntegrationSettingsInput {
+  /** The server to server key of the Amazon feed in mParticle. Amazon Appstore events are sent with it and `amazon_api_secret`; without both they are not sent. */
+  amazon_api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The server to server secret of the Amazon feed in mParticle. Amazon Appstore events are sent with it and `amazon_api_key`; without both they are not sent. */
+  amazon_api_secret?: Redacted.Redacted<string> | null | undefined;
+  /** The server to server key of the Android feed in mParticle. Play Store events are sent with it and `android_api_secret`; without both they are not sent. */
+  android_api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The server to server secret of the Android feed in mParticle. Play Store events are sent with it and `android_api_key`; without both they are not sent. */
+  android_api_secret?: Redacted.Redacted<string> | null | undefined;
+  /** The server to server key of the iOS feed in mParticle. App Store events are sent with it and `ios_api_secret`; without both they are not sent. An active integration needs the key and the secret of at least one platform. */
+  ios_api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The server to server secret of the iOS feed in mParticle. App Store events are sent with it and `ios_api_key`; without both they are not sent. */
+  ios_api_secret?: Redacted.Redacted<string> | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | MparticleIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+}
+export interface CreateMparticleIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateMparticleIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: MparticleIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateOnesignalIntegrationRequestVendor = "onesignal";
+/** The settings of an integration with OneSignal that can be written. Events are sent only for customers that have the `$onesignalUserId` or `$onesignalId` attribute set, to the OneSignal app of the environment of the event, and only while at least one tag has a name. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface OnesignalIntegrationSettingsInput {
+  /** The name of the OneSignal tag that holds whether the customer has an active subscription: `true` after an initial purchase or a renewal, `false` after an expiration. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  active_subscription_tag?: string | null | undefined;
+  /** The REST API key of the OneSignal app production events are sent to. Without it they are not sent. */
+  api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The name of the OneSignal tag that holds the app user ID of the customer. When not set it is left out. `"app_user_id"` on create unless sent. */
+  app_user_id_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds when a paused subscription resumes, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"auto_resume_at"` on create unless sent. */
+  auto_resume_at_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds the IDs of the entitlements the purchase gives, separated by commas. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"entitlement_ids"` on create unless sent. */
+  entitlement_ids_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds the environment of the purchase, `PRODUCTION` or `SANDBOX`. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"environment"` on create unless sent. */
+  environment_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds when the purchase expires, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"expiration_at"` on create unless sent. */
+  expiration_at_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds when the grace period of a billing issue ends, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"grace_period_expiration_at"` on create unless sent. */
+  grace_period_expiration_at_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds when the last event was sent, in seconds since the epoch. When not set it is left out. `"last_event_at"` on create unless sent. */
+  last_event_at_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds the type of the last event sent, such as `RENEWAL`. When not set it is left out. `"last_event_type"` on create unless sent. */
+  last_event_type_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds the ID of the product a product change moves to. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"new_product_id"` on create unless sent. */
+  new_product_id_tag?: string | null | undefined;
+  /** The ID of the OneSignal app production events are sent to. Without it they are not sent. An app ID and an API key for at least one environment are required. */
+  onesignal_app_id?: string | null | undefined;
+  /** The name of the OneSignal tag that holds the period type of the purchase, such as a trial. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"period_type"` on create unless sent. */
+  period_type_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds the ID of the product purchased. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"product_id"` on create unless sent. */
+  product_id_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds when the purchase was made, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"purchased_at"` on create unless sent. */
+  purchased_at_tag?: string | null | undefined;
+  /** The REST API key of the OneSignal app sandbox events are sent to. Without it they are not sent. */
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The ID of the OneSignal app sandbox events are sent to. It can be the same app as the production one. Without it they are not sent. */
+  sandbox_onesignal_app_id?: string | null | undefined;
+  /** Whether each event is also sent as a OneSignal custom event, named after its type, besides updating the tags of the user. `false` on create unless sent. */
+  send_custom_events?: boolean | undefined;
+  /** The name of the OneSignal tag that holds the store of the purchase. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"store"` on create unless sent. */
+  store_tag?: string | null | undefined;
+  /** The name of the OneSignal tag that holds the status of the subscription after the event. When not set it is left out. With `send_custom_events` it also names that property of the custom event. `"subscription_status"` on create unless sent. */
+  subscription_status_tag?: string | null | undefined;
+}
+export interface CreateOnesignalIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateOnesignalIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: OnesignalIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreatePosthogIntegrationRequestVendor = "posthog";
+/** The PostHog Cloud region of the project, which decides where events are sent. Not used while `custom_domain` is set. An active integration needs `domain` or `custom_domain`. `"US"` on create unless sent. */
+export type PosthogIntegrationSettingsInputDomain = "US" | "EU";
+/** A first purchase of a subscription that does not start a trial. */
+export type PosthogIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type PosthogIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type PosthogIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type PosthogIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type PosthogIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type PosthogIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type PosthogIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type PosthogIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type PosthogIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type PosthogIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type PosthogIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type PosthogIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A paywall shown. */
+export type PosthogIntegrationSettingsInputEventsPaywallImpressionEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A paywall closed. */
+export type PosthogIntegrationSettingsInputEventsPaywallCloseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase cancelled from a paywall. */
+export type PosthogIntegrationSettingsInputEventsPaywallCancelEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** An interaction with a paywall component. */
+export type PosthogIntegrationSettingsInputEventsPaywallComponentInteractedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** An exit offer shown on a paywall. */
+export type PosthogIntegrationSettingsInputEventsPaywallExitOfferEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase made in a funnel. */
+export type PosthogIntegrationSettingsInputEventsWorkflowsPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel step completed. */
+export type PosthogIntegrationSettingsInputEventsWorkflowsStepCompletedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel step started. */
+export type PosthogIntegrationSettingsInputEventsWorkflowsStepStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel completed without a checkout. */
+export type PosthogIntegrationSettingsInputEventsWorkflowsNonCheckoutCompletionEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A web purchase redeemed in the app. */
+export type PosthogIntegrationSettingsInputEventsPurchaseRedeemedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type PosthogIntegrationSettingsInputEvents = MixpanelIntegrationSettingsInputEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type PosthogIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with PostHog that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface PosthogIntegrationSettingsInput {
+  /** The project API key production events are sent with. Without it they are not sent. A key for at least one environment is required. */
+  api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The HTTPS URL of a self-hosted PostHog. When set, events are sent there instead of to the region in `domain`. An active integration needs `domain` or `custom_domain`. */
+  custom_domain?: string | null | undefined;
+  /** The PostHog Cloud region of the project, which decides where events are sent. Not used while `custom_domain` is set. An active integration needs `domain` or `custom_domain`. `"US"` on create unless sent. */
+  domain?: PosthogIntegrationSettingsInputDomain | (string & {}) | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: MixpanelIntegrationSettingsInputEvents | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | PosthogIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The project API key sandbox events are sent with. Without it they are not sent. */
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
+  /** Whether the attributes of the customer, the reserved ones included, are also set as person properties in PostHog. They are not set with an event captured anonymously. `false` on create unless sent. */
+  send_subscriber_attributes_as_person_properties?: boolean | undefined;
+  /** Whether paywall events are sent. While off, none of them is sent, even one that is enabled. `false` on create unless sent. */
+  should_send_paywall_events?: boolean | undefined;
+  /** Whether funnel events are sent. While off, none of them is sent, even one that is enabled. `false` on create unless sent. */
+  should_send_workflows_events?: boolean | undefined;
+}
+export interface CreatePosthogIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreatePosthogIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: PosthogIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateSegmentIntegrationRequestVendor = "segment";
+/** A first purchase of a subscription that does not start a trial. */
+export type SegmentIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SegmentIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SegmentIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SegmentIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SegmentIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SegmentIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SegmentIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SegmentIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type SegmentIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SegmentIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type SegmentIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type SegmentIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A paywall shown. */
+export type SegmentIntegrationSettingsInputEventsPaywallImpressionEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A paywall closed. */
+export type SegmentIntegrationSettingsInputEventsPaywallCloseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase cancelled from a paywall. */
+export type SegmentIntegrationSettingsInputEventsPaywallCancelEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** An interaction with a paywall component. */
+export type SegmentIntegrationSettingsInputEventsPaywallComponentInteractedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** An exit offer shown on a paywall. */
+export type SegmentIntegrationSettingsInputEventsPaywallExitOfferEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase made in a funnel. */
+export type SegmentIntegrationSettingsInputEventsWorkflowsPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel step completed. */
+export type SegmentIntegrationSettingsInputEventsWorkflowsStepCompletedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel step started. */
+export type SegmentIntegrationSettingsInputEventsWorkflowsStepStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A funnel completed without a checkout. */
+export type SegmentIntegrationSettingsInputEventsWorkflowsNonCheckoutCompletionEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** Purchases moved from one customer to another. */
+export type SegmentIntegrationSettingsInputEventsTransferEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A web purchase redeemed in the app. */
+export type SegmentIntegrationSettingsInputEventsPurchaseRedeemedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface SegmentIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription paused by the customer. */
+  subscription_paused_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A change of the product of a subscription. */
+  product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A paywall shown. */
+  paywall_impression_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A paywall closed. */
+  paywall_close_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase cancelled from a paywall. */
+  paywall_cancel_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** An interaction with a paywall component. */
+  paywall_component_interacted_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** An exit offer shown on a paywall. */
+  paywall_exit_offer_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase made in a funnel. */
+  workflows_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A funnel step completed. */
+  workflows_step_completed_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A funnel step started. */
+  workflows_step_started_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A funnel completed without a checkout. */
+  workflows_non_checkout_completion_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** Purchases moved from one customer to another. */
+  transfer_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A web purchase redeemed in the app. */
+  purchase_redeemed_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The region of the Segment workspace, which decides where events are sent. `"oregon"` on create unless sent. */
+export type SegmentIntegrationSettingsInputRegion = "oregon" | "dublin";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SegmentIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Segment that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface SegmentIntegrationSettingsInput {
+  /** The write key of the Segment source events are sent to. An active integration needs it. */
+  api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: SegmentIntegrationSettingsInputEvents | undefined;
+  /** The region of the Segment workspace, which decides where events are sent. `"oregon"` on create unless sent. */
+  region?: SegmentIntegrationSettingsInputRegion | (string & {}) | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | SegmentIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** Whether sandbox events are sent. They go to the same source. `false` on create unless sent. */
+  sandbox_enabled?: boolean | undefined;
+  /** Whether paywall events are sent. While off, none of them is sent, even one that is enabled. `false` on create unless sent. */
+  should_send_paywall_events?: boolean | undefined;
+  /** Whether funnel events are sent. While off, none of them is sent, even one that is enabled. `false` on create unless sent. */
+  should_send_workflows_events?: boolean | undefined;
+  /** Whether an anonymous App User ID is sent as `anonymousId` instead of `userId`, and the `$segmentId` attribute of the customer, when set, as `userId`. The `anonymousId` is the original App User ID of the customer. While off, an App User ID is always sent as `userId`. Transfer and redemption events ignore this setting. `true` on create unless sent. */
+  use_user_id_and_anonymous_identification?: boolean | undefined;
+}
+export interface CreateSegmentIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateSegmentIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: SegmentIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateSingularIntegrationRequestVendor = "singular";
+/** A first purchase of a subscription that does not start a trial. */
+export type SingularIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SingularIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SingularIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SingularIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SingularIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SingularIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SingularIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SingularIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type SingularIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SingularIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type SingularIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type SingularIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type SingularIntegrationSettingsInputEvents = AirshipIntegrationSettingsInputEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SingularIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Singular that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface SingularIntegrationSettingsInput {
+  /** The SDK key production events are sent with. Without it they are not sent. An SDK key for at least one environment is required. */
+  api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** Whether a renewal paid before it is due is reported when it is paid, instead of when it was due. `false` on create unless sent. */
+  report_early_renewals?: boolean | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | SingularIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** The SDK key sandbox events are sent with. Without it they are not sent. */
+  sandbox_api_key?: Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateSingularIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateSingularIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: SingularIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateSlackIntegrationRequestVendor = "slack";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SlackIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Slack that can be written. A message is posted only for events that have a price. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface SlackIntegrationSettingsInput {
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | SlackIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** Whether sandbox events are posted too. `false` on create unless sent. */
+  sandbox_enabled?: boolean | undefined;
+  /** The name of the Slack channel events are posted to, without the `#`: lower case letters, digits, `-` and `_`. An active integration needs it. */
+  slack_channel?: string | null | undefined;
+  /** The URL of the Slack incoming webhook events are posted to. It looks like `https://hooks.slack.com/services/.../.../...`. An active integration needs it. */
+  webhook_url?: Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateSlackIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateSlackIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: SlackIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateSolarengineIntegrationRequestVendor = "solarengine";
+/** A first purchase of a subscription that does not start a trial. */
+export type SolarengineIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SolarengineIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SolarengineIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SolarengineIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SolarengineIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SolarengineIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SolarengineIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SolarengineIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type SolarengineIntegrationSettingsInputEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SolarengineIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type SolarengineIntegrationSettingsInputEventsBillingIssueEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type SolarengineIntegrationSettingsInputEventsProductChangeEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type SolarengineIntegrationSettingsInputEvents = AirshipIntegrationSettingsInputEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SolarengineIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with SolarEngine that can be written. Only App Store, Play Store and Galaxy Store events are sent, each with the app key of its platform. An initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are sent as the `_appPur` event of SolarEngine, with their name in its `rc_event_name` property. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface SolarengineIntegrationSettingsInput {
+  /** The app key of the Android app in SolarEngine. Play Store and Galaxy Store events are sent with it; without it they are not sent. An active integration needs the app key of at least one platform. */
+  android_app_key?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: AirshipIntegrationSettingsInputEvents | undefined;
+  /** The app key of the iOS app in SolarEngine. App Store events are sent with it; without it they are not sent. */
+  ios_app_key?: Redacted.Redacted<string> | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | SolarengineIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+  /** Whether the SolarEngine account stores its data in mainland China, which decides where events are sent. `false` on create unless sent. */
+  use_china_mainland_storage_region?: boolean | undefined;
+}
+export interface CreateSolarengineIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateSolarengineIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: SolarengineIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateSplitmetricsIntegrationRequestVendor = "splitmetrics";
+/** A first purchase of a subscription that does not start a trial. */
+export type SplitmetricsIntegrationSettingsInputEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SplitmetricsIntegrationSettingsInputEventsTrialStartedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SplitmetricsIntegrationSettingsInputEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SplitmetricsIntegrationSettingsInputEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SplitmetricsIntegrationSettingsInputEventsRenewalEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SplitmetricsIntegrationSettingsInputEventsCancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SplitmetricsIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SplitmetricsIntegrationSettingsInputEventsUncancellationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SplitmetricsIntegrationSettingsInputEventsExpirationEvent =
+  AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface SplitmetricsIntegrationSettingsInputEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A renewal of a paid subscription. */
+  renewal_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A cancellation of a paid subscription. */
+  cancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event?:
+    | AirshipIntegrationSettingsInputEventsInitialPurchaseEvent
+    | undefined;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  /** A subscription that expired. */
+  expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SplitmetricsIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with SplitMetrics Acquire that can be written. Only App Store events of customers attributed to Apple Search Ads are sent, and only for an app that has its App Store ID set. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. Under `events`, an enabled event needs a name. On create an event that is not sent is off, and one that is sent is enabled unless it says otherwise. On update an event that is not sent keeps its value, and so does each attribute that is not sent. */
+export interface SplitmetricsIntegrationSettingsInput {
+  /** The client ID of the SplitMetrics Acquire account events are sent to. An active integration needs it. */
+  client_id?: Redacted.Redacted<string> | null | undefined;
+  /** The events this integration can send, each with its own settings. */
+  events?: SplitmetricsIntegrationSettingsInputEvents | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | SplitmetricsIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+}
+export interface CreateSplitmetricsIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateSplitmetricsIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: SplitmetricsIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateStatsigIntegrationRequestVendor = "statsig";
+/** The settings of an integration with Statsig that can be written. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface StatsigIntegrationSettingsInput {
+  /** The server secret key of the Statsig project. Events are sent with it. An active integration needs it. */
+  server_secret?: Redacted.Redacted<string> | null | undefined;
+}
+export interface CreateStatsigIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateStatsigIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: StatsigIntegrationSettingsInput;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateTelemetrydeckIntegrationRequestVendor = "telemetrydeck";
+export interface CreateTelemetrydeckIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateTelemetrydeckIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: unknown;
+}
+/** The vendor of the integration. It cannot be changed afterwards. */
+export type CreateTenjinIntegrationRequestVendor = "tenjin";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type TenjinIntegrationSettingsInputRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Tenjin that can be written. Only production initial purchases, renewals and non-renewing purchases that have a price are sent: from the App Store or the Play Store, or from Stripe for a customer last seen on iOS or Android. The customer needs the advertising ID of that platform, `$idfa` or `$gpsAdId`. Refunds are sent only for the apps RevenueCat has turned them on for. On update, a setting that is not sent keeps its value, and a secret sent as `null` is cleared. It has no setting per event. */
+export interface TenjinIntegrationSettingsInput {
+  /** The SDK key of the Android app in Tenjin. Android events are sent with it; without it they are sent with `api_key`. */
+  android_api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The universal SDK key of the Tenjin account. Events of a platform that has no SDK key of its own are sent with it. An active integration needs at least one of the three SDK keys. */
+  api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The SDK key of the iOS app in Tenjin. iOS events are sent with it; without it they are sent with `api_key`. */
+  ios_api_key?: Redacted.Redacted<string> | null | undefined;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode?:
+    | TenjinIntegrationSettingsInputRevenueReportingMode
+    | (string & {})
+    | null
+    | undefined;
+}
+export interface CreateTenjinIntegrationRequest {
+  /** The vendor of the integration. It cannot be changed afterwards. */
+  vendor: CreateTenjinIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings: TenjinIntegrationSettingsInput;
+}
+export type CreateIntegrationRequest =
+  | CreateAirbridgeIntegrationRequest
+  | CreateAirshipIntegrationRequest
+  | CreateAppsflyerIntegrationRequest
+  | CreateAppstackIntegrationRequest
+  | CreateAsaptyIntegrationRequest
+  | CreateBranchIntegrationRequest
+  | CreateBrazeIntegrationRequest
+  | CreateClevertapIntegrationRequest
+  | CreateCustomerioIntegrationRequest
+  | CreateDiscordIntegrationRequest
+  | CreateFirebaseIntegrationRequest
+  | CreateIterableIntegrationRequest
+  | CreateKochavaIntegrationRequest
+  | CreateMetaIntegrationRequest
+  | CreateMixpanelIntegrationRequest
+  | CreateMparticleIntegrationRequest
+  | CreateOnesignalIntegrationRequest
+  | CreatePosthogIntegrationRequest
+  | CreateSegmentIntegrationRequest
+  | CreateSingularIntegrationRequest
+  | CreateSlackIntegrationRequest
+  | CreateSolarengineIntegrationRequest
+  | CreateSplitmetricsIntegrationRequest
+  | CreateStatsigIntegrationRequest
+  | CreateTelemetrydeckIntegrationRequest
+  | CreateTenjinIntegrationRequest;
+export interface CreateIntegrationRequest2 {
+  /** ID of the project */
+  project_id: string;
+  body: CreateIntegrationRequest;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type AirbridgeIntegrationObject = "integration";
+/** Whether the integration sends events. A disabled integration keeps its settings but nothing is sent to it until it is set back to active. An integration needs its credentials to be active, so one that is still waiting for them is disabled. */
+export type IntegrationStatus = "active" | "disabled";
+/** The vendor the integration sends events to. */
+export type AirbridgeIntegrationVendor = "airbridge";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AirbridgeIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Airbridge. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface AirbridgeIntegrationSettings {
+  /** The subdomain of the app in Airbridge, also called its app name, such as `testapp`. Events are sent to the postback URL of that app. It has no spaces and no slashes. An active integration needs it. */
+  app_name: string | null;
+  /** Whether `token` is set. */
+  has_token: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: AirbridgeIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Airbridge. */
+export interface AirbridgeIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: AirbridgeIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: AirbridgeIntegrationVendor;
+  settings: AirbridgeIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type AirshipIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type AirshipIntegrationVendor = "airship";
+/** A first purchase of a subscription that does not start a trial. */
+export interface AirshipIntegrationSettingsEventsInitialPurchaseEvent {
+  /** The name the event is sent under. */
+  name: string | null;
+  /** Whether the event is sent. */
+  enabled: boolean;
+  [key: string]: unknown;
+}
+/** A first purchase of a subscription that starts a free trial. */
+export type AirshipIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type AirshipIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type AirshipIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type AirshipIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type AirshipIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type AirshipIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type AirshipIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type AirshipIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type AirshipIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type AirshipIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type AirshipIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface AirshipIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription paused by the customer. */
+  subscription_paused_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A change of the product of a subscription. */
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The cloud site of the Airship project, which decides where events are sent. */
+export type AirshipIntegrationSettingsInstance = "US" | "EU";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AirshipIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Airship. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface AirshipIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `app_key` is set. */
+  has_app_key: boolean;
+  /** Whether `sandbox_app_key` is set. */
+  has_sandbox_app_key: boolean;
+  /** Whether `sandbox_token` is set. */
+  has_sandbox_token: boolean;
+  /** Whether `token` is set. */
+  has_token: boolean;
+  /** The cloud site of the Airship project, which decides where events are sent. */
+  instance: AirshipIntegrationSettingsInstance;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: AirshipIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Airship. */
+export interface AirshipIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: AirshipIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: AirshipIntegrationVendor;
+  settings: AirshipIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type AppsflyerIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type AppsflyerIntegrationVendor = "appsflyer";
+/** A first purchase of a subscription that does not start a trial. */
+export type AppsflyerIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type AppsflyerIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type AppsflyerIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type AppsflyerIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type AppsflyerIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type AppsflyerIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type AppsflyerIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type AppsflyerIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type AppsflyerIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type AppsflyerIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+export interface AppsflyerIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A change of the product of a subscription. */
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AppsflyerIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** Where a web purchase is sent when the web credentials of its environment are set. `appsflyer_id_presence_prevails`: to the mobile app when the customer has the `$appsflyerId` attribute, and to the web app otherwise. `web_store_origin_prevails`: always to the web app. A purchase is never sent to both the mobile app and the web app. A Stripe purchase is sent to the web app twice when both sets of web credentials of its environment are set: once with `web_developer_key` and `web_bundle_id`, and once with `web_s2s_api_token` and `web_sdk_id`. Mobile store purchases are not affected. */
+export type AppsflyerIntegrationSettingsWebS2sRoutingMode =
+  | "appsflyer_id_presence_prevails"
+  | "web_store_origin_prevails";
+/** The settings of an integration with AppsFlyer. Only events that have a price are sent. An App Store, Play Store or Amazon Appstore event is sent for a customer that has the `$appsflyerId` attribute, with the dev key and the app ID of its platform and environment. A purchase from Stripe, Paddle or RevenueCat Web Billing is sent to the web app when the web credentials of its environment are set and `web_s2s_routing_mode` sends it there. A Stripe purchase that is not sent to the web app is sent as an event of the platform the customer was last seen on. It too needs the customer to have the `$appsflyerId` attribute, and the dev key and the app ID of that platform and environment. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface AppsflyerIntegrationSettings {
+  /** The store Amazon Appstore events are reported as installed from, sent as `install_app_store`. Not sent when not set. */
+  amazon_app_store: string | null;
+  /** The package name of the Android app, such as `com.example.app`. Production Android and Amazon Appstore events are sent to it; without it they are not sent. */
+  android_app_id: string | null;
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+  events: AppsflyerIntegrationSettingsEvents;
+  /** Whether `android_developer_key` is set. */
+  has_android_developer_key: boolean;
+  /** Whether `developer_key` is set. */
+  has_developer_key: boolean;
+  /** Whether `ios_developer_key` is set. */
+  has_ios_developer_key: boolean;
+  /** Whether `sandbox_android_developer_key` is set. */
+  has_sandbox_android_developer_key: boolean;
+  /** Whether `sandbox_developer_key` is set. */
+  has_sandbox_developer_key: boolean;
+  /** Whether `sandbox_ios_developer_key` is set. */
+  has_sandbox_ios_developer_key: boolean;
+  /** Whether `sandbox_web_developer_key` is set. */
+  has_sandbox_web_developer_key: boolean;
+  /** Whether `sandbox_web_s2s_api_token` is set. */
+  has_sandbox_web_s2s_api_token: boolean;
+  /** Whether `web_developer_key` is set. */
+  has_web_developer_key: boolean;
+  /** Whether `web_s2s_api_token` is set. */
+  has_web_s2s_api_token: boolean;
+  /** The ID of the iOS app in AppsFlyer, with its `id` prefix, such as `id1150492051`. Production iOS events are sent to it; without it they are not sent. */
+  ios_app_id: string | null;
+  /** Whether the dev keys are S2S keys. Events of the mobile apps are then sent to the `api3.appsflyer.com` endpoint, which takes them. */
+  is_server_to_server_key: boolean;
+  /** Whether a renewal paid before it is due is reported when it is paid, instead of when it was due. */
+  report_early_renewals: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: AppsflyerIntegrationSettingsRevenueReportingMode | null;
+  /** The package name of the Android app sandbox events are sent to. Without it sandbox Android and Amazon Appstore events are not sent. */
+  sandbox_android_app_id: string | null;
+  /** The ID of the iOS app sandbox events are sent to, with its `id` prefix. Without it sandbox iOS events are not sent. */
+  sandbox_ios_app_id: string | null;
+  /** The Web (PBA) bundle ID sandbox Stripe purchases are sent to, with `sandbox_web_developer_key`. */
+  sandbox_web_bundle_id: string | null;
+  /** The ID of the web app sandbox web purchases are sent to, with `sandbox_web_s2s_api_token`. */
+  sandbox_web_sdk_id: string | null;
+  /** The Web (PBA) bundle ID of the web app. Production Stripe purchases are sent to it with `web_developer_key`. */
+  web_bundle_id: string | null;
+  /** Where a web purchase is sent when the web credentials of its environment are set. `appsflyer_id_presence_prevails`: to the mobile app when the customer has the `$appsflyerId` attribute, and to the web app otherwise. `web_store_origin_prevails`: always to the web app. A purchase is never sent to both the mobile app and the web app. A Stripe purchase is sent to the web app twice when both sets of web credentials of its environment are set: once with `web_developer_key` and `web_bundle_id`, and once with `web_s2s_api_token` and `web_sdk_id`. Mobile store purchases are not affected. */
+  web_s2s_routing_mode: AppsflyerIntegrationSettingsWebS2sRoutingMode;
+  /** The ID of the web app in AppsFlyer: `website-` followed by the domain of the website, such as `website-www.example.com`. Production web purchases are sent to it with `web_s2s_api_token`. */
+  web_sdk_id: string | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with AppsFlyer. */
+export interface AppsflyerIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: AppsflyerIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: AppsflyerIntegrationVendor;
+  settings: AppsflyerIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type AppstackIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type AppstackIntegrationVendor = "appstack";
+/** The settings of an integration with Appstack. Sandbox events and redeemed purchases are sent only for the apps RevenueCat has turned them on for. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface AppstackIntegrationSettings {
+  /** Whether `authorization_header` is set. */
+  has_authorization_header: boolean;
+  /** The webhook URL Appstack gives for RevenueCat events. It starts with `https://api.event.appstack.tech/revenuecat/webhook/`. An active integration needs it. */
+  webhook_url: string | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Appstack. */
+export interface AppstackIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: AppstackIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: AppstackIntegrationVendor;
+  settings: AppstackIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type AsaptyIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type AsaptyIntegrationVendor = "asapty";
+/** A first purchase of a subscription that does not start a trial. */
+export type AsaptyIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type AsaptyIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type AsaptyIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type AsaptyIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type AsaptyIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type AsaptyIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type AsaptyIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type AsaptyIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type AsaptyIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type AsaptyIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type AsaptyIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type AsaptyIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type AsaptyIntegrationSettingsEvents = AirshipIntegrationSettingsEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type AsaptyIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Asapty. Only production App Store events of customers attributed to Apple Search Ads are sent. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface AsaptyIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `asapty_id` is set. */
+  has_asapty_id: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: AsaptyIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Asapty. */
+export interface AsaptyIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: AsaptyIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: AsaptyIntegrationVendor;
+  settings: AsaptyIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type BranchIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type BranchIntegrationVendor = "branch";
+/** A first purchase of a subscription that does not start a trial. */
+export type BranchIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type BranchIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type BranchIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type BranchIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type BranchIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type BranchIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type BranchIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type BranchIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type BranchIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface BranchIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A change of the product of a subscription. */
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type BranchIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Branch. Only events that have a price are sent: from the App Store, the Play Store, the Amazon Appstore or the Galaxy Store, or from another store for a customer last seen on iOS or Android. A trial start is sent as the `START_TRIAL` event of Branch. An initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are sent as its `PURCHASE` event, with their name as its alias. The other events are sent as custom events under their name. An event named like one of those is sent the way that one is. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface BranchIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: BranchIntegrationSettingsEvents;
+  /** Whether `branch_key_live` is set. */
+  has_branch_key_live: boolean;
+  /** Whether `branch_key_test` is set. */
+  has_branch_key_test: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: BranchIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Branch. */
+export interface BranchIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: BranchIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: BranchIntegrationVendor;
+  settings: BranchIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type BrazeIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type BrazeIntegrationVendor = "braze";
+/** A first purchase of a subscription that does not start a trial. */
+export type BrazeIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type BrazeIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type BrazeIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type BrazeIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type BrazeIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type BrazeIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type BrazeIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type BrazeIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type BrazeIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type BrazeIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type BrazeIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type BrazeIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** Purchases moved from one customer to another. */
+export type BrazeIntegrationSettingsEventsTransferEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+export interface BrazeIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription paused by the customer. */
+  subscription_paused_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A change of the product of a subscription. */
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** Purchases moved from one customer to another. */
+  transfer_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The Braze instance of the workspace, which decides the REST endpoint events are sent to. */
+export type BrazeIntegrationSettingsInstance =
+  | "AU-01"
+  | "EU-01"
+  | "EU-02"
+  | "IN-01"
+  | "KR-01"
+  | "US-01"
+  | "US-02"
+  | "US-03"
+  | "US-04"
+  | "US-05"
+  | "US-06"
+  | "US-07"
+  | "US-08"
+  | "US-10";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type BrazeIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Braze. An event that should have a price and has none is not sent, and a transfer is sent only for the customer it was transferred to. `event_format` says what events are sent as. With `custom_events` every event is a Braze custom event. With `purchase_events` an initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are Braze purchase objects. With `ecommerce_events`, which only the projects RevenueCat has turned it on for can choose, those and refunds are Braze eCommerce events. Every other event is a custom event. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface BrazeIntegrationSettings {
+  /** What events are sent to Braze as. `custom_events`: every event is a custom event. `purchase_events`: purchases are purchase objects. `ecommerce_events`: purchases and refunds are eCommerce events, only in the projects RevenueCat has turned them on for. An integration set to it in another project sends custom events. One of `custom_events`, `purchase_events`. A project can have choices that are not listed here. Read the choices of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing one. */
+  event_format: string;
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+  events: BrazeIntegrationSettingsEvents;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `sandbox_api_key` is set. */
+  has_sandbox_api_key: boolean;
+  /** The Braze instance of the workspace, which decides the REST endpoint events are sent to. */
+  instance: BrazeIntegrationSettingsInstance;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: BrazeIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Braze. */
+export interface BrazeIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: BrazeIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: BrazeIntegrationVendor;
+  settings: BrazeIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type ClevertapIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type ClevertapIntegrationVendor = "clevertap";
+/** A first purchase of a subscription that does not start a trial. */
+export type ClevertapIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type ClevertapIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type ClevertapIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type ClevertapIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type ClevertapIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type ClevertapIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type ClevertapIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type ClevertapIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type ClevertapIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type ClevertapIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type ClevertapIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface ClevertapIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A change of the product of a subscription. */
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The region of the CleverTap account, which decides where events are sent. When not set: Europe. */
+export type ClevertapIntegrationSettingsRegion = "in1" | "sg1" | "us1" | "sk1" | "mec1" | "aps3";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type ClevertapIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with CleverTap. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface ClevertapIntegrationSettings {
+  /** The id of the CleverTap account events are sent to. Sandbox events use it too unless `sandbox_account_id` is set. An active integration needs it. */
+  account_id: string | null;
+  /** The events this integration can send, each with its own settings. */
+  events: ClevertapIntegrationSettingsEvents;
+  /** Whether `passcode` is set. */
+  has_passcode: boolean;
+  /** Whether `sandbox_passcode` is set. */
+  has_sandbox_passcode: boolean;
+  /** The region of the CleverTap account, which decides where events are sent. When not set: Europe. */
+  region: ClevertapIntegrationSettingsRegion | null;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: ClevertapIntegrationSettingsRevenueReportingMode | null;
+  /** The id of the CleverTap account sandbox events are sent to, when it is not the one in `account_id`. */
+  sandbox_account_id: string | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with CleverTap. */
+export interface ClevertapIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: ClevertapIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: ClevertapIntegrationVendor;
+  settings: ClevertapIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type CustomerioIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type CustomerioIntegrationVendor = "customerio";
+/** The region of the Customer.io account, which decides where events are sent. */
+export type CustomerioIntegrationSettingsDomain = "US" | "EU";
+/** A first purchase of a subscription that does not start a trial. */
+export type CustomerioIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type CustomerioIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type CustomerioIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type CustomerioIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type CustomerioIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type CustomerioIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type CustomerioIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type CustomerioIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type CustomerioIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type CustomerioIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type CustomerioIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type CustomerioIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type CustomerioIntegrationSettingsEvents = AirshipIntegrationSettingsEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type CustomerioIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** How the dates in the attributes of an event are written: as ISO 8601 text or as seconds since the Unix epoch. */
+export type CustomerioIntegrationSettingsTimestampFormat = "iso" | "epoch_seconds";
+/** The settings of an integration with Customer.io. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface CustomerioIntegrationSettings {
+  /** The region of the Customer.io account, which decides where events are sent. */
+  domain: CustomerioIntegrationSettingsDomain;
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `sandbox_api_key` is set. */
+  has_sandbox_api_key: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: CustomerioIntegrationSettingsRevenueReportingMode | null;
+  /** The site id of the Customer.io workspace sandbox events are sent to. Without it they are not sent. */
+  sandbox_site_id: string | null;
+  /** The site id of the Customer.io workspace production events are sent to. Without it they are not sent. */
+  site_id: string | null;
+  /** How the dates in the attributes of an event are written: as ISO 8601 text or as seconds since the Unix epoch. */
+  timestamp_format: CustomerioIntegrationSettingsTimestampFormat;
+  [key: string]: unknown;
+}
+/** An integration of a project with Customer.io. */
+export interface CustomerioIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: CustomerioIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: CustomerioIntegrationVendor;
+  settings: CustomerioIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type DiscordIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type DiscordIntegrationVendor = "discord";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type DiscordIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Discord. A message is posted only for events that have a price. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface DiscordIntegrationSettings {
+  /** Whether `webhook_url` is set. */
+  has_webhook_url: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: DiscordIntegrationSettingsRevenueReportingMode | null;
+  /** Whether sandbox events are posted too. */
+  sandbox_enabled: boolean;
+  [key: string]: unknown;
+}
+/** An integration of a project with Discord. */
+export interface DiscordIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: DiscordIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: DiscordIntegrationVendor;
+  settings: DiscordIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type FirebaseIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type FirebaseIntegrationVendor = "firebase";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type FirebaseIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Firebase. Google Analytics is sent an event only when its customer has the `$firebaseAppInstanceId` attribute set and the API secret and ID of its platform are set. The function at `extension_function_url` is sent events whatever those say. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface FirebaseIntegrationSettings {
+  /** The Firebase app ID of the Android app. */
+  android_firebase_app_id: string | null;
+  /** The HTTPS URL of the function that handles RevenueCat events in the Firebase project, deployed by the Firebase extension. When set, every event is also sent there, signed with a shared secret that RevenueCat generates and the dashboard shows. */
+  extension_function_url: string | null;
+  /** Whether `android_api_secret` is set. */
+  has_android_api_secret: boolean;
+  /** Whether `ios_api_secret` is set. */
+  has_ios_api_secret: boolean;
+  /** Whether `web_api_secret` is set. */
+  has_web_api_secret: boolean;
+  /** The Firebase app ID of the iOS app. */
+  ios_firebase_app_id: string | null;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: FirebaseIntegrationSettingsRevenueReportingMode | null;
+  /** Whether Google Analytics is sent sandbox events too. The function at `extension_function_url` is sent them either way. */
+  sandbox_enabled: boolean | null;
+  /** Whether Google Analytics is sent the SHA-256 hash of the email of the customer. */
+  send_hashed_email: boolean;
+  /** Whether Google Analytics is sent revenue in the currency of the purchase. When off it is sent in US dollars. */
+  use_purchased_currency: boolean;
+  /** The measurement ID of the web stream in Google Analytics. */
+  web_measurement_id: string | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Firebase. */
+export interface FirebaseIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: FirebaseIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: FirebaseIntegrationVendor;
+  settings: FirebaseIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type IterableIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type IterableIntegrationVendor = "iterable";
+/** A first purchase of a subscription that does not start a trial. */
+export type IterableIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type IterableIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type IterableIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type IterableIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type IterableIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type IterableIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type IterableIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type IterableIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type IterableIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type IterableIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type IterableIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type IterableIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type IterableIntegrationSettingsEvents = AirshipIntegrationSettingsEvents;
+export type IterableIntegrationSettingsPurchaseTrackingApisItem =
+  | "track_purchase"
+  | "track_custom_event";
+/** The Iterable APIs a purchase is sent to: the purchase API, the custom event API, or both. Without one, purchases are not sent. An active integration needs it. */
+export type IterableIntegrationSettingsPurchaseTrackingApisList =
+  Array<IterableIntegrationSettingsPurchaseTrackingApisItem>;
+/** The region of the account, which decides where events are sent. When not set: US. */
+export type IterableIntegrationSettingsRegion = "US" | "EU";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type IterableIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Iterable. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface IterableIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `sandbox_api_key` is set. */
+  has_sandbox_api_key: boolean;
+  /** The Iterable APIs a purchase is sent to: the purchase API, the custom event API, or both. Without one, purchases are not sent. An active integration needs it. */
+  purchase_tracking_apis: IterableIntegrationSettingsPurchaseTrackingApisList | null;
+  /** The region of the account, which decides where events are sent. When not set: US. */
+  region: IterableIntegrationSettingsRegion | null;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: IterableIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Iterable. */
+export interface IterableIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: IterableIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: IterableIntegrationVendor;
+  settings: IterableIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type KochavaIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type KochavaIntegrationVendor = "kochava";
+/** A first purchase of a subscription that does not start a trial. */
+export type KochavaIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type KochavaIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type KochavaIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type KochavaIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type KochavaIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type KochavaIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type KochavaIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type KochavaIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type KochavaIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type KochavaIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type KochavaIntegrationSettingsEvents = AppsflyerIntegrationSettingsEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type KochavaIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Kochava. Only App Store, Play Store, Amazon Appstore and web events that have a price are sent, to the app GUID set for the platform and the environment of the event. A web event takes the platform its customer was last seen on, and an Amazon Appstore one counts as Android. The customer needs the `$ip` and `$deviceVersion` attributes and a device identifier of the platform: `$idfa` or `$idfv` on iOS, `$gpsAdId` or `$androidId` on Android. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface KochavaIntegrationSettings {
+  /** The Kochava app GUID of the Android app. Production Play Store and Amazon Appstore events are sent to it; without it they are not sent. */
+  android_app_id: string | null;
+  /** The Kochava app GUID sandbox Play Store and Amazon Appstore events are sent to. Without it they are not sent. */
+  android_test_app_id: string | null;
+  /** The events this integration can send, each with its own settings. */
+  events: AppsflyerIntegrationSettingsEvents;
+  /** Whether `app_key` is set. */
+  has_app_key: boolean;
+  /** Whether `app_secret` is set. */
+  has_app_secret: boolean;
+  /** The Kochava app GUID of the iOS app. Production App Store events are sent to it; without it they are not sent. An active integration needs at least one of the four app GUIDs. */
+  ios_app_id: string | null;
+  /** The Kochava app GUID sandbox App Store events are sent to. Without it they are not sent. */
+  ios_test_app_id: string | null;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: KochavaIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Kochava. */
+export interface KochavaIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: KochavaIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: KochavaIntegrationVendor;
+  settings: KochavaIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type MetaIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type MetaIntegrationVendor = "meta";
+/** The Meta API events are sent to. `events`: the App Events API, with `client_token` and `meta_app_id`. `conversion` and `only_conversion`: the Conversions API, with `conversions_api_token` and `dataset_id`; with `only_conversion` the dashboard does not offer the App Events API. Meta no longer maintains the App Events API, so send `conversion` for a new integration. `null` is `events`. */
+export type MetaIntegrationSettingsApiVersion = "events" | "conversion" | "only_conversion";
+/** A purchase made in a funnel. */
+export type MetaIntegrationSettingsEventsWorkflowsPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel step completed. */
+export type MetaIntegrationSettingsEventsWorkflowsStepCompletedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel step started. */
+export type MetaIntegrationSettingsEventsWorkflowsStepStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel completed without a checkout. */
+export type MetaIntegrationSettingsEventsWorkflowsNonCheckoutCompletionEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that does not start a trial. */
+export type MetaIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type MetaIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type MetaIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type MetaIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type MetaIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+export interface MetaIntegrationSettingsEvents {
+  /** A purchase made in a funnel. */
+  workflows_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A funnel step completed. */
+  workflows_step_completed_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A funnel step started. */
+  workflows_step_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A funnel completed without a checkout. */
+  workflows_non_checkout_completion_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type MetaIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Meta. Events go to the API in `api_version`, with the token and the ID of their environment; without both they are not sent. Initial purchases, renewals and non-subscription purchases are sent when they have a price and are not promotional. The customer needs the advertising ID of their platform (`$idfa` on iOS, `$gpsAdId` on Android) or the `$fbAnonId` attribute; a web purchase is also sent to the Conversions API for a customer that has `$fbp`, `$fbc` or `$email`. An iOS event is sent only for a customer that authorized tracking, unless `skip_att` is on and the API is the Conversions API. A funnel event needs only the token and the ID. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface MetaIntegrationSettings {
+  /** The Meta API events are sent to. `events`: the App Events API, with `client_token` and `meta_app_id`. `conversion` and `only_conversion`: the Conversions API, with `conversions_api_token` and `dataset_id`; with `only_conversion` the dashboard does not offer the App Events API. Meta no longer maintains the App Events API, so send `conversion` for a new integration. `null` is `events`. */
+  api_version: MetaIntegrationSettingsApiVersion | null;
+  /** The ID of the dataset (pixel), from Meta Events Manager. Production events are sent to it on the Conversions API. */
+  dataset_id: string | null;
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
+  events: MetaIntegrationSettingsEvents;
+  /** Whether `client_token` is set. */
+  has_client_token: boolean;
+  /** Whether `conversions_api_token` is set. */
+  has_conversions_api_token: boolean;
+  /** Whether `sandbox_client_token` is set. */
+  has_sandbox_client_token: boolean;
+  /** Whether `sandbox_conversions_api_token` is set. */
+  has_sandbox_conversions_api_token: boolean;
+  /** The ID of the Meta app. Production events are sent to it on the App Events API. */
+  meta_app_id: string | null;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: MetaIntegrationSettingsRevenueReportingMode | null;
+  /** The ID of the dataset sandbox events are sent to on the Conversions API. */
+  sandbox_dataset_id: string | null;
+  /** The ID of the Meta app sandbox events are sent to on the App Events API. */
+  sandbox_meta_app_id: string | null;
+  /** Whether funnel events are sent. While off, none of them is sent, even one that is enabled. */
+  should_send_workflows_events: boolean;
+  /** Whether iOS events are sent to the Conversions API for customers that have not authorized tracking (App Tracking Transparency). When off, only events of customers that authorized it are sent. The App Events API is never sent the others. */
+  skip_att: boolean | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Meta. */
+export interface MetaIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: MetaIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: MetaIntegrationVendor;
+  settings: MetaIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type MixpanelIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type MixpanelIntegrationVendor = "mixpanel";
+/** The engage endpoint, for a project with EU or India data residency. The US endpoint when not set. */
+export type MixpanelIntegrationSettingsEngageUrl =
+  | "https://api.mixpanel.com/engage/"
+  | "https://api-eu.mixpanel.com/engage/"
+  | "https://api-in.mixpanel.com/engage/";
+/** A first purchase of a subscription that does not start a trial. */
+export type MixpanelIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type MixpanelIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type MixpanelIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type MixpanelIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type MixpanelIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type MixpanelIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type MixpanelIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type MixpanelIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type MixpanelIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type MixpanelIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type MixpanelIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type MixpanelIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A paywall shown. */
+export type MixpanelIntegrationSettingsEventsPaywallImpressionEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A paywall closed. */
+export type MixpanelIntegrationSettingsEventsPaywallCloseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase cancelled from a paywall. */
+export type MixpanelIntegrationSettingsEventsPaywallCancelEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** An interaction with a paywall component. */
+export type MixpanelIntegrationSettingsEventsPaywallComponentInteractedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** An exit offer shown on a paywall. */
+export type MixpanelIntegrationSettingsEventsPaywallExitOfferEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase made in a funnel. */
+export type MixpanelIntegrationSettingsEventsWorkflowsPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel step completed. */
+export type MixpanelIntegrationSettingsEventsWorkflowsStepCompletedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel step started. */
+export type MixpanelIntegrationSettingsEventsWorkflowsStepStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel completed without a checkout. */
+export type MixpanelIntegrationSettingsEventsWorkflowsNonCheckoutCompletionEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A web purchase redeemed in the app. */
+export type MixpanelIntegrationSettingsEventsPurchaseRedeemedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface MixpanelIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription paused by the customer. */
+  subscription_paused_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A change of the product of a subscription. */
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A paywall shown. */
+  paywall_impression_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A paywall closed. */
+  paywall_close_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase cancelled from a paywall. */
+  paywall_cancel_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** An interaction with a paywall component. */
+  paywall_component_interacted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** An exit offer shown on a paywall. */
+  paywall_exit_offer_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase made in a funnel. */
+  workflows_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A funnel step completed. */
+  workflows_step_completed_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A funnel step started. */
+  workflows_step_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A funnel completed without a checkout. */
+  workflows_non_checkout_completion_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A web purchase redeemed in the app. */
+  purchase_redeemed_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type MixpanelIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The track endpoint, for a project with EU or India data residency. The US endpoint when not set. */
+export type MixpanelIntegrationSettingsTrackUrl =
+  | "https://api.mixpanel.com/track/"
+  | "https://api-eu.mixpanel.com/track/"
+  | "https://api-in.mixpanel.com/track/";
+/** The settings of an integration with Mixpanel. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface MixpanelIntegrationSettings {
+  /** The engage endpoint, for a project with EU or India data residency. The US endpoint when not set. */
+  engage_url: MixpanelIntegrationSettingsEngageUrl | null;
+  /** The events this integration can send, each with its own settings. */
+  events: MixpanelIntegrationSettingsEvents;
+  /** Whether `mixpanel_sandbox_token` is set. */
+  has_mixpanel_sandbox_token: boolean;
+  /** Whether `mixpanel_token` is set. */
+  has_mixpanel_token: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: MixpanelIntegrationSettingsRevenueReportingMode | null;
+  /** Whether paywall events are sent. While off, none of them is sent, even one that is enabled. */
+  should_send_paywall_events: boolean;
+  /** Whether funnel events are sent. While off, none of them is sent, even one that is enabled. */
+  should_send_workflows_events: boolean;
+  /** The user property that accumulates a customer's revenue in USD. Not sent when empty. */
+  total_spent_user_property: string | null;
+  /** The track endpoint, for a project with EU or India data residency. The US endpoint when not set. */
+  track_url: MixpanelIntegrationSettingsTrackUrl | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Mixpanel. */
+export interface MixpanelIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: MixpanelIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: MixpanelIntegrationVendor;
+  settings: MixpanelIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type MparticleIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type MparticleIntegrationVendor = "mparticle";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type MparticleIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with mParticle. Only App Store, Play Store and Amazon Appstore events are sent, and only for customers that have the `$mparticleId` attribute or the device identifier of the platform: `$idfa` or `$idfv` on iOS, `$gpsAdId` on Android. Amazon Appstore events need `$mparticleId`. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface MparticleIntegrationSettings {
+  /** Whether `amazon_api_key` is set. */
+  has_amazon_api_key: boolean;
+  /** Whether `amazon_api_secret` is set. */
+  has_amazon_api_secret: boolean;
+  /** Whether `android_api_key` is set. */
+  has_android_api_key: boolean;
+  /** Whether `android_api_secret` is set. */
+  has_android_api_secret: boolean;
+  /** Whether `ios_api_key` is set. */
+  has_ios_api_key: boolean;
+  /** Whether `ios_api_secret` is set. */
+  has_ios_api_secret: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: MparticleIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with mParticle. */
+export interface MparticleIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: MparticleIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: MparticleIntegrationVendor;
+  settings: MparticleIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type OnesignalIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type OnesignalIntegrationVendor = "onesignal";
+/** The settings of an integration with OneSignal. Events are sent only for customers that have the `$onesignalUserId` or `$onesignalId` attribute set, to the OneSignal app of the environment of the event, and only while at least one tag has a name. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface OnesignalIntegrationSettings {
+  /** The name of the OneSignal tag that holds whether the customer has an active subscription: `true` after an initial purchase or a renewal, `false` after an expiration. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  active_subscription_tag: string | null;
+  /** The name of the OneSignal tag that holds the app user ID of the customer. When not set it is left out. */
+  app_user_id_tag: string | null;
+  /** The name of the OneSignal tag that holds when a paused subscription resumes, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  auto_resume_at_tag: string | null;
+  /** The name of the OneSignal tag that holds the IDs of the entitlements the purchase gives, separated by commas. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  entitlement_ids_tag: string | null;
+  /** The name of the OneSignal tag that holds the environment of the purchase, `PRODUCTION` or `SANDBOX`. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  environment_tag: string | null;
+  /** The name of the OneSignal tag that holds when the purchase expires, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  expiration_at_tag: string | null;
+  /** The name of the OneSignal tag that holds when the grace period of a billing issue ends, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  grace_period_expiration_at_tag: string | null;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `sandbox_api_key` is set. */
+  has_sandbox_api_key: boolean;
+  /** The name of the OneSignal tag that holds when the last event was sent, in seconds since the epoch. When not set it is left out. */
+  last_event_at_tag: string | null;
+  /** The name of the OneSignal tag that holds the type of the last event sent, such as `RENEWAL`. When not set it is left out. */
+  last_event_type_tag: string | null;
+  /** The name of the OneSignal tag that holds the ID of the product a product change moves to. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  new_product_id_tag: string | null;
+  /** The ID of the OneSignal app production events are sent to. Without it they are not sent. An app ID and an API key for at least one environment are required. */
+  onesignal_app_id: string | null;
+  /** The name of the OneSignal tag that holds the period type of the purchase, such as a trial. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  period_type_tag: string | null;
+  /** The name of the OneSignal tag that holds the ID of the product purchased. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  product_id_tag: string | null;
+  /** The name of the OneSignal tag that holds when the purchase was made, in seconds since the epoch. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  purchased_at_tag: string | null;
+  /** The ID of the OneSignal app sandbox events are sent to. It can be the same app as the production one. Without it they are not sent. */
+  sandbox_onesignal_app_id: string | null;
+  /** Whether each event is also sent as a OneSignal custom event, named after its type, besides updating the tags of the user. */
+  send_custom_events: boolean;
+  /** The name of the OneSignal tag that holds the store of the purchase. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  store_tag: string | null;
+  /** The name of the OneSignal tag that holds the status of the subscription after the event. When not set it is left out. With `send_custom_events` it also names that property of the custom event. */
+  subscription_status_tag: string | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with OneSignal. */
+export interface OnesignalIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: OnesignalIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: OnesignalIntegrationVendor;
+  settings: OnesignalIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type PosthogIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type PosthogIntegrationVendor = "posthog";
+/** The PostHog Cloud region of the project, which decides where events are sent. Not used while `custom_domain` is set. An active integration needs `domain` or `custom_domain`. */
+export type PosthogIntegrationSettingsDomain = "US" | "EU";
+/** A first purchase of a subscription that does not start a trial. */
+export type PosthogIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type PosthogIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type PosthogIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type PosthogIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type PosthogIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type PosthogIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type PosthogIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type PosthogIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type PosthogIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type PosthogIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type PosthogIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type PosthogIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A paywall shown. */
+export type PosthogIntegrationSettingsEventsPaywallImpressionEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A paywall closed. */
+export type PosthogIntegrationSettingsEventsPaywallCloseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase cancelled from a paywall. */
+export type PosthogIntegrationSettingsEventsPaywallCancelEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** An interaction with a paywall component. */
+export type PosthogIntegrationSettingsEventsPaywallComponentInteractedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** An exit offer shown on a paywall. */
+export type PosthogIntegrationSettingsEventsPaywallExitOfferEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase made in a funnel. */
+export type PosthogIntegrationSettingsEventsWorkflowsPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel step completed. */
+export type PosthogIntegrationSettingsEventsWorkflowsStepCompletedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel step started. */
+export type PosthogIntegrationSettingsEventsWorkflowsStepStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel completed without a checkout. */
+export type PosthogIntegrationSettingsEventsWorkflowsNonCheckoutCompletionEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A web purchase redeemed in the app. */
+export type PosthogIntegrationSettingsEventsPurchaseRedeemedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type PosthogIntegrationSettingsEvents = MixpanelIntegrationSettingsEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type PosthogIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with PostHog. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface PosthogIntegrationSettings {
+  /** The HTTPS URL of a self-hosted PostHog. When set, events are sent there instead of to the region in `domain`. An active integration needs `domain` or `custom_domain`. */
+  custom_domain: string | null;
+  /** The PostHog Cloud region of the project, which decides where events are sent. Not used while `custom_domain` is set. An active integration needs `domain` or `custom_domain`. */
+  domain: PosthogIntegrationSettingsDomain | null;
+  /** The events this integration can send, each with its own settings. */
+  events: MixpanelIntegrationSettingsEvents;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `sandbox_api_key` is set. */
+  has_sandbox_api_key: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: PosthogIntegrationSettingsRevenueReportingMode | null;
+  /** Whether the attributes of the customer, the reserved ones included, are also set as person properties in PostHog. They are not set with an event captured anonymously. */
+  send_subscriber_attributes_as_person_properties: boolean;
+  /** Whether paywall events are sent. While off, none of them is sent, even one that is enabled. */
+  should_send_paywall_events: boolean;
+  /** Whether funnel events are sent. While off, none of them is sent, even one that is enabled. */
+  should_send_workflows_events: boolean;
+  [key: string]: unknown;
+}
+/** An integration of a project with PostHog. */
+export interface PosthogIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: PosthogIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: PosthogIntegrationVendor;
+  settings: PosthogIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type SegmentIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type SegmentIntegrationVendor = "segment";
+/** A first purchase of a subscription that does not start a trial. */
+export type SegmentIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SegmentIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SegmentIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SegmentIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SegmentIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SegmentIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SegmentIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SegmentIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type SegmentIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SegmentIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type SegmentIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type SegmentIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A paywall shown. */
+export type SegmentIntegrationSettingsEventsPaywallImpressionEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A paywall closed. */
+export type SegmentIntegrationSettingsEventsPaywallCloseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase cancelled from a paywall. */
+export type SegmentIntegrationSettingsEventsPaywallCancelEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** An interaction with a paywall component. */
+export type SegmentIntegrationSettingsEventsPaywallComponentInteractedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** An exit offer shown on a paywall. */
+export type SegmentIntegrationSettingsEventsPaywallExitOfferEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase made in a funnel. */
+export type SegmentIntegrationSettingsEventsWorkflowsPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel step completed. */
+export type SegmentIntegrationSettingsEventsWorkflowsStepCompletedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel step started. */
+export type SegmentIntegrationSettingsEventsWorkflowsStepStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A funnel completed without a checkout. */
+export type SegmentIntegrationSettingsEventsWorkflowsNonCheckoutCompletionEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** Purchases moved from one customer to another. */
+export type SegmentIntegrationSettingsEventsTransferEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A web purchase redeemed in the app. */
+export type SegmentIntegrationSettingsEventsPurchaseRedeemedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface SegmentIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription paused by the customer. */
+  subscription_paused_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A failed attempt to charge the customer. */
+  billing_issue_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A change of the product of a subscription. */
+  product_change_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A paywall shown. */
+  paywall_impression_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A paywall closed. */
+  paywall_close_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase cancelled from a paywall. */
+  paywall_cancel_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** An interaction with a paywall component. */
+  paywall_component_interacted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** An exit offer shown on a paywall. */
+  paywall_exit_offer_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase made in a funnel. */
+  workflows_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A funnel step completed. */
+  workflows_step_completed_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A funnel step started. */
+  workflows_step_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A funnel completed without a checkout. */
+  workflows_non_checkout_completion_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** Purchases moved from one customer to another. */
+  transfer_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A web purchase redeemed in the app. */
+  purchase_redeemed_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The region of the Segment workspace, which decides where events are sent. */
+export type SegmentIntegrationSettingsRegion = "oregon" | "dublin";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SegmentIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Segment. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface SegmentIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: SegmentIntegrationSettingsEvents;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** The region of the Segment workspace, which decides where events are sent. */
+  region: SegmentIntegrationSettingsRegion;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: SegmentIntegrationSettingsRevenueReportingMode | null;
+  /** Whether sandbox events are sent. They go to the same source. */
+  sandbox_enabled: boolean;
+  /** Whether paywall events are sent. While off, none of them is sent, even one that is enabled. */
+  should_send_paywall_events: boolean;
+  /** Whether funnel events are sent. While off, none of them is sent, even one that is enabled. */
+  should_send_workflows_events: boolean;
+  /** Whether an anonymous App User ID is sent as `anonymousId` instead of `userId`, and the `$segmentId` attribute of the customer, when set, as `userId`. The `anonymousId` is the original App User ID of the customer. While off, an App User ID is always sent as `userId`. Transfer and redemption events ignore this setting. */
+  use_user_id_and_anonymous_identification: boolean;
+  [key: string]: unknown;
+}
+/** An integration of a project with Segment. */
+export interface SegmentIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: SegmentIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: SegmentIntegrationVendor;
+  settings: SegmentIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type SingularIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type SingularIntegrationVendor = "singular";
+/** A first purchase of a subscription that does not start a trial. */
+export type SingularIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SingularIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SingularIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SingularIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SingularIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SingularIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SingularIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SingularIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type SingularIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SingularIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type SingularIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type SingularIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type SingularIntegrationSettingsEvents = AirshipIntegrationSettingsEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SingularIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Singular. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface SingularIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `sandbox_api_key` is set. */
+  has_sandbox_api_key: boolean;
+  /** Whether a renewal paid before it is due is reported when it is paid, instead of when it was due. */
+  report_early_renewals: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: SingularIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Singular. */
+export interface SingularIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: SingularIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: SingularIntegrationVendor;
+  settings: SingularIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type SlackIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type SlackIntegrationVendor = "slack";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SlackIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Slack. A message is posted only for events that have a price. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface SlackIntegrationSettings {
+  /** Whether `webhook_url` is set. */
+  has_webhook_url: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: SlackIntegrationSettingsRevenueReportingMode | null;
+  /** Whether sandbox events are posted too. */
+  sandbox_enabled: boolean;
+  /** The name of the Slack channel events are posted to, without the `#`: lower case letters, digits, `-` and `_`. An active integration needs it. */
+  slack_channel: string | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Slack. */
+export interface SlackIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: SlackIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: SlackIntegrationVendor;
+  settings: SlackIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type SolarengineIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type SolarengineIntegrationVendor = "solarengine";
+/** A first purchase of a subscription that does not start a trial. */
+export type SolarengineIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SolarengineIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SolarengineIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SolarengineIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SolarengineIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SolarengineIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SolarengineIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SolarengineIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription paused by the customer. */
+export type SolarengineIntegrationSettingsEventsSubscriptionPausedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SolarengineIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A failed attempt to charge the customer. */
+export type SolarengineIntegrationSettingsEventsBillingIssueEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A change of the product of a subscription. */
+export type SolarengineIntegrationSettingsEventsProductChangeEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export type SolarengineIntegrationSettingsEvents = AirshipIntegrationSettingsEvents;
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SolarengineIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with SolarEngine. Only App Store, Play Store and Galaxy Store events are sent, each with the app key of its platform. An initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are sent as the `_appPur` event of SolarEngine, with their name in its `rc_event_name` property. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface SolarengineIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: AirshipIntegrationSettingsEvents;
+  /** Whether `android_app_key` is set. */
+  has_android_app_key: boolean;
+  /** Whether `ios_app_key` is set. */
+  has_ios_app_key: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: SolarengineIntegrationSettingsRevenueReportingMode | null;
+  /** Whether the SolarEngine account stores its data in mainland China, which decides where events are sent. */
+  use_china_mainland_storage_region: boolean;
+  [key: string]: unknown;
+}
+/** An integration of a project with SolarEngine. */
+export interface SolarengineIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: SolarengineIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: SolarengineIntegrationVendor;
+  settings: SolarengineIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type SplitmetricsIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type SplitmetricsIntegrationVendor = "splitmetrics";
+/** A first purchase of a subscription that does not start a trial. */
+export type SplitmetricsIntegrationSettingsEventsInitialPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A first purchase of a subscription that starts a free trial. */
+export type SplitmetricsIntegrationSettingsEventsTrialStartedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The renewal that turns a free trial into a paid subscription. */
+export type SplitmetricsIntegrationSettingsEventsTrialConvertedEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation during a free trial. */
+export type SplitmetricsIntegrationSettingsEventsTrialCancelledEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A renewal of a paid subscription. */
+export type SplitmetricsIntegrationSettingsEventsRenewalEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancellation of a paid subscription. */
+export type SplitmetricsIntegrationSettingsEventsCancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A purchase that does not renew. */
+export type SplitmetricsIntegrationSettingsEventsNonRenewingPurchaseEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A cancelled subscription set to renew again. */
+export type SplitmetricsIntegrationSettingsEventsUncancellationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** A subscription that expired. */
+export type SplitmetricsIntegrationSettingsEventsExpirationEvent =
+  AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+/** The events this integration can send, each with its own settings. */
+export interface SplitmetricsIntegrationSettingsEvents {
+  /** A first purchase of a subscription that does not start a trial. */
+  initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A first purchase of a subscription that starts a free trial. */
+  trial_started_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** The renewal that turns a free trial into a paid subscription. */
+  trial_converted_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation during a free trial. */
+  trial_cancelled_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A renewal of a paid subscription. */
+  renewal_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancellation of a paid subscription. */
+  cancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A purchase that does not renew. */
+  non_renewing_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A cancelled subscription set to renew again. */
+  uncancellation_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  /** A subscription that expired. */
+  expiration_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
+  [key: string]: unknown;
+}
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type SplitmetricsIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with SplitMetrics Acquire. Only App Store events of customers attributed to Apple Search Ads are sent, and only for an app that has its App Store ID set. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
+export interface SplitmetricsIntegrationSettings {
+  /** The events this integration can send, each with its own settings. */
+  events: SplitmetricsIntegrationSettingsEvents;
+  /** Whether `client_id` is set. */
+  has_client_id: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: SplitmetricsIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with SplitMetrics Acquire. */
+export interface SplitmetricsIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: SplitmetricsIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: SplitmetricsIntegrationVendor;
+  settings: SplitmetricsIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type StatsigIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type StatsigIntegrationVendor = "statsig";
+/** The settings of an integration with Statsig. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface StatsigIntegrationSettings {
+  /** Whether `server_secret` is set. */
+  has_server_secret: boolean;
+  [key: string]: unknown;
+}
+/** An integration of a project with Statsig. */
+export interface StatsigIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: StatsigIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: StatsigIntegrationVendor;
+  settings: StatsigIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type TelemetrydeckIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type TelemetrydeckIntegrationVendor = "telemetrydeck";
+/** The settings of an integration with TelemetryDeck. Events are sent only for customers that have the `$telemetryDeckUserId` and `$telemetryDeckAppId` attributes set. It has no settings. */
+export type TelemetrydeckIntegrationSettings = { [key: string]: unknown | undefined };
+/** An integration of a project with TelemetryDeck. */
+export interface TelemetrydeckIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: TelemetrydeckIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: TelemetrydeckIntegrationVendor;
+  settings: TelemetrydeckIntegrationSettings;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type TenjinIntegrationObject = "integration";
+/** The vendor the integration sends events to. */
+export type TenjinIntegrationVendor = "tenjin";
+/** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+export type TenjinIntegrationSettingsRevenueReportingMode =
+  | "gross"
+  | "net_of_commission"
+  | "net_of_commission_and_taxes";
+/** The settings of an integration with Tenjin. Only production initial purchases, renewals and non-renewing purchases that have a price are sent: from the App Store or the Play Store, or from Stripe for a customer last seen on iOS or Android. The customer needs the advertising ID of that platform, `$idfa` or `$gpsAdId`. Refunds are sent only for the apps RevenueCat has turned them on for. A secret is never returned: `has_<secret>` says whether it is set. It has no setting per event. */
+export interface TenjinIntegrationSettings {
+  /** Whether `android_api_key` is set. */
+  has_android_api_key: boolean;
+  /** Whether `api_key` is set. */
+  has_api_key: boolean;
+  /** Whether `ios_api_key` is set. */
+  has_ios_api_key: boolean;
+  /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
+  revenue_reporting_mode: TenjinIntegrationSettingsRevenueReportingMode | null;
+  [key: string]: unknown;
+}
+/** An integration of a project with Tenjin. */
+export interface TenjinIntegration {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: TenjinIntegrationObject;
+  /** The ID of the integration */
+  id: string;
+  /** ID of the project to which the integration belongs */
+  project_id: string;
+  status: IntegrationStatus;
+  /** The date when the integration was created in ms since epoch */
+  created_at: number | null;
+  /** The vendor the integration sends events to. */
+  vendor: TenjinIntegrationVendor;
+  settings: TenjinIntegrationSettings;
+}
+export type Integration =
+  | AirbridgeIntegration
+  | AirshipIntegration
+  | AppsflyerIntegration
+  | AppstackIntegration
+  | AsaptyIntegration
+  | BranchIntegration
+  | BrazeIntegration
+  | ClevertapIntegration
+  | CustomerioIntegration
+  | DiscordIntegration
+  | FirebaseIntegration
+  | IterableIntegration
+  | KochavaIntegration
+  | MetaIntegration
+  | MixpanelIntegration
+  | MparticleIntegration
+  | OnesignalIntegration
+  | PosthogIntegration
+  | SegmentIntegration
+  | SingularIntegration
+  | SlackIntegration
+  | SolarengineIntegration
+  | SplitmetricsIntegration
+  | StatsigIntegration
+  | TelemetrydeckIntegration
+  | TenjinIntegration;
+export type CreateIntegrationResponse = Integration;
 /** MIME type for the uploaded image. */
 export type CreateMediaAssetRequestContentType =
   | "image/jpeg"
@@ -2727,7 +6804,6 @@ export interface MediaAssetFormat {
   /** The image height in pixels. */
   height: number | null;
 }
-/** Rendered image formats keyed by format name. */
 export type MediaAssetFormatsMap = { [key: string]: MediaAssetFormat | undefined };
 /** The media asset type. */
 export type MediaAssetAssetType = "image" | "video";
@@ -2760,7 +6836,7 @@ export interface MediaAsset {
   asset_type: MediaAssetAssetType;
   /** Video metadata, if this is a video asset. */
   video_metadata: MediaAssetVideoMetadataMap | null;
-  /** The video transcoding status, if this is a video asset. */
+  /** The processing status of the asset: `pending`, `processing`, `completed` or `failed`. Images and videos are processed asynchronously, and `formats` or `video_metadata` are only filled in once the status is `completed`. */
   transcoding_status: string | null;
 }
 export interface CreateOfferingRequest {
@@ -2833,13 +6909,11 @@ export type PaywallVersionObject = "paywall_version";
 /** The raw paywall components configuration captured by this version. */
 export type PaywallVersionComponentsConfigMap = { [key: string]: unknown | undefined };
 export type PaywallVersionComponentsLocalizationsValueMap = { [key: string]: unknown | undefined };
-/** Localized component values keyed by locale. */
 export type PaywallVersionComponentsLocalizationsMap = {
   [key: string]: PaywallVersionComponentsLocalizationsValueMap | undefined;
 };
 /** Exit offer configuration captured by this version. */
 export type PaywallVersionExitOffersMap = { [key: string]: unknown | undefined };
-/** State declarations captured by this version, keyed by state key name. */
 export type PaywallVersionStateDeclarationsMap = { [key: string]: StateDeclaration | undefined };
 /** Play Store product change mode configuration captured by this version. */
 export type PaywallVersionPlayStoreProductChangeModeMap = { [key: string]: unknown | undefined };
@@ -2880,9 +6954,9 @@ export interface ProductSubscriptionInput {
 export interface CreateProductRequest {
   /** ID of the project */
   project_id: string;
-  /** The store identifier of the product. - For Apple App Store products this is the product ID of the subscription or in-app product. To add the 12-month commitment (monthly billing) plan of an existing 1-year subscription, use '<productId>:monthly' (e.g. 'com.example.app.yearly:monthly'). - For Google's Play Store, it should follow the format 'productId:basePlanId' for subscription products and SKU for one-time purchase products. - For Stripe, the product identifier that always starts with "prod_". RevenueCat selects the active, supported default price when available, or the only active, supported price otherwise. If no price can be selected, the product is created without a web price. For projects that model Stripe products per price, the `store_identifier` in the response is the Stripe price ID when a price is selected. - For Amazon, if it's a subscription, the term SKU of the subscription. If it's a one-time purchase, the SKU of the product. - For Roku, this is the product identifier of the subscription or one-time purchase product. */
+  /** The store identifier of the product. - For Apple App Store products this is the product ID of the subscription or in-app product. To add the 12-month commitment (monthly billing) plan of an existing 1-year subscription, use '<productId>:monthly' (e.g. 'com.example.app.yearly:monthly'). - For Google's Play Store, it should follow the format 'productId:basePlanId' for subscription products and SKU for one-time purchase products. - For Stripe, the Stripe product ID (starting with "prod_"). RevenueCat imports the price given in `price_identifier`, or otherwise selects the active, supported default price when available, or the only active, supported price. For projects that model Stripe products per price, you can instead pass a Stripe price ID (starting with "price_", or a legacy plan ID) without `price_identifier`, and RevenueCat imports that price under its Stripe product. In those projects, the `store_identifier` in the response is the Stripe price ID. - For Amazon, if it's a subscription, the term SKU of the subscription. If it's a one-time purchase, the SKU of the product. - For Roku, this is the product identifier of the subscription or one-time purchase product. */
   store_identifier: string;
-  /** The Stripe price identifier to import. When provided, the price must exist, belong to the Stripe product, and be active and supported. Only supported for Stripe products. */
+  /** The Stripe price identifier to import when `store_identifier` is a Stripe product ID. The price must exist, belong to that product, and be active and supported. Only supported for Stripe products. */
   price_identifier?: string | null | undefined;
   /** The ID of the app */
   app_id: string;
@@ -2942,6 +7016,8 @@ export interface StoreProductCreation {
 export interface CreateProjectRequest {
   /** The name of the project */
   name: string;
+  /** The ID of the organization to which the project will belong. Not released yet. Please open a support ticket to express interest in this feature detailing your use case. */
+  organization_id?: string | null | undefined;
 }
 /** String representing the object's type. Objects of the same type share the same value. */
 export type ProjectObject = "project";
@@ -2987,7 +7063,7 @@ export interface VirtualCurrencyBalance {
   /** The balance of the in-app currency (virtual currency). */
   balance: number;
   /** The description of the in-app currency (virtual currency). */
-  description?: string | undefined;
+  description?: string | null | undefined;
   /** The name of the in-app currency (virtual currency). */
   name?: string | undefined;
 }
@@ -3047,9 +7123,13 @@ export type WebhookEventType =
   | "invoice_issuance"
   | "temporary_entitlement_grant"
   | "refund_reversed"
-  | "virtual_currency_transaction";
+  | "virtual_currency_transaction"
+  | "purchase_redeemed"
+  | "experiment_exposure";
 /** Event types that will trigger the webhook */
 export type CreateWebhookIntegrationRequestEventTypesList = Array<WebhookEventType | (string & {})>;
+/** Whether the webhook integration sends events. A disabled webhook integration keeps its settings but sends no events until it is set back to active. Events that happen while it is disabled are not sent later. Defaults to active. */
+export type CreateWebhookIntegrationRequestStatus = "active" | "disabled";
 export interface CreateWebhookIntegrationRequest {
   /** ID of the project */
   project_id: string;
@@ -3058,13 +7138,15 @@ export interface CreateWebhookIntegrationRequest {
   /** The URL RevenueCat will send webhook notifications to */
   url: string;
   /** Optional authorization header that will be sent with webhook notifications */
-  authorization_header?: string | Redacted.Redacted<string> | null | undefined;
+  authorization_header?: Redacted.Redacted<string> | null | undefined;
   /** The environment the webhook integration is configured for */
   environment?: CreateWebhookIntegrationRequestEnvironment | (string & {}) | null | undefined;
   /** Event types that will trigger the webhook */
   event_types?: CreateWebhookIntegrationRequestEventTypesList | null | undefined;
   /** The ID of the app the webhook integration is scoped to */
   app_id?: string | null | undefined;
+  /** Whether the webhook integration sends events. A disabled webhook integration keeps its settings but sends no events until it is set back to active. Events that happen while it is disabled are not sent later. Defaults to active. */
+  status?: CreateWebhookIntegrationRequestStatus | (string & {}) | undefined;
 }
 /** String representing the object's type. Objects of the same type share the same value. */
 export type WebhookIntegrationObject = "webhook_integration";
@@ -3072,6 +7154,8 @@ export type WebhookIntegrationObject = "webhook_integration";
 export type WebhookIntegrationEnvironment = "production" | "sandbox";
 /** Event types that will trigger the webhook. Only events for the selected event types will be sent. */
 export type WebhookIntegrationEventTypesList = Array<string>;
+/** Whether the webhook integration sends events. A disabled webhook integration keeps its settings but sends no events until it is set back to active. */
+export type WebhookIntegrationStatus = "active" | "disabled";
 export interface WebhookIntegration {
   /** String representing the object's type. Objects of the same type share the same value. */
   object: WebhookIntegrationObject;
@@ -3089,8 +7173,10 @@ export interface WebhookIntegration {
   event_types?: WebhookIntegrationEventTypesList | null | undefined;
   /** The ID of the app the webhook integration is scoped to. If not provided, the webhook integration will be scoped to all apps in the project. */
   app_id: string | null;
+  /** Whether the webhook integration sends events. A disabled webhook integration keeps its settings but sends no events until it is set back to active. */
+  status: WebhookIntegrationStatus;
   /** The plaintext HMAC signing secret. Only returned in the response to a rotate request. */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   /** The timestamp in ms since epoch when the webhook integration was created */
   created_at: number;
 }
@@ -3108,14 +7194,17 @@ export type DeletedObjectObject =
   | "discount"
   | "discount_code"
   | "entitlement"
+  | "entitlement_ad_reward"
   | "experiment"
   | "iam_authentication_method"
+  | "integration"
   | "offering"
   | "package"
   | "paywall"
   | "product"
   | "targeting_rule"
   | "virtual_currency"
+  | "virtual_currency_ad_reward"
   | "webhook_integration";
 export interface DeletedObject {
   /** The type of the deleted object */
@@ -3124,6 +7213,12 @@ export interface DeletedObject {
   id: string;
   /** The date when the object was deleted in ms since epoch */
   deleted_at: number;
+}
+export interface DeleteChartAnnotationRequest {
+  /** ID of the project */
+  project_id: string;
+  /** ID of the chart annotation */
+  annotation_id: string;
 }
 export interface DeleteCustomerRequest {
   /** ID of the project */
@@ -3156,6 +7251,12 @@ export interface DeleteIamAuthenticationMethodRequest {
   project_id: string;
   /** ID of the IAM authentication method */
   authentication_method_id: string;
+}
+export interface DeleteIntegrationRequest {
+  /** ID of the project */
+  project_id: string;
+  /** The ID of the integration */
+  integration_id: string;
 }
 export interface DeleteOfferingRequest {
   /** ID of the project */
@@ -3286,6 +7387,33 @@ export interface ExtendSubscriptionRequest2 {
   subscription_id: string;
   body: ExtendSubscriptionRequest;
 }
+export interface GetAccountBillingRequest {}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type AccountBillingObject = "account_billing";
+export interface AccountBillingPeriod {
+  /** Billing period start time in milliseconds since epoch. */
+  starts_at: number;
+  /** Billing period end time in milliseconds since epoch. */
+  ends_at: number;
+  [key: string]: unknown;
+}
+export interface AccountBillingTrackedRevenue {
+  /** Current billing period tracked revenue in cents. */
+  current_period_tracked_revenue: number;
+  /** Last 30 days tracked revenue in cents. */
+  last_30d_tracked_revenue: number;
+  [key: string]: unknown;
+}
+export interface AccountBilling {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: AccountBillingObject;
+  /** Current RevenueCat account billing plan. */
+  current_plan: string;
+  current_period: AccountBillingPeriod;
+  tracked_revenue: AccountBillingTrackedRevenue;
+  /** Whether the account has a payment method on file. */
+  has_payment_method: boolean;
+}
 export interface GetAppRequest {
   /** ID of the project */
   project_id: string;
@@ -3320,7 +7448,7 @@ export interface GetAudienceRequest {
   /** Specifies which fields in the response should be expanded. Accepted values are: `stats` (requires `audiences:audiences:read` permission), `customer_sample` (requires `audiences:audiences:read` permission), `used_by` (requires `audiences:audiences:read` permission). */
   expand?: GetAudienceRequestExpandList | undefined;
 }
-export type GetAudienceFilterOptionsRequestFieldsItemCase0 =
+export type GetAudienceFilterOptionsRequestFieldsItem =
   | "mediaSource"
   | "campaign"
   | "adGroup"
@@ -3329,10 +7457,9 @@ export type GetAudienceFilterOptionsRequestFieldsItemCase0 =
   | "creative"
   | "priceExperimentId"
   | "latestProduct"
-  | "customAttribute";
-export type GetAudienceFilterOptionsRequestFieldsItem =
-  | GetAudienceFilterOptionsRequestFieldsItemCase0
-  | string;
+  | "latestSubscriptionGroup"
+  | "customAttribute"
+  | (string & {});
 export type GetAudienceFilterOptionsRequestFieldsList =
   Array<GetAudienceFilterOptionsRequestFieldsItem>;
 export interface GetAudienceFilterOptionsRequest {
@@ -3344,7 +7471,8 @@ export interface GetAudienceFilterOptionsRequest {
 /** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
 export type ListAudienceFilterOptionsObject = "list";
 export type AudienceFilterFieldOptionsObject = "audience_filter_field_options";
-export type AudienceFilterFieldOptionsFieldCase0 =
+/** The Audience rule condition field these options belong to */
+export type AudienceFilterFieldOptionsField =
   | "mediaSource"
   | "campaign"
   | "adGroup"
@@ -3352,9 +7480,9 @@ export type AudienceFilterFieldOptionsFieldCase0 =
   | "keyword"
   | "creative"
   | "priceExperimentId"
-  | "latestProduct";
-/** The Audience rule condition field these options belong to */
-export type AudienceFilterFieldOptionsField = AudienceFilterFieldOptionsFieldCase0 | string;
+  | "latestProduct"
+  | "latestSubscriptionGroup"
+  | (string & {});
 export type AudienceFilterOptionObject = "audience_filter_option";
 export interface AudienceFilterOption {
   object: AudienceFilterOptionObject;
@@ -3397,7 +7525,7 @@ export type AuthenticatedManagementUrlObject = "authenticated_management_url";
 export interface AuthenticatedManagementUrl {
   /** String representing the object's type. Objects of the same type share the same value. */
   object: AuthenticatedManagementUrlObject;
-  /** A secure URL that provides temporary access to the subscription management portal. For RC Billing subscriptions, this is a single-use magic link to the RevenueCat customer portal. For Paddle subscriptions, this is a short-lived authenticated Paddle Customer Portal URL when the API key has the Customer portal session (Write) permission and Paddle returns the required management URLs; otherwise a non-authenticated URL (customer signs in via email) or `null` if no URL can be generated. */
+  /** A secure URL that provides temporary access to the subscription management portal. For RC Billing subscriptions, this is a single-use magic link to the RevenueCat customer portal that expires if it isn't opened within 5 minutes. For Paddle subscriptions, this is an authenticated Paddle Customer Portal URL when the Paddle API key has the Customer portal session (Write) permission and Paddle returns the required management URLs. Paddle's token in that URL stays valid for up to 24 hours and keeps working even if the RevenueCat API key that requested it is revoked. Otherwise it's a non-authenticated URL (customer signs in via email), or `null` if no URL can be generated. */
   management_url: string | null;
 }
 export type GetBenchmarksRequestComparisonCategory =
@@ -3509,11 +7637,15 @@ export type GetChartDataRequestChartName =
   | "ad_rpm"
   | "ad_fill_rate"
   | "ad_ctr"
+  | "ad_reward_grants"
+  | "ad_reward_acceptance_rate"
+  | "ad_reward_completion_rate"
   | "paywall_encounter"
   | "paywall_conversion"
   | "paywall_ltv"
   | "paywall_abandonment"
-  | "app_store_save_outcomes";
+  | "app_store_save_outcomes"
+  | "app_store_save_rate_conversion";
 export type GetChartDataRequestAggregateItem = "average" | "total";
 export type GetChartDataRequestAggregateList = Array<
   GetChartDataRequestAggregateItem | (string & {})
@@ -3532,11 +7664,23 @@ export type GetChartDataRequestCurrency =
   | "SEK"
   | "PLN"
   | "NZD"
-  | "CHF";
+  | "CHF"
+  | "DKK"
+  | "HKD"
+  | "IDR"
+  | "INR"
+  | "KES"
+  | "MYR"
+  | "NOK"
+  | "PKR"
+  | "SGD"
+  | "TRY"
+  | "TWD"
+  | "ZAR";
 export interface GetChartDataRequest {
   /** ID of the project */
   project_id: string;
-  /** Name of the chart to retrieve: - actives: Active (paying) subscriptions - actives_movement: Period-over-period delta of active (paying) subscriptions - actives_new: New paying subscriptions, including trial conversions, resubscriptions, and product changes - arr: Annual recurring revenue - churn: Churn rate: active and expired subscriptions per period - cohort_explorer: allows measuring the performance of various cohort definitions over time for revenue, retained subscriptions, subscriptions that are still set to renew (not cancelled), and cohort LTV - conversion_to_paying: Conversion of new customers to paying - customers_new: Newly seen customers - initial_conversion: Initial conversion of new customers to paying within fixed windows (0, 3, 7, 14, 30 days, and unbounded) - ltv_per_customer: Realized LTV per customer, also known as ARPU, cohorted by first seen date - ltv_per_paying_customer: Realized LTV per paying customer, also known as ARPPU, cohorted by first seen date - mrr: Monthly recurring revenue - mrr_movement: Period-over-period delta of monthly recurring revenue - prediction_explorer: similar to cohort_explorer but including future predictions - refund_rate: transactions per period, refunds, refund rate - refund_request: App Store and Google Play refund and chargeback events per period, broken down by resolution status (granted, declined, reversed, pending) - refunds: Refunded revenue and number of refunded transactions per period, by refund date (realtime only) - revenue: revenue (gross, net of taxes, or proceeds net of taxes and commissions) and number of transactions (subscriptions and non-subscriptions) per period - subscription_retention: Per-period retention of paying subscriptions by duration - subscription_status: Break down paying subscriptions, trials, MRR, ARR, or revenue by whether the subscription is set to renew, cancelled, or in billing recovery - trials: Active trials - trials_movement: Movement of active trials - trials_new: New trials - customers_active: Customers seen during the period (also known as DAU/MAU/WAU/etc.) (realtime only) - trial_conversion: Trial conversion funnel from new customers to trials started to paying subscriptions, cohorted by first seen date - trial_conversion_rate: Number of trials started in a period and ratio of them converting to paying (realtime only) - trial_cancellation: Portion of trials started in a period that were cancelled and expired without converting to paid (realtime only) - non-subscription_purchases: Number of non-subscription purchases per period - ad_revenue: Estimated ad revenue per period (realtime only) - ad_impressions: Number of ad impressions per period (realtime only) - ad_clicks: Number of ad clicks per period (realtime only) - ad_monetized_customers: Customers who saw at least one monetized ad during the period, also known as daily ad-monetized users (realtime only) - ad_arpdau: Average ad revenue per daily ad-monetized customer (realtime only) - ad_rpm: Effective cost per mille (eCPM): ad revenue per thousand impressions (realtime only) - ad_fill_rate: Ratio of ad requests that were filled with an ad (realtime only) - ad_ctr: Ad click-through rate: clicks over impressions (realtime only) - paywall_encounter: Share of new customers who encounter a paywall within 0, 1, 3, 7, or 14 days, cohorted by first seen date (realtime only) - paywall_conversion: Conversion of paywall impressions into initial, paid, and trial conversions, cohorted by first impression date (realtime only) - paywall_ltv: Realized LTV attributed to paywall impressions that led to an initial conversion, cohorted by first impression date (realtime only) - paywall_abandonment: Share of paywall impressions with no initial conversion, split into bounces and purchase cancellations (realtime only) - app_store_save_outcomes: Saved Apple retention messages per period, broken down by outcome (promotional offer redeemed, alternate plan redeemed, no purchase) (realtime only) Charts marked as realtime only are served exclusively by Charts v3 and require `realtime=true` (the default). */
+  /** Name of the chart to retrieve: - actives: Active (paying) subscriptions - actives_movement: Period-over-period delta of active (paying) subscriptions - actives_new: New paying subscriptions, including trial conversions, resubscriptions, and product changes - arr: Annual recurring revenue - churn: Churn rate: active and expired subscriptions per period - cohort_explorer: allows measuring the performance of various cohort definitions over time for revenue, retained subscriptions, subscriptions that are still set to renew (not cancelled), and cohort LTV - conversion_to_paying: Conversion of new customers to paying - customers_new: Newly seen customers - initial_conversion: Initial conversion of new customers to paying within fixed windows (0, 3, 7, 14, 30 days, and unbounded) - ltv_per_customer: Realized LTV per customer, also known as ARPU, cohorted by first seen date - ltv_per_paying_customer: Realized LTV per paying customer, also known as ARPPU, cohorted by first seen date - mrr: Monthly recurring revenue - mrr_movement: Period-over-period delta of monthly recurring revenue - prediction_explorer: similar to cohort_explorer but including future predictions - refund_rate: transactions per period, refunds, refund rate - refund_request: App Store and Google Play refund and chargeback events per period, broken down by resolution status (granted, declined, reversed, pending) - refunds: Refunded revenue and number of refunded transactions per period, by refund date (realtime only) - revenue: revenue (gross, net of taxes, or proceeds net of taxes and commissions) and number of transactions (subscriptions and non-subscriptions) per period - subscription_retention: Per-period retention of paying subscriptions by duration - subscription_status: Break down paying subscriptions, trials, MRR, ARR, or revenue by whether the subscription is set to renew, cancelled, or in billing recovery - trials: Active trials - trials_movement: Movement of active trials - trials_new: New trials - customers_active: Customers seen during the period (also known as DAU/MAU/WAU/etc.) (realtime only) - trial_conversion: Trial conversion funnel from new customers to trials started to paying subscriptions, cohorted by first seen date - trial_conversion_rate: Number of trials started in a period and ratio of them converting to paying (realtime only) - trial_cancellation: Portion of trials started in a period that were cancelled and expired without converting to paid (realtime only) - non-subscription_purchases: Number of non-subscription purchases per period - ad_revenue: Estimated ad revenue per period (realtime only) - ad_impressions: Number of ad impressions per period (realtime only) - ad_clicks: Number of ad clicks per period (realtime only) - ad_monetized_customers: Customers who saw at least one monetized ad during the period, also known as daily ad-monetized users (realtime only) - ad_arpdau: Average ad revenue per daily ad-monetized customer (realtime only) - ad_rpm: Effective cost per mille (eCPM): ad revenue per thousand impressions (realtime only) - ad_fill_rate: Ratio of ad requests that were filled with an ad (realtime only) - ad_ctr: Ad click-through rate: clicks over impressions (realtime only) - ad_reward_grants: Number of rewards granted after verified rewarded ad views; each reward item counts as one grant (realtime only) - ad_reward_acceptance_rate: Reward prompts shown and accepted per period, and the share of them that were accepted (realtime only) - ad_reward_completion_rate: Rewarded ad impressions and verified completed views per period, and the share of impressions watched to completion (realtime only) - paywall_encounter: Share of new customers who encounter a paywall within 0, 1, 3, 7, or 14 days, cohorted by first seen date (realtime only) - paywall_conversion: Conversion of paywall impressions into initial, paid, and trial conversions, cohorted by first impression date (realtime only) - paywall_ltv: Realized LTV attributed to paywall impressions that led to an initial conversion, cohorted by first impression date (realtime only) - paywall_abandonment: Share of paywall impressions with no initial conversion, split into bounces and purchase cancellations (realtime only) - app_store_save_outcomes: Saved Apple retention messages per period, broken down by outcome (promotional offer redeemed, alternate plan redeemed, no purchase) (realtime only) - app_store_save_rate_conversion: Apple retention messages sent per period and the share of them that were saved (save rate) (realtime only) Charts marked as realtime only are served exclusively by Charts v3 and require `realtime=true` (the default). */
   chart_name: GetChartDataRequestChartName | (string & {});
   /** Whether to request real-time (v3) charts. Defaults to true. Set to false to request the v2 charts. */
   realtime?: boolean | undefined;
@@ -3567,15 +7711,17 @@ export interface GetChartDataRequest {
 export type ChartDataObject = "chart_data";
 /** Time resolution of the data points */
 export type ChartDataResolution = "day" | "week" | "month" | "quarter" | "year";
-export type ChartDataValuesItemCase0List = Array<number | null>;
+export type ChartDataValuesItemCase0ItemCase2List = Array<number | null>;
+export type ChartDataValuesItemCase0Item = number | string | ChartDataValuesItemCase0ItemCase2List;
+export type ChartDataValuesItemCase0List = Array<ChartDataValuesItemCase0Item>;
 export type ChartDataValuesItemCase1Map = { [key: string]: unknown | undefined };
 export type ChartDataValuesItem = ChartDataValuesItemCase0List | ChartDataValuesItemCase1Map;
-/** Chart data points. Structure varies by chart type - can be arrays of numbers or objects with timestamps and values. Returned as an empty array when aggregate operations are requested. Cohort charts (`cohort_explorer`, `prediction_explorer`, `subscription_retention`, ...) return objects shaped `{cohort, period, value}`, optionally with `confidence`, `scale` and `incomplete`. `period` is the index into the `periods` array, not a month number: `periods[0]` is the cohort size (a customer or subscription count, unit `#`) and the measure starts at `period: 1`, which `periods[1].display_name` labels (typically `Month 0`). Read `periods[period]` for the label, unit and scale of each point instead of assuming `period` is the month number. */
+/** Chart data points. Structure varies by chart type - can be arrays of numbers or objects with timestamps and values. Returned as an empty array when aggregate operations are requested. Cohort charts (`cohort_explorer`, `prediction_explorer`, `subscription_retention`, ...) return objects shaped `{cohort, period, value}`, optionally with `confidence`, `scale` and `incomplete`. `period` is the index into the `periods` array, not a month number: `periods[0]` is the cohort size (a customer or subscription count, unit `#`) and the measure starts at `period: 1`, which `periods[1].display_name` labels (typically `Month 0`). Read `periods[period]` for the label, unit and scale of each point instead of assuming `period` is the month number. Non-realtime (`realtime=false`) cohort charts instead return one array per cohort: the cohort label followed by its values, e.g. `["Total", 3900, 1500]`. Non-realtime segmented charts with more than one measure return one array per date: the date followed by one array per entry in `segments`, holding that segment's value for each measure, e.g. `[1642075008, [100, 20], [10, 50]]`. */
 export type ChartDataValuesList = Array<ChartDataValuesItem>;
 /** Summary statistics for the chart data */
 export type ChartDataSummaryMap = { [key: string]: unknown | undefined };
-/** Whether the values of this series are absolute amounts or percentages of a baseline. */
-export type ChartSeriesScale = "absolute" | "relative";
+/** Whether an increase in this series is good (`positive`), bad (`negative`) or neither (`neutral`) for the project, e.g. new versus churned subscriptions in a movement chart. */
+export type ChartSeriesEffect = "positive" | "negative" | "neutral";
 /** Per-measure metadata, when a segmented series carries more than one measure. */
 export type ChartSeriesNestedMeasuresList = Array<ChartSeries>;
 /** Metadata describing one series (a segment, measure, or cohort period) of a chart, used to label and format the matching data points in `values`. */
@@ -3588,8 +7734,12 @@ export interface ChartSeries {
   unit?: string | undefined;
   /** Number of decimal places the values of this series should be rendered with. */
   decimal_precision?: number | undefined;
-  /** Whether the values of this series are absolute amounts or percentages of a baseline. */
-  scale?: ChartSeriesScale | undefined;
+  /** The scale this series belongs to. Charts that offer a scale selector group their series by it, e.g. `absolute` / `relative` amounts or an LTV window such as `30 days`. Values are chart-specific labels. */
+  scale?: string | undefined;
+  /** The window this series counts, on charts whose measures are limited to one, e.g. `7 days` after installation or `Unbounded`. Values are chart-specific labels. */
+  timeframe?: string | undefined;
+  /** Whether an increase in this series is good (`positive`), bad (`negative`) or neither (`neutral`) for the project, e.g. new versus churned subscriptions in a movement chart. */
+  effect?: ChartSeriesEffect | undefined;
   /** Whether the series is meaningful to plot. */
   chartable?: boolean | undefined;
   /** Whether the series is meaningful to show as a table column. */
@@ -3609,28 +7759,12 @@ export type ChartDataPeriodsList = Array<ChartSeries>;
 export type ChartDataMeasuresItemMap = { [key: string]: unknown | undefined };
 /** Measure definitions for the chart (v3 charts) */
 export type ChartDataMeasuresList = Array<ChartDataMeasuresItemMap>;
-/** Currently selected values for user-configurable selectors (keyed by selector name) */
 export type ChartDataUserSelectorsMap = { [key: string]: string | undefined };
 export type ChartDataUnsupportedParamsFiltersList = Array<string>;
 /** Deprecated and always `null`. Unsupported parameters are rejected with a 400 error instead of being reported in the response. */
 export interface ChartDataUnsupportedParams {
   filters?: ChartDataUnsupportedParamsFiltersList | undefined;
   segment?: string | null | undefined;
-}
-/** String representing the object's type. Objects of the same type share the same value. */
-export type ChartAnnotationObject = "chart_annotation";
-/** A chart annotation marking a significant event on charts. */
-export interface ChartAnnotation {
-  /** String representing the object's type. Objects of the same type share the same value. */
-  object: ChartAnnotationObject;
-  /** The ID of the chart annotation. */
-  id: string;
-  /** Human-readable description of the event this annotation represents. */
-  description: string;
-  /** The start date of the annotated period (ISO 8601 date format). */
-  start_date: string;
-  /** The end date of the annotated period (ISO 8601 date format), or null if the annotation is a single-day event. */
-  end_date: string | null;
 }
 /** Chart annotations for the project, filtered to the chart's date window. Only present when include_annotations=true is passed in the request. */
 export type ChartDataAnnotationsList = Array<ChartAnnotation>;
@@ -3650,9 +7784,9 @@ export interface ChartData {
   documentation_link?: string | null | undefined;
   /** Timestamp when the chart data was last computed (ms since epoch) */
   last_computed_at?: number | null | undefined;
-  /** Start date of the data range (ms since epoch) */
+  /** Start date of the data range (seconds since epoch, like each data point's `cohort`) */
   start_date?: number | null | undefined;
-  /** End date of the data range (ms since epoch) */
+  /** End date of the data range (seconds since epoch, like each data point's `cohort`) */
   end_date?: number | null | undefined;
   /** Currency used for monetary values */
   yaxis_currency?: string | undefined;
@@ -3662,7 +7796,7 @@ export interface ChartData {
   segmenting_allowed?: boolean | undefined;
   /** Time resolution of the data points */
   resolution: ChartDataResolution;
-  /** Chart data points. Structure varies by chart type - can be arrays of numbers or objects with timestamps and values. Returned as an empty array when aggregate operations are requested. Cohort charts (`cohort_explorer`, `prediction_explorer`, `subscription_retention`, ...) return objects shaped `{cohort, period, value}`, optionally with `confidence`, `scale` and `incomplete`. `period` is the index into the `periods` array, not a month number: `periods[0]` is the cohort size (a customer or subscription count, unit `#`) and the measure starts at `period: 1`, which `periods[1].display_name` labels (typically `Month 0`). Read `periods[period]` for the label, unit and scale of each point instead of assuming `period` is the month number. */
+  /** Chart data points. Structure varies by chart type - can be arrays of numbers or objects with timestamps and values. Returned as an empty array when aggregate operations are requested. Cohort charts (`cohort_explorer`, `prediction_explorer`, `subscription_retention`, ...) return objects shaped `{cohort, period, value}`, optionally with `confidence`, `scale` and `incomplete`. `period` is the index into the `periods` array, not a month number: `periods[0]` is the cohort size (a customer or subscription count, unit `#`) and the measure starts at `period: 1`, which `periods[1].display_name` labels (typically `Month 0`). Read `periods[period]` for the label, unit and scale of each point instead of assuming `period` is the month number. Non-realtime (`realtime=false`) cohort charts instead return one array per cohort: the cohort label followed by its values, e.g. `["Total", 3900, 1500]`. Non-realtime segmented charts with more than one measure return one array per date: the date followed by one array per entry in `segments`, holding that segment's value for each measure, e.g. `[1642075008, [100, 20], [10, 50]]`. */
   values: ChartDataValuesList;
   /** Summary statistics for the chart data */
   summary?: ChartDataSummaryMap | null | undefined;
@@ -3720,15 +7854,19 @@ export type GetChartOptionsRequestChartName =
   | "ad_rpm"
   | "ad_fill_rate"
   | "ad_ctr"
+  | "ad_reward_grants"
+  | "ad_reward_acceptance_rate"
+  | "ad_reward_completion_rate"
   | "paywall_encounter"
   | "paywall_conversion"
   | "paywall_ltv"
   | "paywall_abandonment"
-  | "app_store_save_outcomes";
+  | "app_store_save_outcomes"
+  | "app_store_save_rate_conversion";
 export interface GetChartOptionsRequest {
   /** ID of the project */
   project_id: string;
-  /** Name of the chart to retrieve: - actives: Active (paying) subscriptions - actives_movement: Period-over-period delta of active (paying) subscriptions - actives_new: New paying subscriptions, including trial conversions, resubscriptions, and product changes - arr: Annual recurring revenue - churn: Churn rate: active and expired subscriptions per period - cohort_explorer: allows measuring the performance of various cohort definitions over time for revenue, retained subscriptions, subscriptions that are still set to renew (not cancelled), and cohort LTV - conversion_to_paying: Conversion of new customers to paying - customers_new: Newly seen customers - initial_conversion: Initial conversion of new customers to paying within fixed windows (0, 3, 7, 14, 30 days, and unbounded) - ltv_per_customer: Realized LTV per customer, also known as ARPU, cohorted by first seen date - ltv_per_paying_customer: Realized LTV per paying customer, also known as ARPPU, cohorted by first seen date - mrr: Monthly recurring revenue - mrr_movement: Period-over-period delta of monthly recurring revenue - prediction_explorer: similar to cohort_explorer but including future predictions - refund_rate: transactions per period, refunds, refund rate - refund_request: App Store and Google Play refund and chargeback events per period, broken down by resolution status (granted, declined, reversed, pending) - refunds: Refunded revenue and number of refunded transactions per period, by refund date (realtime only) - revenue: revenue (gross, net of taxes, or proceeds net of taxes and commissions) and number of transactions (subscriptions and non-subscriptions) per period - subscription_retention: Per-period retention of paying subscriptions by duration - subscription_status: Break down paying subscriptions, trials, MRR, ARR, or revenue by whether the subscription is set to renew, cancelled, or in billing recovery - trials: Active trials - trials_movement: Movement of active trials - trials_new: New trials - customers_active: Customers seen during the period (also known as DAU/MAU/WAU/etc.) (realtime only) - trial_conversion: Trial conversion funnel from new customers to trials started to paying subscriptions, cohorted by first seen date - trial_conversion_rate: Number of trials started in a period and ratio of them converting to paying (realtime only) - trial_cancellation: Portion of trials started in a period that were cancelled and expired without converting to paid (realtime only) - non-subscription_purchases: Number of non-subscription purchases per period - ad_revenue: Estimated ad revenue per period (realtime only) - ad_impressions: Number of ad impressions per period (realtime only) - ad_clicks: Number of ad clicks per period (realtime only) - ad_monetized_customers: Customers who saw at least one monetized ad during the period, also known as daily ad-monetized users (realtime only) - ad_arpdau: Average ad revenue per daily ad-monetized customer (realtime only) - ad_rpm: Effective cost per mille (eCPM): ad revenue per thousand impressions (realtime only) - ad_fill_rate: Ratio of ad requests that were filled with an ad (realtime only) - ad_ctr: Ad click-through rate: clicks over impressions (realtime only) - paywall_encounter: Share of new customers who encounter a paywall within 0, 1, 3, 7, or 14 days, cohorted by first seen date (realtime only) - paywall_conversion: Conversion of paywall impressions into initial, paid, and trial conversions, cohorted by first impression date (realtime only) - paywall_ltv: Realized LTV attributed to paywall impressions that led to an initial conversion, cohorted by first impression date (realtime only) - paywall_abandonment: Share of paywall impressions with no initial conversion, split into bounces and purchase cancellations (realtime only) - app_store_save_outcomes: Saved Apple retention messages per period, broken down by outcome (promotional offer redeemed, alternate plan redeemed, no purchase) (realtime only) Charts marked as realtime only are served exclusively by Charts v3 and require `realtime=true` (the default). */
+  /** Name of the chart to retrieve: - actives: Active (paying) subscriptions - actives_movement: Period-over-period delta of active (paying) subscriptions - actives_new: New paying subscriptions, including trial conversions, resubscriptions, and product changes - arr: Annual recurring revenue - churn: Churn rate: active and expired subscriptions per period - cohort_explorer: allows measuring the performance of various cohort definitions over time for revenue, retained subscriptions, subscriptions that are still set to renew (not cancelled), and cohort LTV - conversion_to_paying: Conversion of new customers to paying - customers_new: Newly seen customers - initial_conversion: Initial conversion of new customers to paying within fixed windows (0, 3, 7, 14, 30 days, and unbounded) - ltv_per_customer: Realized LTV per customer, also known as ARPU, cohorted by first seen date - ltv_per_paying_customer: Realized LTV per paying customer, also known as ARPPU, cohorted by first seen date - mrr: Monthly recurring revenue - mrr_movement: Period-over-period delta of monthly recurring revenue - prediction_explorer: similar to cohort_explorer but including future predictions - refund_rate: transactions per period, refunds, refund rate - refund_request: App Store and Google Play refund and chargeback events per period, broken down by resolution status (granted, declined, reversed, pending) - refunds: Refunded revenue and number of refunded transactions per period, by refund date (realtime only) - revenue: revenue (gross, net of taxes, or proceeds net of taxes and commissions) and number of transactions (subscriptions and non-subscriptions) per period - subscription_retention: Per-period retention of paying subscriptions by duration - subscription_status: Break down paying subscriptions, trials, MRR, ARR, or revenue by whether the subscription is set to renew, cancelled, or in billing recovery - trials: Active trials - trials_movement: Movement of active trials - trials_new: New trials - customers_active: Customers seen during the period (also known as DAU/MAU/WAU/etc.) (realtime only) - trial_conversion: Trial conversion funnel from new customers to trials started to paying subscriptions, cohorted by first seen date - trial_conversion_rate: Number of trials started in a period and ratio of them converting to paying (realtime only) - trial_cancellation: Portion of trials started in a period that were cancelled and expired without converting to paid (realtime only) - non-subscription_purchases: Number of non-subscription purchases per period - ad_revenue: Estimated ad revenue per period (realtime only) - ad_impressions: Number of ad impressions per period (realtime only) - ad_clicks: Number of ad clicks per period (realtime only) - ad_monetized_customers: Customers who saw at least one monetized ad during the period, also known as daily ad-monetized users (realtime only) - ad_arpdau: Average ad revenue per daily ad-monetized customer (realtime only) - ad_rpm: Effective cost per mille (eCPM): ad revenue per thousand impressions (realtime only) - ad_fill_rate: Ratio of ad requests that were filled with an ad (realtime only) - ad_ctr: Ad click-through rate: clicks over impressions (realtime only) - ad_reward_grants: Number of rewards granted after verified rewarded ad views; each reward item counts as one grant (realtime only) - ad_reward_acceptance_rate: Reward prompts shown and accepted per period, and the share of them that were accepted (realtime only) - ad_reward_completion_rate: Rewarded ad impressions and verified completed views per period, and the share of impressions watched to completion (realtime only) - paywall_encounter: Share of new customers who encounter a paywall within 0, 1, 3, 7, or 14 days, cohorted by first seen date (realtime only) - paywall_conversion: Conversion of paywall impressions into initial, paid, and trial conversions, cohorted by first impression date (realtime only) - paywall_ltv: Realized LTV attributed to paywall impressions that led to an initial conversion, cohorted by first impression date (realtime only) - paywall_abandonment: Share of paywall impressions with no initial conversion, split into bounces and purchase cancellations (realtime only) - app_store_save_outcomes: Saved Apple retention messages per period, broken down by outcome (promotional offer redeemed, alternate plan redeemed, no purchase) (realtime only) - app_store_save_rate_conversion: Apple retention messages sent per period and the share of them that were saved (save rate) (realtime only) Charts marked as realtime only are served exclusively by Charts v3 and require `realtime=true` (the default). */
   chart_name: GetChartOptionsRequestChartName | (string & {});
   /** Whether to request real-time (v3) charts. Defaults to true. Set to false to request the v2 charts. */
   realtime?: boolean | undefined;
@@ -3799,7 +7937,6 @@ export interface ChartOptionsUserSelectorsValue {
   display_name?: string | undefined;
   options?: ChartOptionsUserSelectorsValueOptionsList | undefined;
 }
-/** User-configurable selectors for the chart (keyed by selector name) */
 export type ChartOptionsUserSelectorsMap = {
   [key: string]: ChartOptionsUserSelectorsValue | undefined;
 };
@@ -3853,15 +7990,19 @@ export type GetChartSubscriberListExportRequestChartName =
   | "ad_rpm"
   | "ad_fill_rate"
   | "ad_ctr"
+  | "ad_reward_grants"
+  | "ad_reward_acceptance_rate"
+  | "ad_reward_completion_rate"
   | "paywall_encounter"
   | "paywall_conversion"
   | "paywall_ltv"
   | "paywall_abandonment"
-  | "app_store_save_outcomes";
+  | "app_store_save_outcomes"
+  | "app_store_save_rate_conversion";
 export interface GetChartSubscriberListExportRequest {
   /** ID of the project */
   project_id: string;
-  /** Name of the chart to retrieve: - actives: Active (paying) subscriptions - actives_movement: Period-over-period delta of active (paying) subscriptions - actives_new: New paying subscriptions, including trial conversions, resubscriptions, and product changes - arr: Annual recurring revenue - churn: Churn rate: active and expired subscriptions per period - cohort_explorer: allows measuring the performance of various cohort definitions over time for revenue, retained subscriptions, subscriptions that are still set to renew (not cancelled), and cohort LTV - conversion_to_paying: Conversion of new customers to paying - customers_new: Newly seen customers - initial_conversion: Initial conversion of new customers to paying within fixed windows (0, 3, 7, 14, 30 days, and unbounded) - ltv_per_customer: Realized LTV per customer, also known as ARPU, cohorted by first seen date - ltv_per_paying_customer: Realized LTV per paying customer, also known as ARPPU, cohorted by first seen date - mrr: Monthly recurring revenue - mrr_movement: Period-over-period delta of monthly recurring revenue - prediction_explorer: similar to cohort_explorer but including future predictions - refund_rate: transactions per period, refunds, refund rate - refund_request: App Store and Google Play refund and chargeback events per period, broken down by resolution status (granted, declined, reversed, pending) - refunds: Refunded revenue and number of refunded transactions per period, by refund date (realtime only) - revenue: revenue (gross, net of taxes, or proceeds net of taxes and commissions) and number of transactions (subscriptions and non-subscriptions) per period - subscription_retention: Per-period retention of paying subscriptions by duration - subscription_status: Break down paying subscriptions, trials, MRR, ARR, or revenue by whether the subscription is set to renew, cancelled, or in billing recovery - trials: Active trials - trials_movement: Movement of active trials - trials_new: New trials - customers_active: Customers seen during the period (also known as DAU/MAU/WAU/etc.) (realtime only) - trial_conversion: Trial conversion funnel from new customers to trials started to paying subscriptions, cohorted by first seen date - trial_conversion_rate: Number of trials started in a period and ratio of them converting to paying (realtime only) - trial_cancellation: Portion of trials started in a period that were cancelled and expired without converting to paid (realtime only) - non-subscription_purchases: Number of non-subscription purchases per period - ad_revenue: Estimated ad revenue per period (realtime only) - ad_impressions: Number of ad impressions per period (realtime only) - ad_clicks: Number of ad clicks per period (realtime only) - ad_monetized_customers: Customers who saw at least one monetized ad during the period, also known as daily ad-monetized users (realtime only) - ad_arpdau: Average ad revenue per daily ad-monetized customer (realtime only) - ad_rpm: Effective cost per mille (eCPM): ad revenue per thousand impressions (realtime only) - ad_fill_rate: Ratio of ad requests that were filled with an ad (realtime only) - ad_ctr: Ad click-through rate: clicks over impressions (realtime only) - paywall_encounter: Share of new customers who encounter a paywall within 0, 1, 3, 7, or 14 days, cohorted by first seen date (realtime only) - paywall_conversion: Conversion of paywall impressions into initial, paid, and trial conversions, cohorted by first impression date (realtime only) - paywall_ltv: Realized LTV attributed to paywall impressions that led to an initial conversion, cohorted by first impression date (realtime only) - paywall_abandonment: Share of paywall impressions with no initial conversion, split into bounces and purchase cancellations (realtime only) - app_store_save_outcomes: Saved Apple retention messages per period, broken down by outcome (promotional offer redeemed, alternate plan redeemed, no purchase) (realtime only) Charts marked as realtime only are served exclusively by Charts v3 and require `realtime=true` (the default). */
+  /** Name of the chart to retrieve: - actives: Active (paying) subscriptions - actives_movement: Period-over-period delta of active (paying) subscriptions - actives_new: New paying subscriptions, including trial conversions, resubscriptions, and product changes - arr: Annual recurring revenue - churn: Churn rate: active and expired subscriptions per period - cohort_explorer: allows measuring the performance of various cohort definitions over time for revenue, retained subscriptions, subscriptions that are still set to renew (not cancelled), and cohort LTV - conversion_to_paying: Conversion of new customers to paying - customers_new: Newly seen customers - initial_conversion: Initial conversion of new customers to paying within fixed windows (0, 3, 7, 14, 30 days, and unbounded) - ltv_per_customer: Realized LTV per customer, also known as ARPU, cohorted by first seen date - ltv_per_paying_customer: Realized LTV per paying customer, also known as ARPPU, cohorted by first seen date - mrr: Monthly recurring revenue - mrr_movement: Period-over-period delta of monthly recurring revenue - prediction_explorer: similar to cohort_explorer but including future predictions - refund_rate: transactions per period, refunds, refund rate - refund_request: App Store and Google Play refund and chargeback events per period, broken down by resolution status (granted, declined, reversed, pending) - refunds: Refunded revenue and number of refunded transactions per period, by refund date (realtime only) - revenue: revenue (gross, net of taxes, or proceeds net of taxes and commissions) and number of transactions (subscriptions and non-subscriptions) per period - subscription_retention: Per-period retention of paying subscriptions by duration - subscription_status: Break down paying subscriptions, trials, MRR, ARR, or revenue by whether the subscription is set to renew, cancelled, or in billing recovery - trials: Active trials - trials_movement: Movement of active trials - trials_new: New trials - customers_active: Customers seen during the period (also known as DAU/MAU/WAU/etc.) (realtime only) - trial_conversion: Trial conversion funnel from new customers to trials started to paying subscriptions, cohorted by first seen date - trial_conversion_rate: Number of trials started in a period and ratio of them converting to paying (realtime only) - trial_cancellation: Portion of trials started in a period that were cancelled and expired without converting to paid (realtime only) - non-subscription_purchases: Number of non-subscription purchases per period - ad_revenue: Estimated ad revenue per period (realtime only) - ad_impressions: Number of ad impressions per period (realtime only) - ad_clicks: Number of ad clicks per period (realtime only) - ad_monetized_customers: Customers who saw at least one monetized ad during the period, also known as daily ad-monetized users (realtime only) - ad_arpdau: Average ad revenue per daily ad-monetized customer (realtime only) - ad_rpm: Effective cost per mille (eCPM): ad revenue per thousand impressions (realtime only) - ad_fill_rate: Ratio of ad requests that were filled with an ad (realtime only) - ad_ctr: Ad click-through rate: clicks over impressions (realtime only) - ad_reward_grants: Number of rewards granted after verified rewarded ad views; each reward item counts as one grant (realtime only) - ad_reward_acceptance_rate: Reward prompts shown and accepted per period, and the share of them that were accepted (realtime only) - ad_reward_completion_rate: Rewarded ad impressions and verified completed views per period, and the share of impressions watched to completion (realtime only) - paywall_encounter: Share of new customers who encounter a paywall within 0, 1, 3, 7, or 14 days, cohorted by first seen date (realtime only) - paywall_conversion: Conversion of paywall impressions into initial, paid, and trial conversions, cohorted by first impression date (realtime only) - paywall_ltv: Realized LTV attributed to paywall impressions that led to an initial conversion, cohorted by first impression date (realtime only) - paywall_abandonment: Share of paywall impressions with no initial conversion, split into bounces and purchase cancellations (realtime only) - app_store_save_outcomes: Saved Apple retention messages per period, broken down by outcome (promotional offer redeemed, alternate plan redeemed, no purchase) (realtime only) - app_store_save_rate_conversion: Apple retention messages sent per period and the share of them that were saved (save rate) (realtime only) Charts marked as realtime only are served exclusively by Charts v3 and require `realtime=true` (the default). */
   chart_name: GetChartSubscriberListExportRequestChartName | (string & {});
   /** ID of the subscriber list export job */
   export_id: string;
@@ -3942,6 +8083,91 @@ export interface GetEntitlementRequest {
   /** Specifies which fields in the response should be expanded. Accepted values are: `product` (requires `project_configuration:products:read` permission). */
   expand?: GetEntitlementRequestExpandList | undefined;
 }
+export interface GetIamAttributePermissionsRequest {
+  /** ID of the project */
+  project_id: string;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type IAMAttributePermissionsObject = "iam_attribute_permissions";
+/** The read permission set for all reserved attributes (prefixed with `$`), or null when it was never set. */
+export type IAMReservedAttributeDefaultsReadPermission = "authenticated" | "private";
+/** The read permission in effect for reserved attributes. It is `authenticated` when none was set. */
+export type IAMReservedAttributeDefaultsEffectiveReadPermission = "authenticated" | "private";
+export interface IAMReservedAttributeDefaults {
+  /** The read permission set for all reserved attributes (prefixed with `$`), or null when it was never set. */
+  read_permission: IAMReservedAttributeDefaultsReadPermission | null;
+  /** The read permission in effect for reserved attributes. It is `authenticated` when none was set. */
+  effective_read_permission: IAMReservedAttributeDefaultsEffectiveReadPermission;
+  [key: string]: unknown;
+}
+/** The default read permission of custom attributes, or null when it was never set. */
+export type IAMCustomAttributeDefaultsReadPermission = "authenticated" | "private";
+/** The default read permission in effect. It is `authenticated` when none was set. */
+export type IAMCustomAttributeDefaultsEffectiveReadPermission = "authenticated" | "private";
+/** The default write permission of custom attributes, or null when it was never set. */
+export type IAMCustomAttributeDefaultsWritePermission =
+  | "authenticated"
+  | "authenticated_protected"
+  | "private"
+  | "private_protected";
+/** The default write permission in effect. It is `authenticated` when none was set. */
+export type IAMCustomAttributeDefaultsEffectiveWritePermission =
+  | "authenticated"
+  | "authenticated_protected"
+  | "private"
+  | "private_protected";
+export interface IAMCustomAttributeDefaults {
+  /** The default read permission of custom attributes, or null when it was never set. */
+  read_permission: IAMCustomAttributeDefaultsReadPermission | null;
+  /** The default read permission in effect. It is `authenticated` when none was set. */
+  effective_read_permission: IAMCustomAttributeDefaultsEffectiveReadPermission;
+  /** The default write permission of custom attributes, or null when it was never set. */
+  write_permission: IAMCustomAttributeDefaultsWritePermission | null;
+  /** The default write permission in effect. It is `authenticated` when none was set. */
+  effective_write_permission: IAMCustomAttributeDefaultsEffectiveWritePermission;
+  [key: string]: unknown;
+}
+/** The read permission of this attribute, or null when it inherits the custom attribute default. */
+export type IAMCustomAttributeOverrideReadPermission = "authenticated" | "private";
+/** The read permission in effect for this attribute. */
+export type IAMCustomAttributeOverrideEffectiveReadPermission = "authenticated" | "private";
+/** The write permission of this attribute, or null when it inherits the custom attribute default. */
+export type IAMCustomAttributeOverrideWritePermission =
+  | "authenticated"
+  | "authenticated_protected"
+  | "private"
+  | "private_protected";
+/** The write permission in effect for this attribute. */
+export type IAMCustomAttributeOverrideEffectiveWritePermission =
+  | "authenticated"
+  | "authenticated_protected"
+  | "private"
+  | "private_protected";
+export interface IAMCustomAttributeOverride {
+  /** The name of the custom attribute. */
+  key: string;
+  /** The read permission of this attribute, or null when it inherits the custom attribute default. */
+  read_permission: IAMCustomAttributeOverrideReadPermission | null;
+  /** The read permission in effect for this attribute. */
+  effective_read_permission: IAMCustomAttributeOverrideEffectiveReadPermission;
+  /** The write permission of this attribute, or null when it inherits the custom attribute default. */
+  write_permission: IAMCustomAttributeOverrideWritePermission | null;
+  /** The write permission in effect for this attribute. */
+  effective_write_permission: IAMCustomAttributeOverrideEffectiveWritePermission;
+  [key: string]: unknown;
+}
+/** The custom attributes with their own permissions, sorted by key. */
+export type IAMAttributePermissionsCustomOverridesList = Array<IAMCustomAttributeOverride>;
+/** Who can read and write customer attributes. `authenticated`: your app, for customers signed in with RevenueCat authentication, and your backend. `private`: your backend only, with a secret API key. The `_protected` write permissions only allow setting an attribute while it is unset; clearing it is still allowed. Custom attributes without an override use the custom attribute defaults. */
+export interface IAMAttributePermissions {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: IAMAttributePermissionsObject;
+  reserved_defaults: IAMReservedAttributeDefaults;
+  custom_defaults: IAMCustomAttributeDefaults;
+  /** The custom attributes with their own permissions, sorted by key. */
+  custom_overrides: IAMAttributePermissionsCustomOverridesList;
+  [key: string]: unknown;
+}
 export interface GetIamAuthenticationMethodRequest {
   /** ID of the project */
   project_id: string;
@@ -3973,6 +8199,182 @@ export interface IAMSettings {
   /** Whether SDKs may spend virtual currency with a user access token. It is `false` unless you enable it. */
   sdk_virtual_currency_spend_enabled: boolean;
   [key: string]: unknown;
+}
+export interface GetIntegrationRequest {
+  /** ID of the project */
+  project_id: string;
+  /** The ID of the integration */
+  integration_id: string;
+}
+export type GetIntegrationResponse = Integration;
+export interface GetIntegrationEventDeliveriesRequest {
+  /** ID of the project */
+  project_id: string;
+  /** The ID of the integration */
+  integration_id: string;
+  /** The ID of the event */
+  event_id: string;
+}
+/** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+export type ListIntegrationEventDeliveriesObject = "list";
+/** String representing the object's type. Objects of the same type share the same value. */
+export type IntegrationEventDeliveryObject = "integration.event_delivery";
+/** Where the delivery stands, which is how its newest attempt ended. `succeeded`: the vendor took the event. `retrying`: the last attempt failed and another one is scheduled. `failed`: the last attempt failed and no other will be made. `skipped`: the event was not sent, because the integration or the event did not meet what the vendor needs. */
+export type IntegrationEventDeliveryStatus = "succeeded" | "retrying" | "failed" | "skipped";
+/** Why the event was not sent, when the newest attempt of the delivery was skipped. Null for any other status. */
+export type IntegrationEventDeliverySkipReasonsList = Array<string>;
+/** String representing the object's type. Objects of the same type share the same value. */
+export type IntegrationEventDeliveryAttemptObject = "integration.event_delivery_attempt";
+/** How this attempt ended. `succeeded`: the vendor took the event. `retrying`: it failed and another attempt was scheduled. `failed`: it failed and no other attempt was made. `skipped`: the event was not sent. */
+export type IntegrationEventDeliveryAttemptStatus = "succeeded" | "retrying" | "failed" | "skipped";
+export type IntegrationEventDeliveryAttemptRequestBodyCase0Map = {
+  [key: string]: unknown | undefined;
+};
+export type IntegrationEventDeliveryAttemptRequestBodyCase1List = Array<unknown>;
+export type IntegrationEventDeliveryAttemptRequestBody =
+  | IntegrationEventDeliveryAttemptRequestBodyCase0Map
+  | IntegrationEventDeliveryAttemptRequestBodyCase1List
+  | string;
+export type IntegrationEventDeliveryAttemptResponseHeadersMap = {
+  [key: string]: string | undefined;
+};
+/** Why the event was not sent. Null for an attempt that was sent. */
+export type IntegrationEventDeliveryAttemptSkipReasonsList = Array<string>;
+/** One attempt at a delivery: what the vendor was sent and what it answered, or why nothing was sent. Credentials are masked in the bodies and the headers. What they say about the customer is not. */
+export interface IntegrationEventDeliveryAttempt {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: IntegrationEventDeliveryAttemptObject;
+  /** Which try of the delivery this was, counting from 1. It is 0 when the event was skipped, because nothing was sent. */
+  attempt_number: number;
+  /** How this attempt ended. `succeeded`: the vendor took the event. `retrying`: it failed and another attempt was scheduled. `failed`: it failed and no other attempt was made. `skipped`: the event was not sent. */
+  status: IntegrationEventDeliveryAttemptStatus;
+  /** The time of the attempt, in milliseconds since epoch. */
+  attempted_at: number;
+  /** How long the vendor took to answer, in milliseconds. Null when the event was skipped. */
+  latency_ms: number | null;
+  /** The HTTP status the vendor answered with. Null when it gave no answer or the event was skipped. */
+  response_code: number | null;
+  /** What the vendor was sent, as JSON, or as text when it was not stored as JSON. Null when the event was skipped. */
+  request_body: IntegrationEventDeliveryAttemptRequestBody | null;
+  /** The headers of the answer of the vendor. Null when it gave no answer or the event was skipped. */
+  response_headers: IntegrationEventDeliveryAttemptResponseHeadersMap | null;
+  /** The body of the answer of the vendor, as text, whatever its format. A JSON body is written again after its credentials are masked, so its spacing and escaping can differ from what the vendor sent. A body longer than 64 KiB can be cut to its start. Null when the vendor gave no answer or the event was skipped. */
+  response_body: string | null;
+  /** Why the event was not sent. Null for an attempt that was sent. */
+  skip_reasons: IntegrationEventDeliveryAttemptSkipReasonsList | null;
+}
+/** The attempts of the delivery, oldest first. Only present when the deliveries of one event are read, not in the list of an integration. */
+export type IntegrationEventDeliveryAttemptsList = Array<IntegrationEventDeliveryAttempt>;
+/** One event sent to one integration through one of its templates. A vendor that is sent an event in more than one way has one delivery of it for each. */
+export interface IntegrationEventDelivery {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: IntegrationEventDeliveryObject;
+  /** The ID of the event. */
+  event_id: string;
+  /** The ID of the integration the event was sent to. */
+  integration_id: string;
+  /** The way the vendor was sent the event. Most vendors have one; a vendor with several, such as Mixpanel, has a delivery for each. */
+  template: string;
+  /** Where the delivery stands, which is how its newest attempt ended. `succeeded`: the vendor took the event. `retrying`: the last attempt failed and another one is scheduled. `failed`: the last attempt failed and no other will be made. `skipped`: the event was not sent, because the integration or the event did not meet what the vendor needs. */
+  status: IntegrationEventDeliveryStatus;
+  /** How many times the event was sent to the vendor. A time it was skipped is not counted, so a delivery that was only skipped has 0. */
+  attempt_count: number;
+  /** The time of the newest attempt, in milliseconds since epoch. */
+  last_attempt_at: number;
+  /** The HTTP status the vendor answered the newest attempt with. Null when that attempt got no answer or the event was skipped. */
+  last_response_code: number | null;
+  /** Why the event was not sent, when the newest attempt of the delivery was skipped. Null for any other status. */
+  skip_reasons: IntegrationEventDeliverySkipReasonsList | null;
+  /** The attempts of the delivery, oldest first. Only present when the deliveries of one event are read, not in the list of an integration. */
+  attempts?: IntegrationEventDeliveryAttemptsList | undefined;
+}
+/** Event deliveries of the integration, newest activity first. A list of the integration has the ones whose newest attempt was made in the days asked for, and a page of it can have fewer items than `limit`, or none, and still have a next page. The deliveries of one event come in one page. */
+export type ListIntegrationEventDeliveriesItemsList = Array<IntegrationEventDelivery>;
+export interface IntegrationEventDeliveryList {
+  /** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+  object: ListIntegrationEventDeliveriesObject;
+  /** Event deliveries of the integration, newest activity first. A list of the integration has the ones whose newest attempt was made in the days asked for, and a page of it can have fewer items than `limit`, or none, and still have a next page. The deliveries of one event come in one page. */
+  items: ListIntegrationEventDeliveriesItemsList;
+  /** The URL where this list can be accessed. */
+  url: string;
+  /** URL to access the next page of event deliveries. If null, there is no next page. Its `starting_after` is a cursor of the list, not the ID of an item. The pages after the first show each delivery as it was when the first page was read, so a delivery attempted again since then keeps its place and its earlier status. Ask for the list again to see it as it is now. */
+  next_page: string | null;
+}
+/** The identifier of an integration vendor. */
+export type GetIntegrationVendorRequestIntegrationVendor =
+  | "airbridge"
+  | "airship"
+  | "appsflyer"
+  | "appstack"
+  | "asapty"
+  | "branch"
+  | "braze"
+  | "clevertap"
+  | "customerio"
+  | "discord"
+  | "firebase"
+  | "iterable"
+  | "kochava"
+  | "meta"
+  | "mixpanel"
+  | "mparticle"
+  | "onesignal"
+  | "posthog"
+  | "segment"
+  | "singular"
+  | "slack"
+  | "solarengine"
+  | "splitmetrics"
+  | "statsig"
+  | "telemetrydeck"
+  | "tenjin";
+export interface GetIntegrationVendorRequest {
+  /** ID of the project */
+  project_id: string;
+  /** The identifier of the integration vendor */
+  integration_vendor: GetIntegrationVendorRequestIntegrationVendor | (string & {});
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type IntegrationVendorObject = "integration_vendor";
+/** The identifier of an integration vendor. */
+export type IntegrationVendorName =
+  | "airbridge"
+  | "airship"
+  | "appsflyer"
+  | "appstack"
+  | "asapty"
+  | "branch"
+  | "braze"
+  | "clevertap"
+  | "customerio"
+  | "discord"
+  | "firebase"
+  | "iterable"
+  | "kochava"
+  | "meta"
+  | "mixpanel"
+  | "mparticle"
+  | "onesignal"
+  | "posthog"
+  | "segment"
+  | "singular"
+  | "slack"
+  | "solarengine"
+  | "splitmetrics"
+  | "statsig"
+  | "telemetrydeck"
+  | "tenjin";
+/** The JSON Schema of the `settings` this project can write for an integration with the vendor. A project can have settings the general description of the vendor does not list, so read this before writing the settings of an integration. Only present when the vendor is read on its own, not in the list of vendors. */
+export type IntegrationVendorSettingsSchemaMap = { [key: string]: unknown | undefined };
+/** A vendor an integration can be created with: a third party RevenueCat can send events to. */
+export interface IntegrationVendor {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: IntegrationVendorObject;
+  vendor: IntegrationVendorName;
+  /** The name of the vendor. */
+  display_name: string;
+  /** The JSON Schema of the `settings` this project can write for an integration with the vendor. A project can have settings the general description of the vendor does not list, so read this before writing the settings of an integration. Only present when the vendor is read on its own, not in the list of vendors. */
+  settings_schema?: IntegrationVendorSettingsSchemaMap | undefined;
 }
 export interface GetInvoiceRequest {
   /** ID of the project */
@@ -4007,7 +8409,19 @@ export type GetOverviewMetricsRequestCurrency =
   | "SEK"
   | "PLN"
   | "NZD"
-  | "CHF";
+  | "CHF"
+  | "DKK"
+  | "HKD"
+  | "IDR"
+  | "INR"
+  | "KES"
+  | "MYR"
+  | "NOK"
+  | "PKR"
+  | "SGD"
+  | "TRY"
+  | "TWD"
+  | "ZAR";
 export interface GetOverviewMetricsRequest {
   /** ID of the project */
   project_id: string;
@@ -4057,7 +8471,19 @@ export type OverviewMetricsCurrency =
   | "SEK"
   | "PLN"
   | "NZD"
-  | "CHF";
+  | "CHF"
+  | "DKK"
+  | "HKD"
+  | "IDR"
+  | "INR"
+  | "KES"
+  | "MYR"
+  | "NOK"
+  | "PKR"
+  | "SGD"
+  | "TRY"
+  | "TWD"
+  | "ZAR";
 export interface OverviewMetrics {
   /** String representing the object's type. Objects of the same type share the same value. */
   object: OverviewMetricsObject;
@@ -4205,6 +8631,414 @@ export interface ProductsFromPackage {
   /** The URL where this list can be accessed. */
   url: string;
 }
+export type GetProjectCustomerCenterRequestLocalesList = Array<string>;
+export interface GetProjectCustomerCenterRequest {
+  /** ID of the project */
+  project_id: string;
+  /** Which locales to return localized strings for. Defaults to the default locale (`localization.default`) only. Listing locales replaces that default, so include the default locale too if you want its strings. Use codes from `localization.supported` exactly as they appear (e.g. `en`, `zh_Hant`); a code that isn't supported returns a 400. It only filters the response; it doesn't change what is saved. */
+  locales?: GetProjectCustomerCenterRequestLocalesList | undefined;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type CustomerCenterObject = "customer_center";
+/** The screen type. Always `MANAGEMENT`. */
+export type CustomerCenterManagementScreenType = "MANAGEMENT";
+/** What the path does. */
+export type CustomerCenterMissingPurchasePathType = "MISSING_PURCHASE";
+/** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+export type CustomerCenterMissingPurchasePathPreliminaryAction =
+  | "FEEDBACK_SURVEY"
+  | "PROMOTIONAL_OFFER";
+export interface CustomerCenterFeedbackSurveyOption {
+  /** Option ID, used in charts. Custom option IDs must be unique and not part of `_title`, and saving replaces them with one built from the screen, path type and text. */
+  id: string;
+  /** Key of the text in `localized_strings`. Custom options use `<id>_title`. */
+  title_key: string;
+  /** Offer key in `promotional_offers`, shown when the option is picked. */
+  promotional_offer_key?: string | null | undefined;
+}
+/** The answers the customer can pick. At least one. */
+export type CustomerCenterFeedbackSurveyOptionsList = Array<CustomerCenterFeedbackSurveyOption>;
+export interface CustomerCenterFeedbackSurvey {
+  /** Key of the title in `localized_strings`. */
+  title_key: string;
+  /** The answers the customer can pick. At least one. */
+  options: CustomerCenterFeedbackSurveyOptionsList;
+}
+/** A `MISSING_PURCHASE` path. Lets the customer restore a purchase that is missing. */
+export interface CustomerCenterMissingPurchasePath {
+  /** Path ID, unique within the configuration. */
+  id: string;
+  /** What the path does. */
+  type: CustomerCenterMissingPurchasePathType;
+  /** Key of the title in `localized_strings`. */
+  title_key: string;
+  /** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+  preliminary_action?:
+    | CustomerCenterMissingPurchasePathPreliminaryAction
+    | (string & {})
+    | null
+    | undefined;
+  /** Offer key in `promotional_offers`. Not with `feedback_survey`. */
+  promotional_offer_key?: string | null | undefined;
+  /** Survey shown before the action. Not with `promotional_offer_key`. */
+  feedback_survey?: CustomerCenterFeedbackSurvey | null | undefined;
+}
+/** What the path does. */
+export type CustomerCenterRefundRequestPathType = "REFUND_REQUEST";
+/** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+export type CustomerCenterRefundRequestPathPreliminaryAction =
+  | "FEEDBACK_SURVEY"
+  | "PROMOTIONAL_OFFER";
+/** How long after purchase a refund can be requested, as an ISO 8601 duration, or `forever`. Defaults to `forever`. */
+export type CustomerCenterRefundRequestPathRefundWindow =
+  | "forever"
+  | "P1W"
+  | "P2W"
+  | "P1M"
+  | "P90D";
+/** A `REFUND_REQUEST` path. Lets the customer request a refund. */
+export interface CustomerCenterRefundRequestPath {
+  /** Path ID, unique within the configuration. */
+  id: string;
+  /** What the path does. */
+  type: CustomerCenterRefundRequestPathType;
+  /** Key of the title in `localized_strings`. */
+  title_key: string;
+  /** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+  preliminary_action?:
+    | CustomerCenterRefundRequestPathPreliminaryAction
+    | (string & {})
+    | null
+    | undefined;
+  /** Offer key in `promotional_offers`. Not with `feedback_survey`. */
+  promotional_offer_key?: string | null | undefined;
+  /** Survey shown before the action. Not with `promotional_offer_key`. */
+  feedback_survey?: CustomerCenterFeedbackSurvey | null | undefined;
+  /** How long after purchase a refund can be requested, as an ISO 8601 duration, or `forever`. Defaults to `forever`. */
+  refund_window?: CustomerCenterRefundRequestPathRefundWindow | (string & {}) | undefined;
+}
+/** What the path does. */
+export type CustomerCenterChangePlansPathType = "CHANGE_PLANS";
+/** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+export type CustomerCenterChangePlansPathPreliminaryAction =
+  | "FEEDBACK_SURVEY"
+  | "PROMOTIONAL_OFFER";
+/** A `CHANGE_PLANS` path. Lets the customer change plans. */
+export interface CustomerCenterChangePlansPath {
+  /** Path ID, unique within the configuration. */
+  id: string;
+  /** What the path does. */
+  type: CustomerCenterChangePlansPathType;
+  /** Key of the title in `localized_strings`. */
+  title_key: string;
+  /** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+  preliminary_action?:
+    | CustomerCenterChangePlansPathPreliminaryAction
+    | (string & {})
+    | null
+    | undefined;
+  /** Offer key in `promotional_offers`. Not with `feedback_survey`. */
+  promotional_offer_key?: string | null | undefined;
+  /** Survey shown before the action. Not with `promotional_offer_key`. */
+  feedback_survey?: CustomerCenterFeedbackSurvey | null | undefined;
+}
+/** What the path does. */
+export type CustomerCenterCancelPathType = "CANCEL";
+/** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+export type CustomerCenterCancelPathPreliminaryAction = "FEEDBACK_SURVEY" | "PROMOTIONAL_OFFER";
+/** A `CANCEL` path. Lets the customer cancel their subscription. */
+export interface CustomerCenterCancelPath {
+  /** Path ID, unique within the configuration. */
+  id: string;
+  /** What the path does. */
+  type: CustomerCenterCancelPathType;
+  /** Key of the title in `localized_strings`. */
+  title_key: string;
+  /** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+  preliminary_action?: CustomerCenterCancelPathPreliminaryAction | (string & {}) | null | undefined;
+  /** Offer key in `promotional_offers`. Not with `feedback_survey`. */
+  promotional_offer_key?: string | null | undefined;
+  /** Survey shown before the action. Not with `promotional_offer_key`. */
+  feedback_survey?: CustomerCenterFeedbackSurvey | null | undefined;
+}
+/** What the path does. */
+export type CustomerCenterCustomUrlPathType = "CUSTOM_URL";
+/** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+export type CustomerCenterCustomUrlPathPreliminaryAction = "FEEDBACK_SURVEY" | "PROMOTIONAL_OFFER";
+/** Where to open the URL. */
+export type CustomerCenterCustomUrlPathOpenMethod = "IN_APP" | "EXTERNAL";
+/** A `CUSTOM_URL` path. Opens a URL. */
+export interface CustomerCenterCustomUrlPath {
+  /** Path ID, unique within the configuration. */
+  id: string;
+  /** What the path does. */
+  type: CustomerCenterCustomUrlPathType;
+  /** Key of the title in `localized_strings`. */
+  title_key: string;
+  /** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+  preliminary_action?:
+    | CustomerCenterCustomUrlPathPreliminaryAction
+    | (string & {})
+    | null
+    | undefined;
+  /** Offer key in `promotional_offers`. Not with `feedback_survey`. */
+  promotional_offer_key?: string | null | undefined;
+  /** Survey shown before the action. Not with `promotional_offer_key`. */
+  feedback_survey?: CustomerCenterFeedbackSurvey | null | undefined;
+  /** Key of the URL in `localization.localized_strings`. Must start with `custom_url_`. */
+  url_key: string;
+  /** Where to open the URL. */
+  open_method: CustomerCenterCustomUrlPathOpenMethod | (string & {});
+}
+/** What the path does. */
+export type CustomerCenterCustomActionPathType = "CUSTOM_ACTION";
+/** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+export type CustomerCenterCustomActionPathPreliminaryAction =
+  | "FEEDBACK_SURVEY"
+  | "PROMOTIONAL_OFFER";
+/** A `CUSTOM_ACTION` path. Hands control to your app with `action_identifier`. */
+export interface CustomerCenterCustomActionPath {
+  /** Path ID, unique within the configuration. */
+  id: string;
+  /** What the path does. */
+  type: CustomerCenterCustomActionPathType;
+  /** Key of the title in `localized_strings`. */
+  title_key: string;
+  /** Shown before the action; set the matching `feedback_survey` or `promotional_offer_key`. */
+  preliminary_action?:
+    | CustomerCenterCustomActionPathPreliminaryAction
+    | (string & {})
+    | null
+    | undefined;
+  /** Offer key in `promotional_offers`. Not with `feedback_survey`. */
+  promotional_offer_key?: string | null | undefined;
+  /** Survey shown before the action. Not with `promotional_offer_key`. */
+  feedback_survey?: CustomerCenterFeedbackSurvey | null | undefined;
+  /** The identifier your app receives when the path is tapped. */
+  action_identifier: string;
+}
+/** An action listed on the `MANAGEMENT` screen. `type` decides which fields apply. */
+export type CustomerCenterManagementPath =
+  | CustomerCenterMissingPurchasePath
+  | CustomerCenterRefundRequestPath
+  | CustomerCenterChangePlansPath
+  | CustomerCenterCancelPath
+  | CustomerCenterCustomUrlPath
+  | CustomerCenterCustomActionPath;
+/** The actions listed on the screen, in order. */
+export type CustomerCenterManagementScreenPathsList = Array<CustomerCenterManagementPath>;
+/** `CURRENT` shows the customer's current offering. `SPECIFIC` shows the offering in `offering_id`. */
+export type CustomerCenterScreenOfferingType = "CURRENT" | "SPECIFIC";
+export interface CustomerCenterScreenOffering {
+  /** `CURRENT` shows the customer's current offering. `SPECIFIC` shows the offering in `offering_id`. */
+  type: CustomerCenterScreenOfferingType | (string & {});
+  /** The offering to show. Required for `SPECIFIC`; not allowed for `CURRENT`. */
+  offering_id?: string | null | undefined;
+  /** Text of the button that opens the offering. */
+  button_text?: string | null | undefined;
+}
+/** The screen for customers with an active subscription. */
+export interface CustomerCenterManagementScreen {
+  /** The screen type. Always `MANAGEMENT`. */
+  type: CustomerCenterManagementScreenType | (string & {});
+  /** Key of the screen title in `localization.localized_strings`. */
+  title_key: string;
+  /** The actions listed on the screen, in order. */
+  paths: CustomerCenterManagementScreenPathsList;
+  /** An offering to show on the screen, if any. */
+  offering?: CustomerCenterScreenOffering | null | undefined;
+}
+/** The screen type. Always `NO_ACTIVE`. */
+export type CustomerCenterNoActiveScreenType = "NO_ACTIVE";
+/** An action listed on the `NO_ACTIVE` screen. Only `MISSING_PURCHASE`, `CUSTOM_URL` and `CUSTOM_ACTION` are allowed. */
+export type CustomerCenterNoActivePath =
+  | CustomerCenterMissingPurchasePath
+  | CustomerCenterCustomUrlPath
+  | CustomerCenterCustomActionPath;
+/** The actions listed on the screen, in order. */
+export type CustomerCenterNoActiveScreenPathsList = Array<CustomerCenterNoActivePath>;
+/** The screen for customers without an active subscription. */
+export interface CustomerCenterNoActiveScreen {
+  /** The screen type. Always `NO_ACTIVE`. */
+  type: CustomerCenterNoActiveScreenType | (string & {});
+  /** Key of the screen title in `localization.localized_strings`. */
+  title_key: string;
+  /** Key of the screen subtitle in `localization.localized_strings`. */
+  subtitle_key: string;
+  /** The actions listed on the screen, in order. */
+  paths: CustomerCenterNoActiveScreenPathsList;
+  /** An offering to show on the screen, if any. */
+  offering?: CustomerCenterScreenOffering | null | undefined;
+}
+/** The two Customer Center screens: `MANAGEMENT` for customers with an active subscription, `NO_ACTIVE` for customers without one. */
+export interface CustomerCenterScreens {
+  MANAGEMENT: CustomerCenterManagementScreen;
+  NO_ACTIVE: CustomerCenterNoActiveScreen;
+}
+/** Colors for the Customer Center UI, as hex (`#RRGGBB` or `#RRGGBBAA`). Null uses the platform default. */
+export interface CustomerCenterTheme {
+  accent_color?: string | null | undefined;
+  background_color?: string | null | undefined;
+  button_background_color?: string | null | undefined;
+  button_text_color?: string | null | undefined;
+  text_color?: string | null | undefined;
+}
+/** Colors for light and dark mode. Unset colors use the platform defaults. */
+export interface CustomerCenterAppearance {
+  light: CustomerCenterTheme;
+  dark: CustomerCenterTheme;
+}
+/** The locales the Customer Center is shown in: the built-in locales plus any you added. */
+export type CustomerCenterLocalizationSupportedList = Array<string>;
+export type CustomerCenterLocalizationLocalizedStringsValueMap = {
+  [key: string]: string | undefined;
+};
+/** Text keyed by string key, then by locale. Keys and text are 1 to 255 characters. Only has the locales asked for with the `locales` query parameter; by default, just the default locale. */
+export type CustomerCenterLocalizationLocalizedStringsMap = {
+  [key: string]: CustomerCenterLocalizationLocalizedStringsValueMap | undefined;
+};
+export interface CustomerCenterLocalization {
+  /** The default locale. Every string needs a value in it; customers whose locale isn't supported see it. */
+  default: string;
+  /** The locales the Customer Center is shown in: the built-in locales plus any you added. */
+  supported: CustomerCenterLocalizationSupportedList;
+  /** Text keyed by string key, then by locale. Keys and text are 1 to 255 characters. Only has the locales asked for with the `locales` query parameter; by default, just the default locale. */
+  localized_strings: CustomerCenterLocalizationLocalizedStringsMap;
+  [key: string]: unknown;
+}
+/** Whether the measured time must be greater or smaller than `amount_in_seconds`. */
+export type CustomerCenterPromotionalOfferEligibilityComparison = "GREATER" | "SMALLER";
+/** The time measured since the customer was first seen, or since their first purchase. */
+export type CustomerCenterPromotionalOfferEligibilityConditionType =
+  | "FIRST_SEEN"
+  | "TIME_SINCE_FIRST_PURCHASE";
+export interface CustomerCenterPromotionalOfferEligibility {
+  /** The duration to compare with, in seconds. */
+  amount_in_seconds: number;
+  /** Whether the measured time must be greater or smaller than `amount_in_seconds`. */
+  comparison: CustomerCenterPromotionalOfferEligibilityComparison | (string & {});
+  /** The time measured since the customer was first seen, or since their first purchase. */
+  condition_type: CustomerCenterPromotionalOfferEligibilityConditionType | (string & {});
+}
+/** Conditions the customer must meet to be offered it. All must be met. Empty means everyone is eligible. */
+export type CustomerCenterPromotionalOfferEligibilityList =
+  Array<CustomerCenterPromotionalOfferEligibility>;
+export interface CustomerCenterPromotionalOfferProductMapping {
+  /** The RevenueCat app ID. */
+  app_id: string;
+  /** The store product identifier. */
+  product_id: string;
+  /** The promotional offer identifier in the store. */
+  store_offer_identifier: string;
+}
+/** Deprecated. Use `cross_product_promotions`. */
+export type CustomerCenterPromotionalOfferProductMappingList =
+  Array<CustomerCenterPromotionalOfferProductMapping>;
+export interface CustomerCenterCrossProductPromotion {
+  /** The RevenueCat app ID. */
+  app_id: string;
+  /** The product the customer has. */
+  origin_product_id: string;
+  /** The product the offer is for. */
+  target_product_id: string;
+  /** The promotional offer identifier in the store. */
+  store_offer_identifier: string;
+}
+/** The store offer to show for each product a customer can have. `app_id` is the RevenueCat app ID; the product IDs are store product identifiers. Use the same origin and target product to discount the current product. */
+export type CustomerCenterPromotionalOfferCrossProductPromotionsList =
+  Array<CustomerCenterCrossProductPromotion>;
+/** A promotional offer shown in the Customer Center. Its store offers are set per app and product in `cross_product_promotions`. */
+export interface CustomerCenterPromotionalOffer {
+  /** Key of the offer title in `localization.localized_strings`. */
+  title_key: string;
+  /** Key of the offer subtitle in `localization.localized_strings`. */
+  subtitle_key: string;
+  /** Conditions the customer must meet to be offered it. All must be met. Empty means everyone is eligible. */
+  eligibility?: CustomerCenterPromotionalOfferEligibilityList | undefined;
+  /** Deprecated. Use `cross_product_promotions`. */
+  ios_offer_id?: string | null | undefined;
+  /** Deprecated. Use `cross_product_promotions`. */
+  product_mapping?: CustomerCenterPromotionalOfferProductMappingList | undefined;
+  /** The store offer to show for each product a customer can have. `app_id` is the RevenueCat app ID; the product IDs are store product identifiers. Use the same origin and target product to discount the current product. */
+  cross_product_promotions?: CustomerCenterPromotionalOfferCrossProductPromotionsList | undefined;
+}
+/** Promotional offers keyed by offer key. Paths and feedback survey options refer to them by this key in `promotional_offer_key`. */
+export type CustomerCenterPromotionalOffersMap = {
+  [key: string]: CustomerCenterPromotionalOffer | undefined;
+};
+/** Which customers can create tickets. */
+export type CustomerCenterSupportTicketsCustomerType = "active" | "not_active" | "none" | "all";
+/** Each flag includes that customer detail in support tickets. */
+export interface CustomerCenterSupportCustomerDetails {
+  app_user_id?: boolean | undefined;
+  country?: boolean | undefined;
+  total_spent?: boolean | undefined;
+  user_since?: boolean | undefined;
+  last_seen_app_version?: boolean | undefined;
+  last_opened?: boolean | undefined;
+  active_entitlements?: boolean | undefined;
+  email?: boolean | undefined;
+  ip?: boolean | undefined;
+  att_consent?: boolean | undefined;
+  idfa?: boolean | undefined;
+  idfv?: boolean | undefined;
+  facebook_anon_id?: boolean | undefined;
+  device_version?: boolean | undefined;
+}
+export interface CustomerCenterSupportTickets {
+  /** Whether customers can create support tickets. */
+  allow_creation?: boolean | undefined;
+  /** Which customers can create tickets. */
+  customer_type?: CustomerCenterSupportTicketsCustomerType | (string & {}) | undefined;
+  /** The customer details included in a ticket. */
+  customer_details?: CustomerCenterSupportCustomerDetails | undefined;
+}
+export interface CustomerCenterSupport {
+  /** Support email address. Empty for none. */
+  email: string;
+  /** Whether customers can create support tickets, and what is sent with them. */
+  support_tickets?: CustomerCenterSupportTickets | undefined;
+  /** Ask customers to update the app when a newer version is available. */
+  should_warn_customer_to_update?: boolean | undefined;
+  /** Show a link to the customer's purchase history. */
+  display_purchase_history_link?: boolean | undefined;
+  /** Show the section with the customer's user details. */
+  display_user_details_section?: boolean | undefined;
+  /** Show the customer's virtual currency balances. */
+  display_virtual_currencies?: boolean | undefined;
+}
+export interface CustomerCenterChangePlansProduct {
+  /** The store product identifier. */
+  product_id: string;
+  /** Whether customers can change to this product. */
+  selected: boolean;
+}
+/** The products in the group, and whether customers can change to each. */
+export type CustomerCenterChangePlansGroupProductsList = Array<CustomerCenterChangePlansProduct>;
+export interface CustomerCenterChangePlansGroup {
+  /** The App Store subscription group ID. */
+  group_id: string;
+  /** The subscription group name. */
+  group_name: string;
+  /** The products in the group, and whether customers can change to each. */
+  products: CustomerCenterChangePlansGroupProductsList;
+}
+/** App Store subscription groups, and which of their products customers can change to. */
+export type CustomerCenterChangePlansList = Array<CustomerCenterChangePlansGroup>;
+/** The Customer Center configuration of a project: its screens and actions, appearance, localized strings, promotional offers, support settings and change-plans groups. Strings that were never customized have their default values. */
+export interface CustomerCenter {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: CustomerCenterObject;
+  screens: CustomerCenterScreens;
+  appearance: CustomerCenterAppearance;
+  localization: CustomerCenterLocalization;
+  /** Promotional offers keyed by offer key. Paths and feedback survey options refer to them by this key in `promotional_offer_key`. */
+  promotional_offers: CustomerCenterPromotionalOffersMap;
+  support: CustomerCenterSupport;
+  /** App Store subscription groups, and which of their products customers can change to. */
+  change_plans: CustomerCenterChangePlansList;
+  [key: string]: unknown;
+}
 export type GetPurchaseRequestExpandItem = "redemption";
 export type GetPurchaseRequestExpandList = Array<GetPurchaseRequestExpandItem | (string & {})>;
 export interface GetPurchaseRequest {
@@ -4296,7 +9130,19 @@ export type GetRevenueMetricRequestCurrency =
   | "SEK"
   | "PLN"
   | "NZD"
-  | "CHF";
+  | "CHF"
+  | "DKK"
+  | "HKD"
+  | "IDR"
+  | "INR"
+  | "KES"
+  | "MYR"
+  | "NOK"
+  | "PKR"
+  | "SGD"
+  | "TRY"
+  | "TWD"
+  | "ZAR";
 export type GetRevenueMetricRequestRevenueType = "revenue" | "revenue_net_of_taxes" | "proceeds";
 export interface GetRevenueMetricRequest {
   /** ID of the project */
@@ -4361,6 +9207,42 @@ export interface GrantCustomerEntitlementRequest {
   entitlement_id: string;
   /** Expiry in milliseconds since epoch (must be in the future). If another promotional grant for this entitlement already has an expiry within two hours of this value, the request is ignored as a duplicate. */
   expires_at: number;
+}
+export interface ListAccountBillingInvoicesRequest {
+  /** Pagination cursor. Pass the id of the last item from the previous page to fetch the next page; omit for the first page. */
+  starting_after?: string | undefined;
+  /** Maximum number of items to return per page. Values below 1 or above 100 are clamped to that range rather than rejected. */
+  limit?: number | undefined;
+}
+/** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+export type AccountBillingInvoicesListObject = "list";
+/** String representing the object's type. Objects of the same type share the same value. */
+export type AccountBillingInvoiceObject = "account_billing.invoice";
+export interface AccountBillingInvoice {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: AccountBillingInvoiceObject;
+  /** Stripe invoice ID. */
+  id: string;
+  /** Invoice creation time in milliseconds since epoch. */
+  issued_at: number;
+  /** Amount due in cents. */
+  amount_due_cents: number;
+  /** Invoice subtotal in cents. */
+  subtotal_cents: number;
+  /** Stripe invoice status. */
+  status: string;
+}
+/** Details about each object. */
+export type AccountBillingInvoicesListItemsList = Array<AccountBillingInvoice>;
+export interface AccountBillingInvoicesList {
+  /** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+  object: AccountBillingInvoicesListObject;
+  /** Details about each object. */
+  items: AccountBillingInvoicesListItemsList;
+  /** URL to access the next page of the account billing invoices. If not present / null, there is no next page. */
+  next_page: string | null;
+  /** The URL where this list can be accessed. */
+  url: string;
 }
 export interface ListAppPublicApiKeysRequest {
   /** ID of the project */
@@ -4457,7 +9339,13 @@ export type AuditLogListObject = "list";
 /** String representing the object's type. Objects of the same type share the same value. */
 export type AuditLogObject = "audit_log";
 /** Type of actor that performed the action. */
-export type AuditLogActorType = "user" | "system" | "api_key" | "oauth_client" | "service_account";
+export type AuditLogActorType =
+  | "user"
+  | "system"
+  | "api_key"
+  | "oauth_client"
+  | "service_account"
+  | "developer_api_key";
 /** Additional metadata associated with the audit log. */
 export type AuditLogAdditionalDataMap = { [key: string]: unknown | undefined };
 export interface AuditLog {
@@ -4504,6 +9392,32 @@ export interface BlockedCustomerList {
   /** String representing the object's type. Objects of the same type share the same value. */
   object: BlockedCustomerListObject;
   [key: string]: unknown;
+}
+export interface ListChartAnnotationsRequest {
+  /** ID of the project */
+  project_id: string;
+  /** Start date for the data range (ISO 8601 format) */
+  start_date?: string | undefined;
+  /** End date for the data range (ISO 8601 format) */
+  end_date?: string | undefined;
+  /** Pagination cursor. Pass the id of the last item from the previous page to fetch the next page; omit for the first page. */
+  starting_after?: string | undefined;
+  /** Maximum number of items to return per page. Values below 1 or above 100 are clamped to that range rather than rejected. */
+  limit?: number | undefined;
+}
+/** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+export type ChartAnnotationListObject = "list";
+/** Details about each object. */
+export type ChartAnnotationListItemsList = Array<ChartAnnotation>;
+export interface ChartAnnotationList {
+  /** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+  object: ChartAnnotationListObject;
+  /** Details about each object. */
+  items: ChartAnnotationListItemsList;
+  /** URL to access the next page of the project's chart annotations. If not present / null, there is no next page */
+  next_page: string | null;
+  /** The URL where this list can be accessed. */
+  url: string;
 }
 export interface ListCollaboratorsRequest {
   /** ID of the project */
@@ -4857,6 +9771,77 @@ export interface ListIAMAuthenticationMethods {
   /** The URL where this list can be accessed. */
   url: string;
 }
+export type ListIntegrationEventDeliveriesRequestStatus =
+  | "succeeded"
+  | "retrying"
+  | "failed"
+  | "skipped";
+export interface ListIntegrationEventDeliveriesRequest {
+  /** ID of the project */
+  project_id: string;
+  /** The ID of the integration */
+  integration_id: string;
+  /** Only return the deliveries of this event, whenever they were made. They are returned in one page, so it cannot be used with `start_date`, `end_date` or `starting_after`. */
+  event_id?: string | undefined;
+  /** Only return the deliveries with this status. */
+  status?: ListIntegrationEventDeliveriesRequestStatus | (string & {}) | undefined;
+  /** Only return the deliveries made through this template of the vendor. */
+  template?: string | undefined;
+  /** Maximum number of items to return per page. Values below 1 or above 100 are clamped to that range rather than rejected. */
+  limit?: number | undefined;
+  /** Pagination cursor. Pass the id of the last item from the previous page to fetch the next page; omit for the first page. */
+  starting_after?: string | undefined;
+  /** Start date for the data range (ISO 8601 format) */
+  start_date?: string | undefined;
+  /** End date for the data range (ISO 8601 format) */
+  end_date?: string | undefined;
+}
+export interface ListIntegrationsRequest {
+  /** ID of the project */
+  project_id: string;
+  /** Only return the integrations with this vendor */
+  vendor?: IntegrationVendorName | (string & {}) | undefined;
+  /** Pagination cursor. Pass the id of the last item from the previous page to fetch the next page; omit for the first page. */
+  starting_after?: string | undefined;
+  /** Maximum number of items to return per page. Values below 1 or above 100 are clamped to that range rather than rejected. */
+  limit?: number | undefined;
+}
+/** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+export type IntegrationListObject = "list";
+/** The integrations of the project. */
+export type IntegrationListItemsList = Array<Integration>;
+export interface IntegrationList {
+  /** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+  object: IntegrationListObject;
+  /** The integrations of the project. */
+  items: IntegrationListItemsList;
+  /** URL to access the next page of integrations. If not present / null, there is no next page */
+  next_page: string | null;
+  /** The URL where this list can be accessed. */
+  url: string;
+}
+export interface ListIntegrationVendorsRequest {
+  /** ID of the project */
+  project_id: string;
+  /** Pagination cursor. Pass the id of the last item from the previous page to fetch the next page; omit for the first page. */
+  starting_after?: string | undefined;
+  /** Maximum number of items to return per page. Values below 1 or above 100 are clamped to that range rather than rejected. */
+  limit?: number | undefined;
+}
+/** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+export type IntegrationVendorListObject = "list";
+/** The integration vendors available through the API. */
+export type IntegrationVendorListItemsList = Array<IntegrationVendor>;
+export interface IntegrationVendorList {
+  /** String representing the object's type. Objects of the same type share the same value. Always has the value `list`. */
+  object: IntegrationVendorListObject;
+  /** The integration vendors available through the API. */
+  items: IntegrationVendorListItemsList;
+  /** URL to access the next page of integration vendors. If not present / null, there is no next page */
+  next_page: string | null;
+  /** The URL where this list can be accessed. */
+  url: string;
+}
 export interface ListMediaAssetsRequest {
   /** ID of the project */
   project_id: string;
@@ -5191,6 +10176,8 @@ export interface RefundPlayStoreOrGalaxySubscriptionTransactionRequest {
   subscription_id: string;
   /** Identifier of the transaction in the store */
   transaction_id: string;
+  /** If true, the customer loses access and the subscription is cancelled, so it does not renew. If false, only the transaction is refunded: the customer keeps access and the subscription keeps renewing. Only Play Store subscriptions support false. Play Pass subscriptions are always revoked. */
+  revoke?: boolean | undefined;
 }
 export interface RefundPurchaseRequest {
   /** ID of the project */
@@ -5247,7 +10234,79 @@ export interface SearchSubscriptionsRequest {
   expand?: SearchSubscriptionsRequestExpandList | undefined;
 }
 /** The name of the attribute */
-export type SetCustomerAttributesRequestAttributesItemName = CustomerAttributeReservedName | string;
+export type SetCustomerAttributesRequestAttributesItemName =
+  | "$ad"
+  | "$adGroup"
+  | "$adjustId"
+  | "$adjustWebUuid"
+  | "$airbridgeDeviceId"
+  | "$airshipChannelId"
+  | "$amazonAdId"
+  | "$amplitudeDeviceId"
+  | "$amplitudeUserId"
+  | "$appleRefundHandlingPreference"
+  | "$appleAdsAdGroupId"
+  | "$appleAdsAdId"
+  | "$appleAdsCampaignId"
+  | "$appleAdsCountryOrRegion"
+  | "$claimType"
+  | "$conversionType"
+  | "$appleAdsKeywordId"
+  | "$appleAdsOrgId"
+  | "$supplyPlacement"
+  | "$apnsTokens"
+  | "$appsflyerId"
+  | "$appsflyerSharingFilter"
+  | "$attConsentStatus"
+  | "$branchId"
+  | "$brazeAliasLabel"
+  | "$brazeAliasName"
+  | "$campaign"
+  | "$clevertapId"
+  | "$cookieConsent"
+  | "$creative"
+  | "$customerioId"
+  | "$displayName"
+  | "$email"
+  | "$fbAnonId"
+  | "$fcmTokens"
+  | "$firebaseAppInstanceId"
+  | "$gpsAdId"
+  | "$idfa"
+  | "$idfv"
+  | "$ip"
+  | "$iterableCampaignId"
+  | "$iterableTemplateId"
+  | "$iterableUserId"
+  | "$keyword"
+  | "$kochavaDeviceId"
+  | "$limitDataSharing"
+  | "$mediaSource"
+  | "$mixpanelDistinctId"
+  | "$mparticleId"
+  | "$onesignalId"
+  | "$onesignalUserId"
+  | "$phoneNumber"
+  | "$posthogUserId"
+  | "$telemetryDeckUserId"
+  | "$telemetryDeckAppId"
+  | "telemetry_deck_user_id"
+  | "telemetry_deck_app_id"
+  | "$segmentId"
+  | "$solarEngineDistinctId"
+  | "$solarEngineAccountId"
+  | "$solarEngineVisitorId"
+  | "$singularDeviceId"
+  | "$tenjinId"
+  | "$deviceVersion"
+  | "$androidId"
+  | "$appstackId"
+  | "$fbc"
+  | "$fbp"
+  | "$intercomContactId"
+  | "$pageUrl"
+  | "$userAgent"
+  | (string & {});
 export interface SetCustomerAttributesRequestAttributesItem {
   /** The name of the attribute */
   name: SetCustomerAttributesRequestAttributesItemName;
@@ -5326,22 +10385,22 @@ export interface UpdateAppRequestAmazon {
   /** The package name of the app */
   package_name?: string | undefined;
   /** Your Amazon Developer Identity Shared Key */
-  shared_secret?: string | Redacted.Redacted<string> | null | undefined;
+  shared_secret?: Redacted.Redacted<string> | null | undefined;
 }
 /** App Store type details. Should only be used when type is app_store. */
 export interface UpdateAppRequestAppStore {
   /** The bundle ID of the app */
   bundle_id?: string | undefined;
   /** The shared secret of the app */
-  shared_secret?: string | Redacted.Redacted<string> | null | undefined;
+  shared_secret?: Redacted.Redacted<string> | null | undefined;
   /** PKCS */
-  subscription_private_key?: string | Redacted.Redacted<string> | undefined;
+  subscription_private_key?: Redacted.Redacted<string> | undefined;
   /** In App Key id. The ID of the downloaded in app key. You can get it from App Store Connect */
   subscription_key_id?: string | undefined;
   /** The key Issuer id. See instructions on how to obtain this in https://www.revenuecat.com/docs/in-app-purchase-key-configuration#3-providing-the-issuer-id-to-revenuecat */
   subscription_key_issuer?: string | undefined;
   /** App Store Connect API Key downloaded from App Store Connect in PEM format. Copy the contents of the file in this field. Mutually exclusive with copy_app_store_connect_api_key_from_app_id. */
-  app_store_connect_api_key?: string | Redacted.Redacted<string> | undefined;
+  app_store_connect_api_key?: Redacted.Redacted<string> | undefined;
   /** App Store Connect API Key ID. The ID of the downloaded API key. You can get it from App Store Connect. */
   app_store_connect_api_key_id?: string | undefined;
   /** App Store Connect API Key Issuer ID. */
@@ -5358,23 +10417,23 @@ export interface UpdateAppRequestMacAppStore {
   /** The bundle ID of the app */
   bundle_id?: string | undefined;
   /** The shared secret of the app */
-  shared_secret?: string | Redacted.Redacted<string> | null | undefined;
+  shared_secret?: Redacted.Redacted<string> | null | undefined;
 }
 /** Play Store type details. Should only be used when type is play_store. */
 export interface UpdateAppRequestPlayStore {
   /** The package name of the app */
   package_name?: string | undefined;
   /** Contents of the Google Cloud service account key JSON file. Copy the whole file into this field. See instructions on how to create it in https://www.revenuecat.com/docs/creating-play-service-credentials */
-  play_service_account_credentials_json?: string | Redacted.Redacted<string> | undefined;
+  play_service_account_credentials_json?: Redacted.Redacted<string> | undefined;
 }
 /** Stripe type details. Should only be used when type is stripe. */
 export interface UpdateAppRequestStripe {
-  /** It needs to be connected to your RevenueCat account. It can be omitted if you only have a single Stripe account connected to your RevenueCat account. */
+  /** The ID of a Stripe account connected to your RevenueCat account, starting with `acct_`. You can find it in your Stripe dashboard, or in the `stripe_account_id` of an existing Web Billing or Stripe app. Omit it to keep the currently connected Stripe account. */
   stripe_account_id?: string | undefined;
 }
 /** Web Billing type details. Should only be used when type is rc_billing. */
 export interface UpdateAppRequestRcBilling {
-  /** It needs to be connected to your RevenueCat account. It can be omitted if you only have a single Stripe account connected to your RevenueCat account. */
+  /** The ID of a Stripe account connected to your RevenueCat account, starting with `acct_`. You can find it in your Stripe dashboard, or in the `stripe_account_id` of an existing Web Billing or Stripe app. Omit it to keep the currently connected Stripe account. */
   stripe_account_id?: string | null | undefined;
   /** Shown in checkout, emails, and receipts sent to customers. */
   app_name?: string | null | undefined;
@@ -5387,7 +10446,7 @@ export type UpdateAppRequestRoku = RokuAppCreateRoku;
 /** Paddle Billing type details. Should only be used when type is paddle. */
 export interface UpdateAppRequestPaddle {
   /** Paddle Server-side API key provided on the Paddle dashboard. */
-  paddle_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  paddle_api_key?: Redacted.Redacted<string> | null | undefined;
   /** Whether the app is tied to the sandbox environment. */
   paddle_is_sandbox?: boolean | undefined;
 }
@@ -5426,6 +10485,18 @@ export interface UpdateAudienceRequest {
   /** The Audience membership rules */
   rules?: AudienceRules | undefined;
 }
+export interface UpdateChartAnnotationRequest {
+  /** ID of the project */
+  project_id: string;
+  /** ID of the chart annotation */
+  annotation_id: string;
+  /** Human-readable description of the event this annotation represents. */
+  description: string;
+  /** The start date of the annotated period (ISO 8601 date format). */
+  start_date: string;
+  /** The end date of the annotated period (ISO 8601 date format), or null for a single-day event. */
+  end_date?: string | null | undefined;
+}
 /** The type of discount to apply. */
 export type UpdateDiscountOfferRequestType = "percentage" | "fixed_amount";
 export type UpdateDiscountOfferRequestFixedAmountsValue = CreateDiscountRequestFixedAmountsValue;
@@ -5460,7 +10531,7 @@ export interface UpdateDiscountOfferRequest {
   duration_mode?: UpdateDiscountOfferRequestDurationMode | (string & {}) | undefined;
   /** Eligibility criteria for this discount. */
   eligibility?: UpdateDiscountOfferRequestEligibility | (string & {}) | undefined;
-  /** ISO-8601 duration when using time window duration mode. */
+  /** Positive ISO-8601 duration when using time window duration mode. */
   time_window?: string | undefined;
   /** Product identifiers that this discount applies to. */
   product_identifiers?: UpdateDiscountOfferRequestProductIdentifiersList | undefined;
@@ -5474,13 +10545,84 @@ export interface UpdateEntitlementRequest {
   /** The display name of the entitlement */
   display_name: string;
 }
+/** The read permission of all reserved attributes (prefixed with `$`). */
+export type UpdateIamAttributePermissionsRequestReservedDefaultsReadPermission =
+  | "authenticated"
+  | "private";
+export interface UpdateIamAttributePermissionsRequestReservedDefaults {
+  /** The read permission of all reserved attributes (prefixed with `$`). */
+  read_permission:
+    | UpdateIamAttributePermissionsRequestReservedDefaultsReadPermission
+    | (string & {})
+    | null;
+}
+/** The default read permission of custom attributes. */
+export type UpdateIamAttributePermissionsRequestCustomDefaultsReadPermission =
+  | "authenticated"
+  | "private";
+/** The default write permission of custom attributes. */
+export type UpdateIamAttributePermissionsRequestCustomDefaultsWritePermission =
+  | "authenticated"
+  | "authenticated_protected"
+  | "private"
+  | "private_protected";
+export interface UpdateIamAttributePermissionsRequestCustomDefaults {
+  /** The default read permission of custom attributes. */
+  read_permission?:
+    | UpdateIamAttributePermissionsRequestCustomDefaultsReadPermission
+    | (string & {})
+    | null
+    | undefined;
+  /** The default write permission of custom attributes. */
+  write_permission?:
+    | UpdateIamAttributePermissionsRequestCustomDefaultsWritePermission
+    | (string & {})
+    | null
+    | undefined;
+}
+/** The read permission of this attribute. `null` makes it inherit the custom attribute default. */
+export type UpdateIamAttributePermissionsRequestCustomOverridesItemReadPermission =
+  | "authenticated"
+  | "private";
+/** The write permission of this attribute. `null` makes it inherit the custom attribute default. */
+export type UpdateIamAttributePermissionsRequestCustomOverridesItemWritePermission =
+  | "authenticated"
+  | "authenticated_protected"
+  | "private"
+  | "private_protected";
+export interface UpdateIamAttributePermissionsRequestCustomOverridesItem {
+  /** The name of the custom attribute. */
+  key: string;
+  /** The read permission of this attribute. `null` makes it inherit the custom attribute default. */
+  read_permission?:
+    | UpdateIamAttributePermissionsRequestCustomOverridesItemReadPermission
+    | (string & {})
+    | null
+    | undefined;
+  /** The write permission of this attribute. `null` makes it inherit the custom attribute default. */
+  write_permission?:
+    | UpdateIamAttributePermissionsRequestCustomOverridesItemWritePermission
+    | (string & {})
+    | null
+    | undefined;
+}
+/** Permissions for specific custom attributes. Each key can only appear once. Keys that are not listed are left as they are. */
+export type UpdateIamAttributePermissionsRequestCustomOverridesList =
+  Array<UpdateIamAttributePermissionsRequestCustomOverridesItem>;
+export interface UpdateIamAttributePermissionsRequest {
+  /** ID of the project */
+  project_id: string;
+  reserved_defaults?: UpdateIamAttributePermissionsRequestReservedDefaults | undefined;
+  custom_defaults?: UpdateIamAttributePermissionsRequestCustomDefaults | undefined;
+  /** Permissions for specific custom attributes. Each key can only appear once. Keys that are not listed are left as they are. */
+  custom_overrides?: UpdateIamAttributePermissionsRequestCustomOverridesList | undefined;
+}
 /** OAuth scopes requested from the identity provider in addition to `openid`, which is always requested. */
 export type UpdateIamAuthenticationMethodRequestRequestedScopesList = Array<string>;
-/** Static query parameters added to the authorize URL of the identity provider during interactive login. OAuth and PKCE parameters cannot be overridden. */
 export type UpdateIamAuthenticationMethodRequestAuthorizationParamsMap = {
   [key: string]: string | undefined;
 };
-/** Ids of the Apple apps that form the Apple App ID group of the method. Omit or set to null to cover every Apple app of the project. */
+/** Ids of the Apple apps that form the Apple App ID group of the method. Omit or set to null to cover every Apple app of the project. Include the app that the Services ID is grouped with in Apple. Set to an empty list for a web-only method, whose Services ID is grouped with no app of the project; it then needs a `services_id`. */
 export type UpdateIamAuthenticationMethodRequestAppIdsList = Array<string>;
 export interface UpdateIamAuthenticationMethodRequest {
   /** ID of the project */
@@ -5499,10 +10641,10 @@ export interface UpdateIamAuthenticationMethodRequest {
   magic_link_expiration_minutes?: number | null | undefined;
   /** Issuer URL of the identity provider. The OpenID configuration is discovered from it. */
   issuer_url?: string | undefined;
-  /** OAuth client id (`oidc`, `google`). Matched against the `aud` claim of the ID token. */
+  /** OAuth client id (`oidc`, `google`). Matched against the `aud` claim of the ID token. For `google`, this is the web client ID. */
   client_id?: string | null | undefined;
   /** Client secret used for interactive login. It is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** OAuth scopes requested from the identity provider in addition to `openid`, which is always requested. */
   requested_scopes?: UpdateIamAuthenticationMethodRequestRequestedScopesList | null | undefined;
   /** Dot-path selector of the ID token claim used as the app user id. When null, the `sub` claim is used. Cannot be changed after users signed in. */
@@ -5514,18 +10656,20 @@ export interface UpdateIamAuthenticationMethodRequest {
     | undefined;
   /** Maximum age in seconds of the `iat` claim of the external ID token, used for replay protection. When omitted, 5 seconds are used. */
   id_token_iat_freshness_seconds?: number | null | undefined;
-  /** Ids of the Apple apps that form the Apple App ID group of the method. Omit or set to null to cover every Apple app of the project. */
+  /** Ids of the Apple apps that form the Apple App ID group of the method. Omit or set to null to cover every Apple app of the project. Include the app that the Services ID is grouped with in Apple. Set to an empty list for a web-only method, whose Services ID is grouped with no app of the project; it then needs a `services_id`. */
   app_ids?: UpdateIamAuthenticationMethodRequestAppIdsList | null | undefined;
   /** Id of the Apple app whose App ID is the primary one in the Apple Developer account. */
   primary_app_id?: string | null | undefined;
+  /** Apple Services ID used by Sign in with Apple on the web and on Android. Matched against the `aud` claim of the ID token. */
+  services_id?: string | null | undefined;
   /** Meta app id, matched against the token audience. */
   facebook_app_id?: string | undefined;
   /** Meta app secret, used to verify Android access tokens. It is never returned. */
-  app_secret?: string | Redacted.Redacted<string> | null | undefined;
+  app_secret?: Redacted.Redacted<string> | null | undefined;
   /** Firebase project id, matched against the `aud` claim of the ID token. */
   firebase_project_id?: string | undefined;
   /** Firebase web API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Firebase auth domain. */
   auth_domain?: string | undefined;
 }
@@ -5547,6 +10691,249 @@ export interface UpdateIamSettingsRequest {
   /** Whether SDKs may spend virtual currency with a user access token. */
   sdk_virtual_currency_spend_enabled?: boolean | undefined;
 }
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateAirbridgeIntegrationRequestVendor = "airbridge";
+export interface UpdateAirbridgeIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateAirbridgeIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: AirbridgeIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateAirshipIntegrationRequestVendor = "airship";
+export interface UpdateAirshipIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateAirshipIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: AirshipIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateAppsflyerIntegrationRequestVendor = "appsflyer";
+export interface UpdateAppsflyerIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateAppsflyerIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: AppsflyerIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateAppstackIntegrationRequestVendor = "appstack";
+export interface UpdateAppstackIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateAppstackIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: AppstackIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateAsaptyIntegrationRequestVendor = "asapty";
+export interface UpdateAsaptyIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateAsaptyIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: AsaptyIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateBranchIntegrationRequestVendor = "branch";
+export interface UpdateBranchIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateBranchIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: BranchIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateBrazeIntegrationRequestVendor = "braze";
+export interface UpdateBrazeIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateBrazeIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: BrazeIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateClevertapIntegrationRequestVendor = "clevertap";
+export interface UpdateClevertapIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateClevertapIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: ClevertapIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateCustomerioIntegrationRequestVendor = "customerio";
+export interface UpdateCustomerioIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateCustomerioIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: CustomerioIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateDiscordIntegrationRequestVendor = "discord";
+export interface UpdateDiscordIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateDiscordIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: DiscordIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateFirebaseIntegrationRequestVendor = "firebase";
+export interface UpdateFirebaseIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateFirebaseIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: FirebaseIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateIterableIntegrationRequestVendor = "iterable";
+export interface UpdateIterableIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateIterableIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: IterableIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateKochavaIntegrationRequestVendor = "kochava";
+export interface UpdateKochavaIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateKochavaIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: KochavaIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateMetaIntegrationRequestVendor = "meta";
+export interface UpdateMetaIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateMetaIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: MetaIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateMixpanelIntegrationRequestVendor = "mixpanel";
+export interface UpdateMixpanelIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateMixpanelIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: MixpanelIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateMparticleIntegrationRequestVendor = "mparticle";
+export interface UpdateMparticleIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateMparticleIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: MparticleIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateOnesignalIntegrationRequestVendor = "onesignal";
+export interface UpdateOnesignalIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateOnesignalIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: OnesignalIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdatePosthogIntegrationRequestVendor = "posthog";
+export interface UpdatePosthogIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdatePosthogIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: PosthogIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateSegmentIntegrationRequestVendor = "segment";
+export interface UpdateSegmentIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateSegmentIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: SegmentIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateSingularIntegrationRequestVendor = "singular";
+export interface UpdateSingularIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateSingularIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: SingularIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateSlackIntegrationRequestVendor = "slack";
+export interface UpdateSlackIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateSlackIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: SlackIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateSolarengineIntegrationRequestVendor = "solarengine";
+export interface UpdateSolarengineIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateSolarengineIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: SolarengineIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateSplitmetricsIntegrationRequestVendor = "splitmetrics";
+export interface UpdateSplitmetricsIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateSplitmetricsIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: SplitmetricsIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateStatsigIntegrationRequestVendor = "statsig";
+export interface UpdateStatsigIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateStatsigIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: StatsigIntegrationSettingsInput | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateTelemetrydeckIntegrationRequestVendor = "telemetrydeck";
+export interface UpdateTelemetrydeckIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateTelemetrydeckIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: unknown | undefined;
+}
+/** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+export type UpdateTenjinIntegrationRequestVendor = "tenjin";
+export interface UpdateTenjinIntegrationRequest {
+  /** The vendor of the integration, which says how to read `settings`. It has to be the one the integration was created with. */
+  vendor: UpdateTenjinIntegrationRequestVendor;
+  status?: IntegrationStatusInput | (string & {}) | undefined;
+  settings?: TenjinIntegrationSettingsInput | undefined;
+}
+export type UpdateIntegrationRequest =
+  | UpdateAirbridgeIntegrationRequest
+  | UpdateAirshipIntegrationRequest
+  | UpdateAppsflyerIntegrationRequest
+  | UpdateAppstackIntegrationRequest
+  | UpdateAsaptyIntegrationRequest
+  | UpdateBranchIntegrationRequest
+  | UpdateBrazeIntegrationRequest
+  | UpdateClevertapIntegrationRequest
+  | UpdateCustomerioIntegrationRequest
+  | UpdateDiscordIntegrationRequest
+  | UpdateFirebaseIntegrationRequest
+  | UpdateIterableIntegrationRequest
+  | UpdateKochavaIntegrationRequest
+  | UpdateMetaIntegrationRequest
+  | UpdateMixpanelIntegrationRequest
+  | UpdateMparticleIntegrationRequest
+  | UpdateOnesignalIntegrationRequest
+  | UpdatePosthogIntegrationRequest
+  | UpdateSegmentIntegrationRequest
+  | UpdateSingularIntegrationRequest
+  | UpdateSlackIntegrationRequest
+  | UpdateSolarengineIntegrationRequest
+  | UpdateSplitmetricsIntegrationRequest
+  | UpdateStatsigIntegrationRequest
+  | UpdateTelemetrydeckIntegrationRequest
+  | UpdateTenjinIntegrationRequest;
+export interface UpdateIntegrationRequest2 {
+  /** ID of the project */
+  project_id: string;
+  /** The ID of the integration */
+  integration_id: string;
+  body: UpdateIntegrationRequest;
+}
+export type UpdateIntegrationResponse = Integration;
 export interface UpdateOfferingRequest {
   /** ID of the project */
   project_id: string;
@@ -5622,7 +11009,6 @@ export type StateDeclarationInput =
   | StateDeclarationInputIntegerVariant
   | StateDeclarationInputDoubleVariant
   | StateDeclarationInputStringVariant;
-/** State declarations to save on the draft, keyed by state key name. Pass null to clear all state declarations. Omit to leave unchanged. */
 export type UpdatePaywallRequestStateDeclarationsMap = {
   [key: string]: StateDeclarationInput | undefined;
 };
@@ -5673,6 +11059,46 @@ export interface UpdateProductRequest {
   /** The product type. Supported for App Store products (`subscription`, `consumable`, `non_consumable` or `non_renewing_subscription`) and for one-time Play Store products (`consumable` or `non_consumable`). For App Store products, and when changing a Play Store product to consumable, type cannot be changed once the product has production transactions; create a new product with the type you need instead. Play Store consumable to non-consumable is allowed even with production transactions. */
   type?: ProductType | (string & {}) | undefined;
 }
+export type UpdateProjectCustomerCenterRequestLocalesList = Array<string>;
+/** Locales you add to the built-in ones. The built-in locales are always included and can't be removed, so leaving one out has no effect. Locales you added before and leave out are removed. */
+export type CustomerCenterLocalizationUpdateSupportedList = Array<string>;
+export type CustomerCenterLocalizationUpdateLocalizedStringsValueMap = {
+  [key: string]: string | null | undefined;
+};
+/** Text to set, keyed by string key, then by locale. Keys and text are 1 to 255 characters. */
+export type CustomerCenterLocalizationUpdateLocalizedStringsMap = {
+  [key: string]: CustomerCenterLocalizationUpdateLocalizedStringsValueMap | null | undefined;
+};
+/** Sent whole, like any other section, except `localized_strings`: it is merged into the stored strings rather than replacing them. Each locale you send is set, and keys and locales you omit are left unchanged, so `{}` changes no strings. A null locale removes that translation, and customers in that locale then see the default locale, even for a built-in string. A null key removes the string; this fails if a path, survey or offer still uses it. For a built-in string that nothing uses, its default text returns in every locale. */
+export interface CustomerCenterLocalizationUpdate {
+  /** The default locale. Every string must have text in it, so it is a built-in locale unless you translate every built-in string too. */
+  default: string;
+  /** Locales you add to the built-in ones. The built-in locales are always included and can't be removed, so leaving one out has no effect. Locales you added before and leave out are removed. */
+  supported: CustomerCenterLocalizationUpdateSupportedList;
+  /** Text to set, keyed by string key, then by locale. Keys and text are 1 to 255 characters. */
+  localized_strings: CustomerCenterLocalizationUpdateLocalizedStringsMap;
+}
+/** Promotional offers keyed by offer key. Replaces all promotional offers. */
+export type UpdateProjectCustomerCenterRequestPromotionalOffersMap = {
+  [key: string]: CustomerCenterPromotionalOffer | undefined;
+};
+/** App Store subscription groups for changing plans. Replaces all groups. */
+export type UpdateProjectCustomerCenterRequestChangePlansList =
+  Array<CustomerCenterChangePlansGroup>;
+export interface UpdateProjectCustomerCenterRequest {
+  /** ID of the project */
+  project_id: string;
+  /** Which locales to return localized strings for. Defaults to the default locale (`localization.default`) only. Listing locales replaces that default, so include the default locale too if you want its strings. Use codes from `localization.supported` exactly as they appear (e.g. `en`, `zh_Hant`); a code that isn't supported returns a 400. It only filters the response; it doesn't change what is saved. */
+  locales?: UpdateProjectCustomerCenterRequestLocalesList | undefined;
+  screens?: CustomerCenterScreens | undefined;
+  appearance?: CustomerCenterAppearance | undefined;
+  localization?: CustomerCenterLocalizationUpdate | undefined;
+  /** Promotional offers keyed by offer key. Replaces all promotional offers. */
+  promotional_offers?: UpdateProjectCustomerCenterRequestPromotionalOffersMap | undefined;
+  support?: CustomerCenterSupport | undefined;
+  /** App Store subscription groups for changing plans. Replaces all groups. */
+  change_plans?: UpdateProjectCustomerCenterRequestChangePlansList | undefined;
+}
 /** The adjustments to the in-app currencies (virtual currencies) */
 export type UpdateVirtualCurrenciesBalanceRequestAdjustmentsMap = {
   [key: string]: number | undefined;
@@ -5707,6 +11133,8 @@ export interface UpdateVirtualCurrencyRequest {
 export type UpdateWebhookIntegrationRequestEnvironment = "production" | "sandbox";
 /** Event types that will trigger the webhook */
 export type UpdateWebhookIntegrationRequestEventTypesList = Array<WebhookEventType | (string & {})>;
+/** Whether the webhook integration sends events. A disabled webhook integration keeps its settings but sends no events until it is set back to active. Events that happen while it is disabled are not sent later. */
+export type UpdateWebhookIntegrationRequestStatus = "active" | "disabled";
 export interface UpdateWebhookIntegrationRequest {
   /** ID of the project */
   project_id: string;
@@ -5717,13 +11145,15 @@ export interface UpdateWebhookIntegrationRequest {
   /** The URL RevenueCat will send webhook notifications to */
   url?: string | undefined;
   /** Optional authorization header that will be sent with webhook notifications */
-  authorization_header?: string | Redacted.Redacted<string> | null | undefined;
+  authorization_header?: Redacted.Redacted<string> | null | undefined;
   /** The environment the webhook integration is configured for */
   environment?: UpdateWebhookIntegrationRequestEnvironment | (string & {}) | null | undefined;
   /** Event types that will trigger the webhook */
   event_types?: UpdateWebhookIntegrationRequestEventTypesList | null | undefined;
   /** The ID of the app the webhook integration is scoped to */
   app_id?: string | null | undefined;
+  /** Whether the webhook integration sends events. A disabled webhook integration keeps its settings but sends no events until it is set back to active. Events that happen while it is disabled are not sent later. */
+  status?: UpdateWebhookIntegrationRequestStatus | (string & {}) | undefined;
 }
 /** String representing the object's type. Objects of the same type share the same value. */
 export type Error400BodyObject = "error";
@@ -5924,9 +11354,10 @@ export const archiveEntitlement: API.OperationMethod<
   ArchiveEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<ArchiveEntitlementRequest>,
-  output: __S(1888, __c118, 0) as any as S.Schema<Entitlement>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4416, __c138, 0) as any as S.Schema<ArchiveEntitlementRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<Entitlement>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5947,9 +11378,10 @@ export const archiveOffering: API.OperationMethod<
   ArchiveOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<ArchiveOfferingRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<Offering>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4864, __c152, 0) as any as S.Schema<ArchiveOfferingRequest>,
+  output: __S(5024, __c157, 0) as any as S.Schema<Offering>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5970,9 +11402,10 @@ export const archiveProduct: API.OperationMethod<
   ArchiveProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<ArchiveProductRequest>,
-  output: __S(1907, __c119, 3) as any as S.Schema<Product>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(5408, __c169, 0) as any as S.Schema<ArchiveProductRequest>,
+  output: __S(4515, __c141, 3) as any as S.Schema<Product>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5993,9 +11426,10 @@ export const archiveVirtualCurrency: API.OperationMethod<
   ArchiveVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2544, __c159, 0) as any as S.Schema<ArchiveVirtualCurrencyRequest>,
-  output: __S(2562, __c160, 2) as any as S.Schema<VirtualCurrency>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(5888, __c184, 0) as any as S.Schema<ArchiveVirtualCurrencyRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<VirtualCurrency>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6016,9 +11450,10 @@ export const assignCustomerOffering: API.OperationMethod<
   AssignCustomerOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<AssignCustomerOfferingRequest>,
-  output: __S(2768, __c173, 0) as any as S.Schema<AssignCustomerOfferingResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(6304, __c197, 0) as any as S.Schema<AssignCustomerOfferingRequest>,
+  output: __S(6336, __c198, 0) as any as S.Schema<AssignCustomerOfferingResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6039,9 +11474,10 @@ export const attachOfferingToPaywall: API.OperationMethod<
   AttachOfferingToPaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<AttachOfferingToPaywallRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(32, __c1, 0) as any as S.Schema<AttachOfferingToPaywallRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<Paywall>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6062,9 +11498,10 @@ export const attachProductsToEntitlement: API.OperationMethod<
   AttachProductsToEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<AttachProductsToEntitlementRequest>,
-  output: __S(1888, __c118, 0) as any as S.Schema<Entitlement>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(448, __c14, 0) as any as S.Schema<AttachProductsToEntitlementRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<Entitlement>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6085,9 +11522,10 @@ export const attachProductsToPackage: API.OperationMethod<
   AttachProductsToPackageError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(434, __c27, 2) as any as S.Schema<AttachProductsToPackageRequest>,
-  output: __S(2096, __c131, 0) as any as S.Schema<Package>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(802, __c25, 2) as any as S.Schema<AttachProductsToPackageRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<Package>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6108,9 +11546,10 @@ export const authenticateSubscriber: API.OperationMethod<
   AuthenticateSubscriberError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<AuthenticateSubscriberRequest>,
-  output: __S(609, __c38, 1) as any as S.Schema<Authentication>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1216, __c38, 0) as any as S.Schema<AuthenticateSubscriberRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<Authentication>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6124,16 +11563,17 @@ export type BlockCustomerError =
   | Conflict
   | UnprocessableEntity
   | RevenueCatOpError;
-/** Add a customer to the block list This endpoint requires the following permission(s): <code>customer_information:customers:read_write</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
+/** Add a customer to the block list Adds the customer ID to the block list. If the customer exists, it is permanently deleted. Deletion is queued asynchronously. While the ID is blocked, SDK requests for it are rejected and the customer cannot be created again. This endpoint requires the following permission(s): <code>customer_information:customers:read_write</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
 export const blockCustomer: API.OperationMethod<
   BlockCustomerRequest,
   BlockCustomerResponse,
   BlockCustomerError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<BlockCustomerRequest>,
-  output: __S(2768, __c173, 0) as any as S.Schema<BlockCustomerResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1568, __c49, 0) as any as S.Schema<BlockCustomerRequest>,
+  output: __S(6336, __c198, 0) as any as S.Schema<BlockCustomerResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6154,13 +11594,38 @@ export const cancelSubscription: API.OperationMethod<
   CancelSubscriptionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<CancelSubscriptionRequest>,
-  output: __S(962, __c60, 2) as any as S.Schema<Subscription>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1920, __c60, 0) as any as S.Schema<CancelSubscriptionRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<Subscription>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CancelSubscription",
+}));
+
+export type ConfigureAppStoreServerNotificationsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Configure App Store Server Notifications for an app Sets RevenueCat's App Store Server Notifications URL for one environment, `sandbox` (the default) or `production`, on the app in App Store Connect, using the App Store Connect API key saved on the app. If App Store Connect already sends that environment's notifications to another URL, the request fails with a 409 unless `overwrite` is true. This endpoint requires the following permission(s): <code>project_configuration:apps:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const configureAppStoreServerNotifications: API.OperationMethod<
+  ConfigureAppStoreServerNotificationsRequest,
+  AppStoreServerNotificationsConfiguration,
+  ConfigureAppStoreServerNotificationsError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2400, __c75, 0) as any as S.Schema<ConfigureAppStoreServerNotificationsRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<AppStoreServerNotificationsConfiguration>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ConfigureAppStoreServerNotifications",
 }));
 
 export type CreateAppError =
@@ -6177,9 +11642,10 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<CreateAppResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2624, __c82, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<CreateAppResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6200,13 +11666,38 @@ export const createAudience: API.OperationMethod<
   CreateAudienceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<CreateAudienceRequest>,
-  output: __S(1050, __c65, 10) as any as S.Schema<Audience>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2688, __c84, 0) as any as S.Schema<CreateAudienceRequest>,
+  output: __S(2762, __c86, 10) as any as S.Schema<Audience>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAudience",
+}));
+
+export type CreateChartAnnotationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Create a chart annotation This endpoint requires the following permission(s): <code>charts_metrics:charts:read_write</code>. This endpoint belongs to the <strong>Charts & Metrics</strong> domain, which has a default rate limit of <strong>25 requests per minute</strong>. */
+export const createChartAnnotation: API.OperationMethod<
+  CreateChartAnnotationRequest,
+  ChartAnnotation,
+  CreateChartAnnotationError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2784, __c87, 0) as any as S.Schema<CreateChartAnnotationRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<ChartAnnotation>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateChartAnnotation",
 }));
 
 export type CreateChartSubscriberListExportError =
@@ -6223,9 +11714,10 @@ export const createChartSubscriberListExport: API.OperationMethod<
   CreateChartSubscriberListExportError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1058, __c66, 2) as any as S.Schema<CreateChartSubscriberListExportRequest>,
-  output: __S(2768, __c173, 0) as any as S.Schema<CreateChartSubscriberListExportResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2850, __c89, 2) as any as S.Schema<CreateChartSubscriberListExportRequest>,
+  output: __S(6336, __c198, 0) as any as S.Schema<CreateChartSubscriberListExportResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6246,9 +11738,10 @@ export const createCustomer: API.OperationMethod<
   CreateCustomerError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1090, __c68, 2) as any as S.Schema<CreateCustomerRequest>,
-  output: __S(1137, __c71, 1) as any as S.Schema<Customer>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2914, __c91, 2) as any as S.Schema<CreateCustomerRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<Customer>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6269,9 +11762,10 @@ export const createDiscount: API.OperationMethod<
   CreateDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<CreateDiscountRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<CreateDiscountResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3040, __c95, 0) as any as S.Schema<CreateDiscountRequest>,
+  output: __S(3104, __c97, 0) as any as S.Schema<CreateDiscountResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6292,9 +11786,10 @@ export const createDiscountCodes: API.OperationMethod<
   CreateDiscountCodesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<CreateDiscountCodesRequest>,
-  output: __S(1201, __c75, 1) as any as S.Schema<CreateDiscountCodesResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3136, __c98, 0) as any as S.Schema<CreateDiscountCodesRequest>,
+  output: __S(3137, __c98, 1) as any as S.Schema<CreateDiscountCodesResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6315,9 +11810,10 @@ export const createEntitlement: API.OperationMethod<
   CreateEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<CreateEntitlementRequest>,
-  output: __S(1888, __c118, 0) as any as S.Schema<Entitlement>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3200, __c100, 0) as any as S.Schema<CreateEntitlementRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<Entitlement>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6338,9 +11834,10 @@ export const createFont: API.OperationMethod<
   CreateFontError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<CreateFontRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<Font>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3232, __c101, 0) as any as S.Schema<CreateFontRequest>,
+  output: __S(3264, __c102, 0) as any as S.Schema<Font>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6361,13 +11858,38 @@ export const createIamAuthenticationMethod: API.OperationMethod<
   CreateIamAuthenticationMethodError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<CreateIamAuthenticationMethodRequest>,
-  output: __S(1296, __c81, 0) as any as S.Schema<CreateIamAuthenticationMethodResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3296, __c103, 0) as any as S.Schema<CreateIamAuthenticationMethodRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<CreateIamAuthenticationMethodResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateIamAuthenticationMethod",
+}));
+
+export type CreateIntegrationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Create an integration This endpoint requires the following permission(s): <code>project_configuration:integrations:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const createIntegration: API.OperationMethod<
+  CreateIntegrationRequest2,
+  CreateIntegrationResponse,
+  CreateIntegrationError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3360, __c105, 0) as any as S.Schema<CreateIntegrationRequest2>,
+  output: __S(3392, __c106, 0) as any as S.Schema<CreateIntegrationResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateIntegration",
 }));
 
 export type CreateMediaAssetError =
@@ -6384,9 +11906,10 @@ export const createMediaAsset: API.OperationMethod<
   CreateMediaAssetError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<CreateMediaAssetRequest>,
-  output: __S(1330, __c83, 2) as any as S.Schema<MediaAsset>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3424, __c107, 0) as any as S.Schema<CreateMediaAssetRequest>,
+  output: __S(3458, __c108, 2) as any as S.Schema<MediaAsset>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6407,9 +11930,10 @@ export const createOffering: API.OperationMethod<
   CreateOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<CreateOfferingRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<Offering>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3488, __c109, 0) as any as S.Schema<CreateOfferingRequest>,
+  output: __S(5024, __c157, 0) as any as S.Schema<Offering>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6430,9 +11954,10 @@ export const createPackages: API.OperationMethod<
   CreatePackagesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<CreatePackagesRequest>,
-  output: __S(2096, __c131, 0) as any as S.Schema<Package>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3520, __c110, 0) as any as S.Schema<CreatePackagesRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<Package>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6453,9 +11978,10 @@ export const createPaywall: API.OperationMethod<
   CreatePaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<CreatePaywallRequest2>,
-  output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3552, __c111, 0) as any as S.Schema<CreatePaywallRequest2>,
+  output: __S(98, __c3, 2) as any as S.Schema<Paywall>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6476,9 +12002,10 @@ export const createPaywallVersion: API.OperationMethod<
   CreatePaywallVersionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<CreatePaywallVersionRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<PaywallVersion>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3584, __c112, 0) as any as S.Schema<CreatePaywallVersionRequest>,
+  output: __S(3616, __c113, 0) as any as S.Schema<PaywallVersion>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6499,9 +12026,10 @@ export const createProduct: API.OperationMethod<
   CreateProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1425, __c89, 1) as any as S.Schema<CreateProductRequest>,
-  output: __S(1907, __c119, 3) as any as S.Schema<Product>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3649, __c114, 1) as any as S.Schema<CreateProductRequest>,
+  output: __S(4515, __c141, 3) as any as S.Schema<Product>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6522,9 +12050,10 @@ export const createProductInStore: API.OperationMethod<
   CreateProductInStoreError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<CreateProductInStoreRequest>,
-  output: __S(1442, __c90, 2) as any as S.Schema<StoreProductCreation>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3680, __c115, 0) as any as S.Schema<CreateProductInStoreRequest>,
+  output: __S(3682, __c115, 2) as any as S.Schema<StoreProductCreation>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6545,9 +12074,10 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(1472, __c92, 0) as any as S.Schema<Project>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3712, __c116, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(3744, __c117, 0) as any as S.Schema<Project>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6568,9 +12098,10 @@ export const createVirtualCurrenciesTransaction: API.OperationMethod<
   CreateVirtualCurrenciesTransactionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<CreateVirtualCurrenciesTransactionRequest>,
-  output: __S(1506, __c94, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3776, __c118, 0) as any as S.Schema<CreateVirtualCurrenciesTransactionRequest>,
+  output: __S(3810, __c119, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6591,9 +12122,10 @@ export const createVirtualCurrency: API.OperationMethod<
   CreateVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<CreateVirtualCurrencyRequest>,
-  output: __S(2562, __c160, 2) as any as S.Schema<VirtualCurrency>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3872, __c121, 0) as any as S.Schema<CreateVirtualCurrencyRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<VirtualCurrency>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6614,9 +12146,10 @@ export const createWebhookIntegration: API.OperationMethod<
   CreateWebhookIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<CreateWebhookIntegrationRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<WebhookIntegration>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(3936, __c123, 0) as any as S.Schema<CreateWebhookIntegrationRequest>,
+  output: __S(4000, __c125, 0) as any as S.Schema<WebhookIntegration>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6637,13 +12170,38 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4032, __c126, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteApp",
+}));
+
+export type DeleteChartAnnotationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Delete a chart annotation This endpoint requires the following permission(s): <code>charts_metrics:charts:read_write</code>. This endpoint belongs to the <strong>Charts & Metrics</strong> domain, which has a default rate limit of <strong>25 requests per minute</strong>. */
+export const deleteChartAnnotation: API.OperationMethod<
+  DeleteChartAnnotationRequest,
+  DeletedObject,
+  DeleteChartAnnotationError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4096, __c128, 0) as any as S.Schema<DeleteChartAnnotationRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteChartAnnotation",
 }));
 
 export type DeleteCustomerError =
@@ -6660,9 +12218,10 @@ export const deleteCustomer: API.OperationMethod<
   DeleteCustomerError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<DeleteCustomerRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4128, __c129, 0) as any as S.Schema<DeleteCustomerRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6683,9 +12242,10 @@ export const deleteDiscount: API.OperationMethod<
   DeleteDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<DeleteDiscountRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4160, __c130, 0) as any as S.Schema<DeleteDiscountRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6706,9 +12266,10 @@ export const deleteDiscountCode: API.OperationMethod<
   DeleteDiscountCodeError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<DeleteDiscountCodeRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4192, __c131, 0) as any as S.Schema<DeleteDiscountCodeRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6729,9 +12290,10 @@ export const deleteEntitlement: API.OperationMethod<
   DeleteEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<DeleteEntitlementRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4224, __c132, 0) as any as S.Schema<DeleteEntitlementRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6752,13 +12314,38 @@ export const deleteIamAuthenticationMethod: API.OperationMethod<
   DeleteIamAuthenticationMethodError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<DeleteIamAuthenticationMethodRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4256, __c133, 0) as any as S.Schema<DeleteIamAuthenticationMethodRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteIamAuthenticationMethod",
+}));
+
+export type DeleteIntegrationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Delete an integration This endpoint requires the following permission(s): <code>project_configuration:integrations:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const deleteIntegration: API.OperationMethod<
+  DeleteIntegrationRequest,
+  DeletedObject,
+  DeleteIntegrationError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4288, __c134, 0) as any as S.Schema<DeleteIntegrationRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteIntegration",
 }));
 
 export type DeleteOfferingError =
@@ -6775,9 +12362,10 @@ export const deleteOffering: API.OperationMethod<
   DeleteOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<DeleteOfferingRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4320, __c135, 0) as any as S.Schema<DeleteOfferingRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6798,9 +12386,10 @@ export const deletePackageFromOffering: API.OperationMethod<
   DeletePackageFromOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<DeletePackageFromOfferingRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4352, __c136, 0) as any as S.Schema<DeletePackageFromOfferingRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6821,9 +12410,10 @@ export const deletePaywall: API.OperationMethod<
   DeletePaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<DeletePaywallRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4384, __c137, 0) as any as S.Schema<DeletePaywallRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6844,9 +12434,10 @@ export const deleteProduct: API.OperationMethod<
   DeleteProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<DeleteProductRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4544, __c142, 0) as any as S.Schema<DeleteProductRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6867,9 +12458,10 @@ export const deleteVirtualCurrency: API.OperationMethod<
   DeleteVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<DeleteVirtualCurrencyRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4576, __c143, 0) as any as S.Schema<DeleteVirtualCurrencyRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6890,9 +12482,10 @@ export const deleteWebhookIntegration: API.OperationMethod<
   DeleteWebhookIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<DeleteWebhookIntegrationRequest>,
-  output: __S(1632, __c102, 0) as any as S.Schema<DeletedObject>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4608, __c144, 0) as any as S.Schema<DeleteWebhookIntegrationRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<DeletedObject>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6913,9 +12506,10 @@ export const detachOfferingFromPaywall: API.OperationMethod<
   DetachOfferingFromPaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<DetachOfferingFromPaywallRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4640, __c145, 0) as any as S.Schema<DetachOfferingFromPaywallRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<Paywall>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6936,9 +12530,10 @@ export const detachProductsFromEntitlement: API.OperationMethod<
   DetachProductsFromEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<DetachProductsFromEntitlementRequest>,
-  output: __S(1888, __c118, 0) as any as S.Schema<Entitlement>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4672, __c146, 0) as any as S.Schema<DetachProductsFromEntitlementRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<Entitlement>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6959,9 +12554,10 @@ export const detachProductsFromPackage: API.OperationMethod<
   DetachProductsFromPackageError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<DetachProductsFromPackageRequest>,
-  output: __S(2096, __c131, 0) as any as S.Schema<Package>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4704, __c147, 0) as any as S.Schema<DetachProductsFromPackageRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<Package>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6982,9 +12578,10 @@ export const disableDiscount: API.OperationMethod<
   DisableDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<DisableDiscountRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<DisableDiscountResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4736, __c148, 0) as any as S.Schema<DisableDiscountRequest>,
+  output: __S(3104, __c97, 0) as any as S.Schema<DisableDiscountResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7005,9 +12602,10 @@ export const duplicatePaywall: API.OperationMethod<
   DuplicatePaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1953, __c122, 1) as any as S.Schema<DuplicatePaywallRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4769, __c149, 1) as any as S.Schema<DuplicatePaywallRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<Paywall>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7028,9 +12626,10 @@ export const enableDiscount: API.OperationMethod<
   EnableDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<EnableDiscountRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<EnableDiscountResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4800, __c150, 0) as any as S.Schema<EnableDiscountRequest>,
+  output: __S(3104, __c97, 0) as any as S.Schema<EnableDiscountResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7051,13 +12650,32 @@ export const extendSubscription: API.OperationMethod<
   ExtendSubscriptionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<ExtendSubscriptionRequest2>,
-  output: __S(962, __c60, 2) as any as S.Schema<Subscription>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(4832, __c151, 0) as any as S.Schema<ExtendSubscriptionRequest2>,
+  output: __S(2050, __c64, 2) as any as S.Schema<Subscription>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExtendSubscription",
+}));
+
+export type GetAccountBillingError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
+/** Get account billing Get the billing summary of the account that owns the credential. Use an OAuth access token or a developer API key. A project secret API key cannot call this endpoint. A collaborator gets the billing of their own account, not the billing of the project owner. This endpoint requires the following permission(s): <code>account:billing:read</code>. This endpoint belongs to the <strong>Account</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const getAccountBilling: API.OperationMethod<
+  GetAccountBillingRequest,
+  AccountBilling,
+  GetAccountBillingError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5056, __c158, 0) as any as S.Schema<GetAccountBillingRequest>,
+  output: __S(5059, __c158, 3) as any as S.Schema<AccountBilling>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAccountBilling",
 }));
 
 export type GetAppError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
@@ -7068,9 +12686,10 @@ export const getApp: API.OperationMethod<
   GetAppError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetAppRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<GetAppResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5088, __c159, 0) as any as S.Schema<GetAppRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<GetAppResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7085,9 +12704,10 @@ export const getAppStorekitConfig: API.OperationMethod<
   GetAppStorekitConfigError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<GetAppStorekitConfigRequest>,
-  output: __S(2017, __c126, 1) as any as S.Schema<StoreKitConfigFile>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5120, __c160, 0) as any as S.Schema<GetAppStorekitConfigRequest>,
+  output: __S(5121, __c160, 1) as any as S.Schema<StoreKitConfigFile>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7102,9 +12722,10 @@ export const getAudience: API.OperationMethod<
   GetAudienceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<GetAudienceRequest>,
-  output: __S(1050, __c65, 10) as any as S.Schema<Audience>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5152, __c161, 0) as any as S.Schema<GetAudienceRequest>,
+  output: __S(2762, __c86, 10) as any as S.Schema<Audience>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7119,9 +12740,10 @@ export const getAudienceFilterOptions: API.OperationMethod<
   GetAudienceFilterOptionsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2049, __c128, 1) as any as S.Schema<GetAudienceFilterOptionsRequest>,
-  output: __S(2054, __c128, 6) as any as S.Schema<ListAudienceFilterOptions>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5184, __c162, 0) as any as S.Schema<GetAudienceFilterOptionsRequest>,
+  output: __S(5189, __c162, 5) as any as S.Schema<ListAudienceFilterOptions>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7133,16 +12755,17 @@ export type GetAuthorizedSubscriptionManagementUrlError =
   | Forbidden
   | NotFound
   | RevenueCatOpError;
-/** Get an authenticated subscription management URL Get a secure, single-use URL that allows customers to access their Web Billing customer portal. This endpoint requires the following permission(s): <code>customer_information:subscriptions:read</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
+/** Get an authenticated subscription management URL Get a URL that opens the customer portal for this subscription without signing in. For Web Billing subscriptions, it's a single-use link to the RevenueCat customer portal that expires if it isn't opened within 5 minutes. For Paddle subscriptions, it's a Paddle Customer Portal URL whose token stays valid for up to 24 hours and keeps working even if the API key that requested it is revoked. Treat it as a credential: give it only to the customer and don't store it. This endpoint requires the following permission(s): <code>customer_information:subscriptions:read_write</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
 export const getAuthorizedSubscriptionManagementUrl: API.OperationMethod<
   GetAuthorizedSubscriptionManagementUrlRequest,
   AuthenticatedManagementUrl,
   GetAuthorizedSubscriptionManagementUrlError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<GetAuthorizedSubscriptionManagementUrlRequest>,
-  output: __S(2065, __c129, 1) as any as S.Schema<AuthenticatedManagementUrl>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5216, __c163, 0) as any as S.Schema<GetAuthorizedSubscriptionManagementUrlRequest>,
+  output: __S(5217, __c163, 1) as any as S.Schema<AuthenticatedManagementUrl>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7157,9 +12780,10 @@ export const getBenchmarks: API.OperationMethod<
   GetBenchmarksError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<GetBenchmarksRequest>,
-  output: __S(2179, __c136, 3) as any as S.Schema<Benchmarks>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5248, __c164, 0) as any as S.Schema<GetBenchmarksRequest>,
+  output: __S(5251, __c164, 3) as any as S.Schema<Benchmarks>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7174,9 +12798,10 @@ export const getChartData: API.OperationMethod<
   GetChartDataError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<GetChartDataRequest>,
-  output: __S(2201, __c137, 9) as any as S.Schema<ChartData>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5280, __c165, 0) as any as S.Schema<GetChartDataRequest>,
+  output: __S(5287, __c165, 7) as any as S.Schema<ChartData>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7191,9 +12816,10 @@ export const getChartOptions: API.OperationMethod<
   GetChartOptionsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<GetChartOptionsRequest>,
-  output: __S(2219, __c138, 11) as any as S.Schema<ChartOptions>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5344, __c167, 0) as any as S.Schema<GetChartOptionsRequest>,
+  output: __S(5355, __c167, 11) as any as S.Schema<ChartOptions>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7212,9 +12838,10 @@ export const getChartSubscriberListExport: API.OperationMethod<
   GetChartSubscriberListExportError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<GetChartSubscriberListExportRequest>,
-  output: __S(2225, __c139, 1) as any as S.Schema<ChartSubscriberListExport>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5376, __c168, 0) as any as S.Schema<GetChartSubscriberListExportRequest>,
+  output: __S(5377, __c168, 1) as any as S.Schema<ChartSubscriberListExport>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7229,9 +12856,10 @@ export const getCustomer: API.OperationMethod<
   GetCustomerError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<GetCustomerRequest>,
-  output: __S(1137, __c71, 1) as any as S.Schema<Customer>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5440, __c170, 0) as any as S.Schema<GetCustomerRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<Customer>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7246,9 +12874,10 @@ export const getCustomerCenterConfig: API.OperationMethod<
   GetCustomerCenterConfigError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<GetCustomerCenterConfigRequest>,
-  output: __S(2257, __c141, 1) as any as S.Schema<CustomerCenterConfig>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5472, __c171, 0) as any as S.Schema<GetCustomerCenterConfigRequest>,
+  output: __S(5473, __c171, 1) as any as S.Schema<CustomerCenterConfig>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7263,9 +12892,10 @@ export const getDiscount: API.OperationMethod<
   GetDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<GetDiscountRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<GetDiscountResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5504, __c172, 0) as any as S.Schema<GetDiscountRequest>,
+  output: __S(3104, __c97, 0) as any as S.Schema<GetDiscountResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7280,13 +12910,32 @@ export const getEntitlement: API.OperationMethod<
   GetEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<GetEntitlementRequest>,
-  output: __S(1888, __c118, 0) as any as S.Schema<Entitlement>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5536, __c173, 0) as any as S.Schema<GetEntitlementRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<Entitlement>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEntitlement",
+}));
+
+export type GetIamAttributePermissionsError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
+/** Get the customer attribute permissions of a project This endpoint requires the following permission(s): <code>iam:settings:read</code>. This endpoint belongs to the <strong>Iam</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const getIamAttributePermissions: API.OperationMethod<
+  GetIamAttributePermissionsRequest,
+  IAMAttributePermissions,
+  GetIamAttributePermissionsError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5568, __c174, 0) as any as S.Schema<GetIamAttributePermissionsRequest>,
+  output: __S(5604, __c175, 4) as any as S.Schema<IAMAttributePermissions>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetIamAttributePermissions",
 }));
 
 export type GetIamAuthenticationMethodError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
@@ -7297,9 +12946,10 @@ export const getIamAuthenticationMethod: API.OperationMethod<
   GetIamAuthenticationMethodError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<GetIamAuthenticationMethodRequest>,
-  output: __S(1296, __c81, 0) as any as S.Schema<GetIamAuthenticationMethodResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5632, __c176, 0) as any as S.Schema<GetIamAuthenticationMethodRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<GetIamAuthenticationMethodResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7314,13 +12964,72 @@ export const getIamSettings: API.OperationMethod<
   GetIamSettingsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<GetIamSettingsRequest>,
-  output: __S(2336, __c146, 0) as any as S.Schema<IAMSettings>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5664, __c177, 0) as any as S.Schema<GetIamSettingsRequest>,
+  output: __S(5696, __c178, 0) as any as S.Schema<IAMSettings>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetIamSettings",
+}));
+
+export type GetIntegrationError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
+/** Get an integration This endpoint requires the following permission(s): <code>project_configuration:integrations:read</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const getIntegration: API.OperationMethod<
+  GetIntegrationRequest,
+  GetIntegrationResponse,
+  GetIntegrationError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5728, __c179, 0) as any as S.Schema<GetIntegrationRequest>,
+  output: __S(3392, __c106, 0) as any as S.Schema<GetIntegrationResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetIntegration",
+}));
+
+export type GetIntegrationEventDeliveriesError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | RevenueCatOpError;
+/** Get the deliveries of an event to an integration, with their attempts This endpoint requires the following permission(s): <code>project_configuration:integrations:read</code>, <code>customer_information:customers:read</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const getIntegrationEventDeliveries: API.OperationMethod<
+  GetIntegrationEventDeliveriesRequest,
+  IntegrationEventDeliveryList,
+  GetIntegrationEventDeliveriesError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5760, __c180, 0) as any as S.Schema<GetIntegrationEventDeliveriesRequest>,
+  output: __S(5796, __c181, 4) as any as S.Schema<IntegrationEventDeliveryList>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetIntegrationEventDeliveries",
+}));
+
+export type GetIntegrationVendorError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
+/** Get an integration vendor Returns the vendor with `settings_schema`: the JSON Schema of the `settings` this project can write for an integration with it. It is the same as the schema of the vendor's settings in this document, plus the events that only some projects have and this project is one of. Read it before creating or updating an integration, to know every event the project can configure. This endpoint requires the following permission(s): <code>project_configuration:integrations:read</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const getIntegrationVendor: API.OperationMethod<
+  GetIntegrationVendorRequest,
+  IntegrationVendor,
+  GetIntegrationVendorError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5824, __c182, 0) as any as S.Schema<GetIntegrationVendorRequest>,
+  output: __S(5856, __c183, 0) as any as S.Schema<IntegrationVendor>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetIntegrationVendor",
 }));
 
 export type GetInvoiceError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
@@ -7331,9 +13040,10 @@ export const getInvoice: API.OperationMethod<
   GetInvoiceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(2768, __c173, 0) as any as S.Schema<GetInvoiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5952, __c186, 0) as any as S.Schema<GetInvoiceRequest>,
+  output: __S(6336, __c198, 0) as any as S.Schema<GetInvoiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7348,9 +13058,10 @@ export const getOffering: API.OperationMethod<
   GetOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<GetOfferingRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<Offering>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(5984, __c187, 0) as any as S.Schema<GetOfferingRequest>,
+  output: __S(5024, __c157, 0) as any as S.Schema<Offering>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7365,9 +13076,10 @@ export const getOverviewMetrics: API.OperationMethod<
   GetOverviewMetricsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<GetOverviewMetricsRequest>,
-  output: __S(2403, __c150, 3) as any as S.Schema<OverviewMetrics>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6016, __c188, 0) as any as S.Schema<GetOverviewMetricsRequest>,
+  output: __S(6019, __c188, 3) as any as S.Schema<OverviewMetrics>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7382,9 +13094,10 @@ export const getPackage: API.OperationMethod<
   GetPackageError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<GetPackageRequest>,
-  output: __S(2096, __c131, 0) as any as S.Schema<Package>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6048, __c189, 0) as any as S.Schema<GetPackageRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<Package>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7399,9 +13112,10 @@ export const getPaywall: API.OperationMethod<
   GetPaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<GetPaywallRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6080, __c190, 0) as any as S.Schema<GetPaywallRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<Paywall>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7416,9 +13130,10 @@ export const getPaywallVersion: API.OperationMethod<
   GetPaywallVersionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<GetPaywallVersionRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<PaywallVersion>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6112, __c191, 0) as any as S.Schema<GetPaywallVersionRequest>,
+  output: __S(3616, __c113, 0) as any as S.Schema<PaywallVersion>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7440,12 +13155,13 @@ export const getPlayStoreOrAppStoreSubscriptionTransactions: API.PaginatedOperat
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      2464,
-      __c154,
+      6144,
+      __c192,
       0,
     ) as any as S.Schema<GetPlayStoreOrAppStoreSubscriptionTransactionsRequest>,
-    output: __S(2466, __c154, 2) as any as S.Schema<ListSubscriptionTransaction>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    output: __S(6146, __c192, 2) as any as S.Schema<ListSubscriptionTransaction>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7469,9 +13185,10 @@ export const getProduct: API.OperationMethod<
   GetProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<GetProductRequest>,
-  output: __S(1907, __c119, 3) as any as S.Schema<Product>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6208, __c194, 0) as any as S.Schema<GetProductRequest>,
+  output: __S(4515, __c141, 3) as any as S.Schema<Product>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7488,9 +13205,10 @@ export const getProductsFromEntitlement: API.PaginatedOperationMethod<
   Product
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2512, __c157, 0) as any as S.Schema<GetProductsFromEntitlementRequest>,
-    output: __S(1873, __c117, 1) as any as S.Schema<ProductsFromEntitlement>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(6240, __c195, 0) as any as S.Schema<GetProductsFromEntitlementRequest>,
+    output: __S(4449, __c139, 1) as any as S.Schema<ProductsFromEntitlement>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7516,9 +13234,10 @@ export const getProductsFromPackage: API.PaginatedOperationMethod<
   PackageProductAssociation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2528, __c158, 0) as any as S.Schema<GetProductsFromPackageRequest>,
-    output: __S(2114, __c132, 2) as any as S.Schema<ProductsFromPackage>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(6272, __c196, 0) as any as S.Schema<GetProductsFromPackageRequest>,
+    output: __S(4930, __c154, 2) as any as S.Schema<ProductsFromPackage>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7534,6 +13253,24 @@ export const getProductsFromPackage: API.PaginatedOperationMethod<
   paginateNextPage,
 ) as any;
 
+export type GetProjectCustomerCenterError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
+/** Get the Customer Center configuration This endpoint requires the following permission(s): <code>project_configuration:projects:read</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const getProjectCustomerCenter: API.OperationMethod<
+  GetProjectCustomerCenterRequest,
+  CustomerCenter,
+  GetProjectCustomerCenterError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6368, __c199, 0) as any as S.Schema<GetProjectCustomerCenterRequest>,
+  output: __S(6425, __c200, 25) as any as S.Schema<CustomerCenter>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectCustomerCenter",
+}));
+
 export type GetPurchaseError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
 /** Get a purchase This endpoint requires the following permission(s): <code>customer_information:purchases:read</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
 export const getPurchase: API.OperationMethod<
@@ -7542,9 +13279,10 @@ export const getPurchase: API.OperationMethod<
   GetPurchaseError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2576, __c161, 0) as any as S.Schema<GetPurchaseRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<Purchase>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6432, __c201, 0) as any as S.Schema<GetPurchaseRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<Purchase>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7559,9 +13297,10 @@ export const getRevenueMetric: API.OperationMethod<
   GetRevenueMetricError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<GetRevenueMetricRequest>,
-  output: __S(2609, __c163, 1) as any as S.Schema<RevenueMetric>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6496, __c203, 0) as any as S.Schema<GetRevenueMetricRequest>,
+  output: __S(6497, __c203, 1) as any as S.Schema<RevenueMetric>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7576,9 +13315,10 @@ export const getSubscription: API.OperationMethod<
   GetSubscriptionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c164, 0) as any as S.Schema<GetSubscriptionRequest>,
-  output: __S(962, __c60, 2) as any as S.Schema<Subscription>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6528, __c204, 0) as any as S.Schema<GetSubscriptionRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<Subscription>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7593,9 +13333,10 @@ export const getVirtualCurrency: API.OperationMethod<
   GetVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2640, __c165, 0) as any as S.Schema<GetVirtualCurrencyRequest>,
-  output: __S(2562, __c160, 2) as any as S.Schema<VirtualCurrency>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6560, __c205, 0) as any as S.Schema<GetVirtualCurrencyRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<VirtualCurrency>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7610,9 +13351,10 @@ export const getWebhookIntegration: API.OperationMethod<
   GetWebhookIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<GetWebhookIntegrationRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<WebhookIntegration>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6592, __c206, 0) as any as S.Schema<GetWebhookIntegrationRequest>,
+  output: __S(4000, __c125, 0) as any as S.Schema<WebhookIntegration>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7633,14 +13375,44 @@ export const grantCustomerEntitlement: API.OperationMethod<
   GrantCustomerEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2672, __c167, 0) as any as S.Schema<GrantCustomerEntitlementRequest>,
-  output: __S(1137, __c71, 1) as any as S.Schema<Customer>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(6624, __c207, 0) as any as S.Schema<GrantCustomerEntitlementRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<Customer>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GrantCustomerEntitlement",
 }));
+
+export type ListAccountBillingInvoicesError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
+/** List account billing invoices List the invoices of the account that owns the credential. Use an OAuth access token or a developer API key. A project secret API key cannot call this endpoint. A collaborator gets the invoices of their own account, not the invoices of the project owner. This endpoint requires the following permission(s): <code>account:billing:read</code>. This endpoint belongs to the <strong>Account</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const listAccountBillingInvoices: API.PaginatedOperationMethod<
+  ListAccountBillingInvoicesRequest,
+  AccountBillingInvoicesList,
+  ListAccountBillingInvoicesError,
+  RevenueCatOpContext,
+  AccountBillingInvoice
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(6656, __c208, 0) as any as S.Schema<ListAccountBillingInvoicesRequest>,
+    output: __S(6659, __c208, 3) as any as S.Schema<AccountBillingInvoicesList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
+    protocol: RevenueCatProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAccountBillingInvoices",
+    pagination: {
+      mode: "cursor",
+      inputToken: "starting_after",
+      outputToken: "next_page",
+      items: "items",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateNextPage,
+) as any;
 
 export type ListAppPublicApiKeysError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
 /** Get a list of the public API keys of an app Returns public API keys for the app. RC Checkout public keys are omitted. Sandbox keys are always included. Production keys are omitted when the app uses Stripe or Web Billing and the linked Stripe connected account is sandbox or test-only (same behavior as the RevenueCat dashboard list). This endpoint requires the following permission(s): <code>project_configuration:apps:read</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
@@ -7650,9 +13422,10 @@ export const listAppPublicApiKeys: API.OperationMethod<
   ListAppPublicApiKeysError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<ListAppPublicApiKeysRequest>,
-  output: __S(2691, __c168, 3) as any as S.Schema<ListPublicApiKeys>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(6688, __c209, 0) as any as S.Schema<ListAppPublicApiKeysRequest>,
+  output: __S(6691, __c209, 3) as any as S.Schema<ListPublicApiKeys>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7669,9 +13442,10 @@ export const listApps: API.PaginatedOperationMethod<
   App
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2704, __c169, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(2706, __c169, 2) as any as S.Schema<AppList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(6720, __c210, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(6722, __c210, 2) as any as S.Schema<AppList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7695,9 +13469,10 @@ export const listAudiences: API.OperationMethod<
   ListAudiencesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<ListAudiencesRequest>,
-  output: __S(2722, __c170, 2) as any as S.Schema<AudienceList>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(128, __c4, 0) as any as S.Schema<ListAudiencesRequest>,
+  output: __S(130, __c4, 2) as any as S.Schema<AudienceList>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7714,9 +13489,10 @@ export const listAuditLogs: API.PaginatedOperationMethod<
   AuditLog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2736, __c171, 0) as any as S.Schema<ListAuditLogsRequest>,
-    output: __S(2739, __c171, 3) as any as S.Schema<AuditLogList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(160, __c5, 0) as any as S.Schema<ListAuditLogsRequest>,
+    output: __S(163, __c5, 3) as any as S.Schema<AuditLogList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7740,14 +13516,44 @@ export const listBlockedCustomers: API.OperationMethod<
   ListBlockedCustomersError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<ListBlockedCustomersRequest>,
-  output: __S(2785, __c174, 1) as any as S.Schema<BlockedCustomerList>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(192, __c6, 0) as any as S.Schema<ListBlockedCustomersRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<BlockedCustomerList>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBlockedCustomers",
 }));
+
+export type ListChartAnnotationsError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
+/** Get chart annotations Returns a list of chart annotations for the project, optionally filtered by date range. Annotations mark significant events on charts (such as app releases, pricing changes, or external events) that may explain changes in chart data. Each annotation has a start date and an optional end date. This endpoint requires the following permission(s): <code>charts_metrics:charts:read</code>. This endpoint belongs to the <strong>Charts & Metrics</strong> domain, which has a default rate limit of <strong>25 requests per minute</strong>. */
+export const listChartAnnotations: API.PaginatedOperationMethod<
+  ListChartAnnotationsRequest,
+  ChartAnnotationList,
+  ListChartAnnotationsError,
+  RevenueCatOpContext,
+  ChartAnnotation
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(224, __c7, 0) as any as S.Schema<ListChartAnnotationsRequest>,
+    output: __S(225, __c7, 1) as any as S.Schema<ChartAnnotationList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
+    protocol: RevenueCatProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListChartAnnotations",
+    pagination: {
+      mode: "cursor",
+      inputToken: "starting_after",
+      outputToken: "next_page",
+      items: "items",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateNextPage,
+) as any;
 
 export type ListCollaboratorsError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
 /** Get a list of collaborators This endpoint requires the following permission(s): <code>project_configuration:collaborators:read</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
@@ -7759,9 +13565,10 @@ export const listCollaborators: API.PaginatedOperationMethod<
   Collaborator
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2800, __c175, 0) as any as S.Schema<ListCollaboratorsRequest>,
-    output: __S(2803, __c175, 3) as any as S.Schema<CollaboratorList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(256, __c8, 0) as any as S.Schema<ListCollaboratorsRequest>,
+    output: __S(259, __c8, 3) as any as S.Schema<CollaboratorList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7791,9 +13598,10 @@ export const listCustomerActiveEntitlements: API.PaginatedOperationMethod<
   CustomerEntitlement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2816, __c176, 0) as any as S.Schema<ListCustomerActiveEntitlementsRequest>,
-    output: __S(1106, __c69, 2) as any as S.Schema<CustomerActiveEntitlementList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(288, __c9, 0) as any as S.Schema<ListCustomerActiveEntitlementsRequest>,
+    output: __S(2946, __c92, 2) as any as S.Schema<CustomerActiveEntitlementList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7819,9 +13627,10 @@ export const listCustomerAliases: API.PaginatedOperationMethod<
   CustomerAlias
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2832, __c177, 0) as any as S.Schema<ListCustomerAliasesRequest>,
-    output: __S(2835, __c177, 3) as any as S.Schema<CustomerAliasList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(320, __c10, 0) as any as S.Schema<ListCustomerAliasesRequest>,
+    output: __S(323, __c10, 3) as any as S.Schema<CustomerAliasList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7847,9 +13656,10 @@ export const listCustomerAttributes: API.PaginatedOperationMethod<
   CustomerAttribute
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2848, __c178, 0) as any as S.Schema<ListCustomerAttributesRequest>,
-    output: __S(1122, __c70, 2) as any as S.Schema<CustomerAttributeList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(352, __c11, 0) as any as S.Schema<ListCustomerAttributesRequest>,
+    output: __S(2978, __c93, 2) as any as S.Schema<CustomerAttributeList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7875,9 +13685,10 @@ export const listCustomerEvents: API.PaginatedOperationMethod<
   CustomerEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2864, __c179, 0) as any as S.Schema<ListCustomerEventsRequest>,
-    output: __S(2867, __c179, 3) as any as S.Schema<CustomerEventsList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(384, __c12, 0) as any as S.Schema<ListCustomerEventsRequest>,
+    output: __S(387, __c12, 3) as any as S.Schema<CustomerEventsList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7903,9 +13714,10 @@ export const listCustomerInvoices: API.PaginatedOperationMethod<
   Invoice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2880, __c180, 0) as any as S.Schema<ListCustomerInvoicesRequest>,
-    output: __S(2885, __c180, 5) as any as S.Schema<CustomerInvoicesList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(416, __c13, 0) as any as S.Schema<ListCustomerInvoicesRequest>,
+    output: __S(421, __c13, 5) as any as S.Schema<CustomerInvoicesList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7931,9 +13743,10 @@ export const listCustomers: API.PaginatedOperationMethod<
   Customer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2896, __c181, 0) as any as S.Schema<ListCustomersRequest>,
-    output: __S(2898, __c181, 2) as any as S.Schema<CustomerList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(480, __c15, 0) as any as S.Schema<ListCustomersRequest>,
+    output: __S(482, __c15, 2) as any as S.Schema<CustomerList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7959,9 +13772,10 @@ export const listDiscountCodes: API.PaginatedOperationMethod<
   DiscountCode
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2912, __c182, 0) as any as S.Schema<ListDiscountCodesRequest>,
-    output: __S(2913, __c182, 1) as any as S.Schema<DiscountCodeList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(512, __c16, 0) as any as S.Schema<ListDiscountCodesRequest>,
+    output: __S(513, __c16, 1) as any as S.Schema<DiscountCodeList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -7987,9 +13801,10 @@ export const listDiscounts: API.PaginatedOperationMethod<
   Discount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2928, __c183, 0) as any as S.Schema<ListDiscountsRequest>,
-    output: __S(2930, __c183, 2) as any as S.Schema<DiscountList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(544, __c17, 0) as any as S.Schema<ListDiscountsRequest>,
+    output: __S(546, __c17, 2) as any as S.Schema<DiscountList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8015,9 +13830,10 @@ export const listEntitlements: API.PaginatedOperationMethod<
   Entitlement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c4, 0) as any as S.Schema<ListEntitlementsRequest>,
-    output: __S(929, __c58, 1) as any as S.Schema<EntitlementList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(576, __c18, 0) as any as S.Schema<ListEntitlementsRequest>,
+    output: __S(1985, __c62, 1) as any as S.Schema<EntitlementList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8043,9 +13859,10 @@ export const listFonts: API.PaginatedOperationMethod<
   Font
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c5, 0) as any as S.Schema<ListFontsRequest>,
-    output: __S(82, __c5, 2) as any as S.Schema<FontList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(608, __c19, 0) as any as S.Schema<ListFontsRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<FontList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8075,13 +13892,105 @@ export const listIamAuthenticationMethods: API.PaginatedOperationMethod<
   IAMAuthenticationMethod
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c6, 0) as any as S.Schema<ListIamAuthenticationMethodsRequest>,
-    output: __S(98, __c6, 2) as any as S.Schema<ListIAMAuthenticationMethods>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(640, __c20, 0) as any as S.Schema<ListIamAuthenticationMethodsRequest>,
+    output: __S(642, __c20, 2) as any as S.Schema<ListIAMAuthenticationMethods>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListIamAuthenticationMethods",
+    pagination: {
+      mode: "cursor",
+      inputToken: "starting_after",
+      outputToken: "next_page",
+      items: "items",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateNextPage,
+) as any;
+
+export type ListIntegrationEventDeliveriesError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | RevenueCatOpError;
+/** List the event deliveries of an integration Lists the event deliveries whose newest attempt was made from `start_date` to `end_date`, in UTC, newest activity first. A list covers 31 days at most, from the last 18 months. Without `end_date` it ends today, or 6 days after `start_date` when that is sooner. Without `start_date` it starts 6 days before `end_date`. `starting_after` is a cursor of the list, not the ID of an item: follow `next_page`. This endpoint requires the following permission(s): <code>project_configuration:integrations:read</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const listIntegrationEventDeliveries: API.PaginatedOperationMethod<
+  ListIntegrationEventDeliveriesRequest,
+  IntegrationEventDeliveryList,
+  ListIntegrationEventDeliveriesError,
+  RevenueCatOpContext,
+  IntegrationEventDelivery
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(672, __c21, 0) as any as S.Schema<ListIntegrationEventDeliveriesRequest>,
+    output: __S(5796, __c181, 4) as any as S.Schema<IntegrationEventDeliveryList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
+    protocol: RevenueCatProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListIntegrationEventDeliveries",
+    pagination: {
+      mode: "cursor",
+      inputToken: "starting_after",
+      outputToken: "next_page",
+      items: "items",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateNextPage,
+) as any;
+
+export type ListIntegrationsError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
+/** List integrations This endpoint requires the following permission(s): <code>project_configuration:integrations:read</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const listIntegrations: API.PaginatedOperationMethod<
+  ListIntegrationsRequest,
+  IntegrationList,
+  ListIntegrationsError,
+  RevenueCatOpContext,
+  Integration
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(704, __c22, 0) as any as S.Schema<ListIntegrationsRequest>,
+    output: __S(706, __c22, 2) as any as S.Schema<IntegrationList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
+    protocol: RevenueCatProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListIntegrations",
+    pagination: {
+      mode: "cursor",
+      inputToken: "starting_after",
+      outputToken: "next_page",
+      items: "items",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateNextPage,
+) as any;
+
+export type ListIntegrationVendorsError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
+/** List integration vendors This endpoint requires the following permission(s): <code>project_configuration:integrations:read</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const listIntegrationVendors: API.PaginatedOperationMethod<
+  ListIntegrationVendorsRequest,
+  IntegrationVendorList,
+  ListIntegrationVendorsError,
+  RevenueCatOpContext,
+  IntegrationVendor
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(736, __c23, 0) as any as S.Schema<ListIntegrationVendorsRequest>,
+    output: __S(738, __c23, 2) as any as S.Schema<IntegrationVendorList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
+    protocol: RevenueCatProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListIntegrationVendors",
     pagination: {
       mode: "cursor",
       inputToken: "starting_after",
@@ -8103,9 +14012,10 @@ export const listMediaAssets: API.PaginatedOperationMethod<
   MediaAsset
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c7, 0) as any as S.Schema<ListMediaAssetsRequest>,
-    output: __S(114, __c7, 2) as any as S.Schema<MediaAssetList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(768, __c24, 0) as any as S.Schema<ListMediaAssetsRequest>,
+    output: __S(770, __c24, 2) as any as S.Schema<MediaAssetList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8131,9 +14041,10 @@ export const listOfferings: API.PaginatedOperationMethod<
   Offering
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c8, 0) as any as S.Schema<ListOfferingsRequest>,
-    output: __S(130, __c8, 2) as any as S.Schema<OfferingList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(832, __c26, 0) as any as S.Schema<ListOfferingsRequest>,
+    output: __S(834, __c26, 2) as any as S.Schema<OfferingList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8159,9 +14070,10 @@ export const listPackages: API.PaginatedOperationMethod<
   Package
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c9, 0) as any as S.Schema<ListPackagesRequest>,
-    output: __S(2145, __c134, 1) as any as S.Schema<PackageList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(864, __c27, 0) as any as S.Schema<ListPackagesRequest>,
+    output: __S(4993, __c156, 1) as any as S.Schema<PackageList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8187,9 +14099,10 @@ export const listPaywalls: API.PaginatedOperationMethod<
   Paywall
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListPaywallsRequest>,
-    output: __S(162, __c10, 2) as any as S.Schema<PaywallList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(896, __c28, 0) as any as S.Schema<ListPaywallsRequest>,
+    output: __S(898, __c28, 2) as any as S.Schema<PaywallList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8215,9 +14128,10 @@ export const listProducts: API.PaginatedOperationMethod<
   Product
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<ListProductsRequest>,
-    output: __S(1873, __c117, 1) as any as S.Schema<ProductList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(928, __c29, 0) as any as S.Schema<ListProductsRequest>,
+    output: __S(4449, __c139, 1) as any as S.Schema<ProductList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8243,9 +14157,10 @@ export const listProjects: API.PaginatedOperationMethod<
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c12, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(194, __c12, 2) as any as S.Schema<ProjectList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(960, __c30, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(962, __c30, 2) as any as S.Schema<ProjectList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8271,9 +14186,10 @@ export const listPurchaseEntitlements: API.PaginatedOperationMethod<
   Entitlement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<ListPurchaseEntitlementsRequest>,
-    output: __S(929, __c58, 1) as any as S.Schema<EntitlementList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(992, __c31, 0) as any as S.Schema<ListPurchaseEntitlementsRequest>,
+    output: __S(1985, __c62, 1) as any as S.Schema<EntitlementList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8299,9 +14215,10 @@ export const listPurchases: API.PaginatedOperationMethod<
   Purchase
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c15, 0) as any as S.Schema<ListPurchasesRequest>,
-    output: __S(257, __c16, 1) as any as S.Schema<PurchaseList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(1024, __c32, 0) as any as S.Schema<ListPurchasesRequest>,
+    output: __S(1057, __c33, 1) as any as S.Schema<PurchaseList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8331,9 +14248,10 @@ export const listSubscriptionEntitlements: API.PaginatedOperationMethod<
   Entitlement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c17, 0) as any as S.Schema<ListSubscriptionEntitlementsRequest>,
-    output: __S(929, __c58, 1) as any as S.Schema<EntitlementList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(1088, __c34, 0) as any as S.Schema<ListSubscriptionEntitlementsRequest>,
+    output: __S(1985, __c62, 1) as any as S.Schema<EntitlementList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8359,9 +14277,10 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   Subscription
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c18, 0) as any as S.Schema<ListSubscriptionsRequest>,
-    output: __S(305, __c19, 1) as any as S.Schema<SubscriptionList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(1120, __c35, 0) as any as S.Schema<ListSubscriptionsRequest>,
+    output: __S(1153, __c36, 1) as any as S.Schema<SubscriptionList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8387,9 +14306,10 @@ export const listVirtualCurrencies: API.PaginatedOperationMethod<
   VirtualCurrency
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c20, 0) as any as S.Schema<ListVirtualCurrenciesRequest>,
-    output: __S(322, __c20, 2) as any as S.Schema<VirtualCurrencyList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(1184, __c37, 0) as any as S.Schema<ListVirtualCurrenciesRequest>,
+    output: __S(1186, __c37, 2) as any as S.Schema<VirtualCurrencyList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8419,9 +14339,10 @@ export const listVirtualCurrenciesBalances: API.PaginatedOperationMethod<
   VirtualCurrencyBalance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c21, 0) as any as S.Schema<ListVirtualCurrenciesBalancesRequest>,
-    output: __S(1506, __c94, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(1248, __c39, 0) as any as S.Schema<ListVirtualCurrenciesBalancesRequest>,
+    output: __S(3810, __c119, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8447,9 +14368,10 @@ export const listWebhookIntegrations: API.PaginatedOperationMethod<
   WebhookIntegration
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c22, 0) as any as S.Schema<ListWebhookIntegrationsRequest>,
-    output: __S(354, __c22, 2) as any as S.Schema<WebhookIntegrationList>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+    input: __S(1280, __c40, 0) as any as S.Schema<ListWebhookIntegrationsRequest>,
+    output: __S(1282, __c40, 2) as any as S.Schema<WebhookIntegrationList>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8479,9 +14401,10 @@ export const previewAudience: API.OperationMethod<
   PreviewAudienceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<PreviewAudienceRequest2>,
-  output: __S(369, __c23, 1) as any as S.Schema<AudiencePreview>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1312, __c41, 0) as any as S.Schema<PreviewAudienceRequest2>,
+  output: __S(1313, __c41, 1) as any as S.Schema<AudiencePreview>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8495,16 +14418,17 @@ export type PublishPaywallError =
   | Conflict
   | UnprocessableEntity
   | RevenueCatOpError;
-/** Publish a paywall Publish the current paywall draft so RevenueCat SDKs can serve it to customers. This endpoint requires the following permission(s): <code>project_configuration:offerings:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+/** Publish a paywall Publish the current paywall draft so RevenueCat SDKs can serve it to customers. This will not work for publishing a paywall with multiple steps. This endpoint requires the following permission(s): <code>project_configuration:offerings:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
 export const publishPaywall: API.OperationMethod<
   PublishPaywallRequest,
   Paywall,
   PublishPaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<PublishPaywallRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1344, __c42, 0) as any as S.Schema<PublishPaywallRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<Paywall>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8518,7 +14442,7 @@ export type RefundPlayStoreOrGalaxySubscriptionTransactionError =
   | Conflict
   | UnprocessableEntity
   | RevenueCatOpError;
-/** Refund a Play Store or Galaxy subscription's transaction Refund and cancel a Play Store or Galaxy subscription's transaction. Access to the subscription will be revoked. This endpoint requires the following permission(s): <code>customer_information:subscriptions:read_write</code>. This endpoint belongs to the <strong>Subscription Transactions Refunds</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
+/** Refund a Play Store or Galaxy subscription's transaction Refund a Play Store or Galaxy subscription's transaction. By default, the subscription is also cancelled and access to it is revoked. For a Play Store subscription, set `revoke` to false to refund the transaction without revoking access or cancelling the subscription. This endpoint requires the following permission(s): <code>customer_information:subscriptions:read_write</code>. This endpoint belongs to the <strong>Subscription Transactions Refunds</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
 export const refundPlayStoreOrGalaxySubscriptionTransaction: API.OperationMethod<
   RefundPlayStoreOrGalaxySubscriptionTransactionRequest,
   SubscriptionTransaction,
@@ -8526,12 +14450,13 @@ export const refundPlayStoreOrGalaxySubscriptionTransaction: API.OperationMethod
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    400,
-    __c25,
+    1376,
+    __c43,
     0,
   ) as any as S.Schema<RefundPlayStoreOrGalaxySubscriptionTransactionRequest>,
-  output: __S(2480, __c155, 0) as any as S.Schema<SubscriptionTransaction>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  output: __S(6176, __c193, 0) as any as S.Schema<SubscriptionTransaction>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8552,9 +14477,10 @@ export const refundPurchase: API.OperationMethod<
   RefundPurchaseError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<RefundPurchaseRequest>,
-  output: __S(2592, __c162, 0) as any as S.Schema<Purchase>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1408, __c44, 0) as any as S.Schema<RefundPurchaseRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<Purchase>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8575,9 +14501,10 @@ export const refundSubscription: API.OperationMethod<
   RefundSubscriptionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<RefundSubscriptionRequest>,
-  output: __S(962, __c60, 2) as any as S.Schema<Subscription>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1440, __c45, 0) as any as S.Schema<RefundSubscriptionRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<Subscription>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8598,9 +14525,10 @@ export const restorePurchaseByOrderId: API.OperationMethod<
   RestorePurchaseByOrderIdError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<RestorePurchaseByOrderIdRequest>,
-  output: __S(1137, __c71, 1) as any as S.Schema<Customer>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1472, __c46, 0) as any as S.Schema<RestorePurchaseByOrderIdRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<Customer>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8621,9 +14549,10 @@ export const revokeCustomerGrantedEntitlement: API.OperationMethod<
   RevokeCustomerGrantedEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<RevokeCustomerGrantedEntitlementRequest>,
-  output: __S(1137, __c71, 1) as any as S.Schema<Customer>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1504, __c47, 0) as any as S.Schema<RevokeCustomerGrantedEntitlementRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<Customer>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8638,9 +14567,10 @@ export const searchPurchases: API.OperationMethod<
   SearchPurchasesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<SearchPurchasesRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<PurchaseList>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(1536, __c48, 0) as any as S.Schema<SearchPurchasesRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<PurchaseList>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8655,9 +14585,10 @@ export const searchSubscriptions: API.OperationMethod<
   SearchSubscriptionsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<SearchSubscriptionsRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<SubscriptionList>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRevenueCatError],
+  input: __S(1600, __c50, 0) as any as S.Schema<SearchSubscriptionsRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<SubscriptionList>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8678,9 +14609,10 @@ export const setCustomerAttributes: API.OperationMethod<
   SetCustomerAttributesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(530, __c33, 2) as any as S.Schema<SetCustomerAttributesRequest>,
-  output: __S(1122, __c70, 2) as any as S.Schema<CustomerAttributeList>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1634, __c51, 2) as any as S.Schema<SetCustomerAttributesRequest>,
+  output: __S(2978, __c93, 2) as any as S.Schema<CustomerAttributeList>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8701,9 +14633,10 @@ export const transferCustomerData: API.OperationMethod<
   TransferCustomerDataError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<TransferCustomerDataRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<Transfer>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1664, __c52, 0) as any as S.Schema<TransferCustomerDataRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<Transfer>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8724,9 +14657,10 @@ export const unarchiveEntitlement: API.OperationMethod<
   UnarchiveEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<UnarchiveEntitlementRequest>,
-  output: __S(1888, __c118, 0) as any as S.Schema<Entitlement>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1696, __c53, 0) as any as S.Schema<UnarchiveEntitlementRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<Entitlement>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8747,9 +14681,10 @@ export const unarchiveOffering: API.OperationMethod<
   UnarchiveOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<UnarchiveOfferingRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<Offering>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1728, __c54, 0) as any as S.Schema<UnarchiveOfferingRequest>,
+  output: __S(5024, __c157, 0) as any as S.Schema<Offering>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8770,9 +14705,10 @@ export const unarchiveProduct: API.OperationMethod<
   UnarchiveProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<UnarchiveProductRequest>,
-  output: __S(1907, __c119, 3) as any as S.Schema<Product>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1760, __c55, 0) as any as S.Schema<UnarchiveProductRequest>,
+  output: __S(4515, __c141, 3) as any as S.Schema<Product>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8793,9 +14729,10 @@ export const unarchiveVirtualCurrency: API.OperationMethod<
   UnarchiveVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<UnarchiveVirtualCurrencyRequest>,
-  output: __S(2562, __c160, 2) as any as S.Schema<VirtualCurrency>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1792, __c56, 0) as any as S.Schema<UnarchiveVirtualCurrencyRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<VirtualCurrency>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8809,16 +14746,17 @@ export type UnblockCustomerError =
   | Conflict
   | UnprocessableEntity
   | RevenueCatOpError;
-/** Remove a customer from the block list This endpoint requires the following permission(s): <code>customer_information:customers:read_write</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
+/** Remove a customer from the block list Removes the customer ID from the block list. Data deleted when the customer was blocked is not restored. This endpoint requires the following permission(s): <code>customer_information:customers:read_write</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
 export const unblockCustomer: API.OperationMethod<
   UnblockCustomerRequest,
   UnblockCustomerResponse,
   UnblockCustomerError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<UnblockCustomerRequest>,
-  output: __S(2768, __c173, 0) as any as S.Schema<UnblockCustomerResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1824, __c57, 0) as any as S.Schema<UnblockCustomerRequest>,
+  output: __S(6336, __c198, 0) as any as S.Schema<UnblockCustomerResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8839,9 +14777,10 @@ export const unpublishPaywall: API.OperationMethod<
   UnpublishPaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<UnpublishPaywallRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1856, __c58, 0) as any as S.Schema<UnpublishPaywallRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<Paywall>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8862,9 +14801,10 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c42, 8) as any as S.Schema<UpdateAppRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<UpdateAppResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(1896, __c59, 8) as any as S.Schema<UpdateAppRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<UpdateAppResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8885,13 +14825,38 @@ export const updateAudience: API.OperationMethod<
   UpdateAudienceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<UpdateAudienceRequest>,
-  output: __S(1050, __c65, 10) as any as S.Schema<Audience>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2080, __c65, 0) as any as S.Schema<UpdateAudienceRequest>,
+  output: __S(2762, __c86, 10) as any as S.Schema<Audience>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateAudience",
+}));
+
+export type UpdateChartAnnotationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Update a chart annotation Replaces the description and dates of the annotation. If `end_date` is omitted or null, the annotation becomes a single-day event. This endpoint requires the following permission(s): <code>charts_metrics:charts:read_write</code>. This endpoint belongs to the <strong>Charts & Metrics</strong> domain, which has a default rate limit of <strong>25 requests per minute</strong>. */
+export const updateChartAnnotation: API.OperationMethod<
+  UpdateChartAnnotationRequest,
+  ChartAnnotation,
+  UpdateChartAnnotationError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2112, __c66, 0) as any as S.Schema<UpdateChartAnnotationRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<ChartAnnotation>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateChartAnnotation",
 }));
 
 export type UpdateDiscountOfferError =
@@ -8908,9 +14873,10 @@ export const updateDiscountOffer: API.OperationMethod<
   UpdateDiscountOfferError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<UpdateDiscountOfferRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<UpdateDiscountOfferResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2144, __c67, 0) as any as S.Schema<UpdateDiscountOfferRequest>,
+  output: __S(3104, __c97, 0) as any as S.Schema<UpdateDiscountOfferResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8931,13 +14897,38 @@ export const updateEntitlement: API.OperationMethod<
   UpdateEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<UpdateEntitlementRequest>,
-  output: __S(1888, __c118, 0) as any as S.Schema<Entitlement>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2176, __c68, 0) as any as S.Schema<UpdateEntitlementRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<Entitlement>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateEntitlement",
+}));
+
+export type UpdateIamAttributePermissionsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Update the customer attribute permissions of a project This endpoint requires the following permission(s): <code>iam:settings:read_write</code>. This endpoint belongs to the <strong>Iam</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const updateIamAttributePermissions: API.OperationMethod<
+  UpdateIamAttributePermissionsRequest,
+  IAMAttributePermissions,
+  UpdateIamAttributePermissionsError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2212, __c69, 4) as any as S.Schema<UpdateIamAttributePermissionsRequest>,
+  output: __S(5604, __c175, 4) as any as S.Schema<IAMAttributePermissions>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateIamAttributePermissions",
 }));
 
 export type UpdateIamAuthenticationMethodError =
@@ -8954,9 +14945,10 @@ export const updateIamAuthenticationMethod: API.OperationMethod<
   UpdateIamAuthenticationMethodError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<UpdateIamAuthenticationMethodRequest>,
-  output: __S(1296, __c81, 0) as any as S.Schema<UpdateIamAuthenticationMethodResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2240, __c70, 0) as any as S.Schema<UpdateIamAuthenticationMethodRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<UpdateIamAuthenticationMethodResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8977,13 +14969,38 @@ export const updateIamSettings: API.OperationMethod<
   UpdateIamSettingsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<UpdateIamSettingsRequest>,
-  output: __S(2336, __c146, 0) as any as S.Schema<IAMSettings>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2272, __c71, 0) as any as S.Schema<UpdateIamSettingsRequest>,
+  output: __S(5696, __c178, 0) as any as S.Schema<IAMSettings>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateIamSettings",
+}));
+
+export type UpdateIntegrationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Update an integration This endpoint requires the following permission(s): <code>project_configuration:integrations:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const updateIntegration: API.OperationMethod<
+  UpdateIntegrationRequest2,
+  UpdateIntegrationResponse,
+  UpdateIntegrationError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2304, __c72, 0) as any as S.Schema<UpdateIntegrationRequest2>,
+  output: __S(3392, __c106, 0) as any as S.Schema<UpdateIntegrationResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateIntegration",
 }));
 
 export type UpdateOfferingError =
@@ -9000,9 +15017,10 @@ export const updateOffering: API.OperationMethod<
   UpdateOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<UpdateOfferingRequest>,
-  output: __S(2160, __c135, 0) as any as S.Schema<Offering>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2336, __c73, 0) as any as S.Schema<UpdateOfferingRequest>,
+  output: __S(5024, __c157, 0) as any as S.Schema<Offering>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9023,9 +15041,10 @@ export const updatePackage: API.OperationMethod<
   UpdatePackageError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<UpdatePackageRequest>,
-  output: __S(2096, __c131, 0) as any as S.Schema<Package>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2368, __c74, 0) as any as S.Schema<UpdatePackageRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<Package>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9039,16 +15058,17 @@ export type UpdatePaywallError =
   | Conflict
   | UnprocessableEntity
   | RevenueCatOpError;
-/** Update a paywall Update a paywall draft. If the paywall is already published, this updates its draft version without changing the published version. This endpoint requires the following permission(s): <code>project_configuration:offerings:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+/** Update a paywall Updates a paywall. Only `revision` is required: send it together with the fields you want to change and the rest are left unchanged. For example, send `revision` and `offering_id` to attach or detach the paywall without touching its draft content. This endpoint requires the following permission(s): <code>project_configuration:offerings:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
 export const updatePaywall: API.OperationMethod<
   UpdatePaywallRequest,
   Paywall,
   UpdatePaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(817, __c51, 1) as any as S.Schema<UpdatePaywallRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2433, __c76, 1) as any as S.Schema<UpdatePaywallRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<Paywall>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9069,13 +15089,38 @@ export const updateProduct: API.OperationMethod<
   UpdateProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<UpdateProductRequest>,
-  output: __S(1907, __c119, 3) as any as S.Schema<Product>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2464, __c77, 0) as any as S.Schema<UpdateProductRequest>,
+  output: __S(4515, __c141, 3) as any as S.Schema<Product>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateProduct",
+}));
+
+export type UpdateProjectCustomerCenterError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Update the Customer Center configuration This endpoint requires the following permission(s): <code>project_configuration:projects:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const updateProjectCustomerCenter: API.OperationMethod<
+  UpdateProjectCustomerCenterRequest,
+  CustomerCenter,
+  UpdateProjectCustomerCenterError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2499, __c78, 3) as any as S.Schema<UpdateProjectCustomerCenterRequest>,
+  output: __S(6425, __c200, 25) as any as S.Schema<CustomerCenter>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateProjectCustomerCenter",
 }));
 
 export type UpdateVirtualCurrenciesBalanceError =
@@ -9092,9 +15137,10 @@ export const updateVirtualCurrenciesBalance: API.OperationMethod<
   UpdateVirtualCurrenciesBalanceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<UpdateVirtualCurrenciesBalanceRequest>,
-  output: __S(1506, __c94, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2528, __c79, 0) as any as S.Schema<UpdateVirtualCurrenciesBalanceRequest>,
+  output: __S(3810, __c119, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9115,9 +15161,10 @@ export const updateVirtualCurrency: API.OperationMethod<
   UpdateVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<UpdateVirtualCurrencyRequest>,
-  output: __S(2562, __c160, 2) as any as S.Schema<VirtualCurrency>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2560, __c80, 0) as any as S.Schema<UpdateVirtualCurrencyRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<VirtualCurrency>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9138,9 +15185,10 @@ export const updateWebhookIntegration: API.OperationMethod<
   UpdateWebhookIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<UpdateWebhookIntegrationRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<WebhookIntegration>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRevenueCatError],
+  input: __S(2592, __c81, 0) as any as S.Schema<UpdateWebhookIntegrationRequest>,
+  output: __S(4000, __c125, 0) as any as S.Schema<WebhookIntegration>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9188,7 +15236,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(2128, __c133, 0));
+      return S.Record(S.String, __S(4960, __c155, 0));
     case 1:
       return S.Record(S.String, S.Unknown);
   }
@@ -9199,19 +15247,19 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           revision: S.NullOr(S.Number),
-          components_config: S.NullOr(__S(2128, __c133, 0)),
+          components_config: S.NullOr(__S(4960, __c155, 0)),
           default_locale: S.NullOr(S.String),
-          components_localizations: __S(32, __c2, 0),
+          components_localizations: __S(64, __c2, 0),
           automatically_scale_font_size: S.Boolean,
-          state_declarations: S.NullOr(__S(33, __c2, 1)),
-          fonts: S.optional(S.NullOr(__S(2128, __c133, 0))),
+          state_declarations: S.NullOr(__S(65, __c2, 1)),
+          fonts: S.optional(S.NullOr(__S(4960, __c155, 0))),
         }),
       ).annotate({ identifier: "PaywallComponentsVersion" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          published: S.NullOr(__S(48, __c3, 0)),
-          draft: S.NullOr(__S(48, __c3, 0)),
+          published: S.NullOr(__S(96, __c3, 0)),
+          draft: S.NullOr(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "PaywallComponents" });
     case 2:
@@ -9225,8 +15273,8 @@ function __c3(j: number): any {
           published_at: S.NullOr(S.Number),
           automatically_scale_font_size: S.Boolean,
           revision: S.Number,
-          offering: S.optional(S.NullOr(__S(2160, __c135, 0))),
-          components: S.optional(S.NullOr(__S(49, __c3, 1))),
+          offering: S.optional(__S(5024, __c157, 0)),
+          components: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "Paywall" });
   }
@@ -9237,11 +15285,19 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/entitlements", code: 200 })),
-      ).annotate({ identifier: "ListEntitlementsRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/audiences", code: 200 })),
+      ).annotate({ identifier: "ListAudiencesRequest" });
+    case 1:
+      return S.Array(__S(2762, __c86, 10));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(129, __c4, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "AudienceList" });
   }
 }
 function __c5(j: number): any {
@@ -9251,20 +15307,37 @@ function __c5(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/fonts", code: 200 })),
-      ).annotate({ identifier: "ListFontsRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/audit_logs", code: 200 })),
+      ).annotate({ identifier: "ListAuditLogsRequest" });
     case 1:
-      return S.Array(__S(1264, __c79, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(81, __c5, 1),
+          id: S.String,
+          project_id: S.String,
+          action_type: S.String,
+          target_type: S.String,
+          target_identifier: S.String,
+          actor_type: S.String,
+          actor_identifier: S.String,
+          occurred_at: S.Number,
+          additional_data: __S(4960, __c155, 0),
+        }),
+      ).annotate({ identifier: "AuditLog" });
+    case 2:
+      return S.Array(__S(161, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(162, __c5, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
-      ).annotate({ identifier: "FontList" });
+      ).annotate({ identifier: "AuditLogList" });
   }
 }
 function __c6(j: number): any {
@@ -9273,27 +15346,23 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/projects/{project_id}/iam/authentication_methods",
+            uri: "/projects/{project_id}/customers/blocked_customers",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListIamAuthenticationMethodsRequest" });
+      ).annotate({ identifier: "ListBlockedCustomersRequest" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
       return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(97, __c6, 1),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "ListIAMAuthenticationMethods" });
+        S.StructWithRest(
+          S.Struct({
+            object: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BlockedCustomerList" });
   }
 }
 function __c7(j: number): any {
@@ -9302,21 +15371,21 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/media_assets", code: 200 })),
-      ).annotate({ identifier: "ListMediaAssetsRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/annotations", code: 200 })),
+      ).annotate({ identifier: "ListChartAnnotationsRequest" });
     case 1:
-      return S.Array(__S(1330, __c83, 2));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(113, __c7, 1),
+          items: __S(5312, __c166, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
-      ).annotate({ identifier: "MediaAssetList" });
+      ).annotate({ identifier: "ChartAnnotationList" });
   }
 }
 function __c8(j: number): any {
@@ -9327,20 +15396,31 @@ function __c8(j: number): any {
           project_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/offerings", code: 200 })),
-      ).annotate({ identifier: "ListOfferingsRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/collaborators", code: 200 })),
+      ).annotate({ identifier: "ListCollaboratorsRequest" });
     case 1:
-      return S.Array(__S(2160, __c135, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(129, __c8, 1),
+          id: S.String,
+          name: S.optional(S.NullOr(S.String)),
+          email: S.String,
+          role: S.String,
+          accepted_at: S.NullOr(S.Number),
+          has_mfa: S.Boolean,
+        }),
+      ).annotate({ identifier: "Collaborator" });
+    case 2:
+      return S.Array(__S(257, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(258, __c8, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
-      ).annotate({ identifier: "OfferingList" });
+      ).annotate({ identifier: "CollaboratorList" });
   }
 }
 function __c9(j: number): any {
@@ -9349,18 +15429,17 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          offering_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/projects/{project_id}/offerings/{offering_id}/packages",
+            uri: "/projects/{project_id}/customers/{customer_id}/active_entitlements",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListPackagesRequest" });
+      ).annotate({ identifier: "ListCustomerActiveEntitlementsRequest" });
   }
 }
 function __c10(j: number): any {
@@ -9369,22 +15448,36 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/paywalls", code: 200 })),
-      ).annotate({ identifier: "ListPaywallsRequest" });
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/customers/{customer_id}/aliases",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListCustomerAliasesRequest" });
     case 1:
-      return S.Array(__S(50, __c3, 2));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(161, __c10, 1),
+          id: S.String,
+          created_at: S.Number,
+        }),
+      ).annotate({ identifier: "CustomerAlias" });
+    case 2:
+      return S.Array(__S(321, __c10, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(322, __c10, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
-      ).annotate({ identifier: "PaywallList" });
+      ).annotate({ identifier: "CustomerAliasList" });
   }
 }
 function __c11(j: number): any {
@@ -9393,12 +15486,17 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          app_id: S.optional(S.String.pipe(T.Query())),
+          customer_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/products", code: 200 })),
-      ).annotate({ identifier: "ListProductsRequest" });
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/customers/{customer_id}/attributes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListCustomerAttributesRequest" });
   }
 }
 function __c12(j: number): any {
@@ -9406,21 +15504,42 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          environment: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
-      ).annotate({ identifier: "ListProjectsRequest" });
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/customers/{customer_id}/events",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListCustomerEventsRequest" });
     case 1:
-      return S.Array(__S(1472, __c92, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(193, __c12, 1),
+          id: S.String,
+          app_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          body: __S(4960, __c155, 0),
+          created_at: S.Number,
+          occurred_at: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CustomerEvent" });
+    case 2:
+      return S.Array(__S(385, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(386, __c12, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
-      ).annotate({ identifier: "ProjectList" });
+      ).annotate({ identifier: "CustomerEventsList" });
   }
 }
 function __c13(j: number): any {
@@ -9429,17 +15548,53 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          purchase_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/projects/{project_id}/purchases/{purchase_id}/entitlements",
+            uri: "/projects/{project_id}/customers/{customer_id}/invoices",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListPurchaseEntitlementsRequest" });
+      ).annotate({ identifier: "ListCustomerInvoicesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          product_identifier: S.String,
+          product_display_name: S.NullOr(S.String),
+          product_duration: S.NullOr(S.String),
+          quantity: S.Number,
+          unit_amount: __S(1952, __c61, 0),
+        }),
+      ).annotate({ identifier: "InvoiceLineItem" });
+    case 2:
+      return S.Array(__S(417, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          total_amount: __S(1952, __c61, 0),
+          line_items: __S(418, __c13, 2),
+          issued_at: S.Number,
+          paid_at: S.NullOr(S.Number),
+          invoice_url: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "Invoice" });
+    case 4:
+      return S.Array(__S(419, __c13, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(420, __c13, 4),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CustomerInvoicesList" });
   }
 }
 function __c14(j: number): any {
@@ -9466,11 +15621,397 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/customers", code: 200 })),
+      ).annotate({ identifier: "ListCustomersRequest" });
+    case 1:
+      return S.Array(__S(3009, __c94, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(481, __c15, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CustomerList" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          discount_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/discounts/{discount_id}/discount_codes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDiscountCodesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(3169, __c99, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "DiscountCodeList" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/discounts", code: 200 })),
+      ).annotate({ identifier: "ListDiscountsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(545, __c17, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "DiscountList" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/entitlements", code: 200 })),
+      ).annotate({ identifier: "ListEntitlementsRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/fonts", code: 200 })),
+      ).annotate({ identifier: "ListFontsRequest" });
+    case 1:
+      return S.Array(__S(3264, __c102, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(609, __c19, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "FontList" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/iam/authentication_methods",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListIamAuthenticationMethodsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(641, __c20, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "ListIAMAuthenticationMethods" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration_id: S.String.pipe(T.Label()),
+          event_id: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          template: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/integrations/{integration_id}/event_deliveries",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListIntegrationEventDeliveriesRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          vendor: S.optional(S.String.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/integrations", code: 200 })),
+      ).annotate({ identifier: "ListIntegrationsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(705, __c22, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "IntegrationList" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/projects/{project_id}/integrations/vendors", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListIntegrationVendorsRequest" });
+    case 1:
+      return S.Array(__S(5856, __c183, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(737, __c23, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "IntegrationVendorList" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/media_assets", code: 200 })),
+      ).annotate({ identifier: "ListMediaAssetsRequest" });
+    case 1:
+      return S.Array(__S(3458, __c108, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(769, __c24, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "MediaAssetList" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          product_id: S.String,
+          eligibility_criteria: S.String,
+        }),
+      ).annotate({ identifier: "PackageProductIDAssociation" });
+    case 1:
+      return S.Array(__S(800, __c25, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          package_id: S.String.pipe(T.Label()),
+          products: __S(801, __c25, 1),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/packages/{package_id}/actions/attach_products",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AttachProductsToPackageRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/offerings", code: 200 })),
+      ).annotate({ identifier: "ListOfferingsRequest" });
+    case 1:
+      return S.Array(__S(5024, __c157, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(833, __c26, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "OfferingList" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          offering_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/offerings/{offering_id}/packages",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPackagesRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/paywalls", code: 200 })),
+      ).annotate({ identifier: "ListPaywallsRequest" });
+    case 1:
+      return S.Array(__S(98, __c3, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(897, __c28, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "PaywallList" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          app_id: S.optional(S.String.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/products", code: 200 })),
+      ).annotate({ identifier: "ListProductsRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
+      ).annotate({ identifier: "ListProjectsRequest" });
+    case 1:
+      return S.Array(__S(3744, __c117, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(961, __c30, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "ProjectList" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          purchase_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/purchases/{purchase_id}/entitlements",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPurchaseEntitlementsRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           customer_id: S.String.pipe(T.Label()),
           environment: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9481,22 +16022,22 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ListPurchasesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2592, __c162, 0));
+      return S.Array(__S(6464, __c202, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(256, __c16, 0),
+          items: __S(1056, __c33, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "PurchaseList" });
   }
 }
-function __c17(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9515,7 +16056,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListSubscriptionEntitlementsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9525,7 +16066,7 @@ function __c18(j: number): any {
           environment: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9536,22 +16077,22 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ListSubscriptionsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(962, __c60, 2));
+      return S.Array(__S(2050, __c64, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(304, __c19, 0),
+          items: __S(1152, __c36, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "SubscriptionList" });
   }
 }
-function __c20(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9564,353 +16105,16 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "ListVirtualCurrenciesRequest" });
     case 1:
-      return S.Array(__S(2562, __c160, 2));
+      return S.Array(__S(5922, __c185, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(321, __c20, 1),
+          items: __S(1185, __c37, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "VirtualCurrencyList" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/customers/{customer_id}/virtual_currencies",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListVirtualCurrenciesBalancesRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/projects/{project_id}/integrations/webhooks", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListWebhookIntegrationsRequest" });
-    case 1:
-      return S.Array(__S(1600, __c100, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(353, __c22, 1),
-          next_page: S.optional(S.NullOr(S.String)),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "WebhookIntegrationList" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          sort_by: S.optional(S.String.pipe(T.Query())),
-          sort_direction: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/audiences/actions/preview",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "PreviewAudienceRequest2" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          stats: __S(1024, __c64, 0),
-          customer_sample: __S(1026, __c64, 2),
-        }),
-      ).annotate({ identifier: "AudiencePreview" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          paywall_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/paywalls/{paywall_id}/actions/publish",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "PublishPaywallRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          subscription_id: S.String.pipe(T.Label()),
-          transaction_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/subscriptions/{subscription_id}/transactions/{transaction_id}/actions/refund",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RefundPlayStoreOrGalaxySubscriptionTransactionRequest" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          purchase_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/purchases/{purchase_id}/actions/refund",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RefundPurchaseRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          product_id: S.String,
-          eligibility_criteria: S.String,
-        }),
-      ).annotate({ identifier: "PackageProductIDAssociation" });
-    case 1:
-      return S.Array(__S(432, __c27, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          package_id: S.String.pipe(T.Label()),
-          products: __S(433, __c27, 1),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/packages/{package_id}/actions/attach_products",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AttachProductsToPackageRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          subscription_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/subscriptions/{subscription_id}/actions/refund",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RefundSubscriptionRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          order_id: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/{customer_id}/actions/restore_purchase_by_order_id",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RestorePurchaseByOrderIdRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          entitlement_id: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/{customer_id}/actions/revoke_granted_entitlement",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RevokeCustomerGrantedEntitlementRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          store_purchase_identifier: S.String.pipe(T.Query()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/purchases", code: 200 })),
-      ).annotate({ identifier: "SearchPurchasesRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          store_subscription_identifier: S.String.pipe(T.Query()),
-          include_scheduled: S.optional(S.Boolean.pipe(T.Query())),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/subscriptions", code: 200 })),
-      ).annotate({ identifier: "SearchSubscriptionsRequest" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.Unknown,
-          value: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "SetCustomerAttributesRequestAttributesItem" });
-    case 1:
-      return S.Array(__S(528, __c33, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          attributes: __S(529, __c33, 1),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/{customer_id}/attributes",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SetCustomerAttributesRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          target_customer_id: S.String,
-          app_ids: S.optional(S.NullOr(__S(0, __c0, 0))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/{customer_id}/actions/transfer",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "TransferCustomerDataRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            source_customer: __S(1137, __c71, 1),
-            target_customer: __S(1137, __c71, 1),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "Transfer" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          entitlement_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/entitlements/{entitlement_id}/actions/unarchive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UnarchiveEntitlementRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          offering_id: S.String.pipe(T.Label()),
-          unarchive_referenced_entities: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/offerings/{offering_id}/actions/unarchive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UnarchiveOfferingRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          product_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/products/{product_id}/actions/unarchive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UnarchiveProductRequest" });
   }
 }
 function __c38(j: number): any {
@@ -9945,6 +16149,334 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/customers/{customer_id}/virtual_currencies",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListVirtualCurrenciesBalancesRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/projects/{project_id}/integrations/webhooks", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListWebhookIntegrationsRequest" });
+    case 1:
+      return S.Array(__S(4000, __c125, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(1281, __c40, 1),
+          next_page: S.optional(S.NullOr(S.String)),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "WebhookIntegrationList" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          sort_by: S.optional(S.String.pipe(T.Query())),
+          sort_direction: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/audiences/actions/preview",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PreviewAudienceRequest2" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          stats: __S(2720, __c85, 0),
+          customer_sample: __S(2722, __c85, 2),
+        }),
+      ).annotate({ identifier: "AudiencePreview" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          paywall_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/paywalls/{paywall_id}/actions/publish",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PublishPaywallRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          subscription_id: S.String.pipe(T.Label()),
+          transaction_id: S.String.pipe(T.Label()),
+          revoke: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/subscriptions/{subscription_id}/transactions/{transaction_id}/actions/refund",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RefundPlayStoreOrGalaxySubscriptionTransactionRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          purchase_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/purchases/{purchase_id}/actions/refund",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RefundPurchaseRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          subscription_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/subscriptions/{subscription_id}/actions/refund",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RefundSubscriptionRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          order_id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/customers/{customer_id}/actions/restore_purchase_by_order_id",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RestorePurchaseByOrderIdRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          entitlement_id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/customers/{customer_id}/actions/revoke_granted_entitlement",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RevokeCustomerGrantedEntitlementRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          store_purchase_identifier: S.String.pipe(T.Query()),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/purchases", code: 200 })),
+      ).annotate({ identifier: "SearchPurchasesRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/customers/blocked_customers/{customer_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BlockCustomerRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          store_subscription_identifier: S.String.pipe(T.Query()),
+          include_scheduled: S.optional(S.Boolean.pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/subscriptions", code: 200 })),
+      ).annotate({ identifier: "SearchSubscriptionsRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SetCustomerAttributesRequestAttributesItem" });
+    case 1:
+      return S.Array(__S(1632, __c51, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          attributes: __S(1633, __c51, 1),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/customers/{customer_id}/attributes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetCustomerAttributesRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          target_customer_id: S.String,
+          app_ids: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/customers/{customer_id}/actions/transfer",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TransferCustomerDataRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            source_customer: __S(3009, __c94, 1),
+            target_customer: __S(3009, __c94, 1),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "Transfer" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          entitlement_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/entitlements/{entitlement_id}/actions/unarchive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnarchiveEntitlementRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          offering_id: S.String.pipe(T.Label()),
+          unarchive_referenced_entities: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/offerings/{offering_id}/actions/unarchive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnarchiveOfferingRequest" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          product_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/products/{product_id}/actions/unarchive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnarchiveProductRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           virtual_currency_code: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9956,7 +16488,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "UnarchiveVirtualCurrencyRequest" });
   }
 }
-function __c40(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9973,7 +16505,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "UnblockCustomerRequest" });
   }
 }
-function __c41(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9990,7 +16522,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UnpublishPaywallRequest" });
   }
 }
-function __c42(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10065,298 +16597,19 @@ function __c42(j: number): any {
           project_id: S.String.pipe(T.Label()),
           app_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          amazon: S.optional(__S(673, __c42, 1)),
-          app_store: S.optional(__S(674, __c42, 2)),
-          mac_app_store: S.optional(__S(675, __c42, 3)),
-          play_store: S.optional(__S(676, __c42, 4)),
-          stripe: S.optional(__S(677, __c42, 5)),
-          rc_billing: S.optional(__S(678, __c42, 6)),
-          roku: S.optional(__S(672, __c42, 0)),
-          paddle: S.optional(__S(679, __c42, 7)),
+          amazon: S.optional(__S(1889, __c59, 1)),
+          app_store: S.optional(__S(1890, __c59, 2)),
+          mac_app_store: S.optional(__S(1891, __c59, 3)),
+          play_store: S.optional(__S(1892, __c59, 4)),
+          stripe: S.optional(__S(1893, __c59, 5)),
+          rc_billing: S.optional(__S(1894, __c59, 6)),
+          roku: S.optional(__S(1888, __c59, 0)),
+          paddle: S.optional(__S(1895, __c59, 7)),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/apps/{app_id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppRequest" });
   }
 }
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          audience_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          rules: S.optional(__S(1044, __c65, 4)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/audiences/{audience_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateAudienceRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          discount_id: S.String.pipe(T.Label()),
-          customer_facing_name: S.optional(S.String),
-          type: S.optional(S.String),
-          percentage: S.optional(S.Number),
-          fixed_amounts: S.optional(__S(1169, __c73, 1)),
-          duration_mode: S.optional(S.String),
-          eligibility: S.optional(S.String),
-          time_window: S.optional(S.String),
-          product_identifiers: S.optional(__S(0, __c0, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/projects/{project_id}/discounts/{discount_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDiscountOfferRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          entitlement_id: S.String.pipe(T.Label()),
-          display_name: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/entitlements/{entitlement_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateEntitlementRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          authentication_method_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          sender_name: S.optional(S.NullOr(S.String)),
-          reply_to_email: S.optional(S.NullOr(S.String)),
-          code_expiration_minutes: S.optional(S.NullOr(S.Number)),
-          magic_link_expiration_minutes: S.optional(S.NullOr(S.Number)),
-          issuer_url: S.optional(S.String),
-          client_id: S.optional(S.NullOr(S.String)),
-          client_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          requested_scopes: S.optional(S.NullOr(__S(0, __c0, 0))),
-          app_user_id_claim: S.optional(S.NullOr(S.String)),
-          authorization_params: S.optional(S.NullOr(__S(1072, __c67, 0))),
-          id_token_iat_freshness_seconds: S.optional(S.NullOr(S.Number)),
-          app_ids: S.optional(S.NullOr(__S(0, __c0, 0))),
-          primary_app_id: S.optional(S.NullOr(S.String)),
-          facebook_app_id: S.optional(S.String),
-          app_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          firebase_project_id: S.optional(S.String),
-          api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          auth_domain: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/iam/authentication_methods/{authentication_method_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateIamAuthenticationMethodRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          migration_mode: S.optional(S.String),
-          anonymous_migration_mode: S.optional(S.String),
-          sdk_virtual_currency_spend_enabled: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/iam/settings", code: 200 })),
-      ).annotate({ identifier: "UpdateIamSettingsRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          offering_id: S.String.pipe(T.Label()),
-          display_name: S.optional(S.String),
-          is_current: S.optional(S.Boolean),
-          metadata: S.optional(S.NullOr(__S(2128, __c133, 0))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/offerings/{offering_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateOfferingRequest" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/blocked_customers/{customer_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BlockCustomerRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          package_id: S.String.pipe(T.Label()),
-          display_name: S.optional(S.String),
-          position: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/packages/{package_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdatePackageRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          paywall_id: S.String.pipe(T.Label()),
-          revision: S.Number,
-          components_config: S.optional(__S(2128, __c133, 0)),
-          components_localizations: S.optional(__S(32, __c2, 0)),
-          default_locale: S.optional(S.String),
-          offering_id: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          automatically_scale_font_size: S.optional(S.Boolean),
-          exit_offers: S.optional(S.NullOr(__S(2128, __c133, 0))),
-          state_declarations: S.optional(S.NullOr(__S(816, __c51, 0))),
-          play_store_product_change_mode: S.optional(S.NullOr(__S(2128, __c133, 0))),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/projects/{project_id}/paywalls/{paywall_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdatePaywallRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          product_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
-          display_name: S.optional(S.String),
-          type: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/products/{product_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateProductRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
-          adjustments: __S(1520, __c95, 0),
-          reference: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/{customer_id}/virtual_currencies/update_balance",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateVirtualCurrenciesBalanceRequest" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          virtual_currency_code: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          description: S.optional(S.NullOr(S.String)),
-          product_grants: S.optional(S.NullOr(__S(1553, __c97, 1))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/virtual_currencies/{virtual_currency_code}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateVirtualCurrencyRequest" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          webhook_integration_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          url: S.optional(S.String),
-          authorization_header: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          environment: S.optional(S.NullOr(S.String)),
-          event_types: S.optional(S.NullOr(__S(1584, __c99, 0))),
-          app_id: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/integrations/webhooks/{webhook_integration_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateWebhookIntegrationRequest" });
-  }
-}
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10373,7 +16626,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "CancelSubscriptionRequest" });
   }
 }
-function __c57(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10390,22 +16643,22 @@ function __c57(j: number): any {
       ).annotate({ identifier: "MonetaryAmount" });
   }
 }
-function __c58(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1888, __c118, 0));
+      return S.Array(__S(4480, __c140, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(928, __c58, 0),
+          items: __S(1984, __c62, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "SubscriptionEntitlements" });
   }
 }
-function __c59(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10416,18 +16669,18 @@ function __c59(j: number): any {
       ).annotate({ identifier: "Redemption" });
   }
 }
-function __c60(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            product: S.optional(S.NullOr(__S(1907, __c119, 3))),
+            product: S.optional(__S(4515, __c141, 3)),
             current_period_starts_at: S.optional(S.NullOr(S.Number)),
             current_period_ends_at: S.optional(S.NullOr(S.Number)),
             store_subscription_identifier: S.optional(S.NullOr(S.String)),
-            auto_renewal_status: S.optional(S.NullOr(S.String)),
-            status: S.optional(S.NullOr(S.String)),
+            auto_renewal_status: S.optional(S.String),
+            status: S.optional(S.String),
             pending_payment: S.optional(S.NullOr(S.Boolean)),
             gives_access: S.optional(S.NullOr(S.Boolean)),
           }),
@@ -10460,23 +16713,429 @@ function __c60(j: number): any {
           pending_payment: S.Boolean,
           auto_renewal_status: S.String,
           status: S.String,
-          total_revenue_in_usd: __S(912, __c57, 0),
+          total_revenue_in_usd: __S(1952, __c61, 0),
           presented_offering_id: S.NullOr(S.String),
-          entitlements: __S(929, __c58, 1),
+          entitlements: __S(1985, __c62, 1),
           environment: S.String,
           store: S.String,
           store_subscription_identifier: S.String,
           ownership: S.String,
-          pending_changes: S.optional(S.NullOr(__S(960, __c60, 0))),
+          pending_changes: S.optional(S.NullOr(__S(2048, __c64, 0))),
           country: S.optional(S.NullOr(S.String)),
           management_url: S.NullOr(S.String),
-          redemption: S.optional(S.NullOr(__S(944, __c59, 0))),
-          product_change: S.optional(__S(961, __c60, 1)),
+          redemption: S.optional(S.NullOr(__S(2016, __c63, 0))),
+          product_change: S.optional(__S(2049, __c64, 1)),
         }),
       ).annotate({ identifier: "Subscription" });
   }
 }
-function __c61(j: number): any {
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          audience_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          rules: S.optional(__S(2756, __c86, 4)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/audiences/{audience_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAudienceRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          annotation_id: S.String.pipe(T.Label()),
+          description: S.String,
+          start_date: S.String,
+          end_date: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/annotations/{annotation_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateChartAnnotationRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          discount_id: S.String.pipe(T.Label()),
+          customer_facing_name: S.optional(S.String),
+          type: S.optional(S.String),
+          percentage: S.optional(S.Number),
+          fixed_amounts: S.optional(__S(3073, __c96, 1)),
+          duration_mode: S.optional(S.String),
+          eligibility: S.optional(S.String),
+          time_window: S.optional(S.String),
+          product_identifiers: S.optional(__S(0, __c0, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/projects/{project_id}/discounts/{discount_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDiscountOfferRequest" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          entitlement_id: S.String.pipe(T.Label()),
+          display_name: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/entitlements/{entitlement_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateEntitlementRequest" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          read_permission: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UpdateIamAttributePermissionsRequestReservedDefaults" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          read_permission: S.optional(S.NullOr(S.String)),
+          write_permission: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UpdateIamAttributePermissionsRequestCustomDefaults" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          read_permission: S.optional(S.NullOr(S.String)),
+          write_permission: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UpdateIamAttributePermissionsRequestCustomOverridesItem" });
+    case 3:
+      return S.Array(__S(2210, __c69, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          reserved_defaults: S.optional(__S(2208, __c69, 0)),
+          custom_defaults: S.optional(__S(2209, __c69, 1)),
+          custom_overrides: S.optional(__S(2211, __c69, 3)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/iam/attribute_permissions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateIamAttributePermissionsRequest" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          authentication_method_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          sender_name: S.optional(S.NullOr(S.String)),
+          reply_to_email: S.optional(S.NullOr(S.String)),
+          code_expiration_minutes: S.optional(S.NullOr(S.Number)),
+          magic_link_expiration_minutes: S.optional(S.NullOr(S.Number)),
+          issuer_url: S.optional(S.String),
+          client_id: S.optional(S.NullOr(S.String)),
+          client_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          requested_scopes: S.optional(S.NullOr(__S(0, __c0, 0))),
+          app_user_id_claim: S.optional(S.NullOr(S.String)),
+          authorization_params: S.optional(S.NullOr(__S(2880, __c90, 0))),
+          id_token_iat_freshness_seconds: S.optional(S.NullOr(S.Number)),
+          app_ids: S.optional(S.NullOr(__S(0, __c0, 0))),
+          primary_app_id: S.optional(S.NullOr(S.String)),
+          services_id: S.optional(S.NullOr(S.String)),
+          facebook_app_id: S.optional(S.String),
+          app_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          firebase_project_id: S.optional(S.String),
+          api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          auth_domain: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/iam/authentication_methods/{authentication_method_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateIamAuthenticationMethodRequest" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          migration_mode: S.optional(S.String),
+          anonymous_migration_mode: S.optional(S.String),
+          sdk_virtual_currency_spend_enabled: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/iam/settings", code: 200 })),
+      ).annotate({ identifier: "UpdateIamSettingsRequest" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration_id: S.String.pipe(T.Label()),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/integrations/{integration_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateIntegrationRequest2" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          offering_id: S.String.pipe(T.Label()),
+          display_name: S.optional(S.String),
+          is_current: S.optional(S.Boolean),
+          metadata: S.optional(S.NullOr(__S(4960, __c155, 0))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/offerings/{offering_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateOfferingRequest" });
+  }
+}
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          package_id: S.String.pipe(T.Label()),
+          display_name: S.optional(S.String),
+          position: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/packages/{package_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePackageRequest" });
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          app_id: S.String.pipe(T.Label()),
+          environment: S.optional(S.String),
+          overwrite: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/apps/{app_id}/actions/configure_app_store_server_notifications",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ConfigureAppStoreServerNotificationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            object: S.String,
+            app_id: S.String,
+            environment: S.String,
+            status: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AppStoreServerNotificationsConfiguration" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          paywall_id: S.String.pipe(T.Label()),
+          revision: S.Number,
+          components_config: S.optional(__S(4960, __c155, 0)),
+          components_localizations: S.optional(__S(64, __c2, 0)),
+          default_locale: S.optional(S.String),
+          offering_id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          automatically_scale_font_size: S.optional(S.Boolean),
+          exit_offers: S.optional(S.NullOr(__S(4960, __c155, 0))),
+          state_declarations: S.optional(S.NullOr(__S(2432, __c76, 0))),
+          play_store_product_change_mode: S.optional(S.NullOr(__S(4960, __c155, 0))),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/projects/{project_id}/paywalls/{paywall_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePaywallRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          product_id: S.String.pipe(T.Label()),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+          display_name: S.optional(S.String),
+          type: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/products/{product_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateProductRequest" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+    case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(2496, __c78, 0)));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.String,
+          supported: __S(0, __c0, 0),
+          localized_strings: __S(2497, __c78, 1),
+        }),
+      ).annotate({ identifier: "CustomerCenterLocalizationUpdate" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          locales: S.optional(__S(0, __c0, 0).pipe(T.Query())),
+          screens: S.optional(__S(6405, __c200, 5)),
+          appearance: S.optional(__S(6407, __c200, 7)),
+          localization: S.optional(__S(2498, __c78, 2)),
+          promotional_offers: S.optional(__S(6417, __c200, 17)),
+          support: S.optional(__S(6420, __c200, 20)),
+          change_plans: S.optional(__S(6424, __c200, 24)),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/projects/{project_id}/customer_center", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateProjectCustomerCenterRequest" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
+          adjustments: __S(3840, __c120, 0),
+          reference: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/customers/{customer_id}/virtual_currencies/update_balance",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateVirtualCurrenciesBalanceRequest" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          virtual_currency_code: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          product_grants: S.optional(S.NullOr(__S(3905, __c122, 1))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/virtual_currencies/{virtual_currency_code}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateVirtualCurrencyRequest" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          webhook_integration_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          url: S.optional(S.String),
+          authorization_header: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          environment: S.optional(S.NullOr(S.String)),
+          event_types: S.optional(S.NullOr(__S(3968, __c124, 0))),
+          app_id: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/integrations/webhooks/{webhook_integration_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateWebhookIntegrationRequest" });
+  }
+}
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10487,7 +17146,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CreateAppRequest" });
   }
 }
-function __c62(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -10495,19 +17154,19 @@ function __c62(j: number): any {
       });
   }
 }
-function __c63(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           name: S.String,
-          rules: __S(1044, __c65, 4),
+          rules: __S(2756, __c86, 4),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/audiences", code: 200 })),
       ).annotate({ identifier: "CreateAudienceRequest" });
   }
 }
-function __c64(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10536,34 +17195,34 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "AudienceSampleItem" });
     case 2:
-      return S.Array(__S(1025, __c64, 1));
+      return S.Array(__S(2721, __c85, 1));
   }
 }
-function __c65(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          field: S.Unknown,
+          field: S.String,
           operator: S.String,
           value: S.optional(S.String),
           currency: S.optional(S.String),
         }),
       ).annotate({ identifier: "AudienceRuleCondition" });
     case 1:
-      return S.Array(__S(1040, __c65, 0));
+      return S.Array(__S(2752, __c86, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(1041, __c65, 1),
+          conditions: __S(2753, __c86, 1),
         }),
       ).annotate({ identifier: "AudienceRulesGroupsItem" });
     case 3:
-      return S.Array(__S(1042, __c65, 2));
+      return S.Array(__S(2754, __c86, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(1043, __c65, 3),
+          groups: __S(2755, __c86, 3),
         }),
       ).annotate({ identifier: "AudienceRules" });
     case 5:
@@ -10576,7 +17235,7 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "AudienceTargetingRuleReference" });
     case 6:
-      return S.Array(__S(1045, __c65, 5));
+      return S.Array(__S(2757, __c86, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -10587,13 +17246,13 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "AudienceExperimentReference" });
     case 8:
-      return S.Array(__S(1047, __c65, 7));
+      return S.Array(__S(2759, __c86, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          targeting_rules: __S(1046, __c65, 6),
-          experiments: __S(1048, __c65, 8),
+          targeting_rules: __S(2758, __c86, 6),
+          experiments: __S(2760, __c86, 8),
         }),
       ).annotate({ identifier: "AudienceUsedBy" });
     case 10:
@@ -10604,17 +17263,44 @@ function __c65(j: number): any {
           project_id: S.String,
           customer_list_id: S.String,
           name: S.String,
-          rules: __S(1044, __c65, 4),
+          rules: __S(2756, __c86, 4),
           created_at: S.Number,
           updated_at: S.NullOr(S.Number),
-          stats: S.optional(__S(1024, __c64, 0)),
-          customer_sample: S.optional(__S(1026, __c64, 2)),
-          used_by: S.optional(__S(1049, __c65, 9)),
+          stats: S.optional(__S(2720, __c85, 0)),
+          customer_sample: S.optional(__S(2722, __c85, 2)),
+          used_by: S.optional(__S(2761, __c86, 9)),
         }),
       ).annotate({ identifier: "Audience" });
   }
 }
-function __c66(j: number): any {
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          description: S.String,
+          start_date: S.String,
+          end_date: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/annotations", code: 200 })),
+      ).annotate({ identifier: "CreateChartAnnotationRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          description: S.String,
+          start_date: S.String,
+          end_date: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ChartAnnotation" });
+  }
+}
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10624,7 +17310,7 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "CreateChartSubscriberListExportRequestFiltersItem" });
     case 1:
-      return S.Array(__S(1056, __c66, 0));
+      return S.Array(__S(2848, __c89, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10634,8 +17320,8 @@ function __c66(j: number): any {
           start_date: S.optional(S.String),
           end_date: S.optional(S.String),
           segment: S.optional(S.String),
-          filters: S.optional(__S(1057, __c66, 1)),
-          selectors: S.optional(__S(1072, __c67, 0)),
+          filters: S.optional(__S(2849, __c89, 1)),
+          selectors: S.optional(__S(2880, __c90, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10646,34 +17332,34 @@ function __c66(j: number): any {
       ).annotate({ identifier: "CreateChartSubscriberListExportRequest" });
   }
 }
-function __c67(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c68(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.Unknown,
+          name: S.String,
           value: S.String,
         }),
       ).annotate({ identifier: "CreateCustomerRequestAttributesItem" });
     case 1:
-      return S.Array(__S(1088, __c68, 0));
+      return S.Array(__S(2912, __c91, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String,
-          attributes: S.optional(__S(1089, __c68, 1)),
+          attributes: S.optional(__S(2913, __c91, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/customers", code: 200 })),
       ).annotate({ identifier: "CreateCustomerRequest" });
   }
 }
-function __c69(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10684,19 +17370,19 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "CustomerEntitlement" });
     case 1:
-      return S.Array(__S(1104, __c69, 0));
+      return S.Array(__S(2944, __c92, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(1105, __c69, 1),
+          items: __S(2945, __c92, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "CustomerActiveEntitlementList" });
   }
 }
-function __c70(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10708,19 +17394,19 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "CustomerAttribute" });
     case 1:
-      return S.Array(__S(1120, __c70, 0));
+      return S.Array(__S(2976, __c93, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(1121, __c70, 1),
+          items: __S(2977, __c93, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "CustomerAttributeList" });
   }
 }
-function __c71(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10743,14 +17429,14 @@ function __c71(j: number): any {
           last_seen_country: S.NullOr(S.String),
           last_seen_platform: S.NullOr(S.String),
           last_seen_platform_version: S.NullOr(S.String),
-          active_entitlements: S.optional(S.NullOr(__S(1106, __c69, 2))),
-          experiment: S.optional(S.NullOr(__S(1136, __c71, 0))),
-          attributes: S.optional(S.NullOr(__S(1122, __c70, 2))),
+          active_entitlements: S.optional(__S(2946, __c92, 2)),
+          experiment: S.optional(S.NullOr(__S(3008, __c94, 0))),
+          attributes: S.optional(__S(2978, __c93, 2)),
         }),
       ).annotate({ identifier: "Customer" });
   }
 }
-function __c72(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10760,7 +17446,7 @@ function __c72(j: number): any {
           customer_facing_name: S.String,
           type: S.String,
           percentage: S.optional(S.Number),
-          fixed_amounts: S.optional(__S(1169, __c73, 1)),
+          fixed_amounts: S.optional(__S(3073, __c96, 1)),
           duration_mode: S.String,
           eligibility: S.String,
           time_window: S.optional(S.String),
@@ -10769,7 +17455,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CreateDiscountRequest" });
   }
 }
-function __c73(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10779,10 +17465,10 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "CreateDiscountRequestFixedAmountsValue" });
     case 1:
-      return S.Record(S.String, __S(1168, __c73, 0));
+      return S.Record(S.String, __S(3072, __c96, 0));
   }
 }
-function __c74(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -10790,7 +17476,7 @@ function __c74(j: number): any {
       });
   }
 }
-function __c75(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10807,12 +17493,12 @@ function __c75(j: number): any {
         ),
       ).annotate({ identifier: "CreateDiscountCodesRequest" });
     case 1:
-      return S.suspend(() => __S(1217, __c76, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3169, __c99, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateDiscountCodesResponse",
       });
   }
 }
-function __c76(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10823,10 +17509,10 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "DiscountCode" });
     case 1:
-      return S.Array(__S(1216, __c76, 0));
+      return S.Array(__S(3168, __c99, 0));
   }
 }
-function __c77(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10838,7 +17524,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "CreateEntitlementRequest" });
   }
 }
-function __c78(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10851,7 +17537,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "CreateFontRequest" });
   }
 }
-function __c79(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10868,7 +17554,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "Font" });
   }
 }
-function __c80(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10885,7 +17571,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "CreateIamAuthenticationMethodRequest" });
   }
 }
-function __c81(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -10893,7 +17579,26 @@ function __c81(j: number): any {
       });
   }
 }
-function __c82(j: number): any {
+function __c105(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/integrations", code: 200 })),
+      ).annotate({ identifier: "CreateIntegrationRequest2" });
+  }
+}
+function __c106(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateIntegrationResponse",
+      });
+  }
+}
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10906,7 +17611,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "CreateMediaAssetRequest" });
   }
 }
-function __c83(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10919,7 +17624,7 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "MediaAssetFormat" });
     case 1:
-      return S.Record(S.String, __S(1328, __c83, 0));
+      return S.Record(S.String, __S(3456, __c108, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10930,18 +17635,18 @@ function __c83(j: number): any {
           original_size: S.Number,
           original_width: S.NullOr(S.Number),
           original_height: S.NullOr(S.Number),
-          formats: S.NullOr(__S(1329, __c83, 1)),
+          formats: S.NullOr(__S(3457, __c108, 1)),
           alt_text: S.NullOr(S.String),
           is_decorative: S.Boolean,
           asset_base_url: S.NullOr(S.String),
           asset_type: S.String,
-          video_metadata: S.NullOr(__S(2128, __c133, 0)),
+          video_metadata: S.NullOr(__S(4960, __c155, 0)),
           transcoding_status: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MediaAsset" });
   }
 }
-function __c84(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10949,12 +17654,12 @@ function __c84(j: number): any {
           project_id: S.String.pipe(T.Label()),
           lookup_key: S.String,
           display_name: S.String,
-          metadata: S.optional(S.NullOr(__S(2128, __c133, 0))),
+          metadata: S.optional(S.NullOr(__S(4960, __c155, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/offerings", code: 200 })),
       ).annotate({ identifier: "CreateOfferingRequest" });
   }
 }
-function __c85(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10974,7 +17679,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreatePackagesRequest" });
   }
 }
-function __c86(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10985,7 +17690,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CreatePaywallRequest2" });
   }
 }
-function __c87(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11003,7 +17708,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "CreatePaywallVersionRequest" });
   }
 }
-function __c88(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11014,20 +17719,20 @@ function __c88(j: number): any {
             name: S.String,
             revision: S.Number,
             created_at: S.Number,
-            components_config: S.NullOr(__S(2128, __c133, 0)),
-            components_localizations: S.NullOr(__S(32, __c2, 0)),
+            components_config: S.NullOr(__S(4960, __c155, 0)),
+            components_localizations: S.NullOr(__S(64, __c2, 0)),
             default_locale: S.NullOr(S.String),
             automatically_scale_font_size: S.Boolean,
-            exit_offers: S.NullOr(__S(2128, __c133, 0)),
-            state_declarations: S.NullOr(__S(33, __c2, 1)),
-            play_store_product_change_mode: S.NullOr(__S(2128, __c133, 0)),
+            exit_offers: S.NullOr(__S(4960, __c155, 0)),
+            state_declarations: S.NullOr(__S(65, __c2, 1)),
+            play_store_product_change_mode: S.NullOr(__S(4960, __c155, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PaywallVersion" });
   }
 }
-function __c89(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11044,13 +17749,13 @@ function __c89(j: number): any {
           app_id: S.String,
           type: S.String,
           display_name: S.optional(S.NullOr(S.String)),
-          subscription: S.optional(S.NullOr(__S(1424, __c89, 0))),
+          subscription: S.optional(S.NullOr(__S(3648, __c114, 0))),
           title: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/products", code: 200 })),
       ).annotate({ identifier: "CreateProductRequest" });
   }
 }
-function __c90(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11079,24 +17784,25 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            created_product: __S(1441, __c90, 1),
+            created_product: __S(3681, __c115, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "StoreProductCreation" });
   }
 }
-function __c91(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
+          organization_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c92(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11111,7 +17817,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "Project" });
   }
 }
-function __c93(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11119,7 +17825,7 @@ function __c93(j: number): any {
           project_id: S.String.pipe(T.Label()),
           customer_id: S.String.pipe(T.Label()),
           include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
-          adjustments: __S(1520, __c95, 0),
+          adjustments: __S(3840, __c120, 0),
           reference: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -11131,7 +17837,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "CreateVirtualCurrenciesTransactionRequest" });
   }
 }
-function __c94(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11139,30 +17845,30 @@ function __c94(j: number): any {
           object: S.String,
           currency_code: S.String,
           balance: S.Number,
-          description: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualCurrencyBalance" });
     case 1:
-      return S.Array(__S(1504, __c94, 0));
+      return S.Array(__S(3808, __c119, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(1505, __c94, 1),
+          items: __S(3809, __c119, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "VirtualCurrenciesBalancesList" });
   }
 }
-function __c95(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c96(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11171,14 +17877,14 @@ function __c96(j: number): any {
           code: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          product_grants: S.optional(S.NullOr(__S(1553, __c97, 1))),
+          product_grants: S.optional(S.NullOr(__S(3905, __c122, 1))),
         }).pipe(
           T.Http({ method: "POST", uri: "/projects/{project_id}/virtual_currencies", code: 200 }),
         ),
       ).annotate({ identifier: "CreateVirtualCurrencyRequest" });
   }
 }
-function __c97(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11190,10 +17896,10 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "VirtualCurrencyProductGrantInput" });
     case 1:
-      return S.Array(__S(1552, __c97, 0));
+      return S.Array(__S(3904, __c122, 0));
   }
 }
-function __c98(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11203,8 +17909,9 @@ function __c98(j: number): any {
           url: S.String,
           authorization_header: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           environment: S.optional(S.NullOr(S.String)),
-          event_types: S.optional(S.NullOr(__S(1584, __c99, 0))),
+          event_types: S.optional(S.NullOr(__S(3968, __c124, 0))),
           app_id: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11215,13 +17922,13 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateWebhookIntegrationRequest" });
   }
 }
-function __c99(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c100(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11234,13 +17941,14 @@ function __c100(j: number): any {
           environment: S.NullOr(S.String),
           event_types: S.optional(S.NullOr(__S(0, __c0, 0))),
           app_id: S.NullOr(S.String),
+          status: S.String,
           signing_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           created_at: S.Number,
         }),
       ).annotate({ identifier: "WebhookIntegration" });
   }
 }
-function __c101(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11253,7 +17961,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "DeleteAppRequest" });
   }
 }
-function __c102(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11265,7 +17973,24 @@ function __c102(j: number): any {
       ).annotate({ identifier: "DeletedObject" });
   }
 }
-function __c103(j: number): any {
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          annotation_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/projects/{project_id}/annotations/{annotation_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteChartAnnotationRequest" });
+  }
+}
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11282,7 +18007,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "DeleteCustomerRequest" });
   }
 }
-function __c104(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11299,7 +18024,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "DeleteDiscountRequest" });
   }
 }
-function __c105(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11317,7 +18042,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "DeleteDiscountCodeRequest" });
   }
 }
-function __c106(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11334,7 +18059,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DeleteEntitlementRequest" });
   }
 }
-function __c107(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11351,7 +18076,24 @@ function __c107(j: number): any {
       ).annotate({ identifier: "DeleteIamAuthenticationMethodRequest" });
   }
 }
-function __c108(j: number): any {
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/projects/{project_id}/integrations/{integration_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteIntegrationRequest" });
+  }
+}
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11368,7 +18110,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DeleteOfferingRequest" });
   }
 }
-function __c109(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11385,7 +18127,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "DeletePackageFromOfferingRequest" });
   }
 }
-function __c110(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11402,93 +18144,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "DeletePaywallRequest" });
   }
 }
-function __c111(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          product_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/projects/{project_id}/products/{product_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProductRequest" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          virtual_currency_code: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/projects/{project_id}/virtual_currencies/{virtual_currency_code}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteVirtualCurrencyRequest" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          webhook_integration_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/projects/{project_id}/integrations/webhooks/{webhook_integration_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteWebhookIntegrationRequest" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          paywall_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/paywalls/{paywall_id}/actions/detach_offering",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DetachOfferingFromPaywallRequest" });
-  }
-}
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          entitlement_id: S.String.pipe(T.Label()),
-          product_ids: __S(0, __c0, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/entitlements/{entitlement_id}/actions/detach_products",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DetachProductsFromEntitlementRequest" });
-  }
-}
-function __c116(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11505,22 +18161,22 @@ function __c116(j: number): any {
       ).annotate({ identifier: "ArchiveEntitlementRequest" });
   }
 }
-function __c117(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1907, __c119, 3));
+      return S.Array(__S(4515, __c141, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(1872, __c117, 0),
+          items: __S(4448, __c139, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "EntitlementProducts" });
   }
 }
-function __c118(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11532,12 +18188,12 @@ function __c118(j: number): any {
           lookup_key: S.String,
           display_name: S.String,
           created_at: S.Number,
-          products: S.optional(S.NullOr(__S(1873, __c117, 1))),
+          products: S.optional(S.NullOr(__S(4449, __c139, 1))),
         }),
       ).annotate({ identifier: "Entitlement" });
   }
 }
-function __c119(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11576,18 +18232,104 @@ function __c119(j: number): any {
           id: S.String,
           store_identifier: S.String,
           type: S.String,
-          subscription: S.optional(S.NullOr(__S(1904, __c119, 0))),
-          one_time: S.optional(S.NullOr(__S(1905, __c119, 1))),
+          subscription: S.optional(S.NullOr(__S(4512, __c141, 0))),
+          one_time: S.optional(S.NullOr(__S(4513, __c141, 1))),
           created_at: S.Number,
           app_id: S.String,
           app: S.optional(S.NullOr(S.Unknown)),
-          indicative_price: S.optional(S.NullOr(__S(1906, __c119, 2))),
+          indicative_price: S.optional(S.NullOr(__S(4514, __c141, 2))),
           display_name: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "Product" });
   }
 }
-function __c120(j: number): any {
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          product_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/projects/{project_id}/products/{product_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProductRequest" });
+  }
+}
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          virtual_currency_code: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/projects/{project_id}/virtual_currencies/{virtual_currency_code}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteVirtualCurrencyRequest" });
+  }
+}
+function __c144(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          webhook_integration_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/projects/{project_id}/integrations/webhooks/{webhook_integration_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteWebhookIntegrationRequest" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          paywall_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/paywalls/{paywall_id}/actions/detach_offering",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DetachOfferingFromPaywallRequest" });
+  }
+}
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          entitlement_id: S.String.pipe(T.Label()),
+          product_ids: __S(0, __c0, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/entitlements/{entitlement_id}/actions/detach_products",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DetachProductsFromEntitlementRequest" });
+  }
+}
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11605,7 +18347,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "DetachProductsFromPackageRequest" });
   }
 }
-function __c121(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11622,7 +18364,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "DisableDiscountRequest" });
   }
 }
-function __c122(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11638,7 +18380,7 @@ function __c122(j: number): any {
           paywall_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           source_version: S.optional(S.String),
-          offering: S.optional(__S(1952, __c122, 0)),
+          offering: S.optional(__S(4768, __c149, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11649,7 +18391,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "DuplicatePaywallRequest" });
   }
 }
-function __c123(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11666,7 +18408,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "EnableDiscountRequest" });
   }
 }
-function __c124(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11684,7 +18426,144 @@ function __c124(j: number): any {
       ).annotate({ identifier: "ExtendSubscriptionRequest2" });
   }
 }
-function __c125(j: number): any {
+function __c152(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          offering_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/offerings/{offering_id}/actions/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveOfferingRequest" });
+  }
+}
+function __c153(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          lookup_key: S.String,
+          display_name: S.String,
+          position: S.NullOr(S.Number),
+          created_at: S.Number,
+          products: S.optional(__S(4930, __c154, 2)),
+        }),
+      ).annotate({ identifier: "Package" });
+  }
+}
+function __c154(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            product: __S(4515, __c141, 3),
+            eligibility_criteria: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PackageProductAssociation" });
+    case 1:
+      return S.Array(__S(4928, __c154, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(4929, __c154, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "PackageProducts" });
+  }
+}
+function __c155(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c156(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(4896, __c153, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(4992, __c156, 0),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "OfferingPackages" });
+  }
+}
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          object: S.String,
+          id: S.String,
+          lookup_key: S.String,
+          display_name: S.String,
+          is_current: S.Boolean,
+          created_at: S.Number,
+          project_id: S.String,
+          paywall_id: S.NullOr(S.String),
+          metadata: S.optional(S.NullOr(__S(4960, __c155, 0))),
+          packages: S.optional(S.NullOr(__S(4993, __c156, 1))),
+        }),
+      ).annotate({ identifier: "Offering" });
+  }
+}
+function __c158(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/account/billing", code: 200 })),
+      ).annotate({ identifier: "GetAccountBillingRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            starts_at: S.Number,
+            ends_at: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AccountBillingPeriod" });
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            current_period_tracked_revenue: S.Number,
+            last_30d_tracked_revenue: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AccountBillingTrackedRevenue" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          current_plan: S.String,
+          current_period: __S(5057, __c158, 1),
+          tracked_revenue: __S(5058, __c158, 2),
+          has_payment_method: S.Boolean,
+        }),
+      ).annotate({ identifier: "AccountBilling" });
+  }
+}
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11695,7 +18574,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "GetAppRequest" });
   }
 }
-function __c126(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11714,19 +18593,19 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          contents: __S(2128, __c133, 0),
+          contents: __S(4960, __c155, 0),
         }),
       ).annotate({ identifier: "StoreKitConfigFile" });
   }
 }
-function __c127(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           audience_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11737,15 +18616,13 @@ function __c127(j: number): any {
       ).annotate({ identifier: "GetAudienceRequest" });
   }
 }
-function __c128(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          fields: __S(2048, __c128, 0).pipe(T.Query()),
+          fields: __S(3968, __c124, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11754,7 +18631,7 @@ function __c128(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetAudienceFilterOptionsRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
@@ -11762,31 +18639,31 @@ function __c128(j: number): any {
           display_name: S.String,
         }),
       ).annotate({ identifier: "AudienceFilterOption" });
+    case 2:
+      return S.Array(__S(5185, __c162, 1));
     case 3:
-      return S.Array(__S(2050, __c128, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          field: S.Unknown,
-          options: __S(2051, __c128, 3),
+          field: S.String,
+          options: __S(5186, __c162, 2),
           cardinality_exceeded: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AudienceFilterFieldOptions" });
+    case 4:
+      return S.Array(__S(5187, __c162, 3));
     case 5:
-      return S.Array(__S(2052, __c128, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2053, __c128, 5),
+          items: __S(5188, __c162, 4),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "ListAudienceFilterOptions" });
   }
 }
-function __c129(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11810,106 +18687,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "AuthenticatedManagementUrl" });
   }
 }
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          offering_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/offerings/{offering_id}/actions/archive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ArchiveOfferingRequest" });
-  }
-}
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          lookup_key: S.String,
-          display_name: S.String,
-          position: S.NullOr(S.Number),
-          created_at: S.Number,
-          products: S.optional(S.NullOr(__S(2114, __c132, 2))),
-        }),
-      ).annotate({ identifier: "Package" });
-  }
-}
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            product: __S(1907, __c119, 3),
-            eligibility_criteria: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "PackageProductAssociation" });
-    case 1:
-      return S.Array(__S(2112, __c132, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2113, __c132, 1),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "PackageProducts" });
-  }
-}
-function __c133(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c134(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2096, __c131, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2144, __c134, 0),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "OfferingPackages" });
-  }
-}
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.String,
-          object: S.String,
-          id: S.String,
-          lookup_key: S.String,
-          display_name: S.String,
-          is_current: S.Boolean,
-          created_at: S.Number,
-          project_id: S.String,
-          paywall_id: S.NullOr(S.String),
-          metadata: S.optional(S.NullOr(__S(2128, __c133, 0))),
-          packages: S.optional(S.NullOr(__S(2145, __c134, 1))),
-        }),
-      ).annotate({ identifier: "Offering" });
-  }
-}
-function __c136(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11938,17 +18716,17 @@ function __c136(j: number): any {
         }),
       ).annotate({ identifier: "BenchmarkMetric" });
     case 2:
-      return S.Array(__S(2177, __c136, 1));
+      return S.Array(__S(5249, __c164, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          metrics: __S(2178, __c136, 2),
+          metrics: __S(5250, __c164, 2),
         }),
       ).annotate({ identifier: "Benchmarks" });
   }
 }
-function __c137(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11958,7 +18736,7 @@ function __c137(j: number): any {
           realtime: S.optional(S.Boolean.pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
           selectors: S.optional(S.String.pipe(T.Query())),
-          aggregate: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          aggregate: S.optional(__S(3968, __c124, 0).pipe(T.Query(), T.CommaDelimited())),
           currency: S.optional(S.String.pipe(T.Query())),
           resolution: S.optional(S.String.pipe(T.Query())),
           start_date: S.optional(S.String.pipe(T.Query())),
@@ -11974,7 +18752,7 @@ function __c137(j: number): any {
     case 1:
       return S.Array(S.Unknown);
     case 2:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2195, __c137, 3)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5283, __c165, 3)));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -11984,19 +18762,21 @@ function __c137(j: number): any {
             unit: S.optional(S.String),
             decimal_precision: S.optional(S.Number),
             scale: S.optional(S.String),
+            timeframe: S.optional(S.String),
+            effect: S.optional(S.String),
             chartable: S.optional(S.Boolean),
             tabulable: S.optional(S.Boolean),
             is_total: S.optional(S.Boolean),
             is_other: S.optional(S.Boolean),
-            nested_measures: S.optional(S.NullOr(__S(2194, __c137, 2))),
+            nested_measures: S.optional(S.NullOr(__S(5282, __c165, 2))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ChartSeries" });
     case 4:
-      return S.Array(__S(2195, __c137, 3));
+      return S.Array(__S(5283, __c165, 3));
     case 5:
-      return S.Array(__S(2128, __c133, 0));
+      return S.Array(__S(4960, __c155, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -12005,18 +18785,6 @@ function __c137(j: number): any {
         }),
       ).annotate({ identifier: "ChartDataUnsupportedParams" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          description: S.String,
-          start_date: S.String,
-          end_date: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ChartAnnotation" });
-    case 8:
-      return S.Array(__S(2199, __c137, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
@@ -12032,21 +18800,27 @@ function __c137(j: number): any {
           filtering_allowed: S.optional(S.Boolean),
           segmenting_allowed: S.optional(S.Boolean),
           resolution: S.String,
-          values: __S(2193, __c137, 1),
-          summary: S.optional(S.NullOr(__S(2128, __c133, 0))),
+          values: __S(5281, __c165, 1),
+          summary: S.optional(S.NullOr(__S(4960, __c155, 0))),
           yaxis: S.String,
-          segments: S.optional(S.NullOr(__S(2196, __c137, 4))),
+          segments: S.optional(S.NullOr(__S(5284, __c165, 4))),
           segments_limit: S.optional(S.NullOr(S.Number)),
-          periods: S.optional(S.NullOr(__S(2196, __c137, 4))),
-          measures: S.optional(S.NullOr(__S(2197, __c137, 5))),
-          user_selectors: S.optional(S.NullOr(__S(1072, __c67, 0))),
-          unsupported_params: S.optional(S.NullOr(__S(2198, __c137, 6))),
-          annotations: S.optional(__S(2200, __c137, 8)),
+          periods: S.optional(S.NullOr(__S(5284, __c165, 4))),
+          measures: S.optional(S.NullOr(__S(5285, __c165, 5))),
+          user_selectors: S.optional(S.NullOr(__S(2880, __c90, 0))),
+          unsupported_params: S.optional(S.NullOr(__S(5286, __c165, 6))),
+          annotations: S.optional(__S(5312, __c166, 0)),
         }),
       ).annotate({ identifier: "ChartData" });
   }
 }
-function __c138(j: number): any {
+function __c166(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2816, __c88, 0));
+  }
+}
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12070,7 +18844,7 @@ function __c138(j: number): any {
         }),
       ).annotate({ identifier: "ChartOptionsResolutionsItem" });
     case 2:
-      return S.Array(__S(2209, __c138, 1));
+      return S.Array(__S(5345, __c167, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -12084,7 +18858,7 @@ function __c138(j: number): any {
         ),
       ).annotate({ identifier: "ChartSegmentOption" });
     case 4:
-      return S.Array(__S(2211, __c138, 3));
+      return S.Array(__S(5347, __c167, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
@@ -12096,7 +18870,7 @@ function __c138(j: number): any {
         ),
       ).annotate({ identifier: "ChartFilterOptionOptionsItem" });
     case 6:
-      return S.Array(__S(2213, __c138, 5));
+      return S.Array(__S(5349, __c167, 5));
     case 7:
       return S.suspend(() =>
         S.StructWithRest(
@@ -12105,36 +18879,36 @@ function __c138(j: number): any {
             id: S.String,
             display_name: S.String,
             group_display_name: S.optional(S.NullOr(S.String)),
-            options: __S(2214, __c138, 6),
+            options: __S(5350, __c167, 6),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ChartFilterOption" });
     case 8:
-      return S.Array(__S(2215, __c138, 7));
+      return S.Array(__S(5351, __c167, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.String),
           display_name: S.optional(S.String),
-          options: S.optional(__S(2210, __c138, 2)),
+          options: S.optional(__S(5346, __c167, 2)),
         }),
       ).annotate({ identifier: "ChartOptionsUserSelectorsValue" });
     case 10:
-      return S.Record(S.String, __S(2217, __c138, 9));
+      return S.Record(S.String, __S(5353, __c167, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          resolutions: __S(2210, __c138, 2),
-          segments: __S(2212, __c138, 4),
-          filters: __S(2216, __c138, 8),
-          user_selectors: S.optional(S.NullOr(__S(2218, __c138, 10))),
+          resolutions: __S(5346, __c167, 2),
+          segments: __S(5348, __c167, 4),
+          filters: __S(5352, __c167, 8),
+          user_selectors: S.optional(S.NullOr(__S(5354, __c167, 10))),
         }),
       ).annotate({ identifier: "ChartOptions" });
   }
 }
-function __c139(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12164,14 +18938,31 @@ function __c139(j: number): any {
       ).annotate({ identifier: "ChartSubscriberListExport" });
   }
 }
-function __c140(j: number): any {
+function __c169(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          product_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/products/{product_id}/actions/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveProductRequest" });
+  }
+}
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           customer_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12182,7 +18973,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "GetCustomerRequest" });
   }
 }
-function __c141(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12203,12 +18994,12 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          customer_center: __S(2128, __c133, 0),
+          customer_center: __S(4960, __c155, 0),
         }),
       ).annotate({ identifier: "CustomerCenterConfig" });
   }
 }
-function __c142(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12225,14 +19016,14 @@ function __c142(j: number): any {
       ).annotate({ identifier: "GetDiscountRequest" });
   }
 }
-function __c143(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           entitlement_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12243,7 +19034,76 @@ function __c143(j: number): any {
       ).annotate({ identifier: "GetEntitlementRequest" });
   }
 }
-function __c144(j: number): any {
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/iam/attribute_permissions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetIamAttributePermissionsRequest" });
+  }
+}
+function __c175(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            read_permission: S.NullOr(S.String),
+            effective_read_permission: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "IAMReservedAttributeDefaults" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            read_permission: S.NullOr(S.String),
+            effective_read_permission: S.String,
+            write_permission: S.NullOr(S.String),
+            effective_write_permission: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "IAMCustomAttributeDefaults" });
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            key: S.String,
+            read_permission: S.NullOr(S.String),
+            effective_read_permission: S.String,
+            write_permission: S.NullOr(S.String),
+            effective_write_permission: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "IAMCustomAttributeOverride" });
+    case 3:
+      return S.Array(__S(5602, __c175, 2));
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            object: S.String,
+            reserved_defaults: __S(5600, __c175, 0),
+            custom_defaults: __S(5601, __c175, 1),
+            custom_overrides: __S(5603, __c175, 3),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "IAMAttributePermissions" });
+  }
+}
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12260,7 +19120,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "GetIamAuthenticationMethodRequest" });
   }
 }
-function __c145(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12270,7 +19130,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "GetIamSettingsRequest" });
   }
 }
-function __c146(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12287,24 +19147,165 @@ function __c146(j: number): any {
       ).annotate({ identifier: "IAMSettings" });
   }
 }
-function __c147(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          product_id: S.String.pipe(T.Label()),
+          integration_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/products/{product_id}/actions/archive",
+            method: "GET",
+            uri: "/projects/{project_id}/integrations/{integration_id}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ArchiveProductRequest" });
+      ).annotate({ identifier: "GetIntegrationRequest" });
   }
 }
-function __c148(j: number): any {
+function __c180(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration_id: S.String.pipe(T.Label()),
+          event_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/integrations/{integration_id}/event_deliveries/{event_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetIntegrationEventDeliveriesRequest" });
+  }
+}
+function __c181(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          attempt_number: S.Number,
+          status: S.String,
+          attempted_at: S.Number,
+          latency_ms: S.NullOr(S.Number),
+          response_code: S.NullOr(S.Number),
+          request_body: S.NullOr(S.Unknown),
+          response_headers: S.NullOr(__S(2880, __c90, 0)),
+          response_body: S.NullOr(S.String),
+          skip_reasons: S.NullOr(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "IntegrationEventDeliveryAttempt" });
+    case 1:
+      return S.Array(__S(5792, __c181, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          event_id: S.String,
+          integration_id: S.String,
+          template: S.String,
+          status: S.String,
+          attempt_count: S.Number,
+          last_attempt_at: S.Number,
+          last_response_code: S.NullOr(S.Number),
+          skip_reasons: S.NullOr(__S(0, __c0, 0)),
+          attempts: S.optional(__S(5793, __c181, 1)),
+        }),
+      ).annotate({ identifier: "IntegrationEventDelivery" });
+    case 3:
+      return S.Array(__S(5794, __c181, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(5795, __c181, 3),
+          url: S.String,
+          next_page: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "IntegrationEventDeliveryList" });
+  }
+}
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration_vendor: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/integrations/vendors/{integration_vendor}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetIntegrationVendorRequest" });
+  }
+}
+function __c183(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          vendor: S.String,
+          display_name: S.String,
+          settings_schema: S.optional(__S(4960, __c155, 0)),
+        }),
+      ).annotate({ identifier: "IntegrationVendor" });
+  }
+}
+function __c184(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          virtual_currency_code: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/virtual_currencies/{virtual_currency_code}/actions/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveVirtualCurrencyRequest" });
+  }
+}
+function __c185(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          product_ids: __S(0, __c0, 0),
+          amount: S.Number,
+          trial_amount: S.Number,
+          expire_at_cycle_end: S.Boolean,
+        }),
+      ).annotate({ identifier: "VirtualCurrencyProductGrant" });
+    case 1:
+      return S.Array(__S(5920, __c185, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          object: S.String,
+          project_id: S.String,
+          code: S.String,
+          name: S.String,
+          created_at: S.Number,
+          description: S.optional(S.NullOr(S.String)),
+          product_grants: S.optional(S.NullOr(__S(5921, __c185, 1))),
+        }),
+      ).annotate({ identifier: "VirtualCurrency" });
+  }
+}
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12322,14 +19323,14 @@ function __c148(j: number): any {
       ).annotate({ identifier: "GetInvoiceRequest" });
   }
 }
-function __c149(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           offering_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12340,7 +19341,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "GetOfferingRequest" });
   }
 }
-function __c150(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12366,46 +19367,46 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "OverviewMetric" });
     case 2:
-      return S.Array(__S(2401, __c150, 1));
+      return S.Array(__S(6017, __c188, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          metrics: __S(2402, __c150, 2),
+          metrics: __S(6018, __c188, 2),
           currency: S.String,
         }),
       ).annotate({ identifier: "OverviewMetrics" });
   }
 }
-function __c151(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           package_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/projects/{project_id}/packages/{package_id}", code: 200 }),
         ),
       ).annotate({ identifier: "GetPackageRequest" });
   }
 }
-function __c152(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           paywall_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/projects/{project_id}/paywalls/{paywall_id}", code: 200 }),
         ),
       ).annotate({ identifier: "GetPaywallRequest" });
   }
 }
-function __c153(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12423,7 +19424,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "GetPaywallVersionRequest" });
   }
 }
-function __c154(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12443,19 +19444,19 @@ function __c154(j: number): any {
         ),
       ).annotate({ identifier: "GetPlayStoreOrAppStoreSubscriptionTransactionsRequest" });
     case 1:
-      return S.Array(__S(2480, __c155, 0));
+      return S.Array(__S(6176, __c193, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2465, __c154, 1),
+          items: __S(6145, __c192, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "ListSubscriptionTransaction" });
   }
 }
-function __c155(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12464,29 +19465,29 @@ function __c155(j: number): any {
           id: S.String,
           purchased_at: S.Number,
           product_store_identifier: S.String,
-          revenue_in_local_currency: S.optional(S.NullOr(__S(912, __c57, 0))),
-          revenue_in_usd: S.optional(S.NullOr(__S(912, __c57, 0))),
+          revenue_in_local_currency: S.optional(S.NullOr(__S(1952, __c61, 0))),
+          revenue_in_usd: S.optional(S.NullOr(__S(1952, __c61, 0))),
           expiration_date: S.optional(S.NullOr(S.Number)),
           effective_expiration_date: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SubscriptionTransaction" });
   }
 }
-function __c156(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           product_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/projects/{project_id}/products/{product_id}", code: 200 }),
         ),
       ).annotate({ identifier: "GetProductRequest" });
   }
 }
-function __c157(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12505,7 +19506,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "GetProductsFromEntitlementRequest" });
   }
 }
-function __c158(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12524,60 +19525,241 @@ function __c158(j: number): any {
       ).annotate({ identifier: "GetProductsFromPackageRequest" });
   }
 }
-function __c159(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          virtual_currency_code: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          offering_id: S.NullOr(S.String),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/projects/{project_id}/virtual_currencies/{virtual_currency_code}/actions/archive",
+            uri: "/projects/{project_id}/customers/{customer_id}/actions/assign_offering",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ArchiveVirtualCurrencyRequest" });
+      ).annotate({ identifier: "AssignCustomerOfferingRequest" });
   }
 }
-function __c160(j: number): any {
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "AssignCustomerOfferingResponse",
+      });
+  }
+}
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          object: S.String,
-          product_ids: __S(0, __c0, 0),
-          amount: S.Number,
-          trial_amount: S.Number,
-          expire_at_cycle_end: S.Boolean,
-        }),
-      ).annotate({ identifier: "VirtualCurrencyProductGrant" });
+          project_id: S.String.pipe(T.Label()),
+          locales: S.optional(__S(0, __c0, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/projects/{project_id}/customer_center", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetProjectCustomerCenterRequest" });
+  }
+}
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
     case 1:
-      return S.Array(__S(2560, __c160, 0));
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          offering_id: S.optional(S.NullOr(S.String)),
+          button_text: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CustomerCenterScreenOffering" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          state: S.String,
-          object: S.String,
-          project_id: S.String,
-          code: S.String,
-          name: S.String,
-          created_at: S.Number,
-          description: S.optional(S.NullOr(S.String)),
-          product_grants: S.optional(S.NullOr(__S(2561, __c160, 1))),
+          type: S.String,
+          title_key: S.String,
+          paths: __S(6400, __c200, 0),
+          offering: S.optional(S.NullOr(__S(6401, __c200, 1))),
         }),
-      ).annotate({ identifier: "VirtualCurrency" });
+      ).annotate({ identifier: "CustomerCenterManagementScreen" });
+    case 3:
+      return S.Array(S.Unknown);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          title_key: S.String,
+          subtitle_key: S.String,
+          paths: __S(6403, __c200, 3),
+          offering: S.optional(S.NullOr(__S(6401, __c200, 1))),
+        }),
+      ).annotate({ identifier: "CustomerCenterNoActiveScreen" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          MANAGEMENT: __S(6402, __c200, 2),
+          NO_ACTIVE: __S(6404, __c200, 4),
+        }),
+      ).annotate({ identifier: "CustomerCenterScreens" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          accent_color: S.optional(S.NullOr(S.String)),
+          background_color: S.optional(S.NullOr(S.String)),
+          button_background_color: S.optional(S.NullOr(S.String)),
+          button_text_color: S.optional(S.NullOr(S.String)),
+          text_color: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CustomerCenterTheme" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          light: __S(6406, __c200, 6),
+          dark: __S(6406, __c200, 6),
+        }),
+      ).annotate({ identifier: "CustomerCenterAppearance" });
+    case 8:
+      return S.Record(S.String, __S(2880, __c90, 0));
+    case 9:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            default: S.String,
+            supported: __S(0, __c0, 0),
+            localized_strings: __S(6408, __c200, 8),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CustomerCenterLocalization" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          amount_in_seconds: S.Number,
+          comparison: S.String,
+          condition_type: S.String,
+        }),
+      ).annotate({ identifier: "CustomerCenterPromotionalOfferEligibility" });
+    case 11:
+      return S.Array(__S(6410, __c200, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          product_id: S.String,
+          store_offer_identifier: S.String,
+        }),
+      ).annotate({ identifier: "CustomerCenterPromotionalOfferProductMapping" });
+    case 13:
+      return S.Array(__S(6412, __c200, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          origin_product_id: S.String,
+          target_product_id: S.String,
+          store_offer_identifier: S.String,
+        }),
+      ).annotate({ identifier: "CustomerCenterCrossProductPromotion" });
+    case 15:
+      return S.Array(__S(6414, __c200, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          title_key: S.String,
+          subtitle_key: S.String,
+          eligibility: S.optional(__S(6411, __c200, 11)),
+          ios_offer_id: S.optional(S.NullOr(S.String)),
+          product_mapping: S.optional(__S(6413, __c200, 13)),
+          cross_product_promotions: S.optional(__S(6415, __c200, 15)),
+        }),
+      ).annotate({ identifier: "CustomerCenterPromotionalOffer" });
+    case 17:
+      return S.Record(S.String, __S(6416, __c200, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          app_user_id: S.optional(S.Boolean),
+          country: S.optional(S.Boolean),
+          total_spent: S.optional(S.Boolean),
+          user_since: S.optional(S.Boolean),
+          last_seen_app_version: S.optional(S.Boolean),
+          last_opened: S.optional(S.Boolean),
+          active_entitlements: S.optional(S.Boolean),
+          email: S.optional(S.Boolean),
+          ip: S.optional(S.Boolean),
+          att_consent: S.optional(S.Boolean),
+          idfa: S.optional(S.Boolean),
+          idfv: S.optional(S.Boolean),
+          facebook_anon_id: S.optional(S.Boolean),
+          device_version: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CustomerCenterSupportCustomerDetails" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          allow_creation: S.optional(S.Boolean),
+          customer_type: S.optional(S.String),
+          customer_details: S.optional(__S(6418, __c200, 18)),
+        }),
+      ).annotate({ identifier: "CustomerCenterSupportTickets" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          support_tickets: S.optional(__S(6419, __c200, 19)),
+          should_warn_customer_to_update: S.optional(S.Boolean),
+          display_purchase_history_link: S.optional(S.Boolean),
+          display_user_details_section: S.optional(S.Boolean),
+          display_virtual_currencies: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CustomerCenterSupport" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          product_id: S.String,
+          selected: S.Boolean,
+        }),
+      ).annotate({ identifier: "CustomerCenterChangePlansProduct" });
+    case 22:
+      return S.Array(__S(6421, __c200, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          group_id: S.String,
+          group_name: S.String,
+          products: __S(6422, __c200, 22),
+        }),
+      ).annotate({ identifier: "CustomerCenterChangePlansGroup" });
+    case 24:
+      return S.Array(__S(6423, __c200, 23));
+    case 25:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            object: S.String,
+            screens: __S(6405, __c200, 5),
+            appearance: __S(6407, __c200, 7),
+            localization: __S(6409, __c200, 9),
+            promotional_offers: __S(6417, __c200, 17),
+            support: __S(6420, __c200, 20),
+            change_plans: __S(6424, __c200, 24),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CustomerCenter" });
   }
 }
-function __c161(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           purchase_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12588,7 +19770,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "GetPurchaseRequest" });
   }
 }
-function __c162(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12599,22 +19781,22 @@ function __c162(j: number): any {
           original_customer_id: S.String,
           product_id: S.String,
           purchased_at: S.Number,
-          revenue_in_usd: __S(912, __c57, 0),
+          revenue_in_usd: __S(1952, __c61, 0),
           quantity: S.Number,
           status: S.String,
           presented_offering_id: S.NullOr(S.String),
-          entitlements: __S(929, __c58, 1),
+          entitlements: __S(1985, __c62, 1),
           environment: S.String,
           store: S.String,
           store_purchase_identifier: S.String,
           ownership: S.String,
           country: S.optional(S.NullOr(S.String)),
-          redemption: S.optional(S.NullOr(__S(944, __c59, 0))),
+          redemption: S.optional(S.NullOr(__S(2016, __c63, 0))),
         }),
       ).annotate({ identifier: "Purchase" });
   }
 }
-function __c163(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12641,14 +19823,14 @@ function __c163(j: number): any {
       ).annotate({ identifier: "RevenueMetric" });
   }
 }
-function __c164(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           subscription_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1584, __c99, 0).pipe(T.Query())),
+          expand: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12659,7 +19841,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "GetSubscriptionRequest" });
   }
 }
-function __c165(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12676,7 +19858,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GetVirtualCurrencyRequest" });
   }
 }
-function __c166(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12693,7 +19875,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "GetWebhookIntegrationRequest" });
   }
 }
-function __c167(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12712,7 +19894,40 @@ function __c167(j: number): any {
       ).annotate({ identifier: "GrantCustomerEntitlementRequest" });
   }
 }
-function __c168(j: number): any {
+function __c208(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/account/billing/invoices", code: 200 })),
+      ).annotate({ identifier: "ListAccountBillingInvoicesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          issued_at: S.Number,
+          amount_due_cents: S.Number,
+          subtotal_cents: S.Number,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "AccountBillingInvoice" });
+    case 2:
+      return S.Array(__S(6657, __c208, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(6658, __c208, 2),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "AccountBillingInvoicesList" });
+  }
+}
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12739,19 +19954,19 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "PublicApiKey" });
     case 2:
-      return S.Array(__S(2689, __c168, 1));
+      return S.Array(__S(6689, __c209, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2690, __c168, 2),
+          items: __S(6690, __c209, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "ListPublicApiKeys" });
   }
 }
-function __c169(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12767,407 +19982,11 @@ function __c169(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2705, __c169, 1),
+          items: __S(6721, __c210, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "AppList" });
-  }
-}
-function __c170(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/audiences", code: 200 })),
-      ).annotate({ identifier: "ListAudiencesRequest" });
-    case 1:
-      return S.Array(__S(1050, __c65, 10));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2721, __c170, 1),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "AudienceList" });
-  }
-}
-function __c171(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          start_date: S.optional(S.String.pipe(T.Query())),
-          end_date: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/audit_logs", code: 200 })),
-      ).annotate({ identifier: "ListAuditLogsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          project_id: S.String,
-          action_type: S.String,
-          target_type: S.String,
-          target_identifier: S.String,
-          actor_type: S.String,
-          actor_identifier: S.String,
-          occurred_at: S.Number,
-          additional_data: __S(2128, __c133, 0),
-        }),
-      ).annotate({ identifier: "AuditLog" });
-    case 2:
-      return S.Array(__S(2737, __c171, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2738, __c171, 2),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "AuditLogList" });
-  }
-}
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          offering_id: S.NullOr(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/{customer_id}/actions/assign_offering",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AssignCustomerOfferingRequest" });
-  }
-}
-function __c173(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "AssignCustomerOfferingResponse",
-      });
-  }
-}
-function __c174(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/customers/blocked_customers",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListBlockedCustomersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            object: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BlockedCustomerList" });
-  }
-}
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/collaborators", code: 200 })),
-      ).annotate({ identifier: "ListCollaboratorsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          name: S.optional(S.NullOr(S.String)),
-          email: S.String,
-          role: S.String,
-          accepted_at: S.NullOr(S.Number),
-          has_mfa: S.Boolean,
-        }),
-      ).annotate({ identifier: "Collaborator" });
-    case 2:
-      return S.Array(__S(2801, __c175, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2802, __c175, 2),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "CollaboratorList" });
-  }
-}
-function __c176(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/customers/{customer_id}/active_entitlements",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCustomerActiveEntitlementsRequest" });
-  }
-}
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/customers/{customer_id}/aliases",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCustomerAliasesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          created_at: S.Number,
-        }),
-      ).annotate({ identifier: "CustomerAlias" });
-    case 2:
-      return S.Array(__S(2833, __c177, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2834, __c177, 2),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "CustomerAliasList" });
-  }
-}
-function __c178(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/customers/{customer_id}/attributes",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCustomerAttributesRequest" });
-  }
-}
-function __c179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          environment: S.optional(S.String.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/customers/{customer_id}/events",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCustomerEventsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          app_id: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          body: __S(2128, __c133, 0),
-          created_at: S.Number,
-          occurred_at: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "CustomerEvent" });
-    case 2:
-      return S.Array(__S(2865, __c179, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2866, __c179, 2),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "CustomerEventsList" });
-  }
-}
-function __c180(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/customers/{customer_id}/invoices",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCustomerInvoicesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          product_identifier: S.String,
-          product_display_name: S.NullOr(S.String),
-          product_duration: S.NullOr(S.String),
-          quantity: S.Number,
-          unit_amount: __S(912, __c57, 0),
-        }),
-      ).annotate({ identifier: "InvoiceLineItem" });
-    case 2:
-      return S.Array(__S(2881, __c180, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          total_amount: __S(912, __c57, 0),
-          line_items: __S(2882, __c180, 2),
-          issued_at: S.Number,
-          paid_at: S.NullOr(S.Number),
-          invoice_url: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "Invoice" });
-    case 4:
-      return S.Array(__S(2883, __c180, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2884, __c180, 4),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "CustomerInvoicesList" });
-  }
-}
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/customers", code: 200 })),
-      ).annotate({ identifier: "ListCustomersRequest" });
-    case 1:
-      return S.Array(__S(1137, __c71, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2897, __c181, 1),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "CustomerList" });
-  }
-}
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          discount_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/discounts/{discount_id}/discount_codes",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListDiscountCodesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(1217, __c76, 1),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "DiscountCodeList" });
-  }
-}
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/discounts", code: 200 })),
-      ).annotate({ identifier: "ListDiscountsRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(2929, __c183, 1),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "DiscountList" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

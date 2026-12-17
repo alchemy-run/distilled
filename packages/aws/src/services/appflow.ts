@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -331,125 +332,125 @@ export interface ConnectorProfileProperties {
   CustomConnector?: CustomConnectorProfileProperties | undefined;
   Pardot?: PardotConnectorProfileProperties | undefined;
 }
-export type ApiKey = string | redacted.Redacted<string>;
-export type SecretKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
+export type SecretKey = redacted.Redacted<string>;
 export interface AmplitudeConnectorProfileCredentials {
-  apiKey: string | redacted.Redacted<string>;
-  secretKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
+  secretKey: redacted.Redacted<string>;
 }
 export type ApplicationKey = string;
 export interface DatadogConnectorProfileCredentials {
-  apiKey: string | redacted.Redacted<string>;
-  applicationKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
+  applicationKey: redacted.Redacted<string>;
 }
 export type ApiToken = string;
 export interface DynatraceConnectorProfileCredentials {
-  apiToken: string | redacted.Redacted<string>;
+  apiToken: redacted.Redacted<string>;
 }
 export type ClientId = string;
-export type ClientSecret = string | redacted.Redacted<string>;
-export type AccessToken = string | redacted.Redacted<string>;
+export type ClientSecret = redacted.Redacted<string>;
+export type AccessToken = redacted.Redacted<string>;
 export type RefreshToken = string;
 export type AuthCode = string;
 export type RedirectUri = string;
-export type CodeVerifier = string | redacted.Redacted<string>;
+export type CodeVerifier = redacted.Redacted<string>;
 export interface ConnectorOAuthRequest {
   authCode?: string | undefined;
   redirectUri?: string | undefined;
-  codeVerifier?: string | redacted.Redacted<string> | undefined;
+  codeVerifier?: redacted.Redacted<string> | undefined;
 }
 export interface GoogleAnalyticsConnectorProfileCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
 export interface HoneycodeConnectorProfileCredentials {
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
-export type AccessKeyId = string | redacted.Redacted<string>;
+export type AccessKeyId = redacted.Redacted<string>;
 export type Username = string;
 export type Key = string;
 export interface InforNexusConnectorProfileCredentials {
-  accessKeyId: string | redacted.Redacted<string>;
+  accessKeyId: redacted.Redacted<string>;
   userId: string;
-  secretAccessKey: string | redacted.Redacted<string>;
-  datakey: string | redacted.Redacted<string>;
+  secretAccessKey: redacted.Redacted<string>;
+  datakey: redacted.Redacted<string>;
 }
 export interface MarketoConnectorProfileCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
-export type Password = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export interface RedshiftConnectorProfileCredentials {
   username?: string | undefined;
-  password?: string | redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
 }
-export type ClientCredentialsArn = string | redacted.Redacted<string>;
-export type JwtToken = string | redacted.Redacted<string>;
+export type ClientCredentialsArn = redacted.Redacted<string>;
+export type JwtToken = redacted.Redacted<string>;
 export interface SalesforceConnectorProfileCredentials {
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
-  clientCredentialsArn?: string | redacted.Redacted<string> | undefined;
+  clientCredentialsArn?: redacted.Redacted<string> | undefined;
   oAuth2GrantType?: OAuth2GrantType | undefined;
-  jwtToken?: string | redacted.Redacted<string> | undefined;
+  jwtToken?: redacted.Redacted<string> | undefined;
 }
 export interface OAuth2Credentials {
   clientId?: string | undefined;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
 export interface ServiceNowConnectorProfileCredentials {
   username?: string | undefined;
-  password?: string | redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
   oAuth2Credentials?: OAuth2Credentials | undefined;
 }
 export interface SingularConnectorProfileCredentials {
-  apiKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
 }
 export interface SlackConnectorProfileCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
-export type PrivateKey = string | redacted.Redacted<string>;
+export type PrivateKey = redacted.Redacted<string>;
 export interface SnowflakeConnectorProfileCredentials {
   username: string;
-  password?: string | redacted.Redacted<string> | undefined;
-  privateKey?: string | redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
+  privateKey?: redacted.Redacted<string> | undefined;
 }
-export type ApiSecretKey = string | redacted.Redacted<string>;
+export type ApiSecretKey = redacted.Redacted<string>;
 export interface TrendmicroConnectorProfileCredentials {
-  apiSecretKey: string | redacted.Redacted<string>;
+  apiSecretKey: redacted.Redacted<string>;
 }
 export interface VeevaConnectorProfileCredentials {
   username: string;
-  password: string | redacted.Redacted<string>;
+  password: redacted.Redacted<string>;
 }
 export interface ZendeskConnectorProfileCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
 export interface BasicAuthCredentials {
   username: string;
-  password: string | redacted.Redacted<string>;
+  password: redacted.Redacted<string>;
 }
 export interface OAuthCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
 export interface SAPODataConnectorProfileCredentials {
@@ -458,16 +459,16 @@ export interface SAPODataConnectorProfileCredentials {
 }
 export type AuthenticationType = "OAUTH2" | "APIKEY" | "BASIC" | "CUSTOM" | (string & {});
 export interface ApiKeyCredentials {
-  apiKey: string | redacted.Redacted<string>;
-  apiSecretKey?: string | redacted.Redacted<string> | undefined;
+  apiKey: redacted.Redacted<string>;
+  apiSecretKey?: redacted.Redacted<string> | undefined;
 }
 export type CustomAuthenticationType = string;
-export type CredentialsMapKey = string | redacted.Redacted<string>;
-export type CredentialsMapValue = string | redacted.Redacted<string>;
-export type CredentialsMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type CredentialsMapKey = redacted.Redacted<string>;
+export type CredentialsMapValue = redacted.Redacted<string>;
+export type CredentialsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CustomAuthCredentials {
   customAuthenticationType: string;
-  credentialsMap?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  credentialsMap?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CustomConnectorProfileCredentials {
   authenticationType: AuthenticationType;
@@ -477,10 +478,10 @@ export interface CustomConnectorProfileCredentials {
   custom?: CustomAuthCredentials | undefined;
 }
 export interface PardotConnectorProfileCredentials {
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
-  clientCredentialsArn?: string | redacted.Redacted<string> | undefined;
+  clientCredentialsArn?: redacted.Redacted<string> | undefined;
 }
 export interface ConnectorProfileCredentials {
   Amplitude?: AmplitudeConnectorProfileCredentials | undefined;
@@ -1814,6 +1815,7 @@ export const cancelFlowExecutions: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelFlowExecutions",
@@ -1852,6 +1854,7 @@ export const createConnectorProfile: API.OperationMethod<
     ValidationException,
     ConnectorServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateConnectorProfile",
@@ -1894,6 +1897,7 @@ export const createFlow: API.OperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFlow",
@@ -1918,6 +1922,7 @@ export const deleteConnectorProfile: API.OperationMethod<
   input: __S(416, __c13, 0) as any as S.Schema<DeleteConnectorProfileRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteConnectorProfileResponse>,
   errors: [ConflictException, InternalServerException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteConnectorProfile",
@@ -1943,6 +1948,7 @@ export const deleteFlow: API.OperationMethod<
   input: __S(448, __c14, 0) as any as S.Schema<DeleteFlowRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<DeleteFlowResponse>,
   errors: [ConflictException, InternalServerException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFlow",
@@ -1969,6 +1975,7 @@ export const describeConnector: API.OperationMethod<
   input: __S(480, __c15, 0) as any as S.Schema<DescribeConnectorRequest>,
   output: __S(481, __c15, 1) as any as S.Schema<DescribeConnectorResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeConnector",
@@ -2002,6 +2009,7 @@ export const describeConnectorEntity: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeConnectorEntity",
@@ -2031,6 +2039,7 @@ export const describeConnectorProfiles: API.PaginatedOperationMethod<
   input: __S(608, __c19, 0) as any as S.Schema<DescribeConnectorProfilesRequest>,
   output: __S(612, __c19, 4) as any as S.Schema<DescribeConnectorProfilesResponse>,
   errors: [InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeConnectorProfiles",
@@ -2060,6 +2069,7 @@ export const describeConnectors: API.PaginatedOperationMethod<
   input: __S(640, __c20, 0) as any as S.Schema<DescribeConnectorsRequest>,
   output: __S(642, __c20, 2) as any as S.Schema<DescribeConnectorsResponse>,
   errors: [InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeConnectors",
@@ -2085,6 +2095,7 @@ export const describeFlow: API.OperationMethod<
   input: __S(704, __c22, 0) as any as S.Schema<DescribeFlowRequest>,
   output: __S(705, __c22, 1) as any as S.Schema<DescribeFlowResponse>,
   errors: [InternalServerException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFlow",
@@ -2110,6 +2121,7 @@ export const describeFlowExecutionRecords: API.PaginatedOperationMethod<
   input: __S(800, __c25, 0) as any as S.Schema<DescribeFlowExecutionRecordsRequest>,
   output: __S(805, __c25, 5) as any as S.Schema<DescribeFlowExecutionRecordsResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFlowExecutionRecords",
@@ -2150,6 +2162,7 @@ export const listConnectorEntities: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListConnectorEntities",
@@ -2173,6 +2186,7 @@ export const listConnectors: API.PaginatedOperationMethod<
   input: __S(864, __c27, 0) as any as S.Schema<ListConnectorsRequest>,
   output: __S(865, __c27, 1) as any as S.Schema<ListConnectorsResponse>,
   errors: [InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListConnectors",
@@ -2199,6 +2213,7 @@ export const listFlows: API.PaginatedOperationMethod<
   input: __S(896, __c28, 0) as any as S.Schema<ListFlowsRequest>,
   output: __S(899, __c28, 3) as any as S.Schema<ListFlowsResponse>,
   errors: [InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFlows",
@@ -2228,6 +2243,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(928, __c29, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(929, __c29, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -2270,6 +2286,7 @@ export const registerConnector: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterConnector",
@@ -2307,6 +2324,7 @@ export const resetConnectorMetadataCache: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ResetConnectorMetadataCache",
@@ -2338,6 +2356,7 @@ export const startFlow: API.OperationMethod<
     ResourceNotFoundException,
     ServiceQuotaExceededException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartFlow",
@@ -2370,6 +2389,7 @@ export const stopFlow: API.OperationMethod<
     ResourceNotFoundException,
     UnsupportedOperationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopFlow",
@@ -2394,6 +2414,7 @@ export const tagResource: API.OperationMethod<
   input: __S(1120, __c35, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<TagResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -2419,6 +2440,7 @@ export const unregisterConnector: API.OperationMethod<
   input: __S(1152, __c36, 0) as any as S.Schema<UnregisterConnectorRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<UnregisterConnectorResponse>,
   errors: [ConflictException, InternalServerException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UnregisterConnector",
@@ -2443,6 +2465,7 @@ export const untagResource: API.OperationMethod<
   input: __S(1184, __c37, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -2477,6 +2500,7 @@ export const updateConnectorProfile: API.OperationMethod<
     ValidationException,
     ConnectorServerException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateConnectorProfile",
@@ -2522,6 +2546,7 @@ export const updateConnectorRegistration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateConnectorRegistration",
@@ -2560,6 +2585,7 @@ export const updateFlow: API.OperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFlow",

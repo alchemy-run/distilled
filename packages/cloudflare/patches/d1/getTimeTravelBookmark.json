@@ -1,0 +1,23 @@
+{
+  "description": "Align d1#DatabaseTimeTravelGetBookmark with distilled cloudflare/d1 getBookmarkDatabaseTimeTravel",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#GetTimeTravelBookmark/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.d1#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.d1#NoHistoryAvailable"
+        },
+        {
+          "target": "com.cloudflare.d1#TimestampTooOld"
+        },
+        {
+          "target": "com.cloudflare.d1#DatabaseNotFound"
+        }
+      ]
+    }
+  ]
+}

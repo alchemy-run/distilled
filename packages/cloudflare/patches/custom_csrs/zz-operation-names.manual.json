@@ -1,0 +1,45 @@
+{
+  "description": "Operation names the spec does not give: 8 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_csrs#CustomCsrsForAnAccountListCustomCsrs",
+      "path": "/shapes/com.cloudflare.custom_csrs#ListCustomCsrsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_csrs#CustomCsrsForAnAccountCreateCustomCsr",
+      "path": "/shapes/com.cloudflare.custom_csrs#CreateCustomCsrForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_csrs#CustomCsrsForAnAccountDeleteCustomCsr",
+      "path": "/shapes/com.cloudflare.custom_csrs#DeleteCustomCsrForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_csrs#CustomCsrsForAnAccountCustomCsrDetails",
+      "path": "/shapes/com.cloudflare.custom_csrs#GetCustomCsrForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_csrs#CustomCsrsForAZoneListCustomCsrs",
+      "path": "/shapes/com.cloudflare.custom_csrs#ListCustomCsrsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_csrs#CustomCsrsForAZoneCreateCustomCsr",
+      "path": "/shapes/com.cloudflare.custom_csrs#CreateCustomCsrForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_csrs#CustomCsrsForAZoneDeleteCustomCsr",
+      "path": "/shapes/com.cloudflare.custom_csrs#DeleteCustomCsrForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_csrs#CustomCsrsForAZoneCustomCsrDetails",
+      "path": "/shapes/com.cloudflare.custom_csrs#GetCustomCsrForZone"
+    }
+  ]
+}

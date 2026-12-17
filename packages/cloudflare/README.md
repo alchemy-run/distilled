@@ -14,20 +14,16 @@ npm install @distilled.cloud/cloudflare effect
 import { Effect, Layer } from "effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Cloudflare from "@distilled.cloud/cloudflare";
-import * as Workers from "@distilled.cloud/cloudflare/workers";
+import * as Zones from "@distilled.cloud/cloudflare/zones";
 
 const program = Effect.gen(function* () {
-  const result = yield* Workers.getScript({
-    account_id: "account",
-    script_name: "api",
-  });
-  return result;
+  const zone = yield* Zones.getZone({ zoneId: "023e105f4ecef8ad9ca31a8372d0c353" });
+  return zone.name;
 });
 
 const Live = Layer.mergeAll(
   FetchHttpClient.layer,
   Cloudflare.CredentialsFromEnv,
-  Cloudflare.CloudflareProtocol,
 );
 
 program.pipe(Effect.provide(Live), Effect.runPromise);

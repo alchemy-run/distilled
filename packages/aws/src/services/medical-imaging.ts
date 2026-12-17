@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -151,9 +152,9 @@ export class ValidationException
 export type DatastoreId = string;
 export type ImageSetId = string;
 export type ImageSetExternalVersionId = string;
-export type CopiableAttributes = string | redacted.Redacted<string>;
+export type CopiableAttributes = redacted.Redacted<string>;
 export interface MetadataCopies {
-  copiableAttributes: string | redacted.Redacted<string>;
+  copiableAttributes: redacted.Redacted<string>;
 }
 export interface CopySourceImageSetInformation {
   latestVersionId: string;
@@ -225,7 +226,7 @@ export type LambdaArn = string;
 export type LosslessStorageFormat = "HTJ2K" | "JPEG_2000_LOSSLESS" | (string & {});
 export interface CreateDatastoreRequest {
   datastoreName?: string | undefined;
-  clientToken: string;
+  clientToken?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   kmsKeyArn?: string | undefined;
   lambdaAuthorizerArn?: string | undefined;
@@ -286,12 +287,12 @@ export type JobStatus = "SUBMITTED" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | (
 export type RoleArn = string;
 export type S3Uri = string;
 export type Message = string;
-export type DICOMStudyInstanceUID = string | redacted.Redacted<string>;
-export type DICOMSeriesInstanceUID = string | redacted.Redacted<string>;
+export type DICOMStudyInstanceUID = redacted.Redacted<string>;
+export type DICOMSeriesInstanceUID = redacted.Redacted<string>;
 export type MetadataFilePath = string;
 export interface DicomMetadataMapping {
-  studyInstanceUID: string | redacted.Redacted<string>;
-  seriesInstanceUID?: string | redacted.Redacted<string> | undefined;
+  studyInstanceUID: redacted.Redacted<string>;
+  seriesInstanceUID?: redacted.Redacted<string> | undefined;
   metadataFilePath: string;
 }
 export type DicomMetadataMappings = DicomMetadataMapping[];
@@ -434,18 +435,18 @@ export interface ListTagsForResourceRequest {
 export interface ListTagsForResourceResponse {
   tags: { [key: string]: string | undefined };
 }
-export type DICOMPatientId = string | redacted.Redacted<string>;
-export type DICOMAccessionNumber = string | redacted.Redacted<string>;
-export type DICOMStudyId = string | redacted.Redacted<string>;
-export type DICOMStudyDate = string | redacted.Redacted<string>;
-export type DICOMStudyTime = string | redacted.Redacted<string>;
+export type DICOMPatientId = redacted.Redacted<string>;
+export type DICOMAccessionNumber = redacted.Redacted<string>;
+export type DICOMStudyId = redacted.Redacted<string>;
+export type DICOMStudyDate = redacted.Redacted<string>;
+export type DICOMStudyTime = redacted.Redacted<string>;
 export interface DICOMStudyDateAndTime {
-  DICOMStudyDate: string | redacted.Redacted<string>;
-  DICOMStudyTime?: string | redacted.Redacted<string> | undefined;
+  DICOMStudyDate: redacted.Redacted<string>;
+  DICOMStudyTime?: redacted.Redacted<string> | undefined;
 }
 export type SearchByAttributeValue =
   | {
-      DICOMPatientId: string | redacted.Redacted<string>;
+      DICOMPatientId: redacted.Redacted<string>;
       DICOMAccessionNumber?: undefined;
       DICOMStudyId?: undefined;
       DICOMStudyInstanceUID?: undefined;
@@ -457,7 +458,7 @@ export type SearchByAttributeValue =
     }
   | {
       DICOMPatientId?: undefined;
-      DICOMAccessionNumber: string | redacted.Redacted<string>;
+      DICOMAccessionNumber: redacted.Redacted<string>;
       DICOMStudyId?: undefined;
       DICOMStudyInstanceUID?: undefined;
       DICOMSeriesInstanceUID?: undefined;
@@ -469,7 +470,7 @@ export type SearchByAttributeValue =
   | {
       DICOMPatientId?: undefined;
       DICOMAccessionNumber?: undefined;
-      DICOMStudyId: string | redacted.Redacted<string>;
+      DICOMStudyId: redacted.Redacted<string>;
       DICOMStudyInstanceUID?: undefined;
       DICOMSeriesInstanceUID?: undefined;
       createdAt?: undefined;
@@ -481,7 +482,7 @@ export type SearchByAttributeValue =
       DICOMPatientId?: undefined;
       DICOMAccessionNumber?: undefined;
       DICOMStudyId?: undefined;
-      DICOMStudyInstanceUID: string | redacted.Redacted<string>;
+      DICOMStudyInstanceUID: redacted.Redacted<string>;
       DICOMSeriesInstanceUID?: undefined;
       createdAt?: undefined;
       updatedAt?: undefined;
@@ -493,7 +494,7 @@ export type SearchByAttributeValue =
       DICOMAccessionNumber?: undefined;
       DICOMStudyId?: undefined;
       DICOMStudyInstanceUID?: undefined;
-      DICOMSeriesInstanceUID: string | redacted.Redacted<string>;
+      DICOMSeriesInstanceUID: redacted.Redacted<string>;
       createdAt?: undefined;
       updatedAt?: undefined;
       DICOMStudyDateAndTime?: undefined;
@@ -566,32 +567,32 @@ export interface SearchImageSetsRequest {
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
-export type DICOMPatientName = string | redacted.Redacted<string>;
-export type DICOMPatientBirthDate = string | redacted.Redacted<string>;
-export type DICOMPatientSex = string | redacted.Redacted<string>;
-export type DICOMStudyDescription = string | redacted.Redacted<string>;
+export type DICOMPatientName = redacted.Redacted<string>;
+export type DICOMPatientBirthDate = redacted.Redacted<string>;
+export type DICOMPatientSex = redacted.Redacted<string>;
+export type DICOMStudyDescription = redacted.Redacted<string>;
 export type DICOMNumberOfStudyRelatedSeries = number;
 export type DICOMNumberOfStudyRelatedInstances = number;
-export type DICOMSeriesModality = string | redacted.Redacted<string>;
-export type DICOMSeriesBodyPart = string | redacted.Redacted<string>;
+export type DICOMSeriesModality = redacted.Redacted<string>;
+export type DICOMSeriesBodyPart = redacted.Redacted<string>;
 export type DICOMSeriesNumber = number;
 export interface DICOMTags {
-  DICOMPatientId?: string | redacted.Redacted<string> | undefined;
-  DICOMPatientName?: string | redacted.Redacted<string> | undefined;
-  DICOMPatientBirthDate?: string | redacted.Redacted<string> | undefined;
-  DICOMPatientSex?: string | redacted.Redacted<string> | undefined;
-  DICOMStudyInstanceUID?: string | redacted.Redacted<string> | undefined;
-  DICOMStudyId?: string | redacted.Redacted<string> | undefined;
-  DICOMStudyDescription?: string | redacted.Redacted<string> | undefined;
+  DICOMPatientId?: redacted.Redacted<string> | undefined;
+  DICOMPatientName?: redacted.Redacted<string> | undefined;
+  DICOMPatientBirthDate?: redacted.Redacted<string> | undefined;
+  DICOMPatientSex?: redacted.Redacted<string> | undefined;
+  DICOMStudyInstanceUID?: redacted.Redacted<string> | undefined;
+  DICOMStudyId?: redacted.Redacted<string> | undefined;
+  DICOMStudyDescription?: redacted.Redacted<string> | undefined;
   DICOMNumberOfStudyRelatedSeries?: number | undefined;
   DICOMNumberOfStudyRelatedInstances?: number | undefined;
-  DICOMAccessionNumber?: string | redacted.Redacted<string> | undefined;
-  DICOMSeriesInstanceUID?: string | redacted.Redacted<string> | undefined;
-  DICOMSeriesModality?: string | redacted.Redacted<string> | undefined;
-  DICOMSeriesBodyPart?: string | redacted.Redacted<string> | undefined;
+  DICOMAccessionNumber?: redacted.Redacted<string> | undefined;
+  DICOMSeriesInstanceUID?: redacted.Redacted<string> | undefined;
+  DICOMSeriesModality?: redacted.Redacted<string> | undefined;
+  DICOMSeriesBodyPart?: redacted.Redacted<string> | undefined;
   DICOMSeriesNumber?: number | undefined;
-  DICOMStudyDate?: string | redacted.Redacted<string> | undefined;
-  DICOMStudyTime?: string | redacted.Redacted<string> | undefined;
+  DICOMStudyDate?: redacted.Redacted<string> | undefined;
+  DICOMStudyTime?: redacted.Redacted<string> | undefined;
 }
 export interface ImageSetsMetadataSummary {
   imageSetId: string;
@@ -613,7 +614,7 @@ export type AwsAccountId = string;
 export interface StartDICOMImportJobRequest {
   jobName?: string | undefined;
   dataAccessRoleArn: string;
-  clientToken: string;
+  clientToken?: string | undefined;
   datastoreId: string;
   inputS3Uri: string;
   outputS3Uri: string;
@@ -637,10 +638,10 @@ export interface UntagResourceRequest {
   tagKeys: string[];
 }
 export interface UntagResourceResponse {}
-export type DICOMAttribute = Uint8Array | redacted.Redacted<Uint8Array>;
+export type DICOMAttribute = redacted.Redacted<Uint8Array>;
 export interface DICOMUpdates {
-  removableAttributes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  updatableAttributes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  removableAttributes?: redacted.Redacted<Uint8Array> | undefined;
+  updatableAttributes?: redacted.Redacted<Uint8Array> | undefined;
 }
 export type MetadataUpdates =
   | { DICOMUpdates: DICOMUpdates; revertToVersionId?: undefined }
@@ -692,6 +693,7 @@ export const copyImageSet: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CopyImageSet",
@@ -729,6 +731,7 @@ export const createDatastore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDatastore",
@@ -765,6 +768,7 @@ export const deleteDatastore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDatastore",
@@ -799,6 +803,7 @@ export const deleteImageSet: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteImageSet",
@@ -832,6 +837,7 @@ export const getDatastore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDatastore",
@@ -868,6 +874,7 @@ export const getDICOMImportJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDICOMImportJob",
@@ -906,6 +913,7 @@ export const getImageFrame: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetImageFrame",
@@ -941,6 +949,7 @@ export const getImageSet: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetImageSet",
@@ -976,6 +985,7 @@ export const getImageSetMetadata: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetImageSetMetadata",
@@ -1008,6 +1018,7 @@ export const listDatastores: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDatastores",
@@ -1049,6 +1060,7 @@ export const listDICOMImportJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDICOMImportJobs",
@@ -1090,6 +1102,7 @@ export const listImageSetVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListImageSetVersions",
@@ -1129,6 +1142,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1168,6 +1182,7 @@ export const searchImageSets: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchImageSets",
@@ -1211,6 +1226,7 @@ export const startDICOMImportJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartDICOMImportJob",
@@ -1243,6 +1259,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1275,6 +1292,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1311,6 +1329,7 @@ export const updateImageSetMetadata: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateImageSetMetadata",
@@ -1326,7 +1345,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           datastoreName: S.optional(S.String),
-          clientToken: S.String.pipe(T.IdempotencyToken()),
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           tags: S.optional(__S(32, __c2, 0)),
           kmsKeyArn: S.optional(S.String),
           lambdaAuthorizerArn: S.optional(S.String),
@@ -1869,7 +1888,7 @@ function __c17(j: number): any {
         S.Struct({
           jobName: S.optional(S.String),
           dataAccessRoleArn: S.String,
-          clientToken: S.String.pipe(T.IdempotencyToken()),
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           datastoreId: S.String.pipe(T.HttpLabel("datastoreId")),
           inputS3Uri: S.String,
           outputS3Uri: S.String,

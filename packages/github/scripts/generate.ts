@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the GitHub
  * Effect SDK.
@@ -26,6 +25,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * The GraphQL Query SDK (`src/graphql.ts`) is generated first, from the
  * GraphQL schema the spec mirror also carries (see generate-graphql.ts).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type OperationEmit, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import * as Effect from "effect/Effect";
 import { generateGraphQL } from "./generate-graphql.ts";
@@ -66,16 +67,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (tokens, client secrets, private keys): Redacted on the
-  // way out, `string | Redacted` accepted on the way in (the REST protocol
-  // unwraps).
+  // Sensitive strings (tokens, client secrets, private keys): Redacted both
+  // ways: decoded values arrive Redacted, and a caller sends Redacted (the REST
+  // protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // GitHub's oneOf/anyOf unions (nullable alternates, `simple-user | team`
   // actors, webhook config variants) are decoded passthrough: the TS type is
@@ -95,6 +92,7 @@ const spec: SdkSpec = {
     // Per-op error lists carry exactly the statuses the spec declares
     // (400/403/404/409/410/422); everything else rides GithubOpError.
     commonErrorClasses: [],
+    serviceErrors: "GithubServiceErrors",
     protocol: "GithubProtocol",
     retry: "Retry.Retry",
   },

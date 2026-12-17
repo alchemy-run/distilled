@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into an Effect
  * SDK.
@@ -16,6 +15,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * verbatim (snake_case, v0 parity) and emits NO pagination — its DRF
  * offset/limit lists stay plain operations, exactly like distilled v0.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -40,15 +41,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (API keys, tokens, …): Redacted on the way out,
-  // `string | Redacted` accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings (API keys, tokens, …): Redacted both ways: decoded values
+  // arrive Redacted, and a caller sends Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // PostHog's oneOf unions (NullEnum-collapsed enums, filter alternates) are
   // decoded passthrough: the TS type is the case union, the schema stays
@@ -71,6 +68,7 @@ const spec: SdkSpec = {
     // (typically BadRequest/Forbidden/NotFound); everything else rides the
     // PosthogOpError union.
     commonErrorClasses: [],
+    serviceErrors: "PosthogServiceErrors",
     protocol: "PosthogProtocol",
     retry: "Retry.Retry",
   },

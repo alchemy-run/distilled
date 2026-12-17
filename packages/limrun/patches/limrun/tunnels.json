@@ -1,0 +1,691 @@
+{
+  "description": "Add an organization's private tunnels, which the spec omits. The operations follow the official CLI (limrun-inc/typescript-sdk@1b7fd5d packages/cli/src/lib/backend.ts), docs.limrun.com/networking/private-tunnels, and the live API, probed 2026-12-04. There is no single-tunnel GET: `GET /v1/organizations/{organizationId}/tunnels/{tunnelId}` answers 405. Observed on 2026-12-04 against `/v1/organizations/{organizationId}/tunnels`: `POST` with a name that exists answered 409 `{\"message\":\"tunnel distilled-agent-probe already exists\"}`; `POST` with name `Bad Name` answered 400 `{\"message\":\"invalid tunnel name \\\"Bad Name\\\": use lowercase letters, digits and dashes, at most 63 characters\"}`; `PATCH /{tunnelId}`, `POST /{tunnelId}/token` and `DELETE /{tunnelId}` on a missing id answered 404 `{\"message\":\"tunnel <id> not found\"}`; `GET` for an organization other than the key's answered 403 `{\"message\":\"organization token does not match the requested organization\"}`. `OrganizationMismatch` is added by `secrets.json`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#ListTunnelsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "organizationId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The organization that owns the tunnels; it must be the API key's own organization.",
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "limrun.organization_id"
+                }
+              ]
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelList",
+      "value": {
+        "type": "structure",
+        "members": {
+          "tunnels": {
+            "target": "com.limrun#TunnelListTunnelsList"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#Tunnel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The name instances use in `spec.tunnel`.",
+              "smithy.api#required": {}
+            }
+          },
+          "ephemeral": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether the tunnel goes away when its connector does.",
+              "smithy.api#required": {}
+            }
+          },
+          "online": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether a connector holds the tunnel.",
+              "smithy.api#required": {}
+            }
+          },
+          "selectors": {
+            "target": "com.limrun#TunnelSelectorsList",
+            "traits": {
+              "smithy.api#documentation": "The destinations the tunnel carries: exact `host:port` values or domains (`api.corp.example`, `*.staging.example`).",
+              "smithy.api#required": {}
+            }
+          },
+          "hostname": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The host the connector runs on, while one holds the tunnel."
+            }
+          },
+          "tokenExpiresAt": {
+            "target": "smithy.api#String"
+          },
+          "createdAt": {
+            "target": "smithy.api#String"
+          },
+          "instances": {
+            "target": "com.limrun#TunnelInstancesList",
+            "traits": {
+              "smithy.api#documentation": "The instances attached to the tunnel.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelSelectorsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {
+          "smithy.api#documentation": "The destinations the tunnel carries: exact `host:port` values or domains (`api.corp.example`, `*.staging.example`)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelInstance",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "platform": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "state": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelInstancesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.limrun#TunnelInstance"
+        },
+        "traits": {
+          "smithy.api#documentation": "The instances attached to the tunnel."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelListTunnelsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.limrun#Tunnel"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#ListTunnels",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.limrun#ListTunnelsRequest"
+        },
+        "output": {
+          "target": "com.limrun#TunnelList"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/v1/organizations/{organizationId}/tunnels",
+            "code": 200
+          },
+          "smithy.api#documentation": "List the organization's private tunnels."
+        },
+        "errors": [
+          {
+            "target": "com.limrun#OrganizationMismatch"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#CreateTunnelRequestSelectorsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "expirationMonths": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The token's lifetime in months, from 1 to 60.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#CreateTunnelRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "organizationId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The organization that owns the tunnels; it must be the API key's own organization.",
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "limrun.organization_id"
+                }
+              ]
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Lowercase letters, digits and dashes, at most 63 characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "selectors": {
+            "target": "com.limrun#CreateTunnelRequestSelectorsList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "ephemeral": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Delete the tunnel when its connector disconnects."
+            }
+          },
+          "token": {
+            "target": "com.limrun#TunnelTokenRequest",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#CreatedTunnel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "tunnel": {
+            "target": "com.limrun#Tunnel",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "token": {
+            "target": "com.limrun#TunnelToken",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelToken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The connector token, run with `lim tunnel run --token`. Limrun does not store it.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "expiresAt": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#CreateTunnel",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.limrun#CreateTunnelRequest"
+        },
+        "output": {
+          "target": "com.limrun#CreatedTunnel"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/v1/organizations/{organizationId}/tunnels",
+            "code": 200
+          },
+          "smithy.api#documentation": "Create a private tunnel and the token its connector runs with. The token is returned only here and by `rotateTunnelToken`."
+        },
+        "errors": [
+          {
+            "target": "com.limrun#TunnelAlreadyExists"
+          },
+          {
+            "target": "com.limrun#InvalidTunnel"
+          },
+          {
+            "target": "com.limrun#OrganizationMismatch"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#UpdateTunnelRequestSelectorsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#UpdateTunnelRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "organizationId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The organization that owns the tunnels; it must be the API key's own organization.",
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "limrun.organization_id"
+                }
+              ]
+            }
+          },
+          "tunnelId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The tunnel's ID (`tunnel_...`), not its name.",
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "limrun.tunnel_id"
+                }
+              ]
+            }
+          },
+          "selectors": {
+            "target": "com.limrun#UpdateTunnelRequestSelectorsList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#UpdateTunnel",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.limrun#UpdateTunnelRequest"
+        },
+        "output": {
+          "target": "com.limrun#Tunnel"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "PATCH",
+            "uri": "/v1/organizations/{organizationId}/tunnels/{tunnelId}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Replace a tunnel's selectors. Instances that attach after the change get them."
+        },
+        "errors": [
+          {
+            "target": "com.limrun#TunnelNotFound"
+          },
+          {
+            "target": "com.limrun#InvalidTunnel"
+          },
+          {
+            "target": "com.limrun#OrganizationMismatch"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteTunnelRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "organizationId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The organization that owns the tunnels; it must be the API key's own organization.",
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "limrun.organization_id"
+                }
+              ]
+            }
+          },
+          "tunnelId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The tunnel's ID (`tunnel_...`), not its name.",
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "limrun.tunnel_id"
+                }
+              ]
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteTunnel",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.limrun#DeleteTunnelRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "DELETE",
+            "uri": "/v1/organizations/{organizationId}/tunnels/{tunnelId}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Delete a tunnel, which revokes its token."
+        },
+        "errors": [
+          {
+            "target": "com.limrun#TunnelNotFound"
+          },
+          {
+            "target": "com.limrun#OrganizationMismatch"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#RotateTunnelTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "organizationId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The organization that owns the tunnels; it must be the API key's own organization.",
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "limrun.organization_id"
+                }
+              ]
+            }
+          },
+          "tunnelId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The tunnel's ID (`tunnel_...`), not its name.",
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "limrun.tunnel_id"
+                }
+              ]
+            }
+          },
+          "expirationMonths": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The token's lifetime in months, from 1 to 60.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#RotateTunnelToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.limrun#RotateTunnelTokenRequest"
+        },
+        "output": {
+          "target": "com.limrun#TunnelToken"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/v1/organizations/{organizationId}/tunnels/{tunnelId}/token",
+            "code": 200
+          },
+          "smithy.api#documentation": "Issue a new connector token for a tunnel, which revokes the one it had."
+        },
+        "errors": [
+          {
+            "target": "com.limrun#TunnelNotFound"
+          },
+          {
+            "target": "com.limrun#InvalidTunnel"
+          },
+          {
+            "target": "com.limrun#OrganizationMismatch"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The organization has no tunnel with this id.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "matches": "^tunnel .* not found$"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The organization already has a tunnel with this name.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "already exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#InvalidTunnel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The tunnel API refused the request body, such as a name that is not lowercase letters, digits and dashes, at most 63 characters.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#Limrun/operations/-",
+      "value": {
+        "target": "com.limrun#ListTunnels"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#Limrun/operations/-",
+      "value": {
+        "target": "com.limrun#CreateTunnel"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#Limrun/operations/-",
+      "value": {
+        "target": "com.limrun#UpdateTunnel"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#Limrun/operations/-",
+      "value": {
+        "target": "com.limrun#DeleteTunnel"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#Limrun/operations/-",
+      "value": {
+        "target": "com.limrun#RotateTunnelToken"
+      }
+    }
+  ]
+}

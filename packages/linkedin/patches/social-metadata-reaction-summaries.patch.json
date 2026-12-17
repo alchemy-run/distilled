@@ -1,0 +1,77 @@
+{
+  "description": "Social Metadata returns `reactionSummaries` keyed by every reaction type enum (`marketing/community-management/shares/social-metadata-api.md`, Schema: `LIKE`, `PRAISE`, `MAYBE`, `EMPATHY`, `INTEREST`, `APPRECIATION`, plus `ENTERTAINMENT` in `marketing/community-management/shares/reactions-api.md`). Because the single-get sample only showed `EMPATHY` and the batch-get sample only showed `PRAISE` and `CELEBRATION`, every other reaction type was omitted from the generated structures and dropped on decode.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#GetSocialMetadataResponseReactionSummaries/members/LIKE",
+      "value": { "target": "com.linkedin#GetSocialMetadataResponseReactionSummariesEMPATHY" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#GetSocialMetadataResponseReactionSummaries/members/PRAISE",
+      "value": { "target": "com.linkedin#GetSocialMetadataResponseReactionSummariesEMPATHY" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#GetSocialMetadataResponseReactionSummaries/members/INTEREST",
+      "value": { "target": "com.linkedin#GetSocialMetadataResponseReactionSummariesEMPATHY" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#GetSocialMetadataResponseReactionSummaries/members/APPRECIATION",
+      "value": { "target": "com.linkedin#GetSocialMetadataResponseReactionSummariesEMPATHY" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#GetSocialMetadataResponseReactionSummaries/members/ENTERTAINMENT",
+      "value": { "target": "com.linkedin#GetSocialMetadataResponseReactionSummariesEMPATHY" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#GetSocialMetadataResponseReactionSummaries/members/MAYBE",
+      "value": { "target": "com.linkedin#GetSocialMetadataResponseReactionSummariesEMPATHY" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummaries/members/LIKE",
+      "value": {
+        "target": "com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummaries/members/EMPATHY",
+      "value": {
+        "target": "com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummaries/members/INTEREST",
+      "value": {
+        "target": "com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummaries/members/APPRECIATION",
+      "value": {
+        "target": "com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummaries/members/ENTERTAINMENT",
+      "value": {
+        "target": "com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummaries/members/MAYBE",
+      "value": {
+        "target": "com.linkedin#BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "description": "`hermes` on `GET /v1/health` is not always there: \"When Hermes is probed, the body also carries a `hermes` field mirroring `healthy` [...]; other harnesses omit it.\" (https://www.agent37.com/docs/agents-api/health)",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.agent#AgentHealth/members/hermes/traits/smithy.api#required"
+    }
+  ]
+}

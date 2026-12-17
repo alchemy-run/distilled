@@ -1,0 +1,17 @@
+{
+  "description": "Align api_gateway#UserSchemasList with distilled cloudflare/api-gateway listUserSchemas",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#ListSchemaValidationLegacySchemas/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#ZonePurged"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

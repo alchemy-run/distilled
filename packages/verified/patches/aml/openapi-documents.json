@@ -1,0 +1,19 @@
+{
+  "description": "GET /aml/v1/openapi.json and GET /aml/v1/openapi serve this API description and its Redoc page. They are not API calls, and their paths repeat the server prefix (`/api/aml/v1`), so the generated calls would request /api/aml/v1/aml/v1/openapi.json, which does not exist. The spec mirror fetches the description itself.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.verified.aml#Aml/operations/156",
+      "value": { "target": "com.verified.aml#GetAmlV1Openapi" }
+    },
+    { "op": "remove", "path": "/shapes/com.verified.aml#Aml/operations/156" },
+    { "op": "remove", "path": "/shapes/com.verified.aml#GetAmlV1Openapi" },
+    {
+      "op": "test",
+      "path": "/shapes/com.verified.aml#Aml/operations/155",
+      "value": { "target": "com.verified.aml#GetAmlV1OpenapiJson" }
+    },
+    { "op": "remove", "path": "/shapes/com.verified.aml#Aml/operations/155" },
+    { "op": "remove", "path": "/shapes/com.verified.aml#GetAmlV1OpenapiJson" }
+  ]
+}

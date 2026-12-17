@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -310,6 +311,16 @@ export interface CrossRegionCopyTarget {
   TargetRegion?: string | undefined;
 }
 export type CrossRegionCopyTargetList = CrossRegionCopyTarget[];
+export type CopyIntervalUnitValues = "HOURS" | "DAYS" | (string & {});
+export interface CopyInterval {
+  Interval?: number | undefined;
+  IntervalUnit?: CopyIntervalUnitValues | undefined;
+}
+export type CrossRegionCopyDestinationList = CrossRegionCopyTarget[];
+export interface CrossRegionCopyConfiguration {
+  CopyInterval?: CopyInterval | undefined;
+  Destinations?: CrossRegionCopyTarget[] | undefined;
+}
 export type ExtendDeletion = boolean;
 export type ExcludeBootVolumes = boolean;
 export type VolumeTypeValues = string;
@@ -335,6 +346,7 @@ export interface PolicyDetails {
   RetainInterval?: number | undefined;
   CopyTags?: boolean | undefined;
   CrossRegionCopyTargets?: CrossRegionCopyTarget[] | undefined;
+  CrossRegionCopyConfiguration?: CrossRegionCopyConfiguration | undefined;
   ExtendDeletion?: boolean | undefined;
   Exclusions?: Exclusions | undefined;
 }
@@ -342,6 +354,7 @@ export type TagKey = string;
 export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
 export type DefaultPolicyTypeValues = "VOLUME" | "INSTANCE" | (string & {});
+export type PolicyClassValues = "MULTI_AVAILABILITY_ZONE_POLICY" | (string & {});
 export interface CreateLifecyclePolicyRequest {
   ExecutionRoleArn?: string | undefined;
   Description?: string | undefined;
@@ -349,11 +362,13 @@ export interface CreateLifecyclePolicyRequest {
   PolicyDetails?: PolicyDetails | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   DefaultPolicy?: DefaultPolicyTypeValues | undefined;
+  PolicyClass?: PolicyClassValues | undefined;
   CreateInterval?: number | undefined;
   RetainInterval?: number | undefined;
   CopyTags?: boolean | undefined;
   ExtendDeletion?: boolean | undefined;
   CrossRegionCopyTargets?: CrossRegionCopyTarget[] | undefined;
+  CrossRegionCopyConfiguration?: CrossRegionCopyConfiguration | undefined;
   Exclusions?: Exclusions | undefined;
 }
 export type PolicyId = string;
@@ -377,6 +392,7 @@ export interface GetLifecyclePoliciesRequest {
   TargetTags?: string[] | undefined;
   TagsToAdd?: string[] | undefined;
   DefaultPolicyType?: DefaultPoliciesTypeValues | undefined;
+  PolicyClass?: PolicyClassValues | undefined;
 }
 export type DefaultPolicy = boolean;
 export interface LifecyclePolicySummary {
@@ -386,6 +402,7 @@ export interface LifecyclePolicySummary {
   Tags?: { [key: string]: string | undefined } | undefined;
   PolicyType?: PolicyTypeValues | undefined;
   DefaultPolicy?: boolean | undefined;
+  PolicyClass?: PolicyClassValues | undefined;
 }
 export type LifecyclePolicySummaryList = LifecyclePolicySummary[];
 export interface GetLifecyclePoliciesResponse {
@@ -408,6 +425,7 @@ export interface LifecyclePolicy {
   Tags?: { [key: string]: string | undefined } | undefined;
   PolicyArn?: string | undefined;
   DefaultPolicy?: boolean | undefined;
+  PolicyClass?: PolicyClassValues | undefined;
 }
 export interface GetLifecyclePolicyResponse {
   Policy?:
@@ -444,6 +462,12 @@ export interface GetLifecyclePolicyResponse {
               EncryptionConfiguration: EncryptionConfiguration & { Encrypted: Encrypted };
             })[];
           })[];
+          CrossRegionCopyConfiguration: CrossRegionCopyConfiguration & {
+            CopyInterval: CopyInterval & {
+              Interval: Interval;
+              IntervalUnit: CopyIntervalUnitValues;
+            };
+          };
           Exclusions: Exclusions & { ExcludeTags: (Tag & { Key: string; Value: string })[] };
         };
       })
@@ -477,6 +501,7 @@ export interface UpdateLifecyclePolicyRequest {
   CopyTags?: boolean | undefined;
   ExtendDeletion?: boolean | undefined;
   CrossRegionCopyTargets?: CrossRegionCopyTarget[] | undefined;
+  CrossRegionCopyConfiguration?: CrossRegionCopyConfiguration | undefined;
   Exclusions?: Exclusions | undefined;
 }
 export interface UpdateLifecyclePolicyResponse {}
@@ -502,11 +527,16 @@ export type CreateLifecyclePolicyError =
  *
  * - Default policy for EBS-backed AMIs
  *
+ * - MultiAvailabilityZone policy for EBS snapshots
+ *
  * For more information, see
  * Default policies vs custom policies.
  *
  * If you create a default policy, you can specify the request parameters either in
  * the request body, or in the PolicyDetails request structure, but not both.
+ *
+ * If you create a MultiAvailabilityZone policy, specify the request parameters in
+ * the request body. You can't use the PolicyDetails request structure.
  */
 export const createLifecyclePolicy: API.OperationMethod<
   CreateLifecyclePolicyRequest & RegionInput,
@@ -517,6 +547,7 @@ export const createLifecyclePolicy: API.OperationMethod<
   input: __S(96, __c3, 0) as any as S.Schema<CreateLifecyclePolicyRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<CreateLifecyclePolicyResponse>,
   errors: [InternalServerException, InvalidRequestException, LimitExceededException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLifecyclePolicy",
@@ -545,6 +576,7 @@ export const deleteLifecyclePolicy: API.OperationMethod<
   input: __S(224, __c7, 0) as any as S.Schema<DeleteLifecyclePolicyRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<DeleteLifecyclePolicyResponse>,
   errors: [InternalServerException, LimitExceededException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLifecyclePolicy",
@@ -577,6 +609,7 @@ export const getLifecyclePolicies: API.OperationMethod<
     LimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLifecyclePolicies",
@@ -601,6 +634,7 @@ export const getLifecyclePolicy: API.OperationMethod<
   input: __S(320, __c10, 0) as any as S.Schema<GetLifecyclePolicyRequest>,
   output: __S(322, __c10, 2) as any as S.Schema<GetLifecyclePolicyResponse>,
   errors: [InternalServerException, LimitExceededException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLifecyclePolicy",
@@ -611,6 +645,7 @@ export const getLifecyclePolicy: API.OperationMethod<
 export type ListTagsForResourceError =
   | InternalServerException
   | InvalidRequestException
+  | LimitExceededException
   | ResourceNotFoundException
   | CommonErrors;
 /**
@@ -624,7 +659,13 @@ export const listTagsForResource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(353, __c11, 1) as any as S.Schema<ListTagsForResourceResponse>,
-  errors: [InternalServerException, InvalidRequestException, ResourceNotFoundException],
+  errors: [
+    InternalServerException,
+    InvalidRequestException,
+    LimitExceededException,
+    ResourceNotFoundException,
+  ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -635,6 +676,7 @@ export const listTagsForResource: API.OperationMethod<
 export type TagResourceError =
   | InternalServerException
   | InvalidRequestException
+  | LimitExceededException
   | ResourceNotFoundException
   | CommonErrors;
 /**
@@ -648,7 +690,13 @@ export const tagResource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<TagResourceResponse>,
-  errors: [InternalServerException, InvalidRequestException, ResourceNotFoundException],
+  errors: [
+    InternalServerException,
+    InvalidRequestException,
+    LimitExceededException,
+    ResourceNotFoundException,
+  ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -659,6 +707,7 @@ export const tagResource: API.OperationMethod<
 export type UntagResourceError =
   | InternalServerException
   | InvalidRequestException
+  | LimitExceededException
   | ResourceNotFoundException
   | CommonErrors;
 /**
@@ -672,7 +721,13 @@ export const untagResource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<UntagResourceResponse>,
-  errors: [InternalServerException, InvalidRequestException, ResourceNotFoundException],
+  errors: [
+    InternalServerException,
+    InvalidRequestException,
+    LimitExceededException,
+    ResourceNotFoundException,
+  ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -706,6 +761,7 @@ export const updateLifecyclePolicy: API.OperationMethod<
     LimitExceededException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLifecyclePolicy",
@@ -749,13 +805,14 @@ function __c2(j: number): any {
           ExecutionRoleArn: S.optional(S.String),
           State: S.optional(S.String),
           Description: S.optional(S.String),
-          PolicyDetails: S.optional(__S(219, __c6, 27)),
+          PolicyDetails: S.optional(__S(220, __c6, 28)),
           CreateInterval: S.optional(S.Number),
           RetainInterval: S.optional(S.Number),
           CopyTags: S.optional(S.Boolean),
           ExtendDeletion: S.optional(S.Boolean),
           CrossRegionCopyTargets: S.optional(__S(217, __c6, 25)),
-          Exclusions: S.optional(__S(218, __c6, 26)),
+          CrossRegionCopyConfiguration: S.optional(__S(218, __c6, 26)),
+          Exclusions: S.optional(__S(219, __c6, 27)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/policies/{PolicyId}" }),
@@ -777,15 +834,17 @@ function __c3(j: number): any {
           ExecutionRoleArn: S.optional(S.String),
           Description: S.optional(S.String),
           State: S.optional(S.String),
-          PolicyDetails: S.optional(__S(219, __c6, 27)),
+          PolicyDetails: S.optional(__S(220, __c6, 28)),
           Tags: S.optional(__S(160, __c5, 0)),
           DefaultPolicy: S.optional(S.String),
+          PolicyClass: S.optional(S.String),
           CreateInterval: S.optional(S.Number),
           RetainInterval: S.optional(S.Number),
           CopyTags: S.optional(S.Boolean),
           ExtendDeletion: S.optional(S.Boolean),
           CrossRegionCopyTargets: S.optional(__S(217, __c6, 25)),
-          Exclusions: S.optional(__S(218, __c6, 26)),
+          CrossRegionCopyConfiguration: S.optional(__S(218, __c6, 26)),
+          Exclusions: S.optional(__S(219, __c6, 27)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/policies" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateLifecyclePolicyRequest" });
     case 1:
@@ -959,12 +1018,19 @@ function __c6(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
+          CopyInterval: S.optional(__S(199, __c6, 7)),
+          Destinations: S.optional(__S(217, __c6, 25)),
+        }),
+      ).annotate({ identifier: "CrossRegionCopyConfiguration" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
           ExcludeBootVolumes: S.optional(S.Boolean),
           ExcludeVolumeTypes: S.optional(__S(0, __c0, 0)),
           ExcludeTags: S.optional(__S(193, __c6, 1)),
         }),
       ).annotate({ identifier: "Exclusions" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           PolicyType: S.optional(S.String),
@@ -981,8 +1047,9 @@ function __c6(j: number): any {
           RetainInterval: S.optional(S.Number),
           CopyTags: S.optional(S.Boolean),
           CrossRegionCopyTargets: S.optional(__S(217, __c6, 25)),
+          CrossRegionCopyConfiguration: S.optional(__S(218, __c6, 26)),
           ExtendDeletion: S.optional(S.Boolean),
-          Exclusions: S.optional(__S(218, __c6, 26)),
+          Exclusions: S.optional(__S(219, __c6, 27)),
         }),
       ).annotate({ identifier: "PolicyDetails" });
   }
@@ -1023,6 +1090,7 @@ function __c9(j: number): any {
           TargetTags: S.optional(__S(0, __c0, 0)).pipe(T.HttpQuery("targetTags")),
           TagsToAdd: S.optional(__S(0, __c0, 0)).pipe(T.HttpQuery("tagsToAdd")),
           DefaultPolicyType: S.optional(S.String).pipe(T.HttpQuery("defaultPolicyType")),
+          PolicyClass: S.optional(S.String).pipe(T.HttpQuery("policyClass")),
         }).pipe(T.all(T.Http({ method: "GET", uri: "/policies" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetLifecyclePoliciesRequest" });
     case 1:
@@ -1034,6 +1102,7 @@ function __c9(j: number): any {
           Tags: S.optional(__S(160, __c5, 0)),
           PolicyType: S.optional(S.String),
           DefaultPolicy: S.optional(S.Boolean),
+          PolicyClass: S.optional(S.String),
         }),
       ).annotate({ identifier: "LifecyclePolicySummary" });
     case 2:
@@ -1069,10 +1138,11 @@ function __c10(j: number): any {
           ExecutionRoleArn: S.optional(S.String),
           DateCreated: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           DateModified: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          PolicyDetails: S.optional(__S(219, __c6, 27)),
+          PolicyDetails: S.optional(__S(220, __c6, 28)),
           Tags: S.optional(__S(160, __c5, 0)),
           PolicyArn: S.optional(S.String),
           DefaultPolicy: S.optional(S.Boolean),
+          PolicyClass: S.optional(S.String),
         }),
       ).annotate({ identifier: "LifecyclePolicy" });
     case 2:

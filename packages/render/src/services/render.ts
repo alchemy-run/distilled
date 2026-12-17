@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownRenderError } from "../errors.ts";
+import { RenderServiceErrors } from "../errors.ts";
 import { RenderProtocol, type RenderOpError, type RenderOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -48,14 +51,39 @@ export class Conflict
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          S.String,
+        ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: Error | Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The workspace's plan, or the API key, does not allow this environment setting. Hobby workspaces get 403 for `protectedStatus` and `networkIsolationEnabled`, which need the Pro plan. */
+export class EnvironmentSettingForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<EnvironmentSettingForbidden>()("EnvironmentSettingForbidden", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403 }],
+  )
+{
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +99,28 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Environment IP allow lists are only available for Enterprise workspaces. */
+export class IpAllowListRequiresEnterprise
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<IpAllowListRequiresEnterprise>()("IpAllowListRequiresEnterprise", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, message: { includes: "only available for Enterprise workspaces" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +136,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddDiskRequest {
@@ -121,25 +173,22 @@ export interface Header {
   name: string;
   value: string;
 }
-export interface AddHeadersResponse {
-  headers?: Header | undefined;
-}
 export interface AddOrUpdateBuildSourceSecretFileRequest {
   buildSourceId: string;
   /** The file name of the secret file */
   envVarKey: string;
-  content?: string | undefined;
+  content?: Redacted.Redacted<string> | undefined;
 }
 export interface SecretFile {
   name: string;
-  content: string;
+  content: Redacted.Redacted<string>;
 }
 export interface AddOrUpdateSecretFileRequest {
   /** The ID of the service */
   serviceId: string;
   /** The file name of the secret file */
   envVarKey: string;
-  content?: string | undefined;
+  content?: Redacted.Redacted<string> | undefined;
 }
 export type AddResourcesToEnvironmentRequestResourceIdsList = Array<string>;
 export interface AddResourcesToEnvironmentRequest {
@@ -241,7 +290,7 @@ export interface DeployImage {
   /** SHA that the image reference was resolved to when creating the deploy */
   sha?: string | undefined;
   /** Name of credential used to pull the image, if provided */
-  registryCredential?: string | undefined;
+  registryCredential?: Redacted.Redacted<string> | undefined;
 }
 export type DeployStatus =
   | "created"
@@ -309,49 +358,47 @@ export interface CancelTaskRunRequest {
 export interface CancelTaskRunResponse {}
 export type ConnectSandboxFilesRequestOperation = "upload" | "download";
 export interface ConnectSandboxFilesRequest {
-  /** The ID of the sandbox */
+  /** The ID of the sandbox. */
   sandboxId: string;
-  /** The file operation to authorize -- `upload` (PUT a file or tar archive) or `download` (GET a file, or a directory as a tar archive). */
+  /** The file transfer operation to authorize. Use `upload` to send a file or tar archive with HTTP PUT, or `download` to retrieve a file or directory archive with HTTP GET. */
   operation: ConnectSandboxFilesRequestOperation | (string & {});
-  /** The ID of the workspace the sandbox belongs to. Optional: the workspace is determined from the sandbox ID, and this parameter is ignored when supplied. */
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
   ownerId?: string | undefined;
-  /** Path in the sandbox this token authorizes. A relative path resolves within the sandbox's working directory, which is the image's WORKDIR or, when the image sets none, the home directory ("." is the working directory itself); an absolute path addresses the sandbox filesystem root. For an archive upload, the extraction root; for a download, the file or directory to fetch. */
+  /** The file or directory path the token authorizes. For archive uploads, this is the directory to extract into. For downloads, it is the file or directory to retrieve. Relative paths are resolved from the image's `WORKDIR`, or the home directory if no `WORKDIR` is set. Use `.` for that working directory. Absolute paths are resolved from the sandbox filesystem root. */
   path: string;
 }
-/** A minted connect token and the sandbox-proxy endpoint to invoke with it. Send the request (and body, where the operation takes one) to `uri` using `method`, with `token` as a bearer credential. */
-export interface Schema26 {
-  /** Identifier for this execution. */
+/** A short-lived connect token and the URL to use it with. Send the request to `uri` using `method`, with `token` as the bearer token. Include a request body if the operation requires one. */
+export interface Schema29 {
+  /** The ID of the sandbox execution. */
   executionId: string;
-  /** Short-lived bearer token authorizing exactly this operation against the sandbox. */
-  token: string;
-  /** The sandbox-proxy endpoint to invoke. */
+  /** A short-lived bearer token that authorizes only the requested operation on this sandbox. */
+  token: Redacted.Redacted<string>;
+  /** The URL to send the authorized command run or file transfer request to. */
   uri: string;
-  /** HTTP method to use against `uri`. */
+  /** The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`. */
   method: string;
-  /** When `token` stops being valid. Start the run before this time. */
+  /** The timestamp when the token expires, in ISO 8601 format. Start the authorized operation before this time. */
   expiresAt: string;
 }
-export type ConnectSandboxRunRequestOperation = "sync" | "stream";
+export type ConnectSandboxRunRequestOperation = "sync" | "stream" | "session";
 export interface ConnectSandboxRunRequest {
-  /** The ID of the sandbox */
+  /** The ID of the sandbox. */
   sandboxId: string;
-  /** The run operation to authorize -- `sync` (buffered) or `stream` (server-sent events). */
+  /** The command run operation to authorize. Use `sync` for a buffered response, `stream` for server-sent events, or `session` for a WebSocket that also carries the command's stdin. */
   operation: ConnectSandboxRunRequestOperation | (string & {});
-  /** The ID of the workspace the sandbox belongs to. Optional: the workspace is determined from the sandbox ID, and this parameter is ignored when supplied. */
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
   ownerId?: string | undefined;
-  /** Command text for the sandbox event timeline. */
-  command?: string | undefined;
 }
 export interface ConnectSandboxRunResponse {
-  /** Identifier for this execution. */
+  /** The ID of the sandbox execution. */
   executionId: string;
-  /** Short-lived bearer token authorizing exactly this operation against the sandbox. */
-  token: string;
-  /** The sandbox-proxy endpoint to invoke. */
+  /** A short-lived bearer token that authorizes only the requested operation on this sandbox. */
+  token: Redacted.Redacted<string>;
+  /** The URL to send the authorized command run or file transfer request to. */
   uri: string;
-  /** HTTP method to use against `uri`. */
+  /** The HTTP method to use when sending the request to `uri`. A `session` is a WebSocket upgrade, so it is `GET`. */
   method: string;
-  /** When `token` stops being valid. Start the run before this time. */
+  /** The timestamp when the token expires, in ISO 8601 format. Start the authorized operation before this time. */
   expiresAt: string;
 }
 export type BuildFilterPathsList2 = Array<string>;
@@ -400,7 +447,7 @@ export interface CreateBuildSourceRequestImage {
 export type CreateBuildSourceRequestServiceIdsList = Array<string>;
 export interface SchemaItemCase0 {
   key: string;
-  value: string;
+  value: Redacted.Redacted<string>;
 }
 export interface SchemaItemCase1 {
   key: string;
@@ -411,7 +458,7 @@ export type SchemaItem = SchemaItemCase0 | SchemaItemCase1;
 export type Schema6 = Array<SchemaItem>;
 export interface Items {
   name: string;
-  content: string;
+  content: Redacted.Redacted<string>;
 }
 /** Secret files for the build source's build. Only valid for `git` sources. */
 export type CreateBuildSourceRequestSecretFilesList = Array<Items>;
@@ -582,9 +629,11 @@ export interface EnvGroupLink {
 export type CreateEnvGroupResponseServiceLinksList = Array<EnvGroupLink>;
 export interface EnvVar {
   key: string;
-  value: string;
+  value: Redacted.Redacted<string>;
 }
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type CreateEnvGroupResponseEnvVarsList = Array<EnvVar>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type CreateEnvGroupResponseSecretFilesList = Array<SecretFile>;
 export interface CreateEnvGroupResponse {
   id: string;
@@ -595,15 +644,19 @@ export interface CreateEnvGroupResponse {
   /** List of serviceIds linked to the envGroup */
   serviceLinks: CreateEnvGroupResponseServiceLinksList;
   environmentId?: string | undefined;
-  envVars: CreateEnvGroupResponseEnvVarsList;
-  secretFiles: CreateEnvGroupResponseSecretFilesList;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  envVars?: CreateEnvGroupResponseEnvVarsList | undefined;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  secretFiles?: CreateEnvGroupResponseSecretFilesList | undefined;
 }
+/** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
 export type CreateEnvironmentRequestIpAllowListList = Array<CidrBlockAndDescription>;
 export interface CreateEnvironmentRequest {
   name: string;
   projectId: string;
   protectedStatus?: ProtectedStatus | (string & {}) | undefined;
   networkIsolationEnabled?: boolean | undefined;
+  /** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
   ipAllowList?: CreateEnvironmentRequestIpAllowListList | undefined;
 }
 export type KeyValuePlan =
@@ -771,12 +824,12 @@ export interface ReadReplicaInput {
 }
 export type ReadReplicasInput = Array<ReadReplicaInput>;
 /** The PostgreSQL version */
-export type PostgresVersion = "11" | "12" | "13" | "14" | "15" | "16" | "17" | "18";
+export type PostgresVersion = "11" | "12" | "13" | "14" | "15" | "16" | "17" | "18" | "19";
 export interface CreatePostgresRequest {
   databaseName?: string | undefined;
   databaseUser?: string | undefined;
   /** The Datadog API key for the Datadog agent to monitor the new database. */
-  datadogAPIKey?: string | undefined;
+  datadogAPIKey?: Redacted.Redacted<string> | undefined;
   /** Datadog region to use for monitoring the new database. Defaults to 'US1'. */
   datadogSite?: string | undefined;
   /** The name of the database as it will appear in the Render Dashboard */
@@ -878,6 +931,8 @@ export interface PostgresDetail {
   dashboardUrl: string;
   databaseName: string;
   databaseUser: string;
+  /** Configured default for future password changes. Existing role passwords may use a different format. */
+  passwordEncryption?: Redacted.Redacted<string> | undefined;
   environmentId?: string | undefined;
   highAvailabilityEnabled: boolean;
   maintenance?: Maintenance | undefined;
@@ -891,6 +946,7 @@ export interface PostgresDetail {
   role: DatabaseRole;
   status: DatabaseStatus;
   version: PostgresVersion;
+  minorVersion?: string | undefined;
   suspended: PostgresDetailSuspended;
   suspenders: PostgresDetailSuspendersList;
   diskAutoscalingEnabled: boolean;
@@ -907,11 +963,13 @@ export interface CreatePostgresUserRequest {
   username: string;
 }
 export interface CreatePostgresUserResponse {}
+/** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
 export type ProjectPOSTEnvironmentInputIpAllowListList = Array<CidrBlockAndDescription>;
 export interface ProjectPOSTEnvironmentInput {
   name: string;
   protectedStatus?: ProtectedStatus | (string & {}) | undefined;
   networkIsolationEnabled?: boolean | undefined;
+  /** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
   ipAllowList?: ProjectPOSTEnvironmentInputIpAllowListList | undefined;
 }
 /** The environments to create when creating the project */
@@ -949,7 +1007,7 @@ export interface CreateRegistryCredentialRequest {
   registry: RegistryCredentialRegistry | (string & {});
   name: string;
   username: string;
-  authToken: string;
+  authToken: Redacted.Redacted<string>;
   ownerId: string;
 }
 export interface RegistryCredential {
@@ -963,69 +1021,82 @@ export interface RegistryCredential {
   /** Last updated time for the credential */
   updatedAt: string;
 }
-/** How outbound traffic is handled. `allow-all`, `deny-all`, or `allow-list` (requires additional `rules`). */
+/** How Render handles outbound traffic from the sandbox. The `allow-list` policy requires `rules`. */
 export type CreateSandboxRequestNetworkPolicyType = "allow-all" | "deny-all" | "allow-list";
-/** How outbound traffic is handled. `allow-all`, `deny-all`, or `allow-list` (requires additional `rules`). */
-export type _04 = "allow-all" | "deny-all" | "allow-list";
-/** Protocol this rule admits. Only `https` is accepted: under `allow-list` every other outbound protocol is dropped. */
+/** How Render handles outbound traffic from the sandbox. The `allow-list` policy requires `rules`. */
+export type _06 = "allow-all" | "deny-all" | "allow-list";
+/** The protocol allowed for this destination. Defaults to `https`. The `allow-list` policy blocks outbound traffic that uses other protocols. */
 export type CreateSandboxRequestNetworkPolicyRulesItemProtocol = "https";
+/** A destination that sandboxes can access when the network policy is `allow-list`. */
 export interface CreateSandboxRequestNetworkPolicyRulesItem {
-  /** Hostname to apply the rule to. Matching is exact: `foo.local` does not cover `api.foo.local`, which needs its own rule or `*.foo.local`. A wildcard is only allowed as the leftmost label. */
+  /** The hostname this rule allows, up to 253 characters. Matching is exact: `foo.local` does not match `api.foo.local`. Use a separate rule or `*.foo.local` for subdomains. A wildcard is allowed only as the leftmost label. */
   domain: string;
-  /** Protocol this rule admits. Only `https` is accepted: under `allow-list` every other outbound protocol is dropped. */
+  /** The protocol allowed for this destination. Defaults to `https`. The `allow-list` policy blocks outbound traffic that uses other protocols. */
   protocol?: CreateSandboxRequestNetworkPolicyRulesItemProtocol | (string & {}) | undefined;
 }
 /** Destinations the sandbox may reach, required when the policy is `allow-list` and rejected otherwise. Each domain may be listed once. */
 export type CreateSandboxRequestNetworkPolicyRulesList =
   Array<CreateSandboxRequestNetworkPolicyRulesItem>;
-/** Set either `type` or its deprecated alias `default`. Sending both is only accepted when they name the same policy. */
+/** The outbound traffic policy to apply to the sandbox. Provide `type` or its deprecated alias `default`. If both are provided, they must match. */
 export interface CreateSandboxRequestNetworkPolicy {
-  /** How outbound traffic is handled. `allow-all`, `deny-all`, or `allow-list` (requires additional `rules`). Either `type` or `default` is required when `networkPolicy` is provided. Defaults to `allow-all`, or to the source sandbox's network policy when starting from a snapshot. Include `networkPolicy` to override. */
+  /** How Render handles outbound traffic from the sandbox. The `allow-list` policy requires `rules`. Required unless `default` is provided. If `networkPolicy` is omitted, defaults to `allow-all`, or to the source sandbox's policy when creating a sandbox from a snapshot. */
   type?: CreateSandboxRequestNetworkPolicyType | (string & {}) | undefined;
-  /** Deprecated alias for `type`, accepted so that clients built against the earlier schema keep working. To be removed before GA. */
-  default?: _04 | (string & {}) | undefined;
+  /** A deprecated alias for `type`. Use `type` instead. */
+  default?: _06 | (string & {}) | undefined;
   /** Destinations the sandbox may reach, required when the policy is `allow-list` and rejected otherwise. Each domain may be listed once. */
   rules?: CreateSandboxRequestNetworkPolicyRulesList | undefined;
 }
-/** The compute plan to use. `starter`, `standard` and `pro` are deprecated. */
-export type CreateSandboxRequestPlanCase0 =
+/** The transport protocol. Only TCP is supported. */
+export type CreateSandboxRequestExposedPortsItemProtocol = "tcp";
+/** A single port exposed through public HTTP/WebSocket ingress. */
+export interface CreateSandboxRequestExposedPortsItem {
+  /** The transport protocol. Only TCP is supported. */
+  protocol: CreateSandboxRequestExposedPortsItemProtocol | (string & {});
+  port: number;
+}
+/** Ports exposed through public HTTP/WebSocket ingress, not arbitrary TCP forwarding. Each port may appear once, and at most 10 ports may be exposed. */
+export type CreateSandboxRequestExposedPortsList = Array<CreateSandboxRequestExposedPortsItem>;
+/** The compute plan for the sandbox. See `sandboxPlan` for known values. */
+export type CreateSandboxRequestPlan =
   | "starter"
   | "standard"
   | "pro"
   | "1c-2g"
   | "2c-4g"
   | "4c-8g"
-  | "8c-16g";
-/** Compute plan. See `sandboxPlan` for known values. */
-export type CreateSandboxRequestPlan = CreateSandboxRequestPlanCase0 | string;
-/** Inline environment variables injected into the sandbox at creation. */
+  | "8c-16g"
+  | (string & {});
+/** The environment variables to set when creating the sandbox. */
 export type CreateSandboxRequestEnvMap = { [key: string]: string | undefined };
 export interface CreateSandboxRequest {
   /** The ID of the workspace the sandbox belongs to. */
   ownerId: string;
-  /** Group to create the sandbox in; defaults to the workspace's default group. */
+  /** The ID of the sandbox group to create the sandbox in. Defaults to the workspace's default group. */
   sandboxGroupId?: string | undefined;
-  /** A label for the sandbox, like `my-agent`. It isn't unique, so the sandbox ID stays the handle. It can't start with `sbx-`. */
+  /** A label for the sandbox, such as `my-agent`, up to 64 characters. Names do not have to be unique; use the sandbox ID to identify a specific sandbox. Must not start with `sbx-`. */
   name?: string | undefined;
-  /** Set either `type` or its deprecated alias `default`. Sending both is only accepted when they name the same policy. */
+  /** The outbound traffic policy to apply to the sandbox. Provide `type` or its deprecated alias `default`. If both are provided, they must match. */
   networkPolicy?: CreateSandboxRequestNetworkPolicy | undefined;
-  /** Compute plan. See `sandboxPlan` for known values. */
+  /** Ports to expose through public ingress when the sandbox starts. Defaults to none, including when creating a sandbox from a snapshot. Use the sandbox's ports endpoints to change them later. */
+  exposedPorts?: CreateSandboxRequestExposedPortsList | undefined;
+  /** The compute plan for the sandbox. See `sandboxPlan` for known values. */
   plan?: CreateSandboxRequestPlan | undefined;
-  /** Maximum sandbox lifetime in seconds. Sandbox is terminated when reached. Use 0 for no timeout. Positive values must be at least 60. Defaults to 86400, or to the source sandbox's timeout when starting from a snapshot. */
+  /** The maximum time the sandbox can run continuously, in seconds. The sandbox terminates when this time elapses. If the sandbox is suspended and later resumed, this timeout restarts. Use 0 to disable the runtime timeout. Positive values must be between 60 and 2592000 (30 days). Defaults to 86400, or to the source sandbox's runtime timeout when creating a sandbox from a snapshot. */
   timeoutSeconds?: number | undefined;
-  /** Seconds of inactivity before the sandbox is suspended. Use 0 to disable automatic idle suspension. Positive values must be at least 300. Defaults to 900, or to the source sandbox's idle timeout when starting from a snapshot. */
+  /** The number of seconds of inactivity before Render suspends the sandbox. Use 0 to disable automatic idle suspension. Positive values must be between 60 and 86400. Defaults to 900, or to the source sandbox's idle timeout when creating a sandbox from a snapshot. */
   idleTimeoutSeconds?: number | undefined;
-  /** Inline environment variables injected into the sandbox at creation. */
+  /** The environment variables to set when creating the sandbox. */
   env?: CreateSandboxRequestEnvMap | undefined;
-  /** Start from this snapshot instead of the base image. Must be `available` and in the same sandbox group. For a `runtime` snapshot, `plan` must match the snapshot's plan. The new sandbox uses the source sandbox's network policy, timeout and idle timeout. Include `networkPolicy`, `timeoutSeconds` or `idleTimeoutSeconds` to set a different one. */
+  /** The ID of the snapshot to create the sandbox from instead of the base image. The snapshot must be `available` and belong to the same sandbox group. For a `runtime` snapshot, `plan` must match the snapshot's plan. The new sandbox inherits the source sandbox's network policy, timeout, and idle timeout. Provide `networkPolicy`, `timeoutSeconds`, or `idleTimeoutSeconds` to override these settings. */
   snapshotId?: string | undefined;
-  /** Start from the snapshot this name currently resolves to in the sandbox group. Mutually exclusive with `snapshotId`. Same restore rules as `snapshotId`. */
+  /** The name of the snapshot to create the sandbox from. Uses the most recently created snapshot with this name in the sandbox group that is `available` and unexpired. Cannot be combined with `snapshotId`. The same restore requirements as `snapshotId` apply. */
   snapshotName?: string | undefined;
-  /** Start from this build's image instead of the base image. The build must have succeeded and be in the sandbox's group: 404 with `code: build_not_found` if it isn't in the group, and 409 with `code: build_not_succeeded` if it hasn't succeeded. Mutually exclusive with `buildName`, `snapshotId` and `snapshotName`. */
+  /** The ID of the build to create the sandbox from instead of the base image. The build must have succeeded and belong to the same sandbox group. Cannot be combined with `buildName`, `snapshotId`, or `snapshotName`. */
   buildId?: string | undefined;
-  /** Start from the newest succeeded build with this name in the sandbox's group. 404 with `code: build_not_found` if the group has no build with the name, and 409 with `code: build_not_succeeded` if none of them has succeeded. Mutually exclusive with `buildId`, `snapshotId` and `snapshotName`. */
+  /** The name of the build to create the sandbox from instead of the base image. Uses the newest successful build with this name in the sandbox group. Cannot be combined with `buildId`, `snapshotId`, or `snapshotName`. */
   buildName?: string | undefined;
 }
+/** The sandbox's current status. */
 export type Items6 =
   | "creating"
   | "running"
@@ -1034,147 +1105,275 @@ export type Items6 =
   | "resuming"
   | "errored"
   | "terminated";
-/** The compute plan to use. `starter`, `standard` and `pro` are deprecated. */
-export type _03 = "starter" | "standard" | "pro" | "1c-2g" | "2c-4g" | "4c-8g" | "8c-16g";
-/** Compute plan. See `sandboxPlan` for known values. */
-export type CreateSandboxResponsePlan = _03 | string;
-/** Protocol this rule admits. Only `https` is accepted: under `allow-list` every other outbound protocol is dropped. */
+/** The sandbox's compute plan. See `sandboxPlan` for known values. */
+export type CreateSandboxResponsePlan =
+  | "starter"
+  | "standard"
+  | "pro"
+  | "1c-2g"
+  | "2c-4g"
+  | "4c-8g"
+  | "8c-16g"
+  | (string & {});
+/** The protocol allowed for this destination. Defaults to `https`. The `allow-list` policy blocks outbound traffic that uses other protocols. */
 export type ItemsProtocol = "https";
+/** A destination that sandboxes can access when the network policy is `allow-list`. */
 export interface Items7 {
-  /** Hostname to apply the rule to. Matching is exact: `foo.local` does not cover `api.foo.local`, which needs its own rule or `*.foo.local`. A wildcard is only allowed as the leftmost label. */
+  /** The hostname this rule allows, up to 253 characters. Matching is exact: `foo.local` does not match `api.foo.local`. Use a separate rule or `*.foo.local` for subdomains. A wildcard is allowed only as the leftmost label. */
   domain: string;
-  /** Protocol this rule admits. Only `https` is accepted: under `allow-list` every other outbound protocol is dropped. */
+  /** The protocol allowed for this destination. Defaults to `https`. The `allow-list` policy blocks outbound traffic that uses other protocols. */
   protocol?: ItemsProtocol | undefined;
 }
 /** Destinations the sandbox may reach, present when `type` is `allow-list` and absent otherwise. Each domain may be listed once. */
 export type CreateSandboxResponseNetworkPolicyRulesList = Array<Items7>;
+/** The policy that controls outbound traffic from the sandbox. */
 export interface CreateSandboxResponseNetworkPolicy {
-  /** How outbound traffic is handled. `allow-all`, `deny-all`, or `allow-list` (requires additional `rules`). */
-  type: _04;
-  /** Deprecated alias for `type`, always returned with the same value. To be removed before GA; read `type` instead. */
-  default?: _04 | undefined;
+  /** How Render handles outbound traffic from the sandbox. The `allow-list` policy requires `rules`. */
+  type: _06;
+  /** A deprecated alias for `type`, returned with the same value. Read `type` instead. */
+  default?: _06 | undefined;
   /** Destinations the sandbox may reach, present when `type` is `allow-list` and absent otherwise. Each domain may be listed once. */
   rules?: CreateSandboxResponseNetworkPolicyRulesList | undefined;
 }
+/** The transport protocol. Only TCP is supported. */
+export type Protocol = "tcp";
+export interface Schema23 {
+  protocol: Protocol;
+  port: number;
+  /** The HTTPS URL for the exposed port. */
+  url: string;
+}
+export type Schema22 = Array<Schema23>;
 export interface CreateSandboxResponse {
   id: string;
   /** The label set when the sandbox was created. */
   name?: string | null | undefined;
-  /** The sandbox group this sandbox belongs to. */
+  /** The ID of the sandbox group this sandbox belongs to. */
   sandboxGroupId?: string | undefined;
   status: Items6;
-  /** Compute plan. See `sandboxPlan` for known values. */
+  /** The sandbox's compute plan. See `sandboxPlan` for known values. */
   plan: CreateSandboxResponsePlan;
+  /** The policy that controls outbound traffic from the sandbox. */
   networkPolicy: CreateSandboxResponseNetworkPolicy;
-  /** Region the sandbox is running in. */
+  /** The Render region where the sandbox runs. */
   region: string;
-  /** Maximum sandbox lifetime in seconds. 0 means the sandbox has no timeout. */
+  /** The maximum time the sandbox can run continuously, in seconds. The sandbox terminates when this time elapses. If the sandbox is suspended and later resumed, this timeout restarts. A value of 0 disables the runtime timeout. */
   timeoutSeconds: number;
-  /** Seconds of inactivity before the sandbox is suspended. 0 disables automatic idle suspension. */
+  /** The number of seconds of inactivity before Render suspends the sandbox. A value of 0 disables automatic idle suspension. */
   idleTimeoutSeconds: number;
+  /** The timestamp when the sandbox was created, in ISO 8601 format. */
   createdAt: string;
-  /** When the sandbox was terminated, or null. */
+  /** The timestamp when the sandbox was terminated, in ISO 8601 format. Null if the sandbox has not been terminated. */
   terminatedAt?: string | null | undefined;
+  /** The exposed ports and their URLs, present when the workspace can use sandbox ingress. */
+  exposedPorts?: Schema22 | undefined;
 }
-/** Pulls `sourceImage` from a private registry. Used for this build only and never stored. */
+/** Credentials used to pull `sourceImage` from a private registry for this build. */
 export interface CreateSandboxBuildRequestRegistryCredential {
+  /** The username used to authenticate with the image registry. */
   username: string;
-  password: string | Redacted.Redacted<string>;
+  /** The password used to authenticate with the image registry. */
+  password: Redacted.Redacted<string>;
 }
 export interface CreateSandboxBuildRequest {
-  /** The ID of the sandbox group */
+  /** The ID of the sandbox group. */
   sandboxGroupId: string;
-  /** Names the image. Every build of an image shares it. */
+  /** The name used to select this image when creating a sandbox, between 1 and 255 characters. Can't start with `sbb-`, the prefix reserved for build IDs. Multiple builds can share a name. */
   name: string;
-  /** The image to convert, by tag or digest. */
+  /** The container image to convert, specified by tag or digest. */
   sourceImage: string;
-  /** Pulls `sourceImage` from a private registry. Used for this build only and never stored. */
+  /** Credentials used to pull `sourceImage` from a private registry for this build. */
   registryCredential?: CreateSandboxBuildRequestRegistryCredential | undefined;
 }
+/** The source container image used for this build. */
 export interface CreateSandboxBuildResponseSource {
+  /** The registry and repository path containing the source image. */
   repository: string;
+  /** The name of the source image. */
   image: string;
+  /** The tag or digest identifying the source image version. */
   reference: string;
 }
-export type Items9 = "pending" | "running" | "succeeded" | "failed";
+/** The sandbox build's current status. */
+export type Items10 = "pending" | "running" | "succeeded" | "failed";
 export interface CreateSandboxBuildResponse {
   id: string;
   sandboxGroupId: string;
-  /** Names the image. Every build of an image shares it. */
+  /** The name used to select this image when creating a sandbox. Multiple builds can share a name. */
   name: string;
+  /** The source container image used for this build. */
   source: CreateSandboxBuildResponseSource;
-  /** The image digest the build converts. */
+  /** The digest of the source image converted by this build. */
   sourceDigest: string;
-  status: Items9;
-  /** Why the build failed. Null unless `failed`. */
+  status: Items10;
+  /** A description of why the build failed. Null unless the status is `failed`. May include error text from the image registry. When displaying errors, use `failureCode` to select the main message and show this value as additional detail. */
   failureReason?: string | null | undefined;
+  /** A machine-readable reason the build failed. Null unless the status is `failed`. See `sandboxBuildFailureCode` for known codes. Treat unrecognized codes as `internal_error`. */
+  failureCode?: string | null | undefined;
+  /** The timestamp when the sandbox build was created, in ISO 8601 format. */
   createdAt: string;
-  /** When the build succeeded or failed. */
+  /** The timestamp when the build succeeded or failed, in ISO 8601 format. Null while the build is pending or running. */
   finishedAt?: string | null | undefined;
 }
 export interface CreateSandboxGroupRequest {
-  /** Workspace ID. */
+  /** The ID of the workspace to create the sandbox group in. */
   ownerId: string;
-  /** Name, unique within the workspace. */
+  /** The sandbox group's name. Must be unique within the workspace. */
   name: string;
-  /** Region for the group's sandboxes. Defaults to Render's default sandbox region. */
+  /** The Render region where the group's sandboxes run. Defaults to `oregon`. */
   region?: string | undefined;
+  /** The ID of an environment in the workspace to create the group in. If you omit it, the group isn't in a project. Creating a group in a protected environment requires an admin. */
+  environmentId?: string | undefined;
 }
 export interface CreateSandboxGroupResponse {
   id: string;
   /** The ID of the workspace this group belongs to. */
   ownerId: string;
-  /** Human-friendly name for the group. */
+  /** The sandbox group's name. */
   name: string;
-  /** Render region the group operates in. */
+  /** The Render region where the group's sandboxes run. */
   region: string;
-  /** Whether this is the workspace's default group. Sandboxes are created here unless a group is given. */
+  /** Whether this is the workspace's default sandbox group. Create requests that omit `sandboxGroupId` use this group. */
   isDefault: boolean;
-  /** Environment this group is bound to. */
+  /** The ID of the environment that contains this group. Null if the group isn't in a project. To move a group, add it to or remove it from an environment with `/environments/{environmentId}/resources`. */
   environmentId?: string | null | undefined;
-  /** The effective limit on active sandboxes in this group, capped by Render's limit for this workspace. */
+  /** The maximum number of active sandboxes allowed in this group, capped by Render's limit for the workspace. */
   concurrencyLimit: number;
+  /** The timestamp when the sandbox group was created, in ISO 8601 format. */
   createdAt: string;
+  /** The timestamp when the sandbox group was last updated, in ISO 8601 format. */
   updatedAt: string;
 }
-/** `filesystem` captures the writable filesystem and restores onto any plan. `runtime` also captures memory and CPU state and restores only onto the plan of the source sandbox. */
+/** The HTTP methods to match for credential injection. Supported methods are GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS, normalized to uppercase. Omit or provide an empty list to match any method. */
+export type CreateSandboxGroupCredentialRequestMethodsList = Array<string>;
+/** The request path patterns to match for credential injection. Each pattern must match the entire absolute path. Use `*` for one nonempty path segment or `**` for one or more segments. Wildcards must occupy whole segments. For example, `/a/*` matches `/a/b`, and `/a/**` also matches `/a/b/c`. Neither matches `/a`. Patterns do not support query strings, fragments, or escaping. Request query strings do not affect matching. Omit or provide an empty list to match any path. */
+export type CreateSandboxGroupCredentialRequestPathsList = Array<string>;
+/** How Render adds the credential to a matching request. For `basic`, the value after applying `template` must have the form `username:password`. Do not provide `name`. */
+export type CreateSandboxGroupCredentialRequestInjectionType =
+  | "header"
+  | "basic"
+  | "cookie"
+  | "query";
+/** Settings for injecting the secret value into matching outbound HTTPS requests. */
+export interface CreateSandboxGroupCredentialRequestInjection {
+  /** How Render adds the credential to a matching request. For `basic`, the value after applying `template` must have the form `username:password`. Do not provide `name`. */
+  type: CreateSandboxGroupCredentialRequestInjectionType | (string & {});
+  /** The header, cookie, or query parameter to set. Required for `header`, `cookie`, and `query`. Headers that control routing or connection behavior cannot be used. */
+  name?: string | undefined;
+  /** A template containing 1-5 occurrences of `${SECRET}`, such as `Bearer ${SECRET}`. Render replaces each occurrence with the secret value. Omit to use the secret value without a template. */
+  template?: string | undefined;
+}
+export interface CreateSandboxGroupCredentialRequest {
+  /** The ID of the sandbox group. */
+  sandboxGroupId: string;
+  id: string;
+  /** The destination hostname to match for credential injection. Must be a public DNS hostname. Render normalizes it to lowercase and matches it exactly. IP addresses, ports, wildcards, and local or internal hostnames are not supported. */
+  domain: string;
+  /** The secret value to store, up to 5 KiB (5120 UTF-8 bytes). */
+  value: Redacted.Redacted<string>;
+  /** Whether this credential is enabled for injection. Defaults to `true`. */
+  enabled?: boolean | undefined;
+  /** The HTTP methods to match for credential injection. Supported methods are GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS, normalized to uppercase. Omit or provide an empty list to match any method. */
+  methods?: CreateSandboxGroupCredentialRequestMethodsList | undefined;
+  /** The request path patterns to match for credential injection. Each pattern must match the entire absolute path. Use `*` for one nonempty path segment or `**` for one or more segments. Wildcards must occupy whole segments. For example, `/a/*` matches `/a/b`, and `/a/**` also matches `/a/b/c`. Neither matches `/a`. Patterns do not support query strings, fragments, or escaping. Request query strings do not affect matching. Omit or provide an empty list to match any path. */
+  paths?: CreateSandboxGroupCredentialRequestPathsList | undefined;
+  /** Settings for injecting the secret value into matching outbound HTTPS requests. */
+  injection: CreateSandboxGroupCredentialRequestInjection;
+}
+/** Metadata for a credential version. These endpoints do not return secret values. */
+export interface Items9 {
+  /** The ID of the credential version. Each new version receives a higher ID, including versions created by a restore. */
+  id: number;
+  /** The timestamp when this credential version was created, in ISO 8601 format. */
+  updatedAt: string;
+  /** The ID of the authenticated identity that created this credential version. */
+  updatedBy: string;
+  /** A fingerprint of the routing settings, injection settings, and secret value. Matching fingerprints identify equivalent credential configurations within the same sandbox group. Fingerprints cannot be compared across groups. */
+  fingerprint: string;
+  /** The ID of the credential version restored to create this version. Omitted for versions created by a create or update request. */
+  restoredFromVersionId?: number | undefined;
+}
+/** The HTTP methods to match for credential injection. Supported methods are GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS, normalized to uppercase. An empty list matches any method. */
+export type CreateSandboxGroupCredentialResponseMethodsList = Array<string>;
+/** The request path patterns to match for credential injection. Each pattern must match the entire absolute path. Use `*` for one nonempty path segment or `**` for one or more segments. Wildcards must occupy whole segments. For example, `/a/*` matches `/a/b`, and `/a/**` also matches `/a/b/c`. Neither matches `/a`. Patterns do not support query strings, fragments, or escaping. Request query strings do not affect matching. An empty list matches any path. */
+export type CreateSandboxGroupCredentialResponsePathsList = Array<string>;
+/** How Render adds the credential to a matching request. For `basic`, the value after applying `template` must have the form `username:password`. Do not provide `name`. */
+export type InjectionType = "header" | "basic" | "cookie" | "query";
+/** Settings for injecting the secret value into matching outbound HTTPS requests. */
+export interface Injection {
+  /** How Render adds the credential to a matching request. For `basic`, the value after applying `template` must have the form `username:password`. Do not provide `name`. */
+  type: InjectionType | (string & {});
+  /** The header, cookie, or query parameter to set. Required for `header`, `cookie`, and `query`. Headers that control routing or connection behavior cannot be used. */
+  name?: string | undefined;
+  /** A template containing 1-5 occurrences of `${SECRET}`, such as `Bearer ${SECRET}`. Render replaces each occurrence with the secret value. Omit to use the secret value without a template. */
+  template?: string | undefined;
+}
+export interface CreateSandboxGroupCredentialResponse {
+  id: string;
+  /** The destination hostname to match for credential injection. Must be a public DNS hostname. Render normalizes it to lowercase and matches it exactly. IP addresses, ports, wildcards, and local or internal hostnames are not supported. */
+  domain: string;
+  version?: Items9 | undefined;
+  /** Whether this credential is enabled for injection. */
+  enabled: boolean;
+  /** The HTTP methods to match for credential injection. Supported methods are GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS, normalized to uppercase. An empty list matches any method. */
+  methods: CreateSandboxGroupCredentialResponseMethodsList;
+  /** The request path patterns to match for credential injection. Each pattern must match the entire absolute path. Use `*` for one nonempty path segment or `**` for one or more segments. Wildcards must occupy whole segments. For example, `/a/*` matches `/a/b`, and `/a/**` also matches `/a/b/c`. Neither matches `/a`. Patterns do not support query strings, fragments, or escaping. Request query strings do not affect matching. An empty list matches any path. */
+  paths: CreateSandboxGroupCredentialResponsePathsList;
+  injection: Injection;
+}
+/** The state to capture. A `filesystem` snapshot captures the writable filesystem and can be restored to any plan. A `runtime` snapshot also captures memory and CPU state and must be restored to the source sandbox plan. */
 export type Kind = "filesystem" | "runtime";
 export interface CreateSandboxSnapshotRequest {
-  /** The ID of the sandbox */
+  /** The ID of the sandbox. */
   sandboxId: string;
-  /** The ID of the workspace the sandbox belongs to. Optional: the workspace is determined from the sandbox ID, and this parameter is ignored when supplied. */
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
   ownerId?: string | undefined;
+  /** The state to capture in the snapshot. Defaults to `runtime`. */
   kind?: Kind | (string & {}) | undefined;
-  /** Case sensitive. Scoped to the sandbox group. Must not start with `snp-` so clients can tell a name from a snapshot ID. Several snapshots may share a name; the most recently available one is the one the name resolves to. */
+  /** A case-sensitive name for snapshots in a sandbox group, up to 64 characters. Must not start with `snp-`. Multiple snapshots can share a name. When creating a sandbox by snapshot name, Render uses the most recently created snapshot with that name that is `available` and unexpired. */
   name?: string | undefined;
-  /** The time after which the snapshot can no longer be retrieved or restored. Must be in the future. Omit to use Render's default snapshot lifetime. */
+  /** The snapshot's lifetime after its last use, in seconds. Creating a sandbox from this snapshot resets its remaining lifetime to this duration. Use 0 to keep the snapshot until you delete it. Defaults to Render's snapshot lifetime. Cannot be combined with `expiresAt`. */
+  ttlSeconds?: number | undefined;
+  /** The expiration timestamp, in ISO 8601 format. Deprecated; use `ttlSeconds` instead. Must be in the future. Render sets the snapshot lifetime to the duration between the request and this timestamp. */
   expiresAt?: string | undefined;
 }
-/** `filesystem` captures the writable filesystem and restores onto any plan. `runtime` also captures memory and CPU state and restores only onto the plan of the source sandbox. */
+/** The state to capture. A `filesystem` snapshot captures the writable filesystem and can be restored to any plan. A `runtime` snapshot also captures memory and CPU state and must be restored to the source sandbox plan. */
 export type CreateSandboxSnapshotResponseKind = "filesystem" | "runtime";
+/** The snapshot's current status. */
 export type Items8 = "creating" | "available" | "failed";
-/** Plan of the source sandbox at capture time. See `sandboxPlan` for known values. */
-export type CreateSandboxSnapshotResponsePlan = _03 | string;
+/** The source sandbox's compute plan when the snapshot was captured. See `sandboxPlan` for known values. */
+export type CreateSandboxSnapshotResponsePlan =
+  | "starter"
+  | "standard"
+  | "pro"
+  | "1c-2g"
+  | "2c-4g"
+  | "4c-8g"
+  | "8c-16g"
+  | (string & {});
 export interface CreateSandboxSnapshotResponse {
   id: string;
   sandboxGroupId: string;
-  /** The sandbox this snapshot was captured from. Lineage only. */
+  /** The ID of the sandbox this snapshot was captured from, recorded for reference. */
   sourceSandboxId: string;
-  /** Set at create. Never changes. Null when created without a name. */
+  /** The name assigned when the snapshot was created. Cannot be changed. Null if no name was provided. */
   name?: string | null | undefined;
-  /** `filesystem` captures the writable filesystem and restores onto any plan. `runtime` also captures memory and CPU state and restores only onto the plan of the source sandbox. */
+  /** The state to capture. A `filesystem` snapshot captures the writable filesystem and can be restored to any plan. A `runtime` snapshot also captures memory and CPU state and must be restored to the source sandbox plan. */
   kind: CreateSandboxSnapshotResponseKind;
   status: Items8;
-  /** Plan of the source sandbox at capture time. See `sandboxPlan` for known values. */
+  /** The source sandbox's compute plan when the snapshot was captured. See `sandboxPlan` for known values. */
   plan: CreateSandboxSnapshotResponsePlan;
+  /** The timestamp when the snapshot was requested, in ISO 8601 format. */
   requestedAt: string;
-  /** When the sandbox was frozen for capture. Null until `available`. */
+  /** The timestamp when capture completed, in ISO 8601 format. Null until the snapshot is `available`. */
   capturedAt?: string | null | undefined;
-  /** The time after which the snapshot can no longer be retrieved or restored. Set by Render when the create request did not specify one. */
+  /** The timestamp after which the snapshot can no longer be retrieved or restored, in ISO 8601 format. Each time you create a sandbox from this snapshot, Render resets its expiration to `ttlSeconds` seconds after that use. For snapshots with no expiration (`ttlSeconds: 0`), this is `9999-12-31T23:59:59Z`. */
   expiresAt: string;
-  /** Null until `available`. */
+  /** The snapshot's lifetime after its last use, in seconds. A value of 0 means the snapshot does not expire. If omitted, Render's default snapshot lifetime applies. */
+  ttlSeconds?: number | undefined;
+  /** The size of the snapshot, in bytes. Null until the snapshot is `available`. */
   sizeBytes?: number | null | undefined;
-  /** Null unless `failed`. */
+  /** The reason the snapshot failed. Null unless its status is `failed`. */
   error?: string | null | undefined;
 }
 export type ServiceType =
@@ -1586,6 +1785,23 @@ export interface CreateTaskRequest {
   /** A client-generated key that makes starting a task run safe to retry. Repeating a request with the same key within 24 hours returns the task run that the first request started instead of starting another one; the repeated request's input is ignored. Keys are scoped to a workflow. Omit the key to always start a new run. */
   idempotencyKey?: string | undefined;
 }
+export type CreateTaskResponseStatus =
+  | "pending"
+  | "running"
+  | "completed"
+  | "succeeded"
+  | "failed"
+  | "canceled"
+  | "paused"
+  | "suspended"
+  | "sleeping";
+export type CreateTaskResponseResultsList = Array<unknown>;
+/** Positional arguments passed to the task function */
+export type InputCase0List = Array<unknown>;
+/** Named parameters passed to the task function as keyword arguments */
+export type InputCase1Map = { [key: string]: unknown | undefined };
+/** Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters). */
+export type Input = InputCase0List | InputCase1Map;
 export type Status2 =
   | "pending"
   | "running"
@@ -1593,7 +1809,10 @@ export type Status2 =
   | "succeeded"
   | "failed"
   | "canceled"
-  | "paused";
+  | "paused"
+  | "suspended"
+  | "sleeping";
+export type Results = Array<unknown>;
 export interface CreateTaskResponseAttemptsItem {
   /** The ID of the task run this attempt belongs to. */
   taskRunId?: string | undefined;
@@ -1603,14 +1822,21 @@ export interface CreateTaskResponseAttemptsItem {
   enqueuedAt?: string | undefined;
   startedAt: string;
   completedAt?: string | undefined;
+  /** Error message if the task attempt failed. */
+  error?: string | undefined;
+  results?: Results | undefined;
 }
 export type CreateTaskResponseAttemptsList = Array<CreateTaskResponseAttemptsItem>;
 export interface CreateTaskResponse {
   id: string;
   taskId: string;
-  status: Status2;
+  status: CreateTaskResponseStatus;
+  results: CreateTaskResponseResultsList;
+  /** Error message if the task run failed. */
+  error?: string | undefined;
   startedAt?: string | undefined;
   completedAt?: string | undefined;
+  input: Input;
   parentTaskRunId: string;
   /** The 0-indexed attempt of the parent task run that spawned this task run. Omitted for root task runs and for task runs created before this field was introduced. */
   parentTaskAttempt?: number | undefined;
@@ -1660,6 +1886,7 @@ export type Type =
   | "edge_cache_purged"
   | "auto_deploy_disabled"
   | "auto_deploy_enabled"
+  | "workflow_version_ended"
   | "postgres_available"
   | "postgres_backup_completed"
   | "postgres_backup_failed"
@@ -1704,7 +1931,7 @@ export interface CreateWebhookResponse {
   id: string;
   url: string;
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   enabled: boolean;
   eventFilter: EventFilter;
 }
@@ -1777,7 +2004,22 @@ export interface CreateWorkflowVersionRequest {
   workflowId: string;
   commit?: string | undefined;
 }
-export interface CreateWorkflowVersionResponse {}
+export type CreateWorkflowVersionResponseStatus =
+  | "created"
+  | "building"
+  | "registering"
+  | "build_failed"
+  | "registration_failed"
+  | "ready";
+export interface CreateWorkflowVersionResponse {
+  id: string;
+  workflowId: string;
+  name: string;
+  /** The full Git commit ID used to build this workflow version. Omitted for image-backed versions. */
+  commitId?: string | undefined;
+  createdAt: string;
+  status: CreateWorkflowVersionResponseStatus;
+}
 export interface DeleteAutoscalingConfigRequest {
   /** The ID of the service */
   serviceId: string;
@@ -1895,12 +2137,26 @@ export interface DeleteRouteRequest {
   routeId: string;
 }
 export interface DeleteRouteResponse {}
-export interface DeleteSandboxSnapshotRequest {
-  /** The ID of the sandbox group */
+export interface DeleteSandboxBuildRequest {
+  /** The ID of the sandbox group. */
   sandboxGroupId: string;
-  /** The ID of the snapshot */
+  /** The ID of the sandbox build. */
+  buildId: string;
+}
+export interface DeleteSandboxBuildResponse {}
+export interface DeleteSandboxGroupCredentialRequest {
+  /** The ID of the sandbox group. */
+  sandboxGroupId: string;
+  /** The ID of the credential. Must be unique within this sandbox group. */
+  credentialId: string;
+}
+export interface DeleteSandboxGroupCredentialResponse {}
+export interface DeleteSandboxSnapshotRequest {
+  /** The ID of the sandbox group. */
+  sandboxGroupId: string;
+  /** The ID of the sandbox snapshot. */
   snapshotId: string;
-  /** The ID of the workspace the sandbox group belongs to. Optional: the workspace is determined from the sandbox group ID, and this parameter is ignored when supplied. */
+  /** The ID of the workspace the sandbox group belongs to. */
   ownerId?: string | undefined;
 }
 export interface DeleteSandboxSnapshotResponse {}
@@ -1937,6 +2193,13 @@ export interface DisconnectBlueprintRequest {
   blueprintId: string;
 }
 export interface DisconnectBlueprintResponse {}
+export interface ExposeSandboxPortRequest {
+  /** The ID of the sandbox. */
+  sandboxId: string;
+  port: number;
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
+  ownerId?: string | undefined;
+}
 export interface FailoverPostgresRequest {
   postgresId: string;
 }
@@ -1950,34 +2213,38 @@ export interface GetActiveConnectionsRequest {
   resolutionSeconds?: number | undefined;
   /** Resource ID to query. When multiple resource query params are provided, they are ORed together. Resources Postgres ids or Redis ids */
   resource?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
 /** A time series datapoint label */
-export interface GetActiveConnectionsResponseBodyItemLabelsItem {
+export interface SchemaItemLabelsItem {
   field: string;
   value: string;
 }
 /** List of labels describing the time series */
-export type GetActiveConnectionsResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
+export type SchemaItemLabelsList = Array<SchemaItemLabelsItem>;
 /** A time series datapoint value */
-export interface GetActiveConnectionsResponseBodyItemValuesItem {
+export interface SchemaItemValuesItem {
   timestamp: string;
   value: number;
 }
 /** The values of the time series */
-export type GetActiveConnectionsResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
+export type SchemaItemValuesList = Array<SchemaItemValuesItem>;
 /** A time series data point */
-export interface GetActiveConnectionsResponseBodyItem {
+export interface SchemaItem2 {
   /** List of labels describing the time series */
-  labels: GetActiveConnectionsResponseBodyItemLabelsList;
+  labels: SchemaItemLabelsList;
   /** The values of the time series */
-  values: GetActiveConnectionsResponseBodyItemValuesList;
+  values: SchemaItemValuesList;
   unit: string;
 }
 /** A collection of time series */
-export type GetActiveConnectionsResponseBodyList = Array<GetActiveConnectionsResponseBodyItem>;
-export type GetActiveConnectionsResponse = GetActiveConnectionsResponseBodyList;
+export type Schema11 = Array<SchemaItem2>;
+export type GetActiveConnectionsResponse = Schema11;
 export interface GetBandwidthRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -1987,28 +2254,14 @@ export interface GetBandwidthRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetBandwidthResponseBodyItemLabelsItem = GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetBandwidthResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetBandwidthResponseBodyItemValuesItem = GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetBandwidthResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetBandwidthResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetBandwidthResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetBandwidthResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetBandwidthResponseBodyList = Array<GetBandwidthResponseBodyItem>;
-export type GetBandwidthResponse = GetBandwidthResponseBodyList;
+export type GetBandwidthResponse = Schema11;
 export interface GetBandwidthSourcesRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -2018,31 +2271,32 @@ export interface GetBandwidthSourcesRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-export type GetBandwidthSourcesResponseDataItemLabelsTrafficSource =
-  | "total"
-  | "http"
-  | "websocket"
-  | "nat"
-  | "privatelink";
-export interface GetBandwidthSourcesResponseDataItemLabels {
-  resource?: string | undefined;
-  trafficSource?: GetBandwidthSourcesResponseDataItemLabelsTrafficSource | undefined;
+/** A time series datapoint label */
+export type GetBandwidthSourcesResponseBodyItemLabelsItem = SchemaItemLabelsItem;
+/** List of labels describing the time series */
+export type GetBandwidthSourcesResponseBodyItemLabelsList = Array<SchemaItemLabelsItem>;
+/** A time series datapoint value */
+export type GetBandwidthSourcesResponseBodyItemValuesItem = SchemaItemValuesItem;
+/** The values of the time series */
+export type GetBandwidthSourcesResponseBodyItemValuesList = Array<SchemaItemValuesItem>;
+/** A time series data point */
+export interface GetBandwidthSourcesResponseBodyItem {
+  /** List of labels describing the time series */
+  labels: GetBandwidthSourcesResponseBodyItemLabelsList;
+  /** The values of the time series */
+  values: GetBandwidthSourcesResponseBodyItemValuesList;
+  unit: string;
 }
-export interface GetBandwidthSourcesResponseDataItemValuesItem {
-  timestamp?: number | undefined;
-  value?: number | undefined;
-}
-export type GetBandwidthSourcesResponseDataItemValuesList =
-  Array<GetBandwidthSourcesResponseDataItemValuesItem>;
-export interface GetBandwidthSourcesResponseDataItem {
-  labels?: GetBandwidthSourcesResponseDataItemLabels | undefined;
-  values?: GetBandwidthSourcesResponseDataItemValuesList | undefined;
-}
-export type GetBandwidthSourcesResponseDataList = Array<GetBandwidthSourcesResponseDataItem>;
-export interface GetBandwidthSourcesResponse {
-  data?: GetBandwidthSourcesResponseDataList | undefined;
-}
+/** A collection of time series */
+export type GetBandwidthSourcesResponseBodyList = Array<GetBandwidthSourcesResponseBodyItem>;
+export type GetBandwidthSourcesResponse = GetBandwidthSourcesResponseBodyList;
 export interface GetBlueprintRequest {
   /** The ID of the Blueprint */
   blueprintId: string;
@@ -2089,7 +2343,7 @@ export interface GetBuildSourceRequest {
 export type SchemaServiceLinksItem = CreateBuildSourceResponseServiceLinksItem;
 /** Services currently linked to this build source. */
 export type SchemaServiceLinksList = Array<CreateBuildSourceResponseServiceLinksItem>;
-export interface Schema12 {
+export interface Schema13 {
   id: string;
   name: string;
   /** ID of the workspace this build source belongs to. */
@@ -2109,14 +2363,14 @@ export interface GetBuildSourceBuildRequest {
   buildSourceId: string;
   buildId: string;
 }
-export type SchemaBuildRunStatus =
+export type GetBuildSourceBuildResponseBuildRunStatus =
   | "created"
   | "inProgress"
   | "succeeded"
   | "failed"
   | "canceled"
   | "unknown";
-export type SchemaBuildRunRuntime =
+export type GetBuildSourceBuildResponseBuildRunRuntime =
   | "docker"
   | "elixir"
   | "go"
@@ -2125,30 +2379,30 @@ export type SchemaBuildRunRuntime =
   | "ruby"
   | "rust";
 /** The Render build run that produced this build. Present when the build source is currently build-based. Mutually exclusive with `image`. */
-export interface SchemaBuildRun {
+export interface GetBuildSourceBuildResponseBuildRun {
   id: string;
-  status?: SchemaBuildRunStatus | undefined;
+  status?: GetBuildSourceBuildResponseBuildRunStatus | undefined;
   buildStartedAt?: string | undefined;
   buildFinishedAt?: string | undefined;
-  runtime?: SchemaBuildRunRuntime | undefined;
+  runtime?: GetBuildSourceBuildResponseBuildRunRuntime | undefined;
   commitId?: string | undefined;
   commitUrl?: string | undefined;
 }
 /** Present when the build source is currently image-based. Mutually exclusive with `buildRun`. */
-export interface SchemaImage {
+export interface GetBuildSourceBuildResponseImage {
   imageVersionId?: string | undefined;
   SHA?: string | undefined;
   ref?: string | undefined;
   imageUrl?: string | undefined;
   registryCredentialId?: string | undefined;
 }
-export interface Schema13 {
+export interface GetBuildSourceBuildResponse {
   id: string;
   buildSourceId: string;
   /** The Render build run that produced this build. Present when the build source is currently build-based. Mutually exclusive with `image`. */
-  buildRun?: SchemaBuildRun | undefined;
+  buildRun?: GetBuildSourceBuildResponseBuildRun | undefined;
   /** Present when the build source is currently image-based. Mutually exclusive with `buildRun`. */
-  image?: SchemaImage | undefined;
+  image?: GetBuildSourceBuildResponseImage | undefined;
   createdAt: string;
   updatedAt: string;
   assetsDeletedAt?: string | undefined;
@@ -2175,32 +2429,18 @@ export interface GetCpuRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** Instance ID to query. When multiple instance ID query params are provided, they are ORed together */
   instance?: string | undefined;
   /** The aggregation method to apply to multiple time series */
   aggregationMethod?: GetCpuRequestAggregationMethod | (string & {}) | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetCpuResponseBodyItemLabelsItem = GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetCpuResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetCpuResponseBodyItemValuesItem = GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetCpuResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetCpuResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetCpuResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetCpuResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetCpuResponseBodyList = Array<GetCpuResponseBodyItem>;
-export type GetCpuResponse = GetCpuResponseBodyList;
+export type GetCpuResponse = Schema11;
 export interface GetCpuLimitRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -2212,30 +2452,16 @@ export interface GetCpuLimitRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** Instance ID to query. When multiple instance ID query params are provided, they are ORed together */
   instance?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetCpuLimitResponseBodyItemLabelsItem = GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetCpuLimitResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetCpuLimitResponseBodyItemValuesItem = GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetCpuLimitResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetCpuLimitResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetCpuLimitResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetCpuLimitResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetCpuLimitResponseBodyList = Array<GetCpuLimitResponseBodyItem>;
-export type GetCpuLimitResponse = GetCpuLimitResponseBodyList;
+export type GetCpuLimitResponse = Schema11;
 export interface GetCpuTargetRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -2247,30 +2473,16 @@ export interface GetCpuTargetRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** Instance ID to query. When multiple instance ID query params are provided, they are ORed together */
   instance?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetCpuTargetResponseBodyItemLabelsItem = GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetCpuTargetResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetCpuTargetResponseBodyItemValuesItem = GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetCpuTargetResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetCpuTargetResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetCpuTargetResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetCpuTargetResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetCpuTargetResponseBodyList = Array<GetCpuTargetResponseBodyItem>;
-export type GetCpuTargetResponse = GetCpuTargetResponseBodyList;
+export type GetCpuTargetResponse = Schema11;
 export interface GetCustomDomainRequest {
   /** The ID of the service */
   serviceId: string;
@@ -2311,30 +2523,14 @@ export interface GetDiskCapacityRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetDiskCapacityResponseBodyItemLabelsItem =
-  GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetDiskCapacityResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetDiskCapacityResponseBodyItemValuesItem =
-  GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetDiskCapacityResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetDiskCapacityResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetDiskCapacityResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetDiskCapacityResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetDiskCapacityResponseBodyList = Array<GetDiskCapacityResponseBodyItem>;
-export type GetDiskCapacityResponse = GetDiskCapacityResponseBodyList;
+export type GetDiskCapacityResponse = Schema11;
 export interface GetDiskUsageRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -2346,35 +2542,23 @@ export interface GetDiskUsageRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetDiskUsageResponseBodyItemLabelsItem = GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetDiskUsageResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetDiskUsageResponseBodyItemValuesItem = GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetDiskUsageResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetDiskUsageResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetDiskUsageResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetDiskUsageResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetDiskUsageResponseBodyList = Array<GetDiskUsageResponseBodyItem>;
-export type GetDiskUsageResponse = GetDiskUsageResponseBodyList;
+export type GetDiskUsageResponse = Schema11;
 export interface GetEnvGroupRequest {
   /** Filter for resources that belong to an environment group */
   envGroupId: string;
 }
 /** List of serviceIds linked to the envGroup */
 export type GetEnvGroupResponseServiceLinksList = Array<EnvGroupLink>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type GetEnvGroupResponseEnvVarsList = Array<EnvVar>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type GetEnvGroupResponseSecretFilesList = Array<SecretFile>;
 export interface GetEnvGroupResponse {
   id: string;
@@ -2385,8 +2569,10 @@ export interface GetEnvGroupResponse {
   /** List of serviceIds linked to the envGroup */
   serviceLinks: GetEnvGroupResponseServiceLinksList;
   environmentId?: string | undefined;
-  envVars: GetEnvGroupResponseEnvVarsList;
-  secretFiles: GetEnvGroupResponseSecretFilesList;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  envVars?: GetEnvGroupResponseEnvVarsList | undefined;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  secretFiles?: GetEnvGroupResponseSecretFilesList | undefined;
 }
 export interface GetEnvGroupEnvVarRequest {
   /** Filter for resources that belong to an environment group */
@@ -2478,6 +2664,7 @@ export type GetEventResponseType =
   | "edge_cache_purged"
   | "auto_deploy_disabled"
   | "auto_deploy_enabled"
+  | "workflow_version_ended"
   | "postgres_available"
   | "postgres_backup_completed"
   | "postgres_backup_failed"
@@ -2858,10 +3045,15 @@ export interface GetEventResponseDetailsCase2Case1 {
   message: string;
 }
 export type GetEventResponseDetailsCase2 = unknown | GetEventResponseDetailsCase2Case1;
+export interface GetEventResponseDetailsCase3 {
+  workflowVersionId: string;
+  status: string;
+}
 export type GetEventResponseDetails =
   | GetEventResponseDetailsCase0
   | GetEventResponseDetailsCase1
-  | GetEventResponseDetailsCase2;
+  | GetEventResponseDetailsCase2
+  | GetEventResponseDetailsCase3;
 export interface GetEventResponse {
   id: string;
   timestamp: string;
@@ -2885,7 +3077,15 @@ export interface GetFlowRunRequest {
   flowRunId: string;
 }
 /** The status of a flow run. */
-export type Items5 = "pending" | "running" | "succeeded" | "failed" | "canceled" | "paused";
+export type Items5 =
+  | "pending"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "canceled"
+  | "paused"
+  | "suspended"
+  | "sleeping";
 /** Positional arguments passed to the flow function */
 export type InputCase0List2 = Array<unknown>;
 /** Named parameters passed to the flow function as keyword arguments */
@@ -2943,19 +3143,29 @@ export interface GetFlowRunStepRequest {
   stepSeq: number;
   /** The SDK's key for the step, as `stepKey` reports it in the step listing. Steps that share a sequence number are told apart by it. Omit it for a step the SDK recorded without one. */
   stepKey?: string | undefined;
+  includeAttempts?: boolean | undefined;
 }
-/** The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. */
-export type GetFlowRunStepResponseType = "inline" | "detached" | "sleep";
+export interface _03 {
+  attempt: number;
+  flowAttempt: number;
+  startedAt: string;
+  completedAt: string;
+  retryAt?: string | undefined;
+}
+export type GetFlowRunStepResponseFailedAttemptsList = Array<_03>;
+/** The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run. */
+export type GetFlowRunStepResponseType = "inline" | "detached" | "sleep" | "signal";
 /** `running` until the step records an outcome, then `succeeded` or `failed`. */
 export type GetFlowRunStepResponseStatus = "running" | "succeeded" | "failed";
 export interface GetFlowRunStepResponse {
+  failedAttempts?: GetFlowRunStepResponseFailedAttemptsList | undefined;
   /** The step's position in the flow run. Steps are numbered densely in the order the flow started them. */
   seq: number;
   /** The SDK's key for the step. */
   stepKey: string;
-  /** For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps. */
+  /** The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps. */
   name?: string | undefined;
-  /** The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. */
+  /** The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run. */
   type: GetFlowRunStepResponseType;
   /** `running` until the step records an outcome, then `succeeded` or `failed`. */
   status: GetFlowRunStepResponseStatus;
@@ -2972,6 +3182,23 @@ export interface GetFlowRunStepResponse {
   /** Error message if the step failed. */
   error?: string | undefined;
 }
+export interface GetFlowRunStepAttemptRequest {
+  /** The ID of the flow run */
+  flowRunId: string;
+  /** The sequence number of the step within its flow run */
+  stepSeq: number;
+  attempt: number;
+  /** The SDK's key for the step, as `stepKey` reports it in the step listing. Steps that share a sequence number are told apart by it. Omit it for a step the SDK recorded without one. */
+  stepKey?: string | undefined;
+}
+export interface GetFlowRunStepAttemptResponse {
+  attempt: number;
+  flowAttempt: number;
+  startedAt: string;
+  completedAt: string;
+  retryAt?: string | undefined;
+  error: string;
+}
 export interface GetHttpLatencyRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -2983,36 +3210,20 @@ export interface GetHttpLatencyRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** The hosts of HTTP requests to filter to. When multiple host query params are provided, they are ORed together */
   host?: string | undefined;
   /** The paths of HTTP requests to filter to. When multiple path query params are provided, they are ORed together */
   path?: string | undefined;
   /** The quantile of latencies to fetch. When multiple quantile query params are provided, they are ORed together */
   quantile?: number | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetHttpLatencyResponseBodyItemLabelsItem =
-  GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetHttpLatencyResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetHttpLatencyResponseBodyItemValuesItem =
-  GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetHttpLatencyResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetHttpLatencyResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetHttpLatencyResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetHttpLatencyResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetHttpLatencyResponseBodyList = Array<GetHttpLatencyResponseBodyItem>;
-export type GetHttpLatencyResponse = GetHttpLatencyResponseBodyList;
+export type GetHttpLatencyResponse = Schema11;
 export type GetHttpRequestsRequestAggregateBy = "statusCode" | "host";
 export interface GetHttpRequestsRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
@@ -3025,36 +3236,20 @@ export interface GetHttpRequestsRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** The hosts of HTTP requests to filter to. When multiple host query params are provided, they are ORed together */
   host?: string | undefined;
   /** The paths of HTTP requests to filter to. When multiple path query params are provided, they are ORed together */
   path?: string | undefined;
   /** The field to aggregate by */
   aggregateBy?: GetHttpRequestsRequestAggregateBy | (string & {}) | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetHttpRequestsResponseBodyItemLabelsItem =
-  GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetHttpRequestsResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetHttpRequestsResponseBodyItemValuesItem =
-  GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetHttpRequestsResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetHttpRequestsResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetHttpRequestsResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetHttpRequestsResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetHttpRequestsResponseBodyList = Array<GetHttpRequestsResponseBodyItem>;
-export type GetHttpRequestsResponse = GetHttpRequestsResponseBodyList;
+export type GetHttpRequestsResponse = Schema11;
 export interface GetInstanceCountRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -3066,30 +3261,14 @@ export interface GetInstanceCountRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetInstanceCountResponseBodyItemLabelsItem =
-  GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetInstanceCountResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetInstanceCountResponseBodyItemValuesItem =
-  GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetInstanceCountResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetInstanceCountResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetInstanceCountResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetInstanceCountResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetInstanceCountResponseBodyList = Array<GetInstanceCountResponseBodyItem>;
-export type GetInstanceCountResponse = GetInstanceCountResponseBodyList;
+export type GetInstanceCountResponse = Schema11;
 export interface GetJobRequest {
   /** The ID of the service */
   serviceId: string;
@@ -3105,11 +3284,11 @@ export interface GetKeyValueConnectionInfoRequest {
 /** A Key Value instance */
 export interface KeyValueConnectionInfo {
   /** The connection string to use from within Render */
-  internalConnectionString: string;
+  internalConnectionString: Redacted.Redacted<string>;
   /** The connection string to use from outside Render */
-  externalConnectionString: string;
+  externalConnectionString: Redacted.Redacted<string>;
   /** The CLI (redis-cli or valkey-cli) command to connect to the Key Value instance */
-  cliCommand: string;
+  cliCommand: Redacted.Redacted<string>;
 }
 export interface GetMaintenanceRequest {
   maintenanceRunID: string;
@@ -3134,30 +3313,16 @@ export interface GetMemoryRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** Instance ID to query. When multiple instance ID query params are provided, they are ORed together */
   instance?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetMemoryResponseBodyItemLabelsItem = GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetMemoryResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetMemoryResponseBodyItemValuesItem = GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetMemoryResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetMemoryResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetMemoryResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetMemoryResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetMemoryResponseBodyList = Array<GetMemoryResponseBodyItem>;
-export type GetMemoryResponse = GetMemoryResponseBodyList;
+export type GetMemoryResponse = Schema11;
 export interface GetMemoryLimitRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -3169,32 +3334,16 @@ export interface GetMemoryLimitRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** Instance ID to query. When multiple instance ID query params are provided, they are ORed together */
   instance?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetMemoryLimitResponseBodyItemLabelsItem =
-  GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetMemoryLimitResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetMemoryLimitResponseBodyItemValuesItem =
-  GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetMemoryLimitResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetMemoryLimitResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetMemoryLimitResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetMemoryLimitResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetMemoryLimitResponseBodyList = Array<GetMemoryLimitResponseBodyItem>;
-export type GetMemoryLimitResponse = GetMemoryLimitResponseBodyList;
+export type GetMemoryLimitResponse = Schema11;
 export interface GetMemoryTargetRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -3206,32 +3355,16 @@ export interface GetMemoryTargetRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** Instance ID to query. When multiple instance ID query params are provided, they are ORed together */
   instance?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetMemoryTargetResponseBodyItemLabelsItem =
-  GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetMemoryTargetResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetMemoryTargetResponseBodyItemValuesItem =
-  GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetMemoryTargetResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetMemoryTargetResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetMemoryTargetResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetMemoryTargetResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetMemoryTargetResponseBodyList = Array<GetMemoryTargetResponseBodyItem>;
-export type GetMemoryTargetResponse = GetMemoryTargetResponseBodyList;
+export type GetMemoryTargetResponse = Schema11;
 export interface GetOwnerRequest {
   /** The ID of the user or team */
   ownerId: string;
@@ -3312,13 +3445,35 @@ export interface GetPostgresConnectionInfoRequest {
   postgresId: string;
 }
 export interface PostgresConnectionInfo {
-  password: string | Redacted.Redacted<string>;
-  internalConnectionString: string;
-  externalConnectionString: string;
-  internalConnectionPoolString?: string | undefined;
-  externalConnectionPoolString?: string | undefined;
-  psqlCommand: string;
+  password: Redacted.Redacted<string>;
+  internalConnectionString: Redacted.Redacted<string>;
+  externalConnectionString: Redacted.Redacted<string>;
+  internalConnectionPoolString?: Redacted.Redacted<string> | undefined;
+  externalConnectionPoolString?: Redacted.Redacted<string> | undefined;
+  psqlCommand: Redacted.Redacted<string>;
 }
+export interface GetPostgresDatabaseSizeRequest {
+  /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
+  startTime?: string | undefined;
+  /** Epoch/Unix timestamp of end of time range to return. Defaults to `now()`. */
+  endTime?: string | undefined;
+  /** The resolution of the returned data */
+  resolutionSeconds?: number | undefined;
+  /** Postgres ID to query. When multiple resource query params are provided, they are ORed together */
+  resource?: string | undefined;
+}
+export type GetPostgresDatabaseSizeResponse = Schema11;
+export interface GetPostgresLoadRequest {
+  /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
+  startTime?: string | undefined;
+  /** Epoch/Unix timestamp of end of time range to return. Defaults to `now()`. */
+  endTime?: string | undefined;
+  /** The resolution of the returned data */
+  resolutionSeconds?: number | undefined;
+  /** Postgres ID to query. When multiple resource query params are provided, they are ORed together */
+  resource?: string | undefined;
+}
+export type GetPostgresLoadResponse = Schema11;
 export interface GetPostgresRecoveryInfoRequest {
   postgresId: string;
 }
@@ -3332,6 +3487,61 @@ export interface GetPostgresRecoveryInfoResponse {
   recoveryStatus: GetPostgresRecoveryInfoResponseRecoveryStatus;
   startsAt?: string | undefined;
 }
+export interface GetPostgresReplicationSlotActiveRequest {
+  /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
+  startTime?: string | undefined;
+  /** Epoch/Unix timestamp of end of time range to return. Defaults to `now()`. */
+  endTime?: string | undefined;
+  /** The resolution of the returned data */
+  resolutionSeconds?: number | undefined;
+  /** Postgres ID to query. When multiple resource query params are provided, they are ORed together */
+  resource?: string | undefined;
+}
+export type GetPostgresReplicationSlotActiveResponse = Schema11;
+export interface GetPostgresReplicationSlotLagRequest {
+  /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
+  startTime?: string | undefined;
+  /** Epoch/Unix timestamp of end of time range to return. Defaults to `now()`. */
+  endTime?: string | undefined;
+  /** The resolution of the returned data */
+  resolutionSeconds?: number | undefined;
+  /** Postgres ID to query. When multiple resource query params are provided, they are ORed together */
+  resource?: string | undefined;
+}
+export type GetPostgresReplicationSlotLagResponse = Schema11;
+export interface GetPostgresReplicationSlotRetainedWalRequest {
+  /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
+  startTime?: string | undefined;
+  /** Epoch/Unix timestamp of end of time range to return. Defaults to `now()`. */
+  endTime?: string | undefined;
+  /** The resolution of the returned data */
+  resolutionSeconds?: number | undefined;
+  /** Postgres ID to query. When multiple resource query params are provided, they are ORed together */
+  resource?: string | undefined;
+}
+export type GetPostgresReplicationSlotRetainedWalResponse = Schema11;
+export interface GetPostgresTransactionIdExhaustionRequest {
+  /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
+  startTime?: string | undefined;
+  /** Epoch/Unix timestamp of end of time range to return. Defaults to `now()`. */
+  endTime?: string | undefined;
+  /** The resolution of the returned data */
+  resolutionSeconds?: number | undefined;
+  /** Postgres ID to query. When multiple resource query params are provided, they are ORed together */
+  resource?: string | undefined;
+}
+export type GetPostgresTransactionIdExhaustionResponse = Schema11;
+export interface GetPostgresTransactionIdExhaustionLimitRequest {
+  /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
+  startTime?: string | undefined;
+  /** Epoch/Unix timestamp of end of time range to return. Defaults to `now()`. */
+  endTime?: string | undefined;
+  /** The resolution of the returned data */
+  resolutionSeconds?: number | undefined;
+  /** Postgres ID to query. When multiple resource query params are provided, they are ORed together */
+  resource?: string | undefined;
+}
+export type GetPostgresTransactionIdExhaustionLimitResponse = Schema11;
 export interface GetProjectRequest {
   projectId: string;
 }
@@ -3348,30 +3558,14 @@ export interface GetReplicationLagRequest {
   resolutionSeconds?: number | undefined;
   /** Postgres ID to query. When multiple resource query params are provided, they are ORed together */
   resource?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetReplicationLagResponseBodyItemLabelsItem =
-  GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetReplicationLagResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetReplicationLagResponseBodyItemValuesItem =
-  GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetReplicationLagResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetReplicationLagResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetReplicationLagResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetReplicationLagResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetReplicationLagResponseBodyList = Array<GetReplicationLagResponseBodyItem>;
-export type GetReplicationLagResponse = GetReplicationLagResponseBodyList;
+export type GetReplicationLagResponse = Schema11;
 export interface GetResourceLogStreamRequest {
   /** The ID of the resource (server, cron job, postgres, or redis) to return log stream override information for */
   resourceId: string;
@@ -3386,141 +3580,224 @@ export interface GetResourceLogStreamResponse {
   setting?: Items3 | undefined;
 }
 export interface GetSandboxRequest {
-  /** The ID of the sandbox */
+  /** The ID of the sandbox. */
   sandboxId: string;
-  /** The ID of the workspace the sandbox belongs to. Optional: the workspace is determined from the sandbox ID, and this parameter is ignored when supplied. */
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
   ownerId?: string | undefined;
 }
-/** Compute plan. See `sandboxPlan` for known values. */
-export type SchemaPlan = _03 | string;
+/** The sandbox's compute plan. See `sandboxPlan` for known values. */
+export type GetSandboxResponsePlan =
+  | "starter"
+  | "standard"
+  | "pro"
+  | "1c-2g"
+  | "2c-4g"
+  | "4c-8g"
+  | "8c-16g"
+  | (string & {});
 /** Destinations the sandbox may reach, present when `type` is `allow-list` and absent otherwise. Each domain may be listed once. */
-export type SchemaNetworkPolicyRulesList = Array<Items7>;
-export interface SchemaNetworkPolicy {
-  /** How outbound traffic is handled. `allow-all`, `deny-all`, or `allow-list` (requires additional `rules`). */
-  type: _04;
-  /** Deprecated alias for `type`, always returned with the same value. To be removed before GA; read `type` instead. */
-  default?: _04 | undefined;
+export type GetSandboxResponseNetworkPolicyRulesList = Array<Items7>;
+/** The policy that controls outbound traffic from the sandbox. */
+export interface GetSandboxResponseNetworkPolicy {
+  /** How Render handles outbound traffic from the sandbox. The `allow-list` policy requires `rules`. */
+  type: _06;
+  /** A deprecated alias for `type`, returned with the same value. Read `type` instead. */
+  default?: _06 | undefined;
   /** Destinations the sandbox may reach, present when `type` is `allow-list` and absent otherwise. Each domain may be listed once. */
-  rules?: SchemaNetworkPolicyRulesList | undefined;
+  rules?: GetSandboxResponseNetworkPolicyRulesList | undefined;
 }
-export interface Schema21 {
+export interface GetSandboxResponse {
   id: string;
   /** The label set when the sandbox was created. */
   name?: string | null | undefined;
-  /** The sandbox group this sandbox belongs to. */
+  /** The ID of the sandbox group this sandbox belongs to. */
   sandboxGroupId?: string | undefined;
   status: Items6;
-  /** Compute plan. See `sandboxPlan` for known values. */
-  plan: SchemaPlan;
-  networkPolicy: SchemaNetworkPolicy;
-  /** Region the sandbox is running in. */
+  /** The sandbox's compute plan. See `sandboxPlan` for known values. */
+  plan: GetSandboxResponsePlan;
+  /** The policy that controls outbound traffic from the sandbox. */
+  networkPolicy: GetSandboxResponseNetworkPolicy;
+  /** The Render region where the sandbox runs. */
   region: string;
-  /** Maximum sandbox lifetime in seconds. 0 means the sandbox has no timeout. */
+  /** The maximum time the sandbox can run continuously, in seconds. The sandbox terminates when this time elapses. If the sandbox is suspended and later resumed, this timeout restarts. A value of 0 disables the runtime timeout. */
   timeoutSeconds: number;
-  /** Seconds of inactivity before the sandbox is suspended. 0 disables automatic idle suspension. */
+  /** The number of seconds of inactivity before Render suspends the sandbox. A value of 0 disables automatic idle suspension. */
   idleTimeoutSeconds: number;
+  /** The timestamp when the sandbox was created, in ISO 8601 format. */
   createdAt: string;
-  /** When the sandbox was terminated, or null. */
+  /** The timestamp when the sandbox was terminated, in ISO 8601 format. Null if the sandbox has not been terminated. */
   terminatedAt?: string | null | undefined;
+  /** The exposed ports and their URLs, present when the workspace can use sandbox ingress. */
+  exposedPorts?: Schema22 | undefined;
 }
 export interface GetSandboxBuildRequest {
-  /** The ID of the sandbox group */
+  /** The ID of the sandbox group. */
   sandboxGroupId: string;
-  /** The ID of the build */
+  /** The ID of the sandbox build. */
   buildId: string;
 }
+/** The source container image used for this build. */
 export type SchemaSource = CreateSandboxBuildResponseSource;
-export interface Schema24 {
+/** A build that converts a container image into an image that sandboxes can use. */
+export interface Schema27 {
   id: string;
   sandboxGroupId: string;
-  /** Names the image. Every build of an image shares it. */
+  /** The name used to select this image when creating a sandbox. Multiple builds can share a name. */
   name: string;
+  /** The source container image used for this build. */
   source: CreateSandboxBuildResponseSource;
-  /** The image digest the build converts. */
+  /** The digest of the source image converted by this build. */
   sourceDigest: string;
-  status: Items9;
-  /** Why the build failed. Null unless `failed`. */
+  status: Items10;
+  /** A description of why the build failed. Null unless the status is `failed`. May include error text from the image registry. When displaying errors, use `failureCode` to select the main message and show this value as additional detail. */
   failureReason?: string | null | undefined;
+  /** A machine-readable reason the build failed. Null unless the status is `failed`. See `sandboxBuildFailureCode` for known codes. Treat unrecognized codes as `internal_error`. */
+  failureCode?: string | null | undefined;
+  /** The timestamp when the sandbox build was created, in ISO 8601 format. */
   createdAt: string;
-  /** When the build succeeded or failed. */
+  /** The timestamp when the build succeeded or failed, in ISO 8601 format. Null while the build is pending or running. */
   finishedAt?: string | null | undefined;
 }
 export interface GetSandboxExecutionRequest {
-  /** The ID of the sandbox */
+  /** The ID of the sandbox. */
   sandboxId: string;
-  /** The ID of the execution */
+  /** The ID of the sandbox execution. */
   execId: string;
-  /** The ID of the workspace the sandbox belongs to. Optional: the workspace is determined from the sandbox ID, and this parameter is ignored when supplied. */
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
   ownerId?: string | undefined;
 }
+/** Whether the execution is a command run or a file transfer. */
 export type GetSandboxExecutionResponseType = "runs" | "files";
-export type GetSandboxExecutionResponseOperation = "sync" | "stream" | "upload" | "download";
+/** The command run or file transfer operation authorized by the connect token. */
+export type GetSandboxExecutionResponseOperation =
+  | "sync"
+  | "stream"
+  | "session"
+  | "upload"
+  | "download";
 export interface GetSandboxExecutionResponse {
   id: string;
   sandboxId: string;
+  /** Whether the execution is a command run or a file transfer. */
   type: GetSandboxExecutionResponseType;
+  /** The command run or file transfer operation authorized by the connect token. */
   operation: GetSandboxExecutionResponseOperation;
-  /** The execution target. For runs, the truncated command; for file transfers, the target file path. */
+  /** The command run in the sandbox, or the target path for a file transfer. Command text may be redacted or truncated. Omitted if you do not have permission to view execution commands. */
   command?: string | undefined;
-  /** The ID of the user the execution token was minted for. */
+  /** The ID of the user the execution token was created for. */
   userId: string;
+  /** The timestamp when the execution token was created, in ISO 8601 format. */
   startedAt: string;
+  /** The timestamp when the execution stopped, in ISO 8601 format. Omitted until a result is available. */
   stoppedAt?: string | undefined;
+  /** The execution exit code. Omitted until a result is available. */
   exitCode?: number | undefined;
 }
 export interface GetSandboxGroupRequest {
-  /** The ID of the sandbox group */
+  /** The ID of the sandbox group. */
   sandboxGroupId: string;
 }
-export interface Schema22 {
+/** A group of sandboxes in a workspace that share a region, concurrency limit, and credentials. */
+export interface Schema24 {
   id: string;
   /** The ID of the workspace this group belongs to. */
   ownerId: string;
-  /** Human-friendly name for the group. */
+  /** The sandbox group's name. */
   name: string;
-  /** Render region the group operates in. */
+  /** The Render region where the group's sandboxes run. */
   region: string;
-  /** Whether this is the workspace's default group. Sandboxes are created here unless a group is given. */
+  /** Whether this is the workspace's default sandbox group. Create requests that omit `sandboxGroupId` use this group. */
   isDefault: boolean;
-  /** Environment this group is bound to. */
+  /** The ID of the environment that contains this group. Null if the group isn't in a project. To move a group, add it to or remove it from an environment with `/environments/{environmentId}/resources`. */
   environmentId?: string | null | undefined;
-  /** The effective limit on active sandboxes in this group, capped by Render's limit for this workspace. */
+  /** The maximum number of active sandboxes allowed in this group, capped by Render's limit for the workspace. */
   concurrencyLimit: number;
+  /** The timestamp when the sandbox group was created, in ISO 8601 format. */
   createdAt: string;
+  /** The timestamp when the sandbox group was last updated, in ISO 8601 format. */
   updatedAt: string;
 }
-export interface GetSandboxSnapshotRequest {
-  /** The ID of the sandbox group */
+export interface GetSandboxGroupCredentialRequest {
+  /** The ID of the sandbox group. */
   sandboxGroupId: string;
-  /** The ID of the snapshot */
-  snapshotId: string;
-  /** The ID of the workspace the sandbox group belongs to. Optional: the workspace is determined from the sandbox group ID, and this parameter is ignored when supplied. */
+  /** The ID of the credential. Must be unique within this sandbox group. */
+  credentialId: string;
+}
+/** The HTTP methods to match for credential injection. Supported methods are GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS, normalized to uppercase. An empty list matches any method. */
+export type SchemaMethodsList = Array<string>;
+/** The request path patterns to match for credential injection. Each pattern must match the entire absolute path. Use `*` for one nonempty path segment or `**` for one or more segments. Wildcards must occupy whole segments. For example, `/a/*` matches `/a/b`, and `/a/**` also matches `/a/b/c`. Neither matches `/a`. Patterns do not support query strings, fragments, or escaping. Request query strings do not affect matching. An empty list matches any path. */
+export type SchemaPathsList = Array<string>;
+/** A credential configured for injection into matching outbound HTTPS requests from sandboxes in one sandbox group. Each credential stores its own secret value. These endpoints do not return secret values, including to admins. Credential injection supports HTTPS requests on port 443. Avoid overlapping credential configurations for the same hostname. Multiple matching credentials are not combined. */
+export interface Schema26 {
+  id: string;
+  /** The destination hostname to match for credential injection. Must be a public DNS hostname. Render normalizes it to lowercase and matches it exactly. IP addresses, ports, wildcards, and local or internal hostnames are not supported. */
+  domain: string;
+  version?: Items9 | undefined;
+  /** Whether this credential is enabled for injection. */
+  enabled: boolean;
+  /** The HTTP methods to match for credential injection. Supported methods are GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS, normalized to uppercase. An empty list matches any method. */
+  methods: SchemaMethodsList;
+  /** The request path patterns to match for credential injection. Each pattern must match the entire absolute path. Use `*` for one nonempty path segment or `**` for one or more segments. Wildcards must occupy whole segments. For example, `/a/*` matches `/a/b`, and `/a/**` also matches `/a/b/c`. Neither matches `/a`. Patterns do not support query strings, fragments, or escaping. Request query strings do not affect matching. An empty list matches any path. */
+  paths: SchemaPathsList;
+  injection: Injection;
+}
+export interface GetSandboxPortRequest {
+  /** The ID of the sandbox. */
+  sandboxId: string;
+  port: number;
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
   ownerId?: string | undefined;
 }
-/** `filesystem` captures the writable filesystem and restores onto any plan. `runtime` also captures memory and CPU state and restores only onto the plan of the source sandbox. */
+export interface GetSandboxPortResponse {
+  protocol: Protocol;
+  port: number;
+  /** The HTTPS URL for the exposed port. */
+  url: string;
+}
+export interface GetSandboxSnapshotRequest {
+  /** The ID of the sandbox group. */
+  sandboxGroupId: string;
+  /** The ID of the sandbox snapshot. */
+  snapshotId: string;
+  /** The ID of the workspace the sandbox group belongs to. */
+  ownerId?: string | undefined;
+}
+/** The state to capture. A `filesystem` snapshot captures the writable filesystem and can be restored to any plan. A `runtime` snapshot also captures memory and CPU state and must be restored to the source sandbox plan. */
 export type SchemaKind = "filesystem" | "runtime";
-/** Plan of the source sandbox at capture time. See `sandboxPlan` for known values. */
-export type SchemaPlan2 = _03 | string;
-export interface Schema25 {
+/** The source sandbox's compute plan when the snapshot was captured. See `sandboxPlan` for known values. */
+export type SchemaPlan =
+  | "starter"
+  | "standard"
+  | "pro"
+  | "1c-2g"
+  | "2c-4g"
+  | "4c-8g"
+  | "8c-16g"
+  | (string & {});
+/** A saved filesystem or runtime state that can be used to create another sandbox. */
+export interface Schema28 {
   id: string;
   sandboxGroupId: string;
-  /** The sandbox this snapshot was captured from. Lineage only. */
+  /** The ID of the sandbox this snapshot was captured from, recorded for reference. */
   sourceSandboxId: string;
-  /** Set at create. Never changes. Null when created without a name. */
+  /** The name assigned when the snapshot was created. Cannot be changed. Null if no name was provided. */
   name?: string | null | undefined;
-  /** `filesystem` captures the writable filesystem and restores onto any plan. `runtime` also captures memory and CPU state and restores only onto the plan of the source sandbox. */
+  /** The state to capture. A `filesystem` snapshot captures the writable filesystem and can be restored to any plan. A `runtime` snapshot also captures memory and CPU state and must be restored to the source sandbox plan. */
   kind: SchemaKind;
   status: Items8;
-  /** Plan of the source sandbox at capture time. See `sandboxPlan` for known values. */
-  plan: SchemaPlan2;
+  /** The source sandbox's compute plan when the snapshot was captured. See `sandboxPlan` for known values. */
+  plan: SchemaPlan;
+  /** The timestamp when the snapshot was requested, in ISO 8601 format. */
   requestedAt: string;
-  /** When the sandbox was frozen for capture. Null until `available`. */
+  /** The timestamp when capture completed, in ISO 8601 format. Null until the snapshot is `available`. */
   capturedAt?: string | null | undefined;
-  /** The time after which the snapshot can no longer be retrieved or restored. Set by Render when the create request did not specify one. */
+  /** The timestamp after which the snapshot can no longer be retrieved or restored, in ISO 8601 format. Each time you create a sandbox from this snapshot, Render resets its expiration to `ttlSeconds` seconds after that use. For snapshots with no expiration (`ttlSeconds: 0`), this is `9999-12-31T23:59:59Z`. */
   expiresAt: string;
-  /** Null until `available`. */
+  /** The snapshot's lifetime after its last use, in seconds. A value of 0 means the snapshot does not expire. If omitted, Render's default snapshot lifetime applies. */
+  ttlSeconds?: number | undefined;
+  /** The size of the snapshot, in bytes. Null until the snapshot is `available`. */
   sizeBytes?: number | null | undefined;
-  /** Null unless `failed`. */
+  /** The reason the snapshot failed. Null unless its status is `failed`. */
   error?: string | null | undefined;
 }
 export interface GetSecretFileRequest {
@@ -3575,41 +3852,24 @@ export interface GetTaskRunRequest {
   /** The ID of the task run */
   taskRunId: string;
 }
-export type GetTaskRunResponseStatus =
+export type SchemaStatus2 =
   | "pending"
   | "running"
   | "completed"
   | "succeeded"
   | "failed"
   | "canceled"
-  | "paused";
-export type GetTaskRunResponseResultsList = Array<unknown>;
-/** Positional arguments passed to the task function */
-export type InputCase0List = Array<unknown>;
-/** Named parameters passed to the task function as keyword arguments */
-export type InputCase1Map = { [key: string]: unknown | undefined };
-/** Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters). */
-export type Input = InputCase0List | InputCase1Map;
-export type Results = Array<unknown>;
-export interface GetTaskRunResponseAttemptsItem {
-  /** The ID of the task run this attempt belongs to. */
-  taskRunId?: string | undefined;
-  /** The 0-indexed attempt number. */
-  attempt: number;
-  status: Status2;
-  enqueuedAt?: string | undefined;
-  startedAt: string;
-  completedAt?: string | undefined;
-  /** Error message if the task attempt failed. */
-  error?: string | undefined;
-  results?: Results | undefined;
-}
-export type GetTaskRunResponseAttemptsList = Array<GetTaskRunResponseAttemptsItem>;
-export interface GetTaskRunResponse {
+  | "paused"
+  | "suspended"
+  | "sleeping";
+export type SchemaResultsList = Array<unknown>;
+export type SchemaAttemptsItem = CreateTaskResponseAttemptsItem;
+export type SchemaAttemptsList = Array<CreateTaskResponseAttemptsItem>;
+export interface Schema19 {
   id: string;
   taskId: string;
-  status: GetTaskRunResponseStatus;
-  results: GetTaskRunResponseResultsList;
+  status: SchemaStatus2;
+  results: SchemaResultsList;
   /** Error message if the task run failed. */
   error?: string | undefined;
   startedAt?: string | undefined;
@@ -3620,7 +3880,7 @@ export interface GetTaskRunResponse {
   parentTaskAttempt?: number | undefined;
   rootTaskRunId: string;
   retries: number;
-  attempts: GetTaskRunResponseAttemptsList;
+  attempts: SchemaAttemptsList;
 }
 export type GetTaskRunsCompletedRequestState = "succeeded" | "failed";
 export type GetTaskRunsCompletedRequestAggregateBy = "state";
@@ -3638,29 +3898,7 @@ export interface GetTaskRunsCompletedRequest {
   /** The field to aggregate by */
   aggregateBy?: GetTaskRunsCompletedRequestAggregateBy | (string & {}) | undefined;
 }
-/** A time series datapoint label */
-export type GetTaskRunsCompletedResponseBodyItemLabelsItem =
-  GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetTaskRunsCompletedResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetTaskRunsCompletedResponseBodyItemValuesItem =
-  GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetTaskRunsCompletedResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetTaskRunsCompletedResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetTaskRunsCompletedResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetTaskRunsCompletedResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetTaskRunsCompletedResponseBodyList = Array<GetTaskRunsCompletedResponseBodyItem>;
-export type GetTaskRunsCompletedResponse = GetTaskRunsCompletedResponseBodyList;
+export type GetTaskRunsCompletedResponse = Schema11;
 export interface GetTaskRunsQueuedRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
   startTime?: string | undefined;
@@ -3671,29 +3909,7 @@ export interface GetTaskRunsQueuedRequest {
   /** Task ID to query. When multiple task IDs are provided, they are ORed together */
   resource?: string | undefined;
 }
-/** A time series datapoint label */
-export type GetTaskRunsQueuedResponseBodyItemLabelsItem =
-  GetActiveConnectionsResponseBodyItemLabelsItem;
-/** List of labels describing the time series */
-export type GetTaskRunsQueuedResponseBodyItemLabelsList =
-  Array<GetActiveConnectionsResponseBodyItemLabelsItem>;
-/** A time series datapoint value */
-export type GetTaskRunsQueuedResponseBodyItemValuesItem =
-  GetActiveConnectionsResponseBodyItemValuesItem;
-/** The values of the time series */
-export type GetTaskRunsQueuedResponseBodyItemValuesList =
-  Array<GetActiveConnectionsResponseBodyItemValuesItem>;
-/** A time series data point */
-export interface GetTaskRunsQueuedResponseBodyItem {
-  /** List of labels describing the time series */
-  labels: GetTaskRunsQueuedResponseBodyItemLabelsList;
-  /** The values of the time series */
-  values: GetTaskRunsQueuedResponseBodyItemValuesList;
-  unit: string;
-}
-/** A collection of time series */
-export type GetTaskRunsQueuedResponseBodyList = Array<GetTaskRunsQueuedResponseBodyItem>;
-export type GetTaskRunsQueuedResponse = GetTaskRunsQueuedResponseBodyList;
+export type GetTaskRunsQueuedResponse = Schema11;
 export interface GetUserRequest {}
 export interface User {
   /** The authenticated user's ID. */
@@ -3705,11 +3921,11 @@ export interface GetWebhookRequest {
   /** Unique identifier for the webhook */
   webhookId: string;
 }
-export interface Schema14 {
+export interface Schema15 {
   id: string;
   url: string;
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   enabled: boolean;
   eventFilter: EventFilter;
 }
@@ -3717,7 +3933,7 @@ export interface GetWorkflowRequest {
   /** The ID of the workflow */
   workflowId: string;
 }
-export interface Schema15 {
+export interface Schema16 {
   id: string;
   name: string;
   ownerId: string;
@@ -3737,20 +3953,30 @@ export interface GetWorkflowVersionRequest {
   /** The ID of the workflow version */
   workflowVersionId: string;
 }
-export type GetWorkflowVersionResponseStatus =
+export type SchemaStatus =
   | "created"
   | "building"
   | "registering"
   | "build_failed"
   | "registration_failed"
   | "ready";
-export interface GetWorkflowVersionResponse {
+export interface Schema17 {
   id: string;
   workflowId: string;
   name: string;
+  /** The full Git commit ID used to build this workflow version. Omitted for image-backed versions. */
+  commitId?: string | undefined;
   createdAt: string;
-  status: GetWorkflowVersionResponseStatus;
+  status: SchemaStatus;
 }
+export interface HideSandboxPortRequest {
+  /** The ID of the sandbox. */
+  sandboxId: string;
+  port: number;
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
+  ownerId?: string | undefined;
+}
+export interface HideSandboxPortResponse {}
 export interface LinkEnvGroupToBuildSourceRequest {
   buildSourceId: string;
   /** Filter for resources that belong to an environment group */
@@ -3758,7 +3984,9 @@ export interface LinkEnvGroupToBuildSourceRequest {
 }
 /** List of serviceIds linked to the envGroup */
 export type LinkEnvGroupToBuildSourceResponseServiceLinksList = Array<EnvGroupLink>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type LinkEnvGroupToBuildSourceResponseEnvVarsList = Array<EnvVar>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type LinkEnvGroupToBuildSourceResponseSecretFilesList = Array<SecretFile>;
 export interface LinkEnvGroupToBuildSourceResponse {
   id: string;
@@ -3769,8 +3997,94 @@ export interface LinkEnvGroupToBuildSourceResponse {
   /** List of serviceIds linked to the envGroup */
   serviceLinks: LinkEnvGroupToBuildSourceResponseServiceLinksList;
   environmentId?: string | undefined;
-  envVars: LinkEnvGroupToBuildSourceResponseEnvVarsList;
-  secretFiles: LinkEnvGroupToBuildSourceResponseSecretFilesList;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  envVars?: LinkEnvGroupToBuildSourceResponseEnvVarsList | undefined;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  secretFiles?: LinkEnvGroupToBuildSourceResponseSecretFilesList | undefined;
+}
+/** IDs of the services to link. You must be authorized to update each service. */
+export type LinkServicesToBuildSourceRequestServiceIdsList = Array<string>;
+/** Which linked services the build deploys to: - `autodeploy_only`: every linked service with autodeploy on, including services set to deploy after CI checks pass. Services with autodeploy off do not get a deploy. - `none`: no services. The build runs and deploys nothing. - `custom`: the linked services in `serviceIds`, regardless of their autodeploy setting. */
+export type DeployServiceScope = "autodeploy_only" | "none" | "custom";
+/** IDs of the linked services to deploy to. Required when `serviceScope` is `custom`, and not allowed with the other scopes. You must be authorized to trigger a deploy for each service that you include in this list. */
+export type DeployServiceIdsList = Array<string>;
+export interface Deploy2 {
+  /** Which linked services the build deploys to: - `autodeploy_only`: every linked service with autodeploy on, including services set to deploy after CI checks pass. Services with autodeploy off do not get a deploy. - `none`: no services. The build runs and deploys nothing. - `custom`: the linked services in `serviceIds`, regardless of their autodeploy setting. */
+  serviceScope: DeployServiceScope | (string & {});
+  /** IDs of the linked services to deploy to. Required when `serviceScope` is `custom`, and not allowed with the other scopes. You must be authorized to trigger a deploy for each service that you include in this list. */
+  serviceIds?: DeployServiceIdsList | undefined;
+}
+export interface LinkServicesToBuildSourceRequest {
+  buildSourceId: string;
+  /** IDs of the services to link. You must be authorized to update each service. */
+  serviceIds: LinkServicesToBuildSourceRequestServiceIdsList;
+  deploy?: Deploy2 | undefined;
+}
+export type SchemaBuildRunStatus =
+  | "created"
+  | "inProgress"
+  | "succeeded"
+  | "failed"
+  | "canceled"
+  | "unknown";
+export type SchemaBuildRunRuntime =
+  | "docker"
+  | "elixir"
+  | "go"
+  | "node"
+  | "python"
+  | "ruby"
+  | "rust";
+/** The Render build run that produced this build. Present when the build source is currently build-based. Mutually exclusive with `image`. */
+export interface SchemaBuildRun {
+  id: string;
+  status?: SchemaBuildRunStatus | undefined;
+  buildStartedAt?: string | undefined;
+  buildFinishedAt?: string | undefined;
+  runtime?: SchemaBuildRunRuntime | undefined;
+  commitId?: string | undefined;
+  commitUrl?: string | undefined;
+}
+/** Present when the build source is currently image-based. Mutually exclusive with `buildRun`. */
+export type SchemaImage = GetBuildSourceBuildResponseImage;
+export interface Schema14 {
+  id: string;
+  buildSourceId: string;
+  /** The Render build run that produced this build. Present when the build source is currently build-based. Mutually exclusive with `image`. */
+  buildRun?: SchemaBuildRun | undefined;
+  /** Present when the build source is currently image-based. Mutually exclusive with `buildRun`. */
+  image?: GetBuildSourceBuildResponseImage | undefined;
+  createdAt: string;
+  updatedAt: string;
+  assetsDeletedAt?: string | undefined;
+}
+/** What happened to the service: - `linked`: the service is linked. `deployId` is set when the link started a deploy. - `linked_deploy_queued`: the service is linked, and its deploy waits in the service's queue behind one in progress. `deployId` is absent. - `linked_deploy_not_started`: the service is linked, but the deploy it was to get didn't start. `error` says why, and `deploySkippedReason` is set when Render skipped the deploy, such as for a suspended service. - `not_linked`: the service isn't linked. `error` says why. */
+export type LinkServicesToBuildSourceResponseServicesItemStatus =
+  | "linked"
+  | "linked_deploy_queued"
+  | "linked_deploy_not_started"
+  | "not_linked";
+/** Why the service did not get a deploy: - `suspended`: the service is suspended. - `deploys_shut_off`: Render has temporarily paused deploys for the service's plan tier. */
+export type Reason3 = "suspended" | "deploys_shut_off";
+export interface LinkServicesToBuildSourceResponseServicesItem {
+  serviceId: string;
+  /** What happened to the service: - `linked`: the service is linked. `deployId` is set when the link started a deploy. - `linked_deploy_queued`: the service is linked, and its deploy waits in the service's queue behind one in progress. `deployId` is absent. - `linked_deploy_not_started`: the service is linked, but the deploy it was to get didn't start. `error` says why, and `deploySkippedReason` is set when Render skipped the deploy, such as for a suspended service. - `not_linked`: the service isn't linked. `error` says why. */
+  status: LinkServicesToBuildSourceResponseServicesItemStatus;
+  /** The deploy the link started. Absent when it started none, or when `status` is `linked_deploy_queued`. */
+  deployId?: string | undefined;
+  /** Why Render skipped the deploy of a service that was to deploy. `status` is then `linked_deploy_not_started`. Absent otherwise. */
+  deploySkippedReason?: Reason3 | undefined;
+  /** Why the service is `not_linked`, or why its deploy didn't start. Absent when `linked` or `linked_deploy_queued`. */
+  error?: string | undefined;
+}
+/** One entry per requested service, in request order. A repeated ID has one entry. */
+export type LinkServicesToBuildSourceResponseServicesList =
+  Array<LinkServicesToBuildSourceResponseServicesItem>;
+export interface LinkServicesToBuildSourceResponse {
+  /** The build the deploys use, which may be an up-to-date build that was reused. Absent when no deploy started, or the build source is image-based. */
+  build?: Schema14 | undefined;
+  /** One entry per requested service, in request order. A repeated ID has one entry. */
+  services: LinkServicesToBuildSourceResponseServicesList;
 }
 export interface LinkServiceToEnvGroupRequest {
   /** Filter for resources that belong to an environment group */
@@ -3780,7 +4094,9 @@ export interface LinkServiceToEnvGroupRequest {
 }
 /** List of serviceIds linked to the envGroup */
 export type LinkServiceToEnvGroupResponseServiceLinksList = Array<EnvGroupLink>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type LinkServiceToEnvGroupResponseEnvVarsList = Array<EnvVar>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type LinkServiceToEnvGroupResponseSecretFilesList = Array<SecretFile>;
 export interface LinkServiceToEnvGroupResponse {
   id: string;
@@ -3791,8 +4107,10 @@ export interface LinkServiceToEnvGroupResponse {
   /** List of serviceIds linked to the envGroup */
   serviceLinks: LinkServiceToEnvGroupResponseServiceLinksList;
   environmentId?: string | undefined;
-  envVars: LinkServiceToEnvGroupResponseEnvVarsList;
-  secretFiles: LinkServiceToEnvGroupResponseSecretFilesList;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  envVars?: LinkServiceToEnvGroupResponseEnvVarsList | undefined;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  secretFiles?: LinkServiceToEnvGroupResponseSecretFilesList | undefined;
 }
 export interface ListApplicationFilterValuesRequest {
   /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
@@ -3805,6 +4123,12 @@ export interface ListApplicationFilterValuesRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
 export type ListApplicationFilterValuesResponseBodyItemFilter = "instance";
 export type ListApplicationFilterValuesResponseBodyItemValuesList = Array<string>;
@@ -3878,7 +4202,7 @@ export interface ListBuildsInBuildSourceRequest {
   limit?: number | undefined;
 }
 export interface ListBuildsInBuildSourceResponseBodyItem {
-  build: Schema13;
+  build: Schema14;
   cursor: string;
 }
 export type ListBuildsInBuildSourceResponseBodyList =
@@ -3908,7 +4232,7 @@ export interface ListBuildSourcesRequest {
   limit?: number | undefined;
 }
 export interface ListBuildSourcesResponseBodyItem {
-  buildSource: Schema12;
+  buildSource: Schema13;
   cursor: string;
 }
 export type ListBuildSourcesResponseBodyList = Array<ListBuildSourcesResponseBodyItem>;
@@ -4044,7 +4368,11 @@ export interface EnvGroupMeta {
   serviceLinks: EnvGroupMetaServiceLinksList;
   environmentId?: string | undefined;
 }
-export type ListEnvGroupsResponseBodyList = Array<EnvGroupMeta>;
+export interface EnvGroupWithCursor {
+  envGroup: EnvGroupMeta;
+  cursor: string;
+}
+export type ListEnvGroupsResponseBodyList = Array<EnvGroupWithCursor>;
 export type ListEnvGroupsResponse = ListEnvGroupsResponseBodyList;
 export type ListEnvironmentsRequestNameList = Array<string>;
 export type ListEnvironmentsRequestProjectIdList = Array<string>;
@@ -4097,6 +4425,9 @@ export type ListEventsRequestType =
   | "disk_updated"
   | "disk_deleted"
   | "disk_snapshot_restored"
+  | "edge_cache_disabled"
+  | "edge_cache_enabled"
+  | "edge_cache_purged"
   | "service_disk_usage_high"
   | "service_disk_usage_recovered"
   | "image_pull_failed"
@@ -4156,6 +4487,9 @@ export type _0 =
   | "disk_updated"
   | "disk_deleted"
   | "disk_snapshot_restored"
+  | "edge_cache_disabled"
+  | "edge_cache_enabled"
+  | "edge_cache_purged"
   | "service_disk_usage_high"
   | "service_disk_usage_recovered"
   | "image_pull_failed"
@@ -4312,7 +4646,9 @@ export type ListFlowRunsRequestStatusItem =
   | "succeeded"
   | "failed"
   | "canceled"
-  | "paused";
+  | "paused"
+  | "suspended"
+  | "sleeping";
 export type ListFlowRunsRequestStatusList = Array<ListFlowRunsRequestStatusItem | (string & {})>;
 export type ListFlowRunsRequestOwnerIdList = Array<string>;
 export type ListFlowRunsRequestWorkflowVersionIdList = Array<string>;
@@ -4335,7 +4671,7 @@ export interface ListFlowRunsRequest {
   /** An array of workflow IDs */
   workflowId?: ListFlowRunsRequestWorkflowIdList | undefined;
 }
-export interface Schema20 {
+export interface Schema21 {
   id: string;
   flowId: string;
   status: Items5;
@@ -4343,7 +4679,7 @@ export interface Schema20 {
   completedAt?: string | undefined;
 }
 export interface FlowRunWithCursor {
-  flowRun: Schema20;
+  flowRun: Schema21;
   cursor: string;
 }
 export type ListFlowRunsResponseBodyList = Array<FlowRunWithCursor>;
@@ -4356,8 +4692,8 @@ export interface ListFlowRunStepsRequest {
   /** The maximum number of items to return. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   limit?: number | undefined;
 }
-/** The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. */
-export type Type2 = "inline" | "detached" | "sleep";
+/** The kind of step. `inline` runs a function inside the flow's process and retries in place. `detached` runs a registered task as its own task run. `sleep` is a durable sleep. `signal` waits for a signal sent to the flow run. */
+export type Type2 = "inline" | "detached" | "sleep" | "signal";
 /** `running` until the step records an outcome, then `succeeded` or `failed`. */
 export type Status3 = "running" | "succeeded" | "failed";
 export interface ListFlowRunStepsResponseStepsItem {
@@ -4365,7 +4701,7 @@ export interface ListFlowRunStepsResponseStepsItem {
   seq: number;
   /** The SDK's key for the step. */
   stepKey: string;
-  /** For inline steps, the function's name. For detached steps, the task's registered name. Omitted for sleep steps. */
+  /** The function, task or signal channel the step refers to. Omitted for steps that have none, such as sleeps. */
   name?: string | undefined;
   type: Type2;
   status: Status3;
@@ -4402,7 +4738,7 @@ export interface ListFlowsRequest {
   /** The maximum number of items to return. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   limit?: number | undefined;
 }
-export interface Schema19 {
+export interface Schema20 {
   id: string;
   name: string;
   createdAt: string;
@@ -4410,7 +4746,7 @@ export interface Schema19 {
   workflowVersionId?: string | undefined;
 }
 export interface FlowWithCursor {
-  flow: Schema19;
+  flow: Schema20;
   cursor: string;
 }
 export type ListFlowsResponseBodyList = Array<FlowWithCursor>;
@@ -4449,10 +4785,16 @@ export interface ListHttpFilterValuesRequest {
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** The hosts of HTTP requests to filter to. When multiple host query params are provided, they are ORed together */
   host?: string | undefined;
   /** The status codes of HTTP requests to filter to. When multiple status code query params are provided, they are ORed together */
   statusCode?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
 export type ListHttpFilterValuesResponseBodyItemFilter = "host" | "statusCode";
 export type ListHttpFilterValuesResponseBodyItemValuesList = Array<string>;
@@ -4470,6 +4812,10 @@ export interface ListInstancesRequest {
 export interface ServiceInstance {
   id: string;
   createdAt: string;
+  /** The instance's state. One of `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED` or `UNKNOWN`. */
+  status?: string | undefined;
+  /** Whether the instance is passing its readiness checks. */
+  ready?: boolean | undefined;
 }
 export type ListInstancesResponseBodyList = Array<ServiceInstance>;
 export type ListInstancesResponse = ListInstancesResponseBodyList;
@@ -4570,6 +4916,7 @@ export type ListLogsRequestMethodList = Array<string>;
 export type ListLogsRequestTaskList = Array<string>;
 export type ListLogsRequestTaskRunList = Array<string>;
 export type ListLogsRequestSandboxList = Array<string>;
+export type ListLogsRequestBuildList = Array<string>;
 export type ListLogsRequestLevelList = Array<string>;
 export type ListLogsRequestTypeList = Array<string>;
 export type ListLogsRequestTextList = Array<string>;
@@ -4583,8 +4930,14 @@ export interface ListLogsRequest {
   endTime?: string | undefined;
   /** The direction to query logs for. Backward will return most recent logs first. Forward will start with the oldest logs in the time range. */
   direction?: ListLogsRequestDirection | (string & {}) | undefined;
-  /** Filter logs by their resource. A resource is the id of a server, cronjob, job, postgres, redis, workflow, or sandbox group. */
-  resource: ListLogsRequestResourceList;
+  /** Filter logs by their resource. A resource is the id of a server, cronjob, job, postgres, redis, workflow, or sandbox group. Required unless `project` is provided. */
+  resource?: ListLogsRequestResourceList | undefined;
+  /** The ID of a project to return logs for. The query covers the project's services, cron jobs, Postgres databases, and Key Value instances. Combine with `resource` to narrow the query to specific resources in the project. */
+  project?: string | undefined;
+  /** The ID of an environment in the project to return logs for. Requires `project`. */
+  environment?: string | undefined;
+  /** The region to return logs for, such as `oregon`. Requires `project`. Required when the project's or environment's resources are in more than one region. */
+  region?: string | undefined;
   /** Filter logs by the instance they were emitted from. An instance is the id of a specific running server. */
   instance?: ListLogsRequestInstanceList | undefined;
   /** Filter request logs by their host. [Wildcards and regex](https://render.com/docs/logging#wildcards-and-regular-expressions) are supported. */
@@ -4599,6 +4952,8 @@ export interface ListLogsRequest {
   taskRun?: ListLogsRequestTaskRunList | undefined;
   /** Filter logs by sandbox ID. */
   sandbox?: ListLogsRequestSandboxList | undefined;
+  /** Filter logs by build ID, such as a service build or a sandbox image build. */
+  build?: ListLogsRequestBuildList | undefined;
   /** Filter logs by their severity level. [Wildcards and regex](https://render.com/docs/logging#wildcards-and-regular-expressions) are supported. */
   level?: ListLogsRequestLevelList | undefined;
   /** Filter logs by their type. Types include `app` for application logs, `request` for request logs, and `build` for build logs. You can find the full set of types available for a query by using the `GET /logs/values` endpoint. */
@@ -4623,6 +4978,7 @@ export type SchemaLabelsItemName =
   | "task"
   | "taskRun"
   | "sandbox"
+  | "build"
   | "type"
   | "text"
   | "path"
@@ -4671,6 +5027,7 @@ export type ListLogsValuesRequestMethodList = Array<string>;
 export type ListLogsValuesRequestTaskList = Array<string>;
 export type ListLogsValuesRequestTaskRunList = Array<string>;
 export type ListLogsValuesRequestSandboxList = Array<string>;
+export type ListLogsValuesRequestBuildList = Array<string>;
 export type ListLogsValuesRequestLevelList = Array<string>;
 export type ListLogsValuesRequestTypeList = Array<string>;
 export type ListLogsValuesRequestTextList = Array<string>;
@@ -4686,8 +5043,14 @@ export interface ListLogsValuesRequest {
   endTime?: string | undefined;
   /** The direction to query logs for. Backward will return most recent logs first. Forward will start with the oldest logs in the time range. */
   direction?: ListLogsValuesRequestDirection | (string & {}) | undefined;
-  /** Filter logs by their resource. A resource is the id of a server, cronjob, job, postgres, redis, workflow, or sandbox group. */
-  resource: ListLogsValuesRequestResourceList;
+  /** Filter logs by their resource. A resource is the id of a server, cronjob, job, postgres, redis, workflow, or sandbox group. Required unless `project` is provided. */
+  resource?: ListLogsValuesRequestResourceList | undefined;
+  /** The ID of a project to return logs for. The query covers the project's services, cron jobs, Postgres databases, and Key Value instances. Combine with `resource` to narrow the query to specific resources in the project. */
+  project?: string | undefined;
+  /** The ID of an environment in the project to return logs for. Requires `project`. */
+  environment?: string | undefined;
+  /** The region to return logs for, such as `oregon`. Requires `project`. Required when the project's or environment's resources are in more than one region. */
+  region?: string | undefined;
   /** Filter logs by the instance they were emitted from. An instance is the id of a specific running server. */
   instance?: ListLogsValuesRequestInstanceList | undefined;
   /** Filter request logs by their host. [Wildcards and regex](https://render.com/docs/logging#wildcards-and-regular-expressions) are supported. */
@@ -4702,6 +5065,8 @@ export interface ListLogsValuesRequest {
   taskRun?: ListLogsValuesRequestTaskRunList | undefined;
   /** Filter logs by sandbox ID. */
   sandbox?: ListLogsValuesRequestSandboxList | undefined;
+  /** Filter logs by build ID, such as a service build or a sandbox image build. */
+  build?: ListLogsValuesRequestBuildList | undefined;
   /** Filter logs by their severity level. [Wildcards and regex](https://render.com/docs/logging#wildcards-and-regular-expressions) are supported. */
   level?: ListLogsValuesRequestLevelList | undefined;
   /** Filter logs by their type. Types include `app` for application logs, `request` for request logs, and `build` for build logs. You can find the full set of types available for a query by using the `GET /logs/values` endpoint. */
@@ -4733,7 +5098,7 @@ export interface ListMaintenanceRequest {
   ownerId?: ListMaintenanceRequestOwnerIdList | undefined;
   state?: ListMaintenanceRequestStateList | undefined;
 }
-export interface Schema11 {
+export interface Schema12 {
   id: string;
   type: string;
   scheduledAt: string;
@@ -4742,7 +5107,7 @@ export interface Schema11 {
   state: Items4;
   resourceId: string;
 }
-export type ListMaintenanceResponseBodyList = Array<Schema11>;
+export type ListMaintenanceResponseBodyList = Array<Schema12>;
 export type ListMaintenanceResponse = ListMaintenanceResponseBodyList;
 export type ListNotificationOverridesRequestOwnerIdList = Array<string>;
 export type ListNotificationOverridesRequestServiceIdList = Array<string>;
@@ -4802,31 +5167,41 @@ export type AuditLogEvent =
   | "DeleteBuildSourceEvent"
   | "UpdateBuildSourceEvent"
   | "CreateCronJobEvent"
+  | "CreateCustomDomainEvent"
+  | "CreateDedicatedStaticIPEvent"
   | "CreateEnvVarsEvent"
   | "CreateEnvironmentEvent"
+  | "CreateEphemeralShellEvent"
   | "CreateOrgDomainEvent"
+  | "CreateOrganizationEvent"
   | "CreateOtelIntegrationEvent"
   | "CreatePostgresEvent"
   | "CreatePrivateLinkEvent"
   | "CreateProjectEvent"
   | "CreateRedisEvent"
   | "CreateSSOConnectionEvent"
+  | "CreateSandboxCredentialEvent"
+  | "CreateSandboxEvent"
   | "CreateSavedSearchEvent"
   | "CreateServerDiskEvent"
   | "CreateServerEvent"
   | "CreateWebhookEvent"
   | "CreateWorkspaceEvent"
   | "DeleteCronJobEvent"
+  | "DeleteCustomDomainEvent"
+  | "DeleteDedicatedStaticIPEvent"
   | "DeleteEnvGroupEvent"
   | "DeleteEnvVarsEvent"
   | "DeleteEnvironmentEvent"
   | "DeleteOrgDomainEvent"
+  | "DeleteOrganizationEvent"
   | "DeleteOtelIntegrationEvent"
   | "DeletePostgresEvent"
   | "DeletePrivateLinkEvent"
   | "DeleteProjectEvent"
   | "DeleteRedisEvent"
   | "DeleteSSOConnectionEvent"
+  | "DeleteSandboxCredentialEvent"
   | "DeleteSavedSearchEvent"
   | "DeleteServerDiskEvent"
   | "DeleteServerEvent"
@@ -4844,12 +5219,16 @@ export type AuditLogEvent =
   | "MaintenanceModeEnabledEvent"
   | "MaintenanceModeURIUpdatedEvent"
   | "MoveEnvironmentResourceEvent"
+  | "ProvisionOrganizationAPIToken"
   | "ProvisionOrganizationSCIMToken"
+  | "ReleaseClaimedCustomDomainsEvent"
   | "RemoveOrgMemberEvent"
   | "RemoveUserFromTeamEvent"
   | "RestoreDiskSnapshotEvent"
+  | "RestoreSandboxCredentialEvent"
   | "ResumePostgresEvent"
   | "ResumeServiceEvent"
+  | "RevokeOrganizationAPIToken"
   | "RevokeOrganizationSCIMToken"
   | "SignNDAEvent"
   | "EndShellEvent"
@@ -4857,11 +5236,16 @@ export type AuditLogEvent =
   | "SuspendPostgresEvent"
   | "SuspendServiceEvent"
   | "UnlinkBuildSourceEnvGroupEvent"
+  | "UpdateAutoDeployEvent"
+  | "UpdateAutoDeployTriggerEvent"
+  | "UpdateDedicatedStaticIPEvent"
   | "UpdateEnvVarsEvent"
+  | "UpdateEnvironmentIsolatedEvent"
   | "UpdateIPAllowListEvent"
   | "UpdateOrgPaymentMethodEvent"
   | "UpdateOtelIntegrationEvent"
   | "UpdateSSOConnectionEvent"
+  | "UpdateSandboxCredentialEvent"
   | "UpdateServiceBuildSourceEvent"
   | "UpdateServiceNameEvent"
   | "UpdateWebhookEvent"
@@ -4940,22 +5324,22 @@ export interface OwnerWithCursor {
 export type ListOwnersResponseBodyList = Array<OwnerWithCursor>;
 export type ListOwnersResponse = ListOwnersResponseBodyList;
 export interface ListPathFilterValuesRequest {
-  /** Epoch/Unix timestamp of start of time range to return. Defaults to `now() - 1 hour`. */
-  startTime?: string | undefined;
-  /** Epoch/Unix timestamp of end of time range to return. Defaults to `now()`. */
-  endTime?: string | undefined;
-  /** The resolution of the returned data */
-  resolutionSeconds?: number | undefined;
   /** Service ID to query. When multiple service ids are provided, they are ORed together */
   resource?: string | undefined;
   /** This parameter is deprecated. Please use `resource` instead */
   service?: string | undefined;
+  /** The ID of a project to query. The query covers the resources in the project that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the project. Only one project can be provided. A project that doesn't exist or that you can't access returns a 404. */
+  project?: string | undefined;
+  /** The ID of an environment to query. The query covers the resources in the environment that you can view, so `resource` is optional when this is provided. If `resource` is also provided, the query covers only those resources, and each must belong to the environment. Only one environment can be provided. If `project` is also provided, the environment must belong to that project. An environment that doesn't exist or that you can't access returns a 404. */
+  environment?: string | undefined;
   /** The hosts of HTTP requests to filter to. When multiple host query params are provided, they are ORed together */
   host?: string | undefined;
   /** The status codes of HTTP requests to filter to. When multiple status code query params are provided, they are ORed together */
   statusCode?: string | undefined;
   /** The paths of HTTP requests to filter to. When multiple path query params are provided, they are ORed together */
   path?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
 /** A collection of suggested paths to filter by */
 export type ListPathFilterValuesResponseBodyList = Array<string>;
@@ -5006,6 +5390,8 @@ export interface Postgres {
   expiresAt?: string | undefined;
   databaseName: string;
   databaseUser: string;
+  /** Configured default for future password changes. Existing role passwords may use a different format. */
+  passwordEncryption?: Redacted.Redacted<string> | undefined;
   environmentId?: string | undefined;
   highAvailabilityEnabled: boolean;
   name: string;
@@ -5018,6 +5404,7 @@ export interface Postgres {
   role: DatabaseRole;
   status: DatabaseStatus;
   version: PostgresVersion;
+  minorVersion?: string | undefined;
   suspended: PostgresSuspended;
   suspenders: PostgresSuspendersList;
   /** The URL to view the Postgres instance in the Render Dashboard */
@@ -5252,29 +5639,31 @@ export interface RouteWithCursor {
 }
 export type ListRoutesResponseBodyList = Array<RouteWithCursor>;
 export type ListRoutesResponse = ListRoutesResponseBodyList;
+/** The sandbox build's current status. */
 export type ListSandboxBuildsRequestStatusItem = "pending" | "running" | "succeeded" | "failed";
 export type ListSandboxBuildsRequestStatusList = Array<
   ListSandboxBuildsRequestStatusItem | (string & {})
 >;
 export interface ListSandboxBuildsRequest {
-  /** The ID of the sandbox group */
+  /** The ID of the sandbox group. */
   sandboxGroupId: string;
   /** The position in the result list to start from when fetching paginated results. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   cursor?: string | undefined;
   /** The maximum number of items to return. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   limit?: number | undefined;
-  /** Return only builds of the image with this name. */
+  /** Filter for builds with exactly this image name. */
   name?: string | undefined;
-  /** Filter by build status. */
+  /** Filter for builds with the specified statuses. */
   status?: ListSandboxBuildsRequestStatusList | undefined;
 }
-/** A sandbox build with a cursor */
+/** A sandbox build with a cursor for fetching the next page of results. */
 export interface SandboxBuildWithCursor {
-  build: Schema24;
+  build: Schema27;
   cursor: string;
 }
 export type ListSandboxBuildsResponseBodyList = Array<SandboxBuildWithCursor>;
 export type ListSandboxBuildsResponse = ListSandboxBuildsResponseBodyList;
+/** The sandbox's current status. */
 export type ListSandboxesRequestStatusItem =
   | "creating"
   | "running"
@@ -5287,91 +5676,170 @@ export type ListSandboxesRequestStatusList = Array<ListSandboxesRequestStatusIte
 export interface ListSandboxesRequest {
   /** The ID of the workspace whose sandboxes to return. */
   ownerId: string;
-  /** Return only sandboxes in this group. The group must belong to ownerId. */
+  /** Filter for sandboxes in this group. The group must belong to the workspace specified by `ownerId`. */
   sandboxGroupId?: string | undefined;
-  /** Return only sandboxes with exactly this name. Names aren't unique, so this can match more than one sandbox. */
+  /** Filter for sandboxes with exactly this name. Names are not unique, so multiple sandboxes can match. */
   name?: string | undefined;
   /** The position in the result list to start from when fetching paginated results. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   cursor?: string | undefined;
   /** The maximum number of items to return. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   limit?: number | undefined;
-  /** Filter by sandbox status. If omitted, returns sandboxes in every status except `terminated`. To include terminated sandboxes, list `terminated` explicitly. */
+  /** Filter for sandboxes with the specified statuses. By default, returns all statuses except `terminated`. Include `terminated` explicitly to return terminated sandboxes. */
   status?: ListSandboxesRequestStatusList | undefined;
 }
-/** A sandbox with a cursor */
+/** The sandbox's compute plan. See `sandboxPlan` for known values. */
+export type _0Plan =
+  | "starter"
+  | "standard"
+  | "pro"
+  | "1c-2g"
+  | "2c-4g"
+  | "4c-8g"
+  | "8c-16g"
+  | (string & {});
+/** Destinations the sandbox may reach, present when `type` is `allow-list` and absent otherwise. Each domain may be listed once. */
+export type _0NetworkPolicyRulesList = Array<Items7>;
+/** The policy that controls outbound traffic from the sandbox. */
+export interface _0NetworkPolicy {
+  /** How Render handles outbound traffic from the sandbox. The `allow-list` policy requires `rules`. */
+  type: _06;
+  /** A deprecated alias for `type`, returned with the same value. Read `type` instead. */
+  default?: _06 | undefined;
+  /** Destinations the sandbox may reach, present when `type` is `allow-list` and absent otherwise. Each domain may be listed once. */
+  rules?: _0NetworkPolicyRulesList | undefined;
+}
+/** An isolated compute environment for running code, executing commands, and transferring files. */
+export interface _04 {
+  id: string;
+  /** The label set when the sandbox was created. */
+  name?: string | null | undefined;
+  /** The ID of the sandbox group this sandbox belongs to. */
+  sandboxGroupId?: string | undefined;
+  status: Items6;
+  /** The sandbox's compute plan. See `sandboxPlan` for known values. */
+  plan: _0Plan;
+  /** The policy that controls outbound traffic from the sandbox. */
+  networkPolicy: _0NetworkPolicy;
+  /** The Render region where the sandbox runs. */
+  region: string;
+  /** The maximum time the sandbox can run continuously, in seconds. The sandbox terminates when this time elapses. If the sandbox is suspended and later resumed, this timeout restarts. A value of 0 disables the runtime timeout. */
+  timeoutSeconds: number;
+  /** The number of seconds of inactivity before Render suspends the sandbox. A value of 0 disables automatic idle suspension. */
+  idleTimeoutSeconds: number;
+  /** The timestamp when the sandbox was created, in ISO 8601 format. */
+  createdAt: string;
+  /** The timestamp when the sandbox was terminated, in ISO 8601 format. Null if the sandbox has not been terminated. */
+  terminatedAt?: string | null | undefined;
+}
+/** A sandbox with a cursor for fetching the next page of results. */
 export interface SandboxWithCursor {
-  sandbox: Schema21;
+  sandbox: _04;
   cursor: string;
 }
 export type ListSandboxesResponseBodyList = Array<SandboxWithCursor>;
 export type ListSandboxesResponse = ListSandboxesResponseBodyList;
 export interface ListSandboxExecutionsRequest {
-  /** The ID of the sandbox */
+  /** The ID of the sandbox. */
   sandboxId: string;
-  /** The ID of the workspace the sandbox belongs to. Optional: the workspace is determined from the sandbox ID, and this parameter is ignored when supplied. */
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
   ownerId?: string | undefined;
   /** The position in the result list to start from when fetching paginated results. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   cursor?: string | undefined;
   /** The maximum number of items to return. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   limit?: number | undefined;
 }
+/** Whether the execution is a command run or a file transfer. */
 export type SchemaType = "runs" | "files";
-export type SchemaOperation = "sync" | "stream" | "upload" | "download";
-/** One recorded sandbox execution (a command run or file transfer). `startedAt` is the token provisioning time. `command` may be present while the execution is in flight (recorded at token mint). `stoppedAt` and `exitCode` are absent until a status report or sandbox finalization. */
-export interface Schema23 {
+/** The command run or file transfer operation authorized by the connect token. */
+export type SchemaOperation = "sync" | "stream" | "session" | "upload" | "download";
+/** A record of a command run or file transfer in a sandbox. `startedAt` records when the connect token was created. The command can appear while the execution is running. `stoppedAt` and `exitCode` are omitted until Render receives the result or finalizes the execution when the sandbox stops. */
+export interface Schema25 {
   id: string;
   sandboxId: string;
+  /** Whether the execution is a command run or a file transfer. */
   type: SchemaType;
+  /** The command run or file transfer operation authorized by the connect token. */
   operation: SchemaOperation;
-  /** The execution target. For runs, the truncated command; for file transfers, the target file path. */
+  /** The command run in the sandbox, or the target path for a file transfer. Command text may be redacted or truncated. Omitted if you do not have permission to view execution commands. */
   command?: string | undefined;
-  /** The ID of the user the execution token was minted for. */
+  /** The ID of the user the execution token was created for. */
   userId: string;
+  /** The timestamp when the execution token was created, in ISO 8601 format. */
   startedAt: string;
+  /** The timestamp when the execution stopped, in ISO 8601 format. Omitted until a result is available. */
   stoppedAt?: string | undefined;
+  /** The execution exit code. Omitted until a result is available. */
   exitCode?: number | undefined;
 }
-/** A sandbox execution with a cursor */
+/** A sandbox execution with a cursor for fetching the next page of results. */
 export interface ExecutionWithCursor {
-  execution: Schema23;
+  execution: Schema25;
   cursor: string;
 }
 export type ListSandboxExecutionsResponseBodyList = Array<ExecutionWithCursor>;
 export type ListSandboxExecutionsResponse = ListSandboxExecutionsResponseBodyList;
+export interface ListSandboxGroupCredentialsRequest {
+  /** The ID of the sandbox group. */
+  sandboxGroupId: string;
+}
+export type ListSandboxGroupCredentialsResponseBodyList = Array<Schema26>;
+export type ListSandboxGroupCredentialsResponse = ListSandboxGroupCredentialsResponseBodyList;
+export interface ListSandboxGroupCredentialVersionsRequest {
+  /** The ID of the sandbox group. */
+  sandboxGroupId: string;
+  /** The ID of the credential. Must be unique within this sandbox group. */
+  credentialId: string;
+}
+/** Metadata for a credential version. These endpoints do not return secret values. */
+export type ListSandboxGroupCredentialVersionsResponseBodyItem = Items9;
+export type ListSandboxGroupCredentialVersionsResponseBodyList = Array<Items9>;
+export type ListSandboxGroupCredentialVersionsResponse =
+  ListSandboxGroupCredentialVersionsResponseBodyList;
 export interface ListSandboxGroupsRequest {
   /** The ID of the workspace whose sandbox groups to return. */
   ownerId: string;
   /** The position in the result list to start from when fetching paginated results. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   cursor?: string | undefined;
-  /** Maximum groups to return. */
+  /** The maximum number of sandbox groups to return, between 1 and 100. Defaults to 20. */
   limit?: number | undefined;
 }
-/** A sandbox group with a cursor */
+/** A sandbox group with a cursor for fetching the next page of results. */
 export interface SandboxGroupWithCursor {
-  sandboxGroup: Schema22;
+  sandboxGroup: Schema24;
   cursor: string;
 }
 export type ListSandboxGroupsResponseBodyList = Array<SandboxGroupWithCursor>;
 export type ListSandboxGroupsResponse = ListSandboxGroupsResponseBodyList;
+export interface ListSandboxPortsRequest {
+  /** The ID of the sandbox. */
+  sandboxId: string;
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
+  ownerId?: string | undefined;
+}
+export type ListSandboxPortsResponseBodyList = Array<Schema23>;
+export type ListSandboxPortsResponse = ListSandboxPortsResponseBodyList;
+/** The snapshot's current status. */
 export type ListSandboxSnapshotsRequestStatusItem = "creating" | "available" | "failed";
 export type ListSandboxSnapshotsRequestStatusList = Array<
   ListSandboxSnapshotsRequestStatusItem | (string & {})
 >;
 export interface ListSandboxSnapshotsRequest {
-  /** The ID of the sandbox group */
+  /** The ID of the sandbox group. */
   sandboxGroupId: string;
   /** The ID of the workspace whose snapshots to return. */
   ownerId: string;
+  /** Filter for snapshots with exactly this name. Multiple snapshots can share a name; results include each version, newest first. When creating a sandbox with `snapshotName`, Render uses the most recently created snapshot with that name that is `available` and unexpired. */
+  name?: string | undefined;
   /** The position in the result list to start from when fetching paginated results. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   cursor?: string | undefined;
   /** The maximum number of items to return. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   limit?: number | undefined;
-  /** Filter by snapshot status. */
+  /** Filter for snapshots with the specified statuses. */
   status?: ListSandboxSnapshotsRequestStatusList | undefined;
 }
-/** A sandbox snapshot with a cursor */
+/** A sandbox snapshot with a cursor for fetching the next page of results. */
 export interface SandboxSnapshotWithCursor {
-  snapshot: Schema25;
+  snapshot: Schema28;
   cursor: string;
 }
 export type ListSandboxSnapshotsResponseBodyList = Array<SandboxSnapshotWithCursor>;
@@ -5476,10 +5944,25 @@ export interface ListTaskRunsRequest {
   workflowVersionId?: ListTaskRunsRequestWorkflowVersionIdList | undefined;
   /** An array of workflow IDs */
   workflowId?: ListTaskRunsRequestWorkflowIdList | undefined;
+  /** The ID of a project. Returns only task runs from workflows in this project. */
+  project?: string | undefined;
+  /** The ID of an environment. Returns only task runs from workflows in this environment. */
+  environment?: string | undefined;
+  /** The region to query when querying by `project` or `environment`. Required when the project's or environment's resources are in more than one region */
+  region?: string | undefined;
 }
-export type SchemaAttemptsItem = CreateTaskResponseAttemptsItem;
-export type SchemaAttemptsList = Array<CreateTaskResponseAttemptsItem>;
-export interface Schema18 {
+export interface TaskRunWithCursorTaskRunAttemptsItem {
+  /** The ID of the task run this attempt belongs to. */
+  taskRunId?: string | undefined;
+  /** The 0-indexed attempt number. */
+  attempt: number;
+  status: Status2;
+  enqueuedAt?: string | undefined;
+  startedAt: string;
+  completedAt?: string | undefined;
+}
+export type TaskRunWithCursorTaskRunAttemptsList = Array<TaskRunWithCursorTaskRunAttemptsItem>;
+export interface TaskRunWithCursorTaskRun {
   id: string;
   taskId: string;
   status: Status2;
@@ -5490,10 +5973,10 @@ export interface Schema18 {
   parentTaskAttempt?: number | undefined;
   rootTaskRunId: string;
   retries: number;
-  attempts: SchemaAttemptsList;
+  attempts: TaskRunWithCursorTaskRunAttemptsList;
 }
 export interface TaskRunWithCursor {
-  taskRun: Schema18;
+  taskRun: TaskRunWithCursorTaskRun;
   cursor: string;
 }
 export type ListTaskRunsResponseBodyList = Array<TaskRunWithCursor>;
@@ -5516,9 +5999,9 @@ export interface ListTasksRequest {
   /** The maximum number of items to return. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   limit?: number | undefined;
 }
-export type Schema17 = Schema19;
+export type Schema18 = Schema20;
 export interface TaskWithCursor {
-  task: Schema19;
+  task: Schema20;
   cursor: string;
 }
 export type ListTasksResponseBodyList = Array<TaskWithCursor>;
@@ -5563,7 +6046,7 @@ export interface ListWebhooksRequest {
   ownerId?: ListWebhooksRequestOwnerIdList | undefined;
 }
 export interface WebhookWithCursor {
-  webhook: Schema14;
+  webhook: Schema15;
   cursor: string;
 }
 export type ListWebhooksResponseBodyList = Array<WebhookWithCursor>;
@@ -5587,7 +6070,7 @@ export interface ListWorkflowsRequest {
   limit?: number | undefined;
 }
 export interface WorkflowWithCursor {
-  workflow: Schema15;
+  workflow: Schema16;
   cursor: string;
 }
 export type ListWorkflowsResponseBodyList = Array<WorkflowWithCursor>;
@@ -5607,22 +6090,8 @@ export interface ListWorkflowVersionsRequest {
   /** The maximum number of items to return. For details, see [Pagination](https://api-docs.render.com/reference/pagination). */
   limit?: number | undefined;
 }
-export type SchemaStatus =
-  | "created"
-  | "building"
-  | "registering"
-  | "build_failed"
-  | "registration_failed"
-  | "ready";
-export interface Schema16 {
-  id: string;
-  workflowId: string;
-  name: string;
-  createdAt: string;
-  status: SchemaStatus;
-}
 export interface WorkflowVersionWithCursor {
-  workflowVersion: Schema16;
+  workflowVersion: Schema17;
   cursor: string;
 }
 export type ListWorkflowVersionsResponseBodyList = Array<WorkflowVersionWithCursor>;
@@ -5652,9 +6121,6 @@ export interface PatchRouteRequest {
   routeId: string;
   /** Redirect and Rewrite Rules are applied in priority order starting at 0. Moves this route to the specified priority and adjusts other route priorities accordingly. */
   priority: number;
-}
-export interface PatchRouteResponse {
-  headers?: Route | undefined;
 }
 export type PatchServiceNotificationOverridesRequestPreviewNotificationsEnabled =
   | "default"
@@ -5732,7 +6198,7 @@ export interface RecoverPostgresRequest {
   /** The point in time to restore the database to. See `/recovery-info` for restore availability */
   restoreTime?: string | undefined;
   /** Datadog API key to use for monitoring the new database. Defaults to the API key of the original database. Use an empty string to prevent copying of the API key to the new database. */
-  datadogApiKey?: string | undefined;
+  datadogApiKey?: Redacted.Redacted<string> | undefined;
   /** Datadog region code to use for monitoring the new database. Defaults to the region code of the original database. Use an empty string to prevent copying of the region code to the new database. */
   datadogSite?: string | undefined;
   /** The plan to use for the new database. Defaults to the same plan as the original database. Cannot be a lower tier plan than the original database. */
@@ -5769,6 +6235,14 @@ export interface RestartServiceRequest {
   serviceId: string;
 }
 export interface RestartServiceResponse {}
+export interface RestoreSandboxGroupCredentialRequest {
+  /** The ID of the sandbox group. */
+  sandboxGroupId: string;
+  /** The ID of the credential. Must be unique within this sandbox group. */
+  credentialId: string;
+  /** The ID of a retained credential version to restore as a new current version. */
+  versionId: number;
+}
 export interface RestoreSnapshotRequest {
   /** The ID of the disk */
   diskId: string;
@@ -5811,6 +6285,20 @@ export interface ScaleServiceRequest {
   numInstances: number;
 }
 export interface ScaleServiceResponse {}
+export interface SignalDeliverFlowRunRequest {
+  /** The ID of the flow run */
+  flowRunId: string;
+  /** The channel to deliver the signal on. The flow receives it by waiting on this channel. Use 1 to 128 letters, digits, spaces, `.`, `_` or `-`. URL-encode spaces, as in `hello%20world`. */
+  channelName: string;
+  /** The JSON value the flow receives with the signal, up to 250 KB once whitespace is removed. Omit it, or send null, to deliver a signal with no value. */
+  payload?: unknown | null | undefined;
+}
+export interface SignalDeliverFlowRunResponse {
+  flowRunId: string;
+  channelName: string;
+  /** The ID of the delivered signal. */
+  id: string;
+}
 /** Positional arguments passed to the flow function */
 export type StartFlowRunRequestInputCase0List = Array<unknown>;
 /** Named parameters passed to the flow function as keyword arguments */
@@ -5833,6 +6321,15 @@ export interface StartFlowRunResponse {
   startedAt?: string | undefined;
   completedAt?: string | undefined;
 }
+export interface StopSandboxExecutionRequest {
+  /** The ID of the sandbox. */
+  sandboxId: string;
+  /** The ID of the sandbox execution. */
+  execId: string;
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
+  ownerId?: string | undefined;
+}
+export interface StopSandboxExecutionResponse {}
 export type StreamTaskRunsEventsRequestTaskRunIdsList = Array<string>;
 export interface StreamTaskRunsEventsRequest {
   /** Filter to a subset of task run IDs. */
@@ -5848,6 +6345,7 @@ export type SubscribeLogsRequestMethodList = Array<string>;
 export type SubscribeLogsRequestTaskList = Array<string>;
 export type SubscribeLogsRequestTaskRunList = Array<string>;
 export type SubscribeLogsRequestSandboxList = Array<string>;
+export type SubscribeLogsRequestBuildList = Array<string>;
 export type SubscribeLogsRequestLevelList = Array<string>;
 export type SubscribeLogsRequestTypeList = Array<string>;
 export type SubscribeLogsRequestTextList = Array<string>;
@@ -5861,8 +6359,14 @@ export interface SubscribeLogsRequest {
   endTime?: string | undefined;
   /** The direction to query logs for. Backward will return most recent logs first. Forward will start with the oldest logs in the time range. */
   direction?: SubscribeLogsRequestDirection | (string & {}) | undefined;
-  /** Filter logs by their resource. A resource is the id of a server, cronjob, job, postgres, redis, workflow, or sandbox group. */
-  resource: SubscribeLogsRequestResourceList;
+  /** Filter logs by their resource. A resource is the id of a server, cronjob, job, postgres, redis, workflow, or sandbox group. Required unless `project` is provided. */
+  resource?: SubscribeLogsRequestResourceList | undefined;
+  /** The ID of a project to return logs for. The query covers the project's services, cron jobs, Postgres databases, and Key Value instances. Combine with `resource` to narrow the query to specific resources in the project. */
+  project?: string | undefined;
+  /** The ID of an environment in the project to return logs for. Requires `project`. */
+  environment?: string | undefined;
+  /** The region to return logs for, such as `oregon`. Requires `project`. Required when the project's or environment's resources are in more than one region. */
+  region?: string | undefined;
   /** Filter logs by the instance they were emitted from. An instance is the id of a specific running server. */
   instance?: SubscribeLogsRequestInstanceList | undefined;
   /** Filter request logs by their host. [Wildcards and regex](https://render.com/docs/logging#wildcards-and-regular-expressions) are supported. */
@@ -5877,6 +6381,8 @@ export interface SubscribeLogsRequest {
   taskRun?: SubscribeLogsRequestTaskRunList | undefined;
   /** Filter logs by sandbox ID. */
   sandbox?: SubscribeLogsRequestSandboxList | undefined;
+  /** Filter logs by build ID, such as a service build or a sandbox image build. */
+  build?: SubscribeLogsRequestBuildList | undefined;
   /** Filter logs by their severity level. [Wildcards and regex](https://render.com/docs/logging#wildcards-and-regular-expressions) are supported. */
   level?: SubscribeLogsRequestLevelList | undefined;
   /** Filter logs by their type. Types include `app` for application logs, `request` for request logs, and `build` for build logs. You can find the full set of types available for a query by using the `GET /logs/values` endpoint. */
@@ -5897,20 +6403,47 @@ export interface SuspendPostgresRequest {
   postgresId: string;
 }
 export interface SuspendPostgresResponse {}
+export interface SuspendSandboxRequest {
+  /** The ID of the sandbox. */
+  sandboxId: string;
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
+  ownerId?: string | undefined;
+}
+export interface SuspendSandboxResponse {}
 export interface SuspendServiceRequest {
   /** The ID of the service */
   serviceId: string;
 }
 export interface SuspendServiceResponse {}
 export interface TerminateSandboxRequest {
-  /** The ID of the sandbox */
+  /** The ID of the sandbox. */
   sandboxId: string;
-  /** The ID of the workspace the sandbox belongs to. Optional: the workspace is determined from the sandbox ID, and this parameter is ignored when supplied. */
+  /** The ID of the workspace the sandbox belongs to. If provided, it must match the sandbox's workspace. If omitted, Render determines the workspace from the sandbox ID. */
   ownerId?: string | undefined;
 }
 export interface TerminateSandboxResponse {}
+/** If `clear`, Render clears the build source's build cache before building. This can be useful if you're experiencing issues with your build. */
+export type TriggerBuildSourceBuildRequestClearCache = "clear" | "do_not_clear";
+/** Which linked services the build deploys to: - `autodeploy_only`: every linked service with autodeploy on, including services set to deploy after CI checks pass. Services with autodeploy off do not get a deploy. - `none`: no services. The build runs and deploys nothing. - `custom`: the linked services in `serviceIds`, regardless of their autodeploy setting. */
+export type TriggerBuildSourceBuildRequestDeployServiceScope =
+  | "autodeploy_only"
+  | "none"
+  | "custom";
+/** IDs of the linked services to deploy to. Required when `serviceScope` is `custom`, and not allowed with the other scopes. You must be authorized to trigger a deploy for each service that you include in this list. */
+export type TriggerBuildSourceBuildRequestDeployServiceIdsList = Array<string>;
+export interface TriggerBuildSourceBuildRequestDeploy {
+  /** Which linked services the build deploys to: - `autodeploy_only`: every linked service with autodeploy on, including services set to deploy after CI checks pass. Services with autodeploy off do not get a deploy. - `none`: no services. The build runs and deploys nothing. - `custom`: the linked services in `serviceIds`, regardless of their autodeploy setting. */
+  serviceScope: TriggerBuildSourceBuildRequestDeployServiceScope | (string & {});
+  /** IDs of the linked services to deploy to. Required when `serviceScope` is `custom`, and not allowed with the other scopes. You must be authorized to trigger a deploy for each service that you include in this list. */
+  serviceIds?: TriggerBuildSourceBuildRequestDeployServiceIdsList | undefined;
+}
 export interface TriggerBuildSourceBuildRequest {
   buildSourceId: string;
+  /** If `clear`, Render clears the build source's build cache before building. This can be useful if you're experiencing issues with your build. */
+  clearCache?: TriggerBuildSourceBuildRequestClearCache | (string & {}) | undefined;
+  /** The SHA (or Git ref) of a specific commit in the build source's repository to build. Defaults to the latest commit on the build source's branch. Requires `deploy.serviceScope` to be `none` or `custom`. If `commitId` is not the current `HEAD` of the build source's branch, autodeploy is turned off for each service that receives a deploy from this build. */
+  commitId?: string | undefined;
+  deploy?: TriggerBuildSourceBuildRequestDeploy | undefined;
 }
 export type TriggerBuildSourceBuildResponseBuildRunStatus =
   | "created"
@@ -5938,17 +6471,48 @@ export interface TriggerBuildSourceBuildResponseBuildRun {
   commitUrl?: string | undefined;
 }
 /** Present when the build source is currently image-based. Mutually exclusive with `buildRun`. */
-export type TriggerBuildSourceBuildResponseImage = SchemaImage;
+export type TriggerBuildSourceBuildResponseImage = GetBuildSourceBuildResponseImage;
+export interface TriggerBuildSourceBuildResponseDeploysItem {
+  serviceId: string;
+  deployId: string;
+}
+/** The deploys that the build started, one for each service. */
+export type TriggerBuildSourceBuildResponseDeploysList =
+  Array<TriggerBuildSourceBuildResponseDeploysItem>;
+/** Why the service did not get a deploy: - `suspended`: the service is suspended. - `deploys_shut_off`: Render has temporarily paused deploys for the service's plan tier. */
+export type TriggerBuildSourceBuildResponseSkippedServicesItemReason =
+  | "suspended"
+  | "deploys_shut_off";
+export interface TriggerBuildSourceBuildResponseSkippedServicesItem {
+  serviceId: string;
+  /** Why the service did not get a deploy: - `suspended`: the service is suspended. - `deploys_shut_off`: Render has temporarily paused deploys for the service's plan tier. */
+  reason: TriggerBuildSourceBuildResponseSkippedServicesItemReason;
+}
+/** Services in `deploy.serviceScope` that did not get a deploy, with the reason for each. The build still runs for the other services. For `autodeploy_only`, suspended services are not listed. */
+export type TriggerBuildSourceBuildResponseSkippedServicesList =
+  Array<TriggerBuildSourceBuildResponseSkippedServicesItem>;
+export interface TriggerBuildSourceBuildResponseQueuedServicesItem {
+  serviceId: string;
+}
+/** Services in `deploy.serviceScope` whose deploy waits in the service's queue behind a deploy in progress, because the workspace's overlapping deploy policy is Wait. The queued deploy starts when the one in progress ends. */
+export type TriggerBuildSourceBuildResponseQueuedServicesList =
+  Array<TriggerBuildSourceBuildResponseQueuedServicesItem>;
 export interface TriggerBuildSourceBuildResponse {
   id: string;
   buildSourceId: string;
   /** The Render build run that produced this build. Present when the build source is currently build-based. Mutually exclusive with `image`. */
   buildRun?: TriggerBuildSourceBuildResponseBuildRun | undefined;
   /** Present when the build source is currently image-based. Mutually exclusive with `buildRun`. */
-  image?: SchemaImage | undefined;
+  image?: GetBuildSourceBuildResponseImage | undefined;
   createdAt: string;
   updatedAt: string;
   assetsDeletedAt?: string | undefined;
+  /** The deploys that the build started, one for each service. */
+  deploys: TriggerBuildSourceBuildResponseDeploysList;
+  /** Services in `deploy.serviceScope` that did not get a deploy, with the reason for each. The build still runs for the other services. For `autodeploy_only`, suspended services are not listed. */
+  skippedServices: TriggerBuildSourceBuildResponseSkippedServicesList;
+  /** Services in `deploy.serviceScope` whose deploy waits in the service's queue behind a deploy in progress, because the workspace's overlapping deploy policy is Wait. The queued deploy starts when the one in progress ends. */
+  queuedServices: TriggerBuildSourceBuildResponseQueuedServicesList;
 }
 export interface TriggerMaintenanceRequest {
   maintenanceRunID: string;
@@ -5964,7 +6528,26 @@ export interface UnlinkServiceFromEnvGroupRequest {
   envGroupId: string;
   serviceId: string;
 }
-export interface UnlinkServiceFromEnvGroupResponse {}
+/** List of serviceIds linked to the envGroup */
+export type UnlinkServiceFromEnvGroupResponseServiceLinksList = Array<EnvGroupLink>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+export type UnlinkServiceFromEnvGroupResponseEnvVarsList = Array<EnvVar>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+export type UnlinkServiceFromEnvGroupResponseSecretFilesList = Array<SecretFile>;
+export interface UnlinkServiceFromEnvGroupResponse {
+  id: string;
+  name: string;
+  ownerId: string;
+  createdAt: string;
+  updatedAt: string;
+  /** List of serviceIds linked to the envGroup */
+  serviceLinks: UnlinkServiceFromEnvGroupResponseServiceLinksList;
+  environmentId?: string | undefined;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  envVars?: UnlinkServiceFromEnvGroupResponseEnvVarsList | undefined;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  secretFiles?: UnlinkServiceFromEnvGroupResponseSecretFilesList | undefined;
+}
 export interface UpdateBlueprintRequest {
   /** The ID of the Blueprint */
   blueprintId: string;
@@ -6042,7 +6625,7 @@ export interface UpdateBuildSourceRequest {
   image?: UpdateBuildSourceRequestImage | undefined;
 }
 export interface EnvVarValue {
-  value: string;
+  value: Redacted.Redacted<string>;
 }
 export interface EnvVarGenerateValue {
   generateValue: boolean;
@@ -6075,7 +6658,9 @@ export interface UpdateEnvGroupRequest {
 }
 /** List of serviceIds linked to the envGroup */
 export type UpdateEnvGroupResponseServiceLinksList = Array<EnvGroupLink>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type UpdateEnvGroupResponseEnvVarsList = Array<EnvVar>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type UpdateEnvGroupResponseSecretFilesList = Array<SecretFile>;
 export interface UpdateEnvGroupResponse {
   id: string;
@@ -6086,8 +6671,10 @@ export interface UpdateEnvGroupResponse {
   /** List of serviceIds linked to the envGroup */
   serviceLinks: UpdateEnvGroupResponseServiceLinksList;
   environmentId?: string | undefined;
-  envVars: UpdateEnvGroupResponseEnvVarsList;
-  secretFiles: UpdateEnvGroupResponseSecretFilesList;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  envVars?: UpdateEnvGroupResponseEnvVarsList | undefined;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  secretFiles?: UpdateEnvGroupResponseSecretFilesList | undefined;
 }
 export interface UpdateEnvGroupEnvVarRequest {
   /** Filter for resources that belong to an environment group */
@@ -6098,7 +6685,9 @@ export interface UpdateEnvGroupEnvVarRequest {
 }
 /** List of serviceIds linked to the envGroup */
 export type UpdateEnvGroupEnvVarResponseServiceLinksList = Array<EnvGroupLink>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type UpdateEnvGroupEnvVarResponseEnvVarsList = Array<EnvVar>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type UpdateEnvGroupEnvVarResponseSecretFilesList = Array<SecretFile>;
 export interface UpdateEnvGroupEnvVarResponse {
   id: string;
@@ -6109,17 +6698,21 @@ export interface UpdateEnvGroupEnvVarResponse {
   /** List of serviceIds linked to the envGroup */
   serviceLinks: UpdateEnvGroupEnvVarResponseServiceLinksList;
   environmentId?: string | undefined;
-  envVars: UpdateEnvGroupEnvVarResponseEnvVarsList;
-  secretFiles: UpdateEnvGroupEnvVarResponseSecretFilesList;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  envVars?: UpdateEnvGroupEnvVarResponseEnvVarsList | undefined;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  secretFiles?: UpdateEnvGroupEnvVarResponseSecretFilesList | undefined;
 }
 export interface UpdateEnvGroupSecretFileRequest {
   envGroupId: string;
   envVarKey: string;
-  content?: string | undefined;
+  content?: Redacted.Redacted<string> | undefined;
 }
 /** List of serviceIds linked to the envGroup */
 export type UpdateEnvGroupSecretFileResponseServiceLinksList = Array<EnvGroupLink>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type UpdateEnvGroupSecretFileResponseEnvVarsList = Array<EnvVar>;
+/** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
 export type UpdateEnvGroupSecretFileResponseSecretFilesList = Array<SecretFile>;
 export interface UpdateEnvGroupSecretFileResponse {
   id: string;
@@ -6130,15 +6723,19 @@ export interface UpdateEnvGroupSecretFileResponse {
   /** List of serviceIds linked to the envGroup */
   serviceLinks: UpdateEnvGroupSecretFileResponseServiceLinksList;
   environmentId?: string | undefined;
-  envVars: UpdateEnvGroupSecretFileResponseEnvVarsList;
-  secretFiles: UpdateEnvGroupSecretFileResponseSecretFilesList;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  envVars?: UpdateEnvGroupSecretFileResponseEnvVarsList | undefined;
+  /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
+  secretFiles?: UpdateEnvGroupSecretFileResponseSecretFilesList | undefined;
 }
+/** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
 export type UpdateEnvironmentRequestIpAllowListList = Array<CidrBlockAndDescription>;
 export interface UpdateEnvironmentRequest {
   environmentId: string;
   name?: string | undefined;
   networkIsolationEnabled?: boolean | undefined;
   protectedStatus?: ProtectedStatus | (string & {}) | undefined;
+  /** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
   ipAllowList?: UpdateEnvironmentRequestIpAllowListList | undefined;
 }
 export interface UpdateEnvVarRequest {
@@ -6197,7 +6794,7 @@ export interface UpdateOwnerLogStreamRequest {
   /** The endpoint to stream logs to. */
   endpoint?: string | undefined;
   /** The optional token to authenticate the log stream. */
-  token?: string | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Whether to send logs or drop them. */
   preview: UpdateOwnerLogStreamRequestPreview | (string & {});
 }
@@ -6211,6 +6808,8 @@ export interface UpdateOwnerLogStreamResponse {
 export type UpdatePostgresRequestIpAllowListList = Array<CidrBlockAndDescription>;
 export interface UpdatePostgresRequest {
   postgresId: string;
+  /** Switch the default for future password changes to SCRAM. Runs immediate maintenance on the primary and its read replicas. */
+  passwordEncryption?: Redacted.Redacted<string> | undefined;
   name?: string | undefined;
   plan?: Plan2 | (string & {}) | undefined;
   /** The number of gigabytes of disk space to allocate for the database */
@@ -6220,7 +6819,7 @@ export interface UpdatePostgresRequest {
   connectionPool?: string | undefined;
   enableHighAvailability?: boolean | undefined;
   /** The Datadog API key for the Datadog agent to monitor the database. Pass empty string to remove. Restarts Postgres on change. */
-  datadogAPIKey?: string | undefined;
+  datadogAPIKey?: Redacted.Redacted<string> | undefined;
   /** Datadog region to use for monitoring the new database. Defaults to 'US1'. */
   datadogSite?: string | undefined;
   ipAllowList?: UpdatePostgresRequestIpAllowListList | undefined;
@@ -6236,13 +6835,13 @@ export interface UpdateRegistryCredentialRequest {
   registry: RegistryCredentialRegistry | (string & {});
   name: string;
   username: string;
-  authToken: string;
+  authToken: Redacted.Redacted<string>;
 }
 export interface UpdateResourceLogStreamRequest {
   /** The ID of the resource (server, cron job, postgres, or redis) to update log stream override information for */
   resourceId: string;
   endpoint?: string | undefined;
-  token?: string | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   setting: Items3 | (string & {});
 }
 export interface UpdateResourceLogStreamResponse {
@@ -6253,10 +6852,31 @@ export interface UpdateResourceLogStreamResponse {
   setting?: Items3 | undefined;
 }
 export interface UpdateSandboxGroupRequest {
-  /** The ID of the sandbox group */
+  /** The ID of the sandbox group. */
   sandboxGroupId: string;
-  /** Maximum active sandboxes in the group. The configured value is capped by Render's limit for this workspace. Responses return the effective limit. Lowering the limit does not stop existing sandboxes. */
+  /** The maximum number of active sandboxes allowed in this group. Must be at least 1. Render caps this value at the workspace's limit and returns the effective limit. Lowering the limit does not stop existing sandboxes. */
   concurrencyLimit: number;
+}
+/** The HTTP methods to match for credential injection. Supported methods are GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS, normalized to uppercase. An empty list matches any method. Omit to preserve the current filter. */
+export type UpdateSandboxGroupCredentialRequestMethodsList = Array<string>;
+/** The request path patterns to match for credential injection. Each pattern must match the entire absolute path. Use `*` for one nonempty path segment or `**` for one or more segments. Wildcards must occupy whole segments. For example, `/a/*` matches `/a/b`, and `/a/**` also matches `/a/b/c`. Neither matches `/a`. Patterns do not support query strings, fragments, or escaping. Request query strings do not affect matching. An empty list matches any path. Omit to preserve the current filter. */
+export type UpdateSandboxGroupCredentialRequestPathsList = Array<string>;
+export interface UpdateSandboxGroupCredentialRequest {
+  /** The ID of the sandbox group. */
+  sandboxGroupId: string;
+  /** The ID of the credential. Must be unique within this sandbox group. */
+  credentialId: string;
+  /** The replacement secret value, up to 5 KiB (5120 UTF-8 bytes). Requires an admin. Omit to preserve the current value. */
+  value?: Redacted.Redacted<string> | undefined;
+  /** The destination hostname to match for credential injection. Must be a public DNS hostname. Render normalizes it to lowercase and matches it exactly. IP addresses, ports, wildcards, and local or internal hostnames are not supported. Omit to preserve the current hostname. */
+  domain?: string | undefined;
+  /** Whether this credential is enabled for injection. Omit to preserve the current setting. */
+  enabled?: boolean | undefined;
+  /** The HTTP methods to match for credential injection. Supported methods are GET, HEAD, POST, PUT, PATCH, DELETE, and OPTIONS, normalized to uppercase. An empty list matches any method. Omit to preserve the current filter. */
+  methods?: UpdateSandboxGroupCredentialRequestMethodsList | undefined;
+  /** The request path patterns to match for credential injection. Each pattern must match the entire absolute path. Use `*` for one nonempty path segment or `**` for one or more segments. Wildcards must occupy whole segments. For example, `/a/*` matches `/a/b`, and `/a/**` also matches `/a/b/c`. Neither matches `/a`. Patterns do not support query strings, fragments, or escaping. Request query strings do not affect matching. An empty list matches any path. Omit to preserve the current filter. */
+  paths?: UpdateSandboxGroupCredentialRequestPathsList | undefined;
+  injection?: Injection | undefined;
 }
 export type UpdateSecretFilesForBuildSourceRequestBodyList = Array<Items>;
 export interface UpdateSecretFilesForBuildSourceRequest {
@@ -6407,7 +7027,7 @@ export interface UpsertOwnerMetricsStreamRequest {
   /** The endpoint URL to stream metrics to */
   url?: string | undefined;
   /** Authentication token for the metrics stream */
-  token?: string | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface UpsertOwnerMetricsStreamResponse {
   /** The ID of the owner */
@@ -6473,6 +7093,16 @@ export interface Error {
   /** A stable, machine-readable identifier present on specific errors that clients can handle specially. Each endpoint documents the codes it can return. The errorCode schema lists the full vocabulary of codes. */
   code?: string | undefined;
 }
+export type Error409BodyCase0Code = "port_limit_exceeded";
+export interface Error409BodyCase0 {
+  message: string;
+  code: Error409BodyCase0Code;
+  /** Maximum number of distinct exposed ports. */
+  limit: number;
+  /** Number of ports already exposed. */
+  usage: number;
+}
+export type Error409Body = Error409BodyCase0 | Error;
 export type AddDiskError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Add disk Attach a persistent disk to a web service, private service, or background worker. The service must be redeployed for the disk to be attached. */
 export const addDisk: API.OperationMethod<
@@ -6481,26 +7111,28 @@ export const addDisk: API.OperationMethod<
   AddDiskError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c232, 0) as any as S.Schema<AddDiskRequest>,
-  output: __S(1864, __c233, 0) as any as S.Schema<AddDiskResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2312, __c289, 0) as any as S.Schema<AddDiskRequest>,
+  output: __S(2320, __c290, 0) as any as S.Schema<AddDiskResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddDisk",
 }));
 
-export type AddHeadersError = Forbidden | NotFound | RenderOpError;
+export type AddHeadersError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Add header rule Add a response header rule to the service with the provided ID. */
 export const addHeaders: API.OperationMethod<
   AddHeadersRequest,
-  AddHeadersResponse,
+  Header,
   AddHeadersError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c244, 0) as any as S.Schema<AddHeadersRequest>,
-  output: __S(1953, __c244, 1) as any as S.Schema<AddHeadersResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2408, __c301, 0) as any as S.Schema<AddHeadersRequest>,
+  output: __S(2416, __c302, 0) as any as S.Schema<Header>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6519,9 +7151,10 @@ export const addOrUpdateBuildSourceSecretFile: API.OperationMethod<
   AddOrUpdateBuildSourceSecretFileError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c256, 0) as any as S.Schema<AddOrUpdateBuildSourceSecretFileRequest>,
-  output: __S(2056, __c257, 0) as any as S.Schema<SecretFile>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2512, __c314, 0) as any as S.Schema<AddOrUpdateBuildSourceSecretFileRequest>,
+  output: __S(2520, __c315, 0) as any as S.Schema<SecretFile>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6536,16 +7169,22 @@ export const addOrUpdateSecretFile: API.OperationMethod<
   AddOrUpdateSecretFileError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2152, __c269, 0) as any as S.Schema<AddOrUpdateSecretFileRequest>,
-  output: __S(2056, __c257, 0) as any as S.Schema<SecretFile>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2624, __c328, 0) as any as S.Schema<AddOrUpdateSecretFileRequest>,
+  output: __S(2520, __c315, 0) as any as S.Schema<SecretFile>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddOrUpdateSecretFile",
 }));
 
-export type AddResourcesToEnvironmentError = BadRequest | NotFound | RenderOpError;
+export type AddResourcesToEnvironmentError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | RenderOpError;
 /** Add resources to environment Add resources to the environment with the provided ID. */
 export const addResourcesToEnvironment: API.OperationMethod<
   AddResourcesToEnvironmentRequest,
@@ -6553,9 +7192,10 @@ export const addResourcesToEnvironment: API.OperationMethod<
   AddResourcesToEnvironmentError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2248, __c281, 0) as any as S.Schema<AddResourcesToEnvironmentRequest>,
-  output: __S(2272, __c284, 0) as any as S.Schema<Environment>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(8, __c1, 0) as any as S.Schema<AddResourcesToEnvironmentRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<Environment>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6566,9 +7206,10 @@ export type AddRouteError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Add redirect/rewrite rules Add redirect/rewrite rules to the service with the provided ID. */
 export const addRoute: API.OperationMethod<AddRouteRequest, Route, AddRouteError, RenderOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(2360, __c295, 0) as any as S.Schema<AddRouteRequest>,
-    output: __S(2368, __c296, 0) as any as S.Schema<Route>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+    input: __S(128, __c16, 0) as any as S.Schema<AddRouteRequest>,
+    output: __S(136, __c17, 0) as any as S.Schema<Route>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RenderServiceErrors,
     protocol: RenderProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -6583,16 +7224,17 @@ export const autoscaleService: API.OperationMethod<
   AutoscaleServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10, __c1, 2) as any as S.Schema<AutoscaleServiceRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<Schema5>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(266, __c33, 2) as any as S.Schema<AutoscaleServiceRequest>,
+  output: __S(267, __c33, 3) as any as S.Schema<Schema5>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AutoscaleService",
 }));
 
-export type CancelCronJobRunError = RenderOpError;
+export type CancelCronJobRunError = Forbidden | RenderOpError;
 /** Cancel running cron job Cancel a currently running cron job. */
 export const cancelCronJobRun: API.OperationMethod<
   CancelCronJobRunRequest,
@@ -6600,9 +7242,10 @@ export const cancelCronJobRun: API.OperationMethod<
   CancelCronJobRunError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CancelCronJobRunRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<CancelCronJobRunResponse>,
-  errors: [UnknownRenderError],
+  input: __S(352, __c44, 0) as any as S.Schema<CancelCronJobRunRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<CancelCronJobRunResponse>,
+  errors: [Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6617,9 +7260,10 @@ export const cancelDeploy: API.OperationMethod<
   CancelDeployError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<CancelDeployRequest>,
-  output: __S(258, __c32, 2) as any as S.Schema<Deploy>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(464, __c58, 0) as any as S.Schema<CancelDeployRequest>,
+  output: __S(474, __c59, 2) as any as S.Schema<Deploy>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6634,16 +7278,17 @@ export const cancelFlowRun: API.OperationMethod<
   CancelFlowRunError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<CancelFlowRunRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<CancelFlowRunResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(568, __c71, 0) as any as S.Schema<CancelFlowRunRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<CancelFlowRunResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CancelFlowRun",
 }));
 
-export type CancelJobError = BadRequest | NotFound | RenderOpError;
+export type CancelJobError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Cancel running job Cancel a particular one-off job for a particular service. */
 export const cancelJob: API.OperationMethod<
   CancelJobRequest,
@@ -6651,9 +7296,10 @@ export const cancelJob: API.OperationMethod<
   CancelJobError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<CancelJobRequest>,
-  output: __S(480, __c60, 0) as any as S.Schema<Schema7>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(672, __c84, 0) as any as S.Schema<CancelJobRequest>,
+  output: __S(680, __c85, 0) as any as S.Schema<Schema7>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6668,9 +7314,10 @@ export const cancelTaskRun: API.OperationMethod<
   CancelTaskRunError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<CancelTaskRunRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<CancelTaskRunResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(776, __c97, 0) as any as S.Schema<CancelTaskRunRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<CancelTaskRunResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6678,16 +7325,17 @@ export const cancelTaskRun: API.OperationMethod<
 }));
 
 export type ConnectSandboxFilesError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
-/** Mint a connect token for a sandbox file transfer Mint a short-lived, capability-scoped connect token that authorizes a single file upload or download against the sandbox, and return the sandbox-proxy endpoint to invoke with it. The caller streams the file bytes directly to (or from) that endpoint with the token as a bearer credential. `application/octet-stream` carries a single file and `application/x-tar` a directory archive, with compression carried separately by `Content-Encoding: gzip` in either direction; directory downloads return `application/x-tar` with `Content-Encoding: gzip`. The token is bound to this sandbox, operation, and path, and expires shortly after issuance. 409 with `code: sandbox_not_running` if the sandbox is terminated or errored, or `code: sandbox_group_suspended` if the sandbox group is suspended. */
+/** Mint a connect token for a sandbox file transfer Create a short-lived connect token for a file upload or download. Transfer the file directly to or from the URL in the response, using the token as the bearer token. The token authorizes only the specified sandbox, operation, and path. Its expiration time is returned in `expiresAt`. Use `application/octet-stream` for a single file or `application/x-tar` for a directory archive. For gzip compression, also set `Content-Encoding: gzip`. Directory downloads return `application/x-tar` with `Content-Encoding: gzip`. */
 export const connectSandboxFiles: API.OperationMethod<
   ConnectSandboxFilesRequest,
-  Schema26,
+  Schema29,
   ConnectSandboxFilesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<ConnectSandboxFilesRequest>,
-  output: __S(680, __c85, 0) as any as S.Schema<Schema26>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(872, __c109, 0) as any as S.Schema<ConnectSandboxFilesRequest>,
+  output: __S(880, __c110, 0) as any as S.Schema<Schema29>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6695,16 +7343,17 @@ export const connectSandboxFiles: API.OperationMethod<
 }));
 
 export type ConnectSandboxRunError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
-/** Create a connect token for a sandbox run Mint a short-lived, capability-scoped connect token that authorizes a single run operation against the specified sandbox. The response contains the sandbox URI where the caller sends the command with the token as a bearer credential. 409 with `code: sandbox_not_running` if the sandbox is terminated or errored, or `code: sandbox_group_suspended` if the sandbox group is suspended. */
+/** Create a connect token for a sandbox run Create a short-lived connect token for a command run in this sandbox. Send the command to the URL in the response, using the token as the bearer token. The token authorizes only the requested operation. A `session` opens a WebSocket at `uri`, using the `wss` scheme, with the `render.sandbox-exec.v1` subprotocol. While the connection is open, the caller can write to the command's stdin, close stdin, and send it signals. If the connection closes, the command keeps running, as other runs do: its later output is dropped and its stdin closes immediately. Send it a signal before closing, or stop the execution, to end it. A sandbox that started before sessions were available answers the upgrade with 501; recreate it to use sessions. */
 export const connectSandboxRun: API.OperationMethod<
   ConnectSandboxRunRequest,
   ConnectSandboxRunResponse,
   ConnectSandboxRunError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(776, __c97, 0) as any as S.Schema<ConnectSandboxRunRequest>,
-  output: __S(680, __c85, 0) as any as S.Schema<ConnectSandboxRunResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(976, __c122, 0) as any as S.Schema<ConnectSandboxRunRequest>,
+  output: __S(880, __c110, 0) as any as S.Schema<ConnectSandboxRunResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6719,9 +7368,10 @@ export const createBuildSource: API.OperationMethod<
   CreateBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c108, 0) as any as S.Schema<CreateBuildSourceRequest>,
-  output: __S(914, __c114, 2) as any as S.Schema<CreateBuildSourceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1064, __c133, 0) as any as S.Schema<CreateBuildSourceRequest>,
+  output: __S(1114, __c139, 2) as any as S.Schema<CreateBuildSourceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6736,9 +7386,10 @@ export const createCustomDomain: API.OperationMethod<
   CreateCustomDomainError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c126, 0) as any as S.Schema<CreateCustomDomainRequest>,
-  output: __S(1010, __c126, 2) as any as S.Schema<CreateCustomDomainResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(1208, __c151, 0) as any as S.Schema<CreateCustomDomainRequest>,
+  output: __S(1210, __c151, 2) as any as S.Schema<CreateCustomDomainResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6753,16 +7404,17 @@ export const createDedicatedIp: API.OperationMethod<
   CreateDedicatedIpError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c138, 0) as any as S.Schema<CreateDedicatedIpRequest>,
-  output: __S(1112, __c139, 0) as any as S.Schema<DedicatedIP>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownRenderError],
+  input: __S(1304, __c163, 0) as any as S.Schema<CreateDedicatedIpRequest>,
+  output: __S(1312, __c164, 0) as any as S.Schema<DedicatedIP>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDedicatedIp",
 }));
 
-export type CreateDeployError = BadRequest | NotFound | Conflict | RenderOpError;
+export type CreateDeployError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
 /** Trigger deploy Trigger a deploy for the service with the provided ID. */
 export const createDeploy: API.OperationMethod<
   CreateDeployRequest,
@@ -6770,16 +7422,17 @@ export const createDeploy: API.OperationMethod<
   CreateDeployError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c150, 0) as any as S.Schema<CreateDeployRequest>,
-  output: __S(258, __c32, 2) as any as S.Schema<Deploy>,
-  errors: [BadRequest, NotFound, Conflict, UnknownRenderError],
+  input: __S(1400, __c175, 0) as any as S.Schema<CreateDeployRequest>,
+  output: __S(474, __c59, 2) as any as S.Schema<Deploy>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDeploy",
 }));
 
-export type CreateEnvGroupError = BadRequest | NotFound | RenderOpError;
+export type CreateEnvGroupError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Create environment group Create a new environment group. */
 export const createEnvGroup: API.OperationMethod<
   CreateEnvGroupRequest,
@@ -6787,16 +7440,23 @@ export const createEnvGroup: API.OperationMethod<
   CreateEnvGroupError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1288, __c161, 0) as any as S.Schema<CreateEnvGroupRequest>,
-  output: __S(1313, __c164, 1) as any as S.Schema<CreateEnvGroupResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1488, __c186, 0) as any as S.Schema<CreateEnvGroupRequest>,
+  output: __S(1513, __c189, 1) as any as S.Schema<CreateEnvGroupResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateEnvGroup",
 }));
 
-export type CreateEnvironmentError = BadRequest | NotFound | RenderOpError;
+export type CreateEnvironmentError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | EnvironmentSettingForbidden
+  | IpAllowListRequiresEnterprise
+  | RenderOpError;
 /** Create environment Create a new environment belonging to the project with the provided ID. */
 export const createEnvironment: API.OperationMethod<
   CreateEnvironmentRequest,
@@ -6804,16 +7464,23 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1400, __c175, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(2272, __c284, 0) as any as S.Schema<Environment>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1600, __c200, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<Environment>,
+  errors: [
+    BadRequest,
+    Forbidden,
+    NotFound,
+    EnvironmentSettingForbidden,
+    IpAllowListRequiresEnterprise,
+  ],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateEnvironment",
 }));
 
-export type CreateKeyValueError = BadRequest | NotFound | RenderOpError;
+export type CreateKeyValueError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Create Key Value instance Create a new Key Value instance. */
 export const createKeyValue: API.OperationMethod<
   CreateKeyValueRequest,
@@ -6821,16 +7488,17 @@ export const createKeyValue: API.OperationMethod<
   CreateKeyValueError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c186, 0) as any as S.Schema<CreateKeyValueRequest>,
-  output: __S(1504, __c188, 0) as any as S.Schema<KeyValueDetail>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1688, __c211, 0) as any as S.Schema<CreateKeyValueRequest>,
+  output: __S(1704, __c213, 0) as any as S.Schema<KeyValueDetail>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateKeyValue",
 }));
 
-export type CreatePostgresError = BadRequest | NotFound | RenderOpError;
+export type CreatePostgresError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Create Postgres instance Create a new Postgres instance. */
 export const createPostgres: API.OperationMethod<
   CreatePostgresRequest,
@@ -6838,9 +7506,10 @@ export const createPostgres: API.OperationMethod<
   CreatePostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1608, __c201, 0) as any as S.Schema<CreatePostgresRequest>,
-  output: __S(1616, __c202, 0) as any as S.Schema<PostgresDetail>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1808, __c226, 0) as any as S.Schema<CreatePostgresRequest>,
+  output: __S(1816, __c227, 0) as any as S.Schema<PostgresDetail>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6855,9 +7524,10 @@ export const createPostgresExport: API.OperationMethod<
   CreatePostgresExportError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c206, 0) as any as S.Schema<CreatePostgresExportRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<CreatePostgresExportResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1896, __c237, 0) as any as S.Schema<CreatePostgresExportRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<CreatePostgresExportResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6872,16 +7542,17 @@ export const createPostgresUser: API.OperationMethod<
   CreatePostgresUserError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1656, __c207, 0) as any as S.Schema<CreatePostgresUserRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<CreatePostgresUserResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1904, __c238, 0) as any as S.Schema<CreatePostgresUserRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<CreatePostgresUserResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePostgresUser",
 }));
 
-export type CreateProjectError = BadRequest | NotFound | RenderOpError;
+export type CreateProjectError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Create project Create a new project. */
 export const createProject: API.OperationMethod<
   CreateProjectRequest,
@@ -6889,9 +7560,10 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1666, __c208, 2) as any as S.Schema<CreateProjectRequest>,
-  output: __S(1672, __c209, 0) as any as S.Schema<Project>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1914, __c239, 2) as any as S.Schema<CreateProjectRequest>,
+  output: __S(1920, __c240, 0) as any as S.Schema<Project>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6906,9 +7578,10 @@ export const createRegistryCredential: API.OperationMethod<
   CreateRegistryCredentialError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c210, 0) as any as S.Schema<CreateRegistryCredentialRequest>,
-  output: __S(1688, __c211, 0) as any as S.Schema<RegistryCredential>,
-  errors: [BadRequest, Conflict, UnknownRenderError],
+  input: __S(1928, __c241, 0) as any as S.Schema<CreateRegistryCredentialRequest>,
+  output: __S(1936, __c242, 0) as any as S.Schema<RegistryCredential>,
+  errors: [BadRequest, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6916,16 +7589,17 @@ export const createRegistryCredential: API.OperationMethod<
 }));
 
 export type CreateSandboxError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
-/** Create sandbox Create a sandbox. Returns the initial sandbox snapshot synchronously. With `snapshotId`: 404 with `code: snapshot_not_found` if the snapshot does not exist; 409 with `code: snapshot_not_available` if it is not `available`, or `code: snapshot_plan_mismatch` if a `runtime` snapshot was requested with a different `plan`. With `snapshotName`: 400 with `code: invalid_snapshot_name` if the name is malformed, 400 without a code if `snapshotId` is also set, and 404 with `code: snapshot_not_found` if no `available` snapshot in the group has the name. The 409 cases above apply to the resolved snapshot. 400 with `code: invalid_sandbox_name` if `name` is longer than 64 characters or starts with `sbx-`. 409 with `code: sandbox_group_suspended` if the sandbox group is suspended. 400 with `code: sandbox_group_limit_reached` if the owner has no default sandbox group and is already at its sandbox group limit. 400 with `code: invalid_sandbox_plan` if `plan` is not one the API currently accepts. The message lists the accepted plans. 400 with `code: invalid_timeout_seconds` if `timeoutSeconds` is below 0 or above 2592000 (30 days). */
+/** Create sandbox Create a sandbox and return its initial state. The sandbox might still be starting when the response is returned. To use a saved snapshot or custom image, provide `snapshotId`, `snapshotName`, `buildId`, or `buildName`. */
 export const createSandbox: API.OperationMethod<
   CreateSandboxRequest,
   CreateSandboxResponse,
   CreateSandboxError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1697, __c212, 1) as any as S.Schema<CreateSandboxRequest>,
-  output: __S(1698, __c212, 2) as any as S.Schema<CreateSandboxResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(1947, __c243, 3) as any as S.Schema<CreateSandboxRequest>,
+  output: __S(1952, __c244, 0) as any as S.Schema<CreateSandboxResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6933,16 +7607,17 @@ export const createSandbox: API.OperationMethod<
 }));
 
 export type CreateSandboxBuildError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
-/** Create sandbox build Starts converting an OCI image into a sandbox image, and returns the build without waiting for it. Poll the build until it `succeeded` or `failed`, then pass its ID as `buildId` to create a sandbox. A request for a name and image digest the group already has, or is building, returns that build. 400 with `code: invalid_sandbox_group_id` if `sandboxGroupId` is not a well-formed `sbg-` ID, or a message if the image is invalid or its registry can't serve it. 409 with `code: sandbox_group_suspended` if the sandbox group is suspended. 429 if the group already has as many builds pending or running as its limit allows. The message includes the limit. */
+/** Create sandbox build Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox. If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build. */
 export const createSandboxBuild: API.OperationMethod<
   CreateSandboxBuildRequest,
   CreateSandboxBuildResponse,
   CreateSandboxBuildError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1721, __c215, 1) as any as S.Schema<CreateSandboxBuildRequest>,
-  output: __S(1729, __c216, 1) as any as S.Schema<CreateSandboxBuildResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(1993, __c249, 1) as any as S.Schema<CreateSandboxBuildRequest>,
+  output: __S(2001, __c250, 1) as any as S.Schema<CreateSandboxBuildResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6950,20 +7625,44 @@ export const createSandboxBuild: API.OperationMethod<
 }));
 
 export type CreateSandboxGroupError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
-/** Create sandbox group Create a sandbox group. The workspace's first group becomes its default. Returns 409 if the `name` is taken. */
+/** Create sandbox group Create a sandbox group. The first group created outside an environment becomes the workspace's default. */
 export const createSandboxGroup: API.OperationMethod<
   CreateSandboxGroupRequest,
   CreateSandboxGroupResponse,
   CreateSandboxGroupError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1736, __c217, 0) as any as S.Schema<CreateSandboxGroupRequest>,
-  output: __S(1744, __c218, 0) as any as S.Schema<CreateSandboxGroupResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(2008, __c251, 0) as any as S.Schema<CreateSandboxGroupRequest>,
+  output: __S(2016, __c252, 0) as any as S.Schema<CreateSandboxGroupResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSandboxGroup",
+}));
+
+export type CreateSandboxGroupCredentialError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | RenderOpError;
+/** Create sandbox group credential Configure a credential for injection into matching outbound HTTPS requests from sandboxes in this group. Requires an admin. You assign the credential ID. Each group supports up to 25 credentials. Current credential settings and secret values have a combined serialized size limit of 200 KiB (204800 bytes). Render retains the current configuration and three distinct prior configurations per credential, with a total storage limit of 1 MiB including version metadata. The response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox. */
+export const createSandboxGroupCredential: API.OperationMethod<
+  CreateSandboxGroupCredentialRequest,
+  CreateSandboxGroupCredentialResponse,
+  CreateSandboxGroupCredentialError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2024, __c253, 0) as any as S.Schema<CreateSandboxGroupCredentialRequest>,
+  output: __S(2041, __c255, 1) as any as S.Schema<CreateSandboxGroupCredentialResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSandboxGroupCredential",
 }));
 
 export type CreateSandboxSnapshotError =
@@ -6972,23 +7671,24 @@ export type CreateSandboxSnapshotError =
   | NotFound
   | Conflict
   | RenderOpError;
-/** Create sandbox snapshot Capture a snapshot of a running sandbox. Returns 202 with the snapshot in `creating`. Poll until it is `available` or `failed`. The sandbox keeps running; a runtime capture pauses it briefly. 400 with `code: invalid_snapshot_name` if `name` is malformed. 409 with `code: sandbox_not_running` if the sandbox is not `running`, or `code: sandbox_group_suspended` if the sandbox group is suspended. */
+/** Create sandbox snapshot Capture a snapshot of a running sandbox. Returns HTTP 202 with the snapshot in `creating` status. Retrieve the snapshot until its status is `available` or `failed`. The sandbox continues running, with a brief pause when capturing a runtime snapshot. */
 export const createSandboxSnapshot: API.OperationMethod<
   CreateSandboxSnapshotRequest,
   CreateSandboxSnapshotResponse,
   CreateSandboxSnapshotError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1752, __c219, 0) as any as S.Schema<CreateSandboxSnapshotRequest>,
-  output: __S(1753, __c219, 1) as any as S.Schema<CreateSandboxSnapshotResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(2048, __c256, 0) as any as S.Schema<CreateSandboxSnapshotRequest>,
+  output: __S(2056, __c257, 0) as any as S.Schema<CreateSandboxSnapshotResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSandboxSnapshot",
 }));
 
-export type CreateServiceError = BadRequest | NotFound | Conflict | RenderOpError;
+export type CreateServiceError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
 /** Create service Creates a new Render service in the specified workspace with the specified configuration. 400 with `code: build_source_region_mismatch` if `buildSourceId` names a git-backed Build Source in a different region than the service. */
 export const createService: API.OperationMethod<
   CreateServiceRequest,
@@ -6996,9 +7696,10 @@ export const createService: API.OperationMethod<
   CreateServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c220, 0) as any as S.Schema<CreateServiceRequest>,
-  output: __S(1776, __c222, 0) as any as S.Schema<ServiceAndDeploy>,
-  errors: [BadRequest, NotFound, Conflict, UnknownRenderError],
+  input: __S(2064, __c258, 0) as any as S.Schema<CreateServiceRequest>,
+  output: __S(2080, __c260, 0) as any as S.Schema<ServiceAndDeploy>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7013,16 +7714,17 @@ export const createTask: API.OperationMethod<
   CreateTaskError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c224, 0) as any as S.Schema<CreateTaskRequest>,
-  output: __S(1802, __c225, 2) as any as S.Schema<CreateTaskResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2096, __c262, 0) as any as S.Schema<CreateTaskRequest>,
+  output: __S(2114, __c264, 2) as any as S.Schema<CreateTaskResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTask",
 }));
 
-export type CreateWebhookError = BadRequest | NotFound | RenderOpError;
+export type CreateWebhookError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Create a webhook Create a new webhook. */
 export const createWebhook: API.OperationMethod<
   CreateWebhookRequest,
@@ -7030,9 +7732,10 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c226, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(1816, __c227, 0) as any as S.Schema<CreateWebhookResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2120, __c265, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(2128, __c266, 0) as any as S.Schema<CreateWebhookResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7047,9 +7750,10 @@ export const createWorkflow: API.OperationMethod<
   CreateWorkflowError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c228, 0) as any as S.Schema<CreateWorkflowRequest>,
-  output: __S(1833, __c229, 1) as any as S.Schema<CreateWorkflowResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2136, __c267, 0) as any as S.Schema<CreateWorkflowRequest>,
+  output: __S(2145, __c268, 1) as any as S.Schema<CreateWorkflowResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7064,9 +7768,10 @@ export const createWorkflowVersion: API.OperationMethod<
   CreateWorkflowVersionError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c230, 0) as any as S.Schema<CreateWorkflowVersionRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<CreateWorkflowVersionResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2152, __c269, 0) as any as S.Schema<CreateWorkflowVersionRequest>,
+  output: __S(2160, __c270, 0) as any as S.Schema<CreateWorkflowVersionResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7081,16 +7786,17 @@ export const deleteAutoscalingConfig: API.OperationMethod<
   DeleteAutoscalingConfigError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1848, __c231, 0) as any as S.Schema<DeleteAutoscalingConfigRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteAutoscalingConfigResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2168, __c271, 0) as any as S.Schema<DeleteAutoscalingConfigRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteAutoscalingConfigResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteAutoscalingConfig",
 }));
 
-export type DeleteBuildSourceError = BadRequest | Forbidden | NotFound | RenderOpError;
+export type DeleteBuildSourceError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
 /** Delete a build source Delete the build source with the provided ID. */
 export const deleteBuildSource: API.OperationMethod<
   DeleteBuildSourceRequest,
@@ -7098,9 +7804,10 @@ export const deleteBuildSource: API.OperationMethod<
   DeleteBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c234, 0) as any as S.Schema<DeleteBuildSourceRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteBuildSourceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2176, __c272, 0) as any as S.Schema<DeleteBuildSourceRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteBuildSourceResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7115,9 +7822,10 @@ export const deleteBuildSourceEnvVar: API.OperationMethod<
   DeleteBuildSourceEnvVarError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1880, __c235, 0) as any as S.Schema<DeleteBuildSourceEnvVarRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteBuildSourceEnvVarResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2184, __c273, 0) as any as S.Schema<DeleteBuildSourceEnvVarRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteBuildSourceEnvVarResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7132,9 +7840,10 @@ export const deleteBuildSourceSecretFile: API.OperationMethod<
   DeleteBuildSourceSecretFileError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c236, 0) as any as S.Schema<DeleteBuildSourceSecretFileRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteBuildSourceSecretFileResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2192, __c274, 0) as any as S.Schema<DeleteBuildSourceSecretFileRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteBuildSourceSecretFileResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7149,9 +7858,10 @@ export const deleteCustomDomain: API.OperationMethod<
   DeleteCustomDomainError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1896, __c237, 0) as any as S.Schema<DeleteCustomDomainRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteCustomDomainResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2200, __c275, 0) as any as S.Schema<DeleteCustomDomainRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteCustomDomainResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7166,9 +7876,10 @@ export const deleteDedicatedIp: API.OperationMethod<
   DeleteDedicatedIpError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c238, 0) as any as S.Schema<DeleteDedicatedIpRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteDedicatedIpResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2208, __c276, 0) as any as S.Schema<DeleteDedicatedIpRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteDedicatedIpResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7183,16 +7894,17 @@ export const deleteDisk: API.OperationMethod<
   DeleteDiskError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1912, __c239, 0) as any as S.Schema<DeleteDiskRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteDiskResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2216, __c277, 0) as any as S.Schema<DeleteDiskRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteDiskResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDisk",
 }));
 
-export type DeleteEnvGroupError = BadRequest | NotFound | RenderOpError;
+export type DeleteEnvGroupError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete environment group Delete the environment group with the provided ID, including all environment variables and secret files it contains. */
 export const deleteEnvGroup: API.OperationMethod<
   DeleteEnvGroupRequest,
@@ -7200,16 +7912,17 @@ export const deleteEnvGroup: API.OperationMethod<
   DeleteEnvGroupError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c240, 0) as any as S.Schema<DeleteEnvGroupRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteEnvGroupResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2224, __c278, 0) as any as S.Schema<DeleteEnvGroupRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteEnvGroupResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteEnvGroup",
 }));
 
-export type DeleteEnvGroupEnvVarError = BadRequest | NotFound | RenderOpError;
+export type DeleteEnvGroupEnvVarError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Remove environment variable Remove a particular environment variable from a particular environment group. */
 export const deleteEnvGroupEnvVar: API.OperationMethod<
   DeleteEnvGroupEnvVarRequest,
@@ -7217,16 +7930,17 @@ export const deleteEnvGroupEnvVar: API.OperationMethod<
   DeleteEnvGroupEnvVarError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1928, __c241, 0) as any as S.Schema<DeleteEnvGroupEnvVarRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteEnvGroupEnvVarResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2232, __c279, 0) as any as S.Schema<DeleteEnvGroupEnvVarRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteEnvGroupEnvVarResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteEnvGroupEnvVar",
 }));
 
-export type DeleteEnvGroupSecretFileError = BadRequest | NotFound | RenderOpError;
+export type DeleteEnvGroupSecretFileError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Remove secret file Remove a particular secret file from a particular environment group. */
 export const deleteEnvGroupSecretFile: API.OperationMethod<
   DeleteEnvGroupSecretFileRequest,
@@ -7234,26 +7948,28 @@ export const deleteEnvGroupSecretFile: API.OperationMethod<
   DeleteEnvGroupSecretFileError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c242, 0) as any as S.Schema<DeleteEnvGroupSecretFileRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteEnvGroupSecretFileResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2240, __c280, 0) as any as S.Schema<DeleteEnvGroupSecretFileRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteEnvGroupSecretFileResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteEnvGroupSecretFile",
 }));
 
-export type DeleteEnvironmentError = BadRequest | NotFound | RenderOpError;
-/** Delete environment Delete the environment with the provided ID. Requires the environment to be empty (i.e., it must contain no services or other resources). Otherwise, deletion fails with a `409` response. To delete a non-empty environment, do one of the following: - First move or delete all contained services and other resources. - Delete the environment in the [Render Dashboard](https://dashboard.render.com). */
+export type DeleteEnvironmentError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
+/** Delete environment Delete the environment with the provided ID. Requires the environment to be empty (i.e., it must contain no services or other resources). Otherwise, deletion fails with a `409` response. A project's last environment can't be deleted: deletion fails with a `409` response. Delete the project instead. To delete a non-empty environment, do one of the following: - First move or delete all contained services and other resources. - Delete the environment in the [Render Dashboard](https://dashboard.render.com). */
 export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentRequest,
   DeleteEnvironmentResponse,
   DeleteEnvironmentError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1944, __c243, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteEnvironmentResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2248, __c281, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteEnvironmentResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7268,16 +7984,17 @@ export const deleteEnvVar: API.OperationMethod<
   DeleteEnvVarError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c246, 0) as any as S.Schema<DeleteEnvVarRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteEnvVarResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2256, __c282, 0) as any as S.Schema<DeleteEnvVarRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteEnvVarResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteEnvVar",
 }));
 
-export type DeleteHeaderError = Forbidden | NotFound | RenderOpError;
+export type DeleteHeaderError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete header rule Delete a particular response header rule for a particular service. */
 export const deleteHeader: API.OperationMethod<
   DeleteHeaderRequest,
@@ -7285,16 +8002,17 @@ export const deleteHeader: API.OperationMethod<
   DeleteHeaderError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1976, __c247, 0) as any as S.Schema<DeleteHeaderRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteHeaderResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2264, __c283, 0) as any as S.Schema<DeleteHeaderRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteHeaderResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteHeader",
 }));
 
-export type DeleteKeyValueError = BadRequest | NotFound | RenderOpError;
+export type DeleteKeyValueError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete Key Value instance Delete a Key Value instance by ID. */
 export const deleteKeyValue: API.OperationMethod<
   DeleteKeyValueRequest,
@@ -7302,16 +8020,17 @@ export const deleteKeyValue: API.OperationMethod<
   DeleteKeyValueError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c248, 0) as any as S.Schema<DeleteKeyValueRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteKeyValueResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2272, __c284, 0) as any as S.Schema<DeleteKeyValueRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteKeyValueResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteKeyValue",
 }));
 
-export type DeleteOwnerLogStreamError = BadRequest | NotFound | RenderOpError;
+export type DeleteOwnerLogStreamError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete log stream Removes the log stream for the specified workspace. */
 export const deleteOwnerLogStream: API.OperationMethod<
   DeleteOwnerLogStreamRequest,
@@ -7319,16 +8038,17 @@ export const deleteOwnerLogStream: API.OperationMethod<
   DeleteOwnerLogStreamError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1992, __c249, 0) as any as S.Schema<DeleteOwnerLogStreamRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteOwnerLogStreamResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2280, __c285, 0) as any as S.Schema<DeleteOwnerLogStreamRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteOwnerLogStreamResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteOwnerLogStream",
 }));
 
-export type DeleteOwnerMetricsStreamError = BadRequest | NotFound | RenderOpError;
+export type DeleteOwnerMetricsStreamError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete metrics stream Deletes the metrics stream for the specified workspace. */
 export const deleteOwnerMetricsStream: API.OperationMethod<
   DeleteOwnerMetricsStreamRequest,
@@ -7336,16 +8056,17 @@ export const deleteOwnerMetricsStream: API.OperationMethod<
   DeleteOwnerMetricsStreamError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c250, 0) as any as S.Schema<DeleteOwnerMetricsStreamRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteOwnerMetricsStreamResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2288, __c286, 0) as any as S.Schema<DeleteOwnerMetricsStreamRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteOwnerMetricsStreamResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteOwnerMetricsStream",
 }));
 
-export type DeletePostgresError = BadRequest | NotFound | RenderOpError;
+export type DeletePostgresError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete Postgres instance Delete a Postgres instance by ID. This operation is irreversible, and all data will be lost. */
 export const deletePostgres: API.OperationMethod<
   DeletePostgresRequest,
@@ -7353,16 +8074,17 @@ export const deletePostgres: API.OperationMethod<
   DeletePostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2008, __c251, 0) as any as S.Schema<DeletePostgresRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeletePostgresResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2296, __c287, 0) as any as S.Schema<DeletePostgresRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeletePostgresResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePostgres",
 }));
 
-export type DeletePostgresUserError = BadRequest | NotFound | RenderOpError;
+export type DeletePostgresUserError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete PostgreSQL User Delete a PostgreSQL user from the Render Postgres instance with the provided ID. */
 export const deletePostgresUser: API.OperationMethod<
   DeletePostgresUserRequest,
@@ -7370,16 +8092,17 @@ export const deletePostgresUser: API.OperationMethod<
   DeletePostgresUserError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c252, 0) as any as S.Schema<DeletePostgresUserRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeletePostgresUserResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2304, __c288, 0) as any as S.Schema<DeletePostgresUserRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeletePostgresUserResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePostgresUser",
 }));
 
-export type DeleteProjectError = BadRequest | NotFound | RenderOpError;
+export type DeleteProjectError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete project Delete the project with the provided ID. Requires _all_ of the project's environments to be empty (i.e., they must contain no services or other resources). Otherwise, deletion fails with a `409` response. To delete a non-empty project, do one of the following: - First move or delete all contained services and other resources. - Delete the project in the [Render Dashboard](https://dashboard.render.com). */
 export const deleteProject: API.OperationMethod<
   DeleteProjectRequest,
@@ -7387,9 +8110,10 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2024, __c253, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteProjectResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2328, __c291, 0) as any as S.Schema<DeleteProjectRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteProjectResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7404,16 +8128,17 @@ export const deleteRegistryCredential: API.OperationMethod<
   DeleteRegistryCredentialError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c254, 0) as any as S.Schema<DeleteRegistryCredentialRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteRegistryCredentialResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2336, __c292, 0) as any as S.Schema<DeleteRegistryCredentialRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteRegistryCredentialResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRegistryCredential",
 }));
 
-export type DeleteResourceLogStreamError = BadRequest | NotFound | RenderOpError;
+export type DeleteResourceLogStreamError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete log stream override Removes the log stream override for the specified resource. After deletion, the resource will use the workspace's default log stream setting. */
 export const deleteResourceLogStream: API.OperationMethod<
   DeleteResourceLogStreamRequest,
@@ -7421,16 +8146,17 @@ export const deleteResourceLogStream: API.OperationMethod<
   DeleteResourceLogStreamError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2040, __c255, 0) as any as S.Schema<DeleteResourceLogStreamRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteResourceLogStreamResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2344, __c293, 0) as any as S.Schema<DeleteResourceLogStreamRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteResourceLogStreamResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteResourceLogStream",
 }));
 
-export type DeleteRouteError = Forbidden | NotFound | RenderOpError;
+export type DeleteRouteError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Delete redirect/rewrite rule Delete a particular redirect/rewrite rule for a particular service. */
 export const deleteRoute: API.OperationMethod<
   DeleteRouteRequest,
@@ -7438,13 +8164,55 @@ export const deleteRoute: API.OperationMethod<
   DeleteRouteError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c258, 0) as any as S.Schema<DeleteRouteRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteRouteResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2352, __c294, 0) as any as S.Schema<DeleteRouteRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteRouteResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRoute",
+}));
+
+export type DeleteSandboxBuildError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
+/** Delete sandbox build Delete a build of a sandbox image. The build no longer appears in lists and cannot be retrieved or used to create sandboxes, including by image name. Repeated requests to delete the build return HTTP 204. */
+export const deleteSandboxBuild: API.OperationMethod<
+  DeleteSandboxBuildRequest,
+  DeleteSandboxBuildResponse,
+  DeleteSandboxBuildError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2360, __c295, 0) as any as S.Schema<DeleteSandboxBuildRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteSandboxBuildResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSandboxBuild",
+}));
+
+export type DeleteSandboxGroupCredentialError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | RenderOpError;
+/** Delete sandbox group credential Delete a credential from the sandbox group. Requires an admin. Repeated delete requests are accepted, including if the credential is already absent. */
+export const deleteSandboxGroupCredential: API.OperationMethod<
+  DeleteSandboxGroupCredentialRequest,
+  DeleteSandboxGroupCredentialResponse,
+  DeleteSandboxGroupCredentialError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2368, __c296, 0) as any as S.Schema<DeleteSandboxGroupCredentialRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteSandboxGroupCredentialResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSandboxGroupCredential",
 }));
 
 export type DeleteSandboxSnapshotError =
@@ -7453,16 +8221,17 @@ export type DeleteSandboxSnapshotError =
   | NotFound
   | Conflict
   | RenderOpError;
-/** Delete sandbox snapshot Idempotent: returns 204 if the snapshot is already deleted or expired. Sandboxes created from the snapshot are not affected. A snapshot that belongs to another sandbox group returns 404. 400 with `code: invalid_sandbox_group_id` when `sandboxGroupId` is malformed. 400 with `code: invalid_snapshot_id` when `snapshotId` is malformed. 409 with `code: snapshot_creating` while the capture is in progress. */
+/** Delete sandbox snapshot Delete a snapshot. Sandboxes created from it are not affected. Returns HTTP 204 if the snapshot is already deleted or expired. */
 export const deleteSandboxSnapshot: API.OperationMethod<
   DeleteSandboxSnapshotRequest,
   DeleteSandboxSnapshotResponse,
   DeleteSandboxSnapshotError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2072, __c259, 0) as any as S.Schema<DeleteSandboxSnapshotRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteSandboxSnapshotResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(2376, __c297, 0) as any as S.Schema<DeleteSandboxSnapshotRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteSandboxSnapshotResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7477,9 +8246,10 @@ export const deleteSecretFile: API.OperationMethod<
   DeleteSecretFileError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c260, 0) as any as S.Schema<DeleteSecretFileRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteSecretFileResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2384, __c298, 0) as any as S.Schema<DeleteSecretFileRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteSecretFileResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7494,16 +8264,17 @@ export const deleteService: API.OperationMethod<
   DeleteServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2088, __c261, 0) as any as S.Schema<DeleteServiceRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteServiceResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2392, __c299, 0) as any as S.Schema<DeleteServiceRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteServiceResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteService",
 }));
 
-export type DeleteWebhookError = NotFound | RenderOpError;
+export type DeleteWebhookError = Forbidden | NotFound | RenderOpError;
 /** Delete a webhook Delete the webhook with the provided ID. */
 export const deleteWebhook: API.OperationMethod<
   DeleteWebhookRequest,
@@ -7511,9 +8282,10 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c262, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteWebhookResponse>,
-  errors: [NotFound, UnknownRenderError],
+  input: __S(2400, __c300, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteWebhookResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7528,9 +8300,10 @@ export const deleteWorkflow: API.OperationMethod<
   DeleteWorkflowError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2104, __c263, 0) as any as S.Schema<DeleteWorkflowRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteWorkflowResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2424, __c303, 0) as any as S.Schema<DeleteWorkflowRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DeleteWorkflowResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7545,9 +8318,10 @@ export const deployRollback: API.OperationMethod<
   DeployRollbackError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c264, 0) as any as S.Schema<DeployRollbackRequest>,
-  output: __S(258, __c32, 2) as any as S.Schema<Deploy>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2432, __c304, 0) as any as S.Schema<DeployRollbackRequest>,
+  output: __S(474, __c59, 2) as any as S.Schema<Deploy>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7562,13 +8336,32 @@ export const disconnectBlueprint: API.OperationMethod<
   DisconnectBlueprintError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2120, __c265, 0) as any as S.Schema<DisconnectBlueprintRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DisconnectBlueprintResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2440, __c305, 0) as any as S.Schema<DisconnectBlueprintRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<DisconnectBlueprintResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DisconnectBlueprint",
+}));
+
+export type ExposeSandboxPortError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
+/** Expose a sandbox port Expose a port publicly. Works while the sandbox is creating, running, resuming, suspending or suspended; a sandbox without a running VM applies the port when it starts. Returns the same URL if already exposed. Changes propagate asynchronously. Render does not check application readiness. */
+export const exposeSandboxPort: API.OperationMethod<
+  ExposeSandboxPortRequest,
+  Schema23,
+  ExposeSandboxPortError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2448, __c306, 0) as any as S.Schema<ExposeSandboxPortRequest>,
+  output: __S(1984, __c248, 0) as any as S.Schema<Schema23>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExposeSandboxPort",
 }));
 
 export type FailoverPostgresError = BadRequest | Forbidden | NotFound | RenderOpError;
@@ -7579,16 +8372,17 @@ export const failoverPostgres: API.OperationMethod<
   FailoverPostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c266, 0) as any as S.Schema<FailoverPostgresRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<FailoverPostgresResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2456, __c307, 0) as any as S.Schema<FailoverPostgresRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<FailoverPostgresResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FailoverPostgres",
 }));
 
-export type GetActiveConnectionsError = BadRequest | RenderOpError;
+export type GetActiveConnectionsError = BadRequest | NotFound | RenderOpError;
 /** Get active connection count Get the number of active connections for one or more Postgres databases or Redis instances. */
 export const getActiveConnections: API.OperationMethod<
   GetActiveConnectionsRequest,
@@ -7596,16 +8390,17 @@ export const getActiveConnections: API.OperationMethod<
   GetActiveConnectionsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2136, __c267, 0) as any as S.Schema<GetActiveConnectionsRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetActiveConnectionsResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(2464, __c308, 0) as any as S.Schema<GetActiveConnectionsRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetActiveConnectionsResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetActiveConnections",
 }));
 
-export type GetBandwidthError = BadRequest | RenderOpError;
+export type GetBandwidthError = BadRequest | NotFound | RenderOpError;
 /** Get bandwidth usage Get bandwidth usage for one or more resources. */
 export const getBandwidth: API.OperationMethod<
   GetBandwidthRequest,
@@ -7613,16 +8408,17 @@ export const getBandwidth: API.OperationMethod<
   GetBandwidthError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c270, 0) as any as S.Schema<GetBandwidthRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetBandwidthResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(2480, __c310, 0) as any as S.Schema<GetBandwidthRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetBandwidthResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBandwidth",
 }));
 
-export type GetBandwidthSourcesError = BadRequest | RenderOpError;
+export type GetBandwidthSourcesError = BadRequest | NotFound | RenderOpError;
 /** Get bandwidth usage breakdown by traffic source Get bandwidth usage for one or more resources broken down by traffic source (HTTP, WebSocket, NAT, PrivateLink). Returns hourly data points with traffic source breakdown. Traffic source data is available from March 9, 2025 onwards. Queries for earlier dates will return a 400 Bad Request error. */
 export const getBandwidthSources: API.OperationMethod<
   GetBandwidthSourcesRequest,
@@ -7630,9 +8426,10 @@ export const getBandwidthSources: API.OperationMethod<
   GetBandwidthSourcesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2168, __c271, 0) as any as S.Schema<GetBandwidthSourcesRequest>,
-  output: __S(2174, __c271, 6) as any as S.Schema<GetBandwidthSourcesResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(2488, __c311, 0) as any as S.Schema<GetBandwidthSourcesRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetBandwidthSourcesResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7647,26 +8444,28 @@ export const getBlueprint: API.OperationMethod<
   GetBlueprintError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c272, 0) as any as S.Schema<GetBlueprintRequest>,
-  output: __S(2177, __c272, 1) as any as S.Schema<GetBlueprintResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2496, __c312, 0) as any as S.Schema<GetBlueprintRequest>,
+  output: __S(2497, __c312, 1) as any as S.Schema<GetBlueprintResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBlueprint",
 }));
 
-export type GetBuildSourceError = BadRequest | NotFound | RenderOpError;
+export type GetBuildSourceError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve a build source Retrieve a shared build source by ID */
 export const getBuildSource: API.OperationMethod<
   GetBuildSourceRequest,
-  Schema12,
+  Schema13,
   GetBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2184, __c273, 0) as any as S.Schema<GetBuildSourceRequest>,
-  output: __S(914, __c114, 2) as any as S.Schema<Schema12>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2504, __c313, 0) as any as S.Schema<GetBuildSourceRequest>,
+  output: __S(1114, __c139, 2) as any as S.Schema<Schema13>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7677,13 +8476,14 @@ export type GetBuildSourceBuildError = Forbidden | NotFound | RenderOpError;
 /** Retrieve a build Retrieve a build of a build source, including its status. */
 export const getBuildSourceBuild: API.OperationMethod<
   GetBuildSourceBuildRequest,
-  Schema13,
+  GetBuildSourceBuildResponse,
   GetBuildSourceBuildError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c274, 0) as any as S.Schema<GetBuildSourceBuildRequest>,
-  output: __S(2202, __c275, 2) as any as S.Schema<Schema13>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2528, __c316, 0) as any as S.Schema<GetBuildSourceBuildRequest>,
+  output: __S(2536, __c317, 0) as any as S.Schema<GetBuildSourceBuildResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7698,9 +8498,10 @@ export const getBuildSourceEnvVar: API.OperationMethod<
   GetBuildSourceEnvVarError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c276, 0) as any as S.Schema<GetBuildSourceEnvVarRequest>,
-  output: __S(1304, __c163, 0) as any as S.Schema<EnvVar>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2552, __c319, 0) as any as S.Schema<GetBuildSourceEnvVarRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<EnvVar>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7715,16 +8516,17 @@ export const getBuildSourceSecretFile: API.OperationMethod<
   GetBuildSourceSecretFileError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2216, __c277, 0) as any as S.Schema<GetBuildSourceSecretFileRequest>,
-  output: __S(2056, __c257, 0) as any as S.Schema<SecretFile>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2560, __c320, 0) as any as S.Schema<GetBuildSourceSecretFileRequest>,
+  output: __S(2520, __c315, 0) as any as S.Schema<SecretFile>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBuildSourceSecretFile",
 }));
 
-export type GetCpuError = BadRequest | RenderOpError;
+export type GetCpuError = BadRequest | NotFound | RenderOpError;
 /** Get CPU usage Get CPU usage for one or more resources. */
 export const getCpu: API.OperationMethod<
   GetCpuRequest,
@@ -7732,16 +8534,17 @@ export const getCpu: API.OperationMethod<
   GetCpuError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c278, 0) as any as S.Schema<GetCpuRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetCpuResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(2568, __c321, 0) as any as S.Schema<GetCpuRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetCpuResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCpu",
 }));
 
-export type GetCpuLimitError = BadRequest | RenderOpError;
+export type GetCpuLimitError = BadRequest | NotFound | RenderOpError;
 /** Get CPU limit Get the CPU limit for one or more resources. */
 export const getCpuLimit: API.OperationMethod<
   GetCpuLimitRequest,
@@ -7749,16 +8552,17 @@ export const getCpuLimit: API.OperationMethod<
   GetCpuLimitError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2232, __c279, 0) as any as S.Schema<GetCpuLimitRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetCpuLimitResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(2576, __c322, 0) as any as S.Schema<GetCpuLimitRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetCpuLimitResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCpuLimit",
 }));
 
-export type GetCpuTargetError = BadRequest | RenderOpError;
+export type GetCpuTargetError = BadRequest | NotFound | RenderOpError;
 /** Get CPU target Get CPU target for one or more resources. */
 export const getCpuTarget: API.OperationMethod<
   GetCpuTargetRequest,
@@ -7766,9 +8570,10 @@ export const getCpuTarget: API.OperationMethod<
   GetCpuTargetError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c280, 0) as any as S.Schema<GetCpuTargetRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetCpuTargetResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(2584, __c323, 0) as any as S.Schema<GetCpuTargetRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetCpuTargetResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7783,9 +8588,10 @@ export const getCustomDomain: API.OperationMethod<
   GetCustomDomainError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2280, __c285, 0) as any as S.Schema<GetCustomDomainRequest>,
-  output: __S(1017, __c127, 1) as any as S.Schema<CustomDomain>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2592, __c324, 0) as any as S.Schema<GetCustomDomainRequest>,
+  output: __S(1217, __c152, 1) as any as S.Schema<CustomDomain>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7800,9 +8606,10 @@ export const getDedicatedIp: API.OperationMethod<
   GetDedicatedIpError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c286, 0) as any as S.Schema<GetDedicatedIpRequest>,
-  output: __S(1112, __c139, 0) as any as S.Schema<DedicatedIP>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2600, __c325, 0) as any as S.Schema<GetDedicatedIpRequest>,
+  output: __S(1312, __c164, 0) as any as S.Schema<DedicatedIP>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7817,9 +8624,10 @@ export const getDeploy: API.OperationMethod<
   GetDeployError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2296, __c287, 0) as any as S.Schema<GetDeployRequest>,
-  output: __S(258, __c32, 2) as any as S.Schema<Deploy>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2608, __c326, 0) as any as S.Schema<GetDeployRequest>,
+  output: __S(474, __c59, 2) as any as S.Schema<Deploy>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7830,16 +8638,17 @@ export type GetDiskError = Forbidden | NotFound | RenderOpError;
 /** Retrieve disk Retrieve the persistent disk with the provided ID. */
 export const getDisk: API.OperationMethod<GetDiskRequest, Schema2, GetDiskError, RenderOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(2304, __c288, 0) as any as S.Schema<GetDiskRequest>,
-    output: __S(1864, __c233, 0) as any as S.Schema<Schema2>,
-    errors: [Forbidden, NotFound, UnknownRenderError],
+    input: __S(2616, __c327, 0) as any as S.Schema<GetDiskRequest>,
+    output: __S(2320, __c290, 0) as any as S.Schema<Schema2>,
+    errors: [Forbidden, NotFound],
+    serviceErrors: RenderServiceErrors,
     protocol: RenderProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetDisk",
   }));
 
-export type GetDiskCapacityError = BadRequest | RenderOpError;
+export type GetDiskCapacityError = BadRequest | NotFound | RenderOpError;
 /** Get disk capacity Get persistent disk capacity for one or more resources. */
 export const getDiskCapacity: API.OperationMethod<
   GetDiskCapacityRequest,
@@ -7847,16 +8656,17 @@ export const getDiskCapacity: API.OperationMethod<
   GetDiskCapacityError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2312, __c289, 0) as any as S.Schema<GetDiskCapacityRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetDiskCapacityResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(2632, __c329, 0) as any as S.Schema<GetDiskCapacityRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetDiskCapacityResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDiskCapacity",
 }));
 
-export type GetDiskUsageError = BadRequest | RenderOpError;
+export type GetDiskUsageError = BadRequest | NotFound | RenderOpError;
 /** Get disk usage Get persistent disk usage for one or more resources. */
 export const getDiskUsage: API.OperationMethod<
   GetDiskUsageRequest,
@@ -7864,16 +8674,17 @@ export const getDiskUsage: API.OperationMethod<
   GetDiskUsageError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c290, 0) as any as S.Schema<GetDiskUsageRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetDiskUsageResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(2640, __c330, 0) as any as S.Schema<GetDiskUsageRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetDiskUsageResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDiskUsage",
 }));
 
-export type GetEnvGroupError = BadRequest | NotFound | RenderOpError;
+export type GetEnvGroupError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve environment group Retrieve an environment group by ID. */
 export const getEnvGroup: API.OperationMethod<
   GetEnvGroupRequest,
@@ -7881,16 +8692,17 @@ export const getEnvGroup: API.OperationMethod<
   GetEnvGroupError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2328, __c291, 0) as any as S.Schema<GetEnvGroupRequest>,
-  output: __S(1313, __c164, 1) as any as S.Schema<GetEnvGroupResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2648, __c331, 0) as any as S.Schema<GetEnvGroupRequest>,
+  output: __S(1513, __c189, 1) as any as S.Schema<GetEnvGroupResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEnvGroup",
 }));
 
-export type GetEnvGroupEnvVarError = BadRequest | NotFound | RenderOpError;
+export type GetEnvGroupEnvVarError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve environment variable Retrieve a particular environment variable in a particular environment group. */
 export const getEnvGroupEnvVar: API.OperationMethod<
   GetEnvGroupEnvVarRequest,
@@ -7898,16 +8710,17 @@ export const getEnvGroupEnvVar: API.OperationMethod<
   GetEnvGroupEnvVarError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c292, 0) as any as S.Schema<GetEnvGroupEnvVarRequest>,
-  output: __S(1304, __c163, 0) as any as S.Schema<EnvVar>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2656, __c332, 0) as any as S.Schema<GetEnvGroupEnvVarRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<EnvVar>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEnvGroupEnvVar",
 }));
 
-export type GetEnvGroupSecretFileError = BadRequest | NotFound | RenderOpError;
+export type GetEnvGroupSecretFileError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve secret file Retrieve a particular secret file in a particular environment group. */
 export const getEnvGroupSecretFile: API.OperationMethod<
   GetEnvGroupSecretFileRequest,
@@ -7915,16 +8728,17 @@ export const getEnvGroupSecretFile: API.OperationMethod<
   GetEnvGroupSecretFileError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2344, __c293, 0) as any as S.Schema<GetEnvGroupSecretFileRequest>,
-  output: __S(2056, __c257, 0) as any as S.Schema<SecretFile>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2664, __c333, 0) as any as S.Schema<GetEnvGroupSecretFileRequest>,
+  output: __S(2520, __c315, 0) as any as S.Schema<SecretFile>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEnvGroupSecretFile",
 }));
 
-export type GetEnvironmentError = BadRequest | NotFound | RenderOpError;
+export type GetEnvironmentError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve environment Retrieve the environment with the provided ID. */
 export const getEnvironment: API.OperationMethod<
   GetEnvironmentRequest,
@@ -7932,9 +8746,10 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c294, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(2272, __c284, 0) as any as S.Schema<Environment>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(2672, __c334, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<Environment>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7949,9 +8764,10 @@ export const getEnvVar: API.OperationMethod<
   GetEnvVarError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2376, __c297, 0) as any as S.Schema<GetEnvVarRequest>,
-  output: __S(1304, __c163, 0) as any as S.Schema<EnvVar>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2680, __c335, 0) as any as S.Schema<GetEnvVarRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<EnvVar>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7966,9 +8782,10 @@ export const getEnvVarsForBuildSource: API.OperationMethod<
   GetEnvVarsForBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c298, 0) as any as S.Schema<GetEnvVarsForBuildSourceRequest>,
-  output: __S(2394, __c299, 2) as any as S.Schema<GetEnvVarsForBuildSourceResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2688, __c336, 0) as any as S.Schema<GetEnvVarsForBuildSourceRequest>,
+  output: __S(2698, __c337, 2) as any as S.Schema<GetEnvVarsForBuildSourceResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7983,9 +8800,10 @@ export const getEnvVarsForService: API.OperationMethod<
   GetEnvVarsForServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c300, 0) as any as S.Schema<GetEnvVarsForServiceRequest>,
-  output: __S(2394, __c299, 2) as any as S.Schema<GetEnvVarsForServiceResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(2704, __c338, 0) as any as S.Schema<GetEnvVarsForServiceRequest>,
+  output: __S(2698, __c337, 2) as any as S.Schema<GetEnvVarsForServiceResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8000,9 +8818,10 @@ export const getEvent: API.OperationMethod<
   GetEventError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2408, __c301, 0) as any as S.Schema<GetEventRequest>,
-  output: __S(2409, __c301, 1) as any as S.Schema<GetEventResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(2712, __c339, 0) as any as S.Schema<GetEventRequest>,
+  output: __S(2713, __c339, 1) as any as S.Schema<GetEventResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8017,9 +8836,10 @@ export const getFlow: API.OperationMethod<
   GetFlowError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c302, 0) as any as S.Schema<GetFlowRequest>,
-  output: __S(2424, __c303, 0) as any as S.Schema<GetFlowResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(40, __c5, 0) as any as S.Schema<GetFlowRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<GetFlowResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8034,9 +8854,10 @@ export const getFlowRun: API.OperationMethod<
   GetFlowRunError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c304, 0) as any as S.Schema<GetFlowRunRequest>,
-  output: __S(2436, __c304, 4) as any as S.Schema<GetFlowRunResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(56, __c7, 0) as any as S.Schema<GetFlowRunRequest>,
+  output: __S(60, __c7, 4) as any as S.Schema<GetFlowRunResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8051,16 +8872,35 @@ export const getFlowRunStep: API.OperationMethod<
   GetFlowRunStepError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c306, 0) as any as S.Schema<GetFlowRunStepRequest>,
-  output: __S(2449, __c306, 1) as any as S.Schema<GetFlowRunStepResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(64, __c8, 0) as any as S.Schema<GetFlowRunStepRequest>,
+  output: __S(67, __c8, 3) as any as S.Schema<GetFlowRunStepResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFlowRunStep",
 }));
 
-export type GetHttpLatencyError = BadRequest | RenderOpError;
+export type GetFlowRunStepAttemptError = BadRequest | Forbidden | NotFound | RenderOpError;
+/** Retrieve recorded failed step attempt */
+export const getFlowRunStepAttempt: API.OperationMethod<
+  GetFlowRunStepAttemptRequest,
+  GetFlowRunStepAttemptResponse,
+  GetFlowRunStepAttemptError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<GetFlowRunStepAttemptRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<GetFlowRunStepAttemptResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetFlowRunStepAttempt",
+}));
+
+export type GetHttpLatencyError = BadRequest | NotFound | RenderOpError;
 /** Get HTTP latency Get HTTP latency metrics for one or more resources. */
 export const getHttpLatency: API.OperationMethod<
   GetHttpLatencyRequest,
@@ -8068,16 +8908,17 @@ export const getHttpLatency: API.OperationMethod<
   GetHttpLatencyError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2456, __c307, 0) as any as S.Schema<GetHttpLatencyRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetHttpLatencyResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(80, __c10, 0) as any as S.Schema<GetHttpLatencyRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetHttpLatencyResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHttpLatency",
 }));
 
-export type GetHttpRequestsError = BadRequest | RenderOpError;
+export type GetHttpRequestsError = BadRequest | NotFound | RenderOpError;
 /** Get HTTP request count Get the HTTP request count for one or more resources. */
 export const getHttpRequests: API.OperationMethod<
   GetHttpRequestsRequest,
@@ -8085,16 +8926,17 @@ export const getHttpRequests: API.OperationMethod<
   GetHttpRequestsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c308, 0) as any as S.Schema<GetHttpRequestsRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetHttpRequestsResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(88, __c11, 0) as any as S.Schema<GetHttpRequestsRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetHttpRequestsResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHttpRequests",
 }));
 
-export type GetInstanceCountError = BadRequest | RenderOpError;
+export type GetInstanceCountError = BadRequest | NotFound | RenderOpError;
 /** Get instance count Get the instance count for one or more resources. */
 export const getInstanceCount: API.OperationMethod<
   GetInstanceCountRequest,
@@ -8102,29 +8944,31 @@ export const getInstanceCount: API.OperationMethod<
   GetInstanceCountError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2472, __c309, 0) as any as S.Schema<GetInstanceCountRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetInstanceCountResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(96, __c12, 0) as any as S.Schema<GetInstanceCountRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetInstanceCountResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInstanceCount",
 }));
 
-export type GetJobError = BadRequest | NotFound | RenderOpError;
+export type GetJobError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve job Retrieve the details of a particular one-off job for a particular service. */
 export const getJob: API.OperationMethod<GetJobRequest, Schema7, GetJobError, RenderOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(16, __c2, 0) as any as S.Schema<GetJobRequest>,
-    output: __S(480, __c60, 0) as any as S.Schema<Schema7>,
-    errors: [BadRequest, NotFound, UnknownRenderError],
+    input: __S(104, __c13, 0) as any as S.Schema<GetJobRequest>,
+    output: __S(680, __c85, 0) as any as S.Schema<Schema7>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: RenderServiceErrors,
     protocol: RenderProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetJob",
   }));
 
-export type GetKeyValueError = BadRequest | NotFound | RenderOpError;
+export type GetKeyValueError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve Key Value instance Retrieve a Key Value instance by ID. */
 export const getKeyValue: API.OperationMethod<
   GetKeyValueRequest,
@@ -8132,16 +8976,17 @@ export const getKeyValue: API.OperationMethod<
   GetKeyValueError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetKeyValueRequest>,
-  output: __S(1504, __c188, 0) as any as S.Schema<KeyValueDetail>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(112, __c14, 0) as any as S.Schema<GetKeyValueRequest>,
+  output: __S(1704, __c213, 0) as any as S.Schema<KeyValueDetail>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetKeyValue",
 }));
 
-export type GetKeyValueConnectionInfoError = BadRequest | NotFound | RenderOpError;
+export type GetKeyValueConnectionInfoError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve Key Value connection info Retrieve connection info for a Key Value instance by ID. Connection info includes sensitive information. */
 export const getKeyValueConnectionInfo: API.OperationMethod<
   GetKeyValueConnectionInfoRequest,
@@ -8149,9 +8994,10 @@ export const getKeyValueConnectionInfo: API.OperationMethod<
   GetKeyValueConnectionInfoError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetKeyValueConnectionInfoRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<KeyValueConnectionInfo>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(120, __c15, 0) as any as S.Schema<GetKeyValueConnectionInfoRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<KeyValueConnectionInfo>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8166,16 +9012,17 @@ export const getMaintenance: API.OperationMethod<
   GetMaintenanceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetMaintenanceRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<GetMaintenanceResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(144, __c18, 0) as any as S.Schema<GetMaintenanceRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<GetMaintenanceResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMaintenance",
 }));
 
-export type GetMemoryError = BadRequest | RenderOpError;
+export type GetMemoryError = BadRequest | NotFound | RenderOpError;
 /** Get memory usage Get memory usage for one or more resources. */
 export const getMemory: API.OperationMethod<
   GetMemoryRequest,
@@ -8183,16 +9030,17 @@ export const getMemory: API.OperationMethod<
   GetMemoryError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetMemoryRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetMemoryResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(160, __c20, 0) as any as S.Schema<GetMemoryRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetMemoryResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMemory",
 }));
 
-export type GetMemoryLimitError = BadRequest | RenderOpError;
+export type GetMemoryLimitError = BadRequest | NotFound | RenderOpError;
 /** Get memory limit Get the memory limit for one or more resources. */
 export const getMemoryLimit: API.OperationMethod<
   GetMemoryLimitRequest,
@@ -8200,16 +9048,17 @@ export const getMemoryLimit: API.OperationMethod<
   GetMemoryLimitError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetMemoryLimitRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetMemoryLimitResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(168, __c21, 0) as any as S.Schema<GetMemoryLimitRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetMemoryLimitResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMemoryLimit",
 }));
 
-export type GetMemoryTargetError = BadRequest | RenderOpError;
+export type GetMemoryTargetError = BadRequest | NotFound | RenderOpError;
 /** Get memory target Get memory target for one or more resources. */
 export const getMemoryTarget: API.OperationMethod<
   GetMemoryTargetRequest,
@@ -8217,9 +9066,10 @@ export const getMemoryTarget: API.OperationMethod<
   GetMemoryTargetError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetMemoryTargetRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetMemoryTargetResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(176, __c22, 0) as any as S.Schema<GetMemoryTargetRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetMemoryTargetResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8230,9 +9080,10 @@ export type GetOwnerError = NotFound | RenderOpError;
 /** Retrieve workspace Retrieve the workspace with the provided ID. Workspace IDs start with `tea-`. If you provide a user ID (starts with `own-`), this endpoint returns the user's default workspace. */
 export const getOwner: API.OperationMethod<GetOwnerRequest, Owner, GetOwnerError, RenderOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(80, __c10, 0) as any as S.Schema<GetOwnerRequest>,
-    output: __S(1520, __c190, 0) as any as S.Schema<Owner>,
-    errors: [NotFound, UnknownRenderError],
+    input: __S(184, __c23, 0) as any as S.Schema<GetOwnerRequest>,
+    output: __S(1720, __c215, 0) as any as S.Schema<Owner>,
+    errors: [NotFound],
+    serviceErrors: RenderServiceErrors,
     protocol: RenderProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -8247,16 +9098,17 @@ export const getOwnerLogStream: API.OperationMethod<
   GetOwnerLogStreamError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetOwnerLogStreamRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<GetOwnerLogStreamResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(192, __c24, 0) as any as S.Schema<GetOwnerLogStreamRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<GetOwnerLogStreamResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOwnerLogStream",
 }));
 
-export type GetOwnerMembersError = NotFound | RenderOpError;
+export type GetOwnerMembersError = Forbidden | NotFound | RenderOpError;
 /** List workspace members Retrieves the list of users belonging to the workspace with the provided ID. */
 export const getOwnerMembers: API.OperationMethod<
   GetOwnerMembersRequest,
@@ -8264,9 +9116,10 @@ export const getOwnerMembers: API.OperationMethod<
   GetOwnerMembersError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetOwnerMembersRequest>,
-  output: __S(106, __c13, 2) as any as S.Schema<GetOwnerMembersResponse>,
-  errors: [NotFound, UnknownRenderError],
+  input: __S(208, __c26, 0) as any as S.Schema<GetOwnerMembersRequest>,
+  output: __S(210, __c26, 2) as any as S.Schema<GetOwnerMembersResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8281,16 +9134,17 @@ export const getOwnerMetricsStream: API.OperationMethod<
   GetOwnerMetricsStreamError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetOwnerMetricsStreamRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<Schema10>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(224, __c28, 0) as any as S.Schema<GetOwnerMetricsStreamRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<Schema10>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOwnerMetricsStream",
 }));
 
-export type GetOwnerNotificationSettingsError = RenderOpError;
+export type GetOwnerNotificationSettingsError = Forbidden | RenderOpError;
 /** Retrieve notification settings Retrieve notification settings for the owner with the provided ID. Note that you provide an owner ID to this endpoint, not the ID for a particular resource. */
 export const getOwnerNotificationSettings: API.OperationMethod<
   GetOwnerNotificationSettingsRequest,
@@ -8298,16 +9152,17 @@ export const getOwnerNotificationSettings: API.OperationMethod<
   GetOwnerNotificationSettingsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetOwnerNotificationSettingsRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<GetOwnerNotificationSettingsResponse>,
-  errors: [UnknownRenderError],
+  input: __S(240, __c30, 0) as any as S.Schema<GetOwnerNotificationSettingsRequest>,
+  output: __S(248, __c31, 0) as any as S.Schema<GetOwnerNotificationSettingsResponse>,
+  errors: [Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOwnerNotificationSettings",
 }));
 
-export type GetPostgresError = BadRequest | NotFound | RenderOpError;
+export type GetPostgresError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve Postgres instance Retrieve a Postgres instance by ID. */
 export const getPostgres: API.OperationMethod<
   GetPostgresRequest,
@@ -8315,16 +9170,17 @@ export const getPostgres: API.OperationMethod<
   GetPostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetPostgresRequest>,
-  output: __S(1616, __c202, 0) as any as S.Schema<PostgresDetail>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(256, __c32, 0) as any as S.Schema<GetPostgresRequest>,
+  output: __S(1816, __c227, 0) as any as S.Schema<PostgresDetail>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPostgres",
 }));
 
-export type GetPostgresConnectionInfoError = BadRequest | NotFound | RenderOpError;
+export type GetPostgresConnectionInfoError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve Postgres connection info Retrieve connection info for a Postgres instance by ID. Connection info includes sensitive information. */
 export const getPostgresConnectionInfo: API.OperationMethod<
   GetPostgresConnectionInfoRequest,
@@ -8332,16 +9188,53 @@ export const getPostgresConnectionInfo: API.OperationMethod<
   GetPostgresConnectionInfoError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetPostgresConnectionInfoRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<PostgresConnectionInfo>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(272, __c34, 0) as any as S.Schema<GetPostgresConnectionInfoRequest>,
+  output: __S(273, __c34, 1) as any as S.Schema<PostgresConnectionInfo>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPostgresConnectionInfo",
 }));
 
-export type GetPostgresRecoveryInfoError = BadRequest | NotFound | RenderOpError;
+export type GetPostgresDatabaseSizeError = BadRequest | RenderOpError;
+/** Get database size Get the on-disk size of each database in a Postgres instance, in `bytes`. Returns one time series per database, labeled `resource` (the Postgres ID) and `databaseName`. The `postgres`, `template0` and `template1` databases are not included. Compare the total with disk usage (`/metrics/disk-usage`) to see how much of the disk holds table and index data, as opposed to write-ahead log and other files. */
+export const getPostgresDatabaseSize: API.OperationMethod<
+  GetPostgresDatabaseSizeRequest,
+  GetPostgresDatabaseSizeResponse,
+  GetPostgresDatabaseSizeError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(280, __c35, 0) as any as S.Schema<GetPostgresDatabaseSizeRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetPostgresDatabaseSizeResponse>,
+  errors: [BadRequest],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPostgresDatabaseSize",
+}));
+
+export type GetPostgresLoadError = BadRequest | RenderOpError;
+/** Get Postgres load Get the average number of active sessions on a Postgres database over each step, by what each session was waiting on. A session that is running and not waiting counts as `CPU`. Load well above the database's CPU count means sessions are queuing, and load concentrated in one wait event, such as `Lock` or `IO`, shows where they wait. Returns one time series per wait event, labeled `waitEventType` and `waitEvent` with Postgres's wait event names (for example `Lock` and `relation`, or `IO` and `DataFileRead`), in `unitless`. Sessions in all of the instance's databases are added together. An idle database returns no series. For a high availability database, only the primary is counted; pass a read replica's ID to get that replica's load. Query one Postgres ID at a time. */
+export const getPostgresLoad: API.OperationMethod<
+  GetPostgresLoadRequest,
+  GetPostgresLoadResponse,
+  GetPostgresLoadError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c36, 0) as any as S.Schema<GetPostgresLoadRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetPostgresLoadResponse>,
+  errors: [BadRequest],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPostgresLoad",
+}));
+
+export type GetPostgresRecoveryInfoError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve point-in-time recovery status Retrieve information on the availability of Postgres point-in-time recovery for a Postgres instance by ID. */
 export const getPostgresRecoveryInfo: API.OperationMethod<
   GetPostgresRecoveryInfoRequest,
@@ -8349,16 +9242,107 @@ export const getPostgresRecoveryInfo: API.OperationMethod<
   GetPostgresRecoveryInfoError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetPostgresRecoveryInfoRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<GetPostgresRecoveryInfoResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(296, __c37, 0) as any as S.Schema<GetPostgresRecoveryInfoRequest>,
+  output: __S(297, __c37, 1) as any as S.Schema<GetPostgresRecoveryInfoResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPostgresRecoveryInfo",
 }));
 
-export type GetProjectError = BadRequest | NotFound | RenderOpError;
+export type GetPostgresReplicationSlotActiveError = BadRequest | RenderOpError;
+/** Get logical replication slot activity Get whether a client is connected to each logical replication slot of one Postgres database: `1` while connected, `0` otherwise. A slot that stays at `0` still keeps write-ahead log on disk; compare it with `/metrics/postgres-replication-slot-retained-wal`, which has no values for a slot Postgres has invalidated. Returns one time series per slot, labeled `slotName`, in `unitless`. Temporary slots that Postgres creates to copy tables for a new subscription are not included. Query one Postgres ID at a time. */
+export const getPostgresReplicationSlotActive: API.OperationMethod<
+  GetPostgresReplicationSlotActiveRequest,
+  GetPostgresReplicationSlotActiveResponse,
+  GetPostgresReplicationSlotActiveError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(304, __c38, 0) as any as S.Schema<GetPostgresReplicationSlotActiveRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetPostgresReplicationSlotActiveResponse>,
+  errors: [BadRequest],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPostgresReplicationSlotActive",
+}));
+
+export type GetPostgresReplicationSlotLagError = BadRequest | RenderOpError;
+/** Get logical replication slot lag Get the bytes of write-ahead log (WAL) that each logical replication slot's client has not yet confirmed, for one Postgres database. A growing value means the client (for example, a change data capture tool) is falling behind or disconnected. Postgres keeps the WAL a slot still needs on disk, so a lagging slot grows disk usage. A slot that Postgres has invalidated, for example after it kept more WAL than Postgres allows, keeps reporting lag but holds no disk, and its client cannot resume from it. Such a slot has no values in `/metrics/postgres-replication-slot-retained-wal`. Returns one time series per slot, labeled `slotName`, in `bytes`. Temporary slots that Postgres creates to copy tables for a new subscription are not included. Query one Postgres ID at a time. */
+export const getPostgresReplicationSlotLag: API.OperationMethod<
+  GetPostgresReplicationSlotLagRequest,
+  GetPostgresReplicationSlotLagResponse,
+  GetPostgresReplicationSlotLagError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(312, __c39, 0) as any as S.Schema<GetPostgresReplicationSlotLagRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetPostgresReplicationSlotLagResponse>,
+  errors: [BadRequest],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPostgresReplicationSlotLag",
+}));
+
+export type GetPostgresReplicationSlotRetainedWalError = BadRequest | RenderOpError;
+/** Get logical replication slot retained WAL Get the bytes of write-ahead log (WAL) each logical replication slot keeps on disk, for one Postgres database. Postgres cannot remove WAL that a slot still needs, so a slot whose client is disconnected or falling behind grows this value and the database's disk usage with it. A slot that Postgres has invalidated, for example after it kept more WAL than Postgres allows, has no values here: it holds no disk, and its client cannot resume from it. Returns one time series per slot, labeled `slotName`, in `bytes`. Temporary slots that Postgres creates to copy tables for a new subscription are not included. Query one Postgres ID at a time. */
+export const getPostgresReplicationSlotRetainedWal: API.OperationMethod<
+  GetPostgresReplicationSlotRetainedWalRequest,
+  GetPostgresReplicationSlotRetainedWalResponse,
+  GetPostgresReplicationSlotRetainedWalError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c40, 0) as any as S.Schema<GetPostgresReplicationSlotRetainedWalRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetPostgresReplicationSlotRetainedWalResponse>,
+  errors: [BadRequest],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPostgresReplicationSlotRetainedWal",
+}));
+
+export type GetPostgresTransactionIdExhaustionError = BadRequest | RenderOpError;
+/** Get transaction ID exhaustion Get the age of the oldest unfrozen transaction ID in a Postgres instance, as a whole-number percentage of 2 billion transaction IDs. Postgres stops accepting writes at about 107, shortly before transaction ID wraparound. Vacuum freezes old rows to bring the value back down. Returns one time series with no labels, in `unitless` percent, for the database with the oldest unfrozen transaction ID. Query one Postgres ID at a time. */
+export const getPostgresTransactionIdExhaustion: API.OperationMethod<
+  GetPostgresTransactionIdExhaustionRequest,
+  GetPostgresTransactionIdExhaustionResponse,
+  GetPostgresTransactionIdExhaustionError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(328, __c41, 0) as any as S.Schema<GetPostgresTransactionIdExhaustionRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetPostgresTransactionIdExhaustionResponse>,
+  errors: [BadRequest],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPostgresTransactionIdExhaustion",
+}));
+
+export type GetPostgresTransactionIdExhaustionLimitError = BadRequest | RenderOpError;
+/** Get transaction ID exhaustion limit Get the transaction ID exhaustion percentage at which Postgres forces an autovacuum to prevent wraparound (`autovacuum_freeze_max_age`), on the same scale as `/metrics/postgres-transaction-id-exhaustion`. Exhaustion that stays above this limit means vacuum is not keeping up. Returns one time series with no labels, in `unitless` percent. Query one Postgres ID at a time. */
+export const getPostgresTransactionIdExhaustionLimit: API.OperationMethod<
+  GetPostgresTransactionIdExhaustionLimitRequest,
+  GetPostgresTransactionIdExhaustionLimitResponse,
+  GetPostgresTransactionIdExhaustionLimitError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(336, __c42, 0) as any as S.Schema<GetPostgresTransactionIdExhaustionLimitRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetPostgresTransactionIdExhaustionLimitResponse>,
+  errors: [BadRequest],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPostgresTransactionIdExhaustionLimit",
+}));
+
+export type GetProjectError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve Project Retrieve the project with the provided ID. */
 export const getProject: API.OperationMethod<
   GetProjectRequest,
@@ -8366,9 +9350,10 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(1672, __c209, 0) as any as S.Schema<Project>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(344, __c43, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(1920, __c240, 0) as any as S.Schema<Project>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8383,26 +9368,28 @@ export const getRegistryCredential: API.OperationMethod<
   GetRegistryCredentialError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetRegistryCredentialRequest>,
-  output: __S(1688, __c211, 0) as any as S.Schema<RegistryCredential>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(368, __c46, 0) as any as S.Schema<GetRegistryCredentialRequest>,
+  output: __S(1936, __c242, 0) as any as S.Schema<RegistryCredential>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRegistryCredential",
 }));
 
-export type GetReplicationLagError = BadRequest | RenderOpError;
-/** Get replica lag Get seconds of replica lag of a Postgres replica. */
+export type GetReplicationLagError = BadRequest | NotFound | RenderOpError;
+/** Get replica lag Get the seconds each read replica of a Postgres database is behind its primary. Pass the primary's ID. Returns one time series per read replica, labeled `host` with the replica's ID. High availability standbys are not included. */
 export const getReplicationLag: API.OperationMethod<
   GetReplicationLagRequest,
   GetReplicationLagResponse,
   GetReplicationLagError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetReplicationLagRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetReplicationLagResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(376, __c47, 0) as any as S.Schema<GetReplicationLagRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetReplicationLagResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8417,9 +9404,10 @@ export const getResourceLogStream: API.OperationMethod<
   GetResourceLogStreamError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetResourceLogStreamRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<GetResourceLogStreamResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(384, __c48, 0) as any as S.Schema<GetResourceLogStreamRequest>,
+  output: __S(392, __c49, 0) as any as S.Schema<GetResourceLogStreamResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8430,13 +9418,14 @@ export type GetSandboxError = Forbidden | NotFound | RenderOpError;
 /** Retrieve sandbox Retrieve the sandbox with the provided ID. */
 export const getSandbox: API.OperationMethod<
   GetSandboxRequest,
-  Schema21,
+  GetSandboxResponse,
   GetSandboxError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetSandboxRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<Schema21>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(400, __c50, 0) as any as S.Schema<GetSandboxRequest>,
+  output: __S(1952, __c244, 0) as any as S.Schema<GetSandboxResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8444,16 +9433,17 @@ export const getSandbox: API.OperationMethod<
 }));
 
 export type GetSandboxBuildError = BadRequest | Forbidden | NotFound | RenderOpError;
-/** Retrieve sandbox build One build by ID. 404 with `code: build_not_found` if the build doesn't exist or belongs to another sandbox group. 400 with `code: invalid_sandbox_group_id` if `sandboxGroupId` is not a well-formed `sbg-` ID, or `invalid build ID` if `buildId` is not a well-formed `sbb-` ID. */
+/** Retrieve sandbox build Retrieve a build by ID. */
 export const getSandboxBuild: API.OperationMethod<
   GetSandboxBuildRequest,
-  Schema24,
+  Schema27,
   GetSandboxBuildError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetSandboxBuildRequest>,
-  output: __S(1729, __c216, 1) as any as S.Schema<Schema24>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(408, __c51, 0) as any as S.Schema<GetSandboxBuildRequest>,
+  output: __S(2001, __c250, 1) as any as S.Schema<Schema27>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8468,9 +9458,10 @@ export const getSandboxExecution: API.OperationMethod<
   GetSandboxExecutionError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetSandboxExecutionRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<GetSandboxExecutionResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(416, __c52, 0) as any as S.Schema<GetSandboxExecutionRequest>,
+  output: __S(424, __c53, 0) as any as S.Schema<GetSandboxExecutionResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8478,33 +9469,71 @@ export const getSandboxExecution: API.OperationMethod<
 }));
 
 export type GetSandboxGroupError = BadRequest | Forbidden | NotFound | RenderOpError;
-/** Retrieve sandbox group Retrieve a sandbox group. 400 `invalid_sandbox_group_id` for a malformed ID. */
+/** Retrieve sandbox group Retrieve a sandbox group by ID. */
 export const getSandboxGroup: API.OperationMethod<
   GetSandboxGroupRequest,
-  Schema22,
+  Schema24,
   GetSandboxGroupError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<GetSandboxGroupRequest>,
-  output: __S(1744, __c218, 0) as any as S.Schema<Schema22>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(432, __c54, 0) as any as S.Schema<GetSandboxGroupRequest>,
+  output: __S(2016, __c252, 0) as any as S.Schema<Schema24>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSandboxGroup",
 }));
 
+export type GetSandboxGroupCredentialError = BadRequest | Forbidden | NotFound | RenderOpError;
+/** Retrieve sandbox group credential Retrieve the settings and metadata for a credential in this sandbox group. These endpoints do not return secret values, including to admins. */
+export const getSandboxGroupCredential: API.OperationMethod<
+  GetSandboxGroupCredentialRequest,
+  Schema26,
+  GetSandboxGroupCredentialError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(440, __c55, 0) as any as S.Schema<GetSandboxGroupCredentialRequest>,
+  output: __S(2041, __c255, 1) as any as S.Schema<Schema26>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSandboxGroupCredential",
+}));
+
+export type GetSandboxPortError = BadRequest | Forbidden | NotFound | RenderOpError;
+/** Retrieve an exposed sandbox port Return the configured HTTPS URL without changing exposure or checking application readiness. */
+export const getSandboxPort: API.OperationMethod<
+  GetSandboxPortRequest,
+  GetSandboxPortResponse,
+  GetSandboxPortError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c56, 0) as any as S.Schema<GetSandboxPortRequest>,
+  output: __S(1984, __c248, 0) as any as S.Schema<GetSandboxPortResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSandboxPort",
+}));
+
 export type GetSandboxSnapshotError = BadRequest | Forbidden | NotFound | RenderOpError;
-/** Retrieve sandbox snapshot One snapshot by ID. Deleted and expired snapshots return 404. A snapshot that belongs to another sandbox group returns 404. 400 with `code: invalid_sandbox_group_id` if `sandboxGroupId` is not a well-formed `sbg-` ID, or `code: invalid_snapshot_id` if `snapshotId` is not a well-formed `snp-` ID. */
+/** Retrieve sandbox snapshot Retrieve a snapshot by ID. */
 export const getSandboxSnapshot: API.OperationMethod<
   GetSandboxSnapshotRequest,
-  Schema25,
+  Schema28,
   GetSandboxSnapshotError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetSandboxSnapshotRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<Schema25>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(456, __c57, 0) as any as S.Schema<GetSandboxSnapshotRequest>,
+  output: __S(2056, __c257, 0) as any as S.Schema<Schema28>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8519,9 +9548,10 @@ export const getSecretFile: API.OperationMethod<
   GetSecretFileError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<GetSecretFileRequest>,
-  output: __S(2056, __c257, 0) as any as S.Schema<SecretFile>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(480, __c60, 0) as any as S.Schema<GetSecretFileRequest>,
+  output: __S(2520, __c315, 0) as any as S.Schema<SecretFile>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8536,16 +9566,17 @@ export const getService: API.OperationMethod<
   GetServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<GetServiceRequest>,
-  output: __S(1768, __c221, 0) as any as S.Schema<Service>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(488, __c61, 0) as any as S.Schema<GetServiceRequest>,
+  output: __S(2072, __c259, 0) as any as S.Schema<Service>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetService",
 }));
 
-export type GetServiceNotificationOverridesError = RenderOpError;
+export type GetServiceNotificationOverridesError = Forbidden | RenderOpError;
 /** Retrieve notification override Retrieve the notification override for the service with the provided ID. Note that you provide a service ID to this endpoint, not the ID for a particular override. */
 export const getServiceNotificationOverrides: API.OperationMethod<
   GetServiceNotificationOverridesRequest,
@@ -8553,9 +9584,10 @@ export const getServiceNotificationOverrides: API.OperationMethod<
   GetServiceNotificationOverridesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<GetServiceNotificationOverridesRequest>,
-  output: __S(336, __c42, 0) as any as S.Schema<GetServiceNotificationOverridesResponse>,
-  errors: [UnknownRenderError],
+  input: __S(496, __c62, 0) as any as S.Schema<GetServiceNotificationOverridesRequest>,
+  output: __S(504, __c63, 0) as any as S.Schema<GetServiceNotificationOverridesResponse>,
+  errors: [Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8570,9 +9602,10 @@ export const getServiceOutboundIps: API.OperationMethod<
   GetServiceOutboundIpsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<GetServiceOutboundIpsRequest>,
-  output: __S(345, __c43, 1) as any as S.Schema<OutboundIps>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(512, __c64, 0) as any as S.Schema<GetServiceOutboundIpsRequest>,
+  output: __S(513, __c64, 1) as any as S.Schema<OutboundIps>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8587,9 +9620,10 @@ export const getTask: API.OperationMethod<
   GetTaskError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<GetTaskRequest>,
-  output: __S(2424, __c303, 0) as any as S.Schema<GetTaskResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(520, __c65, 0) as any as S.Schema<GetTaskRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<GetTaskResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8600,13 +9634,14 @@ export type GetTaskRunError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Retrieve task run Retrieve the workflow task run with the provided ID. */
 export const getTaskRun: API.OperationMethod<
   GetTaskRunRequest,
-  GetTaskRunResponse,
+  Schema19,
   GetTaskRunError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<GetTaskRunRequest>,
-  output: __S(363, __c45, 3) as any as S.Schema<GetTaskRunResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(528, __c66, 0) as any as S.Schema<GetTaskRunRequest>,
+  output: __S(2114, __c264, 2) as any as S.Schema<Schema19>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8621,9 +9656,10 @@ export const getTaskRunsCompleted: API.OperationMethod<
   GetTaskRunsCompletedError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<GetTaskRunsCompletedRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetTaskRunsCompletedResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(536, __c67, 0) as any as S.Schema<GetTaskRunsCompletedRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetTaskRunsCompletedResponse>,
+  errors: [BadRequest],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8638,9 +9674,10 @@ export const getTaskRunsQueued: API.OperationMethod<
   GetTaskRunsQueuedError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<GetTaskRunsQueuedRequest>,
-  output: __S(2150, __c268, 6) as any as S.Schema<GetTaskRunsQueuedResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(544, __c68, 0) as any as S.Schema<GetTaskRunsQueuedRequest>,
+  output: __S(2478, __c309, 6) as any as S.Schema<GetTaskRunsQueuedResponse>,
+  errors: [BadRequest],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8651,26 +9688,28 @@ export type GetUserError = RenderOpError;
 /** Get the authenticated user Retrieve the user associated with the provided API key. */
 export const getUser: API.OperationMethod<GetUserRequest, User, GetUserError, RenderOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(392, __c49, 0) as any as S.Schema<GetUserRequest>,
-    output: __S(393, __c49, 1) as any as S.Schema<User>,
-    errors: [UnknownRenderError],
+    input: __S(552, __c69, 0) as any as S.Schema<GetUserRequest>,
+    output: __S(553, __c69, 1) as any as S.Schema<User>,
+    errors: [],
+    serviceErrors: RenderServiceErrors,
     protocol: RenderProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetUser",
   }));
 
-export type GetWebhookError = NotFound | RenderOpError;
+export type GetWebhookError = Forbidden | NotFound | RenderOpError;
 /** Retrieve a webhook Retrieve the webhook with the provided ID */
 export const getWebhook: API.OperationMethod<
   GetWebhookRequest,
-  Schema14,
+  Schema15,
   GetWebhookError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(1816, __c227, 0) as any as S.Schema<Schema14>,
-  errors: [NotFound, UnknownRenderError],
+  input: __S(560, __c70, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(2128, __c266, 0) as any as S.Schema<Schema15>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8681,13 +9720,14 @@ export type GetWorkflowError = Forbidden | NotFound | RenderOpError;
 /** Retrieve workflow Retrieve the workflow service with the provided ID. */
 export const getWorkflow: API.OperationMethod<
   GetWorkflowRequest,
-  Schema15,
+  Schema16,
   GetWorkflowError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<GetWorkflowRequest>,
-  output: __S(1833, __c229, 1) as any as S.Schema<Schema15>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(576, __c72, 0) as any as S.Schema<GetWorkflowRequest>,
+  output: __S(2145, __c268, 1) as any as S.Schema<Schema16>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8698,17 +9738,36 @@ export type GetWorkflowVersionError = Forbidden | NotFound | RenderOpError;
 /** Retrieve workflow version Retrieve the specific workflow service version with the provided ID. */
 export const getWorkflowVersion: API.OperationMethod<
   GetWorkflowVersionRequest,
-  GetWorkflowVersionResponse,
+  Schema17,
   GetWorkflowVersionError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetWorkflowVersionRequest>,
-  output: __S(424, __c53, 0) as any as S.Schema<GetWorkflowVersionResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(584, __c73, 0) as any as S.Schema<GetWorkflowVersionRequest>,
+  output: __S(2160, __c270, 0) as any as S.Schema<Schema17>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWorkflowVersion",
+}));
+
+export type HideSandboxPortError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
+/** Hide a sandbox port Hide a configured port without waking a suspended sandbox. Ports are hidden by default. Works in any status but errored. Succeeds if the port is already closed. While the sandbox has a running VM, returns only after routing to the port is revoked and its open connections, including WebSockets and streaming responses, are disconnected. If that can't be confirmed, the port stays closed and the request fails with a 503; retrying confirms again. */
+export const hideSandboxPort: API.OperationMethod<
+  HideSandboxPortRequest,
+  HideSandboxPortResponse,
+  HideSandboxPortError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(592, __c74, 0) as any as S.Schema<HideSandboxPortRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<HideSandboxPortResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "HideSandboxPort",
 }));
 
 export type LinkEnvGroupToBuildSourceError = BadRequest | NotFound | RenderOpError;
@@ -8719,16 +9778,35 @@ export const linkEnvGroupToBuildSource: API.OperationMethod<
   LinkEnvGroupToBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<LinkEnvGroupToBuildSourceRequest>,
-  output: __S(1313, __c164, 1) as any as S.Schema<LinkEnvGroupToBuildSourceResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(600, __c75, 0) as any as S.Schema<LinkEnvGroupToBuildSourceRequest>,
+  output: __S(1513, __c189, 1) as any as S.Schema<LinkEnvGroupToBuildSourceResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LinkEnvGroupToBuildSource",
 }));
 
-export type LinkServiceToEnvGroupError = BadRequest | NotFound | RenderOpError;
+export type LinkServicesToBuildSourceError = BadRequest | Forbidden | NotFound | RenderOpError;
+/** Link services Link services to a build source. Each service links on its own: a service that fails to link doesn't stop the others, and its entry in `services` says why. Nothing links when the build source would pass 150 linked services, or when `deploy` is invalid. By default, each newly linked service with autodeploy enabled deploys. Use `deploy.serviceScope` to deploy none of them (`none`), or to choose which of them deploy (`custom`), regardless of their autodeploy setting. With `custom`, `deploy.serviceIds` must also be in `serviceIds`. The services that deploy share one build. If the build source has an up-to-date build, they deploy it instead of starting a new one. */
+export const linkServicesToBuildSource: API.OperationMethod<
+  LinkServicesToBuildSourceRequest,
+  LinkServicesToBuildSourceResponse,
+  LinkServicesToBuildSourceError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c76, 0) as any as S.Schema<LinkServicesToBuildSourceRequest>,
+  output: __S(611, __c76, 3) as any as S.Schema<LinkServicesToBuildSourceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "LinkServicesToBuildSource",
+}));
+
+export type LinkServiceToEnvGroupError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Link service Link a particular service to a particular environment group. The linked service will have access to the environment variables and secret files in the group. */
 export const linkServiceToEnvGroup: API.OperationMethod<
   LinkServiceToEnvGroupRequest,
@@ -8736,16 +9814,17 @@ export const linkServiceToEnvGroup: API.OperationMethod<
   LinkServiceToEnvGroupError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<LinkServiceToEnvGroupRequest>,
-  output: __S(1313, __c164, 1) as any as S.Schema<LinkServiceToEnvGroupResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(624, __c78, 0) as any as S.Schema<LinkServiceToEnvGroupRequest>,
+  output: __S(1513, __c189, 1) as any as S.Schema<LinkServiceToEnvGroupResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LinkServiceToEnvGroup",
 }));
 
-export type ListApplicationFilterValuesError = BadRequest | RenderOpError;
+export type ListApplicationFilterValuesError = BadRequest | NotFound | RenderOpError;
 /** List queryable instance values List instance values to filter by for one or more resources. */
 export const listApplicationFilterValues: API.OperationMethod<
   ListApplicationFilterValuesRequest,
@@ -8753,9 +9832,10 @@ export const listApplicationFilterValues: API.OperationMethod<
   ListApplicationFilterValuesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<ListApplicationFilterValuesRequest>,
-  output: __S(458, __c57, 2) as any as S.Schema<ListApplicationFilterValuesResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(632, __c79, 0) as any as S.Schema<ListApplicationFilterValuesRequest>,
+  output: __S(642, __c80, 2) as any as S.Schema<ListApplicationFilterValuesResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8770,9 +9850,10 @@ export const listBlueprints: API.OperationMethod<
   ListBlueprintsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<ListBlueprintsRequest>,
-  output: __S(468, __c58, 4) as any as S.Schema<ListBlueprintsResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(648, __c81, 0) as any as S.Schema<ListBlueprintsRequest>,
+  output: __S(652, __c81, 4) as any as S.Schema<ListBlueprintsResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8787,9 +9868,10 @@ export const listBlueprintSyncs: API.OperationMethod<
   ListBlueprintSyncsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(489, __c61, 1) as any as S.Schema<ListBlueprintSyncsRequest>,
-  output: __S(493, __c61, 5) as any as S.Schema<ListBlueprintSyncsResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(657, __c82, 1) as any as S.Schema<ListBlueprintSyncsRequest>,
+  output: __S(661, __c82, 5) as any as S.Schema<ListBlueprintSyncsResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8804,16 +9886,17 @@ export const listBuildsInBuildSource: API.OperationMethod<
   ListBuildsInBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<ListBuildsInBuildSourceRequest>,
-  output: __S(499, __c62, 3) as any as S.Schema<ListBuildsInBuildSourceResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(664, __c83, 0) as any as S.Schema<ListBuildsInBuildSourceRequest>,
+  output: __S(667, __c83, 3) as any as S.Schema<ListBuildsInBuildSourceResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuildsInBuildSource",
 }));
 
-export type ListBuildSourcesError = BadRequest | RenderOpError;
+export type ListBuildSourcesError = BadRequest | Forbidden | RenderOpError;
 /** List build sources List build sources matching the provided filters. If `ownerId` is omitted, returns build sources across every workspace you can view. */
 export const listBuildSources: API.OperationMethod<
   ListBuildSourcesRequest,
@@ -8821,9 +9904,10 @@ export const listBuildSources: API.OperationMethod<
   ListBuildSourcesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<ListBuildSourcesRequest>,
-  output: __S(507, __c63, 3) as any as S.Schema<ListBuildSourcesResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(688, __c86, 0) as any as S.Schema<ListBuildSourcesRequest>,
+  output: __S(691, __c86, 3) as any as S.Schema<ListBuildSourcesResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8838,9 +9922,10 @@ export const listCustomDomains: API.OperationMethod<
   ListCustomDomainsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<ListCustomDomainsRequest>,
-  output: __S(515, __c64, 3) as any as S.Schema<ListCustomDomainsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(696, __c87, 0) as any as S.Schema<ListCustomDomainsRequest>,
+  output: __S(699, __c87, 3) as any as S.Schema<ListCustomDomainsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8855,9 +9940,10 @@ export const listDedicatedIps: API.OperationMethod<
   ListDedicatedIpsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<ListDedicatedIpsRequest>,
-  output: __S(522, __c65, 2) as any as S.Schema<ListDedicatedIpsResponse>,
-  errors: [BadRequest, Forbidden, UnknownRenderError],
+  input: __S(704, __c88, 0) as any as S.Schema<ListDedicatedIpsRequest>,
+  output: __S(706, __c88, 2) as any as S.Schema<ListDedicatedIpsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8872,9 +9958,10 @@ export const listDeploys: API.OperationMethod<
   ListDeploysError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<ListDeploysRequest>,
-  output: __S(531, __c66, 3) as any as S.Schema<ListDeploysResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(712, __c89, 0) as any as S.Schema<ListDeploysRequest>,
+  output: __S(715, __c89, 3) as any as S.Schema<ListDeploysResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8889,16 +9976,17 @@ export const listDisks: API.OperationMethod<
   ListDisksError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<ListDisksRequest>,
-  output: __S(539, __c67, 3) as any as S.Schema<ListDisksResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(720, __c90, 0) as any as S.Schema<ListDisksRequest>,
+  output: __S(723, __c90, 3) as any as S.Schema<ListDisksResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDisks",
 }));
 
-export type ListEnvGroupsError = BadRequest | NotFound | RenderOpError;
+export type ListEnvGroupsError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List environment groups List environment groups matching the provided filters. If no filters are provided, all environment groups are returned. */
 export const listEnvGroups: API.OperationMethod<
   ListEnvGroupsRequest,
@@ -8906,16 +9994,17 @@ export const listEnvGroups: API.OperationMethod<
   ListEnvGroupsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<ListEnvGroupsRequest>,
-  output: __S(547, __c68, 3) as any as S.Schema<ListEnvGroupsResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(728, __c91, 0) as any as S.Schema<ListEnvGroupsRequest>,
+  output: __S(732, __c91, 4) as any as S.Schema<ListEnvGroupsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEnvGroups",
 }));
 
-export type ListEnvironmentsError = BadRequest | NotFound | RenderOpError;
+export type ListEnvironmentsError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List environments List a particular project's environments matching the provided filters. If no filters are provided, all environments are returned. */
 export const listEnvironments: API.OperationMethod<
   ListEnvironmentsRequest,
@@ -8923,9 +10012,10 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(555, __c69, 3) as any as S.Schema<ListEnvironmentsResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(736, __c92, 0) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(739, __c92, 3) as any as S.Schema<ListEnvironmentsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8940,9 +10030,10 @@ export const listEvents: API.OperationMethod<
   ListEventsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<ListEventsRequest>,
-  output: __S(564, __c70, 4) as any as S.Schema<ListEventsResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(744, __c93, 0) as any as S.Schema<ListEventsRequest>,
+  output: __S(748, __c93, 4) as any as S.Schema<ListEventsResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8957,9 +10048,10 @@ export const listFlowRuns: API.OperationMethod<
   ListFlowRunsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c72, 0) as any as S.Schema<ListFlowRunsRequest>,
-  output: __S(579, __c72, 3) as any as S.Schema<ListFlowRunsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(752, __c94, 0) as any as S.Schema<ListFlowRunsRequest>,
+  output: __S(755, __c94, 3) as any as S.Schema<ListFlowRunsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8974,9 +10066,10 @@ export const listFlowRunSteps: API.OperationMethod<
   ListFlowRunStepsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<ListFlowRunStepsRequest>,
-  output: __S(595, __c74, 3) as any as S.Schema<ListFlowRunStepsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(768, __c96, 0) as any as S.Schema<ListFlowRunStepsRequest>,
+  output: __S(771, __c96, 3) as any as S.Schema<ListFlowRunStepsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -8991,16 +10084,17 @@ export const listFlows: API.OperationMethod<
   ListFlowsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<ListFlowsRequest>,
-  output: __S(603, __c75, 3) as any as S.Schema<ListFlowsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(784, __c98, 0) as any as S.Schema<ListFlowsRequest>,
+  output: __S(787, __c98, 3) as any as S.Schema<ListFlowsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFlows",
 }));
 
-export type ListHeadersError = Forbidden | NotFound | RenderOpError;
+export type ListHeadersError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List header rules List a particular service's response header rules that match the provided filters. If no filters are provided, all rules for the service are returned. */
 export const listHeaders: API.OperationMethod<
   ListHeadersRequest,
@@ -9008,16 +10102,17 @@ export const listHeaders: API.OperationMethod<
   ListHeadersError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<ListHeadersRequest>,
-  output: __S(611, __c76, 3) as any as S.Schema<ListHeadersResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(792, __c99, 0) as any as S.Schema<ListHeadersRequest>,
+  output: __S(795, __c99, 3) as any as S.Schema<ListHeadersResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListHeaders",
 }));
 
-export type ListHttpFilterValuesError = BadRequest | RenderOpError;
+export type ListHttpFilterValuesError = BadRequest | NotFound | RenderOpError;
 /** List queryable status codes and host values List status codes and host values to filter by for one or more resources. */
 export const listHttpFilterValues: API.OperationMethod<
   ListHttpFilterValuesRequest,
@@ -9025,16 +10120,17 @@ export const listHttpFilterValues: API.OperationMethod<
   ListHttpFilterValuesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<ListHttpFilterValuesRequest>,
-  output: __S(458, __c57, 2) as any as S.Schema<ListHttpFilterValuesResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(800, __c100, 0) as any as S.Schema<ListHttpFilterValuesRequest>,
+  output: __S(642, __c80, 2) as any as S.Schema<ListHttpFilterValuesResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListHttpFilterValues",
 }));
 
-export type ListInstancesError = NotFound | RenderOpError;
+export type ListInstancesError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List instances List instances for the provided service. */
 export const listInstances: API.OperationMethod<
   ListInstancesRequest,
@@ -9042,16 +10138,17 @@ export const listInstances: API.OperationMethod<
   ListInstancesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<ListInstancesRequest>,
-  output: __S(627, __c78, 3) as any as S.Schema<ListInstancesResponse>,
-  errors: [NotFound, UnknownRenderError],
+  input: __S(808, __c101, 0) as any as S.Schema<ListInstancesRequest>,
+  output: __S(811, __c101, 3) as any as S.Schema<ListInstancesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListInstances",
 }));
 
-export type ListJobError = BadRequest | NotFound | RenderOpError;
+export type ListJobError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List jobs List jobs for the provided service that match the provided filters. If no filters are provided, all jobs for the service are returned. */
 export const listJob: API.OperationMethod<
   ListJobRequest,
@@ -9059,16 +10156,17 @@ export const listJob: API.OperationMethod<
   ListJobError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<ListJobRequest>,
-  output: __S(635, __c79, 3) as any as S.Schema<ListJobResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(816, __c102, 0) as any as S.Schema<ListJobRequest>,
+  output: __S(819, __c102, 3) as any as S.Schema<ListJobResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListJob",
 }));
 
-export type ListKeyValueError = BadRequest | NotFound | Conflict | RenderOpError;
+export type ListKeyValueError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
 /** List Key Value instances List Key Value instances matching the provided filters. If no filters are provided, all Key Value instances are returned. */
 export const listKeyValue: API.OperationMethod<
   ListKeyValueRequest,
@@ -9076,9 +10174,10 @@ export const listKeyValue: API.OperationMethod<
   ListKeyValueError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<ListKeyValueRequest>,
-  output: __S(644, __c80, 4) as any as S.Schema<ListKeyValueResponse>,
-  errors: [BadRequest, NotFound, Conflict, UnknownRenderError],
+  input: __S(824, __c103, 0) as any as S.Schema<ListKeyValueRequest>,
+  output: __S(828, __c103, 4) as any as S.Schema<ListKeyValueResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9093,9 +10192,10 @@ export const listLogs: API.OperationMethod<
   ListLogsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<ListLogsRequest>,
-  output: __S(653, __c81, 5) as any as S.Schema<ListLogsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(832, __c104, 0) as any as S.Schema<ListLogsRequest>,
+  output: __S(837, __c104, 5) as any as S.Schema<ListLogsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9110,9 +10210,10 @@ export const listLogsValues: API.OperationMethod<
   ListLogsValuesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<ListLogsValuesRequest>,
-  output: __S(664, __c83, 0) as any as S.Schema<ListLogsValuesResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(840, __c105, 0) as any as S.Schema<ListLogsValuesRequest>,
+  output: __S(848, __c106, 0) as any as S.Schema<ListLogsValuesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9127,16 +10228,17 @@ export const listMaintenance: API.OperationMethod<
   ListMaintenanceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<ListMaintenanceRequest>,
-  output: __S(690, __c86, 2) as any as S.Schema<ListMaintenanceResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(856, __c107, 0) as any as S.Schema<ListMaintenanceRequest>,
+  output: __S(858, __c107, 2) as any as S.Schema<ListMaintenanceResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMaintenance",
 }));
 
-export type ListNotificationOverridesError = RenderOpError;
+export type ListNotificationOverridesError = Forbidden | RenderOpError;
 /** List notification overrides List notification overrides matching the provided filters. If no filters are provided, returns all notification overrides for all workspaces the user belongs to. */
 export const listNotificationOverrides: API.OperationMethod<
   ListNotificationOverridesRequest,
@@ -9144,9 +10246,10 @@ export const listNotificationOverrides: API.OperationMethod<
   ListNotificationOverridesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<ListNotificationOverridesRequest>,
-  output: __S(699, __c87, 3) as any as S.Schema<ListNotificationOverridesResponse>,
-  errors: [UnknownRenderError],
+  input: __S(864, __c108, 0) as any as S.Schema<ListNotificationOverridesRequest>,
+  output: __S(867, __c108, 3) as any as S.Schema<ListNotificationOverridesResponse>,
+  errors: [Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9161,9 +10264,10 @@ export const listOrganizationAuditLogs: API.OperationMethod<
   ListOrganizationAuditLogsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<ListOrganizationAuditLogsRequest>,
-  output: __S(716, __c89, 4) as any as S.Schema<ListOrganizationAuditLogsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(888, __c111, 0) as any as S.Schema<ListOrganizationAuditLogsRequest>,
+  output: __S(900, __c112, 4) as any as S.Schema<ListOrganizationAuditLogsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9178,9 +10282,10 @@ export const listOwnerAuditLogs: API.OperationMethod<
   ListOwnerAuditLogsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<ListOwnerAuditLogsRequest>,
-  output: __S(716, __c89, 4) as any as S.Schema<ListOwnerAuditLogsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(904, __c113, 0) as any as S.Schema<ListOwnerAuditLogsRequest>,
+  output: __S(900, __c112, 4) as any as S.Schema<ListOwnerAuditLogsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9195,16 +10300,17 @@ export const listOwners: API.OperationMethod<
   ListOwnersError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<ListOwnersRequest>,
-  output: __S(731, __c91, 3) as any as S.Schema<ListOwnersResponse>,
-  errors: [UnknownRenderError],
+  input: __S(912, __c114, 0) as any as S.Schema<ListOwnersRequest>,
+  output: __S(915, __c114, 3) as any as S.Schema<ListOwnersResponse>,
+  errors: [],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOwners",
 }));
 
-export type ListPathFilterValuesError = BadRequest | RenderOpError;
+export type ListPathFilterValuesError = BadRequest | NotFound | RenderOpError;
 /** List queryable paths The path suggestions are based on the most recent 5000 log lines as filtered by the provided filters */
 export const listPathFilterValues: API.OperationMethod<
   ListPathFilterValuesRequest,
@@ -9212,16 +10318,17 @@ export const listPathFilterValues: API.OperationMethod<
   ListPathFilterValuesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<ListPathFilterValuesRequest>,
-  output: __S(664, __c83, 0) as any as S.Schema<ListPathFilterValuesResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(920, __c115, 0) as any as S.Schema<ListPathFilterValuesRequest>,
+  output: __S(848, __c106, 0) as any as S.Schema<ListPathFilterValuesResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPathFilterValues",
 }));
 
-export type ListPostgresError = BadRequest | NotFound | Conflict | RenderOpError;
+export type ListPostgresError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
 /** List Postgres instances List Postgres instances matching the provided filters. If no filters are provided, all Postgres instances are returned. */
 export const listPostgres: API.OperationMethod<
   ListPostgresRequest,
@@ -9229,16 +10336,17 @@ export const listPostgres: API.OperationMethod<
   ListPostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<ListPostgresRequest>,
-  output: __S(748, __c93, 4) as any as S.Schema<ListPostgresResponse>,
-  errors: [BadRequest, NotFound, Conflict, UnknownRenderError],
+  input: __S(928, __c116, 0) as any as S.Schema<ListPostgresRequest>,
+  output: __S(932, __c116, 4) as any as S.Schema<ListPostgresResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPostgres",
 }));
 
-export type ListPostgresExportError = BadRequest | NotFound | RenderOpError;
+export type ListPostgresExportError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List Postgres exports List [exports](https://render.com/docs/postgresql-backups#logical-backups) for a Postgres instance by ID. Returns a URL to download the export. */
 export const listPostgresExport: API.OperationMethod<
   ListPostgresExportRequest,
@@ -9246,16 +10354,17 @@ export const listPostgresExport: API.OperationMethod<
   ListPostgresExportError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<ListPostgresExportRequest>,
-  output: __S(755, __c94, 3) as any as S.Schema<ListPostgresExportResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(936, __c117, 0) as any as S.Schema<ListPostgresExportRequest>,
+  output: __S(939, __c117, 3) as any as S.Schema<ListPostgresExportResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPostgresExport",
 }));
 
-export type ListPostgresProcessesError = BadRequest | NotFound | RenderOpError;
+export type ListPostgresProcessesError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List live queries List currently running queries (from `pg_stat_activity`) on a Postgres instance by ID. */
 export const listPostgresProcesses: API.OperationMethod<
   ListPostgresProcessesRequest,
@@ -9263,16 +10372,17 @@ export const listPostgresProcesses: API.OperationMethod<
   ListPostgresProcessesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(760, __c95, 0) as any as S.Schema<ListPostgresProcessesRequest>,
-  output: __S(763, __c95, 3) as any as S.Schema<ListPostgresProcessesResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(944, __c118, 0) as any as S.Schema<ListPostgresProcessesRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<ListPostgresProcessesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPostgresProcesses",
 }));
 
-export type ListPostgresSizesError = BadRequest | NotFound | RenderOpError;
+export type ListPostgresSizesError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List database, table, and index sizes List the sizes of databases, tables, and indexes on a Postgres instance by ID. */
 export const listPostgresSizes: API.OperationMethod<
   ListPostgresSizesRequest,
@@ -9280,16 +10390,17 @@ export const listPostgresSizes: API.OperationMethod<
   ListPostgresSizesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<ListPostgresSizesRequest>,
-  output: __S(771, __c96, 3) as any as S.Schema<ListPostgresSizesResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(952, __c119, 0) as any as S.Schema<ListPostgresSizesRequest>,
+  output: __S(955, __c119, 3) as any as S.Schema<ListPostgresSizesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPostgresSizes",
 }));
 
-export type ListPostgresTableScansError = BadRequest | NotFound | RenderOpError;
+export type ListPostgresTableScansError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List table scans List the number of sequential scans performed against each table on a Postgres instance by ID. */
 export const listPostgresTableScans: API.OperationMethod<
   ListPostgresTableScansRequest,
@@ -9297,16 +10408,17 @@ export const listPostgresTableScans: API.OperationMethod<
   ListPostgresTableScansError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c98, 0) as any as S.Schema<ListPostgresTableScansRequest>,
-  output: __S(787, __c98, 3) as any as S.Schema<ListPostgresTableScansResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(960, __c120, 0) as any as S.Schema<ListPostgresTableScansRequest>,
+  output: __S(963, __c120, 3) as any as S.Schema<ListPostgresTableScansResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPostgresTableScans",
 }));
 
-export type ListPostgresTopQueriesError = BadRequest | NotFound | RenderOpError;
+export type ListPostgresTopQueriesError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List top queries List the top 50 queries by total execution time (from `pg_stat_statements`) on a Postgres instance by ID. */
 export const listPostgresTopQueries: API.OperationMethod<
   ListPostgresTopQueriesRequest,
@@ -9314,16 +10426,17 @@ export const listPostgresTopQueries: API.OperationMethod<
   ListPostgresTopQueriesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(792, __c99, 0) as any as S.Schema<ListPostgresTopQueriesRequest>,
-  output: __S(795, __c99, 3) as any as S.Schema<ListPostgresTopQueriesResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(968, __c121, 0) as any as S.Schema<ListPostgresTopQueriesRequest>,
+  output: __S(971, __c121, 3) as any as S.Schema<ListPostgresTopQueriesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPostgresTopQueries",
 }));
 
-export type ListPostgresUsersError = BadRequest | NotFound | RenderOpError;
+export type ListPostgresUsersError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List PostgreSQL Users List PostgreSQL users for the Render Postgres instance with the provided ID. */
 export const listPostgresUsers: API.OperationMethod<
   ListPostgresUsersRequest,
@@ -9331,16 +10444,17 @@ export const listPostgresUsers: API.OperationMethod<
   ListPostgresUsersError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c100, 0) as any as S.Schema<ListPostgresUsersRequest>,
-  output: __S(803, __c100, 3) as any as S.Schema<ListPostgresUsersResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(984, __c123, 0) as any as S.Schema<ListPostgresUsersRequest>,
+  output: __S(987, __c123, 3) as any as S.Schema<ListPostgresUsersResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPostgresUsers",
 }));
 
-export type ListProjectsError = BadRequest | NotFound | RenderOpError;
+export type ListProjectsError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List projects List projects matching the provided filters. If no filters are provided, all projects are returned. */
 export const listProjects: API.OperationMethod<
   ListProjectsRequest,
@@ -9348,9 +10462,10 @@ export const listProjects: API.OperationMethod<
   ListProjectsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(808, __c101, 0) as any as S.Schema<ListProjectsRequest>,
-  output: __S(811, __c101, 3) as any as S.Schema<ListProjectsResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(992, __c124, 0) as any as S.Schema<ListProjectsRequest>,
+  output: __S(995, __c124, 3) as any as S.Schema<ListProjectsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9365,9 +10480,10 @@ export const listRegistryCredentials: API.OperationMethod<
   ListRegistryCredentialsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c102, 0) as any as S.Schema<ListRegistryCredentialsRequest>,
-  output: __S(818, __c102, 2) as any as S.Schema<ListRegistryCredentialsResponse>,
-  errors: [UnknownRenderError],
+  input: __S(1000, __c125, 0) as any as S.Schema<ListRegistryCredentialsRequest>,
+  output: __S(1002, __c125, 2) as any as S.Schema<ListRegistryCredentialsResponse>,
+  errors: [],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9382,16 +10498,17 @@ export const listResourceLogStreams: API.OperationMethod<
   ListResourceLogStreamsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(824, __c103, 0) as any as S.Schema<ListResourceLogStreamsRequest>,
-  output: __S(826, __c103, 2) as any as S.Schema<ListResourceLogStreamsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1008, __c126, 0) as any as S.Schema<ListResourceLogStreamsRequest>,
+  output: __S(1010, __c126, 2) as any as S.Schema<ListResourceLogStreamsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListResourceLogStreams",
 }));
 
-export type ListRoutesError = Forbidden | NotFound | RenderOpError;
+export type ListRoutesError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List redirect/rewrite rules List a particular service's redirect/rewrite rules that match the provided filters. If no filters are provided, all rules for the service are returned. */
 export const listRoutes: API.OperationMethod<
   ListRoutesRequest,
@@ -9399,9 +10516,10 @@ export const listRoutes: API.OperationMethod<
   ListRoutesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c104, 0) as any as S.Schema<ListRoutesRequest>,
-  output: __S(835, __c104, 3) as any as S.Schema<ListRoutesResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(1016, __c127, 0) as any as S.Schema<ListRoutesRequest>,
+  output: __S(1019, __c127, 3) as any as S.Schema<ListRoutesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9409,16 +10527,17 @@ export const listRoutes: API.OperationMethod<
 }));
 
 export type ListSandboxBuildsError = BadRequest | Forbidden | NotFound | RenderOpError;
-/** List sandbox builds Builds in a sandbox group, newest first. 400 with `code: invalid_sandbox_group_id` if `sandboxGroupId` is not a well-formed `sbg-` ID, `code: invalid_status` for a status outside the build status vocabulary, `code: invalid_cursor` for a malformed cursor, or `code: invalid_limit` for a limit outside 1 to 100. */
+/** List sandbox builds List builds in a sandbox group, newest first. */
 export const listSandboxBuilds: API.OperationMethod<
   ListSandboxBuildsRequest,
   ListSandboxBuildsResponse,
   ListSandboxBuildsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(840, __c105, 0) as any as S.Schema<ListSandboxBuildsRequest>,
-  output: __S(843, __c105, 3) as any as S.Schema<ListSandboxBuildsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1024, __c128, 0) as any as S.Schema<ListSandboxBuildsRequest>,
+  output: __S(1027, __c128, 3) as any as S.Schema<ListSandboxBuildsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9426,16 +10545,17 @@ export const listSandboxBuilds: API.OperationMethod<
 }));
 
 export type ListSandboxesError = BadRequest | Forbidden | NotFound | RenderOpError;
-/** List sandboxes List sandboxes for a single workspace. Sandboxes are scoped to the region of their workspace's sandbox group, so one workspace must be named per request. */
+/** List sandboxes List sandboxes in a workspace. Each request must specify one workspace. Sandboxes run in the region of their sandbox group. */
 export const listSandboxes: API.OperationMethod<
   ListSandboxesRequest,
   ListSandboxesResponse,
   ListSandboxesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c106, 0) as any as S.Schema<ListSandboxesRequest>,
-  output: __S(851, __c106, 3) as any as S.Schema<ListSandboxesResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1032, __c129, 0) as any as S.Schema<ListSandboxesRequest>,
+  output: __S(1036, __c129, 4) as any as S.Schema<ListSandboxesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9450,43 +10570,105 @@ export const listSandboxExecutions: API.OperationMethod<
   ListSandboxExecutionsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(856, __c107, 0) as any as S.Schema<ListSandboxExecutionsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<ListSandboxExecutionsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1040, __c130, 0) as any as S.Schema<ListSandboxExecutionsRequest>,
+  output: __S(1043, __c130, 3) as any as S.Schema<ListSandboxExecutionsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSandboxExecutions",
 }));
 
+export type ListSandboxGroupCredentialsError = BadRequest | Forbidden | NotFound | RenderOpError;
+/** List sandbox group credentials List credentials in the sandbox group, sorted by credential ID. Returns credential settings and metadata. These endpoints do not return secret values, including to admins. */
+export const listSandboxGroupCredentials: API.OperationMethod<
+  ListSandboxGroupCredentialsRequest,
+  ListSandboxGroupCredentialsResponse,
+  ListSandboxGroupCredentialsError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1048, __c131, 0) as any as S.Schema<ListSandboxGroupCredentialsRequest>,
+  output: __S(1050, __c131, 2) as any as S.Schema<ListSandboxGroupCredentialsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSandboxGroupCredentials",
+}));
+
+export type ListSandboxGroupCredentialVersionsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | RenderOpError;
+/** List sandbox credential versions List retained credential versions, newest version ID first. Versions with identical settings and secret values share a fingerprint. Render retains the current configuration and the three distinct prior configurations most recently active. When an older configuration is removed, all versions that refer to it are also removed. These endpoints do not return secret values. */
+export const listSandboxGroupCredentialVersions: API.OperationMethod<
+  ListSandboxGroupCredentialVersionsRequest,
+  ListSandboxGroupCredentialVersionsResponse,
+  ListSandboxGroupCredentialVersionsError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1056, __c132, 0) as any as S.Schema<ListSandboxGroupCredentialVersionsRequest>,
+  output: __S(1058, __c132, 2) as any as S.Schema<ListSandboxGroupCredentialVersionsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSandboxGroupCredentialVersions",
+}));
+
 export type ListSandboxGroupsError = BadRequest | Forbidden | NotFound | RenderOpError;
-/** List sandbox groups List sandbox groups for a single workspace, newest first. The default page size is 20 and the maximum is 100. Use the last item's cursor to fetch the next page, until it is empty. */
+/** List sandbox groups List sandbox groups in a workspace, newest first. Returns up to 20 groups by default, with a maximum of 100. To fetch the next page, pass the last result's cursor as `cursor`. Continue until the response is empty. */
 export const listSandboxGroups: API.OperationMethod<
   ListSandboxGroupsRequest,
   ListSandboxGroupsResponse,
   ListSandboxGroupsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(920, __c115, 0) as any as S.Schema<ListSandboxGroupsRequest>,
-  output: __S(923, __c115, 3) as any as S.Schema<ListSandboxGroupsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1120, __c140, 0) as any as S.Schema<ListSandboxGroupsRequest>,
+  output: __S(1123, __c140, 3) as any as S.Schema<ListSandboxGroupsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSandboxGroups",
 }));
 
+export type ListSandboxPortsError = BadRequest | Forbidden | NotFound | RenderOpError;
+/** List exposed sandbox ports List configured public ports and their HTTPS URLs. Returns an empty array if no ports are exposed. */
+export const listSandboxPorts: API.OperationMethod<
+  ListSandboxPortsRequest,
+  ListSandboxPortsResponse,
+  ListSandboxPortsError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1128, __c141, 0) as any as S.Schema<ListSandboxPortsRequest>,
+  output: __S(1129, __c141, 1) as any as S.Schema<ListSandboxPortsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSandboxPorts",
+}));
+
 export type ListSandboxSnapshotsError = BadRequest | Forbidden | NotFound | RenderOpError;
-/** List sandbox snapshots Snapshots in a sandbox group, newest first. Expired and deleted snapshots are omitted. 400 with `code: invalid_sandbox_group_id` if `sandboxGroupId` is not a well-formed `sbg-` ID, `code: invalid_owner_id` if `ownerId` is missing or repeated, `code: invalid_status` for a status outside the snapshot status vocabulary, `code: invalid_cursor` for a malformed or unknown cursor, or `code: invalid_limit` for a limit outside 1 to 100. */
+/** List sandbox snapshots List snapshots in a sandbox group, newest first. Excludes expired and deleted snapshots. */
 export const listSandboxSnapshots: API.OperationMethod<
   ListSandboxSnapshotsRequest,
   ListSandboxSnapshotsResponse,
   ListSandboxSnapshotsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c116, 0) as any as S.Schema<ListSandboxSnapshotsRequest>,
-  output: __S(931, __c116, 3) as any as S.Schema<ListSandboxSnapshotsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1136, __c142, 0) as any as S.Schema<ListSandboxSnapshotsRequest>,
+  output: __S(1139, __c142, 3) as any as S.Schema<ListSandboxSnapshotsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9501,9 +10683,10 @@ export const listSecretFilesForBuildSource: API.OperationMethod<
   ListSecretFilesForBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(936, __c117, 0) as any as S.Schema<ListSecretFilesForBuildSourceRequest>,
-  output: __S(946, __c118, 2) as any as S.Schema<ListSecretFilesForBuildSourceResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(1144, __c143, 0) as any as S.Schema<ListSecretFilesForBuildSourceRequest>,
+  output: __S(1154, __c144, 2) as any as S.Schema<ListSecretFilesForBuildSourceResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9518,16 +10701,17 @@ export const listSecretFilesForService: API.OperationMethod<
   ListSecretFilesForServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(952, __c119, 0) as any as S.Schema<ListSecretFilesForServiceRequest>,
-  output: __S(946, __c118, 2) as any as S.Schema<ListSecretFilesForServiceResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(1160, __c145, 0) as any as S.Schema<ListSecretFilesForServiceRequest>,
+  output: __S(1154, __c144, 2) as any as S.Schema<ListSecretFilesForServiceResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSecretFilesForService",
 }));
 
-export type ListServicesError = RenderOpError;
+export type ListServicesError = Forbidden | RenderOpError;
 /** List services List services matching the provided filters. If no filters are provided, returns all services you have permissions to view. */
 export const listServices: API.OperationMethod<
   ListServicesRequest,
@@ -9535,9 +10719,10 @@ export const listServices: API.OperationMethod<
   ListServicesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c120, 0) as any as S.Schema<ListServicesRequest>,
-  output: __S(963, __c120, 3) as any as S.Schema<ListServicesResponse>,
-  errors: [UnknownRenderError],
+  input: __S(1168, __c146, 0) as any as S.Schema<ListServicesRequest>,
+  output: __S(1171, __c146, 3) as any as S.Schema<ListServicesResponse>,
+  errors: [Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9552,9 +10737,10 @@ export const listSnapshots: API.OperationMethod<
   ListSnapshotsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(968, __c121, 0) as any as S.Schema<ListSnapshotsRequest>,
-  output: __S(971, __c121, 3) as any as S.Schema<ListSnapshotsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1176, __c147, 0) as any as S.Schema<ListSnapshotsRequest>,
+  output: __S(1179, __c147, 3) as any as S.Schema<ListSnapshotsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9562,16 +10748,17 @@ export const listSnapshots: API.OperationMethod<
 }));
 
 export type ListTaskRunsError = BadRequest | Forbidden | NotFound | RenderOpError;
-/** List task runs List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned. */
+/** List task runs List task runs that match the provided filters. If no filters are provided, all task runs accessible by the authenticated user are returned. `project` and `environment` return task runs from the workflows in that project or environment. Other filters narrow the result further: a `workflowId` outside the project is rejected, and a `workflowId` or `taskSlug` that names a workflow outside the environment matches nothing. */
 export const listTaskRuns: API.OperationMethod<
   ListTaskRunsRequest,
   ListTaskRunsResponse,
   ListTaskRunsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c122, 0) as any as S.Schema<ListTaskRunsRequest>,
-  output: __S(979, __c122, 3) as any as S.Schema<ListTaskRunsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1184, __c148, 0) as any as S.Schema<ListTaskRunsRequest>,
+  output: __S(1190, __c148, 6) as any as S.Schema<ListTaskRunsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9586,16 +10773,17 @@ export const listTasks: API.OperationMethod<
   ListTasksError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(984, __c123, 0) as any as S.Schema<ListTasksRequest>,
-  output: __S(987, __c123, 3) as any as S.Schema<ListTasksResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(1192, __c149, 0) as any as S.Schema<ListTasksRequest>,
+  output: __S(1195, __c149, 3) as any as S.Schema<ListTasksResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTasks",
 }));
 
-export type ListWebhookEventsError = BadRequest | NotFound | RenderOpError;
+export type ListWebhookEventsError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List webhook events Retrieve a list of events that have been sent to this webhook, with optional filtering by timestamp. */
 export const listWebhookEvents: API.OperationMethod<
   ListWebhookEventsRequest,
@@ -9603,16 +10791,17 @@ export const listWebhookEvents: API.OperationMethod<
   ListWebhookEventsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c124, 0) as any as S.Schema<ListWebhookEventsRequest>,
-  output: __S(996, __c124, 4) as any as S.Schema<ListWebhookEventsResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1200, __c150, 0) as any as S.Schema<ListWebhookEventsRequest>,
+  output: __S(1204, __c150, 4) as any as S.Schema<ListWebhookEventsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListWebhookEvents",
 }));
 
-export type ListWebhooksError = BadRequest | NotFound | RenderOpError;
+export type ListWebhooksError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** List webhooks List webhooks */
 export const listWebhooks: API.OperationMethod<
   ListWebhooksRequest,
@@ -9620,9 +10809,10 @@ export const listWebhooks: API.OperationMethod<
   ListWebhooksError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1000, __c125, 0) as any as S.Schema<ListWebhooksRequest>,
-  output: __S(1003, __c125, 3) as any as S.Schema<ListWebhooksResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1224, __c153, 0) as any as S.Schema<ListWebhooksRequest>,
+  output: __S(1227, __c153, 3) as any as S.Schema<ListWebhooksResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9637,9 +10827,10 @@ export const listWorkflows: API.OperationMethod<
   ListWorkflowsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c128, 0) as any as S.Schema<ListWorkflowsRequest>,
-  output: __S(1027, __c128, 3) as any as S.Schema<ListWorkflowsResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(1232, __c154, 0) as any as S.Schema<ListWorkflowsRequest>,
+  output: __S(1235, __c154, 3) as any as S.Schema<ListWorkflowsResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9654,16 +10845,17 @@ export const listWorkflowVersions: API.OperationMethod<
   ListWorkflowVersionsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1032, __c129, 0) as any as S.Schema<ListWorkflowVersionsRequest>,
-  output: __S(1035, __c129, 3) as any as S.Schema<ListWorkflowVersionsResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(1240, __c155, 0) as any as S.Schema<ListWorkflowVersionsRequest>,
+  output: __S(1243, __c155, 3) as any as S.Schema<ListWorkflowVersionsResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListWorkflowVersions",
 }));
 
-export type PatchOwnerNotificationSettingsError = RenderOpError;
+export type PatchOwnerNotificationSettingsError = Forbidden | RenderOpError;
 /** Update notification settings Update notification settings for the owner with the provided ID. */
 export const patchOwnerNotificationSettings: API.OperationMethod<
   PatchOwnerNotificationSettingsRequest,
@@ -9671,33 +10863,35 @@ export const patchOwnerNotificationSettings: API.OperationMethod<
   PatchOwnerNotificationSettingsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c130, 0) as any as S.Schema<PatchOwnerNotificationSettingsRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<Schema3>,
-  errors: [UnknownRenderError],
+  input: __S(1248, __c156, 0) as any as S.Schema<PatchOwnerNotificationSettingsRequest>,
+  output: __S(248, __c31, 0) as any as S.Schema<Schema3>,
+  errors: [Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchOwnerNotificationSettings",
 }));
 
-export type PatchRouteError = Forbidden | NotFound | RenderOpError;
+export type PatchRouteError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Update redirect/rewrite rule priority Update the priority for a particular redirect/rewrite rule. To apply redirect/rewrite rules to an incoming request, Render starts from the rule with priority `0` and applies the first encountered rule that matches the request's path (if any). Render increments the priority of other rules by `1` as necessary to make space for the updated rule. */
 export const patchRoute: API.OperationMethod<
   PatchRouteRequest,
-  PatchRouteResponse,
+  Route,
   PatchRouteError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1048, __c131, 0) as any as S.Schema<PatchRouteRequest>,
-  output: __S(1049, __c131, 1) as any as S.Schema<PatchRouteResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(1256, __c157, 0) as any as S.Schema<PatchRouteRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<Route>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchRoute",
 }));
 
-export type PatchServiceNotificationOverridesError = RenderOpError;
+export type PatchServiceNotificationOverridesError = Forbidden | RenderOpError;
 /** Update notification override Update the notification override for the service with the provided ID. */
 export const patchServiceNotificationOverrides: API.OperationMethod<
   PatchServiceNotificationOverridesRequest,
@@ -9705,16 +10899,17 @@ export const patchServiceNotificationOverrides: API.OperationMethod<
   PatchServiceNotificationOverridesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c132, 0) as any as S.Schema<PatchServiceNotificationOverridesRequest>,
-  output: __S(336, __c42, 0) as any as S.Schema<Schema4>,
-  errors: [UnknownRenderError],
+  input: __S(1264, __c158, 0) as any as S.Schema<PatchServiceNotificationOverridesRequest>,
+  output: __S(504, __c63, 0) as any as S.Schema<Schema4>,
+  errors: [Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchServiceNotificationOverrides",
 }));
 
-export type PostJobError = BadRequest | NotFound | RenderOpError;
+export type PostJobError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Create job Create a one-off job using the provided service. For details, see [One-Off Jobs](https://render.com/docs/one-off-jobs). */
 export const postJob: API.OperationMethod<
   PostJobRequest,
@@ -9722,9 +10917,10 @@ export const postJob: API.OperationMethod<
   PostJobError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1064, __c133, 0) as any as S.Schema<PostJobRequest>,
-  output: __S(480, __c60, 0) as any as S.Schema<PostJobResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1272, __c159, 0) as any as S.Schema<PostJobRequest>,
+  output: __S(680, __c85, 0) as any as S.Schema<PostJobResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9739,16 +10935,17 @@ export const previewService: API.OperationMethod<
   PreviewServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c134, 0) as any as S.Schema<PreviewServiceRequest>,
-  output: __S(1776, __c222, 0) as any as S.Schema<ServiceAndDeploy>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1280, __c160, 0) as any as S.Schema<PreviewServiceRequest>,
+  output: __S(2080, __c260, 0) as any as S.Schema<ServiceAndDeploy>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PreviewService",
 }));
 
-export type PurgeCacheError = BadRequest | NotFound | Conflict | RenderOpError;
+export type PurgeCacheError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
 /** Purge Web Service Cache Trigger cache purge for the web service if caching is enabled. */
 export const purgeCache: API.OperationMethod<
   PurgeCacheRequest,
@@ -9756,9 +10953,10 @@ export const purgeCache: API.OperationMethod<
   PurgeCacheError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1080, __c135, 0) as any as S.Schema<PurgeCacheRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<PurgeCacheResponse>,
-  errors: [BadRequest, NotFound, Conflict, UnknownRenderError],
+  input: __S(1288, __c161, 0) as any as S.Schema<PurgeCacheRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<PurgeCacheResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9773,9 +10971,10 @@ export const putRoutes: API.OperationMethod<
   PutRoutesError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1090, __c136, 2) as any as S.Schema<PutRoutesRequest>,
-  output: __S(1092, __c136, 4) as any as S.Schema<PutRoutesResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1298, __c162, 2) as any as S.Schema<PutRoutesRequest>,
+  output: __S(1300, __c162, 4) as any as S.Schema<PutRoutesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9790,9 +10989,10 @@ export const recoverPostgres: API.OperationMethod<
   RecoverPostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1096, __c137, 0) as any as S.Schema<RecoverPostgresRequest>,
-  output: __S(1616, __c202, 0) as any as S.Schema<PostgresDetail>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1320, __c165, 0) as any as S.Schema<RecoverPostgresRequest>,
+  output: __S(1816, __c227, 0) as any as S.Schema<PostgresDetail>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9807,16 +11007,17 @@ export const refreshCustomDomain: API.OperationMethod<
   RefreshCustomDomainError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c140, 0) as any as S.Schema<RefreshCustomDomainRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<RefreshCustomDomainResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1328, __c166, 0) as any as S.Schema<RefreshCustomDomainRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<RefreshCustomDomainResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RefreshCustomDomain",
 }));
 
-export type RemoveResourcesFromEnvironmentError = BadRequest | NotFound | RenderOpError;
+export type RemoveResourcesFromEnvironmentError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Remove resources from environment Remove resources from the environment with the provided ID. */
 export const removeResourcesFromEnvironment: API.OperationMethod<
   RemoveResourcesFromEnvironmentRequest,
@@ -9824,9 +11025,10 @@ export const removeResourcesFromEnvironment: API.OperationMethod<
   RemoveResourcesFromEnvironmentError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1128, __c141, 0) as any as S.Schema<RemoveResourcesFromEnvironmentRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<RemoveResourcesFromEnvironmentResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1336, __c167, 0) as any as S.Schema<RemoveResourcesFromEnvironmentRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<RemoveResourcesFromEnvironmentResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9841,9 +11043,10 @@ export const removeWorkspaceMember: API.OperationMethod<
   RemoveWorkspaceMemberError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c142, 0) as any as S.Schema<RemoveWorkspaceMemberRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<RemoveWorkspaceMemberResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1344, __c168, 0) as any as S.Schema<RemoveWorkspaceMemberRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<RemoveWorkspaceMemberResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9858,9 +11061,10 @@ export const restartPostgres: API.OperationMethod<
   RestartPostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1144, __c143, 0) as any as S.Schema<RestartPostgresRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<RestartPostgresResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1352, __c169, 0) as any as S.Schema<RestartPostgresRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<RestartPostgresResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9875,13 +11079,37 @@ export const restartService: API.OperationMethod<
   RestartServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c144, 0) as any as S.Schema<RestartServiceRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<RestartServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1360, __c170, 0) as any as S.Schema<RestartServiceRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<RestartServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RestartService",
+}));
+
+export type RestoreSandboxGroupCredentialError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | RenderOpError;
+/** Restore sandbox credential configuration Restore a retained credential version, including its routing settings, injection settings, and secret value, as a new current version. Requires an admin. The new version has a higher ID, records who restored it and when, and identifies the source in `restoredFromVersionId`. Its fingerprint matches the source version. Render retains the current configuration and the three distinct prior configurations most recently active. Removing an older configuration also removes all versions that refer to it. The response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox. These endpoints do not return secret values. */
+export const restoreSandboxGroupCredential: API.OperationMethod<
+  RestoreSandboxGroupCredentialRequest,
+  Schema26,
+  RestoreSandboxGroupCredentialError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1368, __c171, 0) as any as S.Schema<RestoreSandboxGroupCredentialRequest>,
+  output: __S(2041, __c255, 1) as any as S.Schema<Schema26>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RestoreSandboxGroupCredential",
 }));
 
 export type RestoreSnapshotError = BadRequest | Forbidden | NotFound | RenderOpError;
@@ -9892,9 +11120,10 @@ export const restoreSnapshot: API.OperationMethod<
   RestoreSnapshotError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1160, __c145, 0) as any as S.Schema<RestoreSnapshotRequest>,
-  output: __S(1864, __c233, 0) as any as S.Schema<Schema2>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1376, __c172, 0) as any as S.Schema<RestoreSnapshotRequest>,
+  output: __S(2320, __c290, 0) as any as S.Schema<Schema2>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9909,9 +11138,10 @@ export const resumeKeyValue: API.OperationMethod<
   ResumeKeyValueError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c146, 0) as any as S.Schema<ResumeKeyValueRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<ResumeKeyValueResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1384, __c173, 0) as any as S.Schema<ResumeKeyValueRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<ResumeKeyValueResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9926,9 +11156,10 @@ export const resumePostgres: API.OperationMethod<
   ResumePostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1176, __c147, 0) as any as S.Schema<ResumePostgresRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<ResumePostgresResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1392, __c174, 0) as any as S.Schema<ResumePostgresRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<ResumePostgresResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9943,16 +11174,17 @@ export const resumeService: API.OperationMethod<
   ResumeServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c148, 0) as any as S.Schema<ResumeServiceRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<ResumeServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1408, __c176, 0) as any as S.Schema<ResumeServiceRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<ResumeServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ResumeService",
 }));
 
-export type RunCronJobError = RenderOpError;
+export type RunCronJobError = Forbidden | RenderOpError;
 /** Trigger cron job run Trigger a run for a cron job and cancel any active runs. */
 export const runCronJob: API.OperationMethod<
   RunCronJobRequest,
@@ -9960,9 +11192,10 @@ export const runCronJob: API.OperationMethod<
   RunCronJobError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1192, __c149, 0) as any as S.Schema<RunCronJobRequest>,
-  output: __S(1193, __c149, 1) as any as S.Schema<CronJobRun>,
-  errors: [UnknownRenderError],
+  input: __S(1416, __c177, 0) as any as S.Schema<RunCronJobRequest>,
+  output: __S(1417, __c177, 1) as any as S.Schema<CronJobRun>,
+  errors: [Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -9977,13 +11210,37 @@ export const scaleService: API.OperationMethod<
   ScaleServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1208, __c151, 0) as any as S.Schema<ScaleServiceRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<ScaleServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1424, __c178, 0) as any as S.Schema<ScaleServiceRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<ScaleServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ScaleService",
+}));
+
+export type SignalDeliverFlowRunError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | RenderOpError;
+/** Deliver flow run signal Deliver a signal to an active flow run on the provided channel. The flow receives the signal's payload when it waits on that channel. Returns 404 if the flow run doesn't exist, and 409 if it has already finished. */
+export const signalDeliverFlowRun: API.OperationMethod<
+  SignalDeliverFlowRunRequest,
+  SignalDeliverFlowRunResponse,
+  SignalDeliverFlowRunError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1432, __c179, 0) as any as S.Schema<SignalDeliverFlowRunRequest>,
+  output: __S(1433, __c179, 1) as any as S.Schema<SignalDeliverFlowRunResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SignalDeliverFlowRun",
 }));
 
 export type StartFlowRunError = BadRequest | Forbidden | NotFound | RenderOpError;
@@ -9994,13 +11251,32 @@ export const startFlowRun: API.OperationMethod<
   StartFlowRunError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c152, 0) as any as S.Schema<StartFlowRunRequest>,
-  output: __S(584, __c73, 0) as any as S.Schema<StartFlowRunResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1440, __c180, 0) as any as S.Schema<StartFlowRunRequest>,
+  output: __S(760, __c95, 0) as any as S.Schema<StartFlowRunResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StartFlowRun",
+}));
+
+export type StopSandboxExecutionError = BadRequest | Forbidden | NotFound | RenderOpError;
+/** Stop execution Stop a running command without terminating the sandbox. This operation is idempotent when the command has already finished. File-transfer executions cannot be stopped with this endpoint. */
+export const stopSandboxExecution: API.OperationMethod<
+  StopSandboxExecutionRequest,
+  StopSandboxExecutionResponse,
+  StopSandboxExecutionError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1448, __c181, 0) as any as S.Schema<StopSandboxExecutionRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<StopSandboxExecutionResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StopSandboxExecution",
 }));
 
 export type StreamTaskRunsEventsError = BadRequest | Forbidden | NotFound | RenderOpError;
@@ -10011,9 +11287,10 @@ export const streamTaskRunsEvents: API.OperationMethod<
   StreamTaskRunsEventsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1224, __c153, 0) as any as S.Schema<StreamTaskRunsEventsRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<StreamTaskRunsEventsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1456, __c182, 0) as any as S.Schema<StreamTaskRunsEventsRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<StreamTaskRunsEventsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10028,9 +11305,10 @@ export const subscribeLogs: API.OperationMethod<
   SubscribeLogsError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c154, 0) as any as S.Schema<SubscribeLogsRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<SubscribeLogsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1464, __c183, 0) as any as S.Schema<SubscribeLogsRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<SubscribeLogsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10045,9 +11323,10 @@ export const suspendKeyValue: API.OperationMethod<
   SuspendKeyValueError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1240, __c155, 0) as any as S.Schema<SuspendKeyValueRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<SuspendKeyValueResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1472, __c184, 0) as any as S.Schema<SuspendKeyValueRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<SuspendKeyValueResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10062,13 +11341,32 @@ export const suspendPostgres: API.OperationMethod<
   SuspendPostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c156, 0) as any as S.Schema<SuspendPostgresRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<SuspendPostgresResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1480, __c185, 0) as any as S.Schema<SuspendPostgresRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<SuspendPostgresResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SuspendPostgres",
+}));
+
+export type SuspendSandboxError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
+/** Suspend sandbox Suspend the running sandbox with the provided ID. Returns HTTP 202 after the sandbox starts suspending, or if it is already `suspending` or `suspended`. Retrieve the sandbox until its status is `suspended`. Open commands and connections end. The next connection resumes the sandbox. */
+export const suspendSandbox: API.OperationMethod<
+  SuspendSandboxRequest,
+  SuspendSandboxResponse,
+  SuspendSandboxError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1520, __c190, 0) as any as S.Schema<SuspendSandboxRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<SuspendSandboxResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SuspendSandbox",
 }));
 
 export type SuspendServiceError = BadRequest | Forbidden | NotFound | RenderOpError;
@@ -10079,9 +11377,10 @@ export const suspendService: API.OperationMethod<
   SuspendServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1256, __c157, 0) as any as S.Schema<SuspendServiceRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<SuspendServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1528, __c191, 0) as any as S.Schema<SuspendServiceRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<SuspendServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10089,16 +11388,17 @@ export const suspendService: API.OperationMethod<
 }));
 
 export type TerminateSandboxError = Forbidden | NotFound | RenderOpError;
-/** Terminate sandbox Terminate the sandbox with the provided ID. Idempotent: returns 204 from any state, including `terminated`. Terminating a `creating` sandbox cancels boot/setup immediately. */
+/** Terminate sandbox Terminate the sandbox with the provided ID. Returns HTTP 204 even if the sandbox is already terminated. You can also terminate a sandbox while it is starting (`creating`). */
 export const terminateSandbox: API.OperationMethod<
   TerminateSandboxRequest,
   TerminateSandboxResponse,
   TerminateSandboxError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c158, 0) as any as S.Schema<TerminateSandboxRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<TerminateSandboxResponse>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(1536, __c192, 0) as any as S.Schema<TerminateSandboxRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<TerminateSandboxResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10106,16 +11406,17 @@ export const terminateSandbox: API.OperationMethod<
 }));
 
 export type TriggerBuildSourceBuildError = BadRequest | Forbidden | NotFound | RenderOpError;
-/** Trigger a build Start a new build of the build source at the current HEAD of its branch, even if an up-to-date build already exists. Services linked to the build source with autodeploy enabled are deployed with the result. Updating a build source or its build-time environment (env vars, secret files, env groups) with the REST API does not build it. Call this endpoint after those changes to build them. Only `git` build sources can be built. */
+/** Trigger a build Start a new build of the build source, even if an up-to-date build already exists. Builds at the current HEAD of the build source's branch unless `commitId` is specified. By default, all services linked to the build source with autodeploy enabled will be deployed. Use `deploy.serviceScope` to override this and choose specific linked services. Updating a build source or its build-time environment (env vars, secret files, env groups) with the REST API does not build it. Call this endpoint after those changes to build them. Only `git` build sources can be built. */
 export const triggerBuildSourceBuild: API.OperationMethod<
   TriggerBuildSourceBuildRequest,
   TriggerBuildSourceBuildResponse,
   TriggerBuildSourceBuildError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1272, __c159, 0) as any as S.Schema<TriggerBuildSourceBuildRequest>,
-  output: __S(2202, __c275, 2) as any as S.Schema<TriggerBuildSourceBuildResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1544, __c193, 0) as any as S.Schema<TriggerBuildSourceBuildRequest>,
+  output: __S(1551, __c193, 7) as any as S.Schema<TriggerBuildSourceBuildResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10130,9 +11431,10 @@ export const triggerMaintenance: API.OperationMethod<
   TriggerMaintenanceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c160, 0) as any as S.Schema<TriggerMaintenanceRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<TriggerMaintenanceResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1552, __c194, 0) as any as S.Schema<TriggerMaintenanceRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<TriggerMaintenanceResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10147,16 +11449,17 @@ export const unlinkEnvGroupFromBuildSource: API.OperationMethod<
   UnlinkEnvGroupFromBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1320, __c165, 0) as any as S.Schema<UnlinkEnvGroupFromBuildSourceRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<UnlinkEnvGroupFromBuildSourceResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1560, __c195, 0) as any as S.Schema<UnlinkEnvGroupFromBuildSourceRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<UnlinkEnvGroupFromBuildSourceResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnlinkEnvGroupFromBuildSource",
 }));
 
-export type UnlinkServiceFromEnvGroupError = BadRequest | NotFound | RenderOpError;
+export type UnlinkServiceFromEnvGroupError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Unlink service Unlink a particular service from a particular environment group. The service will lose access to the environment variables and secret files in the group. */
 export const unlinkServiceFromEnvGroup: API.OperationMethod<
   UnlinkServiceFromEnvGroupRequest,
@@ -10164,9 +11467,10 @@ export const unlinkServiceFromEnvGroup: API.OperationMethod<
   UnlinkServiceFromEnvGroupError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c166, 0) as any as S.Schema<UnlinkServiceFromEnvGroupRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<UnlinkServiceFromEnvGroupResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1568, __c196, 0) as any as S.Schema<UnlinkServiceFromEnvGroupRequest>,
+  output: __S(1513, __c189, 1) as any as S.Schema<UnlinkServiceFromEnvGroupResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10181,9 +11485,10 @@ export const updateBlueprint: API.OperationMethod<
   UpdateBlueprintError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1336, __c167, 0) as any as S.Schema<UpdateBlueprintRequest>,
-  output: __S(1337, __c167, 1) as any as S.Schema<UpdateBlueprintResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1576, __c197, 0) as any as S.Schema<UpdateBlueprintRequest>,
+  output: __S(1577, __c197, 1) as any as S.Schema<UpdateBlueprintResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10194,13 +11499,14 @@ export type UpdateBuildSourceError = BadRequest | Forbidden | NotFound | RenderO
 /** Update a build source Update a shared build source. Each top-level field is a true patch, unset fields are left unchanged. Supplying `git` or `image` can change the build source's underlying identity: - `image` on a git-backed build source switches it to image-backed - `git` on an image-backed build source switches it to git-backed - `git` on a build source that's already git-backed is a pure patch onto the existing config */
 export const updateBuildSource: API.OperationMethod<
   UpdateBuildSourceRequest,
-  Schema12,
+  Schema13,
   UpdateBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1346, __c168, 2) as any as S.Schema<UpdateBuildSourceRequest>,
-  output: __S(914, __c114, 2) as any as S.Schema<Schema12>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1586, __c198, 2) as any as S.Schema<UpdateBuildSourceRequest>,
+  output: __S(1114, __c139, 2) as any as S.Schema<Schema13>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10215,9 +11521,10 @@ export const updateBuildSourceEnvVar: API.OperationMethod<
   UpdateBuildSourceEnvVarError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1352, __c169, 0) as any as S.Schema<UpdateBuildSourceEnvVarRequest>,
-  output: __S(1304, __c163, 0) as any as S.Schema<EnvVar>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1592, __c199, 0) as any as S.Schema<UpdateBuildSourceEnvVarRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<EnvVar>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10232,9 +11539,10 @@ export const updateDedicatedIp: API.OperationMethod<
   UpdateDedicatedIpError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c170, 0) as any as S.Schema<UpdateDedicatedIpRequest>,
-  output: __S(1112, __c139, 0) as any as S.Schema<DedicatedIP>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(1608, __c201, 0) as any as S.Schema<UpdateDedicatedIpRequest>,
+  output: __S(1312, __c164, 0) as any as S.Schema<DedicatedIP>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10249,16 +11557,17 @@ export const updateDisk: API.OperationMethod<
   UpdateDiskError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1368, __c171, 0) as any as S.Schema<UpdateDiskRequest>,
-  output: __S(1864, __c233, 0) as any as S.Schema<Schema2>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1616, __c202, 0) as any as S.Schema<UpdateDiskRequest>,
+  output: __S(2320, __c290, 0) as any as S.Schema<Schema2>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateDisk",
 }));
 
-export type UpdateEnvGroupError = BadRequest | NotFound | RenderOpError;
+export type UpdateEnvGroupError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Update environment group Update the attributes of an environment group. */
 export const updateEnvGroup: API.OperationMethod<
   UpdateEnvGroupRequest,
@@ -10266,16 +11575,17 @@ export const updateEnvGroup: API.OperationMethod<
   UpdateEnvGroupError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c172, 0) as any as S.Schema<UpdateEnvGroupRequest>,
-  output: __S(1313, __c164, 1) as any as S.Schema<UpdateEnvGroupResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1624, __c203, 0) as any as S.Schema<UpdateEnvGroupRequest>,
+  output: __S(1513, __c189, 1) as any as S.Schema<UpdateEnvGroupResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateEnvGroup",
 }));
 
-export type UpdateEnvGroupEnvVarError = BadRequest | NotFound | RenderOpError;
+export type UpdateEnvGroupEnvVarError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Add or update environment variable Add or update a particular environment variable in a particular environment group. */
 export const updateEnvGroupEnvVar: API.OperationMethod<
   UpdateEnvGroupEnvVarRequest,
@@ -10283,16 +11593,17 @@ export const updateEnvGroupEnvVar: API.OperationMethod<
   UpdateEnvGroupEnvVarError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1384, __c173, 0) as any as S.Schema<UpdateEnvGroupEnvVarRequest>,
-  output: __S(1313, __c164, 1) as any as S.Schema<UpdateEnvGroupEnvVarResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1632, __c204, 0) as any as S.Schema<UpdateEnvGroupEnvVarRequest>,
+  output: __S(1513, __c189, 1) as any as S.Schema<UpdateEnvGroupEnvVarResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateEnvGroupEnvVar",
 }));
 
-export type UpdateEnvGroupSecretFileError = BadRequest | NotFound | RenderOpError;
+export type UpdateEnvGroupSecretFileError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Add or update secret file Add or update a particular secret file in an particular environment group. */
 export const updateEnvGroupSecretFile: API.OperationMethod<
   UpdateEnvGroupSecretFileRequest,
@@ -10300,26 +11611,40 @@ export const updateEnvGroupSecretFile: API.OperationMethod<
   UpdateEnvGroupSecretFileError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c174, 0) as any as S.Schema<UpdateEnvGroupSecretFileRequest>,
-  output: __S(1313, __c164, 1) as any as S.Schema<UpdateEnvGroupSecretFileResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1640, __c205, 0) as any as S.Schema<UpdateEnvGroupSecretFileRequest>,
+  output: __S(1513, __c189, 1) as any as S.Schema<UpdateEnvGroupSecretFileResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateEnvGroupSecretFile",
 }));
 
-export type UpdateEnvironmentError = BadRequest | NotFound | RenderOpError;
-/** Update environment Update the details of the environment with the provided ID. */
+export type UpdateEnvironmentError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | EnvironmentSettingForbidden
+  | IpAllowListRequiresEnterprise
+  | RenderOpError;
+/** Update environment Update the details of the environment with the provided ID. Enabling environment protection or network isolation requires Pro or higher (Professional or higher on legacy pricing). Requests that fail this plan check return `403`. */
 export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentRequest,
   Environment,
   UpdateEnvironmentError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c176, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(2272, __c284, 0) as any as S.Schema<Environment>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1648, __c206, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<Environment>,
+  errors: [
+    BadRequest,
+    Forbidden,
+    NotFound,
+    EnvironmentSettingForbidden,
+    IpAllowListRequiresEnterprise,
+  ],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10334,9 +11659,10 @@ export const updateEnvVar: API.OperationMethod<
   UpdateEnvVarError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1416, __c177, 0) as any as S.Schema<UpdateEnvVarRequest>,
-  output: __S(1304, __c163, 0) as any as S.Schema<EnvVar>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1656, __c207, 0) as any as S.Schema<UpdateEnvVarRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<EnvVar>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10351,9 +11677,10 @@ export const updateEnvVarsForBuildSource: API.OperationMethod<
   UpdateEnvVarsForBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c178, 0) as any as S.Schema<UpdateEnvVarsForBuildSourceRequest>,
-  output: __S(2394, __c299, 2) as any as S.Schema<UpdateEnvVarsForBuildSourceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1664, __c208, 0) as any as S.Schema<UpdateEnvVarsForBuildSourceRequest>,
+  output: __S(2698, __c337, 2) as any as S.Schema<UpdateEnvVarsForBuildSourceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10368,9 +11695,10 @@ export const updateEnvVarsForService: API.OperationMethod<
   UpdateEnvVarsForServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1433, __c179, 1) as any as S.Schema<UpdateEnvVarsForServiceRequest>,
-  output: __S(2394, __c299, 2) as any as S.Schema<UpdateEnvVarsForServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1673, __c209, 1) as any as S.Schema<UpdateEnvVarsForServiceRequest>,
+  output: __S(2698, __c337, 2) as any as S.Schema<UpdateEnvVarsForServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10385,16 +11713,17 @@ export const updateHeaders: API.OperationMethod<
   UpdateHeadersError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1442, __c180, 2) as any as S.Schema<UpdateHeadersRequest>,
-  output: __S(1444, __c180, 4) as any as S.Schema<UpdateHeadersResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1682, __c210, 2) as any as S.Schema<UpdateHeadersRequest>,
+  output: __S(1684, __c210, 4) as any as S.Schema<UpdateHeadersResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateHeaders",
 }));
 
-export type UpdateKeyValueError = BadRequest | NotFound | Conflict | RenderOpError;
+export type UpdateKeyValueError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
 /** Update Key Value instance Update a Key Value instance by ID. Note that changing your plan, max memory policy, or persistence mode will restart your Key Value instance. */
 export const updateKeyValue: API.OperationMethod<
   UpdateKeyValueRequest,
@@ -10402,9 +11731,10 @@ export const updateKeyValue: API.OperationMethod<
   UpdateKeyValueError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1448, __c181, 0) as any as S.Schema<UpdateKeyValueRequest>,
-  output: __S(1504, __c188, 0) as any as S.Schema<KeyValueDetail>,
-  errors: [BadRequest, NotFound, Conflict, UnknownRenderError],
+  input: __S(1728, __c216, 0) as any as S.Schema<UpdateKeyValueRequest>,
+  output: __S(1704, __c213, 0) as any as S.Schema<KeyValueDetail>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10419,9 +11749,10 @@ export const updateMaintenance: API.OperationMethod<
   UpdateMaintenanceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c182, 0) as any as S.Schema<UpdateMaintenanceRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<UpdateMaintenanceResponse>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1736, __c217, 0) as any as S.Schema<UpdateMaintenanceRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<UpdateMaintenanceResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10436,16 +11767,17 @@ export const updateOwnerLogStream: API.OperationMethod<
   UpdateOwnerLogStreamError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1464, __c183, 0) as any as S.Schema<UpdateOwnerLogStreamRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<UpdateOwnerLogStreamResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1744, __c218, 0) as any as S.Schema<UpdateOwnerLogStreamRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<UpdateOwnerLogStreamResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateOwnerLogStream",
 }));
 
-export type UpdatePostgresError = BadRequest | NotFound | Conflict | RenderOpError;
+export type UpdatePostgresError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
 /** Update Postgres instance Update a Postgres instance by ID. */
 export const updatePostgres: API.OperationMethod<
   UpdatePostgresRequest,
@@ -10453,16 +11785,17 @@ export const updatePostgres: API.OperationMethod<
   UpdatePostgresError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c184, 0) as any as S.Schema<UpdatePostgresRequest>,
-  output: __S(1616, __c202, 0) as any as S.Schema<PostgresDetail>,
-  errors: [BadRequest, NotFound, Conflict, UnknownRenderError],
+  input: __S(1752, __c219, 0) as any as S.Schema<UpdatePostgresRequest>,
+  output: __S(1816, __c227, 0) as any as S.Schema<PostgresDetail>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdatePostgres",
 }));
 
-export type UpdateProjectError = BadRequest | NotFound | RenderOpError;
+export type UpdateProjectError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Update project Update the details of a project. To update the details of a particular _environment_ in the project, instead use the [Update environment](https://api-docs.render.com/reference/update-environment) endpoint. */
 export const updateProject: API.OperationMethod<
   UpdateProjectRequest,
@@ -10470,9 +11803,10 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1480, __c185, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(1672, __c209, 0) as any as S.Schema<Project>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1760, __c220, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(1920, __c240, 0) as any as S.Schema<Project>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10492,9 +11826,10 @@ export const updateRegistryCredential: API.OperationMethod<
   UpdateRegistryCredentialError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1528, __c191, 0) as any as S.Schema<UpdateRegistryCredentialRequest>,
-  output: __S(1688, __c211, 0) as any as S.Schema<RegistryCredential>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(1768, __c221, 0) as any as S.Schema<UpdateRegistryCredentialRequest>,
+  output: __S(1936, __c242, 0) as any as S.Schema<RegistryCredential>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10509,9 +11844,10 @@ export const updateResourceLogStream: API.OperationMethod<
   UpdateResourceLogStreamError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c192, 0) as any as S.Schema<UpdateResourceLogStreamRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<UpdateResourceLogStreamResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1776, __c222, 0) as any as S.Schema<UpdateResourceLogStreamRequest>,
+  output: __S(392, __c49, 0) as any as S.Schema<UpdateResourceLogStreamResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10519,20 +11855,44 @@ export const updateResourceLogStream: API.OperationMethod<
 }));
 
 export type UpdateSandboxGroupError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
-/** Update sandbox group Update a sandbox group's concurrency limit. Returns 400 for a malformed ID (`invalid_sandbox_group_id`), missing `concurrencyLimit`, or a value below 1. The response returns the effective limit after applying Render's cap. */
+/** Update sandbox group Update a sandbox group's concurrency limit. The response contains the effective limit after applying Render's limit for the workspace. */
 export const updateSandboxGroup: API.OperationMethod<
   UpdateSandboxGroupRequest,
-  Schema22,
+  Schema24,
   UpdateSandboxGroupError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1544, __c193, 0) as any as S.Schema<UpdateSandboxGroupRequest>,
-  output: __S(1744, __c218, 0) as any as S.Schema<Schema22>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(1784, __c223, 0) as any as S.Schema<UpdateSandboxGroupRequest>,
+  output: __S(2016, __c252, 0) as any as S.Schema<Schema24>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateSandboxGroup",
+}));
+
+export type UpdateSandboxGroupCredentialError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | RenderOpError;
+/** Update sandbox group credential Update a credential. Developers can change `injection`, `methods`, `paths`, and `enabled`. Changing `domain` or `value` requires an admin. Omitted top-level fields keep their current values. Providing `injection` replaces the entire object. Its `template` defaults to `${SECRET}` when omitted. An empty `methods` or `paths` list removes that filter. Providing `value` creates a new version. The combined serialized size of current credential settings and secret values in the group must remain within 200 KiB (204800 bytes). The response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox. */
+export const updateSandboxGroupCredential: API.OperationMethod<
+  UpdateSandboxGroupCredentialRequest,
+  Schema26,
+  UpdateSandboxGroupCredentialError,
+  RenderOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1792, __c224, 0) as any as S.Schema<UpdateSandboxGroupCredentialRequest>,
+  output: __S(2041, __c255, 1) as any as S.Schema<Schema26>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
+  protocol: RenderProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSandboxGroupCredential",
 }));
 
 export type UpdateSecretFilesForBuildSourceError =
@@ -10547,9 +11907,10 @@ export const updateSecretFilesForBuildSource: API.OperationMethod<
   UpdateSecretFilesForBuildSourceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c194, 0) as any as S.Schema<UpdateSecretFilesForBuildSourceRequest>,
-  output: __S(946, __c118, 2) as any as S.Schema<UpdateSecretFilesForBuildSourceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1800, __c225, 0) as any as S.Schema<UpdateSecretFilesForBuildSourceRequest>,
+  output: __S(1154, __c144, 2) as any as S.Schema<UpdateSecretFilesForBuildSourceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10564,9 +11925,10 @@ export const updateSecretFilesForService: API.OperationMethod<
   UpdateSecretFilesForServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1560, __c195, 0) as any as S.Schema<UpdateSecretFilesForServiceRequest>,
-  output: __S(946, __c118, 2) as any as S.Schema<UpdateSecretFilesForServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRenderError],
+  input: __S(1840, __c230, 0) as any as S.Schema<UpdateSecretFilesForServiceRequest>,
+  output: __S(1154, __c144, 2) as any as S.Schema<UpdateSecretFilesForServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10581,26 +11943,28 @@ export const updateService: API.OperationMethod<
   UpdateServiceError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c196, 0) as any as S.Schema<UpdateServiceRequest>,
-  output: __S(1768, __c221, 0) as any as S.Schema<Service>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(1848, __c231, 0) as any as S.Schema<UpdateServiceRequest>,
+  output: __S(2072, __c259, 0) as any as S.Schema<Service>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateService",
 }));
 
-export type UpdateWebhookError = BadRequest | NotFound | RenderOpError;
+export type UpdateWebhookError = BadRequest | Forbidden | NotFound | RenderOpError;
 /** Update a webhook Update the webhook with the provided ID. */
 export const updateWebhook: API.OperationMethod<
   UpdateWebhookRequest,
-  Schema14,
+  Schema15,
   UpdateWebhookError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1576, __c197, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(1816, __c227, 0) as any as S.Schema<Schema14>,
-  errors: [BadRequest, NotFound, UnknownRenderError],
+  input: __S(1856, __c232, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(2128, __c266, 0) as any as S.Schema<Schema15>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10611,13 +11975,14 @@ export type UpdateWorkflowError = Forbidden | NotFound | RenderOpError;
 /** Update workflow Update the workflow service with the provided ID. */
 export const updateWorkflow: API.OperationMethod<
   UpdateWorkflowRequest,
-  Schema15,
+  Schema16,
   UpdateWorkflowError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1585, __c198, 1) as any as S.Schema<UpdateWorkflowRequest>,
-  output: __S(1833, __c229, 1) as any as S.Schema<Schema15>,
-  errors: [Forbidden, NotFound, UnknownRenderError],
+  input: __S(1865, __c233, 1) as any as S.Schema<UpdateWorkflowRequest>,
+  output: __S(2145, __c268, 1) as any as S.Schema<Schema16>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10637,16 +12002,17 @@ export const updateWorkspaceMember: API.OperationMethod<
   UpdateWorkspaceMemberError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1592, __c199, 0) as any as S.Schema<UpdateWorkspaceMemberRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<TeamMember>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRenderError],
+  input: __S(1872, __c234, 0) as any as S.Schema<UpdateWorkspaceMemberRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<TeamMember>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateWorkspaceMember",
 }));
 
-export type UpsertOwnerMetricsStreamError = BadRequest | RenderOpError;
+export type UpsertOwnerMetricsStreamError = BadRequest | Forbidden | RenderOpError;
 /** Create or update metrics stream Creates or updates the metrics stream for the specified workspace. */
 export const upsertOwnerMetricsStream: API.OperationMethod<
   UpsertOwnerMetricsStreamRequest,
@@ -10654,9 +12020,10 @@ export const upsertOwnerMetricsStream: API.OperationMethod<
   UpsertOwnerMetricsStreamError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c200, 0) as any as S.Schema<UpsertOwnerMetricsStreamRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<UpsertOwnerMetricsStreamResponse>,
-  errors: [BadRequest, UnknownRenderError],
+  input: __S(1880, __c235, 0) as any as S.Schema<UpsertOwnerMetricsStreamRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<UpsertOwnerMetricsStreamResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10671,9 +12038,10 @@ export const validateBlueprint: API.OperationMethod<
   ValidateBlueprintError,
   RenderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1640, __c205, 0) as any as S.Schema<ValidateBlueprintRequest>,
-  output: __S(1644, __c205, 4) as any as S.Schema<ValidateBlueprintResponse>,
-  errors: [BadRequest, Forbidden, UnknownRenderError],
+  input: __S(1888, __c236, 0) as any as S.Schema<ValidateBlueprintRequest>,
+  output: __S(1892, __c236, 4) as any as S.Schema<ValidateBlueprintResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -10698,39 +12066,261 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
-          percentage: S.Number,
-        }),
-      ).annotate({ identifier: "AutoscaleServiceRequestCriteriaCpu" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cpu: __S(8, __c1, 0),
-          memory: __S(8, __c1, 0),
-        }),
-      ).annotate({ identifier: "AutoscaleServiceRequestCriteria" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          serviceId: S.String.pipe(T.Label()),
-          enabled: S.Boolean,
-          min: S.Number,
-          max: S.Number,
-          criteria: __S(9, __c1, 1),
-        }).pipe(T.Http({ method: "PUT", uri: "/services/{serviceId}/autoscaling", code: 200 })),
-      ).annotate({ identifier: "AutoscaleServiceRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          min: S.Number,
-          max: S.Number,
-          criteria: __S(9, __c1, 1),
-        }),
-      ).annotate({ identifier: "Schema5" });
+          environmentId: S.String.pipe(T.Label()),
+          resourceIds: __S(16, __c2, 0),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/environments/{environmentId}/resources", code: 200 }),
+        ),
+      ).annotate({ identifier: "AddResourcesToEnvironmentRequest" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cidrBlock: S.String,
+          description: S.String,
+        }),
+      ).annotate({ identifier: "CidrBlockAndDescription" });
+    case 1:
+      return S.Array(__S(24, __c3, 0));
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          projectId: S.String,
+          databasesIds: __S(16, __c2, 0),
+          ipAllowList: S.optional(__S(25, __c3, 1)),
+          redisIds: __S(16, __c2, 0),
+          serviceIds: __S(16, __c2, 0),
+          envGroupIds: __S(16, __c2, 0),
+          protectedStatus: S.String,
+          networkIsolationEnabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "Environment" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          flowId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/flows/{flowId}", code: 200 })),
+      ).annotate({ identifier: "GetFlowRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          createdAt: S.String,
+          workflowId: S.optional(S.String),
+          workflowVersionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetFlowResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          flowRunId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/flow-runs/{flowRunId}", code: 200 })),
+      ).annotate({ identifier: "GetFlowRunRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+          seq: S.optional(S.Number),
+          subKey: S.optional(S.String),
+          flowAttempt: S.optional(S.Number),
+          kind: S.optional(S.String),
+          expected: S.optional(S.String),
+          actual: S.optional(S.String),
+          limit: S.optional(S.Number),
+          value: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetFlowRunResponseErrorDetails" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          attempt: S.Number,
+          status: S.String,
+          startedAt: S.optional(S.String),
+          completedAt: S.optional(S.String),
+          error: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetFlowRunResponseAttemptsItem" });
+    case 3:
+      return S.Array(__S(58, __c7, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          flowId: S.String,
+          status: S.String,
+          startedAt: S.optional(S.String),
+          completedAt: S.optional(S.String),
+          input: S.Unknown,
+          results: __S(2104, __c263, 0),
+          error: S.optional(S.String),
+          errorDetails: S.optional(__S(57, __c7, 1)),
+          attempts: __S(59, __c7, 3),
+        }),
+      ).annotate({ identifier: "GetFlowRunResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          flowRunId: S.String.pipe(T.Label()),
+          stepSeq: S.Number.pipe(T.Label()),
+          stepKey: S.optional(S.String.pipe(T.Query())),
+          includeAttempts: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/flow-runs/{flowRunId}/steps/{stepSeq}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetFlowRunStepRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          attempt: S.Number,
+          flowAttempt: S.Number,
+          startedAt: S.String,
+          completedAt: S.String,
+          retryAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "_03" });
+    case 2:
+      return S.Array(__S(65, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          failedAttempts: S.optional(__S(66, __c8, 2)),
+          seq: S.Number,
+          stepKey: S.String,
+          name: S.optional(S.String),
+          type: S.String,
+          status: S.String,
+          startedAt: S.String,
+          completedAt: S.optional(S.String),
+          wakeAt: S.optional(S.String),
+          childTaskRunId: S.optional(S.String),
+          input: S.optional(S.Unknown),
+          result: S.optional(S.NullOr(S.Unknown)),
+          error: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetFlowRunStepResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          flowRunId: S.String.pipe(T.Label()),
+          stepSeq: S.Number.pipe(T.Label()),
+          attempt: S.Number.pipe(T.Label()),
+          stepKey: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/flow-runs/{flowRunId}/steps/{stepSeq}/attempts/{attempt}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetFlowRunStepAttemptRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          attempt: S.Number,
+          flowAttempt: S.Number,
+          startedAt: S.String,
+          completedAt: S.String,
+          retryAt: S.optional(S.String),
+          error: S.String,
+        }),
+      ).annotate({ identifier: "GetFlowRunStepAttemptResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+          service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          host: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
+          quantile: S.optional(S.Number.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/metrics/http-latency", code: 200 })),
+      ).annotate({ identifier: "GetHttpLatencyRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+          service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          host: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
+          aggregateBy: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/metrics/http-requests", code: 200 })),
+      ).annotate({ identifier: "GetHttpRequestsRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+          service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/metrics/instance-count", code: 200 })),
+      ).annotate({ identifier: "GetInstanceCountRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10741,7 +12331,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetJobRequest" });
   }
 }
-function __c3(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10751,7 +12341,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetKeyValueRequest" });
   }
 }
-function __c4(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10762,14 +12352,42 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          internalConnectionString: S.String,
-          externalConnectionString: S.String,
-          cliCommand: S.String,
+          internalConnectionString: S.String.pipe(T.SensitiveValue({})),
+          externalConnectionString: S.String.pipe(T.SensitiveValue({})),
+          cliCommand: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "KeyValueConnectionInfo" });
   }
 }
-function __c5(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serviceId: S.String.pipe(T.Label()),
+          type: S.String,
+          source: S.String,
+          destination: S.String,
+          priority: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/services/{serviceId}/routes", code: 200 })),
+      ).annotate({ identifier: "AddRouteRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+          source: S.String,
+          destination: S.String,
+          priority: S.Number,
+        }),
+      ).annotate({ identifier: "Route" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10779,7 +12397,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetMaintenanceRequest" });
   }
 }
-function __c6(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10794,7 +12412,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetMaintenanceResponse" });
   }
 }
-function __c7(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10804,12 +12422,15 @@ function __c7(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
           instance: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/memory", code: 200 })),
       ).annotate({ identifier: "GetMemoryRequest" });
   }
 }
-function __c8(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10819,12 +12440,15 @@ function __c8(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
           instance: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/memory-limit", code: 200 })),
       ).annotate({ identifier: "GetMemoryLimitRequest" });
   }
 }
-function __c9(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10834,12 +12458,15 @@ function __c9(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
           instance: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/memory-target", code: 200 })),
       ).annotate({ identifier: "GetMemoryTargetRequest" });
   }
 }
-function __c10(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10849,7 +12476,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetOwnerRequest" });
   }
 }
-function __c11(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10859,7 +12486,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetOwnerLogStreamRequest" });
   }
 }
-function __c12(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10871,7 +12498,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetOwnerLogStreamResponse" });
   }
 }
-function __c13(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10880,14 +12507,14 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/owners/{ownerId}/members", code: 200 })),
       ).annotate({ identifier: "GetOwnerMembersRequest" });
     case 1:
-      return S.Array(__S(112, __c14, 0));
+      return S.Array(__S(216, __c27, 0));
     case 2:
-      return S.suspend(() => __S(105, __c13, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(209, __c26, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetOwnerMembersResponse",
       });
   }
 }
-function __c14(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10902,23 +12529,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "TeamMember" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cronJobId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/cron-jobs/{cronJobId}/runs", code: 200 })),
-      ).annotate({ identifier: "CancelCronJobRunRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelCronJobRunResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10928,7 +12539,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetOwnerMetricsStreamRequest" });
   }
 }
-function __c18(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10940,7 +12551,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "Schema10" });
   }
 }
-function __c19(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10952,7 +12563,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetOwnerNotificationSettingsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10966,7 +12577,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetOwnerNotificationSettingsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10976,7 +12587,44 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetPostgresRequest" });
   }
 }
-function __c22(j: number): any {
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          percentage: S.Number,
+        }),
+      ).annotate({ identifier: "AutoscaleServiceRequestCriteriaCpu" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cpu: __S(264, __c33, 0),
+          memory: __S(264, __c33, 0),
+        }),
+      ).annotate({ identifier: "AutoscaleServiceRequestCriteria" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          serviceId: S.String.pipe(T.Label()),
+          enabled: S.Boolean,
+          min: S.Number,
+          max: S.Number,
+          criteria: __S(265, __c33, 1),
+        }).pipe(T.Http({ method: "PUT", uri: "/services/{serviceId}/autoscaling", code: 200 })),
+      ).annotate({ identifier: "AutoscaleServiceRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          min: S.Number,
+          max: S.Number,
+          criteria: __S(265, __c33, 1),
+        }),
+      ).annotate({ identifier: "Schema5" });
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10990,16 +12638,42 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           password: S.String.pipe(T.SensitiveValue({})),
-          internalConnectionString: S.String,
-          externalConnectionString: S.String,
-          internalConnectionPoolString: S.optional(S.String),
-          externalConnectionPoolString: S.optional(S.String),
-          psqlCommand: S.String,
+          internalConnectionString: S.String.pipe(T.SensitiveValue({})),
+          externalConnectionString: S.String.pipe(T.SensitiveValue({})),
+          internalConnectionPoolString: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          externalConnectionPoolString: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          psqlCommand: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "PostgresConnectionInfo" });
   }
 }
-function __c23(j: number): any {
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/metrics/postgres-database-size", code: 200 })),
+      ).annotate({ identifier: "GetPostgresDatabaseSizeRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/metrics/postgres-load", code: 200 })),
+      ).annotate({ identifier: "GetPostgresLoadRequest" });
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11016,7 +12690,90 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetPostgresRecoveryInfoResponse" });
   }
 }
-function __c24(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/metrics/postgres-replication-slot-active", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetPostgresReplicationSlotActiveRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/metrics/postgres-replication-slot-lag", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetPostgresReplicationSlotLagRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/metrics/postgres-replication-slot-retained-wal",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPostgresReplicationSlotRetainedWalRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/metrics/postgres-transaction-id-exhaustion", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetPostgresTransactionIdExhaustionRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/metrics/postgres-transaction-id-exhaustion-limit",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPostgresTransactionIdExhaustionLimitRequest" });
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11026,7 +12783,23 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c25(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cronJobId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/cron-jobs/{cronJobId}/runs", code: 200 })),
+      ).annotate({ identifier: "CancelCronJobRunRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelCronJobRunResponse" });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11038,7 +12811,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetRegistryCredentialRequest" });
   }
 }
-function __c26(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11047,11 +12820,14 @@ function __c26(j: number): any {
           endTime: S.optional(S.String.pipe(T.Query())),
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/replication-lag", code: 200 })),
       ).annotate({ identifier: "GetReplicationLagRequest" });
   }
 }
-function __c27(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11061,7 +12837,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetResourceLogStreamRequest" });
   }
 }
-function __c28(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11073,7 +12849,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetResourceLogStreamResponse" });
   }
 }
-function __c29(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11084,79 +12860,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetSandboxRequest" });
   }
 }
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.optional(S.NullOr(S.String)),
-          sandboxGroupId: S.optional(S.String),
-          status: S.String,
-          plan: S.Unknown,
-          networkPolicy: __S(1706, __c213, 2),
-          region: S.String,
-          timeoutSeconds: S.Number,
-          idleTimeoutSeconds: S.Number,
-          createdAt: S.String,
-          terminatedAt: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "Schema21" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          serviceId: S.String.pipe(T.Label()),
-          deployId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/services/{serviceId}/deploys/{deployId}/cancel",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelDeployRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          message: S.optional(S.String),
-          createdAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeployCommit" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ref: S.optional(S.String),
-          sha: S.optional(S.String),
-          registryCredential: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeployImage" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          buildId: S.optional(S.String),
-          commit: S.optional(__S(256, __c32, 0)),
-          image: S.optional(__S(257, __c32, 1)),
-          status: S.optional(S.String),
-          trigger: S.optional(S.String),
-          startedAt: S.optional(S.String),
-          finishedAt: S.optional(S.String),
-          createdAt: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Deploy" });
-  }
-}
-function __c33(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11173,7 +12877,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetSandboxBuildRequest" });
   }
 }
-function __c34(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11185,7 +12889,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetSandboxExecutionRequest" });
   }
 }
-function __c35(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11203,7 +12907,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetSandboxExecutionResponse" });
   }
 }
-function __c36(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11213,7 +12917,36 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetSandboxGroupRequest" });
   }
 }
-function __c37(j: number): any {
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxGroupId: S.String.pipe(T.Label()),
+          credentialId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/sandbox-groups/{sandboxGroupId}/credentials/{credentialId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetSandboxGroupCredentialRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          port: S.Number.pipe(T.Label()),
+          ownerId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/ports/{port}", code: 200 })),
+      ).annotate({ identifier: "GetSandboxPortRequest" });
+  }
+}
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11231,28 +12964,59 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetSandboxSnapshotRequest" });
   }
 }
-function __c38(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          sandboxGroupId: S.String,
-          sourceSandboxId: S.String,
-          name: S.optional(S.NullOr(S.String)),
-          kind: S.String,
-          status: S.String,
-          plan: S.Unknown,
-          requestedAt: S.String,
-          capturedAt: S.optional(S.NullOr(S.String)),
-          expiresAt: S.String,
-          sizeBytes: S.optional(S.NullOr(S.Number)),
-          error: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "Schema25" });
+          serviceId: S.String.pipe(T.Label()),
+          deployId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/services/{serviceId}/deploys/{deployId}/cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelDeployRequest" });
   }
 }
-function __c39(j: number): any {
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          message: S.optional(S.String),
+          createdAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeployCommit" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ref: S.optional(S.String),
+          sha: S.optional(S.String),
+          registryCredential: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "DeployImage" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          buildId: S.optional(S.String),
+          commit: S.optional(__S(472, __c59, 0)),
+          image: S.optional(__S(473, __c59, 1)),
+          status: S.optional(S.String),
+          trigger: S.optional(S.String),
+          startedAt: S.optional(S.String),
+          finishedAt: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Deploy" });
+  }
+}
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11269,7 +13033,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetSecretFileRequest" });
   }
 }
-function __c40(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11279,7 +13043,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetServiceRequest" });
   }
 }
-function __c41(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11295,7 +13059,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetServiceNotificationOverridesRequest" });
   }
 }
-function __c42(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11307,7 +13071,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetServiceNotificationOverridesResponse" });
   }
 }
-function __c43(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11320,12 +13084,12 @@ function __c43(j: number): any {
         S.Struct({
           type: S.String,
           dedicatedIpId: S.optional(S.String),
-          ips: __S(2256, __c282, 0),
+          ips: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "OutboundIps" });
   }
 }
-function __c44(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11335,7 +13099,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetTaskRequest" });
   }
 }
-function __c45(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11343,52 +13107,9 @@ function __c45(j: number): any {
           taskRunId: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/task-runs/{taskRunId}", code: 200 })),
       ).annotate({ identifier: "GetTaskRunRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          taskRunId: S.optional(S.String),
-          attempt: S.Number,
-          status: S.String,
-          enqueuedAt: S.optional(S.String),
-          startedAt: S.String,
-          completedAt: S.optional(S.String),
-          error: S.optional(S.String),
-          results: S.optional(__S(2440, __c305, 0)),
-        }),
-      ).annotate({ identifier: "GetTaskRunResponseAttemptsItem" });
-    case 2:
-      return S.Array(__S(361, __c45, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          taskId: S.String,
-          status: S.String,
-          results: __S(2440, __c305, 0),
-          error: S.optional(S.String),
-          startedAt: S.optional(S.String),
-          completedAt: S.optional(S.String),
-          input: S.Unknown,
-          parentTaskRunId: S.String,
-          parentTaskAttempt: S.optional(S.Number),
-          rootTaskRunId: S.String,
-          retries: S.Number,
-          attempts: __S(362, __c45, 2),
-        }),
-      ).annotate({ identifier: "GetTaskRunResponse" });
   }
 }
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          flowRunId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/flow-runs/{flowRunId}", code: 200 })),
-      ).annotate({ identifier: "CancelFlowRunRequest" });
-  }
-}
-function __c47(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11403,7 +13124,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetTaskRunsCompletedRequest" });
   }
 }
-function __c48(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11416,7 +13137,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetTaskRunsQueuedRequest" });
   }
 }
-function __c49(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11432,7 +13153,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c50(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11442,7 +13163,17 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c51(j: number): any {
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          flowRunId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/flow-runs/{flowRunId}", code: 200 })),
+      ).annotate({ identifier: "CancelFlowRunRequest" });
+  }
+}
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11452,7 +13183,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetWorkflowRequest" });
   }
 }
-function __c52(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11462,21 +13193,21 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetWorkflowVersionRequest" });
   }
 }
-function __c53(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          workflowId: S.String,
-          name: S.String,
-          createdAt: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "GetWorkflowVersionResponse" });
+          sandboxId: S.String.pipe(T.Label()),
+          port: S.Number.pipe(T.Label()),
+          ownerId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/sandboxes/{sandboxId}/ports/{port}", code: 200 }),
+        ),
+      ).annotate({ identifier: "HideSandboxPortRequest" });
   }
 }
-function __c54(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11493,7 +13224,51 @@ function __c54(j: number): any {
       ).annotate({ identifier: "LinkEnvGroupToBuildSourceRequest" });
   }
 }
-function __c55(j: number): any {
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          buildSourceId: S.String.pipe(T.Label()),
+          serviceIds: __S(16, __c2, 0),
+          deploy: S.optional(__S(616, __c77, 0)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/build-sources/{buildSourceId}/services", code: 200 }),
+        ),
+      ).annotate({ identifier: "LinkServicesToBuildSourceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          serviceId: S.String,
+          status: S.String,
+          deployId: S.optional(S.String),
+          deploySkippedReason: S.optional(S.String),
+          error: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LinkServicesToBuildSourceResponseServicesItem" });
+    case 2:
+      return S.Array(__S(609, __c76, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          build: S.optional(__S(2536, __c317, 0)),
+          services: __S(610, __c76, 2),
+        }),
+      ).annotate({ identifier: "LinkServicesToBuildSourceResponse" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serviceScope: S.String,
+          serviceIds: S.optional(__S(16, __c2, 0)),
+        }),
+      ).annotate({ identifier: "Deploy2" });
+  }
+}
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11510,7 +13285,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "LinkServiceToEnvGroupRequest" });
   }
 }
-function __c56(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11520,33 +13295,36 @@ function __c56(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/filters/application", code: 200 })),
       ).annotate({ identifier: "ListApplicationFilterValuesRequest" });
   }
 }
-function __c57(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
-          values: S.optional(__S(2256, __c282, 0)),
+          values: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "ListApplicationFilterValuesResponseBodyItem" });
     case 1:
-      return S.Array(__S(456, __c57, 0));
+      return S.Array(__S(640, __c80, 0));
     case 2:
-      return S.suspend(() => __S(457, __c57, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(641, __c80, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListApplicationFilterValuesResponse",
       });
   }
 }
-function __c58(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/blueprints", code: 200 })),
@@ -11568,49 +13346,19 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          blueprint: __S(465, __c58, 1),
+          blueprint: __S(649, __c81, 1),
           cursor: S.String,
         }),
       ).annotate({ identifier: "BlueprintWithCursor" });
     case 3:
-      return S.Array(__S(466, __c58, 2));
+      return S.Array(__S(650, __c81, 2));
     case 4:
-      return S.suspend(() => __S(467, __c58, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(651, __c81, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListBlueprintsResponse",
       });
   }
 }
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          serviceId: S.String.pipe(T.Label()),
-          jobId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/services/{serviceId}/jobs/{jobId}/cancel", code: 200 }),
-        ),
-      ).annotate({ identifier: "CancelJobRequest" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          serviceId: S.String,
-          startCommand: S.String,
-          planId: S.String,
-          status: S.optional(S.String),
-          createdAt: S.String,
-          startedAt: S.optional(S.String),
-          finishedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Schema7" });
-  }
-}
-function __c61(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11630,7 +13378,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          commit: __S(488, __c61, 0),
+          commit: __S(656, __c82, 0),
           startedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
           state: S.String,
@@ -11639,19 +13387,19 @@ function __c61(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sync: __S(490, __c61, 2),
+          sync: __S(658, __c82, 2),
           cursor: S.String,
         }),
       ).annotate({ identifier: "SyncWithCursor" });
     case 4:
-      return S.Array(__S(491, __c61, 3));
+      return S.Array(__S(659, __c82, 3));
     case 5:
-      return S.suspend(() => __S(492, __c61, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(660, __c82, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListBlueprintSyncsResponse",
       });
   }
 }
-function __c62(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11664,25 +13412,55 @@ function __c62(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          build: __S(2202, __c275, 2),
+          build: __S(2536, __c317, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "ListBuildsInBuildSourceResponseBodyItem" });
     case 2:
-      return S.Array(__S(497, __c62, 1));
+      return S.Array(__S(665, __c83, 1));
     case 3:
-      return S.suspend(() => __S(498, __c62, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(666, __c83, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListBuildsInBuildSourceResponse",
       });
   }
 }
-function __c63(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          serviceId: S.String.pipe(T.Label()),
+          jobId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/services/{serviceId}/jobs/{jobId}/cancel", code: 200 }),
+        ),
+      ).annotate({ identifier: "CancelJobRequest" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          serviceId: S.String,
+          startCommand: S.String,
+          planId: S.String,
+          status: S.optional(S.String),
+          createdAt: S.String,
+          startedAt: S.optional(S.String),
+          finishedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Schema7" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           projectId: S.optional(S.String.pipe(T.Query())),
           includePreviews: S.optional(S.Boolean.pipe(T.Query())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
@@ -11696,19 +13474,19 @@ function __c63(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          buildSource: __S(914, __c114, 2),
+          buildSource: __S(1114, __c139, 2),
           cursor: S.String,
         }),
       ).annotate({ identifier: "ListBuildSourcesResponseBodyItem" });
     case 2:
-      return S.Array(__S(505, __c63, 1));
+      return S.Array(__S(689, __c86, 1));
     case 3:
-      return S.suspend(() => __S(506, __c63, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(690, __c86, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListBuildSourcesResponse",
       });
   }
 }
-function __c64(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11716,7 +13494,7 @@ function __c64(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           domainType: S.optional(S.String.pipe(T.Query())),
           verificationStatus: S.optional(S.String.pipe(T.Query())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
@@ -11726,19 +13504,19 @@ function __c64(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          customDomain: __S(1017, __c127, 1),
+          customDomain: __S(1217, __c152, 1),
           cursor: S.String,
         }),
       ).annotate({ identifier: "CustomDomainWithCursor" });
     case 2:
-      return S.Array(__S(513, __c64, 1));
+      return S.Array(__S(697, __c87, 1));
     case 3:
-      return S.suspend(() => __S(514, __c64, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(698, __c87, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCustomDomainsResponse",
       });
   }
 }
-function __c65(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11748,20 +13526,20 @@ function __c65(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/dedicated-ips", code: 200 })),
       ).annotate({ identifier: "ListDedicatedIpsRequest" });
     case 1:
-      return S.Array(__S(1112, __c139, 0));
+      return S.Array(__S(1312, __c164, 0));
     case 2:
-      return S.suspend(() => __S(521, __c65, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(705, __c88, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDedicatedIpsResponse",
       });
   }
 }
-function __c66(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Label()),
-          status: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          status: S.optional(__S(1832, __c229, 0).pipe(T.Query())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
@@ -11775,31 +13553,31 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deploy: S.optional(__S(258, __c32, 2)),
+          deploy: S.optional(__S(474, __c59, 2)),
           cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeployWithCursor" });
     case 2:
-      return S.Array(__S(529, __c66, 1));
+      return S.Array(__S(713, __c89, 1));
     case 3:
-      return S.suspend(() => __S(530, __c66, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(714, __c89, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDeploysResponse",
       });
   }
 }
-function __c67(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          diskId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          diskId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          serviceId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          serviceId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/disks", code: 200 })),
@@ -11807,30 +13585,30 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          disk: __S(1864, __c233, 0),
+          disk: __S(2320, __c290, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "DiskWithCursor" });
     case 2:
-      return S.Array(__S(537, __c67, 1));
+      return S.Array(__S(721, __c90, 1));
     case 3:
-      return S.suspend(() => __S(538, __c67, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(722, __c90, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDisksResponse",
       });
   }
 }
-function __c68(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/env-groups", code: 200 })),
@@ -11843,31 +13621,38 @@ function __c68(j: number): any {
           ownerId: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          serviceLinks: __S(1297, __c162, 1),
+          serviceLinks: __S(1497, __c187, 1),
           environmentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvGroupMeta" });
     case 2:
-      return S.Array(__S(545, __c68, 1));
+      return S.suspend(() =>
+        S.Struct({
+          envGroup: __S(729, __c91, 1),
+          cursor: S.String,
+        }),
+      ).annotate({ identifier: "EnvGroupWithCursor" });
     case 3:
-      return S.suspend(() => __S(546, __c68, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.Array(__S(730, __c91, 2));
+    case 4:
+      return S.suspend(() => __S(731, __c91, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListEnvGroupsResponse",
       });
   }
 }
-function __c69(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          projectId: __S(2256, __c282, 0).pipe(T.Query()),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          projectId: __S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/environments", code: 200 })),
@@ -11875,19 +13660,19 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          environment: __S(2272, __c284, 0),
+          environment: __S(32, __c4, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "EnvironmentWithCursor" });
     case 2:
-      return S.Array(__S(553, __c69, 1));
+      return S.Array(__S(737, __c92, 1));
     case 3:
-      return S.suspend(() => __S(554, __c69, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(738, __c92, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListEnvironmentsResponse",
       });
   }
 }
-function __c70(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11913,59 +13698,49 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          event: __S(561, __c70, 1),
+          event: __S(745, __c93, 1),
           cursor: S.String,
         }),
       ).annotate({ identifier: "ServiceEventWithCursor" });
     case 3:
-      return S.Array(__S(562, __c70, 2));
+      return S.Array(__S(746, __c93, 2));
     case 4:
-      return S.suspend(() => __S(563, __c70, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(747, __c93, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListEventsResponse",
       });
   }
 }
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          taskRunId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/task-runs/{taskRunId}", code: 200 })),
-      ).annotate({ identifier: "CancelTaskRunRequest" });
-  }
-}
-function __c72(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          flowSlug: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          flowId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          status: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowVersionId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          flowSlug: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          flowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          status: S.optional(__S(1832, __c229, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          workflowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/flow-runs", code: 200 })),
       ).annotate({ identifier: "ListFlowRunsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          flowRun: __S(584, __c73, 0),
+          flowRun: __S(760, __c95, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "FlowRunWithCursor" });
     case 2:
-      return S.Array(__S(577, __c72, 1));
+      return S.Array(__S(753, __c94, 1));
     case 3:
-      return S.suspend(() => __S(578, __c72, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(754, __c94, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListFlowRunsResponse",
       });
   }
 }
-function __c73(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11976,10 +13751,10 @@ function __c73(j: number): any {
           startedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Schema20" });
+      ).annotate({ identifier: "Schema21" });
   }
 }
-function __c74(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12004,26 +13779,36 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "ListFlowRunStepsResponseStepsItem" });
     case 2:
-      return S.Array(__S(593, __c74, 1));
+      return S.Array(__S(769, __c96, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          steps: __S(594, __c74, 2),
+          steps: __S(770, __c96, 2),
           cursor: S.optional(S.String),
           hasMore: S.Boolean,
         }),
       ).annotate({ identifier: "ListFlowRunStepsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          flowSlug: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowVersionId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          taskRunId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/task-runs/{taskRunId}", code: 200 })),
+      ).annotate({ identifier: "CancelTaskRunRequest" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          flowSlug: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          workflowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/flows", code: 200 })),
@@ -12031,27 +13816,27 @@ function __c75(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          flow: __S(2424, __c303, 0),
+          flow: __S(48, __c6, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "FlowWithCursor" });
     case 2:
-      return S.Array(__S(601, __c75, 1));
+      return S.Array(__S(785, __c98, 1));
     case 3:
-      return S.suspend(() => __S(602, __c75, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(786, __c98, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListFlowsResponse",
       });
   }
 }
-function __c76(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Label()),
-          path: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          value: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          path: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          value: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/services/{serviceId}/headers", code: 200 })),
@@ -12059,19 +13844,19 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          header: __S(1960, __c245, 0),
+          header: __S(2416, __c302, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "HeaderWithCursor" });
     case 2:
-      return S.Array(__S(609, __c76, 1));
+      return S.Array(__S(793, __c99, 1));
     case 3:
-      return S.suspend(() => __S(610, __c76, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(794, __c99, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListHeadersResponse",
       });
   }
 }
-function __c77(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12081,13 +13866,16 @@ function __c77(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
           host: S.optional(S.String.pipe(T.Query())),
           statusCode: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/filters/http", code: 200 })),
       ).annotate({ identifier: "ListHttpFilterValuesRequest" });
   }
 }
-function __c78(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12100,17 +13888,19 @@ function __c78(j: number): any {
         S.Struct({
           id: S.String,
           createdAt: S.String,
+          status: S.optional(S.String),
+          ready: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ServiceInstance" });
     case 2:
-      return S.Array(__S(625, __c78, 1));
+      return S.Array(__S(809, __c101, 1));
     case 3:
-      return S.suspend(() => __S(626, __c78, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(810, __c101, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListInstancesResponse",
       });
   }
 }
-function __c79(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12118,7 +13908,7 @@ function __c79(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          status: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           startedBefore: S.optional(S.String.pipe(T.Query())),
@@ -12130,31 +13920,31 @@ function __c79(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          job: __S(480, __c60, 0),
+          job: __S(680, __c85, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "JobWithCursor" });
     case 2:
-      return S.Array(__S(633, __c79, 1));
+      return S.Array(__S(817, __c102, 1));
     case 3:
-      return S.suspend(() => __S(634, __c79, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(818, __c102, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListJobResponse",
       });
   }
 }
-function __c80(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          region: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          region: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/key-value", code: 200 })),
@@ -12169,9 +13959,9 @@ function __c80(j: number): any {
           region: S.String,
           plan: S.String,
           name: S.String,
-          owner: __S(1520, __c190, 0),
-          options: __S(1496, __c187, 0),
-          ipAllowList: __S(2265, __c283, 1),
+          owner: __S(1720, __c215, 0),
+          options: __S(1696, __c212, 0),
+          ipAllowList: __S(25, __c3, 1),
           environmentId: S.optional(S.String),
           version: S.String,
           dashboardUrl: S.String,
@@ -12180,19 +13970,19 @@ function __c80(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keyValue: __S(641, __c80, 1),
+          keyValue: __S(825, __c103, 1),
           cursor: S.String,
         }),
       ).annotate({ identifier: "KeyValueWithCursor" });
     case 3:
-      return S.Array(__S(642, __c80, 2));
+      return S.Array(__S(826, __c103, 2));
     case 4:
-      return S.suspend(() => __S(643, __c80, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(827, __c103, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListKeyValueResponse",
       });
   }
 }
-function __c81(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12201,18 +13991,22 @@ function __c81(j: number): any {
           startTime: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
-          resource: __S(2256, __c282, 0).pipe(T.Query()),
-          instance: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          host: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          statusCode: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          method: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          task: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          taskRun: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          sandbox: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          level: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          type: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          text: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          path: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          resource: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
+          instance: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          host: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          statusCode: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          method: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          task: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          taskRun: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          sandbox: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          build: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          level: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          type: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          text: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          path: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/logs", code: 200 })),
       ).annotate({ identifier: "ListLogsRequest" });
@@ -12224,30 +14018,30 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "SchemaLabelsItem" });
     case 2:
-      return S.Array(__S(649, __c81, 1));
+      return S.Array(__S(833, __c104, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           message: S.String,
           timestamp: S.String,
-          labels: __S(650, __c81, 2),
+          labels: __S(834, __c104, 2),
         }),
       ).annotate({ identifier: "Schema8" });
     case 4:
-      return S.Array(__S(651, __c81, 3));
+      return S.Array(__S(835, __c104, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           hasMore: S.Boolean,
           nextStartTime: S.String,
           nextEndTime: S.String,
-          logs: __S(652, __c81, 4),
+          logs: __S(836, __c104, 4),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
 }
-function __c82(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12257,32 +14051,80 @@ function __c82(j: number): any {
           startTime: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
-          resource: __S(2256, __c282, 0).pipe(T.Query()),
-          instance: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          host: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          statusCode: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          method: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          task: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          taskRun: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          sandbox: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          level: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          type: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          text: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          path: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          resource: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
+          instance: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          host: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          statusCode: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          method: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          task: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          taskRun: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          sandbox: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          build: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          level: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          type: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          text: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          path: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/logs/values", code: 200 })),
       ).annotate({ identifier: "ListLogsValuesRequest" });
   }
 }
-function __c83(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(2256, __c282, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(16, __c2, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListLogsValuesResponse",
       });
   }
 }
-function __c84(j: number): any {
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          state: S.optional(__S(1832, __c229, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/maintenance", code: 200 })),
+      ).annotate({ identifier: "ListMaintenanceRequest" });
+    case 1:
+      return S.Array(__S(152, __c19, 0));
+    case 2:
+      return S.suspend(() => __S(857, __c107, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListMaintenanceResponse",
+      });
+  }
+}
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          serviceId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/notification-settings/overrides", code: 200 })),
+      ).annotate({ identifier: "ListNotificationOverridesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          override: __S(504, __c63, 0),
+          cursor: S.String,
+        }),
+      ).annotate({ identifier: "NotificationOverrideWithCursor" });
+    case 2:
+      return S.Array(__S(865, __c108, 1));
+    case 3:
+      return S.suspend(() => __S(866, __c108, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListNotificationOverridesResponse",
+      });
+  }
+}
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12301,65 +14143,21 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ConnectSandboxFilesRequest" });
   }
 }
-function __c85(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           executionId: S.String,
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           uri: S.String,
           method: S.String,
           expiresAt: S.String,
         }),
-      ).annotate({ identifier: "Schema26" });
+      ).annotate({ identifier: "Schema29" });
   }
 }
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resourceId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          state: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/maintenance", code: 200 })),
-      ).annotate({ identifier: "ListMaintenanceRequest" });
-    case 1:
-      return S.Array(__S(48, __c6, 0));
-    case 2:
-      return S.suspend(() => __S(689, __c86, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListMaintenanceResponse",
-      });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          serviceId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/notification-settings/overrides", code: 200 })),
-      ).annotate({ identifier: "ListNotificationOverridesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          override: __S(336, __c42, 0),
-          cursor: S.String,
-        }),
-      ).annotate({ identifier: "NotificationOverrideWithCursor" });
-    case 2:
-      return S.Array(__S(697, __c87, 1));
-    case 3:
-      return S.suspend(() => __S(698, __c87, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListNotificationOverridesResponse",
-      });
-  }
-}
-function __c88(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12374,7 +14172,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "ListOrganizationAuditLogsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12391,26 +14189,26 @@ function __c89(j: number): any {
           timestamp: S.String,
           event: S.String,
           status: S.String,
-          actor: __S(712, __c89, 0),
-          metadata: __S(1712, __c214, 0),
+          actor: __S(896, __c112, 0),
+          metadata: __S(1976, __c247, 0),
         }),
       ).annotate({ identifier: "AuditLog" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           cursor: S.String,
-          auditLog: __S(713, __c89, 1),
+          auditLog: __S(897, __c112, 1),
         }),
       ).annotate({ identifier: "AuditLogWithCursor" });
     case 3:
-      return S.Array(__S(714, __c89, 2));
+      return S.Array(__S(898, __c112, 2));
     case 4:
-      return S.suspend(() => __S(715, __c89, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(899, __c112, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListOrganizationAuditLogsResponse",
       });
   }
 }
-function __c90(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12425,13 +14223,13 @@ function __c90(j: number): any {
       ).annotate({ identifier: "ListOwnerAuditLogsRequest" });
   }
 }
-function __c91(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          email: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          email: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/owners", code: 200 })),
@@ -12439,49 +14237,49 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          owner: S.optional(__S(1520, __c190, 0)),
+          owner: S.optional(__S(1720, __c215, 0)),
           cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "OwnerWithCursor" });
     case 2:
-      return S.Array(__S(729, __c91, 1));
+      return S.Array(__S(913, __c114, 1));
     case 3:
-      return S.suspend(() => __S(730, __c91, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(914, __c114, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListOwnersResponse",
       });
   }
 }
-function __c92(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String.pipe(T.Query())),
-          endTime: S.optional(S.String.pipe(T.Query())),
-          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
           host: S.optional(S.String.pipe(T.Query())),
           statusCode: S.optional(S.String.pipe(T.Query())),
           path: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/filters/path", code: 200 })),
       ).annotate({ identifier: "ListPathFilterValuesRequest" });
   }
 }
-function __c93(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          region: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
-          suspended: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          region: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
+          suspended: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           includeReplicas: S.optional(S.Boolean.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -12491,26 +14289,28 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          ipAllowList: __S(2265, __c283, 1),
+          ipAllowList: __S(25, __c3, 1),
           createdAt: S.String,
           updatedAt: S.String,
           expiresAt: S.optional(S.String),
           databaseName: S.String,
           databaseUser: S.String,
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
           environmentId: S.optional(S.String),
           highAvailabilityEnabled: S.Boolean,
           name: S.String,
-          owner: __S(1520, __c190, 0),
+          owner: __S(1720, __c215, 0),
           plan: S.String,
           diskSizeGB: S.optional(S.Number),
           primaryPostgresID: S.optional(S.String),
           region: S.String,
-          readReplicas: __S(896, __c112, 0),
+          readReplicas: __S(1096, __c137, 0),
           role: S.String,
           status: S.String,
           version: S.String,
+          minorVersion: S.optional(S.String),
           suspended: S.String,
-          suspenders: __S(1632, __c204, 0),
+          suspenders: __S(1832, __c229, 0),
           dashboardUrl: S.String,
           diskAutoscalingEnabled: S.Boolean,
           connectionPool: S.String,
@@ -12519,19 +14319,19 @@ function __c93(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          postgres: __S(745, __c93, 1),
+          postgres: __S(929, __c116, 1),
           cursor: S.String,
         }),
       ).annotate({ identifier: "PostgresWithCursor" });
     case 3:
-      return S.Array(__S(746, __c93, 2));
+      return S.Array(__S(930, __c116, 2));
     case 4:
-      return S.suspend(() => __S(747, __c93, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(931, __c116, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPostgresResponse",
       });
   }
 }
-function __c94(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12548,14 +14348,14 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "ListPostgresExportResponseBodyItem" });
     case 2:
-      return S.Array(__S(753, __c94, 1));
+      return S.Array(__S(937, __c117, 1));
     case 3:
-      return S.suspend(() => __S(754, __c94, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(938, __c117, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPostgresExportResponse",
       });
   }
 }
-function __c95(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12584,16 +14384,16 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "ListPostgresProcessesResponseProcessesItem" });
     case 2:
-      return S.Array(__S(761, __c95, 1));
+      return S.Array(__S(945, __c118, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          processes: __S(762, __c95, 2),
+          processes: __S(946, __c118, 2),
         }),
       ).annotate({ identifier: "ListPostgresProcessesResponse" });
   }
 }
-function __c96(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12612,35 +14412,16 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "ListPostgresSizesResponseSizesItem" });
     case 2:
-      return S.Array(__S(769, __c96, 1));
+      return S.Array(__S(953, __c119, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sizes: __S(770, __c96, 2),
+          sizes: __S(954, __c119, 2),
         }),
       ).annotate({ identifier: "ListPostgresSizesResponse" });
   }
 }
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          operation: S.String.pipe(T.Label()),
-          ownerId: S.optional(S.String.pipe(T.Query())),
-          command: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/sandboxes/{sandboxId}/runs/{operation}/token",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ConnectSandboxRunRequest" });
-  }
-}
-function __c98(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12660,16 +14441,16 @@ function __c98(j: number): any {
         }),
       ).annotate({ identifier: "ListPostgresTableScansResponseTableScansItem" });
     case 2:
-      return S.Array(__S(785, __c98, 1));
+      return S.Array(__S(961, __c120, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tableScans: __S(786, __c98, 2),
+          tableScans: __S(962, __c120, 2),
         }),
       ).annotate({ identifier: "ListPostgresTableScansResponse" });
   }
 }
-function __c99(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12704,16 +14485,34 @@ function __c99(j: number): any {
         }),
       ).annotate({ identifier: "ListPostgresTopQueriesResponseTopQueriesItem" });
     case 2:
-      return S.Array(__S(793, __c99, 1));
+      return S.Array(__S(969, __c121, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          topQueries: __S(794, __c99, 2),
+          topQueries: __S(970, __c121, 2),
         }),
       ).annotate({ identifier: "ListPostgresTopQueriesResponse" });
   }
 }
-function __c100(j: number): any {
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          operation: S.String.pipe(T.Label()),
+          ownerId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/sandboxes/{sandboxId}/runs/{operation}/token",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ConnectSandboxRunRequest" });
+  }
+}
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12731,24 +14530,24 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "ListPostgresUsersResponseBodyItem" });
     case 2:
-      return S.Array(__S(801, __c100, 1));
+      return S.Array(__S(985, __c123, 1));
     case 3:
-      return S.suspend(() => __S(802, __c100, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(986, __c123, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPostgresUsersResponse",
       });
   }
 }
-function __c101(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
@@ -12756,73 +14555,73 @@ function __c101(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          project: __S(1672, __c209, 0),
+          project: __S(1920, __c240, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "ProjectWithCursor" });
     case 2:
-      return S.Array(__S(809, __c101, 1));
+      return S.Array(__S(993, __c124, 1));
     case 3:
-      return S.suspend(() => __S(810, __c101, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(994, __c124, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListProjectsResponse",
       });
   }
 }
-function __c102(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          username: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          type: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          username: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          type: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/registrycredentials", code: 200 })),
       ).annotate({ identifier: "ListRegistryCredentialsRequest" });
     case 1:
-      return S.Array(__S(1688, __c211, 0));
+      return S.Array(__S(1936, __c242, 0));
     case 2:
-      return S.suspend(() => __S(817, __c102, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1001, __c125, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRegistryCredentialsResponse",
       });
   }
 }
-function __c103(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          logStreamId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          resourceId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          setting: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          logStreamId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          resourceId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          setting: S.optional(__S(1832, __c229, 0).pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/logs/streams/resource", code: 200 })),
       ).annotate({ identifier: "ListResourceLogStreamsRequest" });
     case 1:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(392, __c49, 0));
     case 2:
-      return S.suspend(() => __S(825, __c103, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1009, __c126, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListResourceLogStreamsResponse",
       });
   }
 }
-function __c104(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Label()),
-          type: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
-          source: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          destination: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          type: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
+          source: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          destination: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/services/{serviceId}/routes", code: 200 })),
@@ -12830,19 +14629,19 @@ function __c104(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          route: __S(2368, __c296, 0),
+          route: __S(136, __c17, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "RouteWithCursor" });
     case 2:
-      return S.Array(__S(833, __c104, 1));
+      return S.Array(__S(1017, __c127, 1));
     case 3:
-      return S.suspend(() => __S(834, __c104, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1018, __c127, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRoutesResponse",
       });
   }
 }
-function __c105(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12851,7 +14650,7 @@ function __c105(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          status: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/sandbox-groups/{sandboxGroupId}/builds", code: 200 }),
         ),
@@ -12859,19 +14658,19 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          build: __S(1729, __c216, 1),
+          build: __S(2001, __c250, 1),
           cursor: S.String,
         }),
       ).annotate({ identifier: "SandboxBuildWithCursor" });
     case 2:
-      return S.Array(__S(841, __c105, 1));
+      return S.Array(__S(1025, __c128, 1));
     case 3:
-      return S.suspend(() => __S(842, __c105, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1026, __c128, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSandboxBuildsResponse",
       });
   }
 }
-function __c106(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12881,25 +14680,41 @@ function __c106(j: number): any {
           name: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          status: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes", code: 200 })),
       ).annotate({ identifier: "ListSandboxesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sandbox: __S(240, __c30, 0),
+          id: S.String,
+          name: S.optional(S.NullOr(S.String)),
+          sandboxGroupId: S.optional(S.String),
+          status: S.String,
+          plan: S.String,
+          networkPolicy: __S(1962, __c245, 2),
+          region: S.String,
+          timeoutSeconds: S.Number,
+          idleTimeoutSeconds: S.Number,
+          createdAt: S.String,
+          terminatedAt: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "_04" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sandbox: __S(1033, __c129, 1),
           cursor: S.String,
         }),
       ).annotate({ identifier: "SandboxWithCursor" });
-    case 2:
-      return S.Array(__S(849, __c106, 1));
     case 3:
-      return S.suspend(() => __S(850, __c106, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.Array(__S(1034, __c129, 2));
+    case 4:
+      return S.suspend(() => __S(1035, __c129, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSandboxesResponse",
       });
   }
 }
-function __c107(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12913,19 +14728,60 @@ function __c107(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          execution: __S(280, __c35, 0),
+          execution: __S(424, __c53, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "ExecutionWithCursor" });
     case 2:
-      return S.Array(__S(857, __c107, 1));
+      return S.Array(__S(1041, __c130, 1));
     case 3:
-      return S.suspend(() => __S(858, __c107, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1042, __c130, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSandboxExecutionsResponse",
       });
   }
 }
-function __c108(j: number): any {
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxGroupId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/sandbox-groups/{sandboxGroupId}/credentials", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListSandboxGroupCredentialsRequest" });
+    case 1:
+      return S.Array(__S(2041, __c255, 1));
+    case 2:
+      return S.suspend(() => __S(1049, __c131, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListSandboxGroupCredentialsResponse",
+      });
+  }
+}
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxGroupId: S.String.pipe(T.Label()),
+          credentialId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/sandbox-groups/{sandboxGroupId}/credentials/{credentialId}/versions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSandboxGroupCredentialVersionsRequest" });
+    case 1:
+      return S.Array(__S(2032, __c254, 0));
+    case 2:
+      return S.suspend(() => __S(1057, __c132, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListSandboxGroupCredentialVersionsResponse",
+      });
+  }
+}
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12933,29 +14789,29 @@ function __c108(j: number): any {
           ownerId: S.String,
           name: S.String,
           projectId: S.optional(S.String),
-          git: S.optional(__S(912, __c114, 0)),
-          image: S.optional(__S(913, __c114, 1)),
-          serviceIds: S.optional(__S(2256, __c282, 0)),
-          envVars: S.optional(__S(872, __c109, 0)),
-          secretFiles: S.optional(__S(880, __c110, 0)),
-          envGroupIds: S.optional(__S(2256, __c282, 0)),
+          git: S.optional(__S(1112, __c139, 0)),
+          image: S.optional(__S(1113, __c139, 1)),
+          serviceIds: S.optional(__S(16, __c2, 0)),
+          envVars: S.optional(__S(1072, __c134, 0)),
+          secretFiles: S.optional(__S(1080, __c135, 0)),
+          envGroupIds: S.optional(__S(16, __c2, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/build-sources", code: 200 })),
       ).annotate({ identifier: "CreateBuildSourceRequest" });
   }
 }
-function __c109(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c110(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2056, __c257, 0));
+      return S.Array(__S(2520, __c315, 0));
   }
 }
-function __c111(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12966,31 +14822,31 @@ function __c111(j: number): any {
       ).annotate({ identifier: "CreateBuildSourceResponseServiceLinksItem" });
   }
 }
-function __c112(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(888, __c111, 0));
+      return S.Array(__S(1088, __c136, 0));
   }
 }
-function __c113(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          paths: __S(2256, __c282, 0),
-          ignoredPaths: __S(2256, __c282, 0),
+          paths: __S(16, __c2, 0),
+          ignoredPaths: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "BuildFilter2" });
   }
 }
-function __c114(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           branch: S.optional(S.String),
           buildCommand: S.optional(S.String),
-          buildFilter: S.optional(__S(904, __c113, 0)),
+          buildFilter: S.optional(__S(1104, __c138, 0)),
           dockerContext: S.optional(S.String),
           dockerfilePath: S.optional(S.String),
           runtime: S.String,
@@ -13015,16 +14871,16 @@ function __c114(j: number): any {
           name: S.String,
           ownerId: S.String,
           projectId: S.optional(S.String),
-          git: S.optional(__S(912, __c114, 0)),
-          image: S.optional(__S(913, __c114, 1)),
+          git: S.optional(__S(1112, __c139, 0)),
+          image: S.optional(__S(1113, __c139, 1)),
           createdAt: S.String,
           updatedAt: S.String,
-          serviceLinks: __S(896, __c112, 0),
+          serviceLinks: __S(1096, __c137, 0),
         }),
       ).annotate({ identifier: "CreateBuildSourceResponse" });
   }
 }
-function __c115(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13037,28 +14893,44 @@ function __c115(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sandboxGroup: __S(1744, __c218, 0),
+          sandboxGroup: __S(2016, __c252, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "SandboxGroupWithCursor" });
     case 2:
-      return S.Array(__S(921, __c115, 1));
+      return S.Array(__S(1121, __c140, 1));
     case 3:
-      return S.suspend(() => __S(922, __c115, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1122, __c140, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSandboxGroupsResponse",
       });
   }
 }
-function __c116(j: number): any {
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          ownerId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/ports", code: 200 })),
+      ).annotate({ identifier: "ListSandboxPortsRequest" });
+    case 1:
+      return S.suspend(() => __S(1968, __c246, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListSandboxPortsResponse",
+      });
+  }
+}
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxGroupId: S.String.pipe(T.Label()),
           ownerId: S.String.pipe(T.Query()),
+          name: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          status: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/sandbox-groups/{sandboxGroupId}/snapshots", code: 200 }),
         ),
@@ -13066,19 +14938,19 @@ function __c116(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          snapshot: __S(304, __c38, 0),
+          snapshot: __S(2056, __c257, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "SandboxSnapshotWithCursor" });
     case 2:
-      return S.Array(__S(929, __c116, 1));
+      return S.Array(__S(1137, __c142, 1));
     case 3:
-      return S.suspend(() => __S(930, __c116, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1138, __c142, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSandboxSnapshotsResponse",
       });
   }
 }
-function __c117(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13092,24 +14964,24 @@ function __c117(j: number): any {
       ).annotate({ identifier: "ListSecretFilesForBuildSourceRequest" });
   }
 }
-function __c118(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          secretFile: __S(2056, __c257, 0),
+          secretFile: __S(2520, __c315, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "SecretFileWithCursor" });
     case 1:
-      return S.Array(__S(944, __c118, 0));
+      return S.Array(__S(1152, __c144, 0));
     case 2:
-      return S.suspend(() => __S(945, __c118, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1153, __c144, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSecretFilesForBuildSourceResponse",
       });
   }
 }
-function __c119(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13121,22 +14993,22 @@ function __c119(j: number): any {
       ).annotate({ identifier: "ListSecretFilesForServiceRequest" });
   }
 }
-function __c120(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          type: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          env: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
-          region: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
-          suspended: S.optional(__S(1632, __c204, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          type: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          env: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
+          region: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
+          suspended: S.optional(__S(1832, __c229, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           includePreviews: S.optional(S.Boolean.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -13145,19 +15017,19 @@ function __c120(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          service: __S(1768, __c221, 0),
+          service: __S(2072, __c259, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "ServiceWithCursor" });
     case 2:
-      return S.Array(__S(961, __c120, 1));
+      return S.Array(__S(1169, __c146, 1));
     case 3:
-      return S.suspend(() => __S(962, __c120, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1170, __c146, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServicesResponse",
       });
   }
 }
-function __c121(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13174,51 +15046,82 @@ function __c121(j: number): any {
         }),
       ).annotate({ identifier: "DiskSnapshot" });
     case 2:
-      return S.Array(__S(969, __c121, 1));
+      return S.Array(__S(1177, __c147, 1));
     case 3:
-      return S.suspend(() => __S(970, __c121, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1178, __c147, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSnapshotsResponse",
       });
   }
 }
-function __c122(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          taskSlug: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          rootTaskRunId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowVersionId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          taskSlug: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          rootTaskRunId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          workflowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/task-runs", code: 200 })),
       ).annotate({ identifier: "ListTaskRunsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          taskRun: __S(1802, __c225, 2),
+          taskRunId: S.optional(S.String),
+          attempt: S.Number,
+          status: S.String,
+          enqueuedAt: S.optional(S.String),
+          startedAt: S.String,
+          completedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TaskRunWithCursorTaskRunAttemptsItem" });
+    case 2:
+      return S.Array(__S(1185, __c148, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          taskId: S.String,
+          status: S.String,
+          startedAt: S.optional(S.String),
+          completedAt: S.optional(S.String),
+          parentTaskRunId: S.String,
+          parentTaskAttempt: S.optional(S.Number),
+          rootTaskRunId: S.String,
+          retries: S.Number,
+          attempts: __S(1186, __c148, 2),
+        }),
+      ).annotate({ identifier: "TaskRunWithCursorTaskRun" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          taskRun: __S(1187, __c148, 3),
           cursor: S.String,
         }),
       ).annotate({ identifier: "TaskRunWithCursor" });
-    case 2:
-      return S.Array(__S(977, __c122, 1));
-    case 3:
-      return S.suspend(() => __S(978, __c122, 2).pipe(T.RawResponseRoot())).annotate({
+    case 5:
+      return S.Array(__S(1188, __c148, 4));
+    case 6:
+      return S.suspend(() => __S(1189, __c148, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListTaskRunsResponse",
       });
   }
 }
-function __c123(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          taskSlug: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowVersionId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          taskSlug: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          workflowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/tasks", code: 200 })),
@@ -13226,19 +15129,19 @@ function __c123(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          task: __S(2424, __c303, 0),
+          task: __S(48, __c6, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "TaskWithCursor" });
     case 2:
-      return S.Array(__S(985, __c123, 1));
+      return S.Array(__S(1193, __c149, 1));
     case 3:
-      return S.suspend(() => __S(986, __c123, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1194, __c149, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListTasksResponse",
       });
   }
 }
-function __c124(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13265,44 +15168,19 @@ function __c124(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          webhookEvent: __S(993, __c124, 1),
+          webhookEvent: __S(1201, __c150, 1),
           cursor: S.String,
         }),
       ).annotate({ identifier: "WebhookEventWithCursor" });
     case 3:
-      return S.Array(__S(994, __c124, 2));
+      return S.Array(__S(1202, __c150, 2));
     case 4:
-      return S.suspend(() => __S(995, __c124, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1203, __c150, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListWebhookEventsResponse",
       });
   }
 }
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/webhooks", code: 200 })),
-      ).annotate({ identifier: "ListWebhooksRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          webhook: __S(1816, __c227, 0),
-          cursor: S.String,
-        }),
-      ).annotate({ identifier: "WebhookWithCursor" });
-    case 2:
-      return S.Array(__S(1001, __c125, 1));
-    case 3:
-      return S.suspend(() => __S(1002, __c125, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListWebhooksResponse",
-      });
-  }
-}
-function __c126(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13312,14 +15190,14 @@ function __c126(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/services/{serviceId}/custom-domains", code: 200 })),
       ).annotate({ identifier: "CreateCustomDomainRequest" });
     case 1:
-      return S.Array(__S(1017, __c127, 1));
+      return S.Array(__S(1217, __c152, 1));
     case 2:
-      return S.suspend(() => __S(1009, __c126, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1209, __c151, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateCustomDomainResponse",
       });
   }
 }
-function __c127(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13338,20 +15216,45 @@ function __c127(j: number): any {
           redirectForName: S.String,
           verificationStatus: S.String,
           createdAt: S.String,
-          server: S.optional(__S(1016, __c127, 0)),
+          server: S.optional(__S(1216, __c152, 0)),
         }),
       ).annotate({ identifier: "CustomDomain" });
   }
 }
-function __c128(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowID: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "GET", uri: "/webhooks", code: 200 })),
+      ).annotate({ identifier: "ListWebhooksRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          webhook: __S(2128, __c266, 0),
+          cursor: S.String,
+        }),
+      ).annotate({ identifier: "WebhookWithCursor" });
+    case 2:
+      return S.Array(__S(1225, __c153, 1));
+    case 3:
+      return S.suspend(() => __S(1226, __c153, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListWebhooksResponse",
+      });
+  }
+}
+function __c154(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          workflowID: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/workflows", code: 200 })),
@@ -13359,26 +15262,26 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workflow: __S(1833, __c229, 1),
+          workflow: __S(2145, __c268, 1),
           cursor: S.String,
         }),
       ).annotate({ identifier: "WorkflowWithCursor" });
     case 2:
-      return S.Array(__S(1025, __c128, 1));
+      return S.Array(__S(1233, __c154, 1));
     case 3:
-      return S.suspend(() => __S(1026, __c128, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1234, __c154, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListWorkflowsResponse",
       });
   }
 }
-function __c129(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowID: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          workflowVersionId: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          workflowID: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/workflowversions", code: 200 })),
@@ -13386,19 +15289,19 @@ function __c129(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workflowVersion: __S(424, __c53, 0),
+          workflowVersion: __S(2160, __c270, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "WorkflowVersionWithCursor" });
     case 2:
-      return S.Array(__S(1033, __c129, 1));
+      return S.Array(__S(1241, __c155, 1));
     case 3:
-      return S.suspend(() => __S(1034, __c129, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1242, __c155, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListWorkflowVersionsResponse",
       });
   }
 }
-function __c130(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13413,7 +15316,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "PatchOwnerNotificationSettingsRequest" });
   }
 }
-function __c131(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13425,15 +15328,9 @@ function __c131(j: number): any {
           T.Http({ method: "PATCH", uri: "/services/{serviceId}/routes/{routeId}", code: 200 }),
         ),
       ).annotate({ identifier: "PatchRouteRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          headers: S.optional(__S(2368, __c296, 0)),
-        }),
-      ).annotate({ identifier: "PatchRouteResponse" });
   }
 }
-function __c132(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13451,7 +15348,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "PatchServiceNotificationOverridesRequest" });
   }
 }
-function __c133(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13463,7 +15360,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "PostJobRequest" });
   }
 }
-function __c134(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13476,7 +15373,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "PreviewServiceRequest" });
   }
 }
-function __c135(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13486,7 +15383,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "PurgeCacheRequest" });
   }
 }
-function __c136(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13497,39 +15394,23 @@ function __c136(j: number): any {
         }),
       ).annotate({ identifier: "RoutePut" });
     case 1:
-      return S.Array(__S(1088, __c136, 0));
+      return S.Array(__S(1296, __c162, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Label()),
-          body: __S(1089, __c136, 1).pipe(T.HttpBody()),
+          body: __S(1297, __c162, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/services/{serviceId}/routes", code: 200 })),
       ).annotate({ identifier: "PutRoutesRequest" });
     case 3:
-      return S.Array(__S(2368, __c296, 0));
+      return S.Array(__S(136, __c17, 0));
     case 4:
-      return S.suspend(() => __S(1091, __c136, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1299, __c162, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "PutRoutesResponse",
       });
   }
 }
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          postgresId: S.String.pipe(T.Label()),
-          restoreName: S.optional(S.String),
-          restoreTime: S.optional(S.String),
-          datadogApiKey: S.optional(S.String),
-          datadogSite: S.optional(S.String),
-          plan: S.optional(S.String),
-          environmentId: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/postgres/{postgresId}/recovery", code: 200 })),
-      ).annotate({ identifier: "RecoverPostgresRequest" });
-  }
-}
-function __c138(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13538,12 +15419,12 @@ function __c138(j: number): any {
           description: S.optional(S.String),
           ownerId: S.String,
           region: S.String,
-          environmentIds: S.optional(__S(2256, __c282, 0)),
+          environmentIds: S.optional(__S(16, __c2, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/dedicated-ips", code: 200 })),
       ).annotate({ identifier: "CreateDedicatedIpRequest" });
   }
 }
-function __c139(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13553,8 +15434,8 @@ function __c139(j: number): any {
           description: S.String,
           ownerId: S.String,
           region: S.String,
-          environmentIds: __S(2256, __c282, 0),
-          ips: __S(2256, __c282, 0),
+          environmentIds: __S(16, __c2, 0),
+          ips: __S(16, __c2, 0),
           status: S.String,
           createdAt: S.String,
           updatedAt: S.optional(S.String),
@@ -13562,7 +15443,23 @@ function __c139(j: number): any {
       ).annotate({ identifier: "DedicatedIP" });
   }
 }
-function __c140(j: number): any {
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          postgresId: S.String.pipe(T.Label()),
+          restoreName: S.optional(S.String),
+          restoreTime: S.optional(S.String),
+          datadogApiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          datadogSite: S.optional(S.String),
+          plan: S.optional(S.String),
+          environmentId: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/postgres/{postgresId}/recovery", code: 200 })),
+      ).annotate({ identifier: "RecoverPostgresRequest" });
+  }
+}
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13579,20 +15476,20 @@ function __c140(j: number): any {
       ).annotate({ identifier: "RefreshCustomDomainRequest" });
   }
 }
-function __c141(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String.pipe(T.Label()),
-          resourceIds: __S(2256, __c282, 0).pipe(T.Query()),
+          resourceIds: __S(16, __c2, 0).pipe(T.Query()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/environments/{environmentId}/resources", code: 200 }),
         ),
       ).annotate({ identifier: "RemoveResourcesFromEnvironmentRequest" });
   }
 }
-function __c142(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13603,7 +15500,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "RemoveWorkspaceMemberRequest" });
   }
 }
-function __c143(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13613,7 +15510,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "RestartPostgresRequest" });
   }
 }
-function __c144(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13623,7 +15520,25 @@ function __c144(j: number): any {
       ).annotate({ identifier: "RestartServiceRequest" });
   }
 }
-function __c145(j: number): any {
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxGroupId: S.String.pipe(T.Label()),
+          credentialId: S.String.pipe(T.Label()),
+          versionId: S.Number,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/sandbox-groups/{sandboxGroupId}/credentials/{credentialId}/restore",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RestoreSandboxGroupCredentialRequest" });
+  }
+}
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13635,7 +15550,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "RestoreSnapshotRequest" });
   }
 }
-function __c146(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13645,7 +15560,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "ResumeKeyValueRequest" });
   }
 }
-function __c147(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13655,7 +15570,22 @@ function __c147(j: number): any {
       ).annotate({ identifier: "ResumePostgresRequest" });
   }
 }
-function __c148(j: number): any {
+function __c175(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serviceId: S.String.pipe(T.Label()),
+          buildId: S.optional(S.String),
+          clearCache: S.optional(S.String),
+          commitId: S.optional(S.String),
+          imageUrl: S.optional(S.String),
+          deployMode: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/services/{serviceId}/deploys", code: 200 })),
+      ).annotate({ identifier: "CreateDeployRequest" });
+  }
+}
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13665,7 +15595,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "ResumeServiceRequest" });
   }
 }
-function __c149(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13686,22 +15616,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "CronJobRun" });
   }
 }
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          serviceId: S.String.pipe(T.Label()),
-          buildId: S.optional(S.String),
-          clearCache: S.optional(S.String),
-          commitId: S.optional(S.String),
-          imageUrl: S.optional(S.String),
-          deployMode: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/services/{serviceId}/deploys", code: 200 })),
-      ).annotate({ identifier: "CreateDeployRequest" });
-  }
-}
-function __c151(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13712,7 +15627,33 @@ function __c151(j: number): any {
       ).annotate({ identifier: "ScaleServiceRequest" });
   }
 }
-function __c152(j: number): any {
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          flowRunId: S.String.pipe(T.Label()),
+          channelName: S.String.pipe(T.Label()),
+          payload: S.optional(S.NullOr(S.Unknown)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/flow-runs/{flowRunId}/signals/{channelName}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SignalDeliverFlowRunRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          flowRunId: S.String,
+          channelName: S.String,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "SignalDeliverFlowRunResponse" });
+  }
+}
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13724,17 +15665,31 @@ function __c152(j: number): any {
       ).annotate({ identifier: "StartFlowRunRequest" });
   }
 }
-function __c153(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          taskRunIds: __S(2256, __c282, 0).pipe(T.Query()),
+          sandboxId: S.String.pipe(T.Label()),
+          execId: S.String.pipe(T.Label()),
+          ownerId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/execs/{execId}/stop", code: 200 }),
+        ),
+      ).annotate({ identifier: "StopSandboxExecutionRequest" });
+  }
+}
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          taskRunIds: __S(16, __c2, 0).pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/task-runs/events", code: 200 })),
       ).annotate({ identifier: "StreamTaskRunsEventsRequest" });
   }
 }
-function __c154(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13743,24 +15698,28 @@ function __c154(j: number): any {
           startTime: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
-          resource: __S(2256, __c282, 0).pipe(T.Query()),
-          instance: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          host: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          statusCode: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          method: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          task: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          taskRun: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          sandbox: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          level: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          type: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          text: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
-          path: S.optional(__S(2256, __c282, 0).pipe(T.Query())),
+          resource: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
+          instance: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          host: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          statusCode: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          method: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          task: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          taskRun: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          sandbox: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          build: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          level: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          type: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          text: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          path: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/logs/subscribe", code: 200 })),
       ).annotate({ identifier: "SubscribeLogsRequest" });
   }
 }
-function __c155(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13770,7 +15729,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "SuspendKeyValueRequest" });
   }
 }
-function __c156(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13780,7 +15739,78 @@ function __c156(j: number): any {
       ).annotate({ identifier: "SuspendPostgresRequest" });
   }
 }
-function __c157(j: number): any {
+function __c186(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ownerId: S.String,
+          envVars: __S(1072, __c134, 0),
+          secretFiles: S.optional(__S(1080, __c135, 0)),
+          serviceIds: S.optional(__S(16, __c2, 0)),
+          environmentId: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/env-groups", code: 200 })),
+      ).annotate({ identifier: "CreateEnvGroupRequest" });
+  }
+}
+function __c187(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "EnvGroupLink" });
+    case 1:
+      return S.Array(__S(1496, __c187, 0));
+  }
+}
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "SchemaItemCase0" });
+  }
+}
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1504, __c188, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          ownerId: S.String,
+          createdAt: S.String,
+          updatedAt: S.String,
+          serviceLinks: __S(1497, __c187, 1),
+          environmentId: S.optional(S.String),
+          envVars: S.optional(__S(1512, __c189, 0)),
+          secretFiles: S.optional(__S(1080, __c135, 0)),
+        }),
+      ).annotate({ identifier: "CreateEnvGroupResponse" });
+  }
+}
+function __c190(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          ownerId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/suspend", code: 200 })),
+      ).annotate({ identifier: "SuspendSandboxRequest" });
+  }
+}
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13790,7 +15820,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "SuspendServiceRequest" });
   }
 }
-function __c158(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13801,19 +15831,63 @@ function __c158(j: number): any {
       ).annotate({ identifier: "TerminateSandboxRequest" });
   }
 }
-function __c159(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           buildSourceId: S.String.pipe(T.Label()),
+          clearCache: S.optional(S.String),
+          commitId: S.optional(S.String),
+          deploy: S.optional(__S(616, __c77, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/build-sources/{buildSourceId}/builds", code: 200 }),
         ),
       ).annotate({ identifier: "TriggerBuildSourceBuildRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          serviceId: S.String,
+          deployId: S.String,
+        }),
+      ).annotate({ identifier: "TriggerBuildSourceBuildResponseDeploysItem" });
+    case 2:
+      return S.Array(__S(1545, __c193, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          serviceId: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "TriggerBuildSourceBuildResponseSkippedServicesItem" });
+    case 4:
+      return S.Array(__S(1547, __c193, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          serviceId: S.String,
+        }),
+      ).annotate({ identifier: "TriggerBuildSourceBuildResponseQueuedServicesItem" });
+    case 6:
+      return S.Array(__S(1549, __c193, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          buildSourceId: S.String,
+          buildRun: S.optional(__S(2544, __c318, 0)),
+          image: S.optional(__S(2545, __c318, 1)),
+          createdAt: S.String,
+          updatedAt: S.String,
+          assetsDeletedAt: S.optional(S.String),
+          deploys: __S(1546, __c193, 2),
+          skippedServices: __S(1548, __c193, 4),
+          queuedServices: __S(1550, __c193, 6),
+        }),
+      ).annotate({ identifier: "TriggerBuildSourceBuildResponse" });
   }
 }
-function __c160(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13825,67 +15899,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "TriggerMaintenanceRequest" });
   }
 }
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          ownerId: S.String,
-          envVars: __S(872, __c109, 0),
-          secretFiles: S.optional(__S(880, __c110, 0)),
-          serviceIds: S.optional(__S(2256, __c282, 0)),
-          environmentId: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/env-groups", code: 200 })),
-      ).annotate({ identifier: "CreateEnvGroupRequest" });
-  }
-}
-function __c162(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "EnvGroupLink" });
-    case 1:
-      return S.Array(__S(1296, __c162, 0));
-  }
-}
-function __c163(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "SchemaItemCase0" });
-  }
-}
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1304, __c163, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          ownerId: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
-          serviceLinks: __S(1297, __c162, 1),
-          environmentId: S.optional(S.String),
-          envVars: __S(1312, __c164, 0),
-          secretFiles: __S(880, __c110, 0),
-        }),
-      ).annotate({ identifier: "CreateEnvGroupResponse" });
-  }
-}
-function __c165(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13902,7 +15916,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "UnlinkEnvGroupFromBuildSourceRequest" });
   }
 }
-function __c166(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13919,7 +15933,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "UnlinkServiceFromEnvGroupRequest" });
   }
 }
-function __c167(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13947,14 +15961,14 @@ function __c167(j: number): any {
       ).annotate({ identifier: "UpdateBlueprintResponse" });
   }
 }
-function __c168(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           branch: S.optional(S.String),
           buildCommand: S.optional(S.String),
-          buildFilter: S.optional(__S(904, __c113, 0)),
+          buildFilter: S.optional(__S(1104, __c138, 0)),
           dockerContext: S.optional(S.String),
           dockerfilePath: S.optional(S.String),
           runtime: S.optional(S.String),
@@ -13976,13 +15990,13 @@ function __c168(j: number): any {
         S.Struct({
           buildSourceId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          git: S.optional(__S(1344, __c168, 0)),
-          image: S.optional(__S(1345, __c168, 1)),
+          git: S.optional(__S(1584, __c198, 0)),
+          image: S.optional(__S(1585, __c198, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/build-sources/{buildSourceId}", code: 200 })),
       ).annotate({ identifier: "UpdateBuildSourceRequest" });
   }
 }
-function __c169(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14000,7 +16014,21 @@ function __c169(j: number): any {
       ).annotate({ identifier: "UpdateBuildSourceEnvVarRequest" });
   }
 }
-function __c170(j: number): any {
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          projectId: S.String,
+          protectedStatus: S.optional(S.String),
+          networkIsolationEnabled: S.optional(S.Boolean),
+          ipAllowList: S.optional(__S(25, __c3, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/environments", code: 200 })),
+      ).annotate({ identifier: "CreateEnvironmentRequest" });
+  }
+}
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14008,12 +16036,12 @@ function __c170(j: number): any {
           dedicatedIpId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          environmentIds: S.optional(__S(2256, __c282, 0)),
+          environmentIds: S.optional(__S(16, __c2, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/dedicated-ips/{dedicatedIpId}", code: 200 })),
       ).annotate({ identifier: "UpdateDedicatedIpRequest" });
   }
 }
-function __c171(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14026,7 +16054,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "UpdateDiskRequest" });
   }
 }
-function __c172(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14037,7 +16065,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "UpdateEnvGroupRequest" });
   }
 }
-function __c173(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14055,14 +16083,14 @@ function __c173(j: number): any {
       ).annotate({ identifier: "UpdateEnvGroupEnvVarRequest" });
   }
 }
-function __c174(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           envGroupId: S.String.pipe(T.Label()),
           envVarKey: S.String.pipe(T.Label()),
-          content: S.optional(S.String),
+          content: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -14073,21 +16101,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "UpdateEnvGroupSecretFileRequest" });
   }
 }
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          projectId: S.String,
-          protectedStatus: S.optional(S.String),
-          networkIsolationEnabled: S.optional(S.Boolean),
-          ipAllowList: S.optional(__S(2265, __c283, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/environments", code: 200 })),
-      ).annotate({ identifier: "CreateEnvironmentRequest" });
-  }
-}
-function __c176(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14096,12 +16110,12 @@ function __c176(j: number): any {
           name: S.optional(S.String),
           networkIsolationEnabled: S.optional(S.Boolean),
           protectedStatus: S.optional(S.String),
-          ipAllowList: S.optional(__S(2265, __c283, 1)),
+          ipAllowList: S.optional(__S(25, __c3, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/environments/{environmentId}", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentRequest" });
   }
 }
-function __c177(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14115,20 +16129,20 @@ function __c177(j: number): any {
       ).annotate({ identifier: "UpdateEnvVarRequest" });
   }
 }
-function __c178(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           buildSourceId: S.String.pipe(T.Label()),
-          body: __S(872, __c109, 0).pipe(T.HttpBody()),
+          body: __S(1072, __c134, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "PUT", uri: "/build-sources/{buildSourceId}/env-vars", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateEnvVarsForBuildSourceRequest" });
   }
 }
-function __c179(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -14136,12 +16150,12 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Label()),
-          body: __S(1432, __c179, 0).pipe(T.HttpBody()),
+          body: __S(1672, __c209, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/services/{serviceId}/env-vars", code: 200 })),
       ).annotate({ identifier: "UpdateEnvVarsForServiceRequest" });
   }
 }
-function __c180(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14152,93 +16166,23 @@ function __c180(j: number): any {
         }),
       ).annotate({ identifier: "HeaderInput" });
     case 1:
-      return S.Array(__S(1440, __c180, 0));
+      return S.Array(__S(1680, __c210, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Label()),
-          body: __S(1441, __c180, 1).pipe(T.HttpBody()),
+          body: __S(1681, __c210, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/services/{serviceId}/headers", code: 200 })),
       ).annotate({ identifier: "UpdateHeadersRequest" });
     case 3:
-      return S.Array(__S(1960, __c245, 0));
+      return S.Array(__S(2416, __c302, 0));
     case 4:
-      return S.suspend(() => __S(1443, __c180, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1683, __c210, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateHeadersResponse",
       });
   }
 }
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          redisId: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          plan: S.optional(S.String),
-          maxmemoryPolicy: S.optional(S.String),
-          persistenceMode: S.optional(S.String),
-          ipAllowList: S.optional(__S(2265, __c283, 1)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/key-value/{redisId}", code: 200 })),
-      ).annotate({ identifier: "UpdateKeyValueRequest" });
-  }
-}
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          maintenanceRunID: S.String.pipe(T.Label()),
-          scheduledAt: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/maintenance/{maintenanceRunID}", code: 200 })),
-      ).annotate({ identifier: "UpdateMaintenanceRequest" });
-  }
-}
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ownerId: S.String.pipe(T.Label()),
-          endpoint: S.optional(S.String),
-          token: S.optional(S.String),
-          preview: S.String,
-        }).pipe(T.Http({ method: "PUT", uri: "/logs/streams/owner/{ownerId}", code: 200 })),
-      ).annotate({ identifier: "UpdateOwnerLogStreamRequest" });
-  }
-}
-function __c184(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          postgresId: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          plan: S.optional(S.String),
-          diskSizeGB: S.optional(S.Number),
-          enableDiskAutoscaling: S.optional(S.Boolean),
-          connectionPool: S.optional(S.String),
-          enableHighAvailability: S.optional(S.Boolean),
-          datadogAPIKey: S.optional(S.String),
-          datadogSite: S.optional(S.String),
-          ipAllowList: S.optional(__S(2265, __c283, 1)),
-          readReplicas: S.optional(__S(1625, __c203, 1)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/postgres/{postgresId}", code: 200 })),
-      ).annotate({ identifier: "UpdatePostgresRequest" });
-  }
-}
-function __c185(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/projects/{projectId}", code: 200 })),
-      ).annotate({ identifier: "UpdateProjectRequest" });
-  }
-}
-function __c186(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14250,12 +16194,12 @@ function __c186(j: number): any {
           environmentId: S.optional(S.String),
           maxmemoryPolicy: S.optional(S.String),
           persistenceMode: S.optional(S.String),
-          ipAllowList: S.optional(__S(2265, __c283, 1)),
+          ipAllowList: S.optional(__S(25, __c3, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/key-value", code: 200 })),
       ).annotate({ identifier: "CreateKeyValueRequest" });
   }
 }
-function __c187(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14266,7 +16210,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "KeyValueOptions" });
   }
 }
-function __c188(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14278,17 +16222,17 @@ function __c188(j: number): any {
           region: S.String,
           plan: S.String,
           name: S.String,
-          owner: __S(1520, __c190, 0),
-          options: __S(1496, __c187, 0),
-          ipAllowList: __S(2265, __c283, 1),
+          owner: __S(1720, __c215, 0),
+          options: __S(1696, __c212, 0),
+          ipAllowList: __S(25, __c3, 1),
           environmentId: S.optional(S.String),
           version: S.String,
-          maintenance: S.optional(__S(1512, __c189, 0)),
+          maintenance: S.optional(__S(1712, __c214, 0)),
         }),
       ).annotate({ identifier: "KeyValueDetail" });
   }
 }
-function __c189(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14302,7 +16246,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "Maintenance" });
   }
 }
-function __c190(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14310,14 +16254,85 @@ function __c190(j: number): any {
           id: S.String,
           name: S.String,
           email: S.String,
-          ipAllowList: S.optional(__S(2265, __c283, 1)),
+          ipAllowList: S.optional(__S(25, __c3, 1)),
           twoFactorAuthEnabled: S.optional(S.Boolean),
           type: S.String,
         }),
       ).annotate({ identifier: "Owner" });
   }
 }
-function __c191(j: number): any {
+function __c216(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          redisId: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          plan: S.optional(S.String),
+          maxmemoryPolicy: S.optional(S.String),
+          persistenceMode: S.optional(S.String),
+          ipAllowList: S.optional(__S(25, __c3, 1)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/key-value/{redisId}", code: 200 })),
+      ).annotate({ identifier: "UpdateKeyValueRequest" });
+  }
+}
+function __c217(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          maintenanceRunID: S.String.pipe(T.Label()),
+          scheduledAt: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/maintenance/{maintenanceRunID}", code: 200 })),
+      ).annotate({ identifier: "UpdateMaintenanceRequest" });
+  }
+}
+function __c218(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ownerId: S.String.pipe(T.Label()),
+          endpoint: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          preview: S.String,
+        }).pipe(T.Http({ method: "PUT", uri: "/logs/streams/owner/{ownerId}", code: 200 })),
+      ).annotate({ identifier: "UpdateOwnerLogStreamRequest" });
+  }
+}
+function __c219(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          postgresId: S.String.pipe(T.Label()),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          name: S.optional(S.String),
+          plan: S.optional(S.String),
+          diskSizeGB: S.optional(S.Number),
+          enableDiskAutoscaling: S.optional(S.Boolean),
+          connectionPool: S.optional(S.String),
+          enableHighAvailability: S.optional(S.Boolean),
+          datadogAPIKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          datadogSite: S.optional(S.String),
+          ipAllowList: S.optional(__S(25, __c3, 1)),
+          readReplicas: S.optional(__S(1825, __c228, 1)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/postgres/{postgresId}", code: 200 })),
+      ).annotate({ identifier: "UpdatePostgresRequest" });
+  }
+}
+function __c220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/projects/{projectId}", code: 200 })),
+      ).annotate({ identifier: "UpdateProjectRequest" });
+  }
+}
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14326,7 +16341,7 @@ function __c191(j: number): any {
           registry: S.String,
           name: S.String,
           username: S.String,
-          authToken: S.String,
+          authToken: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -14337,20 +16352,20 @@ function __c191(j: number): any {
       ).annotate({ identifier: "UpdateRegistryCredentialRequest" });
   }
 }
-function __c192(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
           endpoint: S.optional(S.String),
-          token: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           setting: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/logs/streams/resource/{resourceId}", code: 200 })),
       ).annotate({ identifier: "UpdateResourceLogStreamRequest" });
   }
 }
-function __c193(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14361,31 +16376,133 @@ function __c193(j: number): any {
       ).annotate({ identifier: "UpdateSandboxGroupRequest" });
   }
 }
-function __c194(j: number): any {
+function __c224(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxGroupId: S.String.pipe(T.Label()),
+          credentialId: S.String.pipe(T.Label()),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          domain: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          methods: S.optional(__S(16, __c2, 0)),
+          paths: S.optional(__S(16, __c2, 0)),
+          injection: S.optional(__S(2040, __c255, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/sandbox-groups/{sandboxGroupId}/credentials/{credentialId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateSandboxGroupCredentialRequest" });
+  }
+}
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           buildSourceId: S.String.pipe(T.Label()),
-          body: __S(880, __c110, 0).pipe(T.HttpBody()),
+          body: __S(1080, __c135, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "PUT", uri: "/build-sources/{buildSourceId}/secret-files", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateSecretFilesForBuildSourceRequest" });
   }
 }
-function __c195(j: number): any {
+function __c226(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          databaseName: S.optional(S.String),
+          databaseUser: S.optional(S.String),
+          datadogAPIKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          datadogSite: S.optional(S.String),
+          name: S.String,
+          enableHighAvailability: S.optional(S.Boolean),
+          environmentId: S.optional(S.String),
+          ownerId: S.String,
+          plan: S.String,
+          diskSizeGB: S.optional(S.Number),
+          enableDiskAutoscaling: S.optional(S.Boolean),
+          connectionPool: S.optional(S.String),
+          region: S.optional(S.String),
+          ipAllowList: S.optional(__S(25, __c3, 1)),
+          readReplicas: S.optional(__S(1825, __c228, 1)),
+          version: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/postgres", code: 200 })),
+      ).annotate({ identifier: "CreatePostgresRequest" });
+  }
+}
+function __c227(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          ipAllowList: __S(25, __c3, 1),
+          createdAt: S.String,
+          updatedAt: S.String,
+          expiresAt: S.optional(S.String),
+          dashboardUrl: S.String,
+          databaseName: S.String,
+          databaseUser: S.String,
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          environmentId: S.optional(S.String),
+          highAvailabilityEnabled: S.Boolean,
+          maintenance: S.optional(__S(1712, __c214, 0)),
+          name: S.String,
+          owner: __S(1720, __c215, 0),
+          plan: S.String,
+          diskSizeGB: S.optional(S.Number),
+          primaryPostgresID: S.optional(S.String),
+          region: S.String,
+          readReplicas: __S(1096, __c137, 0),
+          role: S.String,
+          status: S.String,
+          version: S.String,
+          minorVersion: S.optional(S.String),
+          suspended: S.String,
+          suspenders: __S(1832, __c229, 0),
+          diskAutoscalingEnabled: S.Boolean,
+          connectionPool: S.String,
+        }),
+      ).annotate({ identifier: "PostgresDetail" });
+  }
+}
+function __c228(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ReadReplicaInput" });
+    case 1:
+      return S.Array(__S(1824, __c228, 0));
+  }
+}
+function __c229(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Label()),
-          body: __S(880, __c110, 0).pipe(T.HttpBody()),
+          body: __S(1080, __c135, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/services/{serviceId}/secret-files", code: 200 })),
       ).annotate({ identifier: "UpdateSecretFilesForServiceRequest" });
   }
 }
-function __c196(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14396,16 +16513,16 @@ function __c196(j: number): any {
           autoDeployTrigger: S.optional(S.String),
           repo: S.optional(S.String),
           branch: S.optional(S.String),
-          image: S.optional(__S(1784, __c223, 0)),
+          image: S.optional(__S(2088, __c261, 0)),
           name: S.optional(S.String),
-          buildFilter: S.optional(__S(904, __c113, 0)),
+          buildFilter: S.optional(__S(1104, __c138, 0)),
           rootDir: S.optional(S.String),
           serviceDetails: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "PATCH", uri: "/services/{serviceId}", code: 200 })),
       ).annotate({ identifier: "UpdateServiceRequest" });
   }
 }
-function __c197(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14414,12 +16531,12 @@ function __c197(j: number): any {
           name: S.optional(S.String),
           url: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          eventFilter: S.optional(__S(1632, __c204, 0)),
+          eventFilter: S.optional(__S(1832, __c229, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/webhooks/{webhookId}", code: 200 })),
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c198(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14436,14 +16553,14 @@ function __c198(j: number): any {
         S.Struct({
           workflowId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          buildConfig: S.optional(__S(1584, __c198, 0)),
+          buildConfig: S.optional(__S(1864, __c233, 0)),
           runCommand: S.optional(S.String),
           autoDeployTrigger: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/workflows/{workflowId}", code: 200 })),
       ).annotate({ identifier: "UpdateWorkflowRequest" });
   }
 }
-function __c199(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14455,7 +16572,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceMemberRequest" });
   }
 }
-function __c200(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14463,89 +16580,12 @@ function __c200(j: number): any {
           ownerId: S.String.pipe(T.Label()),
           provider: S.optional(S.String),
           url: S.optional(S.String),
-          token: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "PUT", uri: "/metrics-stream/{ownerId}", code: 200 })),
       ).annotate({ identifier: "UpsertOwnerMetricsStreamRequest" });
   }
 }
-function __c201(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          databaseName: S.optional(S.String),
-          databaseUser: S.optional(S.String),
-          datadogAPIKey: S.optional(S.String),
-          datadogSite: S.optional(S.String),
-          name: S.String,
-          enableHighAvailability: S.optional(S.Boolean),
-          environmentId: S.optional(S.String),
-          ownerId: S.String,
-          plan: S.String,
-          diskSizeGB: S.optional(S.Number),
-          enableDiskAutoscaling: S.optional(S.Boolean),
-          connectionPool: S.optional(S.String),
-          region: S.optional(S.String),
-          ipAllowList: S.optional(__S(2265, __c283, 1)),
-          readReplicas: S.optional(__S(1625, __c203, 1)),
-          version: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/postgres", code: 200 })),
-      ).annotate({ identifier: "CreatePostgresRequest" });
-  }
-}
-function __c202(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          ipAllowList: __S(2265, __c283, 1),
-          createdAt: S.String,
-          updatedAt: S.String,
-          expiresAt: S.optional(S.String),
-          dashboardUrl: S.String,
-          databaseName: S.String,
-          databaseUser: S.String,
-          environmentId: S.optional(S.String),
-          highAvailabilityEnabled: S.Boolean,
-          maintenance: S.optional(__S(1512, __c189, 0)),
-          name: S.String,
-          owner: __S(1520, __c190, 0),
-          plan: S.String,
-          diskSizeGB: S.optional(S.Number),
-          primaryPostgresID: S.optional(S.String),
-          region: S.String,
-          readReplicas: __S(896, __c112, 0),
-          role: S.String,
-          status: S.String,
-          version: S.String,
-          suspended: S.String,
-          suspenders: __S(1632, __c204, 0),
-          diskAutoscalingEnabled: S.Boolean,
-          connectionPool: S.String,
-        }),
-      ).annotate({ identifier: "PostgresDetail" });
-  }
-}
-function __c203(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "ReadReplicaInput" });
-    case 1:
-      return S.Array(__S(1624, __c203, 0));
-  }
-}
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c205(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14571,15 +16611,15 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "ValidateBlueprintResponseErrorsItem" });
     case 2:
-      return S.Array(__S(1641, __c205, 1));
+      return S.Array(__S(1889, __c236, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          services: S.optional(__S(2256, __c282, 0)),
-          databases: S.optional(__S(2256, __c282, 0)),
-          keyValue: S.optional(__S(2256, __c282, 0)),
-          envGroups: S.optional(__S(2256, __c282, 0)),
-          workflows: S.optional(__S(2256, __c282, 0)),
+          services: S.optional(__S(16, __c2, 0)),
+          databases: S.optional(__S(16, __c2, 0)),
+          keyValue: S.optional(__S(16, __c2, 0)),
+          envGroups: S.optional(__S(16, __c2, 0)),
+          workflows: S.optional(__S(16, __c2, 0)),
           totalActions: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ValidateBlueprintResponsePlan" });
@@ -14587,13 +16627,13 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           valid: S.Boolean,
-          errors: S.optional(__S(1642, __c205, 2)),
-          plan: S.optional(__S(1643, __c205, 3)),
+          errors: S.optional(__S(1890, __c236, 2)),
+          plan: S.optional(__S(1891, __c236, 3)),
         }),
       ).annotate({ identifier: "ValidateBlueprintResponse" });
   }
 }
-function __c206(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14603,7 +16643,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "CreatePostgresExportRequest" });
   }
 }
-function __c207(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14614,7 +16654,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "CreatePostgresUserRequest" });
   }
 }
-function __c208(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14622,22 +16662,22 @@ function __c208(j: number): any {
           name: S.String,
           protectedStatus: S.optional(S.String),
           networkIsolationEnabled: S.optional(S.Boolean),
-          ipAllowList: S.optional(__S(2265, __c283, 1)),
+          ipAllowList: S.optional(__S(25, __c3, 1)),
         }),
       ).annotate({ identifier: "ProjectPOSTEnvironmentInput" });
     case 1:
-      return S.Array(__S(1664, __c208, 0));
+      return S.Array(__S(1912, __c239, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           ownerId: S.String,
-          environments: __S(1665, __c208, 1),
+          environments: __S(1913, __c239, 1),
         }).pipe(T.Http({ method: "POST", uri: "/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c209(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14646,13 +16686,13 @@ function __c209(j: number): any {
           createdAt: S.String,
           updatedAt: S.String,
           name: S.String,
-          owner: __S(1520, __c190, 0),
-          environmentIds: __S(2256, __c282, 0),
+          owner: __S(1720, __c215, 0),
+          environmentIds: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "Project" });
   }
 }
-function __c210(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14660,13 +16700,13 @@ function __c210(j: number): any {
           registry: S.String,
           name: S.String,
           username: S.String,
-          authToken: S.String,
+          authToken: S.String.pipe(T.SensitiveValue({})),
           ownerId: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/registrycredentials", code: 200 })),
       ).annotate({ identifier: "CreateRegistryCredentialRequest" });
   }
 }
-function __c211(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14680,52 +16720,67 @@ function __c211(j: number): any {
       ).annotate({ identifier: "RegistryCredential" });
   }
 }
-function __c212(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           default: S.optional(S.String),
-          rules: S.optional(__S(1705, __c213, 1)),
+          rules: S.optional(__S(1961, __c245, 1)),
         }),
       ).annotate({ identifier: "CreateSandboxRequestNetworkPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          protocol: S.String,
+          port: S.Number,
+        }),
+      ).annotate({ identifier: "CreateSandboxRequestExposedPortsItem" });
+    case 2:
+      return S.Array(__S(1945, __c243, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           ownerId: S.String,
           sandboxGroupId: S.optional(S.String),
           name: S.optional(S.String),
-          networkPolicy: S.optional(__S(1696, __c212, 0)),
-          plan: S.optional(S.Unknown),
+          networkPolicy: S.optional(__S(1944, __c243, 0)),
+          exposedPorts: S.optional(__S(1946, __c243, 2)),
+          plan: S.optional(S.String),
           timeoutSeconds: S.optional(S.Number),
           idleTimeoutSeconds: S.optional(S.Number),
-          env: S.optional(__S(1712, __c214, 0)),
+          env: S.optional(__S(1976, __c247, 0)),
           snapshotId: S.optional(S.String),
           snapshotName: S.optional(S.String),
           buildId: S.optional(S.String),
           buildName: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateSandboxRequest" });
-    case 2:
+  }
+}
+function __c244(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.optional(S.NullOr(S.String)),
           sandboxGroupId: S.optional(S.String),
           status: S.String,
-          plan: S.Unknown,
-          networkPolicy: __S(1706, __c213, 2),
+          plan: S.String,
+          networkPolicy: __S(1962, __c245, 2),
           region: S.String,
           timeoutSeconds: S.Number,
           idleTimeoutSeconds: S.Number,
           createdAt: S.String,
           terminatedAt: S.optional(S.NullOr(S.String)),
+          exposedPorts: S.optional(__S(1968, __c246, 0)),
         }),
       ).annotate({ identifier: "CreateSandboxResponse" });
   }
 }
-function __c213(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14735,24 +16790,42 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "CreateSandboxRequestNetworkPolicyRulesItem" });
     case 1:
-      return S.Array(__S(1704, __c213, 0));
+      return S.Array(__S(1960, __c245, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           default: S.optional(S.String),
-          rules: S.optional(__S(1705, __c213, 1)),
+          rules: S.optional(__S(1961, __c245, 1)),
         }),
       ).annotate({ identifier: "CreateSandboxResponseNetworkPolicy" });
   }
 }
-function __c214(j: number): any {
+function __c246(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1984, __c248, 0));
+  }
+}
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c215(j: number): any {
+function __c248(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          protocol: S.String,
+          port: S.Number,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "Schema23" });
+  }
+}
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14767,14 +16840,14 @@ function __c215(j: number): any {
           sandboxGroupId: S.String.pipe(T.Label()),
           name: S.String,
           sourceImage: S.String,
-          registryCredential: S.optional(__S(1720, __c215, 0)),
+          registryCredential: S.optional(__S(1992, __c249, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/sandbox-groups/{sandboxGroupId}/builds", code: 200 }),
         ),
       ).annotate({ identifier: "CreateSandboxBuildRequest" });
   }
 }
-function __c216(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14790,17 +16863,18 @@ function __c216(j: number): any {
           id: S.String,
           sandboxGroupId: S.String,
           name: S.String,
-          source: __S(1728, __c216, 0),
+          source: __S(2000, __c250, 0),
           sourceDigest: S.String,
           status: S.String,
           failureReason: S.optional(S.NullOr(S.String)),
+          failureCode: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
           finishedAt: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateSandboxBuildResponse" });
   }
 }
-function __c217(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14808,11 +16882,12 @@ function __c217(j: number): any {
           ownerId: S.String,
           name: S.String,
           region: S.optional(S.String),
+          environmentId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sandbox-groups", code: 200 })),
       ).annotate({ identifier: "CreateSandboxGroupRequest" });
   }
 }
-function __c218(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14830,7 +16905,68 @@ function __c218(j: number): any {
       ).annotate({ identifier: "CreateSandboxGroupResponse" });
   }
 }
-function __c219(j: number): any {
+function __c253(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxGroupId: S.String.pipe(T.Label()),
+          id: S.String,
+          domain: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+          enabled: S.optional(S.Boolean),
+          methods: S.optional(__S(16, __c2, 0)),
+          paths: S.optional(__S(16, __c2, 0)),
+          injection: __S(2040, __c255, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/sandbox-groups/{sandboxGroupId}/credentials",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSandboxGroupCredentialRequest" });
+  }
+}
+function __c254(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          updatedAt: S.String,
+          updatedBy: S.String,
+          fingerprint: S.String,
+          restoredFromVersionId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Items9" });
+  }
+}
+function __c255(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.optional(S.String),
+          template: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateSandboxGroupCredentialRequestInjection" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          domain: S.String,
+          version: S.optional(__S(2032, __c254, 0)),
+          enabled: S.Boolean,
+          methods: __S(16, __c2, 0),
+          paths: __S(16, __c2, 0),
+          injection: __S(2040, __c255, 0),
+        }),
+      ).annotate({ identifier: "CreateSandboxGroupCredentialResponse" });
+  }
+}
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14839,10 +16975,15 @@ function __c219(j: number): any {
           ownerId: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String),
           name: S.optional(S.String),
+          ttlSeconds: S.optional(S.Number),
           expiresAt: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/snapshots", code: 200 })),
       ).annotate({ identifier: "CreateSandboxSnapshotRequest" });
-    case 1:
+  }
+}
+function __c257(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -14851,17 +16992,18 @@ function __c219(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           kind: S.String,
           status: S.String,
-          plan: S.Unknown,
+          plan: S.String,
           requestedAt: S.String,
           capturedAt: S.optional(S.NullOr(S.String)),
           expiresAt: S.String,
+          ttlSeconds: S.optional(S.Number),
           sizeBytes: S.optional(S.NullOr(S.Number)),
           error: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateSandboxSnapshotResponse" });
   }
 }
-function __c220(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14873,18 +17015,18 @@ function __c220(j: number): any {
           autoDeploy: S.optional(S.String),
           autoDeployTrigger: S.optional(S.String),
           branch: S.optional(S.String),
-          image: S.optional(__S(1784, __c223, 0)),
-          buildFilter: S.optional(__S(904, __c113, 0)),
+          image: S.optional(__S(2088, __c261, 0)),
+          buildFilter: S.optional(__S(1104, __c138, 0)),
           rootDir: S.optional(S.String),
-          envVars: S.optional(__S(872, __c109, 0)),
-          secretFiles: S.optional(__S(880, __c110, 0)),
+          envVars: S.optional(__S(1072, __c134, 0)),
+          secretFiles: S.optional(__S(1080, __c135, 0)),
           environmentId: S.optional(S.String),
           serviceDetails: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/services", code: 200 })),
       ).annotate({ identifier: "CreateServiceRequest" });
   }
 }
-function __c221(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14894,7 +17036,7 @@ function __c221(j: number): any {
           autoDeploy: S.String,
           autoDeployTrigger: S.optional(S.String),
           branch: S.optional(S.String),
-          buildFilter: S.optional(__S(904, __c113, 0)),
+          buildFilter: S.optional(__S(1104, __c138, 0)),
           createdAt: S.String,
           dashboardUrl: S.String,
           environmentId: S.optional(S.String),
@@ -14902,12 +17044,12 @@ function __c221(j: number): any {
           name: S.String,
           notifyOnFail: S.String,
           ownerId: S.String,
-          registryCredential: S.optional(__S(888, __c111, 0)),
+          registryCredential: S.optional(__S(1088, __c136, 0)),
           repo: S.optional(S.String),
           rootDir: S.String,
           slug: S.String,
           suspended: S.String,
-          suspenders: __S(1632, __c204, 0),
+          suspenders: __S(1832, __c229, 0),
           type: S.String,
           updatedAt: S.String,
           serviceDetails: S.Unknown,
@@ -14915,18 +17057,18 @@ function __c221(j: number): any {
       ).annotate({ identifier: "Service" });
   }
 }
-function __c222(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(__S(1768, __c221, 0)),
+          service: S.optional(__S(2072, __c259, 0)),
           deployId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceAndDeploy" });
   }
 }
-function __c223(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14938,7 +17080,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "Image" });
   }
 }
-function __c224(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14950,7 +17092,13 @@ function __c224(j: number): any {
       ).annotate({ identifier: "CreateTaskRequest" });
   }
 }
-function __c225(j: number): any {
+function __c263(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14961,28 +17109,33 @@ function __c225(j: number): any {
           enqueuedAt: S.optional(S.String),
           startedAt: S.String,
           completedAt: S.optional(S.String),
+          error: S.optional(S.String),
+          results: S.optional(__S(2104, __c263, 0)),
         }),
       ).annotate({ identifier: "CreateTaskResponseAttemptsItem" });
     case 1:
-      return S.Array(__S(1800, __c225, 0));
+      return S.Array(__S(2112, __c264, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           taskId: S.String,
           status: S.String,
+          results: __S(2104, __c263, 0),
+          error: S.optional(S.String),
           startedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
+          input: S.Unknown,
           parentTaskRunId: S.String,
           parentTaskAttempt: S.optional(S.Number),
           rootTaskRunId: S.String,
           retries: S.Number,
-          attempts: __S(1801, __c225, 1),
+          attempts: __S(2113, __c264, 1),
         }),
       ).annotate({ identifier: "CreateTaskResponse" });
   }
 }
-function __c226(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14991,12 +17144,12 @@ function __c226(j: number): any {
           url: S.String,
           name: S.String,
           enabled: S.Boolean,
-          eventFilter: __S(1632, __c204, 0),
+          eventFilter: __S(1832, __c229, 0),
         }).pipe(T.Http({ method: "POST", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c227(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15006,28 +17159,28 @@ function __c227(j: number): any {
           name: S.String,
           secret: S.String.pipe(T.SensitiveValue({})),
           enabled: S.Boolean,
-          eventFilter: __S(1632, __c204, 0),
+          eventFilter: __S(1832, __c229, 0),
         }),
       ).annotate({ identifier: "CreateWebhookResponse" });
   }
 }
-function __c228(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           ownerId: S.String,
-          buildConfig: __S(1832, __c229, 0),
+          buildConfig: __S(2144, __c268, 0),
           runCommand: S.String,
           region: S.String,
           autoDeployTrigger: S.optional(S.String),
-          envVars: S.optional(__S(872, __c109, 0)),
+          envVars: S.optional(__S(1072, __c134, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/workflows", code: 200 })),
       ).annotate({ identifier: "CreateWorkflowRequest" });
   }
 }
-function __c229(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15047,7 +17200,7 @@ function __c229(j: number): any {
           ownerId: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          buildConfig: __S(1832, __c229, 0),
+          buildConfig: __S(2144, __c268, 0),
           runCommand: S.String,
           region: S.String,
           environmentId: S.optional(S.String),
@@ -15058,7 +17211,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "CreateWorkflowResponse" });
   }
 }
-function __c230(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15069,7 +17222,22 @@ function __c230(j: number): any {
       ).annotate({ identifier: "CreateWorkflowVersionRequest" });
   }
 }
-function __c231(j: number): any {
+function __c270(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          workflowId: S.String,
+          name: S.String,
+          commitId: S.optional(S.String),
+          createdAt: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CreateWorkflowVersionResponse" });
+  }
+}
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15079,36 +17247,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "DeleteAutoscalingConfigRequest" });
   }
 }
-function __c232(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          sizeGB: S.Number,
-          mountPath: S.String,
-          serviceId: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/disks", code: 200 })),
-      ).annotate({ identifier: "AddDiskRequest" });
-  }
-}
-function __c233(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          sizeGB: S.Number,
-          mountPath: S.String,
-          serviceId: S.optional(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "AddDiskResponse" });
-  }
-}
-function __c234(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15118,7 +17257,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "DeleteBuildSourceRequest" });
   }
 }
-function __c235(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15135,7 +17274,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "DeleteBuildSourceEnvVarRequest" });
   }
 }
-function __c236(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15152,7 +17291,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "DeleteBuildSourceSecretFileRequest" });
   }
 }
-function __c237(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15169,7 +17308,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "DeleteCustomDomainRequest" });
   }
 }
-function __c238(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15179,7 +17318,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "DeleteDedicatedIpRequest" });
   }
 }
-function __c239(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15189,7 +17328,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "DeleteDiskRequest" });
   }
 }
-function __c240(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15199,7 +17338,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "DeleteEnvGroupRequest" });
   }
 }
-function __c241(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15216,7 +17355,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "DeleteEnvGroupEnvVarRequest" });
   }
 }
-function __c242(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15233,7 +17372,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "DeleteEnvGroupSecretFileRequest" });
   }
 }
-function __c243(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15243,39 +17382,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c244(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          serviceId: S.String.pipe(T.Label()),
-          path: S.String,
-          name: S.String,
-          value: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/services/{serviceId}/headers", code: 200 })),
-      ).annotate({ identifier: "AddHeadersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          headers: S.optional(__S(1960, __c245, 0)),
-        }),
-      ).annotate({ identifier: "AddHeadersResponse" });
-  }
-}
-function __c245(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          path: S.String,
-          name: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "Header" });
-  }
-}
-function __c246(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15292,7 +17399,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "DeleteEnvVarRequest" });
   }
 }
-function __c247(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15305,7 +17412,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "DeleteHeaderRequest" });
   }
 }
-function __c248(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15315,7 +17422,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "DeleteKeyValueRequest" });
   }
 }
-function __c249(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15325,7 +17432,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "DeleteOwnerLogStreamRequest" });
   }
 }
-function __c250(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15335,7 +17442,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "DeleteOwnerMetricsStreamRequest" });
   }
 }
-function __c251(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15345,7 +17452,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "DeletePostgresRequest" });
   }
 }
-function __c252(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15362,7 +17469,36 @@ function __c252(j: number): any {
       ).annotate({ identifier: "DeletePostgresUserRequest" });
   }
 }
-function __c253(j: number): any {
+function __c289(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          sizeGB: S.Number,
+          mountPath: S.String,
+          serviceId: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/disks", code: 200 })),
+      ).annotate({ identifier: "AddDiskRequest" });
+  }
+}
+function __c290(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          sizeGB: S.Number,
+          mountPath: S.String,
+          serviceId: S.optional(S.String),
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "AddDiskResponse" });
+  }
+}
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15372,7 +17508,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c254(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15388,7 +17524,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "DeleteRegistryCredentialRequest" });
   }
 }
-function __c255(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15400,36 +17536,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "DeleteResourceLogStreamRequest" });
   }
 }
-function __c256(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          buildSourceId: S.String.pipe(T.Label()),
-          envVarKey: S.String.pipe(T.Label()),
-          content: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/build-sources/{buildSourceId}/secret-files/{envVarKey}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddOrUpdateBuildSourceSecretFileRequest" });
-  }
-}
-function __c257(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          content: S.String,
-        }),
-      ).annotate({ identifier: "SecretFile" });
-  }
-}
-function __c258(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15442,7 +17549,41 @@ function __c258(j: number): any {
       ).annotate({ identifier: "DeleteRouteRequest" });
   }
 }
-function __c259(j: number): any {
+function __c295(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxGroupId: S.String.pipe(T.Label()),
+          buildId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/sandbox-groups/{sandboxGroupId}/builds/{buildId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteSandboxBuildRequest" });
+  }
+}
+function __c296(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxGroupId: S.String.pipe(T.Label()),
+          credentialId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/sandbox-groups/{sandboxGroupId}/credentials/{credentialId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteSandboxGroupCredentialRequest" });
+  }
+}
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15460,7 +17601,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "DeleteSandboxSnapshotRequest" });
   }
 }
-function __c260(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15477,7 +17618,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "DeleteSecretFileRequest" });
   }
 }
-function __c261(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15487,7 +17628,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "DeleteServiceRequest" });
   }
 }
-function __c262(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15497,7 +17638,33 @@ function __c262(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c263(j: number): any {
+function __c301(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serviceId: S.String.pipe(T.Label()),
+          path: S.String,
+          name: S.String,
+          value: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/services/{serviceId}/headers", code: 200 })),
+      ).annotate({ identifier: "AddHeadersRequest" });
+  }
+}
+function __c302(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          path: S.String,
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "Header" });
+  }
+}
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15507,7 +17674,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "DeleteWorkflowRequest" });
   }
 }
-function __c264(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15518,7 +17685,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "DeployRollbackRequest" });
   }
 }
-function __c265(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15528,7 +17695,19 @@ function __c265(j: number): any {
       ).annotate({ identifier: "DisconnectBlueprintRequest" });
   }
 }
-function __c266(j: number): any {
+function __c306(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          port: S.Number.pipe(T.Label()),
+          ownerId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "PUT", uri: "/sandboxes/{sandboxId}/ports/{port}", code: 200 })),
+      ).annotate({ identifier: "ExposeSandboxPortRequest" });
+  }
+}
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15538,7 +17717,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "FailoverPostgresRequest" });
   }
 }
-function __c267(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15547,11 +17726,14 @@ function __c267(j: number): any {
           endTime: S.optional(S.String.pipe(T.Query())),
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/active-connections", code: 200 })),
       ).annotate({ identifier: "GetActiveConnectionsRequest" });
   }
 }
-function __c268(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15559,53 +17741,35 @@ function __c268(j: number): any {
           field: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "GetActiveConnectionsResponseBodyItemLabelsItem" });
+      ).annotate({ identifier: "SchemaItemLabelsItem" });
     case 1:
-      return S.Array(__S(2144, __c268, 0));
+      return S.Array(__S(2472, __c309, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           timestamp: S.String,
           value: S.Number,
         }),
-      ).annotate({ identifier: "GetActiveConnectionsResponseBodyItemValuesItem" });
+      ).annotate({ identifier: "SchemaItemValuesItem" });
     case 3:
-      return S.Array(__S(2146, __c268, 2));
+      return S.Array(__S(2474, __c309, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          labels: __S(2145, __c268, 1),
-          values: __S(2147, __c268, 3),
+          labels: __S(2473, __c309, 1),
+          values: __S(2475, __c309, 3),
           unit: S.String,
         }),
-      ).annotate({ identifier: "GetActiveConnectionsResponseBodyItem" });
+      ).annotate({ identifier: "SchemaItem2" });
     case 5:
-      return S.Array(__S(2148, __c268, 4));
+      return S.Array(__S(2476, __c309, 4));
     case 6:
-      return S.suspend(() => __S(2149, __c268, 5).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2477, __c309, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetActiveConnectionsResponse",
       });
   }
 }
-function __c269(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          serviceId: S.String.pipe(T.Label()),
-          envVarKey: S.String.pipe(T.Label()),
-          content: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/services/{serviceId}/secret-files/{envVarKey}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddOrUpdateSecretFileRequest" });
-  }
-}
-function __c270(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15614,11 +17778,14 @@ function __c270(j: number): any {
           endTime: S.optional(S.String.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/bandwidth", code: 200 })),
       ).annotate({ identifier: "GetBandwidthRequest" });
   }
 }
-function __c271(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15627,42 +17794,14 @@ function __c271(j: number): any {
           endTime: S.optional(S.String.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/bandwidth-sources", code: 200 })),
       ).annotate({ identifier: "GetBandwidthSourcesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.optional(S.String),
-          trafficSource: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetBandwidthSourcesResponseDataItemLabels" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          timestamp: S.optional(S.Number),
-          value: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetBandwidthSourcesResponseDataItemValuesItem" });
-    case 3:
-      return S.Array(__S(2170, __c271, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          labels: S.optional(__S(2169, __c271, 1)),
-          values: S.optional(__S(2171, __c271, 3)),
-        }),
-      ).annotate({ identifier: "GetBandwidthSourcesResponseDataItem" });
-    case 5:
-      return S.Array(__S(2172, __c271, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(2173, __c271, 5)),
-        }),
-      ).annotate({ identifier: "GetBandwidthSourcesResponse" });
   }
 }
-function __c272(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15682,12 +17821,12 @@ function __c272(j: number): any {
           branch: S.String,
           path: S.String,
           lastSync: S.optional(S.String),
-          resources: __S(1297, __c162, 1),
+          resources: __S(1497, __c187, 1),
         }),
       ).annotate({ identifier: "GetBlueprintResponse" });
   }
 }
-function __c273(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15697,7 +17836,36 @@ function __c273(j: number): any {
       ).annotate({ identifier: "GetBuildSourceRequest" });
   }
 }
-function __c274(j: number): any {
+function __c314(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          buildSourceId: S.String.pipe(T.Label()),
+          envVarKey: S.String.pipe(T.Label()),
+          content: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/build-sources/{buildSourceId}/secret-files/{envVarKey}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddOrUpdateBuildSourceSecretFileRequest" });
+  }
+}
+function __c315(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          content: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "SecretFile" });
+  }
+}
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15714,7 +17882,23 @@ function __c274(j: number): any {
       ).annotate({ identifier: "GetBuildSourceBuildRequest" });
   }
 }
-function __c275(j: number): any {
+function __c317(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          buildSourceId: S.String,
+          buildRun: S.optional(__S(2544, __c318, 0)),
+          image: S.optional(__S(2545, __c318, 1)),
+          createdAt: S.String,
+          updatedAt: S.String,
+          assetsDeletedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetBuildSourceBuildResponse" });
+  }
+}
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15727,7 +17911,7 @@ function __c275(j: number): any {
           commitId: S.optional(S.String),
           commitUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SchemaBuildRun" });
+      ).annotate({ identifier: "GetBuildSourceBuildResponseBuildRun" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -15737,22 +17921,10 @@ function __c275(j: number): any {
           imageUrl: S.optional(S.String),
           registryCredentialId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SchemaImage" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          buildSourceId: S.String,
-          buildRun: S.optional(__S(2200, __c275, 0)),
-          image: S.optional(__S(2201, __c275, 1)),
-          createdAt: S.String,
-          updatedAt: S.String,
-          assetsDeletedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Schema13" });
+      ).annotate({ identifier: "GetBuildSourceBuildResponseImage" });
   }
 }
-function __c276(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15769,7 +17941,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "GetBuildSourceEnvVarRequest" });
   }
 }
-function __c277(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15786,7 +17958,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "GetBuildSourceSecretFileRequest" });
   }
 }
-function __c278(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15796,13 +17968,16 @@ function __c278(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
           instance: S.optional(S.String.pipe(T.Query())),
           aggregationMethod: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/cpu", code: 200 })),
       ).annotate({ identifier: "GetCpuRequest" });
   }
 }
-function __c279(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15812,12 +17987,15 @@ function __c279(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
           instance: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/cpu-limit", code: 200 })),
       ).annotate({ identifier: "GetCpuLimitRequest" });
   }
 }
-function __c280(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15827,63 +18005,15 @@ function __c280(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
           instance: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/cpu-target", code: 200 })),
       ).annotate({ identifier: "GetCpuTargetRequest" });
   }
 }
-function __c281(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          environmentId: S.String.pipe(T.Label()),
-          resourceIds: __S(2256, __c282, 0),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/environments/{environmentId}/resources", code: 200 }),
-        ),
-      ).annotate({ identifier: "AddResourcesToEnvironmentRequest" });
-  }
-}
-function __c282(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c283(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cidrBlock: S.String,
-          description: S.String,
-        }),
-      ).annotate({ identifier: "CidrBlockAndDescription" });
-    case 1:
-      return S.Array(__S(2264, __c283, 0));
-  }
-}
-function __c284(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          projectId: S.String,
-          databasesIds: __S(2256, __c282, 0),
-          ipAllowList: S.optional(__S(2265, __c283, 1)),
-          redisIds: __S(2256, __c282, 0),
-          serviceIds: __S(2256, __c282, 0),
-          envGroupIds: __S(2256, __c282, 0),
-          protectedStatus: S.String,
-          networkIsolationEnabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "Environment" });
-  }
-}
-function __c285(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15900,7 +18030,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "GetCustomDomainRequest" });
   }
 }
-function __c286(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15910,7 +18040,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "GetDedicatedIpRequest" });
   }
 }
-function __c287(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15923,7 +18053,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "GetDeployRequest" });
   }
 }
-function __c288(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15933,7 +18063,25 @@ function __c288(j: number): any {
       ).annotate({ identifier: "GetDiskRequest" });
   }
 }
-function __c289(j: number): any {
+function __c328(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serviceId: S.String.pipe(T.Label()),
+          envVarKey: S.String.pipe(T.Label()),
+          content: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/services/{serviceId}/secret-files/{envVarKey}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddOrUpdateSecretFileRequest" });
+  }
+}
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15943,11 +18091,14 @@ function __c289(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/disk-capacity", code: 200 })),
       ).annotate({ identifier: "GetDiskCapacityRequest" });
   }
 }
-function __c290(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15957,11 +18108,14 @@ function __c290(j: number): any {
           resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
           resource: S.optional(S.String.pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          region: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/metrics/disk-usage", code: 200 })),
       ).annotate({ identifier: "GetDiskUsageRequest" });
   }
 }
-function __c291(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15971,7 +18125,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "GetEnvGroupRequest" });
   }
 }
-function __c292(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15988,7 +18142,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "GetEnvGroupEnvVarRequest" });
   }
 }
-function __c293(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16005,7 +18159,7 @@ function __c293(j: number): any {
       ).annotate({ identifier: "GetEnvGroupSecretFileRequest" });
   }
 }
-function __c294(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16015,35 +18169,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "GetEnvironmentRequest" });
   }
 }
-function __c295(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          serviceId: S.String.pipe(T.Label()),
-          type: S.String,
-          source: S.String,
-          destination: S.String,
-          priority: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/services/{serviceId}/routes", code: 200 })),
-      ).annotate({ identifier: "AddRouteRequest" });
-  }
-}
-function __c296(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          type: S.String,
-          source: S.String,
-          destination: S.String,
-          priority: S.Number,
-        }),
-      ).annotate({ identifier: "Route" });
-  }
-}
-function __c297(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16056,7 +18182,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "GetEnvVarRequest" });
   }
 }
-function __c298(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16070,24 +18196,24 @@ function __c298(j: number): any {
       ).annotate({ identifier: "GetEnvVarsForBuildSourceRequest" });
   }
 }
-function __c299(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          envVar: __S(1304, __c163, 0),
+          envVar: __S(1504, __c188, 0),
           cursor: S.String,
         }),
       ).annotate({ identifier: "EnvVarWithCursor" });
     case 1:
-      return S.Array(__S(2392, __c299, 0));
+      return S.Array(__S(2696, __c337, 0));
     case 2:
-      return S.suspend(() => __S(2393, __c299, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2697, __c337, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetEnvVarsForBuildSourceResponse",
       });
   }
 }
-function __c300(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16099,7 +18225,7 @@ function __c300(j: number): any {
       ).annotate({ identifier: "GetEnvVarsForServiceRequest" });
   }
 }
-function __c301(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16117,167 +18243,6 @@ function __c301(j: number): any {
           details: S.Unknown,
         }),
       ).annotate({ identifier: "GetEventResponse" });
-  }
-}
-function __c302(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          flowId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/flows/{flowId}", code: 200 })),
-      ).annotate({ identifier: "GetFlowRequest" });
-  }
-}
-function __c303(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          createdAt: S.String,
-          workflowId: S.optional(S.String),
-          workflowVersionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetFlowResponse" });
-  }
-}
-function __c304(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          flowRunId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/flow-runs/{flowRunId}", code: 200 })),
-      ).annotate({ identifier: "GetFlowRunRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String,
-          message: S.String,
-          seq: S.optional(S.Number),
-          subKey: S.optional(S.String),
-          flowAttempt: S.optional(S.Number),
-          kind: S.optional(S.String),
-          expected: S.optional(S.String),
-          actual: S.optional(S.String),
-          limit: S.optional(S.Number),
-          value: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetFlowRunResponseErrorDetails" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          attempt: S.Number,
-          status: S.String,
-          startedAt: S.optional(S.String),
-          completedAt: S.optional(S.String),
-          error: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetFlowRunResponseAttemptsItem" });
-    case 3:
-      return S.Array(__S(2434, __c304, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          flowId: S.String,
-          status: S.String,
-          startedAt: S.optional(S.String),
-          completedAt: S.optional(S.String),
-          input: S.Unknown,
-          results: __S(2440, __c305, 0),
-          error: S.optional(S.String),
-          errorDetails: S.optional(__S(2433, __c304, 1)),
-          attempts: __S(2435, __c304, 3),
-        }),
-      ).annotate({ identifier: "GetFlowRunResponse" });
-  }
-}
-function __c305(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c306(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          flowRunId: S.String.pipe(T.Label()),
-          stepSeq: S.Number.pipe(T.Label()),
-          stepKey: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/flow-runs/{flowRunId}/steps/{stepSeq}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetFlowRunStepRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          seq: S.Number,
-          stepKey: S.String,
-          name: S.optional(S.String),
-          type: S.String,
-          status: S.String,
-          startedAt: S.String,
-          completedAt: S.optional(S.String),
-          wakeAt: S.optional(S.String),
-          childTaskRunId: S.optional(S.String),
-          input: S.optional(S.Unknown),
-          result: S.optional(S.NullOr(S.Unknown)),
-          error: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetFlowRunStepResponse" });
-  }
-}
-function __c307(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String.pipe(T.Query())),
-          endTime: S.optional(S.String.pipe(T.Query())),
-          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
-          resource: S.optional(S.String.pipe(T.Query())),
-          service: S.optional(S.String.pipe(T.Query())),
-          host: S.optional(S.String.pipe(T.Query())),
-          path: S.optional(S.String.pipe(T.Query())),
-          quantile: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/metrics/http-latency", code: 200 })),
-      ).annotate({ identifier: "GetHttpLatencyRequest" });
-  }
-}
-function __c308(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String.pipe(T.Query())),
-          endTime: S.optional(S.String.pipe(T.Query())),
-          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
-          resource: S.optional(S.String.pipe(T.Query())),
-          service: S.optional(S.String.pipe(T.Query())),
-          host: S.optional(S.String.pipe(T.Query())),
-          path: S.optional(S.String.pipe(T.Query())),
-          aggregateBy: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/metrics/http-requests", code: 200 })),
-      ).annotate({ identifier: "GetHttpRequestsRequest" });
-  }
-}
-function __c309(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String.pipe(T.Query())),
-          endTime: S.optional(S.String.pipe(T.Query())),
-          resolutionSeconds: S.optional(S.Number.pipe(T.Query())),
-          resource: S.optional(S.String.pipe(T.Query())),
-          service: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/metrics/instance-count", code: 200 })),
-      ).annotate({ identifier: "GetInstanceCountRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

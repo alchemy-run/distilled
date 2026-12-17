@@ -1,0 +1,49 @@
+{
+  "description": "Page the regions lists by cursor. The API document says \"Lists use `limit` and an opaque `cursor`, and return `next_cursor` when another page exists\" (info.description), and each of these GET operations takes the shared `Limit` and `Cursor` parameters and answers `next_cursor` (`null` on the last page) beside the page's items: ListOrganizationRegions (`regions`), ListRegionProxyTokens (`proxy_tokens`), ListRegionRegistrationTokens (`registration_tokens`), ListRegionRunners (`runners`). The converter's detection does not read `next_cursor`. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.regions#ListOrganizationRegions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "regions",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.regions#ListRegionProxyTokens/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "proxy_tokens",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.regions#ListRegionRegistrationTokens/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "registration_tokens",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.regions#ListRegionRunners/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "runners",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

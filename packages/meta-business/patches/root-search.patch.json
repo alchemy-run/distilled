@@ -1,0 +1,1061 @@
+{
+  "description": "Add the two Graph API reads that hang off the root instead of a node, which the Business SDK node specs therefore leave out. SearchTargeting is `GET /search?type=...`, Targeting Search: the places, locales, interests, behaviors, schools, majors, employers and job titles an ad set's targeting spec can name. Meta's official Python Business SDK calls it in `TargetingSearch.search` (facebook_business/adobjects/targetingsearch.py). Parameters, `type` values and response fields come from the Targeting Search reference (https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-search). Its examples answer `id` and `key` as a string for some types and a number for others (`\"key\": 51` for adlocale, `\"id\": 105930651606` for adeducationschool, `\"id\": \"6003598240487\"` for adinterestsuggestion), so both are documents, and `description` can be `null`. `type=adgeolocationmeta` is not in the enum: it answers `data` as an object keyed by location type, not a list. ListAdsArchive is `GET /ads_archive`, the Ad Library API: parameters from https://developers.facebook.com/docs/graph-api/reference/ads_archive/, `data` items from the ArchivedAd reference (https://developers.facebook.com/docs/graph-api/reference/archived-ad/), `spend`, `impressions` and `estimated_audience_size` as InsightsRangeValue (`lower_bound`, `upper_bound`). The breakdown lists (AudienceDistribution, BeneficiaryPayer, TargetLocation, KeyValue) stay documents. `search_page_ids` goes out as strings, like every Graph id in this SDK. Both answer `{ data: [...], paging }` and take `limit`/`after`/`before`, so they paginate like the generated lists.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#TargetingSearchType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ADEDUCATIONSCHOOL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adeducationschool"
+            }
+          },
+          "ADEDUCATIONMAJOR": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adeducationmajor"
+            }
+          },
+          "ADGEOLOCATION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adgeolocation"
+            }
+          },
+          "ADRADIUSSUGGESTION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adradiussuggestion"
+            }
+          },
+          "ADINTEREST": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adinterest"
+            }
+          },
+          "ADINTERESTSUGGESTION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adinterestsuggestion"
+            }
+          },
+          "ADINTERESTVALID": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adinterestvalid"
+            }
+          },
+          "ADLOCALE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adlocale"
+            }
+          },
+          "AD_TARGETING_CATEGORY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adTargetingCategory"
+            }
+          },
+          "ADWORKEMPLOYER": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adworkemployer"
+            }
+          },
+          "ADWORKPOSITION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "adworkposition"
+            }
+          },
+          "TARGETINGOPTIONSTATUS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "targetingoptionstatus"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#TargetingSearchLocationType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "COUNTRY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "country"
+            }
+          },
+          "COUNTRY_GROUP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "country_group"
+            }
+          },
+          "REGION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "region"
+            }
+          },
+          "CITY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "city"
+            }
+          },
+          "ZIP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "zip"
+            }
+          },
+          "GEO_MARKET": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "geo_market"
+            }
+          },
+          "ELECTORAL_DISTRICT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "electoral_district"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#SearchTargetingRequestLocationTypesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.meta.business#TargetingSearchLocationType"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#SearchTargetingRequestInterestListList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#SearchTargetingRequestInterestFbidListList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#SearchTargetingRequestTargetingOptionListList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#SearchTargetingRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.meta.business#TargetingSearchType",
+            "traits": {
+              "smithy.api#httpQuery": "type",
+              "smithy.api#required": {}
+            }
+          },
+          "q": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "q"
+            }
+          },
+          "location_types": {
+            "target": "com.meta.business#SearchTargetingRequestLocationTypesList",
+            "traits": {
+              "smithy.api#httpQuery": "location_types"
+            }
+          },
+          "country_code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "country_code"
+            }
+          },
+          "region_id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "region_id"
+            }
+          },
+          "match_country_code": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#httpQuery": "match_country_code"
+            }
+          },
+          "class": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "class"
+            }
+          },
+          "interest_list": {
+            "target": "com.meta.business#SearchTargetingRequestInterestListList",
+            "traits": {
+              "smithy.api#httpQuery": "interest_list"
+            }
+          },
+          "interest_fbid_list": {
+            "target": "com.meta.business#SearchTargetingRequestInterestFbidListList",
+            "traits": {
+              "smithy.api#httpQuery": "interest_fbid_list"
+            }
+          },
+          "targeting_option_list": {
+            "target": "com.meta.business#SearchTargetingRequestTargetingOptionListList",
+            "traits": {
+              "smithy.api#httpQuery": "targeting_option_list"
+            }
+          },
+          "latitude": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#httpQuery": "latitude"
+            }
+          },
+          "longitude": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#httpQuery": "longitude"
+            }
+          },
+          "distance_unit": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "distance_unit"
+            }
+          },
+          "limit": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "limit"
+            }
+          },
+          "after": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "after"
+            }
+          },
+          "before": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "before"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#TargetingSearchResultCountryCodesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#TargetingSearchResultPathList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#TargetingSearchResult",
+      "value": {
+        "type": "structure",
+        "members": {
+          "key": {
+            "target": "smithy.api#Document"
+          },
+          "id": {
+            "target": "smithy.api#Document"
+          },
+          "name": {
+            "target": "smithy.api#String"
+          },
+          "type": {
+            "target": "smithy.api#String"
+          },
+          "country_code": {
+            "target": "smithy.api#String"
+          },
+          "country_name": {
+            "target": "smithy.api#String"
+          },
+          "country_codes": {
+            "target": "com.meta.business#TargetingSearchResultCountryCodesList"
+          },
+          "is_worldwide": {
+            "target": "smithy.api#Boolean"
+          },
+          "region": {
+            "target": "smithy.api#String"
+          },
+          "region_id": {
+            "target": "smithy.api#Integer"
+          },
+          "primary_city": {
+            "target": "smithy.api#String"
+          },
+          "primary_city_id": {
+            "target": "smithy.api#Integer"
+          },
+          "supports_region": {
+            "target": "smithy.api#Boolean"
+          },
+          "supports_city": {
+            "target": "smithy.api#Boolean"
+          },
+          "geo_hierarchy_level": {
+            "target": "smithy.api#String"
+          },
+          "geo_hierarchy_name": {
+            "target": "smithy.api#String"
+          },
+          "audience_size": {
+            "target": "smithy.api#Long"
+          },
+          "audience_size_lower_bound": {
+            "target": "smithy.api#Long"
+          },
+          "audience_size_upper_bound": {
+            "target": "smithy.api#Long"
+          },
+          "coverage": {
+            "target": "smithy.api#Long"
+          },
+          "subtext": {
+            "target": "smithy.api#String"
+          },
+          "path": {
+            "target": "com.meta.business#TargetingSearchResultPathList"
+          },
+          "description": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "valid": {
+            "target": "smithy.api#Boolean"
+          },
+          "current_status": {
+            "target": "smithy.api#String"
+          },
+          "future_plan": {
+            "target": "smithy.api#Document"
+          },
+          "suggested_radius": {
+            "target": "smithy.api#Double"
+          },
+          "distance_unit": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#SearchTargetingResponseDataList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.meta.business#TargetingSearchResult"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#SearchTargetingResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "data": {
+            "target": "com.meta.business#SearchTargetingResponseDataList"
+          },
+          "paging": {
+            "target": "com.meta.business#GraphPaging"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#MetaBusiness/operations/-",
+      "value": {
+        "target": "com.meta.business#SearchTargeting"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#SearchTargeting",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.meta.business#SearchTargetingRequest"
+        },
+        "output": {
+          "target": "com.meta.business#SearchTargetingResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/search",
+            "code": 200
+          },
+          "com.distilled.telemetry#operation": {
+            "name": "MetaBusiness.SearchTargeting",
+            "method": "MetaBusiness/SearchTargeting",
+            "attributes": {
+              "url.template": "/search"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#AdsArchiveAdActiveStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ACTIVE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ACTIVE"
+            }
+          },
+          "ALL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ALL"
+            }
+          },
+          "INACTIVE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "INACTIVE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#AdsArchiveAdType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ALL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ALL"
+            }
+          },
+          "EMPLOYMENT_ADS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "EMPLOYMENT_ADS"
+            }
+          },
+          "FINANCIAL_PRODUCTS_AND_SERVICES_ADS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "FINANCIAL_PRODUCTS_AND_SERVICES_ADS"
+            }
+          },
+          "HOUSING_ADS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "HOUSING_ADS"
+            }
+          },
+          "POLITICAL_AND_ISSUE_ADS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "POLITICAL_AND_ISSUE_ADS"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#AdsArchiveMediaType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ALL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ALL"
+            }
+          },
+          "IMAGE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "IMAGE"
+            }
+          },
+          "MEME": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "MEME"
+            }
+          },
+          "VIDEO": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "VIDEO"
+            }
+          },
+          "NONE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "NONE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#AdsArchivePublisherPlatform",
+      "value": {
+        "type": "enum",
+        "members": {
+          "FACEBOOK": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "FACEBOOK"
+            }
+          },
+          "INSTAGRAM": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "INSTAGRAM"
+            }
+          },
+          "AUDIENCE_NETWORK": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "AUDIENCE_NETWORK"
+            }
+          },
+          "MESSENGER": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "MESSENGER"
+            }
+          },
+          "WHATSAPP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "WHATSAPP"
+            }
+          },
+          "OCULUS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "OCULUS"
+            }
+          },
+          "THREADS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "THREADS"
+            }
+          },
+          "STREAMING_SERVICES": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "STREAMING_SERVICES"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#AdsArchiveSearchType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "KEYWORD_UNORDERED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "KEYWORD_UNORDERED"
+            }
+          },
+          "KEYWORD_EXACT_PHRASE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "KEYWORD_EXACT_PHRASE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveRequestAdReachedCountriesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveRequestBylinesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveRequestDeliveryByRegionList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveRequestLanguagesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveRequestPublisherPlatformsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.meta.business#AdsArchivePublisherPlatform"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveRequestSearchPageIdsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveRequestFieldsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "ad_reached_countries": {
+            "target": "com.meta.business#ListAdsArchiveRequestAdReachedCountriesList",
+            "traits": {
+              "smithy.api#httpQuery": "ad_reached_countries",
+              "smithy.api#required": {}
+            }
+          },
+          "ad_active_status": {
+            "target": "com.meta.business#AdsArchiveAdActiveStatus",
+            "traits": {
+              "smithy.api#httpQuery": "ad_active_status"
+            }
+          },
+          "ad_delivery_date_max": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "ad_delivery_date_max"
+            }
+          },
+          "ad_delivery_date_min": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "ad_delivery_date_min"
+            }
+          },
+          "ad_type": {
+            "target": "com.meta.business#AdsArchiveAdType",
+            "traits": {
+              "smithy.api#httpQuery": "ad_type"
+            }
+          },
+          "bylines": {
+            "target": "com.meta.business#ListAdsArchiveRequestBylinesList",
+            "traits": {
+              "smithy.api#httpQuery": "bylines"
+            }
+          },
+          "delivery_by_region": {
+            "target": "com.meta.business#ListAdsArchiveRequestDeliveryByRegionList",
+            "traits": {
+              "smithy.api#httpQuery": "delivery_by_region"
+            }
+          },
+          "estimated_audience_size_max": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#httpQuery": "estimated_audience_size_max"
+            }
+          },
+          "estimated_audience_size_min": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#httpQuery": "estimated_audience_size_min"
+            }
+          },
+          "languages": {
+            "target": "com.meta.business#ListAdsArchiveRequestLanguagesList",
+            "traits": {
+              "smithy.api#httpQuery": "languages"
+            }
+          },
+          "media_type": {
+            "target": "com.meta.business#AdsArchiveMediaType",
+            "traits": {
+              "smithy.api#httpQuery": "media_type"
+            }
+          },
+          "publisher_platforms": {
+            "target": "com.meta.business#ListAdsArchiveRequestPublisherPlatformsList",
+            "traits": {
+              "smithy.api#httpQuery": "publisher_platforms"
+            }
+          },
+          "search_page_ids": {
+            "target": "com.meta.business#ListAdsArchiveRequestSearchPageIdsList",
+            "traits": {
+              "smithy.api#httpQuery": "search_page_ids"
+            }
+          },
+          "search_terms": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "search_terms"
+            }
+          },
+          "search_type": {
+            "target": "com.meta.business#AdsArchiveSearchType",
+            "traits": {
+              "smithy.api#httpQuery": "search_type"
+            }
+          },
+          "unmask_removed_content": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#httpQuery": "unmask_removed_content"
+            }
+          },
+          "fields": {
+            "target": "com.meta.business#ListAdsArchiveRequestFieldsList",
+            "traits": {
+              "smithy.api#httpQuery": "fields",
+              "com.meta.business#commaDelimited": {}
+            }
+          },
+          "limit": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "limit"
+            }
+          },
+          "after": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "after"
+            }
+          },
+          "before": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "before"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#InsightsRangeValue",
+      "value": {
+        "type": "structure",
+        "members": {
+          "lower_bound": {
+            "target": "smithy.api#String"
+          },
+          "upper_bound": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ArchivedAdStringList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ArchivedAdDocumentList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ArchivedAd",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String"
+          },
+          "ad_creation_time": {
+            "target": "smithy.api#String"
+          },
+          "ad_creative_bodies": {
+            "target": "com.meta.business#ArchivedAdStringList"
+          },
+          "ad_creative_link_captions": {
+            "target": "com.meta.business#ArchivedAdStringList"
+          },
+          "ad_creative_link_descriptions": {
+            "target": "com.meta.business#ArchivedAdStringList"
+          },
+          "ad_creative_link_titles": {
+            "target": "com.meta.business#ArchivedAdStringList"
+          },
+          "ad_delivery_start_time": {
+            "target": "smithy.api#String"
+          },
+          "ad_delivery_stop_time": {
+            "target": "smithy.api#String"
+          },
+          "ad_snapshot_url": {
+            "target": "smithy.api#String"
+          },
+          "age_country_gender_reach_breakdown": {
+            "target": "com.meta.business#ArchivedAdDocumentList"
+          },
+          "beneficiary_payers": {
+            "target": "com.meta.business#ArchivedAdDocumentList"
+          },
+          "br_total_reach": {
+            "target": "smithy.api#Long"
+          },
+          "bylines": {
+            "target": "smithy.api#String"
+          },
+          "currency": {
+            "target": "smithy.api#String"
+          },
+          "delivery_by_region": {
+            "target": "com.meta.business#ArchivedAdDocumentList"
+          },
+          "demographic_distribution": {
+            "target": "com.meta.business#ArchivedAdDocumentList"
+          },
+          "estimated_audience_size": {
+            "target": "com.meta.business#InsightsRangeValue"
+          },
+          "eu_total_reach": {
+            "target": "smithy.api#Long"
+          },
+          "impressions": {
+            "target": "com.meta.business#InsightsRangeValue"
+          },
+          "languages": {
+            "target": "com.meta.business#ArchivedAdStringList"
+          },
+          "page_id": {
+            "target": "smithy.api#String"
+          },
+          "page_name": {
+            "target": "smithy.api#String"
+          },
+          "publisher_platforms": {
+            "target": "com.meta.business#ArchivedAdStringList"
+          },
+          "spend": {
+            "target": "com.meta.business#InsightsRangeValue"
+          },
+          "target_ages": {
+            "target": "com.meta.business#ArchivedAdStringList"
+          },
+          "target_gender": {
+            "target": "smithy.api#String"
+          },
+          "target_locations": {
+            "target": "com.meta.business#ArchivedAdDocumentList"
+          },
+          "total_reach_by_location": {
+            "target": "com.meta.business#ArchivedAdDocumentList"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveResponseDataList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.meta.business#ArchivedAd"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchiveResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "data": {
+            "target": "com.meta.business#ListAdsArchiveResponseDataList"
+          },
+          "paging": {
+            "target": "com.meta.business#GraphPaging"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#MetaBusiness/operations/-",
+      "value": {
+        "target": "com.meta.business#ListAdsArchive"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListAdsArchive",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.meta.business#ListAdsArchiveRequest"
+        },
+        "output": {
+          "target": "com.meta.business#ListAdsArchiveResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/ads_archive",
+            "code": 200
+          },
+          "com.distilled.telemetry#operation": {
+            "name": "MetaBusiness.ListAdsArchive",
+            "method": "MetaBusiness/ListAdsArchive",
+            "attributes": {
+              "url.template": "/ads_archive"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

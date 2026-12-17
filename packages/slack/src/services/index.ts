@@ -31,6 +31,7 @@ export * as search from "./search.ts";
 export * as slackbot from "./slackbot.ts";
 export * as stars from "./stars.ts";
 export * as team from "./team.ts";
+export * as todos from "./todos.ts";
 export * as tooling from "./tooling.ts";
 export * as usergroups from "./usergroups.ts";
 export * as users from "./users.ts";

@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -140,11 +141,11 @@ export class ValidationException
   ).pipe(C.withBadRequestError) {}
 export type DomainId = string;
 export type WatchlistId = string;
-export type FraudsterId = string | redacted.Redacted<string>;
+export type FraudsterId = redacted.Redacted<string>;
 export interface AssociateFraudsterRequest {
   DomainId: string;
   WatchlistId: string;
-  FraudsterId: string | redacted.Redacted<string>;
+  FraudsterId: redacted.Redacted<string>;
 }
 export type GeneratedFraudsterId = string;
 export type ResponseWatchlistIds = string[];
@@ -157,23 +158,23 @@ export interface Fraudster {
 export interface AssociateFraudsterResponse {
   Fraudster?: Fraudster | undefined;
 }
-export type DomainName = string | redacted.Redacted<string>;
-export type Description = string | redacted.Redacted<string>;
+export type DomainName = redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type KmsKeyId = string;
 export interface ServerSideEncryptionConfiguration {
   KmsKeyId: string;
 }
 export type ClientTokenString = string;
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  Key: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
 export interface CreateDomainRequest {
-  Name: string | redacted.Redacted<string>;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  Description?: redacted.Redacted<string> | undefined;
   ServerSideEncryptionConfiguration: ServerSideEncryptionConfiguration;
   ClientToken?: string | undefined;
   Tags?: Tag[] | undefined;
@@ -192,8 +193,8 @@ export interface WatchlistDetails {
 export interface Domain {
   DomainId?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   DomainStatus?: string | undefined;
   ServerSideEncryptionConfiguration?: ServerSideEncryptionConfiguration | undefined;
   CreatedAt?: Date | undefined;
@@ -204,19 +205,19 @@ export interface Domain {
 export interface CreateDomainResponse {
   Domain?: Domain | undefined;
 }
-export type WatchlistName = string | redacted.Redacted<string>;
-export type WatchlistDescription = string | redacted.Redacted<string>;
+export type WatchlistName = redacted.Redacted<string>;
+export type WatchlistDescription = redacted.Redacted<string>;
 export interface CreateWatchlistRequest {
   DomainId: string;
-  Name: string | redacted.Redacted<string>;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  Description?: redacted.Redacted<string> | undefined;
   ClientToken?: string | undefined;
 }
 export interface Watchlist {
   DomainId?: string | undefined;
   WatchlistId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   DefaultWatchlist?: boolean | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
@@ -230,13 +231,13 @@ export interface DeleteDomainRequest {
 export interface DeleteDomainResponse {}
 export interface DeleteFraudsterRequest {
   DomainId: string;
-  FraudsterId: string | redacted.Redacted<string>;
+  FraudsterId: redacted.Redacted<string>;
 }
 export interface DeleteFraudsterResponse {}
-export type SpeakerId = string | redacted.Redacted<string>;
+export type SpeakerId = redacted.Redacted<string>;
 export interface DeleteSpeakerRequest {
   DomainId: string;
-  SpeakerId: string | redacted.Redacted<string>;
+  SpeakerId: redacted.Redacted<string>;
 }
 export interface DeleteSpeakerResponse {}
 export interface DeleteWatchlistRequest {
@@ -252,7 +253,7 @@ export interface DescribeDomainResponse {
 }
 export interface DescribeFraudsterRequest {
   DomainId: string;
-  FraudsterId: string | redacted.Redacted<string>;
+  FraudsterId: redacted.Redacted<string>;
 }
 export interface DescribeFraudsterResponse {
   Fraudster?: Fraudster | undefined;
@@ -262,7 +263,7 @@ export interface DescribeFraudsterRegistrationJobRequest {
   DomainId: string;
   JobId: string;
 }
-export type JobName = string | redacted.Redacted<string>;
+export type JobName = redacted.Redacted<string>;
 export type FraudsterRegistrationJobStatus = string;
 export type IamRoleArn = string;
 export type DuplicateRegistrationAction = string;
@@ -289,7 +290,7 @@ export interface JobProgress {
   PercentComplete?: number | undefined;
 }
 export interface FraudsterRegistrationJob {
-  JobName?: string | redacted.Redacted<string> | undefined;
+  JobName?: redacted.Redacted<string> | undefined;
   JobId?: string | undefined;
   JobStatus?: string | undefined;
   DomainId?: string | undefined;
@@ -307,14 +308,14 @@ export interface DescribeFraudsterRegistrationJobResponse {
 }
 export interface DescribeSpeakerRequest {
   DomainId: string;
-  SpeakerId: string | redacted.Redacted<string>;
+  SpeakerId: redacted.Redacted<string>;
 }
-export type CustomerSpeakerId = string | redacted.Redacted<string>;
+export type CustomerSpeakerId = redacted.Redacted<string>;
 export type GeneratedSpeakerId = string;
 export type SpeakerStatus = string;
 export interface Speaker {
   DomainId?: string | undefined;
-  CustomerSpeakerId?: string | redacted.Redacted<string> | undefined;
+  CustomerSpeakerId?: redacted.Redacted<string> | undefined;
   GeneratedSpeakerId?: string | undefined;
   Status?: string | undefined;
   CreatedAt?: Date | undefined;
@@ -342,7 +343,7 @@ export interface EnrollmentConfig {
   FraudDetectionConfig?: EnrollmentJobFraudDetectionConfig | undefined;
 }
 export interface SpeakerEnrollmentJob {
-  JobName?: string | redacted.Redacted<string> | undefined;
+  JobName?: redacted.Redacted<string> | undefined;
   JobId?: string | undefined;
   JobStatus?: string | undefined;
   DomainId?: string | undefined;
@@ -368,7 +369,7 @@ export interface DescribeWatchlistResponse {
 export interface DisassociateFraudsterRequest {
   DomainId: string;
   WatchlistId: string;
-  FraudsterId: string | redacted.Redacted<string>;
+  FraudsterId: redacted.Redacted<string>;
 }
 export interface DisassociateFraudsterResponse {
   Fraudster?: Fraudster | undefined;
@@ -390,7 +391,7 @@ export interface AuthenticationResult {
   AuthenticationResultId?: string | undefined;
   AudioAggregationStartedAt?: Date | undefined;
   AudioAggregationEndedAt?: Date | undefined;
-  CustomerSpeakerId?: string | redacted.Redacted<string> | undefined;
+  CustomerSpeakerId?: redacted.Redacted<string> | undefined;
   GeneratedSpeakerId?: string | undefined;
   Decision?: string | undefined;
   Score?: number | undefined;
@@ -440,8 +441,8 @@ export interface ListDomainsRequest {
 export interface DomainSummary {
   DomainId?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   DomainStatus?: string | undefined;
   ServerSideEncryptionConfiguration?: ServerSideEncryptionConfiguration | undefined;
   CreatedAt?: Date | undefined;
@@ -462,7 +463,7 @@ export interface ListFraudsterRegistrationJobsRequest {
   NextToken?: string | undefined;
 }
 export interface FraudsterRegistrationJobSummary {
-  JobName?: string | redacted.Redacted<string> | undefined;
+  JobName?: redacted.Redacted<string> | undefined;
   JobId?: string | undefined;
   JobStatus?: string | undefined;
   DomainId?: string | undefined;
@@ -500,7 +501,7 @@ export interface ListSpeakerEnrollmentJobsRequest {
   NextToken?: string | undefined;
 }
 export interface SpeakerEnrollmentJobSummary {
-  JobName?: string | redacted.Redacted<string> | undefined;
+  JobName?: redacted.Redacted<string> | undefined;
   JobId?: string | undefined;
   JobStatus?: string | undefined;
   DomainId?: string | undefined;
@@ -521,7 +522,7 @@ export interface ListSpeakersRequest {
 }
 export interface SpeakerSummary {
   DomainId?: string | undefined;
-  CustomerSpeakerId?: string | redacted.Redacted<string> | undefined;
+  CustomerSpeakerId?: redacted.Redacted<string> | undefined;
   GeneratedSpeakerId?: string | undefined;
   Status?: string | undefined;
   CreatedAt?: Date | undefined;
@@ -548,8 +549,8 @@ export interface ListWatchlistsRequest {
 export interface WatchlistSummary {
   DomainId?: string | undefined;
   WatchlistId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   DefaultWatchlist?: boolean | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
@@ -561,14 +562,14 @@ export interface ListWatchlistsResponse {
 }
 export interface OptOutSpeakerRequest {
   DomainId: string;
-  SpeakerId: string | redacted.Redacted<string>;
+  SpeakerId: redacted.Redacted<string>;
 }
 export interface OptOutSpeakerResponse {
   Speaker?: Speaker | undefined;
 }
 export interface StartFraudsterRegistrationJobRequest {
   ClientToken?: string | undefined;
-  JobName?: string | redacted.Redacted<string> | undefined;
+  JobName?: redacted.Redacted<string> | undefined;
   DomainId: string;
   DataAccessRoleArn: string;
   RegistrationConfig?: RegistrationConfig | undefined;
@@ -580,7 +581,7 @@ export interface StartFraudsterRegistrationJobResponse {
 }
 export interface StartSpeakerEnrollmentJobRequest {
   ClientToken?: string | undefined;
-  JobName?: string | redacted.Redacted<string> | undefined;
+  JobName?: redacted.Redacted<string> | undefined;
   DomainId: string;
   DataAccessRoleArn: string;
   EnrollmentConfig?: EnrollmentConfig | undefined;
@@ -595,16 +596,16 @@ export interface TagResourceRequest {
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceArn: string;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateDomainRequest {
   DomainId: string;
-  Name: string | redacted.Redacted<string>;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  Description?: redacted.Redacted<string> | undefined;
   ServerSideEncryptionConfiguration: ServerSideEncryptionConfiguration;
 }
 export interface UpdateDomainResponse {
@@ -613,8 +614,8 @@ export interface UpdateDomainResponse {
 export interface UpdateWatchlistRequest {
   DomainId: string;
   WatchlistId: string;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateWatchlistResponse {
   Watchlist?: Watchlist | undefined;
@@ -650,6 +651,7 @@ export const associateFraudster: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateFraudster",
@@ -687,6 +689,7 @@ export const createDomain: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDomain",
@@ -723,6 +726,7 @@ export const createWatchlist: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWatchlist",
@@ -757,6 +761,7 @@ export const deleteDomain: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDomain",
@@ -791,6 +796,7 @@ export const deleteFraudster: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFraudster",
@@ -825,6 +831,7 @@ export const deleteSpeaker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSpeaker",
@@ -861,6 +868,7 @@ export const deleteWatchlist: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteWatchlist",
@@ -893,6 +901,7 @@ export const describeDomain: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeDomain",
@@ -925,6 +934,7 @@ export const describeFraudster: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFraudster",
@@ -957,6 +967,7 @@ export const describeFraudsterRegistrationJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeFraudsterRegistrationJob",
@@ -989,6 +1000,7 @@ export const describeSpeaker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSpeaker",
@@ -1021,6 +1033,7 @@ export const describeSpeakerEnrollmentJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeSpeakerEnrollmentJob",
@@ -1053,6 +1066,7 @@ export const describeWatchlist: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeWatchlist",
@@ -1089,6 +1103,7 @@ export const disassociateFraudster: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateFraudster",
@@ -1124,6 +1139,7 @@ export const evaluateSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "EvaluateSession",
@@ -1155,6 +1171,7 @@ export const listDomains: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDomains",
@@ -1196,6 +1213,7 @@ export const listFraudsterRegistrationJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFraudsterRegistrationJobs",
@@ -1235,6 +1253,7 @@ export const listFraudsters: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFraudsters",
@@ -1276,6 +1295,7 @@ export const listSpeakerEnrollmentJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSpeakerEnrollmentJobs",
@@ -1315,6 +1335,7 @@ export const listSpeakers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSpeakers",
@@ -1353,6 +1374,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1386,6 +1408,7 @@ export const listWatchlists: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListWatchlists",
@@ -1433,6 +1456,7 @@ export const optOutSpeaker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "OptOutSpeaker",
@@ -1469,6 +1493,7 @@ export const startFraudsterRegistrationJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartFraudsterRegistrationJob",
@@ -1505,6 +1530,7 @@ export const startSpeakerEnrollmentJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartSpeakerEnrollmentJob",
@@ -1539,6 +1565,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1573,6 +1600,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1609,6 +1637,7 @@ export const updateDomain: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDomain",
@@ -1643,6 +1672,7 @@ export const updateWatchlist: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateWatchlist",

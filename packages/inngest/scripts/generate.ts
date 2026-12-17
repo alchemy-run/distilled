@@ -1,11 +1,11 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Inngest
  * Effect SDK.
  *
  * Input:  .generated-specs/inngest.json  (written by scripts/convert.ts)
- * Output: src/services/inngest.ts  +  src/services/index.ts
+ * Output: src/services/inngest.ts  +  src/services/index.ts, and the operations
+ *         convert marks unstable in src/unstable-services/
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Inngest's provider spec.
@@ -15,6 +15,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * `smithy.api#paginated` below — the shared OpenAPI converter does not
  * detect that shape.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -40,15 +42,11 @@ const inngestSpec: SdkSpec = {
   ],
 
   // Sensitive strings (API keys): the schema member carries T.SensitiveValue;
-  // the REST protocol delivers Redacted values and accepts string | Redacted
-  // on input.
+  // the protocol wraps decoded values in Redacted and unwraps the Redacted
+  // values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -70,7 +68,7 @@ const inngestSpec: SdkSpec = {
   operationDecl: {
     contextType: "InngestOpContext",
     commonErrorType: "InngestOpError",
-    commonErrorClasses: ["UnknownInngestError"],
+    serviceErrors: "InngestServiceErrors",
     protocol: "InngestProtocol",
     retry: "Retry.Retry",
   },
@@ -94,6 +92,7 @@ runGeneratorCli({
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: (model) => {
     const shapes = (model.shapes ?? {}) as Record<string, any>;
     for (const shape of Object.values(shapes)) {

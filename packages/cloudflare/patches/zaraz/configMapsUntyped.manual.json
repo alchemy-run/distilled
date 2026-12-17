@@ -31,32 +31,32 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#PutConfigRequest/members/tools/target",
+      "path": "/shapes/com.cloudflare.zaraz#UpdateConfigRequest/members/tools/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#PutConfigRequest/members/triggers/target",
+      "path": "/shapes/com.cloudflare.zaraz#UpdateConfigRequest/members/triggers/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#PutConfigRequest/members/variables/target",
+      "path": "/shapes/com.cloudflare.zaraz#UpdateConfigRequest/members/variables/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#PutConfigResponse/members/tools/target",
+      "path": "/shapes/com.cloudflare.zaraz#UpdateConfigResponse/members/tools/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#PutConfigResponse/members/triggers/target",
+      "path": "/shapes/com.cloudflare.zaraz#UpdateConfigResponse/members/triggers/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#PutConfigResponse/members/variables/target",
+      "path": "/shapes/com.cloudflare.zaraz#UpdateConfigResponse/members/variables/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
@@ -76,32 +76,32 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#PutHistoryResponse/members/tools/target",
+      "path": "/shapes/com.cloudflare.zaraz#UpdateHistoryResponse/members/tools/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#PutHistoryResponse/members/triggers/target",
+      "path": "/shapes/com.cloudflare.zaraz#UpdateHistoryResponse/members/triggers/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#PutHistoryResponse/members/variables/target",
+      "path": "/shapes/com.cloudflare.zaraz#UpdateHistoryResponse/members/variables/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#HistoryConfigsGetResultValueConfig/members/tools/target",
+      "path": "/shapes/com.cloudflare.zaraz#ZarazZarazConfigReturn/members/tools/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#HistoryConfigsGetResultValueConfig/members/triggers/target",
+      "path": "/shapes/com.cloudflare.zaraz#ZarazZarazConfigReturn/members/triggers/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#HistoryConfigsGetResultValueConfig/members/variables/target",
+      "path": "/shapes/com.cloudflare.zaraz#ZarazZarazConfigReturn/members/variables/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     }
   ]

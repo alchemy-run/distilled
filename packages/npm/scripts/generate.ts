@@ -12,6 +12,7 @@
  * RFC-6902 patches in patches/<area>/*.json apply to the Smithy models via
  * finalizeConvert in scripts/convert.ts — never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -49,29 +50,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // A bare binary response body (`application/octet-stream`) is the
-  // response itself, read as bytes by the REST protocol.
-  shapeOverride: ({ name, def }) =>
-    def.type === "structure" &&
-    Object.keys(def.members ?? {}).length === 1 &&
-    def.members.body?.target === "smithy.api#Blob" &&
-    RAW_RESPONSE_TRAIT in (def.members.body.traits ?? {})
-      ? [
-          `export type ${name} = Uint8Array;`,
-          `export const ${name} = /*@__PURE__*/ S.instanceOf(Uint8Array).pipe(T.BinaryResponse()) as S.Schema<${name}>;`,
-        ]
-      : undefined,
-
-  // Sensitive strings (the tokens `createToken` and `exchangeOidcToken`
-  // answer with): Redacted on the way out, `string | Redacted` accepted on
-  // the way in.
+  // Sensitive strings (the tokens `createToken` and `exchangeOidcToken` answer
+  // with): Redacted both ways: decoded values arrive Redacted, and a caller
+  // sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The spec's `oneOf`s (a trusted publisher's provider config) are plain
   // value alternatives — the TS type is the case union, the schema stays
@@ -86,7 +70,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "NpmOpContext",
     commonErrorType: "NpmOpError",
-    commonErrorClasses: ["UnknownNpmError"],
+    serviceErrors: "NpmServiceErrors",
     protocol: "NpmProtocol",
     retry: "Retry.Retry",
   },

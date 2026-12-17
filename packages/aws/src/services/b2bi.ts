@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -550,8 +551,8 @@ export interface CreateCapabilityResponse {
 }
 export type ProfileId = string;
 export type PartnerName = string;
-export type Email = string | redacted.Redacted<string>;
-export type Phone = string | redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
+export type Phone = redacted.Redacted<string>;
 export type PartnershipCapabilities = string[];
 export type X12IdQualifier = string;
 export type X12SenderId = string;
@@ -641,8 +642,8 @@ export interface CapabilityOptions {
 export interface CreatePartnershipRequest {
   profileId: string;
   name: string;
-  email: string | redacted.Redacted<string>;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email: redacted.Redacted<string>;
+  phone?: redacted.Redacted<string> | undefined;
   capabilities: string[];
   capabilityOptions?: CapabilityOptions | undefined;
   clientToken?: string | undefined;
@@ -655,8 +656,8 @@ export interface CreatePartnershipResponse {
   partnershipId: string;
   partnershipArn: string;
   name?: string | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  phone?: redacted.Redacted<string> | undefined;
   capabilities?: string[] | undefined;
   capabilityOptions?: CapabilityOptions | undefined;
   tradingPartnerId?: string | undefined;
@@ -667,8 +668,8 @@ export type BusinessName = string;
 export type Logging = "ENABLED" | "DISABLED" | (string & {});
 export interface CreateProfileRequest {
   name: string;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone: string | redacted.Redacted<string>;
+  email?: redacted.Redacted<string> | undefined;
+  phone: redacted.Redacted<string>;
   businessName: string;
   logging: Logging;
   clientToken?: string | undefined;
@@ -680,8 +681,8 @@ export interface CreateProfileResponse {
   profileArn: string;
   name: string;
   businessName: string;
-  phone: string | redacted.Redacted<string>;
-  email?: string | redacted.Redacted<string> | undefined;
+  phone: redacted.Redacted<string>;
+  email?: redacted.Redacted<string> | undefined;
   logging?: Logging | undefined;
   logGroupName?: string | undefined;
   createdAt: Date;
@@ -854,8 +855,8 @@ export interface GetPartnershipResponse {
   partnershipId: string;
   partnershipArn: string;
   name?: string | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  phone?: redacted.Redacted<string> | undefined;
   capabilities?: string[] | undefined;
   capabilityOptions?: CapabilityOptions | undefined;
   tradingPartnerId?: string | undefined;
@@ -869,8 +870,8 @@ export interface GetProfileResponse {
   profileId: string;
   profileArn: string;
   name: string;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone: string | redacted.Redacted<string>;
+  email?: redacted.Redacted<string> | undefined;
+  phone: redacted.Redacted<string>;
   businessName: string;
   logging?: Logging | undefined;
   logGroupName?: string | undefined;
@@ -1087,8 +1088,8 @@ export interface UpdatePartnershipResponse {
   partnershipId: string;
   partnershipArn: string;
   name?: string | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  phone?: redacted.Redacted<string> | undefined;
   capabilities?: string[] | undefined;
   capabilityOptions?: CapabilityOptions | undefined;
   tradingPartnerId?: string | undefined;
@@ -1098,16 +1099,16 @@ export interface UpdatePartnershipResponse {
 export interface UpdateProfileRequest {
   profileId: string;
   name?: string | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  phone?: redacted.Redacted<string> | undefined;
   businessName?: string | undefined;
 }
 export interface UpdateProfileResponse {
   profileId: string;
   profileArn: string;
   name: string;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone: string | redacted.Redacted<string>;
+  email?: redacted.Redacted<string> | undefined;
+  phone: redacted.Redacted<string>;
   businessName: string;
   logging?: Logging | undefined;
   logGroupName?: string | undefined;
@@ -1173,6 +1174,7 @@ export const createCapability: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCapability",
@@ -1209,6 +1211,7 @@ export const createPartnership: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePartnership",
@@ -1245,6 +1248,7 @@ export const createProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateProfile",
@@ -1281,6 +1285,7 @@ export const createStarterMappingTemplate: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateStarterMappingTemplate",
@@ -1329,6 +1334,7 @@ export const createTransformer: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTransformer",
@@ -1363,6 +1369,7 @@ export const deleteCapability: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCapability",
@@ -1397,6 +1404,7 @@ export const deletePartnership: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePartnership",
@@ -1431,6 +1439,7 @@ export const deleteProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteProfile",
@@ -1465,6 +1474,7 @@ export const deleteTransformer: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTransformer",
@@ -1505,6 +1515,7 @@ export const generateMapping: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GenerateMapping",
@@ -1537,6 +1548,7 @@ export const getCapability: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCapability",
@@ -1569,6 +1581,7 @@ export const getPartnership: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPartnership",
@@ -1601,6 +1614,7 @@ export const getProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetProfile",
@@ -1633,6 +1647,7 @@ export const getTransformer: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTransformer",
@@ -1667,6 +1682,7 @@ export const getTransformerJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTransformerJob",
@@ -1698,6 +1714,7 @@ export const listCapabilities: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCapabilities",
@@ -1737,6 +1754,7 @@ export const listPartnerships: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPartnerships",
@@ -1774,6 +1792,7 @@ export const listProfiles: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListProfiles",
@@ -1804,6 +1823,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(352, __c22, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(353, __c22, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1835,6 +1855,7 @@ export const listTransformers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTransformers",
@@ -1879,6 +1900,7 @@ export const startTransformerJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartTransformerJob",
@@ -1911,6 +1933,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1943,6 +1966,7 @@ export const testConversion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TestConversion",
@@ -1975,6 +1999,7 @@ export const testMapping: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TestMapping",
@@ -2007,6 +2032,7 @@ export const testParsing: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TestParsing",
@@ -2031,6 +2057,7 @@ export const untagResource: API.OperationMethod<
   input: __S(464, __c29, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -2067,6 +2094,7 @@ export const updateCapability: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCapability",
@@ -2103,6 +2131,7 @@ export const updatePartnership: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePartnership",
@@ -2139,6 +2168,7 @@ export const updateProfile: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateProfile",
@@ -2175,6 +2205,7 @@ export const updateTransformer: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateTransformer",

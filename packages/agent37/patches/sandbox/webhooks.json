@@ -1,0 +1,20 @@
+{
+  "description": "A webhook's `last_failure` (https://www.agent37.com/docs/agents-api/webhooks). The list example shows a failure, so the parser did not see the `null` the field line gives: \"**last_failure** `object | null`\", \"`null` while events are being delivered. After an event has failed every try it is `{ \\\"at\\\", \\\"status\\\", \\\"error\\\" }`: `at` is epoch seconds, `status` is the HTTP code your URL answered with, or `null` with `error` set to `timeout`, `connection_failed`, or `tls_error`.\"",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#Webhook/members/last_failure/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#WebhookFailure/members/status/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#WebhookFailure/members/error/target",
+      "value": "smithy.api#String"
+    }
+  ]
+}

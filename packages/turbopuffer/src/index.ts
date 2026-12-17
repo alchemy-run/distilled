@@ -28,3 +28,4 @@ export * as Services from "./services/index.ts";
 // same-named shared ones from ./errors.ts -- the ops actually raise the
 // service-local classes.
 export * from "./services/turbopuffer.ts";
+export { NotFound } from "./services/turbopuffer.ts";

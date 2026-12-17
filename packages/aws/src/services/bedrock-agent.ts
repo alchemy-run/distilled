@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -150,7 +151,7 @@ export interface AgentDescriptor {
   aliasArn?: string | undefined;
 }
 export type Name = string;
-export type CollaborationInstruction = string | redacted.Redacted<string>;
+export type CollaborationInstruction = redacted.Redacted<string>;
 export type RelayConversationHistory = "TO_COLLABORATOR" | "DISABLED" | (string & {});
 export type ClientToken = string;
 export interface AssociateAgentCollaboratorRequest {
@@ -158,7 +159,7 @@ export interface AssociateAgentCollaboratorRequest {
   agentVersion: string;
   agentDescriptor: AgentDescriptor;
   collaboratorName: string;
-  collaborationInstruction: string | redacted.Redacted<string>;
+  collaborationInstruction: redacted.Redacted<string>;
   relayConversationHistory?: RelayConversationHistory | undefined;
   clientToken?: string | undefined;
 }
@@ -168,7 +169,7 @@ export interface AgentCollaborator {
   agentVersion: string;
   agentDescriptor: AgentDescriptor;
   collaboratorId: string;
-  collaborationInstruction: string | redacted.Redacted<string>;
+  collaborationInstruction: redacted.Redacted<string>;
   collaboratorName: string;
   createdAt: Date;
   lastUpdatedAt: Date;
@@ -199,7 +200,7 @@ export interface AgentKnowledgeBase {
 export interface AssociateAgentKnowledgeBaseResponse {
   agentKnowledgeBase: AgentKnowledgeBase;
 }
-export type Instruction = string | redacted.Redacted<string>;
+export type Instruction = redacted.Redacted<string>;
 export type ModelIdentifier = string;
 export type OrchestrationType = "DEFAULT" | "CUSTOM_ORCHESTRATION" | (string & {});
 export type LambdaArn = string;
@@ -222,7 +223,7 @@ export type PromptType =
   | (string & {});
 export type CreationMode = "DEFAULT" | "OVERRIDDEN" | (string & {});
 export type PromptState = "ENABLED" | "DISABLED" | (string & {});
-export type BasePromptTemplate = string | redacted.Redacted<string>;
+export type BasePromptTemplate = redacted.Redacted<string>;
 export type Temperature = number;
 export type TopP = number;
 export type TopK = number;
@@ -239,7 +240,7 @@ export interface PromptConfiguration {
   promptType?: PromptType | undefined;
   promptCreationMode?: CreationMode | undefined;
   promptState?: PromptState | undefined;
-  basePromptTemplate?: string | redacted.Redacted<string> | undefined;
+  basePromptTemplate?: redacted.Redacted<string> | undefined;
   inferenceConfiguration?: InferenceConfiguration | undefined;
   parserMode?: CreationMode | undefined;
   foundationModel?: string | undefined;
@@ -272,7 +273,7 @@ export type AgentCollaboration = "SUPERVISOR" | "SUPERVISOR_ROUTER" | "DISABLED"
 export interface CreateAgentRequest {
   agentName: string;
   clientToken?: string | undefined;
-  instruction?: string | redacted.Redacted<string> | undefined;
+  instruction?: redacted.Redacted<string> | undefined;
   foundationModel?: string | undefined;
   description?: string | undefined;
   orchestrationType?: OrchestrationType | undefined;
@@ -307,7 +308,7 @@ export interface Agent {
   agentArn: string;
   agentVersion?: string | undefined;
   clientToken?: string | undefined;
-  instruction?: string | redacted.Redacted<string> | undefined;
+  instruction?: redacted.Redacted<string> | undefined;
   agentStatus: AgentStatus;
   foundationModel?: string | undefined;
   description?: string | undefined;
@@ -347,10 +348,10 @@ export interface S3Identifier {
   s3BucketName?: string | undefined;
   s3ObjectKey?: string | undefined;
 }
-export type Payload = string | redacted.Redacted<string>;
+export type Payload = redacted.Redacted<string>;
 export type APISchema =
   | { s3: S3Identifier; payload?: undefined }
-  | { s3?: undefined; payload: string | redacted.Redacted<string> };
+  | { s3?: undefined; payload: redacted.Redacted<string> };
 export type ActionGroupState = "ENABLED" | "DISABLED" | (string & {});
 export type FunctionDescription = string;
 export type ParameterDescription = string;
@@ -511,12 +512,12 @@ export interface ManagedKnowledgeBaseConnectorConfiguration {
   syncSchedule?: SyncSchedule | undefined;
 }
 export type S3BucketArn = string;
-export type S3Prefix = string | redacted.Redacted<string>;
-export type S3Prefixes = (string | redacted.Redacted<string>)[];
+export type S3Prefix = redacted.Redacted<string>;
+export type S3Prefixes = redacted.Redacted<string>[];
 export type BucketOwnerAccountId = string;
 export interface S3DataSourceConfiguration {
   bucketArn: string;
-  inclusionPrefixes?: (string | redacted.Redacted<string>)[] | undefined;
+  inclusionPrefixes?: redacted.Redacted<string>[] | undefined;
   bucketOwnerAccountId?: string | undefined;
 }
 export type Url = string;
@@ -534,18 +535,18 @@ export interface WebCrawlerLimits {
   rateLimit?: number | undefined;
   maxPages?: number | undefined;
 }
-export type FilterPattern = string | redacted.Redacted<string>;
-export type FilterList = (string | redacted.Redacted<string>)[];
+export type FilterPattern = redacted.Redacted<string>;
+export type FilterList = redacted.Redacted<string>[];
 export type WebScopeType = "HOST_ONLY" | "SUBDOMAINS" | (string & {});
-export type UserAgent = string | redacted.Redacted<string>;
-export type UserAgentHeader = string | redacted.Redacted<string>;
+export type UserAgent = redacted.Redacted<string>;
+export type UserAgentHeader = redacted.Redacted<string>;
 export interface WebCrawlerConfiguration {
   crawlerLimits?: WebCrawlerLimits | undefined;
-  inclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
-  exclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
+  inclusionFilters?: redacted.Redacted<string>[] | undefined;
+  exclusionFilters?: redacted.Redacted<string>[] | undefined;
   scope?: WebScopeType | undefined;
-  userAgent?: string | redacted.Redacted<string> | undefined;
-  userAgentHeader?: string | redacted.Redacted<string> | undefined;
+  userAgent?: redacted.Redacted<string> | undefined;
+  userAgentHeader?: redacted.Redacted<string> | undefined;
 }
 export interface WebDataSourceConfiguration {
   sourceConfiguration: WebSourceConfiguration;
@@ -562,11 +563,11 @@ export interface ConfluenceSourceConfiguration {
   credentialsSecretArn: string;
 }
 export type CrawlFilterConfigurationType = "PATTERN" | (string & {});
-export type FilteredObjectType = string | redacted.Redacted<string>;
+export type FilteredObjectType = redacted.Redacted<string>;
 export interface PatternObjectFilter {
-  objectType: string | redacted.Redacted<string>;
-  inclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
-  exclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
+  objectType: redacted.Redacted<string>;
+  inclusionFilters?: redacted.Redacted<string>[] | undefined;
+  exclusionFilters?: redacted.Redacted<string>[] | undefined;
 }
 export type PatternObjectFilterList = PatternObjectFilter[];
 export interface PatternObjectFilterConfiguration {
@@ -788,9 +789,9 @@ export interface InputFlowNodeConfiguration {}
 export interface OutputFlowNodeConfiguration {}
 export type FlowKnowledgeBaseId = string;
 export type KnowledgeBaseModelIdentifier = string;
-export type KnowledgeBaseTextPrompt = string | redacted.Redacted<string>;
+export type KnowledgeBaseTextPrompt = redacted.Redacted<string>;
 export interface KnowledgeBasePromptTemplate {
-  textPromptTemplate?: string | redacted.Redacted<string> | undefined;
+  textPromptTemplate?: redacted.Redacted<string> | undefined;
 }
 export interface PromptModelInferenceConfiguration {
   temperature?: number | undefined;
@@ -850,10 +851,10 @@ export interface KnowledgeBaseFlowNodeConfiguration {
   orchestrationConfiguration?: KnowledgeBaseOrchestrationConfiguration | undefined;
 }
 export type FlowConditionName = string;
-export type FlowConditionExpression = string | redacted.Redacted<string>;
+export type FlowConditionExpression = redacted.Redacted<string>;
 export interface FlowCondition {
   name: string;
-  expression?: string | redacted.Redacted<string> | undefined;
+  expression?: redacted.Redacted<string> | undefined;
 }
 export type FlowConditions = FlowCondition[];
 export interface ConditionFlowNodeConfiguration {
@@ -870,7 +871,7 @@ export interface PromptFlowNodeResourceConfiguration {
   promptArn: string;
 }
 export type PromptTemplateType = "TEXT" | "CHAT" | (string & {});
-export type TextPrompt = string | redacted.Redacted<string>;
+export type TextPrompt = redacted.Redacted<string>;
 export type CachePointType = "default" | (string & {});
 export interface CachePointBlock {
   type: CachePointType;
@@ -881,7 +882,7 @@ export interface PromptInputVariable {
 }
 export type PromptInputVariablesList = PromptInputVariable[];
 export interface TextPromptTemplateConfiguration {
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
   cachePoint?: CachePointBlock | undefined;
   inputVariables?: PromptInputVariable[] | undefined;
 }
@@ -974,10 +975,10 @@ export interface RetrievalFlowNodeConfiguration {
 }
 export interface IteratorFlowNodeConfiguration {}
 export interface CollectorFlowNodeConfiguration {}
-export type InlineCode = string | redacted.Redacted<string>;
+export type InlineCode = redacted.Redacted<string>;
 export type SupportedLanguages = "Python_3" | (string & {});
 export interface InlineCodeFlowNodeConfiguration {
-  code: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
   language: SupportedLanguages;
 }
 export interface LoopFlowNodeConfiguration {
@@ -1285,7 +1286,7 @@ export type FlowNodeIODataType =
   | "Object"
   | "Array"
   | (string & {});
-export type FlowNodeInputExpression = string | redacted.Redacted<string>;
+export type FlowNodeInputExpression = redacted.Redacted<string>;
 export type FlowNodeInputCategory =
   | "LoopCondition"
   | "ReturnValueToLoopStart"
@@ -1294,7 +1295,7 @@ export type FlowNodeInputCategory =
 export interface FlowNodeInput {
   name: string;
   type: FlowNodeIODataType;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
   category?: FlowNodeInputCategory | undefined;
 }
 export type FlowNodeInputs = FlowNodeInput[];
@@ -1584,7 +1585,7 @@ export interface OpenSearchServerlessConfiguration {
 }
 export type OpenSearchManagedClusterDomainEndpoint = string;
 export type OpenSearchManagedClusterDomainArn = string;
-export type OpenSearchManagedClusterIndexName = string | redacted.Redacted<string>;
+export type OpenSearchManagedClusterIndexName = redacted.Redacted<string>;
 export interface OpenSearchManagedClusterFieldMapping {
   vectorField: string;
   textField: string;
@@ -1593,7 +1594,7 @@ export interface OpenSearchManagedClusterFieldMapping {
 export interface OpenSearchManagedClusterConfiguration {
   domainEndpoint: string;
   domainArn: string;
-  vectorIndexName: string | redacted.Redacted<string>;
+  vectorIndexName: redacted.Redacted<string>;
   fieldMapping: OpenSearchManagedClusterFieldMapping;
 }
 export type PineconeConnectionString = string;
@@ -1659,22 +1660,22 @@ export interface MongoDbAtlasConfiguration {
   endpointServiceName?: string | undefined;
   textIndexName?: string | undefined;
 }
-export type GraphArn = string | redacted.Redacted<string>;
+export type GraphArn = redacted.Redacted<string>;
 export interface NeptuneAnalyticsFieldMapping {
   textField: string;
   metadataField: string;
 }
 export interface NeptuneAnalyticsConfiguration {
-  graphArn: string | redacted.Redacted<string>;
+  graphArn: redacted.Redacted<string>;
   fieldMapping: NeptuneAnalyticsFieldMapping;
 }
-export type VectorBucketArn = string | redacted.Redacted<string>;
-export type IndexArn = string | redacted.Redacted<string>;
-export type IndexName = string | redacted.Redacted<string>;
+export type VectorBucketArn = redacted.Redacted<string>;
+export type IndexArn = redacted.Redacted<string>;
+export type IndexName = redacted.Redacted<string>;
 export interface S3VectorsConfiguration {
-  vectorBucketArn?: string | redacted.Redacted<string> | undefined;
-  indexArn?: string | redacted.Redacted<string> | undefined;
-  indexName?: string | redacted.Redacted<string> | undefined;
+  vectorBucketArn?: redacted.Redacted<string> | undefined;
+  indexArn?: redacted.Redacted<string> | undefined;
+  indexName?: redacted.Redacted<string> | undefined;
 }
 export interface StorageConfiguration {
   type: KnowledgeBaseStorageType;
@@ -1687,6 +1688,17 @@ export interface StorageConfiguration {
   neptuneAnalyticsConfiguration?: NeptuneAnalyticsConfiguration | undefined;
   s3VectorsConfiguration?: S3VectorsConfiguration | undefined;
 }
+export type UserContextModeForRetrieval =
+  | "API_INPUT_ONLY"
+  | "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+  | "IDENTITY_ENHANCED_SESSION"
+  | (string & {});
+export type IdentityStoreArn = string;
+export type IdentityProviderArn = string;
+export type TrustedIdentitySource =
+  | { identityStoreArn: string; identityProviderArn?: undefined }
+  | { identityStoreArn?: undefined; identityProviderArn: string };
+export type TrustedIdentitySources = TrustedIdentitySource[];
 export interface CreateKnowledgeBaseRequest {
   clientToken?: string | undefined;
   name: string;
@@ -1694,6 +1706,8 @@ export interface CreateKnowledgeBaseRequest {
   roleArn: string;
   knowledgeBaseConfiguration: KnowledgeBaseConfiguration;
   storageConfiguration?: StorageConfiguration | undefined;
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type KnowledgeBaseArn = string;
@@ -1706,11 +1720,11 @@ export type KnowledgeBaseStatus =
   | "DELETE_UNSUCCESSFUL"
   | "UPDATE_UNSUCCESSFUL"
   | (string & {});
-export type MetadataKeyName = string | redacted.Redacted<string>;
+export type MetadataKeyName = redacted.Redacted<string>;
 export type FieldType = "STRING" | "STRING_LIST" | (string & {});
 export type SearchableStatus = "ENABLED" | "DISABLED" | (string & {});
 export interface MetadataConfiguration {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: FieldType;
   searchability: SearchableStatus;
 }
@@ -1728,6 +1742,8 @@ export interface KnowledgeBase {
   updatedAt: Date;
   failureReasons?: string[] | undefined;
   metadataConfigurations?: MetadataConfiguration[] | undefined;
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
 }
 export interface CreateKnowledgeBaseResponse {
   knowledgeBase: KnowledgeBase;
@@ -1736,11 +1752,11 @@ export type PromptName = string;
 export type PromptDescription = string;
 export type PromptVariantName = string;
 export type PromptModelIdentifier = string;
-export type PromptMetadataKey = string | redacted.Redacted<string>;
-export type PromptMetadataValue = string | redacted.Redacted<string>;
+export type PromptMetadataKey = redacted.Redacted<string>;
+export type PromptMetadataValue = redacted.Redacted<string>;
 export interface PromptMetadataEntry {
-  key: string | redacted.Redacted<string>;
-  value: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
+  value: redacted.Redacted<string>;
 }
 export type PromptMetadataList = PromptMetadataEntry[];
 export interface PromptAgentResource {
@@ -1800,20 +1816,20 @@ export interface CreatePromptVersionResponse {
   createdAt: Date;
   updatedAt: Date;
 }
-export type RetrievalInstructionName = string | redacted.Redacted<string>;
-export type RetrievalInstructionFieldText = string | redacted.Redacted<string>;
+export type RetrievalInstructionName = redacted.Redacted<string>;
+export type RetrievalInstructionFieldText = redacted.Redacted<string>;
 export interface RetrievalInstructionContent {
-  retrievalGuidance?: string | redacted.Redacted<string> | undefined;
-  persona?: string | redacted.Redacted<string> | undefined;
-  answerFormat?: string | redacted.Redacted<string> | undefined;
-  answerPolicy?: string | redacted.Redacted<string> | undefined;
+  retrievalGuidance?: redacted.Redacted<string> | undefined;
+  persona?: redacted.Redacted<string> | undefined;
+  answerFormat?: redacted.Redacted<string> | undefined;
+  answerPolicy?: redacted.Redacted<string> | undefined;
 }
-export type RetrievalInstructionDescription = string | redacted.Redacted<string>;
+export type RetrievalInstructionDescription = redacted.Redacted<string>;
 export interface CreateRetrievalInstructionRequest {
   clientToken?: string | undefined;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   instruction: RetrievalInstructionContent;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   customerEncryptionKeyArn?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -1831,7 +1847,7 @@ export type RetrievalInstructionLastTransitionStatus =
 export interface CreateRetrievalInstructionResponse {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   createdAt: Date;
@@ -1839,7 +1855,7 @@ export interface CreateRetrievalInstructionResponse {
 }
 export interface CreateRetrievalInstructionVersionRequest {
   retrievalInstructionId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export type RetrievalInstructionNumericalVersion = string;
@@ -1848,7 +1864,7 @@ export interface CreateRetrievalInstructionVersionResponse {
   retrievalInstructionArn: string;
   version: string;
   createdAt: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type VpcId = string;
 export type SubnetId = string;
@@ -2097,7 +2113,7 @@ export interface AgentVersion {
   agentName: string;
   agentArn: string;
   version: string;
-  instruction?: string | redacted.Redacted<string> | undefined;
+  instruction?: redacted.Redacted<string> | undefined;
   agentStatus: AgentStatus;
   foundationModel?: string | undefined;
   description?: string | undefined;
@@ -2139,7 +2155,7 @@ export interface DuplicateConnectionsFlowValidationDetails {
 }
 export interface DuplicateConditionExpressionFlowValidationDetails {
   node: string;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
 }
 export interface UnreachableNodeFlowValidationDetails {
   node: string;
@@ -3597,13 +3613,13 @@ export type RetrievalInstructionFailureReasons = RetrievalInstructionFailureReas
 export interface GetRetrievalInstructionResponse {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   instruction?: RetrievalInstructionContent | undefined;
   createdAt: Date;
   updatedAt: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   customerEncryptionKeyArn?: string | undefined;
   lastTransitionStatusReasons?: RetrievalInstructionFailureReason[] | undefined;
   version?: string | undefined;
@@ -3635,20 +3651,20 @@ export interface GetVpcConfigurationResponse {
   vpcConfiguration: VpcConfiguration;
 }
 export type MetadataSourceType = "IN_LINE_ATTRIBUTE" | "S3_LOCATION" | (string & {});
-export type Key = string | redacted.Redacted<string>;
+export type Key = redacted.Redacted<string>;
 export type MetadataValueType = "BOOLEAN" | "NUMBER" | "STRING" | "STRING_LIST" | (string & {});
 export type NumberValue = number;
-export type StringValue = string | redacted.Redacted<string>;
-export type StringListValue = (string | redacted.Redacted<string>)[];
+export type StringValue = redacted.Redacted<string>;
+export type StringListValue = redacted.Redacted<string>[];
 export interface MetadataAttributeValue {
   type: MetadataValueType;
   numberValue?: number | undefined;
   booleanValue?: boolean | undefined;
-  stringValue?: string | redacted.Redacted<string> | undefined;
-  stringListValue?: (string | redacted.Redacted<string>)[] | undefined;
+  stringValue?: redacted.Redacted<string> | undefined;
+  stringListValue?: redacted.Redacted<string>[] | undefined;
 }
 export interface MetadataAttribute {
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
   value: MetadataAttributeValue;
 }
 export type MetadataAttributes = MetadataAttribute[];
@@ -3673,14 +3689,14 @@ export interface DocumentMetadata {
 }
 export type CustomSourceType = "IN_LINE" | "S3_LOCATION" | (string & {});
 export type InlineContentType = "BYTE" | "TEXT" | (string & {});
-export type ByteContentBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type ByteContentBlob = redacted.Redacted<Uint8Array>;
 export interface ByteContentDoc {
   mimeType: string;
-  data: Uint8Array | redacted.Redacted<Uint8Array>;
+  data: redacted.Redacted<Uint8Array>;
 }
-export type Data = string | redacted.Redacted<string>;
+export type Data = redacted.Redacted<string>;
 export interface TextContentDoc {
-  data: string | redacted.Redacted<string>;
+  data: redacted.Redacted<string>;
 }
 export interface InlineContent {
   type: InlineContentType;
@@ -3766,7 +3782,7 @@ export interface AgentCollaboratorSummary {
   agentVersion: string;
   collaboratorId: string;
   agentDescriptor: AgentDescriptor;
-  collaborationInstruction: string | redacted.Redacted<string>;
+  collaborationInstruction: redacted.Redacted<string>;
   relayConversationHistory: RelayConversationHistory;
   collaboratorName: string;
   createdAt: Date;
@@ -4000,12 +4016,12 @@ export interface ListRetrievalInstructionsRequest {
 export interface RetrievalInstructionSummary {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   createdAt: Date;
   updatedAt: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type RetrievalInstructionSummaries = RetrievalInstructionSummary[];
 export interface ListRetrievalInstructionsResponse {
@@ -4115,7 +4131,7 @@ export interface UntagResourceResponse {}
 export interface UpdateAgentRequest {
   agentId: string;
   agentName: string;
-  instruction?: string | redacted.Redacted<string> | undefined;
+  instruction?: redacted.Redacted<string> | undefined;
   foundationModel?: string | undefined;
   description?: string | undefined;
   orchestrationType?: OrchestrationType | undefined;
@@ -4164,7 +4180,7 @@ export interface UpdateAgentCollaboratorRequest {
   collaboratorId: string;
   agentDescriptor: AgentDescriptor;
   collaboratorName: string;
-  collaborationInstruction: string | redacted.Redacted<string>;
+  collaborationInstruction: redacted.Redacted<string>;
   relayConversationHistory?: RelayConversationHistory | undefined;
 }
 export interface UpdateAgentCollaboratorResponse {
@@ -4241,6 +4257,8 @@ export interface UpdateKnowledgeBaseRequest {
   knowledgeBaseConfiguration: KnowledgeBaseConfiguration;
   storageConfiguration?: StorageConfiguration | undefined;
   metadataConfigurations?: MetadataConfiguration[] | undefined;
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
 }
 export interface UpdateKnowledgeBaseResponse {
   knowledgeBase: KnowledgeBase;
@@ -4268,12 +4286,12 @@ export interface UpdatePromptResponse {
 export interface UpdateRetrievalInstructionRequest {
   retrievalInstructionId: string;
   instruction: RetrievalInstructionContent;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateRetrievalInstructionResponse {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   createdAt: Date;
@@ -4319,6 +4337,7 @@ export const associateAgentCollaborator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateAgentCollaborator",
@@ -4355,6 +4374,7 @@ export const associateAgentKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateAgentKnowledgeBase",
@@ -4407,6 +4427,7 @@ export const createAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAgent",
@@ -4449,6 +4470,7 @@ export const createAgentActionGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAgentActionGroup",
@@ -4485,6 +4507,7 @@ export const createAgentAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAgentAlias",
@@ -4523,6 +4546,7 @@ export const createDataSource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDataSource",
@@ -4557,6 +4581,7 @@ export const createFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFlow",
@@ -4593,6 +4618,7 @@ export const createFlowAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFlowAlias",
@@ -4629,6 +4655,7 @@ export const createFlowVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFlowVersion",
@@ -4674,7 +4701,7 @@ export const createKnowledgeBase: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<CreateKnowledgeBaseRequest>,
-  output: __S(782, __c24, 14) as any as S.Schema<CreateKnowledgeBaseResponse>,
+  output: __S(784, __c24, 16) as any as S.Schema<CreateKnowledgeBaseResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4683,6 +4710,7 @@ export const createKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateKnowledgeBase",
@@ -4717,6 +4745,7 @@ export const createPrompt: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePrompt",
@@ -4753,6 +4782,7 @@ export const createPromptVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePromptVersion",
@@ -4787,6 +4817,7 @@ export const createRetrievalInstruction: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRetrievalInstruction",
@@ -4825,6 +4856,7 @@ export const createRetrievalInstructionVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRetrievalInstructionVersion",
@@ -4861,6 +4893,7 @@ export const createVpcConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVpcConfiguration",
@@ -4895,6 +4928,7 @@ export const deleteAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAgent",
@@ -4929,6 +4963,7 @@ export const deleteAgentActionGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAgentActionGroup",
@@ -4961,6 +4996,7 @@ export const deleteAgentAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAgentAlias",
@@ -4995,6 +5031,7 @@ export const deleteAgentVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAgentVersion",
@@ -5029,6 +5066,7 @@ export const deleteDataSource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDataSource",
@@ -5063,6 +5101,7 @@ export const deleteFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFlow",
@@ -5097,6 +5136,7 @@ export const deleteFlowAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFlowAlias",
@@ -5131,6 +5171,7 @@ export const deleteFlowVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFlowVersion",
@@ -5165,6 +5206,7 @@ export const deleteKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteKnowledgeBase",
@@ -5199,6 +5241,7 @@ export const deleteKnowledgeBaseDocuments: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteKnowledgeBaseDocuments",
@@ -5233,6 +5276,7 @@ export const deletePrompt: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePrompt",
@@ -5267,6 +5311,7 @@ export const deleteResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourcePolicy",
@@ -5301,6 +5346,7 @@ export const deleteRetrievalInstruction: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRetrievalInstruction",
@@ -5335,6 +5381,7 @@ export const deleteVpcConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVpcConfiguration",
@@ -5369,6 +5416,7 @@ export const disassociateAgentCollaborator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateAgentCollaborator",
@@ -5403,6 +5451,7 @@ export const disassociateAgentKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateAgentKnowledgeBase",
@@ -5435,6 +5484,7 @@ export const getAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgent",
@@ -5467,6 +5517,7 @@ export const getAgentActionGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentActionGroup",
@@ -5499,6 +5550,7 @@ export const getAgentAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentAlias",
@@ -5531,6 +5583,7 @@ export const getAgentCollaborator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentCollaborator",
@@ -5563,6 +5616,7 @@ export const getAgentKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentKnowledgeBase",
@@ -5595,6 +5649,7 @@ export const getAgentVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAgentVersion",
@@ -5627,6 +5682,7 @@ export const getDataSource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDataSource",
@@ -5659,6 +5715,7 @@ export const getFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetFlow",
@@ -5691,6 +5748,7 @@ export const getFlowAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetFlowAlias",
@@ -5723,6 +5781,7 @@ export const getFlowVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetFlowVersion",
@@ -5755,6 +5814,7 @@ export const getIngestionJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIngestionJob",
@@ -5779,7 +5839,7 @@ export const getKnowledgeBase: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<GetKnowledgeBaseRequest>,
-  output: __S(782, __c24, 14) as any as S.Schema<GetKnowledgeBaseResponse>,
+  output: __S(784, __c24, 16) as any as S.Schema<GetKnowledgeBaseResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5787,6 +5847,7 @@ export const getKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetKnowledgeBase",
@@ -5821,6 +5882,7 @@ export const getKnowledgeBaseDocuments: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetKnowledgeBaseDocuments",
@@ -5853,6 +5915,7 @@ export const getPrompt: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPrompt",
@@ -5885,6 +5948,7 @@ export const getResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcePolicy",
@@ -5917,6 +5981,7 @@ export const getRetrievalInstruction: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRetrievalInstruction",
@@ -5949,6 +6014,7 @@ export const getVpcConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVpcConfiguration",
@@ -5983,6 +6049,7 @@ export const ingestKnowledgeBaseDocuments: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "IngestKnowledgeBaseDocuments",
@@ -6016,6 +6083,7 @@ export const listAgentActionGroups: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentActionGroups",
@@ -6055,6 +6123,7 @@ export const listAgentAliases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentAliases",
@@ -6094,6 +6163,7 @@ export const listAgentCollaborators: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentCollaborators",
@@ -6133,6 +6203,7 @@ export const listAgentKnowledgeBases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentKnowledgeBases",
@@ -6170,6 +6241,7 @@ export const listAgents: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgents",
@@ -6209,6 +6281,7 @@ export const listAgentVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAgentVersions",
@@ -6248,6 +6321,7 @@ export const listDataSources: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDataSources",
@@ -6287,6 +6361,7 @@ export const listFlowAliases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFlowAliases",
@@ -6324,6 +6399,7 @@ export const listFlows: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFlows",
@@ -6363,6 +6439,7 @@ export const listFlowVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFlowVersions",
@@ -6402,6 +6479,7 @@ export const listIngestionJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIngestionJobs",
@@ -6443,6 +6521,7 @@ export const listKnowledgeBaseDocuments: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKnowledgeBaseDocuments",
@@ -6480,6 +6559,7 @@ export const listKnowledgeBases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKnowledgeBases",
@@ -6519,6 +6599,7 @@ export const listPrompts: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPrompts",
@@ -6556,6 +6637,7 @@ export const listRetrievalInstructions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRetrievalInstructions",
@@ -6595,6 +6677,7 @@ export const listRetrievalInstructionVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListRetrievalInstructionVersions",
@@ -6633,6 +6716,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -6666,6 +6750,7 @@ export const listVpcConfigurations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVpcConfigurations",
@@ -6708,6 +6793,7 @@ export const prepareAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PrepareAgent",
@@ -6744,6 +6830,7 @@ export const prepareFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PrepareFlow",
@@ -6778,6 +6865,7 @@ export const putResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutResourcePolicy",
@@ -6814,6 +6902,7 @@ export const startIngestionJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartIngestionJob",
@@ -6848,6 +6937,7 @@ export const stopIngestionJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopIngestionJob",
@@ -6882,6 +6972,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -6914,6 +7005,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -6950,6 +7042,7 @@ export const updateAgent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgent",
@@ -6986,6 +7079,7 @@ export const updateAgentActionGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgentActionGroup",
@@ -7022,6 +7116,7 @@ export const updateAgentAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgentAlias",
@@ -7058,6 +7153,7 @@ export const updateAgentCollaborator: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgentCollaborator",
@@ -7092,6 +7188,7 @@ export const updateAgentKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAgentKnowledgeBase",
@@ -7128,6 +7225,7 @@ export const updateDataSource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDataSource",
@@ -7164,6 +7262,7 @@ export const updateFlow: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFlow",
@@ -7200,6 +7299,7 @@ export const updateFlowAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFlowAlias",
@@ -7235,7 +7335,7 @@ export const updateKnowledgeBase: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<UpdateKnowledgeBaseRequest>,
-  output: __S(782, __c24, 14) as any as S.Schema<UpdateKnowledgeBaseResponse>,
+  output: __S(784, __c24, 16) as any as S.Schema<UpdateKnowledgeBaseResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -7244,6 +7344,7 @@ export const updateKnowledgeBase: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateKnowledgeBase",
@@ -7280,6 +7381,7 @@ export const updatePrompt: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePrompt",
@@ -7314,6 +7416,7 @@ export const updateRetrievalInstruction: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRetrievalInstruction",
@@ -7344,6 +7447,7 @@ export const validateFlowDefinition: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ValidateFlowDefinition",
@@ -8360,6 +8464,8 @@ function __c22(j: number): any {
           roleArn: S.String,
           knowledgeBaseConfiguration: __S(766, __c23, 30),
           storageConfiguration: S.optional(__S(778, __c24, 10)),
+          userContextModeForRetrieval: S.optional(S.String),
+          trustedIdentitySources: S.optional(__S(780, __c24, 12)),
           tags: S.optional(__S(3712, __c116, 0)),
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/knowledgebases/" }), svc, auth, proto, ver, rules),
@@ -8641,12 +8747,19 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "StorageConfiguration" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({ name: SensitiveString, type: S.String, searchability: S.String }),
-      ).annotate({ identifier: "MetadataConfiguration" });
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ identityStoreArn: S.String }),
+        /*@__PURE__*/ S.Struct({ identityProviderArn: S.String }),
+      ]);
     case 12:
       return S.Array(__S(779, __c24, 11));
     case 13:
+      return S.suspend(() =>
+        S.Struct({ name: SensitiveString, type: S.String, searchability: S.String }),
+      ).annotate({ identifier: "MetadataConfiguration" });
+    case 14:
+      return S.Array(__S(781, __c24, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           knowledgeBaseId: S.String,
@@ -8660,11 +8773,13 @@ function __c24(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           failureReasons: S.optional(__S(3744, __c117, 0)),
-          metadataConfigurations: S.optional(__S(780, __c24, 12)),
+          metadataConfigurations: S.optional(__S(782, __c24, 14)),
+          userContextModeForRetrieval: S.optional(S.String),
+          trustedIdentitySources: S.optional(__S(780, __c24, 12)),
         }),
       ).annotate({ identifier: "KnowledgeBase" });
-    case 14:
-      return S.suspend(() => S.Struct({ knowledgeBase: __S(781, __c24, 13) })).annotate({
+    case 16:
+      return S.suspend(() => S.Struct({ knowledgeBase: __S(783, __c24, 15) })).annotate({
         identifier: "CreateKnowledgeBaseResponse",
       });
   }
@@ -11173,7 +11288,9 @@ function __c114(j: number): any {
           roleArn: S.String,
           knowledgeBaseConfiguration: __S(766, __c23, 30),
           storageConfiguration: S.optional(__S(778, __c24, 10)),
-          metadataConfigurations: S.optional(__S(780, __c24, 12)),
+          metadataConfigurations: S.optional(__S(782, __c24, 14)),
+          userContextModeForRetrieval: S.optional(S.String),
+          trustedIdentitySources: S.optional(__S(780, __c24, 12)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/knowledgebases/{knowledgeBaseId}" }),

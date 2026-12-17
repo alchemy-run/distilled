@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -190,16 +191,16 @@ export interface Tag {
 }
 export type Tags = Tag[];
 export type Arns = string[];
-export type ContactEmail = string | redacted.Redacted<string>;
-export type ContactFirstName = string | redacted.Redacted<string>;
-export type ContactLastName = string | redacted.Redacted<string>;
-export type ContactPhone = string | redacted.Redacted<string>;
+export type ContactEmail = redacted.Redacted<string>;
+export type ContactFirstName = redacted.Redacted<string>;
+export type ContactLastName = redacted.Redacted<string>;
+export type ContactPhone = redacted.Redacted<string>;
 export interface Contact {
-  Email?: string | redacted.Redacted<string> | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
   BusinessTitle?: string | undefined;
-  Phone?: string | redacted.Redacted<string> | undefined;
+  Phone?: redacted.Redacted<string> | undefined;
 }
 export type Contacts = Contact[];
 export type FileURI = string;
@@ -695,6 +696,7 @@ export const amendBenefitApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AmendBenefitApplication",
@@ -729,6 +731,7 @@ export const associateBenefitApplicationResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateBenefitApplicationResource",
@@ -763,6 +766,7 @@ export const cancelBenefitApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelBenefitApplication",
@@ -797,6 +801,7 @@ export const createBenefitApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateBenefitApplication",
@@ -831,6 +836,7 @@ export const disassociateBenefitApplicationResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateBenefitApplicationResource",
@@ -863,6 +869,7 @@ export const getBenefit: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBenefit",
@@ -895,6 +902,7 @@ export const getBenefitAllocation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBenefitAllocation",
@@ -929,6 +937,7 @@ export const getBenefitApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBenefitApplication",
@@ -962,6 +971,7 @@ export const listBenefitAllocations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBenefitAllocations",
@@ -1001,6 +1011,7 @@ export const listBenefitApplications: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBenefitApplications",
@@ -1040,6 +1051,7 @@ export const listBenefits: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBenefits",
@@ -1078,6 +1090,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1112,6 +1125,7 @@ export const recallBenefitApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RecallBenefitApplication",
@@ -1146,6 +1160,7 @@ export const submitBenefitApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SubmitBenefitApplication",
@@ -1182,6 +1197,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1218,6 +1234,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1252,6 +1269,7 @@ export const updateBenefitApplication: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateBenefitApplication",

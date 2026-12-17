@@ -32,6 +32,9 @@ const MIN_MESSAGE_LENGTH = PRELUDE_LENGTH + MESSAGE_CRC_LENGTH;
 const MAX_PAYLOAD_LENGTH = 25_165_824;
 /** Maximum headers size: 128 KB */
 const MAX_HEADERS_LENGTH = 131_072;
+/** Largest message the decoder accepts: the largest headers and payload, with prelude and CRC. */
+export const MAX_MESSAGE_LENGTH =
+  PRELUDE_LENGTH + MAX_HEADERS_LENGTH + MAX_PAYLOAD_LENGTH + MESSAGE_CRC_LENGTH;
 
 /** Standard event stream header names */
 export const HEADER_MESSAGE_TYPE = ":message-type";
@@ -206,9 +209,10 @@ export function getStringHeader(headers: Headers, name: string): string | undefi
 // ============================================================================
 
 /**
- * Encode a header value to bytes
+ * Encode a header value to bytes, or `undefined` for a Timestamp that is an
+ * invalid Date.
  */
-function encodeHeaderValue(value: HeaderValue): Uint8Array {
+function encodeHeaderValue(value: HeaderValue): Uint8Array | undefined {
   switch (value.type) {
     case HeaderType.BoolTrue:
     case HeaderType.BoolFalse:
@@ -262,8 +266,13 @@ function encodeHeaderValue(value: HeaderValue): Uint8Array {
     case HeaderType.Timestamp: {
       const buf = new Uint8Array(9);
       buf[0] = value.type;
-      // Timestamp is milliseconds since epoch
-      new DataView(buf.buffer).setBigInt64(1, BigInt(value.value.getTime()), false);
+      // Timestamp is milliseconds since epoch. An invalid Date has none
+      // (`getTime()` is NaN), and `BigInt` throws on it.
+      try {
+        new DataView(buf.buffer).setBigInt64(1, BigInt(value.value.getTime()), false);
+      } catch {
+        return undefined;
+      }
       return buf;
     }
 
@@ -293,6 +302,11 @@ function encodeHeaders(headers: Headers): Effect.Effect<Uint8Array, EventStreamE
 
       // Name length (1 byte) + name + value
       const valueBytes = encodeHeaderValue(value);
+      if (valueBytes === undefined) {
+        return yield* new EventStreamEncodeError({
+          message: `Header ${name} is an invalid Date`,
+        });
+      }
       const header = new Uint8Array(1 + nameBytes.length + valueBytes.length);
       header[0] = nameBytes.length;
       header.set(nameBytes, 1);
@@ -508,6 +522,12 @@ export const decodeMessage = (
     if (totalLength < MIN_MESSAGE_LENGTH) {
       return yield* new EventStreamDecodeError({
         message: `Message length ${totalLength} is below the ${MIN_MESSAGE_LENGTH}-byte minimum`,
+      });
+    }
+
+    if (totalLength > MAX_MESSAGE_LENGTH) {
+      return yield* new EventStreamDecodeError({
+        message: `Message length ${totalLength} is over the ${MAX_MESSAGE_LENGTH}-byte maximum`,
       });
     }
 

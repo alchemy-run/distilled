@@ -37,6 +37,11 @@
       "value": "smithy.api#String"
     },
     {
+      "op": "replace",
+      "path": "/shapes/com.convex.api#DeletedDeployment/members/deploymentType/target",
+      "value": "smithy.api#String"
+    },
+    {
       "op": "remove",
       "path": "/shapes/com.convex.api#DeploymentType"
     },

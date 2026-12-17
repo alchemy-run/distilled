@@ -1,0 +1,69 @@
+{
+  "description": "Page the LINE lists the converter does not recognise. Each answers a continuation token in `next` and takes it back as the `start` query parameter; `next` is absent on the last page. Read off the spec: `start` reads \"Value of the continuation token found in the next property of the JSON object returned in the response\" (getFollowers), and `next` \"A continuation token to get the next array of ...\". Every operation whose request takes `start` and whose response returns `next` is listed (6 here, getModules in patches/module/).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#GetAggregationUnitNameList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "start",
+        "outputToken": "next",
+        "items": "customAggregationUnits",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#GetFollowers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "start",
+        "outputToken": "next",
+        "items": "userIds",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#GetGroupMembersIds/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "start",
+        "outputToken": "next",
+        "items": "memberIds"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#GetRoomMembersIds/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "start",
+        "outputToken": "next",
+        "items": "memberIds"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#GetJoinedMembershipUsers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "start",
+        "outputToken": "next",
+        "items": "userIds",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#ListCoupon/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "start",
+        "outputToken": "next",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

@@ -16,7 +16,8 @@
 //   npm dist-tag `<spec>` but never committed, so it does not move the version
 //   later releases bump from, nor npm's `latest`.
 //
-// Every version except a tag release must be newer than the current one, and
+// Every version except a tag release must be newer than the current one, or
+// equal to it to resume a release that failed part-way, and
 // is published under `latest`.
 //
 // Writes the version into each `packages/*/package.json`, records the
@@ -164,7 +165,10 @@ const resolveVersion = Effect.fn(function* (currentText: string, spec: string) {
     });
   }
   const next = yield* nextVersion(current, spec);
-  if (compare(next, current) <= 0) {
+  // The current version itself resumes a release that failed part-way:
+  // publish skips what is already on npm, and commit, tag, changelog and
+  // GitHub release skip what already exists.
+  if (compare(next, current) < 0) {
     return yield* new VersionNotNewer({
       message: `${format(next)} is not newer than the current ${currentText}`,
       current: currentText,

@@ -3,7 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownClickHouseCloudError } from "../errors.ts";
+import { ClickHouseCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   ClickHouseCloudProtocol,
@@ -43,7 +43,7 @@ export type ClickPipePostKafkaSourceType =
   | "dokafka";
 /** Format of the Kafka source. */
 export type ClickPipePostKafkaSourceFormat = "JSONEachRow" | "Avro" | "AvroConfluent" | "Protobuf";
-/** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
+/** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, SCRAM-SHA-512, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
 export type ClickPipePostKafkaSourceAuthentication =
   | "PLAIN"
   | "SCRAM-SHA-256"
@@ -62,24 +62,39 @@ export interface ClickPipeKafkaOffset {
 }
 /** Type of the schema registry. Defaults to 'confluent' (a Confluent-compatible REST registry). */
 export type ClickPipeMutateKafkaConfluentSchemaRegistryType = "confluent";
-/** Authentication type of the schema registry. */
-export type ClickPipeMutateKafkaConfluentSchemaRegistryAuthentication = "PLAIN";
 export interface ClickPipeKafkaSchemaRegistryCredentials {
   /** Username for the schema registry. */
-  username?: string | undefined;
+  username: string;
   /** Password for the schema registry. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password: Redacted.Redacted<string>;
 }
+export interface ClickPipeKafkaSchemaRegistryClientCredentials {
+  /** OAuth2 client ID for the schema registry. */
+  clientId: string;
+  /** OAuth2 client secret for the schema registry. */
+  clientSecret: Redacted.Redacted<string>;
+}
+/** Credentials for the schema registry. Use a username and password for PLAIN, or a client ID and secret for CLIENT_CREDENTIALS. */
+export type ClickPipeMutateKafkaConfluentSchemaRegistryCredentials =
+  | ClickPipeKafkaSchemaRegistryCredentials
+  | ClickPipeKafkaSchemaRegistryClientCredentials;
 export interface ClickPipeMutateKafkaConfluentSchemaRegistry {
   /** Type of the schema registry. Defaults to 'confluent' (a Confluent-compatible REST registry). */
   type?: ClickPipeMutateKafkaConfluentSchemaRegistryType | (string & {}) | undefined;
   /** Schema URL. HTTPS required. */
   url: string;
-  /** Authentication type of the schema registry. */
-  authentication: ClickPipeMutateKafkaConfluentSchemaRegistryAuthentication;
+  /** Authentication type of the schema registry. One of 'PLAIN', 'CLIENT_CREDENTIALS'. PLAIN uses a username and password. CLIENT_CREDENTIALS uses the OAuth2 client credentials flow. */
+  authentication: string;
   /** PEM encoded CA certificates to validate the schema registry's certificate. */
   caCertificate?: string | null | undefined;
-  credentials: ClickPipeKafkaSchemaRegistryCredentials;
+  /** OAuth2 token endpoint. HTTPS required. Required when authentication is CLIENT_CREDENTIALS. */
+  tokenUrl?: string | null | undefined;
+  /** Space-separated OAuth2 scopes to request. Only used when authentication is CLIENT_CREDENTIALS. */
+  scope?: string | null | undefined;
+  /** OAuth2 audience to request. Only used when authentication is CLIENT_CREDENTIALS. */
+  audience?: string | null | undefined;
+  /** Credentials for the schema registry. Use a username and password for PLAIN, or a client ID and secret for CLIENT_CREDENTIALS. */
+  credentials: ClickPipeMutateKafkaConfluentSchemaRegistryCredentials;
 }
 /** Type of the schema registry. Use 'glue' for the AWS Glue Schema Registry, which authenticates with IAM instead of credentials. */
 export type ClickPipeKafkaGlueSchemaRegistryType = "glue";
@@ -104,23 +119,23 @@ export interface PLAIN {
   /** Database username. */
   username?: string | undefined;
   /** Database password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface MskIamUser {
   /** IAM access key ID. */
   accessKeyId?: string | undefined;
   /** IAM secret key. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AzureEventHub {
   /** Connection string for Azure EventHub source. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface MutualTLS {
   /** PEM encoded client certificate for mTLS authentication. */
   certificate?: string | undefined;
   /** PEM encoded client private key for mTLS authentication. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** Credentials for Kafka source. Choose one that is supported by the authentication method. */
 export type ClickPipePostKafkaSourceCredentials = PLAIN | MskIamUser | AzureEventHub | MutualTLS;
@@ -135,7 +150,7 @@ export interface ClickPipePostKafkaSource {
   topics: string;
   /** Consumer group of the Kafka source. If not provided "clickpipes-<<ID>>" will be used. */
   consumerGroup?: string | null | undefined;
-  /** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
+  /** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, SCRAM-SHA-512, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
   authentication: ClickPipePostKafkaSourceAuthentication | (string & {});
   /** IAM role for the Kafka source. Use with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam */
   iamRole?: string | null | undefined;
@@ -183,13 +198,6 @@ export type ClickPipePostObjectStorageSourceCompression =
   | "LZMA"
   | "zstd"
   | "auto";
-/** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-export type ClickPipePostObjectStorageSourceAuthentication =
-  | "IAM_ROLE"
-  | "IAM_USER"
-  | "CONNECTION_STRING"
-  | "SERVICE_ACCOUNT"
-  | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipePostObjectStorageSource {
   /** Type of the ObjectStorage source. */
   type?: ClickPipePostObjectStorageSourceType | (string & {}) | undefined;
@@ -211,23 +219,19 @@ export interface ClickPipePostObjectStorageSource {
   skipInitialLoad?: boolean | null | undefined;
   /** Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true. */
   startAfter?: string | null | undefined;
-  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-  authentication?:
-    | ClickPipePostObjectStorageSourceAuthentication
-    | (string & {})
-    | null
-    | undefined;
+  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'. */
+  authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
   path?: string | null | undefined;
   /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
   azureContainerName?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
+  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
+  connectionString?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
-  serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
+  serviceAccountKey?: Redacted.Redacted<string> | null | undefined;
 }
 /** Format of the Kinesis stream. */
 export type ClickPipePostKinesisSourceFormat =
@@ -281,7 +285,7 @@ export type ClickPipePostPubSubServiceAccountSourceAuthentication = "SERVICE_ACC
 export type ClickPipePostPubSubServiceAccountSourceSeekType = "latest" | "earliest" | "timestamp";
 export interface ServiceAccount {
   /** Google Cloud service account JSON key file content, base64 encoded. */
-  serviceAccountFile: string | Redacted.Redacted<string>;
+  serviceAccountFile: Redacted.Redacted<string>;
 }
 export interface ClickPipePostPubSubServiceAccountSource {
   /** Format of messages in the Pub/Sub topic. GCP Pub/Sub ClickPipes are in private preview -- contact support to enable this feature for your organization. */
@@ -302,11 +306,13 @@ export interface ClickPipePostPubSubServiceAccountSource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
   serviceAccountKey: ServiceAccount;
 }
 /** Format of messages in the Pub/Sub topic. GCP Pub/Sub ClickPipes are in private preview -- contact support to enable this feature for your organization. */
 export type ClickPipePostPubSubWorkloadIdentitySourceFormat = "JSONEachRow" | "Avro" | "Protobuf";
-/** SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+/** SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
 export type ClickPipePostPubSubWorkloadIdentitySourceAuthentication =
   "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 /** Starting position strategy for consuming the subscription. The seekTimestamp companion is required only when seekType is "timestamp"; setting it for a mismatched seek type is rejected. */
@@ -318,7 +324,7 @@ export interface ClickPipePostPubSubWorkloadIdentitySource {
   projectId: string;
   /** Pub/Sub topic name (not the fully-qualified path). */
   topic: string;
-  /** SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+  /** SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
   authentication: ClickPipePostPubSubWorkloadIdentitySourceAuthentication;
   /** Starting position strategy for consuming the subscription. The seekTimestamp companion is required only when seekType is "timestamp"; setting it for a mismatched seek type is rejected. */
   seekType: ClickPipePostPubSubWorkloadIdentitySourceSeekType | (string & {});
@@ -330,6 +336,8 @@ export interface ClickPipePostPubSubWorkloadIdentitySource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
 }
 export type ClickPipePostPubSubSource =
   | ClickPipePostPubSubServiceAccountSource
@@ -372,12 +380,20 @@ export interface ClickPipePostgresPipeSettings {
   enableFailoverSlots?: boolean | undefined;
   /** Enable hard delete behavior in ReplacingMergeTree for PostgreSQL DELETE operations. */
   deleteOnMerge?: boolean | undefined;
+  /** Store json and jsonb columns in native ClickHouse JSON format (requires ClickHouse 25.3+). Non-object values are wrapped as {"_value": ...}, and json[]/jsonb[] become Array(JSON). When disabled, JSON data is stored as String. Can only be set at creation. Must be enabled for your organization. */
+  useJsonNativeFormat?: boolean | undefined;
 }
-/** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. */
+/** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type. */
 export type ClickPipeMutatePostgresSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
   | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
+export interface ClickPipePostgresMutualTLS {
+  /** PEM encoded client certificate for mTLS authentication. */
+  certificate: string;
+  /** PEM encoded client private key for mTLS authentication. Must not be passphrase protected. */
+  privateKey: Redacted.Redacted<string>;
+}
 /** List of column names to exclude from replication. Column names must be unique within this list. */
 export type ClickPipePostgresPipeTableMappingExcludedColumnsList = Array<string>;
 /** Ordered list of column names to use as the sorting (ORDER BY) key in ClickHouse. Only used when useCustomSortingKey is true. Column names must be unique within this list. */
@@ -421,7 +437,7 @@ export interface ClickPipeMutatePostgresSource {
   /** PostgreSQL database name to replicate from. */
   database?: string | undefined;
   settings?: ClickPipePostgresPipeSettings | undefined;
-  /** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. */
+  /** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type. */
   authentication?: ClickPipeMutatePostgresSourceAuthentication | (string & {}) | undefined;
   /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
   iamRole?: string | undefined;
@@ -429,6 +445,7 @@ export interface ClickPipeMutatePostgresSource {
   tlsHost?: string | undefined;
   /** PEM encoded CA certificate to validate the Postgres server certificate. */
   caCertificate?: string | undefined;
+  mutualTls?: ClickPipePostgresMutualTLS | undefined;
   /** Disable TLS for the Postgres connection. Use with caution in production environments. Defaults to false when omitted. */
   disableTls?: boolean | undefined;
   /** Skip TLS certificate verification for the Postgres connection. Use with caution in production environments. */
@@ -469,8 +486,10 @@ export interface ClickPipeMySQLPipeSettings {
   snapshotNumberOfParallelTables?: number | undefined;
   /** Enable hard delete behavior in ReplacingMergeTree for MySQL DELETE operations. */
   deleteOnMerge?: boolean | undefined;
+  /** Store JSON columns in native ClickHouse JSON format (requires ClickHouse 25.3+). Non-object values are wrapped as {"_value": ...}. When disabled, JSON data is stored as String. Can only be set at creation. Must be enabled for your organization. */
+  useJsonNativeFormat?: boolean | undefined;
 }
-/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user. */
 export type ClickPipeMutateMySQLSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
@@ -512,7 +531,7 @@ export interface ClickPipeMutateMySQLSource {
   /** MySQL server port. */
   port: number;
   settings: ClickPipeMySQLPipeSettings;
-  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user. */
   authentication?: ClickPipeMutateMySQLSourceAuthentication | (string & {}) | undefined;
   /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
   iamRole?: string | undefined;
@@ -526,6 +545,8 @@ export interface ClickPipeMutateMySQLSource {
   skipCertVerification?: boolean | undefined;
   /** Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned automatically. */
   serverId?: number | undefined;
+  /** Skip validating MySQL binlog retention settings (binlog_expire_logs_seconds, expire_logs_days, RDS binlog retention hours). When enabled, ClickPipes does not check that binlogs are retained for at least 72 hours; if binlogs are purged before the pipe reads them, the pipe requires a resync. Defaults to false when omitted. */
+  skipBinlogRetentionCheck?: boolean | undefined;
   /** List of table mappings defining which MySQL tables to replicate and how they map to ClickHouse tables. */
   tableMappings: ClickPipeMutateMySQLSourceTableMappingsList;
 }
@@ -605,7 +626,7 @@ export interface ClickPipePostBigQueryServiceAccountSource {
 /** Table mappings for BigQuery pipe. */
 export type ClickPipePostBigQueryWorkloadIdentitySourceTableMappingsList =
   Array<ClickPipeBigQueryPipeTableMapping>;
-/** Authenticate with the ClickPipes service tenant identity. Customer credentials must not be provided. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+/** Authenticate with the ClickPipes service tenant identity. Customer credentials must not be provided. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
 export type ClickPipePostBigQueryWorkloadIdentitySourceAuthentication =
   "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipePostBigQueryWorkloadIdentitySource {
@@ -614,7 +635,7 @@ export interface ClickPipePostBigQueryWorkloadIdentitySource {
   settings: ClickPipeBigQueryPipeSettings;
   /** Table mappings for BigQuery pipe. */
   tableMappings: ClickPipePostBigQueryWorkloadIdentitySourceTableMappingsList;
-  /** Authenticate with the ClickPipes service tenant identity. Customer credentials must not be provided. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+  /** Authenticate with the ClickPipes service tenant identity. Customer credentials must not be provided. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
   authentication: ClickPipePostBigQueryWorkloadIdentitySourceAuthentication;
   /** GCP project ID that owns the BigQuery resources. */
   projectId: string;
@@ -700,10 +721,16 @@ export interface ClickPipeMongoDBPipeTableMapping {
 export type ClickPipeMutateMongoDBSourceTableMappingsList = Array<ClickPipeMongoDBPipeTableMapping>;
 export interface ClickPipeMutateMongoDBSource {
   credentials?: PLAIN | undefined;
+  /** Type of the MongoDB source: 'mongodb', 'documentdb'. Defaults to "mongodb" if not specified. */
+  type?: string | undefined;
   /** MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...). Embedded credentials are redacted from API responses, so the returned value can differ from what was submitted. */
-  uri: string;
+  uri: Redacted.Redacted<string>;
   /** MongoDB read preference for replica set reads. */
   readPreference: ClickPipeMutateMongoDBSourceReadPreference | (string & {});
+  /** Authentication method for the MongoDB connection: 'basic', 'IAM_ROLE'. IAM_ROLE is supported for Amazon DocumentDB only. */
+  authentication?: string | undefined;
+  /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication). Register the role as a DocumentDB user in the $external database. */
+  iamRole?: string | undefined;
   /** TLS/SSL host for secure connections. */
   tlsHost?: string | undefined;
   /** Disable TLS for the MongoDB connection. Defaults to false (TLS enabled). */
@@ -739,7 +766,7 @@ export type ClickPipeDestinationTableEngineColumnIdsList = Array<string>;
 export interface ClickPipeDestinationTableEngine {
   /** Engine type of the destination table. */
   type?: ClickPipeDestinationTableEngineType | (string & {}) | undefined;
-  /** Column name to use as version for ReplacingMergeTree engine. */
+  /** Column name to use as version for ReplacingMergeTree engine. Optional; without it, ClickHouse keeps the last inserted row for each sorting key. Required when the Kafka source uses tombstoneMode soft_delete. */
   versionColumnId?: string | null | undefined;
   /** Column names to sum for SummingMergeTree engine. */
   columnIds?: ClickPipeDestinationTableEngineColumnIdsList | undefined;
@@ -791,8 +818,6 @@ export type CreateClickPipeRequestFieldMappingsList = Array<ClickPipeFieldMappin
 export interface ClickPipeScaling {
   /** Desired number of replicas. Only for scalable pipes. */
   replicas?: number | undefined;
-  /** Desired number of concurrency. Only for S3 pipes. If set to 0, concurrency is auto-scaled based on the cluster memory. */
-  concurrency?: number | undefined;
   /** CPU in millicores for each replica. Only for streaming pipes. */
   replicaCpuMillicores?: number | undefined;
   /** Memory in GB for each replica. Only for streaming pipes. */
@@ -873,7 +898,7 @@ export type ClickPipeKafkaSourceType =
   | "dokafka";
 /** Format of the Kafka source. */
 export type ClickPipeKafkaSourceFormat = "JSONEachRow" | "Avro" | "AvroConfluent" | "Protobuf";
-/** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
+/** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, SCRAM-SHA-512, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
 export type ClickPipeKafkaSourceAuthentication =
   | "PLAIN"
   | "SCRAM-SHA-256"
@@ -884,17 +909,21 @@ export type ClickPipeKafkaSourceAuthentication =
   | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 /** Type of the schema registry. Defaults to 'confluent' (a Confluent-compatible REST registry). */
 export type ClickPipeKafkaConfluentSchemaRegistryType = "confluent";
-/** Authentication type of the schema registry. */
-export type ClickPipeKafkaConfluentSchemaRegistryAuthentication = "PLAIN";
 export interface ClickPipeKafkaConfluentSchemaRegistry {
   /** Type of the schema registry. Defaults to 'confluent' (a Confluent-compatible REST registry). */
   type?: ClickPipeKafkaConfluentSchemaRegistryType | undefined;
   /** Schema URL. HTTPS required. */
   url: string;
-  /** Authentication type of the schema registry. */
-  authentication?: ClickPipeKafkaConfluentSchemaRegistryAuthentication | undefined;
+  /** Authentication type of the schema registry. One of 'PLAIN', 'CLIENT_CREDENTIALS'. PLAIN uses a username and password. CLIENT_CREDENTIALS uses the OAuth2 client credentials flow. */
+  authentication?: string | undefined;
   /** PEM encoded CA certificates to validate the schema registry's certificate. */
   caCertificate?: string | null | undefined;
+  /** OAuth2 token endpoint. HTTPS required. Required when authentication is CLIENT_CREDENTIALS. */
+  tokenUrl?: string | null | undefined;
+  /** Space-separated OAuth2 scopes to request. Only used when authentication is CLIENT_CREDENTIALS. */
+  scope?: string | null | undefined;
+  /** OAuth2 audience to request. Only used when authentication is CLIENT_CREDENTIALS. */
+  audience?: string | null | undefined;
 }
 export type ClickPipeKafkaSchemaRegistry =
   | ClickPipeKafkaConfluentSchemaRegistry
@@ -914,7 +943,7 @@ export interface ClickPipeKafkaSource {
   topics?: string | undefined;
   /** Consumer group of the Kafka source. If not provided "clickpipes-<<ID>>" will be used. */
   consumerGroup?: string | null | undefined;
-  /** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
+  /** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, SCRAM-SHA-512, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
   authentication?: ClickPipeKafkaSourceAuthentication | undefined;
   /** IAM role for the Kafka source. Use with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam */
   iamRole?: string | null | undefined;
@@ -958,13 +987,6 @@ export type ClickPipeObjectStorageSourceCompression =
   | "LZMA"
   | "zstd"
   | "auto";
-/** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-export type ClickPipeObjectStorageSourceAuthentication =
-  | "IAM_ROLE"
-  | "IAM_USER"
-  | "CONNECTION_STRING"
-  | "SERVICE_ACCOUNT"
-  | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipeObjectStorageSource {
   /** Type of the ObjectStorage source. */
   type?: ClickPipeObjectStorageSourceType | undefined;
@@ -986,12 +1008,10 @@ export interface ClickPipeObjectStorageSource {
   skipInitialLoad?: boolean | null | undefined;
   /** Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true. */
   startAfter?: string | null | undefined;
-  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-  authentication?: ClickPipeObjectStorageSourceAuthentication | null | undefined;
+  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'. */
+  authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
   path?: string | null | undefined;
   /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
@@ -1024,7 +1044,7 @@ export interface ClickPipeKinesisSource {
 }
 /** Format of messages in the Pub/Sub topic. GCP Pub/Sub ClickPipes are in private preview -- contact support to enable this feature for your organization. */
 export type ClickPipePubSubSourceFormat = "JSONEachRow" | "Avro" | "Protobuf";
-/** Authentication method to use with GCP Pub/Sub. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+/** Authentication method to use with GCP Pub/Sub. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
 export type ClickPipePubSubSourceAuthentication =
   | "SERVICE_ACCOUNT"
   | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
@@ -1037,7 +1057,7 @@ export interface ClickPipePubSubSource {
   projectId: string;
   /** Pub/Sub topic name (not the fully-qualified path). */
   topic: string;
-  /** Authentication method to use with GCP Pub/Sub. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+  /** Authentication method to use with GCP Pub/Sub. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
   authentication: ClickPipePubSubSourceAuthentication;
   /** Starting position strategy for consuming the subscription. The seekTimestamp companion is required only when seekType is "timestamp"; setting it for a mismatched seek type is rejected. */
   seekType: ClickPipePubSubSourceSeekType;
@@ -1049,6 +1069,8 @@ export interface ClickPipePubSubSource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
 }
 /** Type of the Postgres source. Defaults to "postgres" if not specified. */
 export type ClickPipePostgresSourceType =
@@ -1063,11 +1085,15 @@ export type ClickPipePostgresSourceType =
   | "azurepostgres"
   | "crunchybridge"
   | "tigerdata";
-/** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. */
+/** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type. */
 export type ClickPipePostgresSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
   | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
+export interface ClickPipePostgresMutualTLSStatus {
+  /** Whether a client certificate and private key are stored for mutual TLS. They are never returned. */
+  configured: boolean;
+}
 /** List of table mappings defining which PostgreSQL tables to replicate and how they map to ClickHouse tables. */
 export type ClickPipePostgresSourceTableMappingsList = Array<ClickPipePostgresPipeTableMapping>;
 export interface ClickPipePostgresSource {
@@ -1079,7 +1105,7 @@ export interface ClickPipePostgresSource {
   port?: number | undefined;
   /** PostgreSQL database name to replicate from. */
   database?: string | undefined;
-  /** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. */
+  /** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type. */
   authentication?: ClickPipePostgresSourceAuthentication | undefined;
   /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
   iamRole?: string | undefined;
@@ -1091,6 +1117,7 @@ export interface ClickPipePostgresSource {
   disableTls?: boolean | undefined;
   /** Skip TLS certificate verification for the Postgres connection. Use with caution in production environments. */
   skipCertVerification?: boolean | undefined;
+  mutualTls?: ClickPipePostgresMutualTLSStatus | undefined;
   settings?: ClickPipePostgresPipeSettings | undefined;
   /** List of table mappings defining which PostgreSQL tables to replicate and how they map to ClickHouse tables. */
   tableMappings?: ClickPipePostgresSourceTableMappingsList | undefined;
@@ -1103,7 +1130,7 @@ export type ClickPipeMySQLSourceType =
   | "cloudsqlmysql"
   | "mariadb"
   | "rdsmariadb";
-/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user. */
 export type ClickPipeMySQLSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
@@ -1117,7 +1144,7 @@ export interface ClickPipeMySQLSource {
   host: string;
   /** MySQL server port. */
   port: number;
-  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user. */
   authentication?: ClickPipeMySQLSourceAuthentication | undefined;
   /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
   iamRole?: string | undefined;
@@ -1131,6 +1158,8 @@ export interface ClickPipeMySQLSource {
   skipCertVerification?: boolean | undefined;
   /** Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned automatically. */
   serverId?: number | undefined;
+  /** Skip validating MySQL binlog retention settings (binlog_expire_logs_seconds, expire_logs_days, RDS binlog retention hours). When enabled, ClickPipes does not check that binlogs are retained for at least 72 hours; if binlogs are purged before the pipe reads them, the pipe requires a resync. */
+  skipBinlogRetentionCheck?: boolean | undefined;
   settings: ClickPipeMySQLPipeSettings;
   /** List of table mappings defining which MySQL tables to replicate and how they map to ClickHouse tables. */
   tableMappings: ClickPipeMySQLSourceTableMappingsList;
@@ -1154,7 +1183,7 @@ export interface ClickPipeBigQueryServiceAccountSource {
 /** Table mappings for BigQuery pipe. */
 export type ClickPipeBigQueryWorkloadIdentitySourceTableMappingsList =
   Array<ClickPipeBigQueryPipeTableMapping>;
-/** Authenticated with the ClickPipes service tenant identity. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+/** Authenticated with the ClickPipes service tenant identity. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
 export type ClickPipeBigQueryWorkloadIdentitySourceAuthentication =
   "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipeBigQueryWorkloadIdentitySource {
@@ -1163,7 +1192,7 @@ export interface ClickPipeBigQueryWorkloadIdentitySource {
   settings: ClickPipeBigQueryPipeSettings;
   /** Table mappings for BigQuery pipe. */
   tableMappings: ClickPipeBigQueryWorkloadIdentitySourceTableMappingsList;
-  /** Authenticated with the ClickPipes service tenant identity. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+  /** Authenticated with the ClickPipes service tenant identity. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
   authentication: ClickPipeBigQueryWorkloadIdentitySourceAuthentication;
   /** GCP project ID that owns the BigQuery resources. Older pipes created outside OpenAPI may omit this field. */
   projectId?: string | undefined;
@@ -1181,8 +1210,14 @@ export type ClickPipeMongoDBSourceReadPreference =
 /** List of collection mappings defining which MongoDB collections to replicate and how they map to ClickHouse tables. */
 export type ClickPipeMongoDBSourceTableMappingsList = Array<ClickPipeMongoDBPipeTableMapping>;
 export interface ClickPipeMongoDBSource {
+  /** Type of the MongoDB source: 'mongodb', 'documentdb'. Defaults to "mongodb" if not specified. */
+  type?: string | undefined;
   /** MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...). Embedded credentials are redacted from API responses, so the returned value can differ from what was submitted. */
   uri: string;
+  /** Authentication method for the MongoDB connection: 'basic', 'IAM_ROLE'. IAM_ROLE is supported for Amazon DocumentDB only. */
+  authentication?: string | undefined;
+  /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication). Register the role as a DocumentDB user in the $external database. */
+  iamRole?: string | undefined;
   /** MongoDB read preference for replica set reads. */
   readPreference: ClickPipeMongoDBSourceReadPreference;
   /** TLS/SSL host for secure connections. */
@@ -1427,40 +1462,6 @@ export interface DeleteClickPipeReversePrivateEndpointResponse {
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
 }
-export interface ClickPipeSchemaDiscoverySource {
-  kafka?: ClickPipePostKafkaSource | undefined;
-  kinesis?: ClickPipePostKinesisSource | undefined;
-  pubsub?: ClickPipePostPubSubSource | undefined;
-  objectStorage?: ClickPipePostObjectStorageSource | undefined;
-}
-export interface DiscoverClickPipeSchemaRequest {
-  /** ID of the organization that owns the service. */
-  organizationId: string;
-  /** ID of the service to run schema discovery against. */
-  serviceId: string;
-  source: ClickPipeSchemaDiscoverySource;
-}
-export interface ClickPipeSchemaDiscoveryField {
-  /** Name of the inferred field. */
-  name?: string | undefined;
-  /** Inferred ClickHouse data type of the field. */
-  type?: string | undefined;
-  /** Whether the field is optional (nullable) in the source. */
-  optional?: boolean | null | undefined;
-  /** Whether the field is metadata added by ClickPipes (for example `_topic` or `_path`) rather than part of the source data. */
-  isVirtual?: boolean | null | undefined;
-  /** Whether this metadata field is left unselected by default when building destination columns. */
-  isVirtualDisabledDefault?: boolean | null | undefined;
-}
-/** Inferred schema fields with their ClickHouse data types. */
-export type ClickPipeSchemaDiscoveryResponseFieldsList = Array<ClickPipeSchemaDiscoveryField>;
-/** Source-specific schema discovery metadata. */
-export type ClickPipeSchemaDiscoveryMeta = { [key: string]: string | undefined };
-export interface ClickPipeSchemaDiscoveryResponse {
-  /** Inferred schema fields with their ClickHouse data types. */
-  fields?: ClickPipeSchemaDiscoveryResponseFieldsList | undefined;
-  meta?: ClickPipeSchemaDiscoveryMeta | null | undefined;
-}
 export interface GetClickPipeRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -1497,29 +1498,13 @@ export interface GetClickPipeSettingsRequest {
   /** ID of the ClickPipe to get settings for. */
   clickPipeId: string;
 }
-export interface GetClickPipesServiceContextRequest {
-  /** ID of the organization that owns the service. */
-  organizationId: string;
-  /** ID of the service to get ClickPipes context for. */
-  serviceId: string;
-}
-export interface ClickPipesGcpWorkloadIdentityContext {
-  /** Whether the ClickPipes deployment supports GCP workload identity, which is in Private Preview. The principal field identifies the GCP service account used for source access. */
-  supported?: boolean | undefined;
-  /** Whether the service tenant identity is ready for workload identity authentication. */
-  ready?: boolean | null | undefined;
-  /** GCP service account used by ClickPipes for workload identity authentication. Grant this service account access to customer source resources. */
-  principal?: string | null | undefined;
-}
-export interface ClickPipesServiceContext {
-  gcpWorkloadIdentity?: ClickPipesGcpWorkloadIdentityContext | undefined;
-}
 export interface ListClickPipeReversePrivateEndpointsRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
   /** ID of the service that owns the Reverse Private Endpoint. */
   serviceId: string;
 }
+/** List of results. */
 export type ListClickPipeReversePrivateEndpointsResponseBodyList = Array<ReversePrivateEndpoint>;
 export type ListClickPipeReversePrivateEndpointsResponse =
   ListClickPipeReversePrivateEndpointsResponseBodyList;
@@ -1533,12 +1518,14 @@ export interface ListClickPipesRequest {
   /** Opaque cursor from a previous response's `nextCursor`, marking where to resume the list. */
   cursor?: string | undefined;
 }
+/** List of results. */
 export type ListClickPipesResponseResultList = Array<ClickPipe>;
 export interface ListClickPipesResponse {
   /** HTTP status code. */
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+  /** List of results. */
   result: ListClickPipesResponseResultList;
   /** Maximum number of results returned in this page. */
   limit?: number | undefined;
@@ -1547,7 +1534,7 @@ export interface ListClickPipesResponse {
   /** Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page. */
   nextCursor?: string | null | undefined;
 }
-/** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
+/** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, SCRAM-SHA-512, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
 export type ClickPipePatchKafkaSourceAuthentication =
   | "PLAIN"
   | "SCRAM-SHA-256"
@@ -1561,7 +1548,7 @@ export type ClickPipePatchKafkaSourceReversePrivateEndpointIdsList = Array<strin
 /** Credentials for Kafka source. Choose one that is supported by the authentication method. */
 export type ClickPipePatchKafkaSourceCredentials = PLAIN | MskIamUser | AzureEventHub | MutualTLS;
 export interface ClickPipePatchKafkaSource {
-  /** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
+  /** Authentication method of the Kafka source. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. Supported authentication methods: kafka: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, msk: SCRAM-SHA-512, IAM_ROLE, IAM_USER, MUTUAL_TLS, gcmk: PLAIN, MUTUAL_TLS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY, confluent: PLAIN, SCRAM-SHA-512, MUTUAL_TLS, warpstream: PLAIN, azureeventhub: PLAIN, redpanda: SCRAM-SHA-256, SCRAM-SHA-512, MUTUAL_TLS, dokafka: SCRAM-SHA-256, MUTUAL_TLS */
   authentication?: ClickPipePatchKafkaSourceAuthentication | (string & {}) | null | undefined;
   /** IAM role for the Kafka source. Use with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam */
   iamRole?: string | null | undefined;
@@ -1572,35 +1559,16 @@ export interface ClickPipePatchKafkaSource {
   /** Credentials for Kafka source. Choose one that is supported by the authentication method. */
   credentials?: ClickPipePatchKafkaSourceCredentials | undefined;
 }
-/** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-export type ClickPipePatchObjectStorageSourceAuthentication =
-  | "IAM_ROLE"
-  | "IAM_USER"
-  | "CONNECTION_STRING"
-  | "SERVICE_ACCOUNT"
-  | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipePatchObjectStorageSource {
-  /** If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queueUrl is provided. */
-  skipInitialLoad?: boolean | null | undefined;
-  /** Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true. */
-  startAfter?: string | null | undefined;
-  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-  authentication?:
-    | ClickPipePatchObjectStorageSourceAuthentication
-    | (string & {})
-    | null
-    | undefined;
+  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'. */
+  authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
-  /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
-  path?: string | null | undefined;
-  /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
-  azureContainerName?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
+  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
+  connectionString?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
-  serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
+  serviceAccountKey?: Redacted.Redacted<string> | null | undefined;
 }
 /** Authentication method to use with the Kinesis stream. */
 export type ClickPipePatchKinesisSourceAuthentication = "IAM_ROLE" | "IAM_USER";
@@ -1611,17 +1579,22 @@ export interface ClickPipePatchKinesisSource {
   iamRole?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
 }
-/** Authentication method to use with GCP Pub/Sub. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+/** Authentication method to use with GCP Pub/Sub. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
 export type ClickPipePatchPubSubSourceAuthentication =
   | "SERVICE_ACCOUNT"
   | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipePatchPubSubSource {
-  /** Authentication method to use with GCP Pub/Sub. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
+  /** Authentication method to use with GCP Pub/Sub. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. */
   authentication: ClickPipePatchPubSubSourceAuthentication | (string & {}) | null;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
   serviceAccountKey?: ServiceAccount | null | undefined;
 }
+/** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Switching to SERVICE_ACCOUNT_WORKLOAD_IDENTITY is rejected while a mutual TLS client certificate is stored, unless mutualTls is null in the same request. Omit to leave it unchanged. */
+export type ClickPipePatchPostgresSourceAuthentication =
+  | "basic"
+  | "IAM_ROLE"
+  | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipePatchPostgresPipeSettings {
   /** Interval in seconds to sync data from Postgres during CDC replication. */
   syncIntervalSeconds?: number | null | undefined;
@@ -1657,6 +1630,9 @@ export interface ClickPipePatchPostgresPipeRemoveTableMapping {
 /** Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal. */
 export type ClickPipePatchPostgresSourceTableMappingsToRemoveList =
   Array<ClickPipePatchPostgresPipeRemoveTableMapping>;
+/** New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. */
+export type ClickPipePatchPostgresSourceTableMappingsToResyncList =
+  Array<ClickPipePostgresPipeTableMapping>;
 export interface ClickPipePatchPostgresSource {
   credentials?: PLAIN | undefined;
   /** PostgreSQL server hostname or IP address. To use a reverse private endpoint, pass the endpoint hostname here. For Cloud SQL with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, pass the instance connection name (project:region:instance). */
@@ -1665,11 +1641,16 @@ export interface ClickPipePatchPostgresSource {
   port?: number | null | undefined;
   /** PostgreSQL database name to replicate from. */
   database?: string | null | undefined;
+  /** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Switching to SERVICE_ACCOUNT_WORKLOAD_IDENTITY is rejected while a mutual TLS client certificate is stored, unless mutualTls is null in the same request. Omit to leave it unchanged. */
+  authentication?: ClickPipePatchPostgresSourceAuthentication | (string & {}) | null | undefined;
+  /** IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch. */
+  iamRole?: string | null | undefined;
   /** TLS/SSL host for secure connections. */
   tlsHost?: string | null | undefined;
   /** PEM encoded CA certificate to validate the Postgres server certificate. */
   caCertificate?: string | null | undefined;
-  /** Disable TLS for the Postgres connection. Use with caution in production environments. */
+  mutualTls?: ClickPipePostgresMutualTLS | null | undefined;
+  /** Disable TLS for the Postgres connection. Use with caution in production environments. Setting it to true is rejected while a mutual TLS client certificate is stored, unless mutualTls is null in the same request. Omit to leave it unchanged. */
   disableTls?: boolean | null | undefined;
   /** Skip TLS certificate verification for the Postgres connection. Use with caution in production environments. */
   skipCertVerification?: boolean | null | undefined;
@@ -1678,8 +1659,10 @@ export interface ClickPipePatchPostgresSource {
   tableMappingsToAdd?: ClickPipePatchPostgresSourceTableMappingsToAddList | undefined;
   /** Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal. */
   tableMappingsToRemove?: ClickPipePatchPostgresSourceTableMappingsToRemoveList | undefined;
+  /** New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. */
+  tableMappingsToResync?: ClickPipePatchPostgresSourceTableMappingsToResyncList | undefined;
 }
-/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+/** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlmysql pipe and no password or iamRole (the username defaults to the service account IAM user); switching to basic needs credentials with a password. Omit to leave it unchanged. */
 export type ClickPipePatchMySQLSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
@@ -1720,15 +1703,18 @@ export interface ClickPipePatchMySQLPipeRemoveTableMapping {
 /** Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal. */
 export type ClickPipePatchMySQLSourceTableMappingsToRemoveList =
   Array<ClickPipePatchMySQLPipeRemoveTableMapping>;
+/** New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. */
+export type ClickPipePatchMySQLSourceTableMappingsToResyncList =
+  Array<ClickPipeMySQLPipeTableMapping>;
 export interface ClickPipePatchMySQLSource {
   credentials?: PLAIN | undefined;
   /** MySQL server hostname or IP address. To use a reverse private endpoint, pass the endpoint hostname here. For Cloud SQL with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, pass the instance connection name (project:region:instance). */
   host: string | null;
   /** MySQL server port. */
   port: number | null;
-  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+  /** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlmysql pipe and no password or iamRole (the username defaults to the service account IAM user); switching to basic needs credentials with a password. Omit to leave it unchanged. */
   authentication?: ClickPipePatchMySQLSourceAuthentication | (string & {}) | null | undefined;
-  /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
+  /** IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch. */
   iamRole?: string | null | undefined;
   /** TLS/SSL host for secure connections. */
   tlsHost?: string | null | undefined;
@@ -1740,11 +1726,15 @@ export interface ClickPipePatchMySQLSource {
   skipCertVerification?: boolean | null | undefined;
   /** Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned automatically. */
   serverId?: number | null | undefined;
+  /** Skip validating MySQL binlog retention settings (binlog_expire_logs_seconds, expire_logs_days, RDS binlog retention hours). When enabled, ClickPipes does not check that binlogs are retained for at least 72 hours; if binlogs are purged before the pipe reads them, the pipe requires a resync. */
+  skipBinlogRetentionCheck?: boolean | null | undefined;
   settings?: ClickPipePatchMySQLPipeSettings | undefined;
   /** Table mappings to add to the pipe. Can be an empty array if no tables are being added. */
   tableMappingsToAdd?: ClickPipePatchMySQLSourceTableMappingsToAddList | undefined;
   /** Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal. */
   tableMappingsToRemove?: ClickPipePatchMySQLSourceTableMappingsToRemoveList | undefined;
+  /** New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. */
+  tableMappingsToResync?: ClickPipePatchMySQLSourceTableMappingsToResyncList | undefined;
 }
 /** MongoDB read preference for replica set reads. */
 export type ClickPipePatchMongoDBSourceReadPreference =
@@ -1784,12 +1774,59 @@ export interface ClickPipePatchMongoDBPipeRemoveTableMapping {
 /** Collection mappings to remove from the pipe. Only sourceDatabaseName, sourceCollection, and targetTable are required for removal. */
 export type ClickPipePatchMongoDBSourceTableMappingsToRemoveList =
   Array<ClickPipePatchMongoDBPipeRemoveTableMapping>;
+/** ClickHouse table engine: "ReplacingMergeTree" (handles updates/deletes), "MergeTree" (append-only), or "Null" (forward data to materialized views without storing it). */
+export type ClickPipeMongoDBPipeResyncTableMappingTableEngine =
+  | "MergeTree"
+  | "ReplacingMergeTree"
+  | "Null";
+/** Typed columns of the collection, taken as provided. Provide them or set reinferColumns. The _id document is always replicated and uses String type. */
+export type ClickPipeMongoDBResyncStructuredIngestionColumnsList =
+  Array<ClickPipeMongoDBPipeColumn>;
+/** Names of columns, provided or inferred, to leave out of replication. Names that match no column are ignored. Column names must be unique within this list. */
+export type ClickPipeMongoDBResyncStructuredIngestionExcludedColumnsList = Array<string>;
+/** Ordered list of column names to use as the sorting (ORDER BY) key in ClickHouse. When omitted, the sorting key is the _id document key. */
+export type ClickPipeMongoDBResyncStructuredIngestionSortingKeysList = Array<string>;
+export interface ClickPipeMongoDBResyncStructuredIngestion {
+  /** Replicate the collection into typed ClickHouse columns instead of a single JSON document column. */
+  enabled: boolean;
+  /** When true, values that don't fit their column are reported with only the field name and reason, without the value. */
+  dropUnexpectedValues?: boolean | undefined;
+  /** Typed columns of the collection, taken as provided. Provide them or set reinferColumns. The _id document is always replicated and uses String type. */
+  columns?: ClickPipeMongoDBResyncStructuredIngestionColumnsList | undefined;
+  /** Names of columns, provided or inferred, to leave out of replication. Names that match no column are ignored. Column names must be unique within this list. */
+  excludedColumns?: ClickPipeMongoDBResyncStructuredIngestionExcludedColumnsList | undefined;
+  /** Ordered list of column names to use as the sorting (ORDER BY) key in ClickHouse. When omitted, the sorting key is the _id document key. */
+  sortingKeys?: ClickPipeMongoDBResyncStructuredIngestionSortingKeysList | undefined;
+  /** ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. */
+  partitionByExpr?: string | undefined;
+  /** Infer the columns of the collection again from a sample of the collection documents, instead of providing them. Cannot be set together with columns. */
+  reinferColumns?: boolean | undefined;
+}
+export interface ClickPipeMongoDBPipeResyncTableMapping {
+  /** MongoDB source database name. */
+  sourceDatabaseName: string;
+  /** MongoDB source collection name. */
+  sourceCollection: string;
+  /** ClickHouse target table name. The table will be created automatically if it does not exist. */
+  targetTable: string;
+  /** ClickHouse table engine: "ReplacingMergeTree" (handles updates/deletes), "MergeTree" (append-only), or "Null" (forward data to materialized views without storing it). */
+  tableEngine?: ClickPipeMongoDBPipeResyncTableMappingTableEngine | (string & {}) | undefined;
+  structuredIngestion?: ClickPipeMongoDBResyncStructuredIngestion | undefined;
+  mongoConfig?: ClickPipeMongoDBTableConfig | undefined;
+}
+/** New mappings for collections already in the pipe. Each collection is copied again from the source with its new mapping, then replaces its current destination table. targetTable must stay the same. With structured ingestion enabled, provide its columns or set reinferColumns to infer them again. A collection cannot be resynced and added or removed in the same request. */
+export type ClickPipePatchMongoDBSourceTableMappingsToResyncList =
+  Array<ClickPipeMongoDBPipeResyncTableMapping>;
 export interface ClickPipePatchMongoDBSource {
   credentials?: PLAIN | undefined;
-  /** MongoDB connection URI (mongodb:// or mongodb+srv://). Credentials are redacted in responses; a masked value is never saved as a credential, so a real credential equal to [REDACTED] cannot be set. To change the connection, send the full URI with real credentials; omit this field or resend the redacted value to leave it unchanged. */
-  uri: string | null;
+  /** MongoDB connection URI (mongodb:// or mongodb+srv://). Credentials are redacted in responses; a masked value is never saved as a credential, so a real credential equal to [REDACTED] cannot be set. To change the connection, send the full new URI together with the credentials field; if the stored URI embeds a username and password, the new URI must embed them too. Omit this field or resend the redacted value to leave it unchanged. */
+  uri: Redacted.Redacted<string> | null;
   /** MongoDB read preference for replica set reads. */
   readPreference: ClickPipePatchMongoDBSourceReadPreference | (string & {}) | null;
+  /** Switch the authentication method. IAM_ROLE is supported for Amazon DocumentDB only and needs iamRole; switching to basic needs credentials with a password. Omit to leave it unchanged. */
+  authentication?: string | null | undefined;
+  /** IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch. Register the role as a DocumentDB user in the $external database. */
+  iamRole?: string | null | undefined;
   /** TLS/SSL host for secure connections. */
   tlsHost?: string | null | undefined;
   /** Disable TLS for the MongoDB connection. Defaults to false (TLS enabled). */
@@ -1803,6 +1840,8 @@ export interface ClickPipePatchMongoDBSource {
   tableMappingsToAdd?: ClickPipePatchMongoDBSourceTableMappingsToAddList | undefined;
   /** Collection mappings to remove from the pipe. Only sourceDatabaseName, sourceCollection, and targetTable are required for removal. */
   tableMappingsToRemove?: ClickPipePatchMongoDBSourceTableMappingsToRemoveList | undefined;
+  /** New mappings for collections already in the pipe. Each collection is copied again from the source with its new mapping, then replaces its current destination table. targetTable must stay the same. With structured ingestion enabled, provide its columns or set reinferColumns to infer them again. A collection cannot be resynced and added or removed in the same request. */
+  tableMappingsToResync?: ClickPipePatchMongoDBSourceTableMappingsToResyncList | undefined;
 }
 export interface ClickPipePatchSource {
   kafka?: ClickPipePatchKafkaSource | undefined;
@@ -1872,8 +1911,6 @@ export interface UpdateClickPipeScalingRequest {
   clickPipeId: string;
   /** Number of replicas to scale to. Use to scale Kafka pipes. */
   replicas?: number | undefined;
-  /** Number of concurrency to scale to. Use to scale S3 pipes. */
-  concurrency?: number | undefined;
   /** CPU in millicores for each replica. Use to scale streaming pipes. */
   replicaCpuMillicores?: number | undefined;
   /** Memory in GB for each replica. Use to scale streaming pipes. */
@@ -1935,9 +1972,10 @@ export const createClickPipe: API.OperationMethod<
   CreateClickPipeError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c0, 8) as any as S.Schema<CreateClickPipeRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<ClickPipe>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(18, __c0, 18) as any as S.Schema<CreateClickPipeRequest>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1952,9 +1990,10 @@ export const createClickPipeReversePrivateEndpoint: API.OperationMethod<
   CreateClickPipeReversePrivateEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<CreateClickPipeReversePrivateEndpointRequest>,
-  output: __S(326, __c10, 6) as any as S.Schema<ReversePrivateEndpoint>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(192, __c6, 0) as any as S.Schema<CreateClickPipeReversePrivateEndpointRequest>,
+  output: __S(230, __c7, 6) as any as S.Schema<ReversePrivateEndpoint>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1969,9 +2008,10 @@ export const deleteClickPipe: API.OperationMethod<
   DeleteClickPipeError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DeleteClickPipeRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<DeleteClickPipeResponse>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteClickPipeRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<DeleteClickPipeResponse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1986,30 +2026,14 @@ export const deleteClickPipeReversePrivateEndpoint: API.OperationMethod<
   DeleteClickPipeReversePrivateEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DeleteClickPipeReversePrivateEndpointRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<DeleteClickPipeReversePrivateEndpointResponse>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteClickPipeReversePrivateEndpointRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<DeleteClickPipeReversePrivateEndpointResponse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteClickPipeReversePrivateEndpoint",
-}));
-
-export type DiscoverClickPipeSchemaError = ClickHouseCloudOpError;
-/** Discover ClickPipe source schema **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Infers the schema (field names and ClickHouse data types) of a ClickPipe source without creating a pipe. Supported for Kafka, Kinesis, Pub/Sub, and object storage sources. Object storage inference runs on the destination service, which must be running. */
-export const discoverClickPipeSchema: API.OperationMethod<
-  DiscoverClickPipeSchemaRequest,
-  ClickPipeSchemaDiscoveryResponse,
-  DiscoverClickPipeSchemaError,
-  ClickHouseCloudOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(705, __c22, 1) as any as S.Schema<DiscoverClickPipeSchemaRequest>,
-  output: __S(709, __c22, 5) as any as S.Schema<ClickPipeSchemaDiscoveryResponse>,
-  errors: [UnknownClickHouseCloudError],
-  protocol: ClickHouseCloudProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DiscoverClickPipeSchema",
 }));
 
 export type GetClickPipeError = ClickHouseCloudOpError;
@@ -2020,9 +2044,10 @@ export const getClickPipe: API.OperationMethod<
   GetClickPipeError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetClickPipeRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<ClickPipe>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(544, __c17, 0) as any as S.Schema<GetClickPipeRequest>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2037,9 +2062,10 @@ export const getClickPipeCdcScaling: API.OperationMethod<
   GetClickPipeCdcScalingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetClickPipeCdcScalingRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<ClickPipesCdcScaling>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(576, __c18, 0) as any as S.Schema<GetClickPipeCdcScalingRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<ClickPipesCdcScaling>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2054,9 +2080,10 @@ export const getClickPipeReversePrivateEndpoint: API.OperationMethod<
   GetClickPipeReversePrivateEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetClickPipeReversePrivateEndpointRequest>,
-  output: __S(326, __c10, 6) as any as S.Schema<ReversePrivateEndpoint>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(640, __c20, 0) as any as S.Schema<GetClickPipeReversePrivateEndpointRequest>,
+  output: __S(230, __c7, 6) as any as S.Schema<ReversePrivateEndpoint>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2071,30 +2098,14 @@ export const getClickPipeSettings: API.OperationMethod<
   GetClickPipeSettingsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetClickPipeSettingsRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<ClickPipeSettings>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(672, __c21, 0) as any as S.Schema<GetClickPipeSettingsRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<ClickPipeSettings>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetClickPipeSettings",
-}));
-
-export type GetClickPipesServiceContextError = ClickHouseCloudOpError;
-/** Get ClickPipes service context **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns service-level ClickPipes capabilities and Private Preview workload identity context, including the GCP service account to grant access to customer source resources. */
-export const getClickPipesServiceContext: API.OperationMethod<
-  GetClickPipesServiceContextRequest,
-  ClickPipesServiceContext,
-  GetClickPipesServiceContextError,
-  ClickHouseCloudOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetClickPipesServiceContextRequest>,
-  output: __S(898, __c28, 2) as any as S.Schema<ClickPipesServiceContext>,
-  errors: [UnknownClickHouseCloudError],
-  protocol: ClickHouseCloudProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetClickPipesServiceContext",
 }));
 
 export type ListClickPipeReversePrivateEndpointsError = ClickHouseCloudOpError;
@@ -2105,9 +2116,10 @@ export const listClickPipeReversePrivateEndpoints: API.OperationMethod<
   ListClickPipeReversePrivateEndpointsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ListClickPipeReversePrivateEndpointsRequest>,
-  output: __S(354, __c11, 2) as any as S.Schema<ListClickPipeReversePrivateEndpointsResponse>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(704, __c22, 0) as any as S.Schema<ListClickPipeReversePrivateEndpointsRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<ListClickPipeReversePrivateEndpointsResponse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2124,9 +2136,10 @@ export const listClickPipes: API.PaginatedOperationMethod<
   ClickPipe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<ListClickPipesRequest>,
-    output: __S(386, __c12, 2) as any as S.Schema<ListClickPipesResponse>,
-    errors: [UnknownClickHouseCloudError],
+    input: __S(736, __c23, 0) as any as S.Schema<ListClickPipesRequest>,
+    output: __S(738, __c23, 2) as any as S.Schema<ListClickPipesResponse>,
+    errors: [],
+    serviceErrors: ClickHouseCloudServiceErrors,
     protocol: ClickHouseCloudPaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -2143,16 +2156,17 @@ export const listClickPipes: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateClickPipeError = ClickHouseCloudOpError;
-/** Update ClickPipe Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce, tombstoneMode) are not applied, except schema registry credentials, which are rejected. */
+/** Update ClickPipe Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce, tombstoneMode) are not applied, except schema registry credentials, which are rejected. Changing how a Postgres, MySQL or MongoDB pipe connects requires credentials with a password in the same request. This covers host, port, uri, tlsHost, caCertificate, turning off TLS or certificate checks, and switching to basic authentication. Pipes using IAM_ROLE or SERVICE_ACCOUNT_WORKLOAD_IDENTITY don't need a password. */
 export const updateClickPipe: API.OperationMethod<
   UpdateClickPipeRequest,
   ClickPipe,
   UpdateClickPipeError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(433, __c13, 17) as any as S.Schema<UpdateClickPipeRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<ClickPipe>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(276, __c8, 20) as any as S.Schema<UpdateClickPipeRequest>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2167,9 +2181,10 @@ export const updateClickPipeCdcScaling: API.OperationMethod<
   UpdateClickPipeCdcScalingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<UpdateClickPipeCdcScalingRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<ClickPipesCdcScaling>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(288, __c9, 0) as any as S.Schema<UpdateClickPipeCdcScalingRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<ClickPipesCdcScaling>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2184,9 +2199,10 @@ export const updateClickPipeReversePrivateEndpoint: API.OperationMethod<
   UpdateClickPipeReversePrivateEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<UpdateClickPipeReversePrivateEndpointRequest>,
-  output: __S(326, __c10, 6) as any as S.Schema<ReversePrivateEndpoint>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(320, __c10, 0) as any as S.Schema<UpdateClickPipeReversePrivateEndpointRequest>,
+  output: __S(230, __c7, 6) as any as S.Schema<ReversePrivateEndpoint>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2201,9 +2217,10 @@ export const updateClickPipeScaling: API.OperationMethod<
   UpdateClickPipeScalingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<UpdateClickPipeScalingRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<ClickPipe>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateClickPipeScalingRequest>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2218,9 +2235,10 @@ export const updateClickPipeSettings: API.OperationMethod<
   UpdateClickPipeSettingsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<UpdateClickPipeSettingsRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<ClickPipeSettings>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(384, __c12, 0) as any as S.Schema<UpdateClickPipeSettingsRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<ClickPipeSettings>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2228,16 +2246,17 @@ export const updateClickPipeSettings: API.OperationMethod<
 }));
 
 export type UpdateClickPipeStateError = ClickHouseCloudOpError;
-/** Update ClickPipe state Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state. */
+/** Update ClickPipe state Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state. Resyncing also requires database access to the service; starting and stopping do not. */
 export const updateClickPipeState: API.OperationMethod<
   UpdateClickPipeStateRequest,
   ClickPipe,
   UpdateClickPipeStateError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<UpdateClickPipeStateRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<ClickPipe>,
-  errors: [UnknownClickHouseCloudError],
+  input: __S(416, __c13, 0) as any as S.Schema<UpdateClickPipeStateRequest>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2250,29 +2269,137 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          username: S.String,
+          password: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "ClickPipeKafkaSchemaRegistryCredentials" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.String,
+          clientSecret: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "ClickPipeKafkaSchemaRegistryClientCredentials" });
+    case 2:
+      return S.Union([__S(0, __c0, 0), __S(1, __c0, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          url: S.String,
+          authentication: S.String,
+          caCertificate: S.optional(S.NullOr(S.String)),
+          tokenUrl: S.optional(S.NullOr(S.String)),
+          scope: S.optional(S.NullOr(S.String)),
+          audience: S.optional(S.NullOr(S.String)),
+          credentials: __S(2, __c0, 2),
+        }),
+      ).annotate({ identifier: "ClickPipeMutateKafkaConfluentSchemaRegistry" });
+    case 4:
+      return S.Union([__S(3, __c0, 3), __S(129, __c4, 1)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          format: S.String,
+          brokers: S.String,
+          topics: S.String,
+          consumerGroup: S.optional(S.NullOr(S.String)),
+          authentication: S.String,
+          iamRole: S.optional(S.NullOr(S.String)),
+          offset: S.optional(S.NullOr(__S(128, __c4, 0))),
+          schemaRegistry: S.optional(S.NullOr(__S(4, __c0, 4))),
+          caCertificate: S.optional(S.NullOr(S.String)),
+          reversePrivateEndpointIds: S.optional(__S(32, __c1, 0)),
+          exactlyOnce: S.optional(S.NullOr(S.Boolean)),
+          tombstoneMode: S.optional(S.NullOr(S.String)),
+          credentials: S.optional(__S(68, __c2, 4)),
+          protobufSchema: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickPipePostKafkaSource" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          format: S.optional(S.String),
+          url: S.optional(S.String),
+          delimiter: S.optional(S.NullOr(S.String)),
+          skipFirstLines: S.optional(S.Number),
+          compression: S.optional(S.NullOr(S.String)),
+          isContinuous: S.optional(S.NullOr(S.Boolean)),
+          queueUrl: S.optional(S.NullOr(S.String)),
+          skipInitialLoad: S.optional(S.NullOr(S.Boolean)),
+          startAfter: S.optional(S.NullOr(S.String)),
+          authentication: S.optional(S.NullOr(S.String)),
+          iamRole: S.optional(S.NullOr(S.String)),
+          path: S.optional(S.NullOr(S.String)),
+          azureContainerName: S.optional(S.NullOr(S.String)),
+          accessKey: S.optional(S.NullOr(__S(65, __c2, 1))),
+          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          serviceAccountKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "ClickPipePostObjectStorageSource" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          format: S.optional(S.String),
+          streamName: S.optional(S.String),
+          region: S.optional(S.String),
+          useEnhancedFanOut: S.optional(S.NullOr(S.Boolean)),
+          iteratorType: S.optional(S.String),
+          timestamp: S.optional(S.NullOr(S.Number)),
+          authentication: S.optional(S.String),
+          iamRole: S.optional(S.NullOr(S.String)),
+          schemaRegistry: S.optional(S.NullOr(__S(130, __c4, 2))),
+          accessKey: S.optional(S.NullOr(__S(65, __c2, 1))),
+          protobufSchema: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickPipePostKinesisSource" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          format: S.String,
+          projectId: S.String,
+          topic: S.String,
+          authentication: S.String,
+          seekType: S.String,
+          seekTimestamp: S.optional(S.NullOr(S.String)),
+          filter: S.optional(S.NullOr(S.String)),
+          enableOrdering: S.optional(S.NullOr(S.Boolean)),
+          ackDeadline: S.optional(S.NullOr(S.Number)),
+          exactlyOnce: S.optional(S.Boolean),
+          serviceAccountKey: __S(69, __c2, 5),
+        }),
+      ).annotate({ identifier: "ClickPipePostPubSubServiceAccountSource" });
+    case 9:
+      return S.Union([__S(8, __c0, 8), __S(131, __c4, 3)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           type: S.optional(S.NullOr(S.String)),
-          credentials: S.optional(__S(128, __c4, 0)),
+          credentials: S.optional(__S(64, __c2, 0)),
           host: S.optional(S.String),
           port: S.optional(S.Number),
           database: S.optional(S.String),
-          settings: S.optional(__S(192, __c6, 0)),
+          settings: S.optional(__S(132, __c4, 4)),
           authentication: S.optional(S.String),
           iamRole: S.optional(S.String),
           tlsHost: S.optional(S.String),
           caCertificate: S.optional(S.String),
+          mutualTls: S.optional(__S(70, __c2, 6)),
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
-          tableMappings: S.optional(__S(194, __c6, 2)),
+          tableMappings: S.optional(__S(134, __c4, 6)),
         }),
       ).annotate({ identifier: "ClickPipeMutatePostgresSource" });
-    case 1:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
-          credentials: S.optional(__S(128, __c4, 0)),
+          credentials: S.optional(__S(64, __c2, 0)),
           host: S.String,
           port: S.Number,
-          settings: __S(195, __c6, 3),
+          settings: __S(135, __c4, 7),
           authentication: S.optional(S.String),
           iamRole: S.optional(S.String),
           tlsHost: S.optional(S.String),
@@ -2280,82 +2407,86 @@ function __c0(j: number): any {
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
           serverId: S.optional(S.Number),
-          tableMappings: __S(197, __c6, 5),
+          skipBinlogRetentionCheck: S.optional(S.Boolean),
+          tableMappings: __S(137, __c4, 9),
         }),
       ).annotate({ identifier: "ClickPipeMutateMySQLSource" });
-    case 2:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           snapshotStagingPath: S.String,
-          settings: __S(198, __c6, 6),
-          tableMappings: __S(200, __c6, 8),
+          settings: __S(138, __c4, 10),
+          tableMappings: __S(140, __c4, 12),
           authentication: S.optional(S.String),
           projectId: S.optional(S.String),
-          credentials: __S(133, __c4, 5),
+          credentials: __S(69, __c2, 5),
         }),
       ).annotate({ identifier: "ClickPipePostBigQueryServiceAccountSource" });
-    case 3:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           snapshotStagingPath: S.String,
-          settings: __S(198, __c6, 6),
-          tableMappings: __S(200, __c6, 8),
+          settings: __S(138, __c4, 10),
+          tableMappings: __S(140, __c4, 12),
           authentication: S.String,
           projectId: S.String,
         }),
       ).annotate({ identifier: "ClickPipePostBigQueryWorkloadIdentitySource" });
-    case 4:
-      return S.Union([__S(2, __c0, 2), __S(3, __c0, 3)]);
-    case 5:
+    case 14:
+      return S.Union([__S(12, __c0, 12), __S(13, __c0, 13)]);
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          credentials: S.optional(__S(128, __c4, 0)),
-          uri: S.String,
+          credentials: S.optional(__S(64, __c2, 0)),
+          type: S.optional(S.String),
+          uri: S.String.pipe(T.SensitiveValue({})),
           readPreference: S.String,
+          authentication: S.optional(S.String),
+          iamRole: S.optional(S.String),
           tlsHost: S.optional(S.String),
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
           caCertificate: S.optional(S.String),
-          settings: __S(201, __c6, 9),
-          tableMappings: __S(207, __c6, 15),
+          settings: __S(141, __c4, 13),
+          tableMappings: __S(147, __c4, 19),
         }),
       ).annotate({ identifier: "ClickPipeMutateMongoDBSource" });
-    case 6:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          kafka: S.optional(__S(98, __c3, 2)),
-          objectStorage: S.optional(__S(99, __c3, 3)),
-          kinesis: S.optional(__S(100, __c3, 4)),
-          pubsub: S.optional(__S(102, __c3, 6)),
-          postgres: S.optional(__S(0, __c0, 0)),
-          mysql: S.optional(__S(1, __c0, 1)),
-          bigquery: S.optional(__S(4, __c0, 4)),
-          mongodb: S.optional(__S(5, __c0, 5)),
+          kafka: S.optional(__S(5, __c0, 5)),
+          objectStorage: S.optional(__S(6, __c0, 6)),
+          kinesis: S.optional(__S(7, __c0, 7)),
+          pubsub: S.optional(__S(9, __c0, 9)),
+          postgres: S.optional(__S(10, __c0, 10)),
+          mysql: S.optional(__S(11, __c0, 11)),
+          bigquery: S.optional(__S(14, __c0, 14)),
+          mongodb: S.optional(__S(15, __c0, 15)),
           validateSamples: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipePostSource" });
-    case 7:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           database: S.String,
           table: S.optional(S.String),
           managedTable: S.optional(S.Boolean),
-          tableDefinition: S.optional(__S(209, __c6, 17)),
-          columns: S.optional(__S(211, __c6, 19)),
+          tableDefinition: S.optional(__S(149, __c4, 21)),
+          columns: S.optional(__S(151, __c4, 23)),
           roles: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ClickPipeMutateDestination" });
-    case 8:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
           name: S.String,
-          source: __S(6, __c0, 6),
-          destination: __S(7, __c0, 7),
-          fieldMappings: S.optional(__S(213, __c6, 21)),
-          scaling: S.optional(__S(214, __c6, 22)),
-          settings: S.optional(__S(64, __c2, 0)),
+          source: __S(16, __c0, 16),
+          destination: __S(17, __c0, 17),
+          fieldMappings: S.optional(__S(153, __c4, 25)),
+          scaling: S.optional(__S(154, __c4, 26)),
+          settings: S.optional(__S(71, __c2, 7)),
           startPaused: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -2376,6 +2507,48 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "PLAIN" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessKeyId: S.optional(S.String),
+          secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "MskIamUser" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "AzureEventHub" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          certificate: S.optional(S.String),
+          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "MutualTLS" });
+    case 4:
+      return S.Union([__S(64, __c2, 0), __S(65, __c2, 1), __S(66, __c2, 2), __S(67, __c2, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccountFile: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "ServiceAccount" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          certificate: S.String,
+          privateKey: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "ClickPipePostgresMutualTLS" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           streaming_max_insert_wait_ms: S.optional(S.Number),
@@ -2401,132 +2574,25 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          url: S.String,
-          authentication: S.String,
-          caCertificate: S.optional(S.NullOr(S.String)),
-          credentials: __S(128, __c4, 0),
+          streaming_max_insert_wait_ms: S.optional(S.NullOr(S.Number)),
+          object_storage_concurrency: S.optional(S.NullOr(S.Number)),
+          object_storage_polling_interval_ms: S.optional(S.NullOr(S.Number)),
+          object_storage_max_insert_bytes: S.optional(S.NullOr(S.Number)),
+          object_storage_max_file_count: S.optional(S.NullOr(S.Number)),
+          object_storage_max_file_size: S.optional(S.Number),
+          clickhouse_max_threads: S.optional(S.NullOr(S.Number)),
+          clickhouse_max_insert_threads: S.optional(S.NullOr(S.Number)),
+          clickhouse_min_insert_block_size_bytes: S.optional(S.NullOr(S.Number)),
+          clickhouse_max_download_threads: S.optional(S.NullOr(S.Number)),
+          clickhouse_parallel_distributed_insert_select: S.optional(S.NullOr(S.Number)),
+          kafka_read_committed: S.optional(S.Boolean),
+          object_storage_use_cluster_function: S.optional(S.NullOr(S.Boolean)),
+          clickhouse_parallel_view_processing: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "ClickPipeMutateKafkaConfluentSchemaRegistry" });
-    case 1:
-      return S.Union([__S(96, __c3, 0), __S(161, __c5, 1)]);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          format: S.String,
-          brokers: S.String,
-          topics: S.String,
-          consumerGroup: S.optional(S.NullOr(S.String)),
-          authentication: S.String,
-          iamRole: S.optional(S.NullOr(S.String)),
-          offset: S.optional(S.NullOr(__S(160, __c5, 0))),
-          schemaRegistry: S.optional(S.NullOr(__S(97, __c3, 1))),
-          caCertificate: S.optional(S.NullOr(S.String)),
-          reversePrivateEndpointIds: S.optional(__S(32, __c1, 0)),
-          exactlyOnce: S.optional(S.NullOr(S.Boolean)),
-          tombstoneMode: S.optional(S.NullOr(S.String)),
-          credentials: S.optional(__S(132, __c4, 4)),
-          protobufSchema: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickPipePostKafkaSource" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          format: S.optional(S.String),
-          url: S.optional(S.String),
-          delimiter: S.optional(S.NullOr(S.String)),
-          skipFirstLines: S.optional(S.Number),
-          compression: S.optional(S.NullOr(S.String)),
-          isContinuous: S.optional(S.NullOr(S.Boolean)),
-          queueUrl: S.optional(S.NullOr(S.String)),
-          skipInitialLoad: S.optional(S.NullOr(S.Boolean)),
-          startAfter: S.optional(S.NullOr(S.String)),
-          authentication: S.optional(S.NullOr(S.String)),
-          iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          path: S.optional(S.NullOr(S.String)),
-          azureContainerName: S.optional(S.NullOr(S.String)),
-          accessKey: S.optional(S.NullOr(__S(129, __c4, 1))),
-          serviceAccountKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "ClickPipePostObjectStorageSource" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.optional(S.String),
-          streamName: S.optional(S.String),
-          region: S.optional(S.String),
-          useEnhancedFanOut: S.optional(S.NullOr(S.Boolean)),
-          iteratorType: S.optional(S.String),
-          timestamp: S.optional(S.NullOr(S.Number)),
-          authentication: S.optional(S.String),
-          iamRole: S.optional(S.NullOr(S.String)),
-          schemaRegistry: S.optional(S.NullOr(__S(162, __c5, 2))),
-          accessKey: S.optional(S.NullOr(__S(129, __c4, 1))),
-          protobufSchema: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickPipePostKinesisSource" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.String,
-          projectId: S.String,
-          topic: S.String,
-          authentication: S.String,
-          seekType: S.String,
-          seekTimestamp: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(S.String)),
-          enableOrdering: S.optional(S.NullOr(S.Boolean)),
-          ackDeadline: S.optional(S.NullOr(S.Number)),
-          serviceAccountKey: __S(133, __c4, 5),
-        }),
-      ).annotate({ identifier: "ClickPipePostPubSubServiceAccountSource" });
-    case 6:
-      return S.Union([__S(101, __c3, 5), __S(163, __c5, 3)]);
+      ).annotate({ identifier: "ClickPipeSettings" });
   }
 }
 function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "ClickPipeKafkaSchemaRegistryCredentials" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accessKeyId: S.optional(S.String),
-          secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "MskIamUser" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          connectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "AzureEventHub" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          certificate: S.optional(S.String),
-          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "MutualTLS" });
-    case 4:
-      return S.Union([__S(128, __c4, 0), __S(129, __c4, 1), __S(130, __c4, 2), __S(131, __c4, 3)]);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccountFile: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "ServiceAccount" });
-  }
-}
-function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2565,13 +2631,10 @@ function __c5(j: number): any {
           filter: S.optional(S.NullOr(S.String)),
           enableOrdering: S.optional(S.NullOr(S.Boolean)),
           ackDeadline: S.optional(S.NullOr(S.Number)),
+          exactlyOnce: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipePostPubSubWorkloadIdentitySource" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           syncIntervalSeconds: S.optional(S.Number),
@@ -2585,9 +2648,10 @@ function __c6(j: number): any {
           snapshotNumberOfParallelTables: S.optional(S.Number),
           enableFailoverSlots: S.optional(S.Boolean),
           deleteOnMerge: S.optional(S.Boolean),
+          useJsonNativeFormat: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipePostgresPipeSettings" });
-    case 1:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           sourceSchemaName: S.optional(S.String),
@@ -2601,9 +2665,9 @@ function __c6(j: number): any {
           partitionByExpr: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipePostgresPipeTableMapping" });
-    case 2:
-      return S.Array(__S(193, __c6, 1));
-    case 3:
+    case 6:
+      return S.Array(__S(133, __c4, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           syncIntervalSeconds: S.optional(S.Number),
@@ -2616,9 +2680,10 @@ function __c6(j: number): any {
           snapshotNumRowsPerPartition: S.optional(S.Number),
           snapshotNumberOfParallelTables: S.optional(S.Number),
           deleteOnMerge: S.optional(S.Boolean),
+          useJsonNativeFormat: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipeMySQLPipeSettings" });
-    case 4:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           sourceSchemaName: S.String,
@@ -2632,9 +2697,9 @@ function __c6(j: number): any {
           partitionByExpr: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipeMySQLPipeTableMapping" });
-    case 5:
-      return S.Array(__S(196, __c6, 4));
-    case 6:
+    case 9:
+      return S.Array(__S(136, __c4, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           replicationMode: S.String,
@@ -2650,7 +2715,7 @@ function __c6(j: number): any {
           snapshotNumberOfParallelTables: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClickPipeBigQueryPipeSettings" });
-    case 7:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           sourceDatasetName: S.String,
@@ -2664,9 +2729,9 @@ function __c6(j: number): any {
           eventsFunction: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipeBigQueryPipeTableMapping" });
-    case 8:
-      return S.Array(__S(199, __c6, 7));
-    case 9:
+    case 12:
+      return S.Array(__S(139, __c4, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           syncIntervalSeconds: S.optional(S.Number),
@@ -2679,46 +2744,46 @@ function __c6(j: number): any {
           useJsonNativeFormat: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipeMongoDBPipeSettings" });
-    case 10:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "ClickPipeMongoDBPipeColumn" });
-    case 11:
-      return S.Array(__S(202, __c6, 10));
-    case 12:
+    case 15:
+      return S.Array(__S(142, __c4, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           dropUnexpectedValues: S.optional(S.Boolean),
-          columns: S.optional(__S(203, __c6, 11)),
+          columns: S.optional(__S(143, __c4, 15)),
           excludedColumns: S.optional(__S(32, __c1, 0)),
           sortingKeys: S.optional(__S(32, __c1, 0)),
           partitionByExpr: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipeMongoDBStructuredIngestion" });
-    case 13:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           persistDeletedDocuments: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipeMongoDBTableConfig" });
-    case 14:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           sourceDatabaseName: S.String,
           sourceCollection: S.String,
           targetTable: S.String,
           tableEngine: S.optional(S.String),
-          structuredIngestion: S.optional(__S(204, __c6, 12)),
-          mongoConfig: S.optional(__S(205, __c6, 13)),
+          structuredIngestion: S.optional(__S(144, __c4, 16)),
+          mongoConfig: S.optional(__S(145, __c4, 17)),
         }),
       ).annotate({ identifier: "ClickPipeMongoDBPipeTableMapping" });
-    case 15:
-      return S.Array(__S(206, __c6, 14));
-    case 16:
+    case 19:
+      return S.Array(__S(146, __c4, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
@@ -2726,55 +2791,57 @@ function __c6(j: number): any {
           columnIds: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ClickPipeDestinationTableEngine" });
-    case 17:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          engine: S.optional(__S(208, __c6, 16)),
+          engine: S.optional(__S(148, __c4, 20)),
           sortingKey: S.optional(__S(32, __c1, 0)),
           partitionBy: S.optional(S.String),
           primaryKey: S.optional(S.String),
           ttl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipeDestinationTableDefinition" });
-    case 18:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipeDestinationColumn" });
-    case 19:
-      return S.Array(__S(210, __c6, 18));
-    case 20:
+    case 23:
+      return S.Array(__S(150, __c4, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           sourceField: S.optional(S.String),
           destinationField: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipeFieldMapping" });
-    case 21:
-      return S.Array(__S(212, __c6, 20));
-    case 22:
+    case 25:
+      return S.Array(__S(152, __c4, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           replicas: S.optional(S.Number),
-          concurrency: S.optional(S.Number),
           replicaCpuMillicores: S.optional(S.Number),
           replicaMemoryGb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClickPipeScaling" });
-    case 23:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           url: S.String,
           authentication: S.optional(S.String),
           caCertificate: S.optional(S.NullOr(S.String)),
+          tokenUrl: S.optional(S.NullOr(S.String)),
+          scope: S.optional(S.NullOr(S.String)),
+          audience: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ClickPipeKafkaConfluentSchemaRegistry" });
-    case 24:
-      return S.Union([__S(215, __c6, 23), __S(161, __c5, 1)]);
-    case 25:
+    case 28:
+      return S.Union([__S(155, __c4, 27), __S(129, __c4, 1)]);
+    case 29:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
@@ -2784,15 +2851,15 @@ function __c6(j: number): any {
           consumerGroup: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.String),
           iamRole: S.optional(S.NullOr(S.String)),
-          offset: S.optional(S.NullOr(__S(160, __c5, 0))),
-          schemaRegistry: S.optional(S.NullOr(__S(216, __c6, 24))),
+          offset: S.optional(S.NullOr(__S(128, __c4, 0))),
+          schemaRegistry: S.optional(S.NullOr(__S(156, __c4, 28))),
           caCertificate: S.optional(S.NullOr(S.String)),
           reversePrivateEndpointIds: S.optional(__S(32, __c1, 0)),
           exactlyOnce: S.optional(S.NullOr(S.Boolean)),
           tombstoneMode: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ClickPipeKafkaSource" });
-    case 26:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
@@ -2807,12 +2874,11 @@ function __c6(j: number): any {
           startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           path: S.optional(S.NullOr(S.String)),
           azureContainerName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ClickPipeObjectStorageSource" });
-    case 27:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           format: S.optional(S.String),
@@ -2823,10 +2889,20 @@ function __c6(j: number): any {
           timestamp: S.optional(S.NullOr(S.Number)),
           authentication: S.optional(S.String),
           iamRole: S.optional(S.NullOr(S.String)),
-          schemaRegistry: S.optional(S.NullOr(__S(162, __c5, 2))),
+          schemaRegistry: S.optional(S.NullOr(__S(130, __c4, 2))),
         }),
       ).annotate({ identifier: "ClickPipeKinesisSource" });
-    case 28:
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          configured: S.Boolean,
+        }),
+      ).annotate({ identifier: "ClickPipePostgresMutualTLSStatus" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
@@ -2839,11 +2915,12 @@ function __c6(j: number): any {
           caCertificate: S.optional(S.String),
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
-          settings: S.optional(__S(192, __c6, 0)),
-          tableMappings: S.optional(__S(194, __c6, 2)),
+          mutualTls: S.optional(__S(160, __c5, 0)),
+          settings: S.optional(__S(132, __c4, 4)),
+          tableMappings: S.optional(__S(134, __c4, 6)),
         }),
       ).annotate({ identifier: "ClickPipePostgresSource" });
-    case 29:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
@@ -2856,104 +2933,81 @@ function __c6(j: number): any {
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
           serverId: S.optional(S.Number),
-          settings: __S(195, __c6, 3),
-          tableMappings: __S(197, __c6, 5),
+          skipBinlogRetentionCheck: S.optional(S.Boolean),
+          settings: __S(135, __c4, 7),
+          tableMappings: __S(137, __c4, 9),
         }),
       ).annotate({ identifier: "ClickPipeMySQLSource" });
-    case 30:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           snapshotStagingPath: S.String,
-          settings: __S(198, __c6, 6),
-          tableMappings: __S(200, __c6, 8),
+          settings: __S(138, __c4, 10),
+          tableMappings: __S(140, __c4, 12),
           authentication: S.String,
           projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipeBigQueryServiceAccountSource" });
-    case 31:
-      return S.Union([__S(222, __c6, 30), __S(222, __c6, 30)]);
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
+    case 4:
+      return S.Union([__S(163, __c5, 3), __S(163, __c5, 3)]);
+    case 5:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
           uri: S.String,
+          authentication: S.optional(S.String),
+          iamRole: S.optional(S.String),
           readPreference: S.String,
           tlsHost: S.optional(S.String),
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
           caCertificate: S.optional(S.String),
-          settings: S.optional(__S(201, __c6, 9)),
-          tableMappings: S.optional(__S(207, __c6, 15)),
+          settings: S.optional(__S(141, __c4, 13)),
+          tableMappings: S.optional(__S(147, __c4, 19)),
         }),
       ).annotate({ identifier: "ClickPipeMongoDBSource" });
-    case 1:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          kafka: S.optional(S.NullOr(__S(217, __c6, 25))),
-          objectStorage: S.optional(S.NullOr(__S(218, __c6, 26))),
-          kinesis: S.optional(S.NullOr(__S(219, __c6, 27))),
-          pubsub: S.optional(S.NullOr(__S(163, __c5, 3))),
-          postgres: S.optional(S.NullOr(__S(220, __c6, 28))),
-          mysql: S.optional(S.NullOr(__S(221, __c6, 29))),
-          bigquery: S.optional(S.NullOr(__S(223, __c6, 31))),
-          mongodb: S.optional(S.NullOr(__S(224, __c7, 0))),
+          kafka: S.optional(S.NullOr(__S(157, __c4, 29))),
+          objectStorage: S.optional(S.NullOr(__S(158, __c4, 30))),
+          kinesis: S.optional(S.NullOr(__S(159, __c4, 31))),
+          pubsub: S.optional(S.NullOr(__S(131, __c4, 3))),
+          postgres: S.optional(S.NullOr(__S(161, __c5, 1))),
+          mysql: S.optional(S.NullOr(__S(162, __c5, 2))),
+          bigquery: S.optional(S.NullOr(__S(164, __c5, 4))),
+          mongodb: S.optional(S.NullOr(__S(165, __c5, 5))),
         }),
       ).annotate({ identifier: "ClickPipeSource" });
-    case 2:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           database: S.optional(S.String),
           table: S.optional(S.String),
           managedTable: S.optional(S.Boolean),
-          tableDefinition: S.optional(__S(209, __c6, 17)),
-          columns: S.optional(__S(211, __c6, 19)),
+          tableDefinition: S.optional(__S(149, __c4, 21)),
+          columns: S.optional(__S(151, __c4, 23)),
         }),
       ).annotate({ identifier: "ClickPipeDestination" });
-    case 3:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           serviceId: S.optional(S.String),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          scaling: S.optional(__S(214, __c6, 22)),
-          source: S.optional(__S(225, __c7, 1)),
-          destination: S.optional(__S(226, __c7, 2)),
-          fieldMappings: S.optional(__S(213, __c6, 21)),
-          settings: S.optional(__S(256, __c8, 0)),
+          scaling: S.optional(__S(154, __c4, 26)),
+          source: S.optional(__S(166, __c5, 6)),
+          destination: S.optional(__S(167, __c5, 7)),
+          fieldMappings: S.optional(__S(153, __c4, 25)),
+          settings: S.optional(__S(96, __c3, 0)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipe" });
   }
 }
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          streaming_max_insert_wait_ms: S.optional(S.NullOr(S.Number)),
-          object_storage_concurrency: S.optional(S.NullOr(S.Number)),
-          object_storage_polling_interval_ms: S.optional(S.NullOr(S.Number)),
-          object_storage_max_insert_bytes: S.optional(S.NullOr(S.Number)),
-          object_storage_max_file_count: S.optional(S.NullOr(S.Number)),
-          object_storage_max_file_size: S.optional(S.Number),
-          clickhouse_max_threads: S.optional(S.NullOr(S.Number)),
-          clickhouse_max_insert_threads: S.optional(S.NullOr(S.Number)),
-          clickhouse_min_insert_block_size_bytes: S.optional(S.NullOr(S.Number)),
-          clickhouse_max_download_threads: S.optional(S.NullOr(S.Number)),
-          clickhouse_parallel_distributed_insert_select: S.optional(S.NullOr(S.Number)),
-          kafka_read_committed: S.optional(S.Boolean),
-          object_storage_use_cluster_function: S.optional(S.NullOr(S.Boolean)),
-          clickhouse_parallel_view_processing: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "ClickPipeSettings" });
-  }
-}
-function __c9(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2968,7 +3022,7 @@ function __c9(j: number): any {
           mskClusterArn: S.optional(S.String),
           mskAuthentication: S.optional(S.String),
           gcpServiceAttachment: S.optional(S.String),
-          customPrivateDnsMappings: S.optional(__S(321, __c10, 1)),
+          customPrivateDnsMappings: S.optional(__S(225, __c7, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2979,7 +3033,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateClickPipeReversePrivateEndpointRequest" });
   }
 }
-function __c10(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2989,7 +3043,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "CustomPrivateDnsMapping" });
     case 1:
-      return S.Array(__S(320, __c10, 0));
+      return S.Array(__S(224, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2998,7 +3052,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ReversePrivateEndpointPrivateDnsMapping" });
     case 3:
-      return S.Array(__S(322, __c10, 2));
+      return S.Array(__S(226, __c7, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3008,7 +3062,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ReversePrivateEndpointDnsTarget" });
     case 5:
-      return S.Array(__S(324, __c10, 4));
+      return S.Array(__S(228, __c7, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3020,75 +3074,20 @@ function __c10(j: number): any {
           mskClusterArn: S.optional(S.NullOr(S.String)),
           mskAuthentication: S.optional(S.NullOr(S.String)),
           gcpServiceAttachment: S.optional(S.NullOr(S.String)),
-          customPrivateDnsMappings: S.optional(__S(321, __c10, 1)),
+          customPrivateDnsMappings: S.optional(__S(225, __c7, 1)),
           id: S.optional(S.String),
           serviceId: S.optional(S.String),
           endpointId: S.optional(S.String),
           dnsNames: S.optional(__S(32, __c1, 0)),
           privateDnsNames: S.optional(__S(32, __c1, 0)),
-          privateDnsMappings: S.optional(__S(323, __c10, 3)),
-          dnsTargets: S.optional(__S(325, __c10, 5)),
+          privateDnsMappings: S.optional(__S(227, __c7, 3)),
+          dnsTargets: S.optional(__S(229, __c7, 5)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReversePrivateEndpoint" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickpipesReversePrivateEndpoints",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListClickPipeReversePrivateEndpointsRequest" });
-    case 1:
-      return S.Array(__S(326, __c10, 6));
-    case 2:
-      return S.suspend(() => __S(353, __c11, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListClickPipeReversePrivateEndpointsResponse",
-      });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickpipes",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListClickPipesRequest" });
-    case 1:
-      return S.Array(__S(227, __c7, 3));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.Number),
-          requestId: S.optional(S.String),
-          result: __S(385, __c12, 1),
-          limit: S.optional(S.Number),
-          totalCount: S.optional(S.NullOr(S.Number)),
-          nextCursor: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ListClickPipesResponse" });
-  }
-}
-function __c13(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3097,20 +3096,16 @@ function __c13(j: number): any {
           iamRole: S.optional(S.NullOr(S.String)),
           caCertificate: S.optional(S.NullOr(S.String)),
           reversePrivateEndpointIds: S.optional(__S(32, __c1, 0)),
-          credentials: S.optional(__S(132, __c4, 4)),
+          credentials: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ClickPipePatchKafkaSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          skipInitialLoad: S.optional(S.NullOr(S.Boolean)),
-          startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
+          accessKey: S.optional(S.NullOr(__S(65, __c2, 1))),
           connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          path: S.optional(S.NullOr(S.String)),
-          azureContainerName: S.optional(S.NullOr(S.String)),
-          accessKey: S.optional(S.NullOr(__S(129, __c4, 1))),
           serviceAccountKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ClickPipePatchObjectStorageSource" });
@@ -3119,7 +3114,7 @@ function __c13(j: number): any {
         S.Struct({
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          accessKey: S.optional(S.NullOr(__S(129, __c4, 1))),
+          accessKey: S.optional(S.NullOr(__S(65, __c2, 1))),
         }),
       ).annotate({ identifier: "ClickPipePatchKinesisSource" });
     case 3:
@@ -3127,7 +3122,7 @@ function __c13(j: number): any {
         S.Struct({
           authentication: S.NullOr(S.String),
           ackDeadline: S.optional(S.NullOr(S.Number)),
-          serviceAccountKey: S.optional(S.NullOr(__S(133, __c4, 5))),
+          serviceAccountKey: S.optional(S.NullOr(__S(69, __c2, 5))),
         }),
       ).annotate({ identifier: "ClickPipePatchPubSubSource" });
     case 4:
@@ -3149,21 +3144,25 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "ClickPipePatchPostgresPipeRemoveTableMapping" });
     case 6:
-      return S.Array(__S(421, __c13, 5));
+      return S.Array(__S(261, __c8, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          credentials: S.optional(__S(128, __c4, 0)),
+          credentials: S.optional(__S(64, __c2, 0)),
           host: S.optional(S.NullOr(S.String)),
           port: S.optional(S.NullOr(S.Number)),
           database: S.optional(S.NullOr(S.String)),
+          authentication: S.optional(S.NullOr(S.String)),
+          iamRole: S.optional(S.NullOr(S.String)),
           tlsHost: S.optional(S.NullOr(S.String)),
           caCertificate: S.optional(S.NullOr(S.String)),
+          mutualTls: S.optional(S.NullOr(__S(70, __c2, 6))),
           disableTls: S.optional(S.NullOr(S.Boolean)),
           skipCertVerification: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(__S(420, __c13, 4)),
-          tableMappingsToAdd: S.optional(__S(194, __c6, 2)),
-          tableMappingsToRemove: S.optional(__S(422, __c13, 6)),
+          settings: S.optional(__S(260, __c8, 4)),
+          tableMappingsToAdd: S.optional(__S(134, __c4, 6)),
+          tableMappingsToRemove: S.optional(__S(262, __c8, 6)),
+          tableMappingsToResync: S.optional(__S(134, __c4, 6)),
         }),
       ).annotate({ identifier: "ClickPipePatchPostgresSource" });
     case 8:
@@ -3186,11 +3185,11 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "ClickPipePatchMySQLPipeRemoveTableMapping" });
     case 10:
-      return S.Array(__S(425, __c13, 9));
+      return S.Array(__S(265, __c8, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          credentials: S.optional(__S(128, __c4, 0)),
+          credentials: S.optional(__S(64, __c2, 0)),
           host: S.NullOr(S.String),
           port: S.NullOr(S.Number),
           authentication: S.optional(S.NullOr(S.String)),
@@ -3200,9 +3199,11 @@ function __c13(j: number): any {
           disableTls: S.optional(S.NullOr(S.Boolean)),
           skipCertVerification: S.optional(S.NullOr(S.Boolean)),
           serverId: S.optional(S.NullOr(S.Number)),
-          settings: S.optional(__S(424, __c13, 8)),
-          tableMappingsToAdd: S.optional(__S(197, __c6, 5)),
-          tableMappingsToRemove: S.optional(__S(426, __c13, 10)),
+          skipBinlogRetentionCheck: S.optional(S.NullOr(S.Boolean)),
+          settings: S.optional(__S(264, __c8, 8)),
+          tableMappingsToAdd: S.optional(__S(137, __c4, 9)),
+          tableMappingsToRemove: S.optional(__S(266, __c8, 10)),
+          tableMappingsToResync: S.optional(__S(137, __c4, 9)),
         }),
       ).annotate({ identifier: "ClickPipePatchMySQLSource" });
     case 12:
@@ -3215,52 +3216,80 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "ClickPipePatchMongoDBPipeRemoveTableMapping" });
     case 13:
-      return S.Array(__S(428, __c13, 12));
+      return S.Array(__S(268, __c8, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          credentials: S.optional(__S(128, __c4, 0)),
-          uri: S.NullOr(S.String),
+          enabled: S.Boolean,
+          dropUnexpectedValues: S.optional(S.Boolean),
+          columns: S.optional(__S(143, __c4, 15)),
+          excludedColumns: S.optional(__S(32, __c1, 0)),
+          sortingKeys: S.optional(__S(32, __c1, 0)),
+          partitionByExpr: S.optional(S.String),
+          reinferColumns: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClickPipeMongoDBResyncStructuredIngestion" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          sourceDatabaseName: S.String,
+          sourceCollection: S.String,
+          targetTable: S.String,
+          tableEngine: S.optional(S.String),
+          structuredIngestion: S.optional(__S(270, __c8, 14)),
+          mongoConfig: S.optional(__S(145, __c4, 17)),
+        }),
+      ).annotate({ identifier: "ClickPipeMongoDBPipeResyncTableMapping" });
+    case 16:
+      return S.Array(__S(271, __c8, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          credentials: S.optional(__S(64, __c2, 0)),
+          uri: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           readPreference: S.NullOr(S.String),
+          authentication: S.optional(S.NullOr(S.String)),
+          iamRole: S.optional(S.NullOr(S.String)),
           tlsHost: S.optional(S.NullOr(S.String)),
           disableTls: S.optional(S.NullOr(S.Boolean)),
           skipCertVerification: S.optional(S.NullOr(S.Boolean)),
           caCertificate: S.optional(S.NullOr(S.String)),
-          settings: S.optional(__S(420, __c13, 4)),
-          tableMappingsToAdd: S.optional(__S(207, __c6, 15)),
-          tableMappingsToRemove: S.optional(__S(429, __c13, 13)),
+          settings: S.optional(__S(260, __c8, 4)),
+          tableMappingsToAdd: S.optional(__S(147, __c4, 19)),
+          tableMappingsToRemove: S.optional(__S(269, __c8, 13)),
+          tableMappingsToResync: S.optional(__S(272, __c8, 16)),
         }),
       ).annotate({ identifier: "ClickPipePatchMongoDBSource" });
-    case 15:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          kafka: S.optional(__S(416, __c13, 0)),
-          objectStorage: S.optional(__S(417, __c13, 1)),
-          kinesis: S.optional(__S(418, __c13, 2)),
-          pubsub: S.optional(__S(419, __c13, 3)),
-          postgres: S.optional(__S(423, __c13, 7)),
-          mysql: S.optional(__S(427, __c13, 11)),
-          mongodb: S.optional(__S(430, __c13, 14)),
+          kafka: S.optional(__S(256, __c8, 0)),
+          objectStorage: S.optional(__S(257, __c8, 1)),
+          kinesis: S.optional(__S(258, __c8, 2)),
+          pubsub: S.optional(__S(259, __c8, 3)),
+          postgres: S.optional(__S(263, __c8, 7)),
+          mysql: S.optional(__S(267, __c8, 11)),
+          mongodb: S.optional(__S(273, __c8, 17)),
           validateSamples: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipePatchSource" });
-    case 16:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(211, __c6, 19)),
+          columns: S.optional(__S(151, __c4, 23)),
         }),
       ).annotate({ identifier: "ClickPipePatchDestination" });
-    case 17:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
           clickPipeId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          source: S.optional(__S(431, __c13, 15)),
-          destination: S.optional(__S(432, __c13, 16)),
-          fieldMappings: S.optional(__S(213, __c6, 21)),
-          settings: S.optional(__S(64, __c2, 0)),
+          source: S.optional(__S(274, __c8, 18)),
+          destination: S.optional(__S(275, __c8, 19)),
+          fieldMappings: S.optional(__S(153, __c4, 25)),
+          settings: S.optional(__S(71, __c2, 7)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -3271,7 +3300,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "UpdateClickPipeRequest" });
   }
 }
-function __c14(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3290,7 +3319,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateClickPipeCdcScalingRequest" });
   }
 }
-function __c15(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3298,7 +3327,7 @@ function __c15(j: number): any {
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
           reversePrivateEndpointId: S.String.pipe(T.Label()),
-          customPrivateDnsMappings: S.optional(__S(321, __c10, 1)),
+          customPrivateDnsMappings: S.optional(__S(225, __c7, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -3309,7 +3338,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateClickPipeReversePrivateEndpointRequest" });
   }
 }
-function __c16(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3318,7 +3347,6 @@ function __c16(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           clickPipeId: S.String.pipe(T.Label()),
           replicas: S.optional(S.Number),
-          concurrency: S.optional(S.Number),
           replicaCpuMillicores: S.optional(S.Number),
           replicaMemoryGb: S.optional(S.Number),
         }).pipe(
@@ -3331,7 +3359,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "UpdateClickPipeScalingRequest" });
   }
 }
-function __c17(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3363,7 +3391,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UpdateClickPipeSettingsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3382,7 +3410,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "UpdateClickPipeStateRequest" });
   }
 }
-function __c19(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3400,7 +3428,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteClickPipeRequest" });
   }
 }
-function __c20(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3411,7 +3439,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteClickPipeResponse" });
   }
 }
-function __c21(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3429,55 +3457,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteClickPipeReversePrivateEndpointRequest" });
   }
 }
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kafka: S.optional(__S(98, __c3, 2)),
-          kinesis: S.optional(__S(100, __c3, 4)),
-          pubsub: S.optional(__S(102, __c3, 6)),
-          objectStorage: S.optional(__S(99, __c3, 3)),
-        }),
-      ).annotate({ identifier: "ClickPipeSchemaDiscoverySource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          source: __S(704, __c22, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/schemaDiscovery",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DiscoverClickPipeSchemaRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          optional: S.optional(S.NullOr(S.Boolean)),
-          isVirtual: S.optional(S.NullOr(S.Boolean)),
-          isVirtualDisabledDefault: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "ClickPipeSchemaDiscoveryField" });
-    case 3:
-      return S.Array(__S(706, __c22, 2));
-    case 4:
-      return S.Record(S.String, S.String);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(__S(707, __c22, 3)),
-          meta: S.optional(S.NullOr(__S(708, __c22, 4))),
-        }),
-      ).annotate({ identifier: "ClickPipeSchemaDiscoveryResponse" });
-  }
-}
-function __c23(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3495,7 +3475,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetClickPipeRequest" });
   }
 }
-function __c24(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3512,7 +3492,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetClickPipeCdcScalingRequest" });
   }
 }
-function __c25(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3523,7 +3503,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ClickPipesCdcScaling" });
   }
 }
-function __c26(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3541,7 +3521,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetClickPipeReversePrivateEndpointRequest" });
   }
 }
-function __c27(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3559,7 +3539,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetClickPipeSettingsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3569,25 +3549,49 @@ function __c28(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/context",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickpipesReversePrivateEndpoints",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetClickPipesServiceContextRequest" });
+      ).annotate({ identifier: "ListClickPipeReversePrivateEndpointsRequest" });
     case 1:
+      return S.Array(__S(230, __c7, 6));
+    case 2:
+      return S.suspend(() => __S(705, __c22, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListClickPipeReversePrivateEndpointsResponse",
+      });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          supported: S.optional(S.Boolean),
-          ready: S.optional(S.NullOr(S.Boolean)),
-          principal: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ClickPipesGcpWorkloadIdentityContext" });
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/clickpipes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListClickPipesRequest" });
+    case 1:
+      return S.Array(__S(168, __c5, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gcpWorkloadIdentity: S.optional(__S(897, __c28, 1)),
+          status: S.optional(S.Number),
+          requestId: S.optional(S.String),
+          result: __S(737, __c23, 1),
+          limit: S.optional(S.Number),
+          totalCount: S.optional(S.NullOr(S.Number)),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ClickPipesServiceContext" });
+      ).annotate({ identifier: "ListClickPipesResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

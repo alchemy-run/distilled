@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the
  * DigitalOcean Effect SDK.
@@ -13,6 +12,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * (the spelling its own docs, CLI and Terraform provider use), so no member
  * renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -24,7 +25,7 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const operationDecl = {
   contextType: "DigitalOceanOpContext",
   commonErrorType: "DigitalOceanOpError",
-  commonErrorClasses: ["UnknownDigitalOceanError"],
+  serviceErrors: "DigitalOceanServiceErrors",
   protocol: "DigitalOceanProtocol",
   retry: "Retry.Retry",
 };
@@ -33,22 +34,6 @@ const operationDecl = {
 const digitaloceanSpec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
-
-  // A response whose sole member is a raw Blob body is the bytes themselves
-  // (audio from Serverless Inference's speech endpoint).
-  shapeOverride: ({ name, def }) => {
-    if (
-      def.type === "structure" &&
-      Object.keys(def.members ?? {}).length === 1 &&
-      def.members.body?.target === "smithy.api#Blob" &&
-      RAW_RESPONSE_TRAIT in (def.members.body.traits ?? {})
-    ) {
-      return [
-        `export type ${name} = Uint8Array;`,
-        `export const ${name} = S.instanceOf(Uint8Array).pipe(T.BinaryResponse()) as S.Schema<${name}>;`,
-      ];
-    }
-  },
 
   extraBindings: [
     {
@@ -61,16 +46,12 @@ const digitaloceanSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (tokens, passwords, API keys): the schema member
-  // carries T.SensitiveValue; the REST protocol delivers Redacted values
-  // and accepts string | Redacted on input.
+  // Sensitive strings (tokens, passwords, API keys): the schema member carries
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -118,6 +99,7 @@ runGeneratorCli({
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   // The OpenWhisk API (specs/openwhisk.json) is served by each Functions
   // namespace's own host, signed with the namespace key.
   spec: (model) =>

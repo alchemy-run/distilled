@@ -1,0 +1,308 @@
+{
+  "description": "Add Facebook Login's token exchange (`GET /oauth/access_token`) and token inspection (`GET /debug_token`), which hang off the Graph API root instead of a node and are therefore absent from the Business SDK node specs. `GetOauthAccessToken` covers exchanging an authorization code (`client_id`, `client_secret`, `redirect_uri`, `code`; https://developers.facebook.com/documentation/facebook-login/guides/advanced/manual-flow), exchanging a short-lived user token for a long-lived one (`grant_type: \"fb_exchange_token\"`, `fb_exchange_token`; https://developers.facebook.com/documentation/facebook-login/guides/access-tokens/get-long-lived), and `grant_type: \"client_credentials\"`. `client_secret`, `code`, `fb_exchange_token`, and the returned `access_token` are sensitive. `GetDebugToken` (`GET /debug_token?input_token=...`; https://developers.facebook.com/docs/graph-api/reference/debug_token) accepts `input_token` (sensitive) and an optional `access_token` query parameter (sensitive) when not using an app token in the `Credentials` layer; response fields come from the `debug_token` reference and manual-flow example. Live probes on 2026-12-07 confirmed both routes work at `/v27.0/oauth/access_token` and `/v27.0/debug_token` on `graph.facebook.com` with `Authorization: Bearer` headers and return the standard Graph API `{ error: { message, type, code } }` envelope. Business Login for Instagram's code exchange (`POST https://api.instagram.com/oauth/access_token`) is intentionally omitted because it uses a different host, no version prefix, and a different `{ error_type, code, error_message }` error envelope, which would require a protocol change (Rule 10).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#GetOauthAccessTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "client_id",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Your Meta app ID."
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "client_secret",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "Your Meta app secret."
+            }
+          },
+          "redirect_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "redirect_uri",
+              "smithy.api#documentation": "The redirect URI used in the login dialog (required when exchanging an authorization code)."
+            }
+          },
+          "code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "code",
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The authorization code returned by Facebook Login."
+            }
+          },
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "grant_type",
+              "smithy.api#documentation": "Grant type, e.g. `fb_exchange_token` for long-lived user tokens or `client_credentials` for app tokens."
+            }
+          },
+          "fb_exchange_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "fb_exchange_token",
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The short-lived user access token to exchange when `grant_type` is `fb_exchange_token`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#GetOauthAccessTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String"
+          },
+          "expires_in": {
+            "target": "smithy.api#Long"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#MetaBusiness/operations/-",
+      "value": {
+        "target": "com.meta.business#GetOauthAccessToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#GetOauthAccessToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.meta.business#GetOauthAccessTokenRequest"
+        },
+        "output": {
+          "target": "com.meta.business#GetOauthAccessTokenResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/oauth/access_token",
+            "code": 200
+          },
+          "smithy.api#documentation": "Exchange a Facebook Login authorization code for an access token, trade a short-lived user token for a long-lived one (`grant_type: \"fb_exchange_token\"`), or request an app access token (`grant_type: \"client_credentials\"`)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#DebugTokenStringList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#DebugTokenGranularScope",
+      "value": {
+        "type": "structure",
+        "members": {
+          "scope": {
+            "target": "smithy.api#String"
+          },
+          "target_ids": {
+            "target": "com.meta.business#DebugTokenStringList"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#DebugTokenGranularScopeList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.meta.business#DebugTokenGranularScope"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#DebugTokenError",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "subcode": {
+            "target": "smithy.api#Integer"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#DebugTokenMetadataMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#DebugTokenData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "app_id": {
+            "target": "smithy.api#String"
+          },
+          "type": {
+            "target": "smithy.api#String"
+          },
+          "application": {
+            "target": "smithy.api#String"
+          },
+          "data_access_expires_at": {
+            "target": "smithy.api#Long"
+          },
+          "expires_at": {
+            "target": "smithy.api#Long"
+          },
+          "is_valid": {
+            "target": "smithy.api#Boolean"
+          },
+          "issued_at": {
+            "target": "smithy.api#Long"
+          },
+          "metadata": {
+            "target": "com.meta.business#DebugTokenMetadataMap"
+          },
+          "profile_id": {
+            "target": "smithy.api#String"
+          },
+          "scopes": {
+            "target": "com.meta.business#DebugTokenStringList"
+          },
+          "granular_scopes": {
+            "target": "com.meta.business#DebugTokenGranularScopeList"
+          },
+          "user_id": {
+            "target": "smithy.api#String"
+          },
+          "error": {
+            "target": "com.meta.business#DebugTokenError"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#GetDebugTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "input_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "input_token",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The access token to inspect."
+            }
+          },
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "access_token",
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "An app access token (`<app-id>|<app-secret>`) or developer token, when not supplied via the `Credentials` layer."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#GetDebugTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "data": {
+            "target": "com.meta.business#DebugTokenData"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#MetaBusiness/operations/-",
+      "value": {
+        "target": "com.meta.business#GetDebugToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#GetDebugToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.meta.business#GetDebugTokenRequest"
+        },
+        "output": {
+          "target": "com.meta.business#GetDebugTokenResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/debug_token",
+            "code": 200
+          },
+          "smithy.api#documentation": "Inspect an access token to read its app, user, scopes, validity and expiry."
+        }
+      }
+    }
+  ]
+}

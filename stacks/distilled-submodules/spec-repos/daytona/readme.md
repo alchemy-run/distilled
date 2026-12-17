@@ -6,8 +6,13 @@ A git mirror of Daytona's published API descriptions:
 - [Toolbox OpenAPI](https://www.daytona.io/docs/toolbox-openapi.json) → `specs/toolbox-openapi.json`
 - [Analytics OpenAPI](https://www.daytona.io/docs/analytics-openapi.json) → `specs/analytics-openapi.json`
 
+and the v2 contract from [`daytona/clients`](https://github.com/daytona/clients/tree/main/contract)
+(`contract/`) → `specs/v2/`: `api-openapi.json`, `toolbox-openapi.json`,
+`proxy-errors.json`, `router-errors.json` and `sandbox-events-protocol.json`.
+
 The specs are fetched and committed as deterministic JSON so the repo serves
-as a versioned snapshot. Nothing else from the docs site is mirrored.
+as a versioned snapshot. Nothing else from the docs site or `daytona/clients`
+is mirrored.
 
 The mirror is updated every 24 hours and is designed to be used as a stable git submodule.
 

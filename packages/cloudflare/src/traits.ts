@@ -11,6 +11,7 @@
  * live in `@distilled.cloud/core/trait` because any REST protocol reuses
  * them. Anything tied to Cloudflare's response envelope lives here.
  */
+
 import { makeAnnotation } from "@distilled.cloud/core/trait";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import type * as Stream from "effect/Stream";
@@ -18,7 +19,10 @@ import type * as Stream from "effect/Stream";
 export {
   Body,
   Header,
+  IdempotencyToken,
   Query,
+  CommaDelimited,
+  QueryParams,
   DeepQuery,
   Label,
   Http,
@@ -46,6 +50,7 @@ export {
   unionCasesSymbol,
   errorMatchersSymbol,
 } from "@distilled.cloud/core/trait";
+export { SensitiveValue, sensitiveValueSymbol } from "@distilled.cloud/core/protocol-rest";
 
 // =============================================================================
 // Cloudflare v4 envelope traits

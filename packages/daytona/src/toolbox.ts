@@ -19,7 +19,11 @@
  * (`Socket.layerWebSocketConstructorGlobal` on any runtime with a global
  * `WebSocket`).
  */
+
+import { toBase64Url } from "@distilled.cloud/core/base64";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import type * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -114,7 +118,7 @@ const socketUrl = Effect.fn(function* (path: string, query: Record<string, strin
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined) params.set(key, value);
   }
-  params.set("DAYTONA_SANDBOX_AUTH_KEY", token);
+  params.set("DAYTONA_SANDBOX_AUTH_KEY", reveal(token));
   return `${root.replace(/^http/, "ws")}${path}?${params.toString()}`;
 });
 
@@ -230,6 +234,7 @@ export const streamInterpreterCode = (
     Effect.gen(function* () {
       const connection = yield* open("/process/interpreter/execute");
       yield* connection.write(
+        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the request is the caller's `code`, `contextId`, `envs` and `timeout`: strings and a number by their types (`InterpreterCodeRequest`), which always serialize
         JSON.stringify({
           code: request.code,
           contextId: request.contextId,
@@ -407,10 +412,15 @@ const followLogs = (path: string) =>
 export const followSessionCommandLogs = (request: {
   readonly sessionId: string;
   readonly commandId: string;
-}): Stream.Stream<LogOutput, ToolboxSocketOpenError, ToolboxSocketContext> =>
-  followLogs(
-    `/process/session/${encodeURIComponent(request.sessionId)}/command/${encodeURIComponent(request.commandId)}/logs`,
+}): Stream.Stream<LogOutput, ToolboxSocketOpenError | InvalidInput, ToolboxSocketContext> => {
+  return Stream.unwrap(
+    Effect.gen(function* () {
+      const sessionId = yield* encodeLabel("sessionId", request.sessionId);
+      const commandId = yield* encodeLabel("commandId", request.commandId);
+      return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
+    }),
   );
+};
 
 /**
  * Follow the sandbox entrypoint's output, as stdout and stderr pieces.
@@ -485,12 +495,6 @@ const controlOf = (frame: string): PtyControl | undefined => {
   const value = parseChunk(frame) as PtyControl | undefined;
   return value?.type === "control" ? value : undefined;
 };
-
-const base64Url = (text: string) =>
-  btoa(String.fromCharCode(...new TextEncoder().encode(text)))
-    .replaceAll("+", "-")
-    .replaceAll("/", "_")
-    .replace(/=+$/, "");
 
 const attachPty = Effect.fn(function* (
   sessionId: string,
@@ -591,7 +595,8 @@ export const createPty = (
     // Environment variables travel as a subprotocol token, as Daytona's SDKs send them.
     protocols:
       request.envs && Object.keys(request.envs).length > 0
-        ? [`X-Daytona-Pty-Envs~${base64Url(JSON.stringify(request.envs))}`]
+        ? // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `envs` is the caller's `Record<string, string>` by its type (`CreatePtyRequest`), which always serializes
+          [`X-Daytona-Pty-Envs~${toBase64Url(JSON.stringify(request.envs))}`]
         : [],
   });
 
@@ -601,8 +606,11 @@ export const createPty = (
  */
 export const connectPty = (request: {
   readonly sessionId: string;
-}): Effect.Effect<PtyConnection, PtyError, ToolboxSocketContext | Scope.Scope> =>
-  attachPty(request.sessionId, `/process/pty/${encodeURIComponent(request.sessionId)}/connect`, {});
+}): Effect.Effect<PtyConnection, PtyError | InvalidInput, ToolboxSocketContext | Scope.Scope> => {
+  return Effect.flatMap(encodeLabel("sessionId", request.sessionId), (sessionId) =>
+    attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {}),
+  );
+};
 
 // ---------------------------------------------------------------------------
 // Bulk file transfer
@@ -707,11 +715,13 @@ const indexOf = (haystack: Uint8Array, needle: Uint8Array, from: number) => {
 const dispositionParam = (disposition: string, name: string) => {
   // RFC 5987 `name*=utf-8''...` wins over the plain parameter.
   const plainParam = () => {
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `name` is a parameter name this file writes out ("name", "filename"), never the provider's value
     const plain = new RegExp(`(?:^|;)\\s*${name}="([^"]*)"|(?:^|;)\\s*${name}=([^;]+)`, "i").exec(
       disposition,
     );
     return plain ? (plain[1] ?? plain[2]?.trim()) : undefined;
   };
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `name` is a parameter name this file writes out ("name", "filename"), never the provider's value
   const extended = new RegExp(`(?:^|;)\\s*${name}\\*=([^']*)'[^']*'([^;]+)`, "i").exec(disposition);
   if (!extended) return plainParam();
   try {

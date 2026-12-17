@@ -1,12 +1,12 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the Entire
  * Effect SDK.
  *
  * Input:  .generated-specs/<module>.json  (one model per API tag, written by
  *         scripts/convert.ts from the Core and cell specs)
- * Output: src/services/<module>.ts  +  src/services/index.ts
+ * Output: src/services/<module>.ts  +  src/services/index.ts, and
+ *         src/unstable-services/ for models convert marks unstable
  *
  * Each model's namespace names its API (`com.entire.core.*` /
  * `com.entire.cell.*`), and the operations bind that API's protocol —
@@ -18,6 +18,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * mapping. Module files are named after the tag slug (`service_accounts.ts`)
  * while the barrel exports them camelCased (`serviceAccounts.createServiceAccount`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -61,15 +63,11 @@ const makeSpec = (protocol: string): SdkSpec => ({
     },
   ],
 
-  // Sensitive strings: Redacted on the way out, `string | Redacted`
-  // accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings: Redacted both ways: decoded values arrive Redacted, and
+  // a caller sends Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // `oneOf` unions decode passthrough: the TS type is the case union, the
   // schema stays opaque. Wire names equal the TS names.
@@ -93,10 +91,7 @@ const makeSpec = (protocol: string): SdkSpec => ({
   operationDecl: {
     contextType: "EntireOpContext",
     commonErrorType: "EntireOpError",
-    // No per-operation error classes: every failure shares one problem
-    // document, so every status rides EntireOpError and the protocol picks
-    // the class.
-    commonErrorClasses: ["UnknownEntireError"],
+    serviceErrors: "EntireServiceErrors",
     protocol,
     retry: "Retry.Retry",
   },
@@ -122,6 +117,7 @@ runGeneratorCli({
   // RFC-6902 patches apply to the Smithy models via finalizeConvert in
   // scripts/convert.ts — never here.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   barrelExportName: camel,
   spec: (model) => (planeOf(model) === "core" ? coreSpec : cellSpec),
 });

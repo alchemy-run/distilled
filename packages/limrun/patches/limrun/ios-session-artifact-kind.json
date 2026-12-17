@@ -1,0 +1,15 @@
+{
+  "description": "Session artifacts have a `performance` kind, which the spec's enum leaves out. The official SDK lists `'recording' | 'appLog' | 'eventLog' | 'networkLog' | 'performance'` (limrun-inc/typescript-sdk src/resources/session-artifacts.ts) and lists them with `listSessionArtifacts(id, 'performance')` (src/resources/ios-instances-helpers.ts, `listPerformanceCaptures`). Not observed live: the test instance had no artifacts.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#SessionArtifactKind/members/PERFORMANCE",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "performance"
+        }
+      }
+    }
+  ]
+}

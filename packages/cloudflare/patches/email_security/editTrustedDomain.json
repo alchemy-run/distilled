@@ -1,0 +1,20 @@
+{
+  "description": "Align email_security#SettingsTrustedDomainsEdit with distilled cloudflare/email-security patchSettingTrustedDomain",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_security#EditTrustedDomain/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.email_security#TrustedDomainNotFound"
+        },
+        {
+          "target": "com.cloudflare.email_security#EmailSecurityNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.email_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

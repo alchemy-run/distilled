@@ -1,0 +1,13 @@
+{
+  "description": "Align cloudforce_one#ScansConfigList with distilled cloudflare/cloudforce-one listScanConfigs",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cloudforce_one#ListScanConfig/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

@@ -11,15 +11,16 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import * as API from "../src/api.ts";
+import { API_ERRORS } from "../src/errors.ts";
 import * as NodeHttp2 from "../src/grpc-transport-node-http2.ts";
 import {
-  decodeMessage,
-  encodeMessage,
+  decodeMessageOrThrow,
+  encodeMessageOrThrow,
   frame,
-  unframe,
+  unframeOrThrow,
   type ProtoDescriptors,
 } from "../src/protobuf.ts";
-import { Deadline, makeGrpcProtocol } from "../src/protocol-grpc.ts";
+import { Deadline, grpcProtocol } from "../src/protocol-grpc.ts";
 import * as S from "../src/schema.ts";
 import * as T from "../src/trait.ts";
 
@@ -89,8 +90,8 @@ const onStream = (stream: http2.ServerHttp2Stream, headers: http2.IncomingHttpHe
   const chunks: Buffer[] = [];
   stream.on("data", (chunk: Buffer) => chunks.push(chunk));
   stream.on("end", () => {
-    const [payload] = unframe(new Uint8Array(Buffer.concat(chunks)));
-    const request = decodeMessage(descriptors, "test.EchoRequest", payload!) as Request;
+    const [payload] = unframeOrThrow(new Uint8Array(Buffer.concat(chunks)));
+    const request = decodeMessageOrThrow(descriptors, "test.EchoRequest", payload!) as Request;
     let started = false;
     const start = () => {
       if (started) return;
@@ -104,7 +105,7 @@ const onStream = (stream: http2.ServerHttp2Stream, headers: http2.IncomingHttpHe
       message: (reply) => {
         start();
         if (!stream.destroyed)
-          stream.write(frame(encodeMessage(descriptors, "test.EchoReply", reply)));
+          stream.write(frame(encodeMessageOrThrow(descriptors, "test.EchoReply", reply)));
       },
       end: (status, message) => {
         start();
@@ -153,8 +154,8 @@ const h1Server = http.createServer((req, res) => {
   const chunks: Buffer[] = [];
   req.on("data", (chunk: Buffer) => chunks.push(chunk));
   req.on("end", () => {
-    const [payload] = unframe(new Uint8Array(Buffer.concat(chunks)));
-    const request = decodeMessage(descriptors, "test.EchoRequest", payload!) as Request;
+    const [payload] = unframeOrThrow(new Uint8Array(Buffer.concat(chunks)));
+    const request = decodeMessageOrThrow(descriptors, "test.EchoRequest", payload!) as Request;
     if (request.text === "missing") {
       res.writeHead(200, {
         "content-type": "application/grpc",
@@ -166,7 +167,7 @@ const h1Server = http.createServer((req, res) => {
     res.writeHead(200, { "content-type": "application/grpc" });
     res.end(
       frame(
-        encodeMessage(descriptors, "test.EchoReply", {
+        encodeMessageOrThrow(descriptors, "test.EchoReply", {
           text: request.text.toUpperCase(),
           index: 1,
         }),
@@ -193,10 +194,10 @@ const webServer = http.createServer((req, res) => {
   const chunks: Buffer[] = [];
   req.on("data", (chunk: Buffer) => chunks.push(chunk));
   req.on("end", () => {
-    const [payload] = unframe(new Uint8Array(Buffer.concat(chunks)));
-    const request = decodeMessage(descriptors, "test.EchoRequest", payload!) as Request;
+    const [payload] = unframeOrThrow(new Uint8Array(Buffer.concat(chunks)));
+    const request = decodeMessageOrThrow(descriptors, "test.EchoRequest", payload!) as Request;
     const reply = (index: number) =>
-      frame(encodeMessage(descriptors, "test.EchoReply", { text: request.text, index }));
+      frame(encodeMessageOrThrow(descriptors, "test.EchoReply", { text: request.text, index }));
     if (request.text === "missing") {
       res.writeHead(200, {
         "content-type": "application/grpc-web+proto",
@@ -270,7 +271,7 @@ class PreconditionFailed extends T.applyErrorMatchers(
   [{ code: 9 }],
 ) {}
 
-const Protocol = makeGrpcProtocol({
+const Protocol = grpcProtocol({
   descriptors,
   credentials: Effect.gen(function* () {
     return yield* Endpoint;
@@ -281,7 +282,7 @@ const Protocol = makeGrpcProtocol({
   parseError: (info) => new TestParseError({ info }),
 });
 
-const WebProtocol = makeGrpcProtocol({
+const WebProtocol = grpcProtocol({
   descriptors,
   credentials: Effect.gen(function* () {
     return yield* Endpoint;
@@ -320,6 +321,7 @@ const say: API.OperationMethod<EchoRequest, EchoReply, any, Endpoint> = API.make
   input: EchoInput("/test.Echo/Say"),
   output: Reply,
   errors: [ThingNotFound, PreconditionFailed] as const,
+  serviceErrors: API_ERRORS,
   protocol: Protocol,
 })) as any;
 
@@ -332,6 +334,7 @@ const count: API.StreamingOperationMethod<
   input: EchoInput("/test.Echo/Count"),
   output: S.Struct({ items: S.Array(Reply) }),
   errors: [] as const,
+  serviceErrors: API_ERRORS,
   protocol: Protocol,
 })) as any;
 
@@ -339,6 +342,7 @@ const webSay: API.OperationMethod<EchoRequest, EchoReply, any, Endpoint> = API.m
   input: EchoInput("/test.Echo/Say"),
   output: Reply,
   errors: [ThingNotFound, PreconditionFailed] as const,
+  serviceErrors: API_ERRORS,
   protocol: WebProtocol,
 })) as any;
 
@@ -351,6 +355,7 @@ const webCount: API.StreamingOperationMethod<
   input: EchoInput("/test.Echo/Count"),
   output: S.Struct({ items: S.Array(Reply) }),
   errors: [PreconditionFailed] as const,
+  serviceErrors: API_ERRORS,
   protocol: WebProtocol,
 })) as any;
 
@@ -402,8 +407,8 @@ describe("gRPC over a Unix domain socket", () => {
   });
 
   test("a server stream goes over the socket", async () => {
-    const reply = await succeed(count({ text: "n", count: 3 }), overSocket());
-    expect(reply.items.map((item) => item.index)).toEqual([1, 2, 3]);
+    const items = await succeed(Stream.runCollect(count({ text: "n", count: 3 })), overSocket());
+    expect(items.map((item) => item.index)).toEqual([1, 2, 3]);
   });
 
   test("a missing socket is a transport error", async () => {
@@ -445,9 +450,9 @@ describe("gRPC over node:http2", () => {
     expect(error.message).toBe("Thing 'missing' not found");
   });
 
-  test("calling a server-streaming operation collects every message", async () => {
-    const reply = await succeed(count({ text: "n", count: 3 }), overHttp2());
-    expect(reply.items.map((item) => item.index)).toEqual([1, 2, 3]);
+  test("calling a server-streaming operation returns its stream", async () => {
+    const items = await succeed(Stream.runCollect(count({ text: "n", count: 3 })), overHttp2());
+    expect(items.map((item) => item.index)).toEqual([1, 2, 3]);
   });
 
   test(".stream emits each message as it arrives", async () => {
@@ -555,9 +560,9 @@ describe("gRPC-Web over the caller's HttpClient", () => {
   });
 
   test("a stream collects every message, and fails on an error trailer", async () => {
-    const ok = await succeed(webCount({ text: "x", count: 3 }), overWeb());
-    expect(ok.items.map((i) => i.index)).toEqual([1, 2, 3]);
-    const error = await fail(webCount({ text: "boom", count: 2 }), overWeb());
+    const ok = await succeed(Stream.runCollect(webCount({ text: "x", count: 3 })), overWeb());
+    expect(ok.map((i) => i.index)).toEqual([1, 2, 3]);
+    const error = await fail(Stream.runCollect(webCount({ text: "boom", count: 2 })), overWeb());
     expect(error._tag).toBe("PreconditionFailed");
   });
 });

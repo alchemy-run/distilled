@@ -1,0 +1,13 @@
+{
+  "description": "Align page_shield#ConnectionsList with distilled cloudflare/page-shield listConnections",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#ListConnections/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

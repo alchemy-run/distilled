@@ -1,17 +1,19 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Auth0
  * Effect SDK.
  *
  * Input:  .generated-specs/auth0.json  (written by scripts/convert.ts)
- * Output: src/services/auth0.ts  +  src/services/index.ts
+ * Output: src/services/auth0.ts  +  src/services/index.ts, and the
+ *         operations convert marks unstable in src/unstable-services/auth0.ts
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Auth0's provider spec.
  * Auth0 keeps the wire's camelCase member names on the TS surface, so no
  * member renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -36,15 +38,14 @@ const auth0Spec: SdkSpec = {
   ],
 
   // Sensitive strings (client secrets, API keys, tokens): the schema member
-  // carries T.SensitiveValue; the REST protocol delivers Redacted values
-  // and accepts string | Redacted on input.
+  // carries T.SensitiveValue; the protocol wraps decoded values in Redacted and
+  // unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
+  // A body-bound Blob is a binary multipart part (the users-import file):
+  // core's multipart encoder sends a Blob or File as a file part.
+  memberTsType: (m) => (m.target === "smithy.api#Blob" ? "string | File | Blob" : undefined),
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -54,23 +55,27 @@ const auth0Spec: SdkSpec = {
     `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
   ],
 
-  // Auth0 list endpoints page with `page`/`per_page`; some also expose
-  // cursor-style `from`/`take`. Converter-stamped traits pick a profile.
+  // Auth0 lists page by offset (`page`/`per_page`, 0-based, src/pagination.ts
+  // `paginateOffset`) or by checkpoint (`from`/`take` in, `next` out, core's
+  // `paginateCursor`). patches/pagination.patch.json stamps the trait; its
+  // `mode` picks the profile.
   paginationProfiles: {
     cursor: {
       strategy: "paginateCursor",
       itemsFallback: "items",
     },
     page: {
-      strategy: "paginatePageNumber",
+      strategy: "paginateOffset",
+      requires: () => ["inputToken", "items"],
       itemsFallback: "",
     },
   },
+  paginationProfileFor: (trait) => (trait.mode === "cursor" ? "cursor" : "page"),
 
   operationDecl: {
     contextType: "Auth0OpContext",
     commonErrorType: "Auth0OpError",
-    commonErrorClasses: ["UnknownAuth0Error"],
+    serviceErrors: "Auth0ServiceErrors",
     protocol: "Auth0Protocol",
     retry: "Retry.Retry",
   },
@@ -94,5 +99,6 @@ runGeneratorCli({
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: () => auth0Spec,
 });

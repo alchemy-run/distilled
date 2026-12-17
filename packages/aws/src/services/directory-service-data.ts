@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -180,15 +181,15 @@ export interface AddGroupMemberResult {}
 export type GroupType = "Distribution" | "Security" | (string & {});
 export type GroupScope = "DomainLocal" | "Global" | "Universal" | "BuiltinLocal" | (string & {});
 export type LdapDisplayName = string;
-export type StringAttributeValue = string | redacted.Redacted<string>;
+export type StringAttributeValue = redacted.Redacted<string>;
 export type NumberAttributeValue = number;
 export type BooleanAttributeValue = boolean;
-export type StringSetAttributeValue = (string | redacted.Redacted<string>)[];
+export type StringSetAttributeValue = redacted.Redacted<string>[];
 export type AttributeValue =
-  | { S: string | redacted.Redacted<string>; N?: undefined; BOOL?: undefined; SS?: undefined }
+  | { S: redacted.Redacted<string>; N?: undefined; BOOL?: undefined; SS?: undefined }
   | { S?: undefined; N: number; BOOL?: undefined; SS?: undefined }
   | { S?: undefined; N?: undefined; BOOL: boolean; SS?: undefined }
-  | { S?: undefined; N?: undefined; BOOL?: undefined; SS: (string | redacted.Redacted<string>)[] };
+  | { S?: undefined; N?: undefined; BOOL?: undefined; SS: redacted.Redacted<string>[] };
 export type Attributes = { [key: string]: AttributeValue | undefined };
 export interface CreateGroupRequest {
   DirectoryId: string;
@@ -205,15 +206,15 @@ export interface CreateGroupResult {
   SID?: string | undefined;
 }
 export type UserName = string;
-export type EmailAddress = string | redacted.Redacted<string>;
-export type GivenName = string | redacted.Redacted<string>;
-export type Surname = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
+export type GivenName = redacted.Redacted<string>;
+export type Surname = redacted.Redacted<string>;
 export interface CreateUserRequest {
   DirectoryId: string;
   SAMAccountName: string;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  GivenName?: string | redacted.Redacted<string> | undefined;
-  Surname?: string | redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  GivenName?: redacted.Redacted<string> | undefined;
+  Surname?: redacted.Redacted<string> | undefined;
   OtherAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
   ClientToken?: string | undefined;
 }
@@ -241,13 +242,13 @@ export interface DescribeGroupRequest {
   SAMAccountName: string;
   OtherAttributes?: string[] | undefined;
 }
-export type DistinguishedName = string | redacted.Redacted<string>;
+export type DistinguishedName = redacted.Redacted<string>;
 export interface DescribeGroupResult {
   DirectoryId?: string | undefined;
   Realm?: string | undefined;
   SID?: string | undefined;
   SAMAccountName?: string | undefined;
-  DistinguishedName?: string | redacted.Redacted<string> | undefined;
+  DistinguishedName?: redacted.Redacted<string> | undefined;
   GroupType?: GroupType | undefined;
   GroupScope?: GroupScope | undefined;
   OtherAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
@@ -258,17 +259,17 @@ export interface DescribeUserRequest {
   OtherAttributes?: string[] | undefined;
   Realm?: string | undefined;
 }
-export type UserPrincipalName = string | redacted.Redacted<string>;
+export type UserPrincipalName = redacted.Redacted<string>;
 export interface DescribeUserResult {
   DirectoryId?: string | undefined;
   Realm?: string | undefined;
   SID?: string | undefined;
   SAMAccountName?: string | undefined;
-  DistinguishedName?: string | redacted.Redacted<string> | undefined;
-  UserPrincipalName?: string | redacted.Redacted<string> | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  GivenName?: string | redacted.Redacted<string> | undefined;
-  Surname?: string | redacted.Redacted<string> | undefined;
+  DistinguishedName?: redacted.Redacted<string> | undefined;
+  UserPrincipalName?: redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  GivenName?: redacted.Redacted<string> | undefined;
+  Surname?: redacted.Redacted<string> | undefined;
   Enabled?: boolean | undefined;
   OtherAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
 }
@@ -278,14 +279,14 @@ export interface DisableUserRequest {
   ClientToken?: string | undefined;
 }
 export interface DisableUserResult {}
-export type NextToken = string | redacted.Redacted<string>;
+export type NextToken = redacted.Redacted<string>;
 export type MaxResults = number;
 export interface ListGroupMembersRequest {
   DirectoryId: string;
   Realm?: string | undefined;
   MemberRealm?: string | undefined;
   SAMAccountName: string;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
 }
 export type MemberType = "USER" | "GROUP" | "COMPUTER" | (string & {});
@@ -300,12 +301,12 @@ export interface ListGroupMembersResult {
   Realm?: string | undefined;
   MemberRealm?: string | undefined;
   Members?: Member[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListGroupsRequest {
   DirectoryId: string;
   Realm?: string | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
 }
 export interface GroupSummary {
@@ -319,14 +320,14 @@ export interface ListGroupsResult {
   DirectoryId?: string | undefined;
   Realm?: string | undefined;
   Groups?: GroupSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListGroupsForMemberRequest {
   DirectoryId: string;
   Realm?: string | undefined;
   MemberRealm?: string | undefined;
   SAMAccountName: string;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
 }
 export interface ListGroupsForMemberResult {
@@ -334,19 +335,19 @@ export interface ListGroupsForMemberResult {
   Realm?: string | undefined;
   MemberRealm?: string | undefined;
   Groups?: GroupSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListUsersRequest {
   DirectoryId: string;
   Realm?: string | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
 }
 export interface UserSummary {
   SID: string;
   SAMAccountName: string;
-  GivenName?: string | redacted.Redacted<string> | undefined;
-  Surname?: string | redacted.Redacted<string> | undefined;
+  GivenName?: redacted.Redacted<string> | undefined;
+  Surname?: redacted.Redacted<string> | undefined;
   Enabled: boolean;
 }
 export type UserSummaryList = UserSummary[];
@@ -354,7 +355,7 @@ export interface ListUsersResult {
   DirectoryId?: string | undefined;
   Realm?: string | undefined;
   Users?: UserSummary[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface RemoveGroupMemberRequest {
   DirectoryId: string;
@@ -364,19 +365,19 @@ export interface RemoveGroupMemberRequest {
   ClientToken?: string | undefined;
 }
 export interface RemoveGroupMemberResult {}
-export type SearchString = string | redacted.Redacted<string>;
+export type SearchString = redacted.Redacted<string>;
 export interface SearchGroupsRequest {
   DirectoryId: string;
-  SearchString: string | redacted.Redacted<string>;
+  SearchString: redacted.Redacted<string>;
   SearchAttributes: string[];
   Realm?: string | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
 }
 export interface Group {
   SID?: string | undefined;
   SAMAccountName: string;
-  DistinguishedName?: string | redacted.Redacted<string> | undefined;
+  DistinguishedName?: redacted.Redacted<string> | undefined;
   GroupType?: GroupType | undefined;
   GroupScope?: GroupScope | undefined;
   OtherAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
@@ -386,24 +387,24 @@ export interface SearchGroupsResult {
   DirectoryId?: string | undefined;
   Realm?: string | undefined;
   Groups?: Group[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface SearchUsersRequest {
   DirectoryId: string;
   Realm?: string | undefined;
-  SearchString: string | redacted.Redacted<string>;
+  SearchString: redacted.Redacted<string>;
   SearchAttributes: string[];
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
 }
 export interface User {
   SID?: string | undefined;
   SAMAccountName: string;
-  DistinguishedName?: string | redacted.Redacted<string> | undefined;
-  UserPrincipalName?: string | redacted.Redacted<string> | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  GivenName?: string | redacted.Redacted<string> | undefined;
-  Surname?: string | redacted.Redacted<string> | undefined;
+  DistinguishedName?: redacted.Redacted<string> | undefined;
+  UserPrincipalName?: redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  GivenName?: redacted.Redacted<string> | undefined;
+  Surname?: redacted.Redacted<string> | undefined;
   Enabled?: boolean | undefined;
   OtherAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
 }
@@ -412,7 +413,7 @@ export interface SearchUsersResult {
   DirectoryId?: string | undefined;
   Realm?: string | undefined;
   Users?: User[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export type UpdateType = "ADD" | "REPLACE" | "REMOVE" | (string & {});
 export interface UpdateGroupRequest {
@@ -428,9 +429,9 @@ export interface UpdateGroupResult {}
 export interface UpdateUserRequest {
   DirectoryId: string;
   SAMAccountName: string;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  GivenName?: string | redacted.Redacted<string> | undefined;
-  Surname?: string | redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  GivenName?: redacted.Redacted<string> | undefined;
+  Surname?: redacted.Redacted<string> | undefined;
   OtherAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
   UpdateType?: UpdateType | undefined;
   ClientToken?: string | undefined;
@@ -491,6 +492,7 @@ export const addGroupMember: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddGroupMember",
@@ -525,6 +527,7 @@ export const createGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateGroup",
@@ -559,6 +562,7 @@ export const createUser: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateUser",
@@ -595,6 +599,7 @@ export const deleteGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteGroup",
@@ -631,6 +636,7 @@ export const deleteUser: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteUser",
@@ -665,6 +671,7 @@ export const describeGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeGroup",
@@ -699,6 +706,7 @@ export const describeUser: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeUser",
@@ -737,6 +745,7 @@ export const disableUser: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisableUser",
@@ -780,6 +789,7 @@ export const listGroupMembers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGroupMembers",
@@ -827,6 +837,7 @@ export const listGroups: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGroups",
@@ -876,6 +887,7 @@ export const listGroupsForMember: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListGroupsForMember",
@@ -923,6 +935,7 @@ export const listUsers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListUsers",
@@ -965,6 +978,7 @@ export const removeGroupMember: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveGroupMember",
@@ -1008,6 +1022,7 @@ export const searchGroups: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchGroups",
@@ -1057,6 +1072,7 @@ export const searchUsers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchUsers",
@@ -1099,6 +1115,7 @@ export const updateGroup: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateGroup",
@@ -1135,6 +1152,7 @@ export const updateUser: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateUser",

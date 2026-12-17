@@ -1,0 +1,13 @@
+{
+  "description": "Align token_validation#RulesBulkCreate with distilled cloudflare/token-validation bulkCreateRules",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#BulkCreateTokenValidationRules/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

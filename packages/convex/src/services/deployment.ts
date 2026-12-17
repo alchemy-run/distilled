@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { ConvexServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import { ConvexDeploymentProtocol, type ConvexOpError, type ConvexOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
@@ -34,7 +35,12 @@ export class AuditLogsTooOld
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "AuditLogsTooOld" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AuthConfigMissingEnvironmentVariable
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,12 @@ export class AuthConfigMissingEnvironmentVariable
       },
     ).pipe(C.withBadRequestError),
     [{ body: { "/code": "AuthConfigMissingEnvironmentVariable" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BadDeployKey
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +68,12 @@ export class BadDeployKey
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "BadDeployKey" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DuplicateUsageLimit
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,7 +83,12 @@ export class DuplicateUsageLimit
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "DuplicateUsageLimit" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class EnvironmentVariableNameInvalid
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,7 +101,12 @@ export class EnvironmentVariableNameInvalid
       },
     ).pipe(C.withBadRequestError),
     [{ body: { "/code": "EnvironmentVariableNameInvalid" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidLogStreamId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -90,7 +116,12 @@ export class InvalidLogStreamId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "InvalidLogStreamId" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidUsageLimitId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -100,7 +131,12 @@ export class InvalidUsageLimitId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "InvalidId" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LogStreamAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -110,7 +146,12 @@ export class LogStreamAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ body: { "/code": "LogStreamAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LogStreamDoesntExist
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -120,7 +161,12 @@ export class LogStreamDoesntExist
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "LogStreamDoesntExist" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LogStreamingNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -130,7 +176,12 @@ export class LogStreamingNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "LogStreamingNotEnabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MalformedAccessToken
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -140,7 +191,12 @@ export class MalformedAccessToken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "MalformedAccessToken" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OperationNotPermitted
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -150,7 +206,27 @@ export class OperationNotPermitted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "OperationNotPermitted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class RequiredEnvironmentVariable
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RequiredEnvironmentVariable>()("RequiredEnvironmentVariable", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ body: { "/code": "RequiredEnvironmentVariable" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class StreamingExportNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -160,7 +236,12 @@ export class StreamingExportNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "StreamingExportNotEnabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnpauseDeploymentFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -170,7 +251,12 @@ export class UnpauseDeploymentFailed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "UnpauseDeploymentFailed" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UsageLimitNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -180,10 +266,24 @@ export class UsageLimitNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "UsageLimitNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Datadog deployment locations, used to construct URLs */
-export type DatadogSiteLocation = "US1" | "US3" | "US5" | "EU" | "US1_FED" | "AP1";
+export type DatadogSiteLocation =
+  | "US1"
+  | "US3"
+  | "US5"
+  | "EU"
+  | "US1_FED"
+  | "US2_FED"
+  | "AP1"
+  | "AP2"
+  | "UK1";
 /** Optional comma-separated list of tags. These are sent to Datadog in each log event via the `ddtags` field. */
 export type CreateLogStreamArgsCase0DdTagsList = Array<string>;
 export type LogTopic =
@@ -199,7 +299,8 @@ export type LogTopic =
   | "storage_api_bandwidth"
   | "ai_gateway_usage"
   | "log_stream_egress"
-  | "custom_audit";
+  | "custom_audit"
+  | "s3_export_stats";
 /** The topics this log stream is subscribed to. Omit to subscribe to all topics, including ones added in the future. */
 export type CreateLogStreamArgsCase0TopicsList = Array<LogTopic | (string & {})>;
 export type CreateLogStreamArgsCase0LogStreamType = "datadog";
@@ -295,9 +396,9 @@ export interface CreateLogStreamArgsCase6 {
   bucket: string;
   /** AWS region the bucket lives in, e.g. `us-east-1`. */
   region: string;
-  /** Key prefix within the bucket. Omit to write at the bucket root. */
+  /** Folder in the bucket to put the export under. Convex writes to `<prefix>/<deployment-name>/data-lake/`, or to `<deployment-name>/data-lake/` if you omit it. */
   prefix?: string | null | undefined;
-  /** ARN of a role in the bucket's account that Convex assumes to write. Omit it to create the export first: the response carries the `roleExternalId` the role's trust policy needs, and the export waits until an update supplies the ARN. */
+  /** ARN of the IAM role Convex assumes to write. The role must be named `ConvexIntegrations-<roleExternalId>`, with path `/convex/`. Omit it to create the export first: the response carries the `roleExternalId` the role's name and trust policy need, and the export waits until an update sets the ARN. */
   roleArn?: string | undefined;
   selection?: Selection | null | undefined;
   logStreamType: CreateLogStreamArgsCase6LogStreamType;
@@ -317,7 +418,7 @@ export type CreateLogStreamResponseCase0LogStreamType = "webhook";
 export interface CreateLogStreamResponseCase0 {
   id: string;
   /** Use this secret to verify webhook signatures. */
-  hmacSecret: string;
+  hmacSecret: Redacted.Redacted<string>;
   logStreamType: CreateLogStreamResponseCase0LogStreamType;
 }
 export type CreateLogStreamResponseCase1LogStreamType = "datadog";
@@ -414,7 +515,7 @@ export interface ActiveDataSyncSnapshotting {
   numDocumentsInCurrentTable: number;
   /** Total documents in the current table, as of a recent snapshot. */
   totalDocumentsInCurrentTable: number;
-  /** Documents synced over the sync's lifetime, including deletions and re-synced revisions of documents that changed mid-sync -- so this can slightly exceed `totalDocuments`. */
+  /** Documents in the selected tables traversed so far, counted as of the same snapshot as `totalDocuments`. */
   numDocumentsSynced: number;
   /** Total documents across all selected tables, as of a recent snapshot. */
   totalDocuments: number;
@@ -464,28 +565,6 @@ export interface GetCanonicalUrlsResponse {
   convexCloudUrl: string;
   convexSiteUrl: string;
 }
-export interface GetCurrentUsageRequest {}
-/** The user-facing unit a metric's limits and usage are expressed in. */
-export type MetricUnit = "calls" | "GB" | "Query-GB" | "GB-hours" | "dollars";
-/** Usage in each calendar-aligned window currently in progress. */
-export interface WindowUsageResponse {
-  currentDay: number;
-  currentMonth: number;
-}
-/** Current-window usage for a single metric. */
-export interface MetricUsageResponse {
-  /** The unit `usage` is expressed in, matching the unit this metric's configured limits use. */
-  unit: MetricUnit;
-  usage: WindowUsageResponse;
-}
-export type GetCurrentUsageResponseMetricsMap = { [key: string]: MetricUsageResponse | undefined };
-/** Progress of the historical-usage backfill. Only `complete` guarantees the reported usage reflects the full window. While the status is `pending` or `partial`, history from before this deployment was loaded may not be hydrated yet and the numbers can understate actual usage, so retry later for an accurate total. `failed` means the backfill couldn't hydrate any history. */
-export type SeedStatusResponse = "pending" | "partial" | "complete" | "failed";
-/** Current usage across every metric, keyed by the same metric name the usage limit config API uses. */
-export interface GetCurrentUsageResponse {
-  metrics: GetCurrentUsageResponseMetricsMap;
-  seedStatus: SeedStatusResponse;
-}
 export interface GetDeploymentInfoRequest {}
 export type DeploymentInfoResponseCase0Kind = "cloud";
 export interface DeploymentInfoResponseCase0 {
@@ -504,6 +583,42 @@ export interface DeploymentInfoResponseCase1 {
 }
 export type DeploymentInfoResponse = DeploymentInfoResponseCase0 | DeploymentInfoResponseCase1;
 export type GetDeploymentInfoResponse = DeploymentInfoResponse;
+export interface GetImportRequest {
+  /** Import job ID */
+  id: string;
+}
+export type GetImportResponseState = "preparing";
+export interface ImportPlanTable {
+  /** Null for the root app. */
+  componentPath: string | null;
+  tableName: string;
+  existingDocuments: number;
+  documentsToAdd: number;
+  documentsToDelete: number;
+}
+export type ImportPlanTablesList = Array<ImportPlanTable>;
+export interface ImportPlan {
+  tables: ImportPlanTablesList;
+}
+export interface ImportProgress {
+  /** Human-readable import progress. */
+  message: string;
+}
+export interface ImportResult {
+  documentsWritten: number;
+}
+export interface ImportError {
+  message: string;
+}
+export interface GetImportResponse {
+  state?: GetImportResponseState | undefined;
+  plan?: ImportPlan | undefined;
+  progress?: ImportProgress | undefined;
+  result?: ImportResult | undefined;
+  error?: ImportError | undefined;
+  importId: string;
+  createdAt: string;
+}
 export interface GetIntegrationRequest {
   /** id of the integration to retrieve */
   id: string;
@@ -567,7 +682,7 @@ export interface LogStreamConfigCase1 {
   /** Format for the webhook payload. JSONL sends one object per line of request, JSON sends one array per request. */
   format: WebhookFormat;
   /** Use this secret to verify webhook signatures. */
-  hmacSecret: string;
+  hmacSecret: Redacted.Redacted<string>;
   /** The topics this log stream is subscribed to. `null` means subscribed to all topics, including ones added in the future. */
   topics?: LogStreamConfigCase1TopicsList | null | undefined;
   logStreamType: LogStreamConfigCase1LogStreamType;
@@ -635,9 +750,9 @@ export interface LogStreamConfigCase6 {
   bucket: string;
   /** AWS region the bucket lives in. */
   region: string;
-  /** Key prefix within the bucket. */
+  /** Folder in the bucket the export is under, if any. */
   prefix?: string | null | undefined;
-  /** ARN of the role Convex assumes to write. Empty until the admin pastes it. */
+  /** ARN of the role Convex assumes to write. Empty if it hasn't been set yet, and the export doesn't sync while it's empty. */
   roleArn: string;
   /** Value the role's trust policy must require as `sts:ExternalId`. */
   roleExternalId: string;
@@ -734,6 +849,9 @@ export type DeploymentAuditLogEventResponseAction =
   | "download_export"
   | "cancel_export"
   | "set_export_expiration"
+  | "delete_export"
+  | "set_backup_schedule"
+  | "delete_backup_schedule"
   | "create_integration"
   | "update_integration"
   | "delete_integration"
@@ -743,7 +861,8 @@ export type DeploymentAuditLogEventResponseAction =
   | "create_table"
   | "delete_files"
   | "generate_upload_url"
-  | "create_data_sync";
+  | "create_data_sync"
+  | "unknown";
 export interface DeploymentAuditLogEventResponse {
   /** The identity that performed the action. */
   actor: AuditLogActor;
@@ -765,8 +884,10 @@ export interface ListDeploymentAuditLogEventsResponse {
   pagination: PaginationMetadata;
 }
 export interface ListEnvironmentVariablesRequest {}
+/** The value of every environment variable that isn't a secret, by name. */
 export type ListEnvVarsResponseEnvironmentVariablesMap = { [key: string]: string | undefined };
 export interface ListEnvVarsResponse {
+  /** The value of every environment variable that isn't a secret, by name. */
   environmentVariables: ListEnvVarsResponseEnvironmentVariablesMap;
 }
 export interface ListIntegrationsRequest {}
@@ -873,11 +994,29 @@ export interface UpdateEnvVarRequest {
   name: string;
   value?: string | null | undefined;
 }
+/** The changes to apply, unsets first. A request may set a variable only once, but may unset and set the same variable, as in swapping two variables' names. */
 export type UpdateEnvironmentVariablesRequestChangesList = Array<UpdateEnvVarRequest>;
 export interface UpdateEnvironmentVariablesRequest {
+  /** The changes to apply, unsets first. A request may set a variable only once, but may unset and set the same variable, as in swapping two variables' names. */
   changes: UpdateEnvironmentVariablesRequestChangesList;
 }
-export interface UpdateEnvironmentVariablesResponse {}
+export interface UpdateEnvVarResponse {
+  name: string;
+  before: unknown | null;
+  after: unknown | null;
+  /** Whether the variable's value differs from before: true when the update created the variable, deleted it or set a different value. A change of visibility alone leaves it false. Null when the server doesn't say: a dry run never compares a new value with a secret's. */
+  valueChanged: boolean | null;
+}
+/** What the changes did, or would do in a dry run, one entry per variable they name: an unset and a set of the same variable are reported together, comparing the variable before the first with the variable after the last. */
+export type UpdateEnvVarsResponseChangesList = Array<UpdateEnvVarResponse>;
+export interface UpdateEnvVarsResponse {
+  /** What the changes did, or would do in a dry run, one entry per variable they name: an unset and a set of the same variable are reported together, comparing the variable before the first with the variable after the last. */
+  changes: UpdateEnvVarsResponseChangesList;
+}
+export type UpdateEnvironmentVariablesDryRunRequestChangesList = Array<UpdateEnvVarRequest>;
+export interface UpdateEnvironmentVariablesDryRunRequest {
+  changes: UpdateEnvironmentVariablesDryRunRequestChangesList;
+}
 /** Optional comma-separated list of tags. These are sent to Datadog in each log event via the `ddtags` field. */
 export type UpdateLogStreamArgsCase0DdTagsList = Array<string>;
 /** The topics this log stream is subscribed to. Omit to keep the current subscription, or pass `null` to subscribe to all topics (including ones added in the future). */
@@ -958,7 +1097,7 @@ export interface UpdateLogStreamArgsCase5 {
 }
 export type UpdateLogStreamArgsCase6LogStreamType = "s3Export";
 export interface UpdateLogStreamArgsCase6 {
-  /** The role ARN from the customer's stack. Role exports only; sets or replaces the ARN, within the same AWS account. */
+  /** ARN of the IAM role Convex assumes to write. The role must be named `ConvexIntegrations-<roleExternalId>`, with path `/convex/`. Set it to finish a pending export, or to switch to a role in another account. Send it, even unchanged, to check the role again right away. */
   roleArn?: string | null | undefined;
   selection?: Selection | null | undefined;
   logStreamType: UpdateLogStreamArgsCase6LogStreamType;
@@ -1009,6 +1148,7 @@ export const createIntegration: API.OperationMethod<
     LogStreamingNotEnabled,
     LogStreamAlreadyExists,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1031,6 +1171,7 @@ export const createUsageLimit: API.OperationMethod<
   input: __S(8, __c1, 0) as any as S.Schema<CreateUsageLimitRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<UsageLimitResponse>,
   errors: [DuplicateUsageLimit, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1060,6 +1201,7 @@ export const deleteIntegration: API.OperationMethod<
     InvalidLogStreamId,
     LogStreamDoesntExist,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1089,6 +1231,7 @@ export const deleteUsageLimit: API.OperationMethod<
     BadDeployKey,
     OperationNotPermitted,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1111,6 +1254,7 @@ export const getActiveSync: API.OperationMethod<
   input: __S(56, __c7, 0) as any as S.Schema<GetActiveSyncRequest>,
   output: __S(64, __c8, 0) as any as S.Schema<ActiveDataSync>,
   errors: [StreamingExportNotEnabled, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1132,31 +1276,11 @@ export const getCanonicalUrls: API.OperationMethod<
   input: __S(72, __c9, 0) as any as S.Schema<GetCanonicalUrlsRequest>,
   output: __S(73, __c9, 1) as any as S.Schema<GetCanonicalUrlsResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCanonicalUrls",
-}));
-
-export type GetCurrentUsageError =
-  | MalformedAccessToken
-  | BadDeployKey
-  | OperationNotPermitted
-  | ConvexOpError;
-/** Get current usage Get the values for each usage metric for the current day and month (UTC) The reported usage is only guaranteed to reflect the full window when `seedStatus` is `complete`. A `pending` or `partial` status means the backfill is still in progress and the returned usage may understate actual usage, so retry later for an accurate total. */
-export const getCurrentUsage: API.OperationMethod<
-  GetCurrentUsageRequest,
-  GetCurrentUsageResponse,
-  GetCurrentUsageError,
-  ConvexOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetCurrentUsageRequest>,
-  output: __S(84, __c10, 4) as any as S.Schema<GetCurrentUsageResponse>,
-  errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
-  protocol: ConvexDeploymentProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetCurrentUsage",
 }));
 
 export type GetDeploymentInfoError =
@@ -1171,13 +1295,32 @@ export const getDeploymentInfo: API.OperationMethod<
   GetDeploymentInfoError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetDeploymentInfoRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<GetDeploymentInfoResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetDeploymentInfoRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<GetDeploymentInfoResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDeploymentInfo",
+}));
+
+export type GetImportError = ConvexOpError;
+/** Get an import job */
+export const getImport: API.OperationMethod<
+  GetImportRequest,
+  GetImportResponse,
+  GetImportError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<GetImportRequest>,
+  output: __S(94, __c11, 6) as any as S.Schema<GetImportResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexDeploymentProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetImport",
 }));
 
 export type GetIntegrationError =
@@ -1203,6 +1346,7 @@ export const getIntegration: API.OperationMethod<
     InvalidLogStreamId,
     LogStreamDoesntExist,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1225,6 +1369,7 @@ export const listActiveSyncs: API.OperationMethod<
   input: __S(104, __c13, 0) as any as S.Schema<ListActiveSyncsRequest>,
   output: __S(106, __c13, 2) as any as S.Schema<ListActiveSyncsResponse>,
   errors: [StreamingExportNotEnabled, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1249,6 +1394,7 @@ export const listAuditLogEvents: API.PaginatedOperationMethod<
     input: __S(120, __c15, 0) as any as S.Schema<ListAuditLogEventsRequest>,
     output: __S(123, __c15, 3) as any as S.Schema<ListDeploymentAuditLogEventsResponse>,
     errors: [AuditLogsTooOld, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+    serviceErrors: ConvexServiceErrors,
     protocol: ConvexDeploymentProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -1269,7 +1415,7 @@ export type ListEnvironmentVariablesError =
   | BadDeployKey
   | OperationNotPermitted
   | ConvexOpError;
-/** List environment variables Get all environment variables in a deployment. In the future this might not include "secret" environment variables. */
+/** List environment variables Get the environment variables in a deployment that aren't secrets. */
 export const listEnvironmentVariables: API.OperationMethod<
   ListEnvironmentVariablesRequest,
   ListEnvVarsResponse,
@@ -1279,6 +1425,7 @@ export const listEnvironmentVariables: API.OperationMethod<
   input: __S(129, __c16, 1) as any as S.Schema<ListEnvironmentVariablesRequest>,
   output: __S(130, __c16, 2) as any as S.Schema<ListEnvVarsResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1300,6 +1447,7 @@ export const listIntegrations: API.OperationMethod<
   input: __S(136, __c17, 0) as any as S.Schema<ListIntegrationsRequest>,
   output: __S(138, __c17, 2) as any as S.Schema<ListIntegrationsResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1321,6 +1469,7 @@ export const listUsageLimits: API.OperationMethod<
   input: __S(144, __c18, 0) as any as S.Schema<ListUsageLimitsRequest>,
   output: __S(146, __c18, 2) as any as S.Schema<ListUsageLimitsResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1342,6 +1491,7 @@ export const pauseDeployment: API.OperationMethod<
   input: __S(152, __c19, 0) as any as S.Schema<PauseDeploymentRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<PauseDeploymentResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1373,6 +1523,7 @@ export const rotateIntegrationWebhookSecret: API.OperationMethod<
     InvalidLogStreamId,
     LogStreamDoesntExist,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1395,6 +1546,7 @@ export const startDataSync: API.OperationMethod<
   input: __S(169, __c21, 1) as any as S.Schema<StartDataSyncRequest>,
   output: __S(174, __c21, 6) as any as S.Schema<DataSyncResponse>,
   errors: [StreamingExportNotEnabled, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1417,6 +1569,7 @@ export const unpauseDeployment: API.OperationMethod<
   input: __S(176, __c22, 0) as any as S.Schema<UnpauseDeploymentRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<UnpauseDeploymentResponse>,
   errors: [UnpauseDeploymentFailed, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1438,6 +1591,7 @@ export const updateCanonicalUrl: API.OperationMethod<
   input: __S(184, __c23, 0) as any as S.Schema<UpdateCanonicalUrlRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<UpdateCanonicalUrlResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1446,6 +1600,7 @@ export const updateCanonicalUrl: API.OperationMethod<
 
 export type UpdateEnvironmentVariablesError =
   | AuthConfigMissingEnvironmentVariable
+  | RequiredEnvironmentVariable
   | EnvironmentVariableNameInvalid
   | MalformedAccessToken
   | BadDeployKey
@@ -1454,23 +1609,43 @@ export type UpdateEnvironmentVariablesError =
 /** Update environment variables Update one or many environment variables in a deployment. This will invalidate all subscriptions, since environment variables are accessible in queries but are not part of the cache key of a query result. */
 export const updateEnvironmentVariables: API.OperationMethod<
   UpdateEnvironmentVariablesRequest,
-  UpdateEnvironmentVariablesResponse,
+  UpdateEnvVarsResponse,
   UpdateEnvironmentVariablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(194, __c24, 2) as any as S.Schema<UpdateEnvironmentVariablesRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<UpdateEnvironmentVariablesResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<UpdateEnvironmentVariablesRequest>,
+  output: __S(204, __c25, 4) as any as S.Schema<UpdateEnvVarsResponse>,
   errors: [
     AuthConfigMissingEnvironmentVariable,
+    RequiredEnvironmentVariable,
     EnvironmentVariableNameInvalid,
     MalformedAccessToken,
     BadDeployKey,
     OperationNotPermitted,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateEnvironmentVariables",
+}));
+
+export type UpdateEnvironmentVariablesDryRunError = ConvexOpError;
+/** Dry run of an update of environment variables Report what `POST /update_environment_variables` would do with the same changes, without applying them. */
+export const updateEnvironmentVariablesDryRun: API.OperationMethod<
+  UpdateEnvironmentVariablesDryRunRequest,
+  UpdateEnvVarsResponse,
+  UpdateEnvironmentVariablesDryRunError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c26, 0) as any as S.Schema<UpdateEnvironmentVariablesDryRunRequest>,
+  output: __S(204, __c25, 4) as any as S.Schema<UpdateEnvVarsResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexDeploymentProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateEnvironmentVariablesDryRun",
 }));
 
 export type UpdateIntegrationError =
@@ -1480,14 +1655,14 @@ export type UpdateIntegrationError =
   | InvalidLogStreamId
   | LogStreamDoesntExist
   | ConvexOpError;
-/** Update integration Update an existing integration for the deployment. Omit a field to keep the existing value, and use `null` to unset a field. */
+/** Update integration Update an existing integration for the deployment. Omit a field to keep the existing value, and use `null` to unset a field. For S3 exports, `null` keeps the existing value too. */
 export const updateIntegration: API.OperationMethod<
   UpdateIntegrationRequest,
   UpdateIntegrationResponse,
   UpdateIntegrationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<UpdateIntegrationRequest>,
+  input: __S(216, __c27, 0) as any as S.Schema<UpdateIntegrationRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<UpdateIntegrationResponse>,
   errors: [
     MalformedAccessToken,
@@ -1496,6 +1671,7 @@ export const updateIntegration: API.OperationMethod<
     InvalidLogStreamId,
     LogStreamDoesntExist,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1516,7 +1692,7 @@ export const updateUsageLimit: API.OperationMethod<
   UpdateUsageLimitError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<UpdateUsageLimitRequest>,
+  input: __S(224, __c28, 0) as any as S.Schema<UpdateUsageLimitRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<UsageLimitResponse>,
   errors: [
     UsageLimitNotFound,
@@ -1525,6 +1701,7 @@ export const updateUsageLimit: API.OperationMethod<
     BadDeployKey,
     OperationNotPermitted,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1652,43 +1829,64 @@ function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/get_current_usage", code: 200 })),
-      ).annotate({ identifier: "GetCurrentUsageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          currentDay: S.Number.pipe(T.Body("current_day")),
-          currentMonth: S.Number.pipe(T.Body("current_month")),
-        }),
-      ).annotate({ identifier: "WindowUsageResponse" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          unit: S.String,
-          usage: __S(81, __c10, 1),
-        }),
-      ).annotate({ identifier: "MetricUsageResponse" });
-    case 3:
-      return S.Record(S.String, __S(82, __c10, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          metrics: __S(83, __c10, 3),
-          seedStatus: S.String,
-        }),
-      ).annotate({ identifier: "GetCurrentUsageResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/deployment_info", code: 200 })),
       ).annotate({ identifier: "GetDeploymentInfoRequest" });
     case 1:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
         identifier: "GetDeploymentInfoResponse",
       });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/imports/{id}", code: 200 })),
+      ).annotate({ identifier: "GetImportRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          componentPath: S.NullOr(S.String),
+          tableName: S.String,
+          existingDocuments: S.Number,
+          documentsToAdd: S.Number,
+          documentsToDelete: S.Number,
+        }),
+      ).annotate({ identifier: "ImportPlanTable" });
+    case 2:
+      return S.Array(__S(89, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          tables: __S(90, __c11, 2),
+        }),
+      ).annotate({ identifier: "ImportPlan" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ImportProgress" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          documentsWritten: S.Number,
+        }),
+      ).annotate({ identifier: "ImportResult" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          plan: S.optional(__S(91, __c11, 3)),
+          progress: S.optional(__S(92, __c11, 4)),
+          result: S.optional(__S(93, __c11, 5)),
+          error: S.optional(__S(92, __c11, 4)),
+          importId: S.String,
+          createdAt: S.String,
+        }),
+      ).annotate({ identifier: "GetImportResponse" });
   }
 }
 function __c12(j: number): any {
@@ -1922,21 +2120,54 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "UpdateEnvVarRequest" });
-    case 1:
-      return S.Array(__S(192, __c24, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          changes: __S(193, __c24, 1),
+          changes: __S(201, __c25, 1),
         }).pipe(T.Http({ method: "POST", uri: "/update_environment_variables", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentVariablesRequest" });
   }
 }
 function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UpdateEnvVarRequest" });
+    case 1:
+      return S.Array(__S(200, __c25, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          before: S.NullOr(S.Unknown),
+          after: S.NullOr(S.Unknown),
+          valueChanged: S.NullOr(S.Boolean),
+        }),
+      ).annotate({ identifier: "UpdateEnvVarResponse" });
+    case 3:
+      return S.Array(__S(202, __c25, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          changes: __S(203, __c25, 3),
+        }),
+      ).annotate({ identifier: "UpdateEnvVarsResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          changes: __S(201, __c25, 1),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/update_environment_variables_dry_run", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateEnvironmentVariablesDryRunRequest" });
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1947,7 +2178,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateIntegrationRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

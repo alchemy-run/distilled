@@ -10,6 +10,7 @@
  * downloads. The RFC-6902 patches in patches/<service>/*.json apply to the
  * Smithy models via finalizeConvert in scripts/convert.ts — never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -55,26 +56,10 @@ const spec: SdkSpec = {
   ],
 
   // Sensitive strings (a minted API key, stored credential values): Redacted
-  // on the way out, `string | Redacted` accepted on the way in.
+  // both ways: decoded values arrive Redacted, and a caller sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
-
-  // A download's whole response is its bytes.
-  shapeOverride: ({ name, def }) =>
-    def.type === "structure" &&
-    Object.keys(def.members ?? {}).length === 1 &&
-    def.members.body?.target === "smithy.api#Blob" &&
-    RAW_RESPONSE_TRAIT in (def.members.body.traits ?? {})
-      ? [
-          `export type ${name} = Uint8Array;`,
-          `export const ${name} = S.instanceOf(Uint8Array).pipe(T.BinaryResponse()) as S.Codec<${name}>;`,
-        ]
-      : undefined,
 
   // A `oneOf` in the spec is a plain value alternative — the TS type is the
   // case union, the schema stays opaque.
@@ -95,7 +80,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "SteelOpContext",
     commonErrorType: "SteelOpError",
-    commonErrorClasses: ["UnknownSteelError"],
+    serviceErrors: "SteelServiceErrors",
     protocol: "SteelProtocol",
     retry: "Retry.Retry",
   },

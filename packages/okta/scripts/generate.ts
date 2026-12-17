@@ -1,17 +1,19 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Okta
  * Effect SDK.
  *
  * Input:  .generated-specs/okta.json  (written by scripts/convert.ts)
- * Output: src/services/okta.ts  +  src/services/index.ts
+ * Output: src/services/okta.ts  +  src/services/index.ts, and the
+ *         operations convert marks unstable in src/unstable-services/okta.ts
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Okta's provider spec.
  * Okta keeps the wire's camelCase member names on the TS surface, so no
  * member renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -36,15 +38,11 @@ const oktaSpec: SdkSpec = {
   ],
 
   // Sensitive strings (API tokens, client secrets, passwords): the schema
-  // member carries T.SensitiveValue; the REST protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // member carries T.SensitiveValue; the protocol wraps decoded values in
+  // Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -67,7 +65,7 @@ const oktaSpec: SdkSpec = {
   operationDecl: {
     contextType: "OktaOpContext",
     commonErrorType: "OktaOpError",
-    commonErrorClasses: ["UnknownOktaError"],
+    serviceErrors: "OktaServiceErrors",
     protocol: "OktaProtocol",
     retry: "Retry.Retry",
   },
@@ -91,5 +89,6 @@ runGeneratorCli({
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: () => oktaSpec,
 });

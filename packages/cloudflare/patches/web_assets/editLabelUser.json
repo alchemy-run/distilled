@@ -1,0 +1,14 @@
+{
+  "description": "Align api_gateway#LabelsUserEdit with distilled cloudflare/api-gateway patchLabelUser",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#EditLabelUser/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#LabelNotFound"
+        }
+      ]
+    }
+  ]
+}

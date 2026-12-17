@@ -1,0 +1,15 @@
+{
+  "description": "DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id} on a missing provider config answers code 7002; type it ProviderConfigNotFound (shape in _errors.json), as the SDK did before the OpenAPI move, when it transcribed the route and the error from the distilled SDK. openapi.json now has the operation, request and response.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai_gateway#DeleteGatewayProvider/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.cloudflare.ai_gateway#ProviderConfigNotFound"
+        }
+      ]
+    }
+  ]
+}

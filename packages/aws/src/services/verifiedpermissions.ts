@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { awsServiceErrorsWith } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -194,18 +195,18 @@ export interface BatchGetPolicyInput {
   requests: BatchGetPolicyInputItem[];
 }
 export type PolicyType = "STATIC" | "TEMPLATE_LINKED" | (string & {});
-export type StaticPolicyDescription = string | redacted.Redacted<string>;
-export type PolicyStatement = string | redacted.Redacted<string>;
+export type StaticPolicyDescription = redacted.Redacted<string>;
+export type PolicyStatement = redacted.Redacted<string>;
 export interface StaticPolicyDefinitionDetail {
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
 }
 export type PolicyTemplateId = string;
-export type EntityType = string | redacted.Redacted<string>;
-export type EntityId = string | redacted.Redacted<string>;
+export type EntityType = redacted.Redacted<string>;
+export type EntityId = redacted.Redacted<string>;
 export interface EntityIdentifier {
-  entityType: string | redacted.Redacted<string>;
-  entityId: string | redacted.Redacted<string>;
+  entityType: redacted.Redacted<string>;
+  entityId: redacted.Redacted<string>;
 }
 export interface TemplateLinkedPolicyDefinitionDetail {
   policyTemplateId: string;
@@ -245,13 +246,13 @@ export interface BatchGetPolicyOutput {
 }
 export type BooleanAttribute = boolean;
 export type LongAttribute = number;
-export type StringAttribute = string | redacted.Redacted<string>;
+export type StringAttribute = redacted.Redacted<string>;
 export type SetAttribute = AttributeValue[];
 export type RecordAttribute = { [key: string]: AttributeValue | undefined };
-export type IpAddr = string | redacted.Redacted<string>;
-export type Decimal = string | redacted.Redacted<string>;
-export type DatetimeAttribute = string | redacted.Redacted<string>;
-export type Duration = string | redacted.Redacted<string>;
+export type IpAddr = redacted.Redacted<string>;
+export type Decimal = redacted.Redacted<string>;
+export type DatetimeAttribute = redacted.Redacted<string>;
+export type Duration = redacted.Redacted<string>;
 export type AttributeValue =
   | {
       boolean: boolean;
@@ -293,7 +294,7 @@ export type AttributeValue =
       boolean?: undefined;
       entityIdentifier?: undefined;
       long?: undefined;
-      string: string | redacted.Redacted<string>;
+      string: redacted.Redacted<string>;
       set?: undefined;
       record?: undefined;
       ipaddr?: undefined;
@@ -332,7 +333,7 @@ export type AttributeValue =
       string?: undefined;
       set?: undefined;
       record?: undefined;
-      ipaddr: string | redacted.Redacted<string>;
+      ipaddr: redacted.Redacted<string>;
       decimal?: undefined;
       datetime?: undefined;
       duration?: undefined;
@@ -345,7 +346,7 @@ export type AttributeValue =
       set?: undefined;
       record?: undefined;
       ipaddr?: undefined;
-      decimal: string | redacted.Redacted<string>;
+      decimal: redacted.Redacted<string>;
       datetime?: undefined;
       duration?: undefined;
     }
@@ -358,7 +359,7 @@ export type AttributeValue =
       record?: undefined;
       ipaddr?: undefined;
       decimal?: undefined;
-      datetime: string | redacted.Redacted<string>;
+      datetime: redacted.Redacted<string>;
       duration?: undefined;
     }
   | {
@@ -371,7 +372,7 @@ export type AttributeValue =
       ipaddr?: undefined;
       decimal?: undefined;
       datetime?: undefined;
-      duration: string | redacted.Redacted<string>;
+      duration: redacted.Redacted<string>;
     };
 export type EntityAttributes = { [key: string]: AttributeValue | undefined };
 export type ParentList = EntityIdentifier[];
@@ -418,7 +419,7 @@ export type CedarTagValue =
       boolean?: undefined;
       entityIdentifier?: undefined;
       long?: undefined;
-      string: string | redacted.Redacted<string>;
+      string: redacted.Redacted<string>;
       set?: undefined;
       record?: undefined;
       ipaddr?: undefined;
@@ -457,7 +458,7 @@ export type CedarTagValue =
       string?: undefined;
       set?: undefined;
       record?: undefined;
-      ipaddr: string | redacted.Redacted<string>;
+      ipaddr: redacted.Redacted<string>;
       decimal?: undefined;
       datetime?: undefined;
       duration?: undefined;
@@ -470,7 +471,7 @@ export type CedarTagValue =
       set?: undefined;
       record?: undefined;
       ipaddr?: undefined;
-      decimal: string | redacted.Redacted<string>;
+      decimal: redacted.Redacted<string>;
       datetime?: undefined;
       duration?: undefined;
     }
@@ -483,7 +484,7 @@ export type CedarTagValue =
       record?: undefined;
       ipaddr?: undefined;
       decimal?: undefined;
-      datetime: string | redacted.Redacted<string>;
+      datetime: redacted.Redacted<string>;
       duration?: undefined;
     }
   | {
@@ -496,7 +497,7 @@ export type CedarTagValue =
       ipaddr?: undefined;
       decimal?: undefined;
       datetime?: undefined;
-      duration: string | redacted.Redacted<string>;
+      duration: redacted.Redacted<string>;
     };
 export type EntityCedarTags = { [key: string]: CedarTagValue | undefined };
 export interface EntityItem {
@@ -506,20 +507,20 @@ export interface EntityItem {
   tags?: { [key: string]: CedarTagValue | undefined } | undefined;
 }
 export type EntityList = EntityItem[];
-export type CedarJson = string | redacted.Redacted<string>;
+export type CedarJson = redacted.Redacted<string>;
 export type EntitiesDefinition =
   | { entityList: EntityItem[]; cedarJson?: undefined }
-  | { entityList?: undefined; cedarJson: string | redacted.Redacted<string> };
-export type ActionType = string | redacted.Redacted<string>;
-export type ActionId = string | redacted.Redacted<string>;
+  | { entityList?: undefined; cedarJson: redacted.Redacted<string> };
+export type ActionType = redacted.Redacted<string>;
+export type ActionId = redacted.Redacted<string>;
 export interface ActionIdentifier {
-  actionType: string | redacted.Redacted<string>;
-  actionId: string | redacted.Redacted<string>;
+  actionType: redacted.Redacted<string>;
+  actionId: redacted.Redacted<string>;
 }
 export type ContextMap = { [key: string]: AttributeValue | undefined };
 export type ContextDefinition =
   | { contextMap: { [key: string]: AttributeValue | undefined }; cedarJson?: undefined }
-  | { contextMap?: undefined; cedarJson: string | redacted.Redacted<string> };
+  | { contextMap?: undefined; cedarJson: redacted.Redacted<string> };
 export interface BatchIsAuthorizedInputItem {
   principal?: EntityIdentifier | undefined;
   action?: ActionIdentifier | undefined;
@@ -551,7 +552,7 @@ export type BatchIsAuthorizedOutputList = BatchIsAuthorizedOutputItem[];
 export interface BatchIsAuthorizedOutput {
   results: BatchIsAuthorizedOutputItem[];
 }
-export type Token = string | redacted.Redacted<string>;
+export type Token = redacted.Redacted<string>;
 export interface BatchIsAuthorizedWithTokenInputItem {
   action?: ActionIdentifier | undefined;
   resource?: EntityIdentifier | undefined;
@@ -560,8 +561,8 @@ export interface BatchIsAuthorizedWithTokenInputItem {
 export type BatchIsAuthorizedWithTokenInputList = BatchIsAuthorizedWithTokenInputItem[];
 export interface BatchIsAuthorizedWithTokenInput {
   policyStoreId: string;
-  identityToken?: string | redacted.Redacted<string> | undefined;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  identityToken?: redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
   entities?: EntitiesDefinition | undefined;
   requests: BatchIsAuthorizedWithTokenInputItem[];
 }
@@ -578,40 +579,40 @@ export interface BatchIsAuthorizedWithTokenOutput {
 }
 export type IdempotencyToken = string;
 export type UserPoolArn = string;
-export type ClientId = string | redacted.Redacted<string>;
-export type ClientIds = (string | redacted.Redacted<string>)[];
-export type GroupEntityType = string | redacted.Redacted<string>;
+export type ClientId = redacted.Redacted<string>;
+export type ClientIds = redacted.Redacted<string>[];
+export type GroupEntityType = redacted.Redacted<string>;
 export interface CognitoGroupConfiguration {
-  groupEntityType: string | redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface CognitoUserPoolConfiguration {
   userPoolArn: string;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
   groupConfiguration?: CognitoGroupConfiguration | undefined;
 }
 export type Issuer = string;
-export type EntityIdPrefix = string | redacted.Redacted<string>;
-export type Claim = string | redacted.Redacted<string>;
+export type EntityIdPrefix = redacted.Redacted<string>;
+export type Claim = redacted.Redacted<string>;
 export interface OpenIdConnectGroupConfiguration {
-  groupClaim: string | redacted.Redacted<string>;
-  groupEntityType: string | redacted.Redacted<string>;
+  groupClaim: redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export type Audience = string;
 export type Audiences = string[];
 export interface OpenIdConnectAccessTokenConfiguration {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
   audiences?: string[] | undefined;
 }
 export interface OpenIdConnectIdentityTokenConfiguration {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
 }
 export type OpenIdConnectTokenSelection =
   | { accessTokenOnly: OpenIdConnectAccessTokenConfiguration; identityTokenOnly?: undefined }
   | { accessTokenOnly?: undefined; identityTokenOnly: OpenIdConnectIdentityTokenConfiguration };
 export interface OpenIdConnectConfiguration {
   issuer: string;
-  entityIdPrefix?: string | redacted.Redacted<string> | undefined;
+  entityIdPrefix?: redacted.Redacted<string> | undefined;
   groupConfiguration?: OpenIdConnectGroupConfiguration | undefined;
   tokenSelection: OpenIdConnectTokenSelection;
 }
@@ -624,12 +625,12 @@ export type Configuration =
       cognitoUserPoolConfiguration?: undefined;
       openIdConnectConfiguration: OpenIdConnectConfiguration;
     };
-export type PrincipalEntityType = string | redacted.Redacted<string>;
+export type PrincipalEntityType = redacted.Redacted<string>;
 export interface CreateIdentitySourceInput {
   clientToken?: string | undefined;
   policyStoreId: string;
   configuration: Configuration;
-  principalEntityType?: string | redacted.Redacted<string> | undefined;
+  principalEntityType?: redacted.Redacted<string> | undefined;
 }
 export type IdentitySourceId = string;
 export interface CreateIdentitySourceOutput {
@@ -639,8 +640,8 @@ export interface CreateIdentitySourceOutput {
   policyStoreId: string;
 }
 export interface StaticPolicyDefinition {
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
 }
 export interface TemplateLinkedPolicyDefinition {
   policyTemplateId: string;
@@ -673,7 +674,7 @@ export type ValidationMode = "OFF" | "STRICT" | (string & {});
 export interface ValidationSettings {
   mode: ValidationMode;
 }
-export type PolicyStoreDescription = string | redacted.Redacted<string>;
+export type PolicyStoreDescription = redacted.Redacted<string>;
 export type DeletionProtection = "ENABLED" | "DISABLED" | (string & {});
 export type KmsKey = string;
 export type EncryptionContextKey = string;
@@ -692,7 +693,7 @@ export type TagMap = { [key: string]: string | undefined };
 export interface CreatePolicyStoreInput {
   clientToken?: string | undefined;
   validationSettings: ValidationSettings;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   deletionProtection?: DeletionProtection | undefined;
   encryptionSettings?: EncryptionSettings | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -715,13 +716,13 @@ export interface CreatePolicyStoreAliasOutput {
   aliasArn: string;
   createdAt: Date;
 }
-export type PolicyTemplateDescription = string | redacted.Redacted<string>;
+export type PolicyTemplateDescription = redacted.Redacted<string>;
 export type PolicyTemplateName = string;
 export interface CreatePolicyTemplateInput {
   clientToken?: string | undefined;
   policyStoreId: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
   name?: string | undefined;
 }
 export interface CreatePolicyTemplateOutput {
@@ -762,31 +763,31 @@ export interface GetIdentitySourceInput {
 export type DiscoveryUrl = string;
 export type OpenIdIssuer = "COGNITO" | (string & {});
 export interface IdentitySourceDetails {
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
   userPoolArn?: string | undefined;
   discoveryUrl?: string | undefined;
   openIdIssuer?: OpenIdIssuer | undefined;
 }
 export interface CognitoGroupConfigurationDetail {
-  groupEntityType?: string | redacted.Redacted<string> | undefined;
+  groupEntityType?: redacted.Redacted<string> | undefined;
 }
 export interface CognitoUserPoolConfigurationDetail {
   userPoolArn: string;
-  clientIds: (string | redacted.Redacted<string>)[];
+  clientIds: redacted.Redacted<string>[];
   issuer: string;
   groupConfiguration?: CognitoGroupConfigurationDetail | undefined;
 }
 export interface OpenIdConnectGroupConfigurationDetail {
-  groupClaim: string | redacted.Redacted<string>;
-  groupEntityType: string | redacted.Redacted<string>;
+  groupClaim: redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface OpenIdConnectAccessTokenConfigurationDetail {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
   audiences?: string[] | undefined;
 }
 export interface OpenIdConnectIdentityTokenConfigurationDetail {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
 }
 export type OpenIdConnectTokenSelectionDetail =
   | { accessTokenOnly: OpenIdConnectAccessTokenConfigurationDetail; identityTokenOnly?: undefined }
@@ -796,7 +797,7 @@ export type OpenIdConnectTokenSelectionDetail =
     };
 export interface OpenIdConnectConfigurationDetail {
   issuer: string;
-  entityIdPrefix?: string | redacted.Redacted<string> | undefined;
+  entityIdPrefix?: redacted.Redacted<string> | undefined;
   groupConfiguration?: OpenIdConnectGroupConfigurationDetail | undefined;
   tokenSelection: OpenIdConnectTokenSelectionDetail;
 }
@@ -815,7 +816,7 @@ export interface GetIdentitySourceOutput {
   identitySourceId: string;
   lastUpdatedDate: Date;
   policyStoreId: string;
-  principalEntityType: string | redacted.Redacted<string>;
+  principalEntityType: redacted.Redacted<string>;
   configuration?: ConfigurationDetail | undefined;
 }
 export interface GetPolicyInput {
@@ -853,7 +854,7 @@ export interface GetPolicyStoreOutput {
   validationSettings: ValidationSettings;
   createdDate: Date;
   lastUpdatedDate: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   deletionProtection?: DeletionProtection | undefined;
   encryptionState?: EncryptionState | undefined;
   cedarVersion?: CedarVersion | undefined;
@@ -877,8 +878,8 @@ export interface GetPolicyTemplateInput {
 export interface GetPolicyTemplateOutput {
   policyStoreId: string;
   policyTemplateId: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
   createdDate: Date;
   lastUpdatedDate: Date;
   name?: string | undefined;
@@ -886,15 +887,15 @@ export interface GetPolicyTemplateOutput {
 export interface GetSchemaInput {
   policyStoreId: string;
 }
-export type SchemaJson = string | redacted.Redacted<string>;
-export type Namespace = string | redacted.Redacted<string>;
-export type NamespaceList = (string | redacted.Redacted<string>)[];
+export type SchemaJson = redacted.Redacted<string>;
+export type Namespace = redacted.Redacted<string>;
+export type NamespaceList = redacted.Redacted<string>[];
 export interface GetSchemaOutput {
   policyStoreId: string;
-  schema: string | redacted.Redacted<string>;
+  schema: redacted.Redacted<string>;
   createdDate: Date;
   lastUpdatedDate: Date;
-  namespaces?: (string | redacted.Redacted<string>)[] | undefined;
+  namespaces?: redacted.Redacted<string>[] | undefined;
 }
 export interface IsAuthorizedInput {
   policyStoreId: string;
@@ -911,8 +912,8 @@ export interface IsAuthorizedOutput {
 }
 export interface IsAuthorizedWithTokenInput {
   policyStoreId: string;
-  identityToken?: string | redacted.Redacted<string> | undefined;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  identityToken?: redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
   action?: ActionIdentifier | undefined;
   resource?: EntityIdentifier | undefined;
   context?: ContextDefinition | undefined;
@@ -927,7 +928,7 @@ export interface IsAuthorizedWithTokenOutput {
 export type NextToken = string;
 export type ListIdentitySourcesMaxResults = number;
 export interface IdentitySourceFilter {
-  principalEntityType?: string | redacted.Redacted<string> | undefined;
+  principalEntityType?: redacted.Redacted<string> | undefined;
 }
 export type IdentitySourceFilters = IdentitySourceFilter[];
 export interface ListIdentitySourcesInput {
@@ -937,38 +938,38 @@ export interface ListIdentitySourcesInput {
   filters?: IdentitySourceFilter[] | undefined;
 }
 export interface IdentitySourceItemDetails {
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
   userPoolArn?: string | undefined;
   discoveryUrl?: string | undefined;
   openIdIssuer?: OpenIdIssuer | undefined;
 }
 export interface CognitoGroupConfigurationItem {
-  groupEntityType?: string | redacted.Redacted<string> | undefined;
+  groupEntityType?: redacted.Redacted<string> | undefined;
 }
 export interface CognitoUserPoolConfigurationItem {
   userPoolArn: string;
-  clientIds: (string | redacted.Redacted<string>)[];
+  clientIds: redacted.Redacted<string>[];
   issuer: string;
   groupConfiguration?: CognitoGroupConfigurationItem | undefined;
 }
 export interface OpenIdConnectGroupConfigurationItem {
-  groupClaim: string | redacted.Redacted<string>;
-  groupEntityType: string | redacted.Redacted<string>;
+  groupClaim: redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface OpenIdConnectAccessTokenConfigurationItem {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
   audiences?: string[] | undefined;
 }
 export interface OpenIdConnectIdentityTokenConfigurationItem {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
 }
 export type OpenIdConnectTokenSelectionItem =
   | { accessTokenOnly: OpenIdConnectAccessTokenConfigurationItem; identityTokenOnly?: undefined }
   | { accessTokenOnly?: undefined; identityTokenOnly: OpenIdConnectIdentityTokenConfigurationItem };
 export interface OpenIdConnectConfigurationItem {
   issuer: string;
-  entityIdPrefix?: string | redacted.Redacted<string> | undefined;
+  entityIdPrefix?: redacted.Redacted<string> | undefined;
   groupConfiguration?: OpenIdConnectGroupConfigurationItem | undefined;
   tokenSelection: OpenIdConnectTokenSelectionItem;
 }
@@ -987,7 +988,7 @@ export interface IdentitySourceItem {
   identitySourceId: string;
   lastUpdatedDate: Date;
   policyStoreId: string;
-  principalEntityType: string | redacted.Redacted<string>;
+  principalEntityType: redacted.Redacted<string>;
   configuration?: ConfigurationItem | undefined;
 }
 export type IdentitySources = IdentitySourceItem[];
@@ -1012,7 +1013,7 @@ export interface ListPoliciesInput {
   filter?: PolicyFilter | undefined;
 }
 export interface StaticPolicyDefinitionItem {
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface TemplateLinkedPolicyDefinitionItem {
   policyTemplateId: string;
@@ -1069,7 +1070,7 @@ export interface PolicyStoreItem {
   arn: string;
   createdDate: Date;
   lastUpdatedDate?: Date | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type PolicyStoreList = PolicyStoreItem[];
 export interface ListPolicyStoresOutput {
@@ -1084,7 +1085,7 @@ export interface ListPolicyTemplatesInput {
 export interface PolicyTemplateItem {
   policyStoreId: string;
   policyTemplateId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdDate: Date;
   lastUpdatedDate: Date;
   name?: string | undefined;
@@ -1101,14 +1102,14 @@ export interface ListTagsForResourceInput {
 export interface ListTagsForResourceOutput {
   tags?: { [key: string]: string | undefined } | undefined;
 }
-export type SchemaDefinition = { cedarJson: string | redacted.Redacted<string> };
+export type SchemaDefinition = { cedarJson: redacted.Redacted<string> };
 export interface PutSchemaInput {
   policyStoreId: string;
   definition: SchemaDefinition;
 }
 export interface PutSchemaOutput {
   policyStoreId: string;
-  namespaces: (string | redacted.Redacted<string>)[];
+  namespaces: redacted.Redacted<string>[];
   createdDate: Date;
   lastUpdatedDate: Date;
 }
@@ -1124,24 +1125,24 @@ export interface UntagResourceInput {
 }
 export interface UntagResourceOutput {}
 export interface UpdateCognitoGroupConfiguration {
-  groupEntityType: string | redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface UpdateCognitoUserPoolConfiguration {
   userPoolArn: string;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
   groupConfiguration?: UpdateCognitoGroupConfiguration | undefined;
 }
 export interface UpdateOpenIdConnectGroupConfiguration {
-  groupClaim: string | redacted.Redacted<string>;
-  groupEntityType: string | redacted.Redacted<string>;
+  groupClaim: redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface UpdateOpenIdConnectAccessTokenConfiguration {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
   audiences?: string[] | undefined;
 }
 export interface UpdateOpenIdConnectIdentityTokenConfiguration {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
 }
 export type UpdateOpenIdConnectTokenSelection =
   | { accessTokenOnly: UpdateOpenIdConnectAccessTokenConfiguration; identityTokenOnly?: undefined }
@@ -1151,7 +1152,7 @@ export type UpdateOpenIdConnectTokenSelection =
     };
 export interface UpdateOpenIdConnectConfiguration {
   issuer: string;
-  entityIdPrefix?: string | redacted.Redacted<string> | undefined;
+  entityIdPrefix?: redacted.Redacted<string> | undefined;
   groupConfiguration?: UpdateOpenIdConnectGroupConfiguration | undefined;
   tokenSelection: UpdateOpenIdConnectTokenSelection;
 }
@@ -1168,7 +1169,7 @@ export interface UpdateIdentitySourceInput {
   policyStoreId: string;
   identitySourceId: string;
   updateConfiguration: UpdateConfiguration;
-  principalEntityType?: string | redacted.Redacted<string> | undefined;
+  principalEntityType?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateIdentitySourceOutput {
   createdDate: Date;
@@ -1177,8 +1178,8 @@ export interface UpdateIdentitySourceOutput {
   policyStoreId: string;
 }
 export interface UpdateStaticPolicyDefinition {
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
 }
 export type UpdatePolicyDefinition = { static: UpdateStaticPolicyDefinition };
 export interface UpdatePolicyInput {
@@ -1202,7 +1203,7 @@ export interface UpdatePolicyStoreInput {
   policyStoreId: string;
   validationSettings: ValidationSettings;
   deletionProtection?: DeletionProtection | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatePolicyStoreOutput {
   policyStoreId: string;
@@ -1213,8 +1214,8 @@ export interface UpdatePolicyStoreOutput {
 export interface UpdatePolicyTemplateInput {
   policyStoreId: string;
   policyTemplateId: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
   name?: string | undefined;
 }
 export interface UpdatePolicyTemplateOutput {
@@ -1260,12 +1261,13 @@ export const batchGetPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1602, __c50, 2) as any as S.Schema<BatchGetPolicyInput>,
   output: __S(1607, __c50, 7) as any as S.Schema<BatchGetPolicyOutput>,
-  errors: [
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetPolicy",
@@ -1297,13 +1299,13 @@ export const batchIsAuthorized: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(34, __c1, 2) as any as S.Schema<BatchIsAuthorizedInput>,
   output: __S(37, __c1, 5) as any as S.Schema<BatchIsAuthorizedOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchIsAuthorized",
@@ -1335,13 +1337,13 @@ export const batchIsAuthorizedWithToken: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(130, __c4, 2) as any as S.Schema<BatchIsAuthorizedWithTokenInput>,
   output: __S(133, __c4, 5) as any as S.Schema<BatchIsAuthorizedWithTokenOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchIsAuthorizedWithToken",
@@ -1381,15 +1383,13 @@ export const createIdentitySource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<CreateIdentitySourceInput>,
   output: __S(291, __c9, 3) as any as S.Schema<CreateIdentitySourceOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
-    ServiceQuotaExceededException,
+  errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateIdentitySource",
@@ -1425,15 +1425,13 @@ export const createPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<CreatePolicyInput>,
   output: __S(384, __c12, 0) as any as S.Schema<CreatePolicyOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
-    ServiceQuotaExceededException,
+  errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePolicy",
@@ -1464,14 +1462,13 @@ export const createPolicyStore: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(418, __c13, 2) as any as S.Schema<CreatePolicyStoreInput>,
   output: __S(512, __c16, 0) as any as S.Schema<CreatePolicyStoreOutput>,
-  errors: [
-    ConflictException,
-    ServiceQuotaExceededException,
+  errors: [ConflictException, ServiceQuotaExceededException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePolicyStore",
@@ -1503,15 +1500,13 @@ export const createPolicyStoreAlias: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<CreatePolicyStoreAliasInput>,
   output: __S(545, __c17, 1) as any as S.Schema<CreatePolicyStoreAliasOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
-    ServiceQuotaExceededException,
+  errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePolicyStoreAlias",
@@ -1541,15 +1536,13 @@ export const createPolicyTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreatePolicyTemplateInput>,
   output: __S(608, __c19, 0) as any as S.Schema<CreatePolicyTemplateOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
-    ServiceQuotaExceededException,
+  errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePolicyTemplate",
@@ -1576,14 +1569,13 @@ export const deleteIdentitySource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<DeleteIdentitySourceInput>,
   output: __S(672, __c21, 0) as any as S.Schema<DeleteIdentitySourceOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
+  errors: [ConflictException, ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIdentitySource",
@@ -1612,14 +1604,13 @@ export const deletePolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<DeletePolicyInput>,
   output: __S(672, __c21, 0) as any as S.Schema<DeletePolicyOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
+  errors: [ConflictException, ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePolicy",
@@ -1647,13 +1638,13 @@ export const deletePolicyStore: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<DeletePolicyStoreInput>,
   output: __S(672, __c21, 0) as any as S.Schema<DeletePolicyStoreOutput>,
-  errors: [
-    InvalidStateException,
+  errors: [InvalidStateException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePolicyStore",
@@ -1688,14 +1679,13 @@ export const deletePolicyStoreAlias: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<DeletePolicyStoreAliasInput>,
   output: __S(672, __c21, 0) as any as S.Schema<DeletePolicyStoreAliasOutput>,
-  errors: [
-    InvalidStateException,
-    ResourceNotFoundException,
+  errors: [InvalidStateException, ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePolicyStoreAlias",
@@ -1724,14 +1714,13 @@ export const deletePolicyTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<DeletePolicyTemplateInput>,
   output: __S(672, __c21, 0) as any as S.Schema<DeletePolicyTemplateOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
+  errors: [ConflictException, ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePolicyTemplate",
@@ -1757,13 +1746,13 @@ export const getIdentitySource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<GetIdentitySourceInput>,
   output: __S(868, __c27, 4) as any as S.Schema<GetIdentitySourceOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIdentitySource",
@@ -1789,13 +1778,13 @@ export const getPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<GetPolicyInput>,
   output: __S(897, __c28, 1) as any as S.Schema<GetPolicyOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPolicy",
@@ -1821,13 +1810,13 @@ export const getPolicyStore: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<GetPolicyStoreInput>,
   output: __S(931, __c29, 3) as any as S.Schema<GetPolicyStoreOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPolicyStore",
@@ -1853,13 +1842,13 @@ export const getPolicyStoreAlias: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<GetPolicyStoreAliasInput>,
   output: __S(992, __c31, 0) as any as S.Schema<GetPolicyStoreAliasOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPolicyStoreAlias",
@@ -1885,13 +1874,13 @@ export const getPolicyTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<GetPolicyTemplateInput>,
   output: __S(1025, __c32, 1) as any as S.Schema<GetPolicyTemplateOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPolicyTemplate",
@@ -1917,13 +1906,13 @@ export const getSchema: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<GetSchemaInput>,
   output: __S(1057, __c33, 1) as any as S.Schema<GetSchemaOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSchema",
@@ -1949,13 +1938,13 @@ export const isAuthorized: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<IsAuthorizedInput>,
   output: __S(1089, __c34, 1) as any as S.Schema<IsAuthorizedOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "IsAuthorized",
@@ -1985,13 +1974,13 @@ export const isAuthorizedWithToken: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<IsAuthorizedWithTokenInput>,
   output: __S(1121, __c35, 1) as any as S.Schema<IsAuthorizedWithTokenOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "IsAuthorizedWithToken",
@@ -2018,13 +2007,13 @@ export const listIdentitySources: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1154, __c36, 2) as any as S.Schema<ListIdentitySourcesInput>,
   output: __S(1156, __c36, 4) as any as S.Schema<ListIdentitySourcesOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIdentitySources",
@@ -2057,13 +2046,13 @@ export const listPolicies: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1186, __c37, 2) as any as S.Schema<ListPoliciesInput>,
   output: __S(1191, __c37, 7) as any as S.Schema<ListPoliciesOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPolicies",
@@ -2095,12 +2084,13 @@ export const listPolicyStoreAliases: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1217, __c38, 1) as any as S.Schema<ListPolicyStoreAliasesInput>,
   output: __S(1219, __c38, 3) as any as S.Schema<ListPolicyStoreAliasesOutput>,
-  errors: [
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPolicyStoreAliases",
@@ -2132,12 +2122,13 @@ export const listPolicyStores: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<ListPolicyStoresInput>,
   output: __S(1251, __c39, 3) as any as S.Schema<ListPolicyStoresOutput>,
-  errors: [
+  errors: [],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPolicyStores",
@@ -2170,13 +2161,13 @@ export const listPolicyTemplates: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<ListPolicyTemplatesInput>,
   output: __S(1283, __c40, 3) as any as S.Schema<ListPolicyTemplatesOutput>,
-  errors: [
-    ResourceNotFoundException,
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPolicyTemplates",
@@ -2208,13 +2199,13 @@ export const listTagsForResource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<ListTagsForResourceInput>,
   output: __S(1313, __c41, 1) as any as S.Schema<ListTagsForResourceOutput>,
-  errors: [
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
-    ResourceNotFoundException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -2244,15 +2235,13 @@ export const putSchema: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1345, __c42, 1) as any as S.Schema<PutSchemaInput>,
   output: __S(1346, __c42, 2) as any as S.Schema<PutSchemaOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
-    ServiceQuotaExceededException,
+  errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutSchema",
@@ -2285,14 +2274,13 @@ export const tagResource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<TagResourceInput>,
   output: __S(672, __c21, 0) as any as S.Schema<TagResourceOutput>,
-  errors: [
+  errors: [ResourceNotFoundException, TooManyTagsException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
-    ResourceNotFoundException,
     ThrottlingException,
-    TooManyTagsException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -2318,13 +2306,13 @@ export const untagResource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<UntagResourceInput>,
   output: __S(672, __c21, 0) as any as S.Schema<UntagResourceOutput>,
-  errors: [
+  errors: [ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
-    ResourceNotFoundException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -2353,14 +2341,13 @@ export const updateIdentitySource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<UpdateIdentitySourceInput>,
   output: __S(291, __c9, 3) as any as S.Schema<UpdateIdentitySourceOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
+  errors: [ConflictException, ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateIdentitySource",
@@ -2410,15 +2397,13 @@ export const updatePolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1473, __c46, 1) as any as S.Schema<UpdatePolicyInput>,
   output: __S(384, __c12, 0) as any as S.Schema<UpdatePolicyOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
-    ServiceQuotaExceededException,
+  errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePolicy",
@@ -2447,14 +2432,13 @@ export const updatePolicyStore: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<UpdatePolicyStoreInput>,
   output: __S(512, __c16, 0) as any as S.Schema<UpdatePolicyStoreOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
+  errors: [ConflictException, ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePolicyStore",
@@ -2485,14 +2469,13 @@ export const updatePolicyTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<UpdatePolicyTemplateInput>,
   output: __S(608, __c19, 0) as any as S.Schema<UpdatePolicyTemplateOutput>,
-  errors: [
-    ConflictException,
-    ResourceNotFoundException,
+  errors: [ConflictException, ResourceNotFoundException],
+  serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
-  ],
+  ),
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePolicyTemplate",

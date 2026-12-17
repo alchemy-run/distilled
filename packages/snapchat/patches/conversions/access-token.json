@@ -1,0 +1,41 @@
+{
+  "description": "Every Conversions API operation declares the credential as a required `access_token` query parameter. Snap documents that query parameter as the way to send the token (https://developers.snap.com/api/marketing-api/Conversions-API/UsingTheAPI: `POST https://tr.snapchat.com/v3/{PIXEL_ID}/events?access_token={TOKEN}`; https://developers.snap.com/api/marketing-api/Conversions-API/VerifySetUp for the three /events/validate routes). SnapchatConversionsProtocol (src/protocol.ts) adds it to every request from the Credentials layer, as a Redacted URL parameter, so remove the per-call input member: a caller configures the token once, in a layer.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.snapchat.conversions#SendEventRequest/members/access_token/traits/smithy.api#httpQuery",
+      "value": "access_token"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.snapchat.conversions#SendEventRequest/members/access_token"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.snapchat.conversions#SendValidationEventRequest/members/access_token/traits/smithy.api#httpQuery",
+      "value": "access_token"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.snapchat.conversions#SendValidationEventRequest/members/access_token"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.snapchat.conversions#GetValidationLogsRequest/members/access_token/traits/smithy.api#httpQuery",
+      "value": "access_token"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.snapchat.conversions#GetValidationLogsRequest/members/access_token"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.snapchat.conversions#GetValidationStatsRequest/members/access_token/traits/smithy.api#httpQuery",
+      "value": "access_token"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.snapchat.conversions#GetValidationStatsRequest/members/access_token"
+    }
+  ]
+}

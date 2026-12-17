@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { PosthogServiceErrors } from "../errors.ts";
 import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -38,7 +39,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CallToolBlocked | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -54,7 +58,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CallToolBlocked | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** * `api_key` - API Key * `oauth` - OAuth */
@@ -63,7 +70,6 @@ export interface CreateMcpServerInstallationRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   display_name?: string | undefined;
-  url?: string | undefined;
   auth_type?: MCPAuthTypeEnum | (string & {}) | undefined;
   is_enabled?: boolean | undefined;
 }
@@ -80,7 +86,10 @@ export interface MCPServerInstallation {
   /** Brand domain from the linked template, rendered via the logo.dev icon proxy. Empty if custom install (no template). */
   icon_domain?: string | undefined;
   display_name?: string | undefined;
-  url?: string | undefined;
+  /** URL of the MCP server. Only the installation owner and project admins get the full URL, which can carry a credential. Everyone else gets its origin (scheme and host). Match an installation to its server by gateway_server_id or template_id, not by URL. */
+  url: string;
+  /** True when url holds only the server's origin because its full URL is hidden from the requester. A hidden URL can equal a catalog template's URL without being that server. */
+  url_hidden: boolean;
   /** Installation description, falling back to the linked template description. */
   description?: string | undefined;
   auth_type?: MCPAuthTypeEnum | undefined;
@@ -129,7 +138,6 @@ export interface CreateMcpServerInstallationsProxyRequest {
   /** A UUID string identifying this mcp server installation. */
   id: string;
   display_name?: string | undefined;
-  url?: string | undefined;
   auth_type?: MCPAuthTypeEnum | (string & {}) | undefined;
   is_enabled?: boolean | undefined;
 }
@@ -271,11 +279,13 @@ export interface McpServerInstallationsInstallCustomCreateRequest {
   project_id: string;
   name?: string | undefined;
   url?: string | undefined;
+  /** ID of a server already registered in this project's gateway, to connect to it without its URL. Send either url or gateway_server_id. */
+  gateway_server_id?: string | undefined;
   auth_type?: InstallCustomAuthTypeEnum | (string & {}) | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   description?: string | undefined;
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   install_source?: InstallSourceEnum | (string & {}) | undefined;
   posthog_code_callback_url?: string | undefined;
   /** 'personal' is per-user; 'shared' makes the credential available to project members. PostHog agents get access to the connection automatically; see agent_scope. * `personal` - personal * `shared` - shared */
@@ -294,7 +304,7 @@ export interface McpServerInstallationsInstallTemplateCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   template_id?: string | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   install_source?: InstallSourceEnum | (string & {}) | undefined;
   posthog_code_callback_url?: string | undefined;
   /** 'personal' is per-user; 'shared' makes the credential available to project members. PostHog agents get access to the connection automatically; see agent_scope. * `personal` - personal * `shared` - shared */
@@ -312,7 +322,6 @@ export interface McpServerInstallationsToolsRefreshCreateRequest {
   /** A UUID string identifying this mcp server installation. */
   id: string;
   display_name?: string | undefined;
-  url?: string | undefined;
   auth_type?: MCPAuthTypeEnum | (string & {}) | undefined;
   is_enabled?: boolean | undefined;
 }
@@ -328,7 +337,6 @@ export interface UpdateMcpServerInstallationRequest {
   /** A UUID string identifying this mcp server installation. */
   id: string;
   display_name?: string | undefined;
-  url?: string | undefined;
   auth_type?: MCPAuthTypeEnum | (string & {}) | undefined;
   is_enabled?: boolean | undefined;
 }
@@ -373,6 +381,7 @@ export const createMcpServerInstallation: API.OperationMethod<
   input: __S(88, __c11, 0) as any as S.Schema<CreateMcpServerInstallationRequest>,
   output: __S(96, __c12, 0) as any as S.Schema<MCPServerInstallation>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -390,6 +399,7 @@ export const createMcpServerInstallationsCallTool: API.OperationMethod<
   input: __S(104, __c13, 0) as any as S.Schema<CreateMcpServerInstallationsCallToolRequest>,
   output: __S(106, __c13, 2) as any as S.Schema<CallToolResponse>,
   errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -406,6 +416,7 @@ export const createMcpServerInstallationsProxy: API.OperationMethod<
   input: __S(120, __c15, 0) as any as S.Schema<CreateMcpServerInstallationsProxyRequest>,
   output: __S(128, __c16, 0) as any as S.Schema<CreateMcpServerInstallationsProxyResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -423,6 +434,7 @@ export const createMcpServerInstallationsShare: API.OperationMethod<
   input: __S(136, __c17, 0) as any as S.Schema<CreateMcpServerInstallationsShareRequest>,
   output: __S(96, __c12, 0) as any as S.Schema<MCPServerInstallation>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -439,6 +451,7 @@ export const getMcpServerInstallation: API.OperationMethod<
   input: __S(144, __c18, 0) as any as S.Schema<GetMcpServerInstallationRequest>,
   output: __S(96, __c12, 0) as any as S.Schema<MCPServerInstallation>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -456,6 +469,7 @@ export const getMcpServerInstallationsAvailableTool: API.OperationMethod<
   input: __S(152, __c19, 0) as any as S.Schema<GetMcpServerInstallationsAvailableToolRequest>,
   output: __S(157, __c19, 5) as any as S.Schema<AvailableToolsResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -472,6 +486,7 @@ export const getMcpServerInstallationsTool: API.OperationMethod<
   input: __S(160, __c20, 0) as any as S.Schema<GetMcpServerInstallationsToolRequest>,
   output: __S(169, __c21, 1) as any as S.Schema<PaginatedMCPServerInstallationToolList>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -488,6 +503,7 @@ export const listMcpServerInstallations: API.OperationMethod<
   input: __S(184, __c23, 0) as any as S.Schema<ListMcpServerInstallationsRequest>,
   output: __S(186, __c23, 2) as any as S.Schema<PaginatedMCPServerInstallationList>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -505,6 +521,7 @@ export const mcpServerInstallationsAuthorizeRetrieve: API.OperationMethod<
   input: __S(8, __c1, 0) as any as S.Schema<McpServerInstallationsAuthorizeRetrieveRequest>,
   output: __S(128, __c16, 0) as any as S.Schema<McpServerInstallationsAuthorizeRetrieveResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -521,6 +538,7 @@ export const mcpServerInstallationsDestroy: API.OperationMethod<
   input: __S(16, __c2, 0) as any as S.Schema<McpServerInstallationsDestroyRequest>,
   output: __S(128, __c16, 0) as any as S.Schema<McpServerInstallationsDestroyResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -537,6 +555,7 @@ export const mcpServerInstallationsInstallCustomCreate: API.OperationMethod<
   input: __S(24, __c3, 0) as any as S.Schema<McpServerInstallationsInstallCustomCreateRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<OAuthRedirectResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -553,6 +572,7 @@ export const mcpServerInstallationsInstallTemplateCreate: API.OperationMethod<
   input: __S(40, __c5, 0) as any as S.Schema<McpServerInstallationsInstallTemplateCreateRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<OAuthRedirectResponse>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -569,6 +589,7 @@ export const mcpServerInstallationsToolsRefreshCreate: API.OperationMethod<
   input: __S(48, __c6, 0) as any as S.Schema<McpServerInstallationsToolsRefreshCreateRequest>,
   output: __S(169, __c21, 1) as any as S.Schema<PaginatedMCPServerInstallationToolList>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -586,6 +607,7 @@ export const mcpServerInstallationsUnshareCreate: API.OperationMethod<
   input: __S(56, __c7, 0) as any as S.Schema<McpServerInstallationsUnshareCreateRequest>,
   output: __S(96, __c12, 0) as any as S.Schema<MCPServerInstallation>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -602,6 +624,7 @@ export const updateMcpServerInstallation: API.OperationMethod<
   input: __S(64, __c8, 0) as any as S.Schema<UpdateMcpServerInstallationRequest>,
   output: __S(96, __c12, 0) as any as S.Schema<MCPServerInstallation>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -618,6 +641,7 @@ export const updateMcpServerInstallationsPartial: API.OperationMethod<
   input: __S(72, __c9, 0) as any as S.Schema<UpdateMcpServerInstallationsPartialRequest>,
   output: __S(96, __c12, 0) as any as S.Schema<MCPServerInstallation>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -634,6 +658,7 @@ export const updateMcpServerInstallationsToolsPartial: API.OperationMethod<
   input: __S(80, __c10, 0) as any as S.Schema<UpdateMcpServerInstallationsToolsPartialRequest>,
   output: __S(176, __c22, 0) as any as S.Schema<MCPServerInstallationTool>,
   errors: [],
+  serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -698,6 +723,7 @@ function __c3(j: number): any {
           project_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           url: S.optional(S.String),
+          gateway_server_id: S.optional(S.String),
           auth_type: S.optional(S.String),
           api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           description: S.optional(S.String),
@@ -761,7 +787,6 @@ function __c6(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
         }).pipe(
@@ -799,7 +824,6 @@ function __c8(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
         }).pipe(
@@ -858,7 +882,6 @@ function __c11(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
         }).pipe(
@@ -883,7 +906,8 @@ function __c12(j: number): any {
           icon_key: S.optional(S.String),
           icon_domain: S.optional(S.String),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
+          url: S.String,
+          url_hidden: S.Boolean,
           description: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
@@ -942,7 +966,6 @@ function __c15(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
         }).pipe(

@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownXataError } from "../errors.ts";
+import { XataServiceErrors } from "../errors.ts";
 import { XataProtocol, type XataOpError, type XataOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -45,7 +45,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | VercelError | ResourceError | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -68,6 +71,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | AuthErrorResponse
     | Error400Body
@@ -75,6 +80,7 @@ export class Conflict
     | ResourceError
     | ErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -98,6 +104,8 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | AuthErrorResponse
     | Error401Body
@@ -106,6 +114,7 @@ export class Forbidden
     | Error401Body2
     | ErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -128,6 +137,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body
     | ResourceError
@@ -135,6 +146,7 @@ export class NotFound
     | ErrorResponse
     | AuthErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Log attribute to filter on. */
@@ -325,6 +337,31 @@ export interface BackupConfiguration {
 }
 /** The mode used to discriminate between types of branches. */
 export type CreateBranchRequestMode = "inherit" | "custom";
+/** Arbitrary PostgreSQL configuration parameters for the cluster */
+export type ClusterConfigurationPostgresConfigurationParametersMap = {
+  [key: string]: string | undefined;
+};
+/** List of PostgreSQL extensions and libraries to preload */
+export type ClusterConfigurationPreloadLibrariesList = Array<string>;
+/** Configuration details for a database cluster backing a branch */
+export interface ClusterConfiguration {
+  /** Geographic region where the cluster will be deployed */
+  region: string;
+  /** Branch storage in GiB (gigabytes) */
+  storage?: number | undefined;
+  /** The instance type according to the xata instance types available */
+  instanceType: string;
+  /** PostgreSQL image to use for the database instances */
+  image: string;
+  /** Number of replicas in the branch. Every child branch is created with no replicas. This can be updated. */
+  replicas: number;
+  /** Arbitrary PostgreSQL configuration parameters for the cluster */
+  postgresConfigurationParameters?:
+    | ClusterConfigurationPostgresConfigurationParametersMap
+    | undefined;
+  /** List of PostgreSQL extensions and libraries to preload */
+  preloadLibraries?: ClusterConfigurationPreloadLibrariesList | undefined;
+}
 export interface CreateBranchRequest {
   /** Unique identifier of the organization containing the project */
   organizationID: string;
@@ -338,6 +375,9 @@ export interface CreateBranchRequest {
   backupConfiguration?: BackupConfiguration | undefined;
   /** The mode used to discriminate between types of branches. */
   mode: CreateBranchRequestMode | (string & {});
+  /** If present, the branch will inherit the parent branch configuration and data */
+  parentID?: string | undefined;
+  configuration?: ClusterConfiguration | undefined;
 }
 /** Basic metadata about a branch, used in response to create/update operations */
 export interface BranchShortMetadata {
@@ -354,11 +394,13 @@ export interface BranchShortMetadata {
   /** Identifier of the parent branch if this is a derived branch, null otherwise */
   parentID?: string | null | undefined;
   /** Deprecated: retrieve the connection string from the branch credentials endpoint (GET .../branches/{branchID}/credentials) instead. The hostname in this connection string carries a -deprecated marker in its first DNS label. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
+  connectionString?: Redacted.Redacted<string> | null | undefined;
   /** Geographic region where the branch is deployed */
   region: string;
   /** Whether the branch allows public access without authentication */
   publicAccess: boolean;
+  /** Whether backups are enabled for the newly created branch. Only set in responses to branch creation. */
+  backupsEnabled?: boolean | undefined;
 }
 export interface CreateGithubAppInstallationRequest {
   /** Unique identifier of the organization */
@@ -489,7 +531,7 @@ export interface FullAPIKey {
   /** Timestamp of the last time the key was used (null if never) */
   last_used: string | null;
   /** The actual API key token */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** ID of the user that created this API key */
   created_by?: string | null | undefined;
   /** ID of the API key that created this API key */
@@ -522,7 +564,7 @@ export interface CreateOrganizationSSOProviderRequest {
   /** OAuth client ID the organization registered with the provider */
   client_id: string;
   /** OAuth client secret. Write-only: it is stored in Keycloak and is never returned by this API. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** An identity provider serving one of the organization's verified domains. The client secret is write-only and is never returned. */
 export interface OrganizationSSOProvider {
@@ -740,31 +782,6 @@ export interface BranchStatus {
   /** Details about each individual database instance in the cluster */
   instances: BranchStatusInstancesList;
 }
-/** Arbitrary PostgreSQL configuration parameters for the cluster */
-export type ClusterConfigurationPostgresConfigurationParametersMap = {
-  [key: string]: string | undefined;
-};
-/** List of PostgreSQL extensions and libraries to preload */
-export type ClusterConfigurationPreloadLibrariesList = Array<string>;
-/** Configuration details for a database cluster backing a branch */
-export interface ClusterConfiguration {
-  /** Geographic region where the cluster will be deployed */
-  region: string;
-  /** Branch storage in GiB (gigabytes) */
-  storage?: number | undefined;
-  /** The instance type according to the xata instance types available */
-  instanceType: string;
-  /** PostgreSQL image to use for the database instances */
-  image: string;
-  /** Number of replicas in the branch. Every child branch is created with no replicas. This can be updated. */
-  replicas: number;
-  /** Arbitrary PostgreSQL configuration parameters for the cluster */
-  postgresConfigurationParameters?:
-    | ClusterConfigurationPostgresConfigurationParametersMap
-    | undefined;
-  /** List of PostgreSQL extensions and libraries to preload */
-  preloadLibraries?: ClusterConfigurationPreloadLibrariesList | undefined;
-}
 /** Detailed metadata about a branch, including its status and configuration */
 export interface BranchMetadata {
   /** Unique identifier for the branch */
@@ -783,10 +800,10 @@ export interface BranchMetadata {
   region: string;
   status: BranchStatus;
   /** Deprecated: retrieve the connection string from the branch credentials endpoint (GET .../branches/{branchID}/credentials) instead. The hostname in this connection string carries a -deprecated marker in its first DNS label. */
-  connectionString: string | Redacted.Redacted<string> | null;
+  connectionString: Redacted.Redacted<string> | null;
   /** Whether the branch allows public access without authentication */
   publicAccess: boolean;
-  /** Whether the branch is in a region that supports backups */
+  /** Whether backups are enabled for this branch */
   backupsEnabled: boolean;
   scaleToZero: ScaleToZeroConfiguration;
   configuration: ClusterConfiguration;
@@ -931,7 +948,7 @@ export interface BranchCredentials {
   /** Username for accessing the branch database */
   username: string;
   /** Password for accessing the branch database */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Hostname for accessing the branch database */
   hostname: string;
   /** Port for accessing the branch database */
@@ -939,7 +956,7 @@ export interface BranchCredentials {
   /** Name of the database to connect to */
   dbname: string;
   /** Database connection string for accessing this branch. It carries no sslmode parameter, clients choose their own TLS settings. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
 }
 export interface GetBranchPostgresConfigRequest {
   /** Unique identifier of the organization containing the project */
@@ -1253,7 +1270,7 @@ export interface BranchListMetadata {
   region: string;
   /** Whether the branch allows public access without authentication */
   publicAccess: boolean;
-  /** Whether the branch is in a region that supports backups */
+  /** Whether the branch's region supports backups. A branch can still have backups disabled; see the branch details for its actual state. */
   backupsEnabled: boolean;
 }
 /** Array of branch objects with their metadata */
@@ -1522,7 +1539,7 @@ export interface Secret {
   /** Environment variable name. */
   name: string;
   /** Default value, used when no per-environment override applies. */
-  value: string;
+  value: Redacted.Redacted<string>;
   /** Per-environment values that override value for that Vercel environment. */
   environmentOverrides?: SecretEnvironmentOverrides | undefined;
 }
@@ -1815,7 +1832,7 @@ export interface UpdateOrganizationSSOProviderRequest {
   /** OAuth client ID the organization registered with the provider */
   client_id: string;
   /** OAuth client secret. Write-only: it is stored in Keycloak and is never returned by this API. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** Partial configuration update for a project */
 export interface UpdateProjectConfiguration {
@@ -1837,7 +1854,7 @@ export type UpsertInstallationRequestScopesList = Array<string>;
 export type UpsertInstallationRequestAcceptedPoliciesMap = { [key: string]: string | undefined };
 export interface InstallationCredentials {
   /** Installation access token that authenticates our outbound Partner API calls to Vercel. Stored encrypted at rest. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Token type (e.g. "Bearer"). */
   token_type: string;
 }
@@ -1985,9 +2002,10 @@ export const branchLogs2: API.OperationMethod<
   BranchLogs2Error,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(706, __c44, 2) as any as S.Schema<BranchLogsRequest>,
-  output: __S(709, __c44, 5) as any as S.Schema<BranchLogs>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  input: __S(674, __c42, 2) as any as S.Schema<BranchLogsRequest>,
+  output: __S(677, __c42, 5) as any as S.Schema<BranchLogs>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2002,9 +2020,10 @@ export const branchMetrics2: API.OperationMethod<
   BranchMetrics2Error,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(913, __c57, 1) as any as S.Schema<BranchMetricsRequest>,
-  output: __S(920, __c57, 8) as any as S.Schema<BranchMetrics>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  input: __S(881, __c55, 1) as any as S.Schema<BranchMetricsRequest>,
+  output: __S(888, __c55, 8) as any as S.Schema<BranchMetrics>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2019,9 +2038,10 @@ export const claimOrganizationSSODomain: API.OperationMethod<
   ClaimOrganizationSSODomainError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<ClaimOrganizationSSODomainRequest>,
-  output: __S(1121, __c70, 1) as any as S.Schema<OrganizationSSODomain>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownXataError],
+  input: __S(1072, __c67, 0) as any as S.Schema<ClaimOrganizationSSODomainRequest>,
+  output: __S(1089, __c68, 1) as any as S.Schema<OrganizationSSODomain>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2036,9 +2056,10 @@ export const createBillingCheckoutSession: API.OperationMethod<
   CreateBillingCheckoutSessionError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<CreateBillingCheckoutSessionRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<BillingCheckoutSessionResponse>,
-  errors: [BadRequest, Forbidden, UnknownXataError],
+  input: __S(1264, __c79, 0) as any as S.Schema<CreateBillingCheckoutSessionRequest>,
+  output: __S(1280, __c80, 0) as any as S.Schema<BillingCheckoutSessionResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2053,9 +2074,10 @@ export const createBillingPaymentMethodSession: API.OperationMethod<
   CreateBillingPaymentMethodSessionError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<CreateBillingPaymentMethodSessionRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<BillingPaymentMethodSessionResponse>,
-  errors: [BadRequest, Forbidden, UnknownXataError],
+  input: __S(1456, __c91, 0) as any as S.Schema<CreateBillingPaymentMethodSessionRequest>,
+  output: __S(1280, __c80, 0) as any as S.Schema<BillingPaymentMethodSessionResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2070,9 +2092,10 @@ export const createBranch: API.OperationMethod<
   CreateBranchError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<CreateBranchRequest>,
+  input: __S(1536, __c96, 0) as any as S.Schema<CreateBranchRequest>,
   output: __S(1616, __c101, 0) as any as S.Schema<BranchShortMetadata>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2089,7 +2112,8 @@ export const createGithubAppInstallation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<CreateGithubAppInstallationRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<GithubInstallation>,
-  errors: [BadRequest, Conflict, UnknownXataError],
+  errors: [BadRequest, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2106,7 +2130,8 @@ export const createGithubRepository: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<CreateGithubRepositoryRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<GithubRepository>,
-  errors: [BadRequest, Conflict, UnknownXataError],
+  errors: [BadRequest, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2123,7 +2148,8 @@ export const createOrganization: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<CreateOrganizationRequest>,
   output: __S(112, __c7, 0) as any as S.Schema<Organization>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2140,7 +2166,8 @@ export const createOrganizationAPIKey: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<CreateOrganizationAPIKeyRequest>,
   output: __S(145, __c9, 1) as any as S.Schema<CreateOrganizationAPIKeyResponse>,
-  errors: [BadRequest, UnknownXataError],
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2162,7 +2189,8 @@ export const createOrganizationInvitation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<CreateOrganizationInvitationRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<CreateOrganizationInvitationResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownXataError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2179,7 +2207,8 @@ export const createOrganizationSSOProvider: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<CreateOrganizationSSOProviderRequest>,
   output: __S(208, __c13, 0) as any as S.Schema<OrganizationSSOProvider>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownXataError],
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2196,7 +2225,8 @@ export const createProject: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<CreateProjectRequest>,
   output: __S(245, __c15, 5) as any as S.Schema<Project>,
-  errors: [BadRequest, UnknownXataError],
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2213,7 +2243,8 @@ export const createUserAPIKey: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<CreateUserAPIKeyRequest>,
   output: __S(145, __c9, 1) as any as S.Schema<CreateUserAPIKeyResponse>,
-  errors: [BadRequest, UnknownXataError],
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2230,7 +2261,8 @@ export const deleteBranch: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<DeleteBranchRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteBranchResponse>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2247,7 +2279,8 @@ export const deleteGithubRepository: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<DeleteGithubRepositoryRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteGithubRepositoryResponse>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2264,7 +2297,8 @@ export const deleteInstallation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<DeleteInstallationRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteInstallationResponse>,
-  errors: [Forbidden, Conflict, UnknownXataError],
+  errors: [Forbidden, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2281,7 +2315,8 @@ export const deleteOrganization: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<DeleteOrganizationRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteOrganizationResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2298,7 +2333,8 @@ export const deleteOrganizationAPIKeys: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<DeleteOrganizationAPIKeysRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteOrganizationAPIKeysResponse>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2315,7 +2351,8 @@ export const deleteOrganizationInvitation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<DeleteOrganizationInvitationRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteOrganizationInvitationResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2332,7 +2369,8 @@ export const deleteOrganizationSSODomain: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c23, 0) as any as S.Schema<DeleteOrganizationSSODomainRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteOrganizationSSODomainResponse>,
-  errors: [Forbidden, Conflict, UnknownXataError],
+  errors: [Forbidden, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2349,7 +2387,8 @@ export const deleteOrganizationSSOProvider: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<DeleteOrganizationSSOProviderRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteOrganizationSSOProviderResponse>,
-  errors: [Forbidden, UnknownXataError],
+  errors: [Forbidden],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2366,7 +2405,8 @@ export const deleteProject: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(400, __c25, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteProjectResponse>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2383,7 +2423,8 @@ export const deleteResource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c26, 0) as any as S.Schema<DeleteResourceRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteResourceResponse>,
-  errors: [Forbidden, NotFound, UnknownXataError],
+  errors: [Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2400,7 +2441,8 @@ export const deleteUserAPIKeys: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c27, 0) as any as S.Schema<DeleteUserAPIKeysRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<DeleteUserAPIKeysResponse>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2417,7 +2459,8 @@ export const describeBranch: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c28, 0) as any as S.Schema<DescribeBranchRequest>,
   output: __S(453, __c28, 5) as any as S.Schema<BranchMetadata>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2432,9 +2475,10 @@ export const getBackup: API.OperationMethod<
   GetBackupError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetBackupRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<BackupMetadata>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  input: __S(464, __c29, 0) as any as S.Schema<GetBackupRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<BackupMetadata>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2449,9 +2493,10 @@ export const getBillingCustomer: API.OperationMethod<
   GetBillingCustomerError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetBillingCustomerRequest>,
-  output: __S(549, __c34, 5) as any as S.Schema<BillingCustomerResponse>,
-  errors: [Forbidden, NotFound, UnknownXataError],
+  input: __S(496, __c31, 0) as any as S.Schema<GetBillingCustomerRequest>,
+  output: __S(517, __c32, 5) as any as S.Schema<BillingCustomerResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2466,9 +2511,10 @@ export const getBillingInvoices: API.OperationMethod<
   GetBillingInvoicesError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<GetBillingInvoicesRequest>,
-  output: __S(564, __c35, 4) as any as S.Schema<BillingInvoicesResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  input: __S(528, __c33, 0) as any as S.Schema<GetBillingInvoicesRequest>,
+  output: __S(532, __c33, 4) as any as S.Schema<BillingInvoicesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2483,9 +2529,10 @@ export const getBillingUpcomingInvoice: API.OperationMethod<
   GetBillingUpcomingInvoiceError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetBillingUpcomingInvoiceRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<BillingUpcomingInvoiceResponse>,
-  errors: [Forbidden, NotFound, UnknownXataError],
+  input: __S(544, __c34, 0) as any as S.Schema<GetBillingUpcomingInvoiceRequest>,
+  output: __S(545, __c34, 1) as any as S.Schema<BillingUpcomingInvoiceResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2500,9 +2547,10 @@ export const getBranchCredentials: API.OperationMethod<
   GetBranchCredentialsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<GetBranchCredentialsRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<BranchCredentials>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  input: __S(560, __c35, 0) as any as S.Schema<GetBranchCredentialsRequest>,
+  output: __S(561, __c35, 1) as any as S.Schema<BranchCredentials>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2517,9 +2565,10 @@ export const getBranchPostgresConfig: API.OperationMethod<
   GetBranchPostgresConfigError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetBranchPostgresConfigRequest>,
-  output: __S(612, __c38, 4) as any as S.Schema<PostgresConfigDetails>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  input: __S(576, __c36, 0) as any as S.Schema<GetBranchPostgresConfigRequest>,
+  output: __S(580, __c36, 4) as any as S.Schema<PostgresConfigDetails>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2534,9 +2583,10 @@ export const getGithubRepository: API.OperationMethod<
   GetGithubRepositoryError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetGithubRepositoryRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<GetGithubRepositoryResponse>,
-  errors: [BadRequest, UnknownXataError],
+  input: __S(592, __c37, 0) as any as S.Schema<GetGithubRepositoryRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<GetGithubRepositoryResponse>,
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2551,9 +2601,10 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetOrganizationRequest>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetOrganizationRequest>,
   output: __S(112, __c7, 0) as any as S.Schema<Organization>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2568,9 +2619,10 @@ export const getOrganizationInvitation: API.OperationMethod<
   GetOrganizationInvitationError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<GetOrganizationInvitationRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<OrganizationInvitation>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  input: __S(624, __c39, 0) as any as S.Schema<GetOrganizationInvitationRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<OrganizationInvitation>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2585,9 +2637,10 @@ export const getOrganizationLimits: API.OperationMethod<
   GetOrganizationLimitsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetOrganizationLimitsRequest>,
-  output: __S(689, __c43, 1) as any as S.Schema<GetOrganizationLimitsResponse>,
-  errors: [Forbidden, UnknownXataError],
+  input: __S(656, __c41, 0) as any as S.Schema<GetOrganizationLimitsRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<GetOrganizationLimitsResponse>,
+  errors: [Forbidden],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2602,9 +2655,10 @@ export const getOrganizationMembershipLimits: API.OperationMethod<
   GetOrganizationMembershipLimitsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetOrganizationMembershipLimitsRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<OrganizationMembershipLimits>,
-  errors: [Forbidden, UnknownXataError],
+  input: __S(704, __c44, 0) as any as S.Schema<GetOrganizationMembershipLimitsRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<OrganizationMembershipLimits>,
+  errors: [Forbidden],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2619,9 +2673,10 @@ export const getOrganizationsList: API.OperationMethod<
   GetOrganizationsListError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<GetOrganizationsListRequest>,
-  output: __S(755, __c47, 3) as any as S.Schema<GetOrganizationsListResponse>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  input: __S(720, __c45, 0) as any as S.Schema<GetOrganizationsListRequest>,
+  output: __S(723, __c45, 3) as any as S.Schema<GetOrganizationsListResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2636,9 +2691,10 @@ export const getOrganizationSSO: API.OperationMethod<
   GetOrganizationSSOError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<GetOrganizationSSORequest>,
-  output: __S(771, __c48, 3) as any as S.Schema<OrganizationSSO>,
-  errors: [Forbidden, UnknownXataError],
+  input: __S(736, __c46, 0) as any as S.Schema<GetOrganizationSSORequest>,
+  output: __S(739, __c46, 3) as any as S.Schema<OrganizationSSO>,
+  errors: [Forbidden],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2653,9 +2709,10 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<GetProjectRequest>,
+  input: __S(752, __c47, 0) as any as S.Schema<GetProjectRequest>,
   output: __S(245, __c15, 5) as any as S.Schema<Project>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2670,9 +2727,10 @@ export const getProjectLimits: API.OperationMethod<
   GetProjectLimitsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetProjectLimitsRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<EffectiveProjectLimits>,
-  errors: [UnknownXataError],
+  input: __S(768, __c48, 0) as any as S.Schema<GetProjectLimitsRequest>,
+  output: __S(769, __c48, 1) as any as S.Schema<EffectiveProjectLimits>,
+  errors: [],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2687,9 +2745,10 @@ export const getResource: API.OperationMethod<
   GetResourceError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<GetResourceRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<Resource>,
-  errors: [Forbidden, NotFound, UnknownXataError],
+  input: __S(784, __c49, 0) as any as S.Schema<GetResourceRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<Resource>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2704,9 +2763,10 @@ export const githubWebhook: API.OperationMethod<
   GithubWebhookError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<GithubWebhookRequest>,
+  input: __S(816, __c51, 0) as any as S.Schema<GithubWebhookRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<GithubWebhookResponse>,
-  errors: [BadRequest, UnknownXataError],
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2721,9 +2781,10 @@ export const listBackups: API.OperationMethod<
   ListBackupsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ListBackupsRequest>,
-  output: __S(866, __c54, 2) as any as S.Schema<ListBackupsResponse>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  input: __S(832, __c52, 0) as any as S.Schema<ListBackupsRequest>,
+  output: __S(834, __c52, 2) as any as S.Schema<ListBackupsResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2738,9 +2799,10 @@ export const listBillingPlansForProduct: API.OperationMethod<
   ListBillingPlansForProductError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ListBillingPlansForProductRequest>,
-  output: __S(887, __c55, 7) as any as S.Schema<ListBillingPlansResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  input: __S(848, __c53, 0) as any as S.Schema<ListBillingPlansForProductRequest>,
+  output: __S(855, __c53, 7) as any as S.Schema<ListBillingPlansResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2755,9 +2817,10 @@ export const listBranches: API.OperationMethod<
   ListBranchesError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ListBranchesRequest>,
-  output: __S(899, __c56, 3) as any as S.Schema<ListBranchesResponse>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  input: __S(864, __c54, 0) as any as S.Schema<ListBranchesRequest>,
+  output: __S(867, __c54, 3) as any as S.Schema<ListBranchesResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2772,9 +2835,10 @@ export const listExtensions: API.OperationMethod<
   ListExtensionsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ListExtensionsRequest>,
-  output: __S(931, __c58, 3) as any as S.Schema<ListExtensionsResponse>,
-  errors: [BadRequest, UnknownXataError],
+  input: __S(896, __c56, 0) as any as S.Schema<ListExtensionsRequest>,
+  output: __S(899, __c56, 3) as any as S.Schema<ListExtensionsResponse>,
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2789,9 +2853,10 @@ export const listGithubAppInstallations: API.OperationMethod<
   ListGithubAppInstallationsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ListGithubAppInstallationsRequest>,
-  output: __S(946, __c59, 2) as any as S.Schema<ListGithubAppInstallationsResponse>,
-  errors: [BadRequest, UnknownXataError],
+  input: __S(912, __c57, 0) as any as S.Schema<ListGithubAppInstallationsRequest>,
+  output: __S(914, __c57, 2) as any as S.Schema<ListGithubAppInstallationsResponse>,
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2806,9 +2871,10 @@ export const listImages: API.OperationMethod<
   ListImagesError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ListImagesRequest>,
-  output: __S(963, __c60, 3) as any as S.Schema<ListImagesResponse>,
-  errors: [BadRequest, UnknownXataError],
+  input: __S(928, __c58, 0) as any as S.Schema<ListImagesRequest>,
+  output: __S(931, __c58, 3) as any as S.Schema<ListImagesResponse>,
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2823,9 +2889,10 @@ export const listInstanceTypes: API.OperationMethod<
   ListInstanceTypesError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ListInstanceTypesRequest>,
-  output: __S(979, __c61, 3) as any as S.Schema<ListInstanceTypesResponse>,
-  errors: [BadRequest, UnknownXataError],
+  input: __S(944, __c59, 0) as any as S.Schema<ListInstanceTypesRequest>,
+  output: __S(947, __c59, 3) as any as S.Schema<ListInstanceTypesResponse>,
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2840,9 +2907,10 @@ export const listOrganizationAPIKeys: API.OperationMethod<
   ListOrganizationAPIKeysError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<ListOrganizationAPIKeysRequest>,
-  output: __S(1010, __c63, 2) as any as S.Schema<ListOrganizationAPIKeysResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  input: __S(960, __c60, 0) as any as S.Schema<ListOrganizationAPIKeysRequest>,
+  output: __S(978, __c61, 2) as any as S.Schema<ListOrganizationAPIKeysResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2857,9 +2925,10 @@ export const listOrganizationInvitations: API.OperationMethod<
   ListOrganizationInvitationsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<ListOrganizationInvitationsRequest>,
-  output: __S(1026, __c64, 2) as any as S.Schema<ListOrganizationInvitationsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  input: __S(992, __c62, 0) as any as S.Schema<ListOrganizationInvitationsRequest>,
+  output: __S(994, __c62, 2) as any as S.Schema<ListOrganizationInvitationsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2874,9 +2943,10 @@ export const listOrganizationMembers: API.OperationMethod<
   ListOrganizationMembersError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<ListOrganizationMembersRequest>,
-  output: __S(1043, __c65, 3) as any as S.Schema<ListOrganizationMembersResponse>,
-  errors: [UnknownXataError],
+  input: __S(1008, __c63, 0) as any as S.Schema<ListOrganizationMembersRequest>,
+  output: __S(1011, __c63, 3) as any as S.Schema<ListOrganizationMembersResponse>,
+  errors: [],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2891,9 +2961,10 @@ export const listOrganizationRoles: API.OperationMethod<
   ListOrganizationRolesError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<ListOrganizationRolesRequest>,
-  output: __S(1059, __c66, 3) as any as S.Schema<ListOrganizationRolesResponse>,
-  errors: [Forbidden, NotFound, UnknownXataError],
+  input: __S(1024, __c64, 0) as any as S.Schema<ListOrganizationRolesRequest>,
+  output: __S(1027, __c64, 3) as any as S.Schema<ListOrganizationRolesResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2908,9 +2979,10 @@ export const listProjects: API.OperationMethod<
   ListProjectsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<ListProjectsRequest>,
-  output: __S(1074, __c67, 2) as any as S.Schema<ListProjectsResponse>,
-  errors: [BadRequest, UnknownXataError],
+  input: __S(1040, __c65, 0) as any as S.Schema<ListProjectsRequest>,
+  output: __S(1042, __c65, 2) as any as S.Schema<ListProjectsResponse>,
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2925,9 +2997,10 @@ export const listRegions: API.OperationMethod<
   ListRegionsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<ListRegionsRequest>,
-  output: __S(1091, __c68, 3) as any as S.Schema<ListRegionsResponse>,
-  errors: [BadRequest, UnknownXataError],
+  input: __S(1056, __c66, 0) as any as S.Schema<ListRegionsRequest>,
+  output: __S(1059, __c66, 3) as any as S.Schema<ListRegionsResponse>,
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2942,9 +3015,10 @@ export const listUserAPIKeys: API.OperationMethod<
   ListUserAPIKeysError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<ListUserAPIKeysRequest>,
-  output: __S(1010, __c63, 2) as any as S.Schema<ListUserAPIKeysResponse>,
-  errors: [BadRequest, UnknownXataError],
+  input: __S(1104, __c69, 0) as any as S.Schema<ListUserAPIKeysRequest>,
+  output: __S(978, __c61, 2) as any as S.Schema<ListUserAPIKeysResponse>,
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2959,9 +3033,10 @@ export const orbWebhook: API.OperationMethod<
   OrbWebhookError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<OrbWebhookRequest>,
+  input: __S(1120, __c70, 0) as any as S.Schema<OrbWebhookRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<OrbWebhookResponse>,
-  errors: [BadRequest, UnknownXataError],
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2976,9 +3051,10 @@ export const provisionResource: API.OperationMethod<
   ProvisionResourceError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<ProvisionResourceRequest>,
-  output: __S(1172, __c73, 4) as any as S.Schema<ProvisionedResource>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownXataError],
+  input: __S(1136, __c71, 0) as any as S.Schema<ProvisionResourceRequest>,
+  output: __S(1140, __c71, 4) as any as S.Schema<ProvisionedResource>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2989,9 +3065,10 @@ export type QueryError = BadRequest | Forbidden | NotFound | Conflict | XataOpEr
 /** Execute SQL query Execute a single SQL query or a batch of queries against a PostgreSQL branch. **Authentication:** send the branch's PostgreSQL connection string in the `Connection-String` header. The control-plane API key (Bearer token) is **not** accepted on the gateway host. **Routing:** the target branch, region, and endpoint type are taken from the hostname embedded in the connection string, which must match the request host. See the `Connection-String` security scheme for the host format. **Single query:** provide `query` (and optional `params`) at the top level. **Batch:** provide `queries` as an array of query objects, or send the request body as a JSON array. Batch queries execute within a single transaction. **Errors:** PostgreSQL errors return 400 with their SQLSTATE in `code` and their diagnostic fields. A 503 means the gateway could not reach the database: `08001` when a connection cannot be established and `08006` when an established connection fails. A 503 does not guarantee that replaying a write is safe: a connection failure can leave its outcome unknown. */
 export const query: API.OperationMethod<QueryRequest, QueryResponse, QueryError, XataOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(1187, __c74, 3) as any as S.Schema<QueryRequest>,
-    output: __S(1188, __c74, 4) as any as S.Schema<QueryResponse>,
-    errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownXataError],
+    input: __S(1155, __c72, 3) as any as S.Schema<QueryRequest>,
+    output: __S(1156, __c72, 4) as any as S.Schema<QueryResponse>,
+    errors: [BadRequest, Forbidden, NotFound, Conflict],
+    serviceErrors: XataServiceErrors,
     protocol: XataProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3006,9 +3083,10 @@ export const registerMarketplace: API.OperationMethod<
   RegisterMarketplaceError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1201, __c75, 1) as any as S.Schema<RegisterMarketplaceRequest>,
+  input: __S(1169, __c73, 1) as any as S.Schema<RegisterMarketplaceRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<RegisterMarketplaceResponse>,
-  errors: [BadRequest, Conflict, UnknownXataError],
+  errors: [BadRequest, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3023,9 +3101,10 @@ export const removeOrganizationMember: API.OperationMethod<
   RemoveOrganizationMemberError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<RemoveOrganizationMemberRequest>,
+  input: __S(1184, __c74, 0) as any as S.Schema<RemoveOrganizationMemberRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<RemoveOrganizationMemberResponse>,
-  errors: [BadRequest, Conflict, UnknownXataError],
+  errors: [BadRequest, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3040,9 +3119,10 @@ export const requestOrganizationDeletion: API.OperationMethod<
   RequestOrganizationDeletionError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<RequestOrganizationDeletionRequest>,
+  input: __S(1200, __c75, 0) as any as S.Schema<RequestOrganizationDeletionRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<RequestOrganizationDeletionResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownXataError],
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3057,9 +3137,10 @@ export const resendOrganizationInvitation: API.OperationMethod<
   ResendOrganizationInvitationError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<ResendOrganizationInvitationRequest>,
+  input: __S(1216, __c76, 0) as any as S.Schema<ResendOrganizationInvitationRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<ResendOrganizationInvitationResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3067,16 +3148,17 @@ export const resendOrganizationInvitation: API.OperationMethod<
 }));
 
 export type RestoreFromBackupError = BadRequest | NotFound | XataOpError;
-/** Create a new branch from a backup of another branch Creates a new branch from the continuous backup of the source branch. The source branch does not change. The new branch is created in the region and cell of the source branch, and its parentID is the source branch. */
+/** Create a new branch from a backup of another branch Creates a new branch from the continuous backup of the source branch. The source branch does not change. The new branch is created in the region and cell of the source branch, and its parentID is the source branch. Returns 412 if the backups of the source branch cannot be restored to a new branch. */
 export const restoreFromBackup: API.OperationMethod<
   RestoreFromBackupRequest,
   BranchShortMetadata,
   RestoreFromBackupError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<RestoreFromBackupRequest>,
+  input: __S(1232, __c77, 0) as any as S.Schema<RestoreFromBackupRequest>,
   output: __S(1616, __c101, 0) as any as S.Schema<BranchShortMetadata>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3091,9 +3173,10 @@ export const rotateBranchCredentials: API.OperationMethod<
   RotateBranchCredentialsError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<RotateBranchCredentialsRequest>,
+  input: __S(1248, __c78, 0) as any as S.Schema<RotateBranchCredentialsRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<RotateBranchCredentialsResponse>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3108,9 +3191,10 @@ export const sendMcpRequest: API.OperationMethod<
   SendMcpRequestError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<SendMcpRequestRequest>,
-  output: __S(1330, __c83, 2) as any as S.Schema<JSONRPCResponse>,
-  errors: [BadRequest, UnknownXataError],
+  input: __S(1296, __c81, 0) as any as S.Schema<SendMcpRequestRequest>,
+  output: __S(1298, __c81, 2) as any as S.Schema<JSONRPCResponse>,
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3130,9 +3214,10 @@ export const setOrganizationMemberRole: API.OperationMethod<
   SetOrganizationMemberRoleError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<SetOrganizationMemberRoleRequest>,
+  input: __S(1312, __c82, 0) as any as S.Schema<SetOrganizationMemberRoleRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<SetOrganizationMemberRoleResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownXataError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3151,9 +3236,10 @@ export const setOrganizationSSOProviderEnforcement: API.OperationMethod<
   SetOrganizationSSOProviderEnforcementError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<SetOrganizationSSOProviderEnforcementRequest>,
+  input: __S(1328, __c83, 0) as any as S.Schema<SetOrganizationSSOProviderEnforcementRequest>,
   output: __S(208, __c13, 0) as any as S.Schema<OrganizationSSOProvider>,
-  errors: [Forbidden, NotFound, Conflict, UnknownXataError],
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3168,9 +3254,10 @@ export const stripeWebhook: API.OperationMethod<
   StripeWebhookError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<StripeWebhookRequest>,
+  input: __S(1344, __c84, 0) as any as S.Schema<StripeWebhookRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<StripeWebhookResponse>,
-  errors: [BadRequest, UnknownXataError],
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3185,9 +3272,10 @@ export const updateBillingCustomer: API.OperationMethod<
   UpdateBillingCustomerError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<UpdateBillingCustomerRequest>,
-  output: __S(549, __c34, 5) as any as S.Schema<BillingCustomerResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  input: __S(1360, __c85, 0) as any as S.Schema<UpdateBillingCustomerRequest>,
+  output: __S(517, __c32, 5) as any as S.Schema<BillingCustomerResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3202,9 +3290,10 @@ export const updateBranch: API.OperationMethod<
   UpdateBranchError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<UpdateBranchRequest>,
+  input: __S(1376, __c86, 0) as any as S.Schema<UpdateBranchRequest>,
   output: __S(1616, __c101, 0) as any as S.Schema<BranchShortMetadata>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3219,9 +3308,10 @@ export const updateGithubAppInstallation: API.OperationMethod<
   UpdateGithubAppInstallationError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<UpdateGithubAppInstallationRequest>,
+  input: __S(1392, __c87, 0) as any as S.Schema<UpdateGithubAppInstallationRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<GithubInstallation>,
-  errors: [BadRequest, NotFound, Conflict, UnknownXataError],
+  errors: [BadRequest, NotFound, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3236,9 +3326,10 @@ export const updateGithubRepository: API.OperationMethod<
   UpdateGithubRepositoryError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<UpdateGithubRepositoryRequest>,
+  input: __S(1408, __c88, 0) as any as S.Schema<UpdateGithubRepositoryRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<GithubRepository>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3253,9 +3344,10 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  input: __S(1424, __c89, 0) as any as S.Schema<UpdateOrganizationRequest>,
   output: __S(112, __c7, 0) as any as S.Schema<Organization>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownXataError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3275,9 +3367,10 @@ export const updateOrganizationSSOProvider: API.OperationMethod<
   UpdateOrganizationSSOProviderError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<UpdateOrganizationSSOProviderRequest>,
+  input: __S(1440, __c90, 0) as any as S.Schema<UpdateOrganizationSSOProviderRequest>,
   output: __S(208, __c13, 0) as any as S.Schema<OrganizationSSOProvider>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownXataError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3292,9 +3385,10 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1505, __c94, 1) as any as S.Schema<UpdateProjectRequest>,
+  input: __S(1473, __c92, 1) as any as S.Schema<UpdateProjectRequest>,
   output: __S(245, __c15, 5) as any as S.Schema<Project>,
-  errors: [BadRequest, NotFound, UnknownXataError],
+  errors: [BadRequest, NotFound],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3309,9 +3403,10 @@ export const upsertInstallation: API.OperationMethod<
   UpsertInstallationError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1523, __c95, 3) as any as S.Schema<UpsertInstallationRequest>,
+  input: __S(1491, __c93, 3) as any as S.Schema<UpsertInstallationRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<UpsertInstallationResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownXataError],
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3326,9 +3421,10 @@ export const verifyOrganizationSSODomain: API.OperationMethod<
   VerifyOrganizationSSODomainError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<VerifyOrganizationSSODomainRequest>,
-  output: __S(1121, __c70, 1) as any as S.Schema<OrganizationSSODomain>,
-  errors: [Forbidden, NotFound, Conflict, UnknownXataError],
+  input: __S(1504, __c94, 0) as any as S.Schema<VerifyOrganizationSSODomainRequest>,
+  output: __S(1089, __c68, 1) as any as S.Schema<OrganizationSSODomain>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3343,9 +3439,10 @@ export const websocket: API.OperationMethod<
   WebsocketError,
   XataOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<WebsocketRequest>,
+  input: __S(1520, __c95, 0) as any as S.Schema<WebsocketRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<WebsocketResponse>,
-  errors: [BadRequest, UnknownXataError],
+  errors: [BadRequest],
+  serviceErrors: XataServiceErrors,
   protocol: XataProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3530,9 +3627,9 @@ function __c8(j: number): any {
           organizationID: S.String.pipe(T.Label()),
           name: S.String,
           expiry: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(__S(720, __c45, 0)),
-          projects: S.optional(__S(720, __c45, 0)),
-          branches: S.optional(__S(720, __c45, 0)),
+          scopes: S.optional(__S(688, __c43, 0)),
+          projects: S.optional(__S(688, __c43, 0)),
+          branches: S.optional(__S(688, __c43, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/organizations/{organizationID}/api-keys", code: 200 }),
         ),
@@ -3547,13 +3644,13 @@ function __c9(j: number): any {
           id: S.String,
           name: S.String,
           preview: S.String,
-          scopes: __S(720, __c45, 0),
-          projects: __S(720, __c45, 0),
-          branches: __S(720, __c45, 0),
+          scopes: __S(688, __c43, 0),
+          projects: __S(688, __c43, 0),
+          branches: __S(688, __c43, 0),
           created_at: S.String,
           expiry: S.NullOr(S.String),
           last_used: S.NullOr(S.String),
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           created_by: S.optional(S.NullOr(S.String)),
           created_by_key: S.optional(S.NullOr(S.String)),
         }),
@@ -3644,8 +3741,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          baseBranches: __S(1584, __c99, 0),
-          childBranches: __S(1584, __c99, 0),
+          baseBranches: __S(1552, __c97, 0),
+          childBranches: __S(1552, __c97, 0),
         }),
       ).annotate({ identifier: "ProjectScaleToZeroConfiguration" });
     case 1:
@@ -3690,9 +3787,9 @@ function __c16(j: number): any {
         S.Struct({
           name: S.String,
           expiry: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(__S(720, __c45, 0)),
-          projects: S.optional(__S(720, __c45, 0)),
-          branches: S.optional(__S(720, __c45, 0)),
+          scopes: S.optional(__S(688, __c43, 0)),
+          projects: S.optional(__S(688, __c43, 0)),
+          branches: S.optional(__S(688, __c43, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api-keys", code: 200 })),
       ).annotate({ identifier: "CreateUserAPIKeyRequest" });
   }
@@ -3761,7 +3858,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationID: S.String.pipe(T.Label()),
-          ids: __S(720, __c45, 0),
+          ids: __S(688, __c43, 0),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/organizations/{organizationID}/api-keys", code: 200 }),
         ),
@@ -3858,7 +3955,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: __S(720, __c45, 0),
+          ids: __S(688, __c43, 0),
         }).pipe(T.Http({ method: "DELETE", uri: "/api-keys", code: 200 })),
       ).annotate({ identifier: "DeleteUserAPIKeysRequest" });
   }
@@ -3924,36 +4021,14 @@ function __c28(j: number): any {
           connectionString: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           publicAccess: S.Boolean,
           backupsEnabled: S.Boolean,
-          scaleToZero: __S(1584, __c99, 0),
-          configuration: __S(464, __c29, 0),
-          backupConfiguration: S.optional(__S(1600, __c100, 0)),
+          scaleToZero: __S(1552, __c97, 0),
+          configuration: __S(1568, __c98, 0),
+          backupConfiguration: S.optional(__S(1584, __c99, 0)),
         }),
       ).annotate({ identifier: "BranchMetadata" });
   }
 }
 function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.String,
-          storage: S.optional(S.Number),
-          instanceType: S.String,
-          image: S.String,
-          replicas: S.Number,
-          postgresConfigurationParameters: S.optional(__S(480, __c30, 0)),
-          preloadLibraries: S.optional(__S(720, __c45, 0)),
-        }),
-      ).annotate({ identifier: "ClusterConfiguration" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3971,7 +4046,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetBackupRequest" });
   }
 }
-function __c32(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3985,7 +4060,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "BackupMetadata" });
   }
 }
-function __c33(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4001,7 +4076,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetBillingCustomerRequest" });
   }
 }
-function __c34(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4015,7 +4090,7 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          card: __S(544, __c34, 0),
+          card: __S(512, __c32, 0),
         }),
       ).annotate({ identifier: "BillingPaymentMethod" });
     case 2:
@@ -4030,14 +4105,14 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "BillingCredit" });
     case 3:
-      return S.Array(__S(546, __c34, 2));
+      return S.Array(__S(514, __c32, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           total_lifetime_credits: S.Number,
           last_expiry: S.NullOr(S.String),
           last_expiry_with_balance: S.NullOr(S.String),
-          active_credits: __S(547, __c34, 3),
+          active_credits: __S(515, __c32, 3),
           last_active_credit_expiry: S.NullOr(S.String),
           total_active_credits: S.Number,
           days_until_last_active_credit_expiry: S.NullOr(S.Number),
@@ -4052,14 +4127,14 @@ function __c34(j: number): any {
           collection_method: S.String,
           can_collect_payment: S.Boolean,
           has_payment_method: S.Boolean,
-          default_payment_method: S.NullOr(__S(545, __c34, 1)),
-          credits: __S(547, __c34, 3),
-          credit_details: __S(548, __c34, 4),
+          default_payment_method: S.NullOr(__S(513, __c32, 1)),
+          credits: __S(515, __c32, 3),
+          credit_details: __S(516, __c32, 4),
         }),
       ).annotate({ identifier: "BillingCustomerResponse" });
   }
 }
-function __c35(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4088,7 +4163,7 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "BillingInvoice" });
     case 2:
-      return S.Array(__S(561, __c35, 1));
+      return S.Array(__S(529, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4099,13 +4174,13 @@ function __c35(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(562, __c35, 2),
-          pagination_metadata: __S(563, __c35, 3),
+          data: __S(530, __c33, 2),
+          pagination_metadata: __S(531, __c33, 3),
         }),
       ).annotate({ identifier: "BillingInvoicesResponse" });
   }
 }
-function __c36(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4133,7 +4208,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "BillingUpcomingInvoiceResponse" });
   }
 }
-function __c37(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4163,7 +4238,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "BranchCredentials" });
   }
 }
-function __c38(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4184,7 +4259,7 @@ function __c38(j: number): any {
         S.Struct({
           minValue: S.optional(S.String),
           maxValue: S.optional(S.String),
-          enumValues: S.optional(__S(720, __c45, 0)),
+          enumValues: S.optional(__S(688, __c43, 0)),
         }),
       ).annotate({ identifier: "PostgresConfigParameterAcceptableRange" });
     case 2:
@@ -4194,7 +4269,7 @@ function __c38(j: number): any {
           type: S.String,
           description: S.String,
           section: S.String,
-          acceptableRange: S.optional(__S(609, __c38, 1)),
+          acceptableRange: S.optional(__S(577, __c36, 1)),
           defaultValue: S.String,
           defaultValueSource: S.String,
           currentValue: S.String,
@@ -4204,16 +4279,16 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "PostgresConfigParameter" });
     case 3:
-      return S.Array(__S(610, __c38, 2));
+      return S.Array(__S(578, __c36, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          parameters: __S(611, __c38, 3),
+          parameters: __S(579, __c36, 3),
         }),
       ).annotate({ identifier: "PostgresConfigDetails" });
   }
 }
-function __c39(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4237,7 +4312,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetGithubRepositoryResponse" });
   }
 }
-function __c40(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4247,7 +4322,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetOrganizationRequest" });
   }
 }
-function __c41(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4264,7 +4339,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetOrganizationInvitationRequest" });
   }
 }
-function __c42(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4282,7 +4357,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "OrganizationInvitation" });
   }
 }
-function __c43(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4309,19 +4384,19 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetOrganizationLimitsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           field: S.String,
           op: S.String,
-          values: S.optional(__S(720, __c45, 0)),
+          values: S.optional(__S(688, __c43, 0)),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogFilter" });
     case 1:
-      return S.Array(__S(704, __c44, 0));
+      return S.Array(__S(672, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4330,7 +4405,7 @@ function __c44(j: number): any {
           branchID: S.String.pipe(T.Label()),
           start: S.String,
           end: S.String,
-          filters: S.optional(__S(705, __c44, 1)),
+          filters: S.optional(__S(673, __c42, 1)),
           limit: S.optional(S.Number),
           cursor: S.optional(S.String),
         }).pipe(
@@ -4352,25 +4427,25 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "LogEntry" });
     case 4:
-      return S.Array(__S(707, __c44, 3));
+      return S.Array(__S(675, __c42, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           start: S.String,
           end: S.String,
-          logs: __S(708, __c44, 4),
+          logs: __S(676, __c42, 4),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BranchLogs" });
   }
 }
-function __c45(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c46(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4393,7 +4468,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "OrganizationMembershipLimits" });
   }
 }
-function __c47(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4408,16 +4483,16 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "GetOrganizationsListResponseOrganizationsItem" });
     case 2:
-      return S.Array(__S(753, __c47, 1));
+      return S.Array(__S(721, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          organizations: __S(754, __c47, 2),
+          organizations: __S(722, __c45, 2),
         }),
       ).annotate({ identifier: "GetOrganizationsListResponse" });
   }
 }
-function __c48(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4428,17 +4503,17 @@ function __c48(j: number): any {
     case 1:
       return S.Array(__S(208, __c13, 0));
     case 2:
-      return S.Array(__S(1121, __c70, 1));
+      return S.Array(__S(1089, __c68, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          providers: __S(769, __c48, 1),
-          domains: __S(770, __c48, 2),
+          providers: __S(737, __c46, 1),
+          domains: __S(738, __c46, 2),
         }),
       ).annotate({ identifier: "OrganizationSSO" });
   }
 }
-function __c49(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4455,7 +4530,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c50(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4484,7 +4559,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "EffectiveProjectLimits" });
   }
 }
-function __c51(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4505,29 +4580,29 @@ function __c51(j: number): any {
           id: S.String,
           productId: S.String,
           name: S.String,
-          metadata: __S(832, __c52, 0),
+          metadata: __S(800, __c50, 0),
           status: S.String,
         }),
       ).annotate({ identifier: "Resource" });
   }
 }
-function __c52(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c53(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: __S(832, __c52, 0).pipe(T.HttpBody()),
+          body: __S(800, __c50, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/webhooks/github", code: 200 })),
       ).annotate({ identifier: "GithubWebhookRequest" });
   }
 }
-function __c54(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4543,16 +4618,16 @@ function __c54(j: number): any {
         ),
       ).annotate({ identifier: "ListBackupsRequest" });
     case 1:
-      return S.Array(__S(512, __c32, 0));
+      return S.Array(__S(480, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(865, __c54, 1),
+          backups: __S(833, __c52, 1),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4569,7 +4644,7 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "PlanDetail" });
     case 2:
-      return S.Array(__S(881, __c55, 1));
+      return S.Array(__S(849, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4578,7 +4653,7 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "PlanQuoteLine" });
     case 4:
-      return S.Array(__S(883, __c55, 3));
+      return S.Array(__S(851, __c53, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -4591,24 +4666,24 @@ function __c55(j: number): any {
           preauthorizationAmount: S.optional(S.Number),
           initialCharge: S.optional(S.String),
           cost: S.optional(S.String),
-          details: S.optional(__S(882, __c55, 2)),
-          highlightedDetails: S.optional(__S(882, __c55, 2)),
-          quote: S.optional(__S(884, __c55, 4)),
+          details: S.optional(__S(850, __c53, 2)),
+          highlightedDetails: S.optional(__S(850, __c53, 2)),
+          quote: S.optional(__S(852, __c53, 4)),
           effectiveDate: S.optional(S.String),
           disabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BillingPlan" });
     case 6:
-      return S.Array(__S(885, __c55, 5));
+      return S.Array(__S(853, __c53, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          plans: __S(886, __c55, 6),
+          plans: __S(854, __c53, 6),
         }),
       ).annotate({ identifier: "ListBillingPlansResponse" });
   }
 }
-function __c56(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4638,16 +4713,16 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "BranchListMetadata" });
     case 2:
-      return S.Array(__S(897, __c56, 1));
+      return S.Array(__S(865, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          branches: __S(898, __c56, 2),
+          branches: __S(866, __c54, 2),
         }),
       ).annotate({ identifier: "ListBranchesResponse" });
   }
 }
-function __c57(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -4659,9 +4734,9 @@ function __c57(j: number): any {
           branchID: S.String.pipe(T.Label()),
           start: S.String,
           end: S.String,
-          metrics: __S(912, __c57, 0),
-          instances: S.optional(__S(720, __c45, 0)),
-          aggregations: __S(912, __c57, 0),
+          metrics: __S(880, __c55, 0),
+          instances: S.optional(__S(688, __c43, 0)),
+          aggregations: __S(880, __c55, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4678,38 +4753,38 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "MetricSeriesValuesItem" });
     case 3:
-      return S.Array(__S(914, __c57, 2));
+      return S.Array(__S(882, __c55, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           instanceID: S.String,
           aggregation: S.String,
-          values: __S(915, __c57, 3),
+          values: __S(883, __c55, 3),
         }),
       ).annotate({ identifier: "MetricSeries" });
     case 5:
-      return S.Array(__S(916, __c57, 4));
+      return S.Array(__S(884, __c55, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           metric: S.String,
           unit: S.String,
-          series: __S(917, __c57, 5),
+          series: __S(885, __c55, 5),
         }),
       ).annotate({ identifier: "BranchMetricResult" });
     case 7:
-      return S.Array(__S(918, __c57, 6));
+      return S.Array(__S(886, __c55, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           start: S.String,
           end: S.String,
-          results: __S(919, __c57, 7),
+          results: __S(887, __c55, 7),
         }),
       ).annotate({ identifier: "BranchMetrics" });
   }
 }
-function __c58(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4733,16 +4808,16 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "Extension" });
     case 2:
-      return S.Array(__S(929, __c58, 1));
+      return S.Array(__S(897, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          extensions: __S(930, __c58, 2),
+          extensions: __S(898, __c56, 2),
         }),
       ).annotate({ identifier: "ListExtensionsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4761,12 +4836,12 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          installations: __S(945, __c59, 1),
+          installations: __S(913, __c57, 1),
         }),
       ).annotate({ identifier: "ListGithubAppInstallationsResponse" });
   }
 }
-function __c60(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4783,20 +4858,20 @@ function __c60(j: number): any {
           name: S.String,
           majorVersion: S.String,
           fullVersion: S.String,
-          region: S.optional(__S(720, __c45, 0)),
+          region: S.optional(__S(688, __c43, 0)),
         }),
       ).annotate({ identifier: "Image" });
     case 2:
-      return S.Array(__S(961, __c60, 1));
+      return S.Array(__S(929, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          images: __S(962, __c60, 2),
+          images: __S(930, __c58, 2),
         }),
       ).annotate({ identifier: "ListImagesResponse" });
   }
 }
-function __c61(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4823,16 +4898,16 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "ListInstanceTypesResponseInstanceTypesItem" });
     case 2:
-      return S.Array(__S(977, __c61, 1));
+      return S.Array(__S(945, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          instanceTypes: __S(978, __c61, 2),
+          instanceTypes: __S(946, __c59, 2),
         }),
       ).annotate({ identifier: "ListInstanceTypesResponse" });
   }
 }
-function __c62(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4844,7 +4919,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ListOrganizationAPIKeysRequest" });
   }
 }
-function __c63(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4852,9 +4927,9 @@ function __c63(j: number): any {
           id: S.String,
           name: S.String,
           preview: S.String,
-          scopes: __S(720, __c45, 0),
-          projects: __S(720, __c45, 0),
-          branches: __S(720, __c45, 0),
+          scopes: __S(688, __c43, 0),
+          projects: __S(688, __c43, 0),
+          branches: __S(688, __c43, 0),
           created_at: S.String,
           expiry: S.NullOr(S.String),
           last_used: S.NullOr(S.String),
@@ -4863,16 +4938,16 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "APIKeyPreview" });
     case 1:
-      return S.Array(__S(1008, __c63, 0));
+      return S.Array(__S(976, __c61, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(1009, __c63, 1),
+          keys: __S(977, __c61, 1),
         }),
       ).annotate({ identifier: "ListOrganizationAPIKeysResponse" });
   }
 }
-function __c64(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4890,16 +4965,16 @@ function __c64(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationInvitationsRequest" });
     case 1:
-      return S.Array(__S(672, __c42, 0));
+      return S.Array(__S(640, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          invitations: __S(1025, __c64, 1),
+          invitations: __S(993, __c62, 1),
         }),
       ).annotate({ identifier: "ListOrganizationInvitationsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4919,16 +4994,16 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationMember" });
     case 2:
-      return S.Array(__S(1041, __c65, 1));
+      return S.Array(__S(1009, __c63, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(1042, __c65, 2),
+          members: __S(1010, __c63, 2),
         }),
       ).annotate({ identifier: "ListOrganizationMembersResponse" });
   }
 }
-function __c66(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4945,16 +5020,16 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationRole" });
     case 2:
-      return S.Array(__S(1057, __c66, 1));
+      return S.Array(__S(1025, __c64, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          roles: __S(1058, __c66, 2),
+          roles: __S(1026, __c64, 2),
         }),
       ).annotate({ identifier: "ListOrganizationRolesResponse" });
   }
 }
-function __c67(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4969,12 +5044,12 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(1073, __c67, 1),
+          projects: __S(1041, __c65, 1),
         }),
       ).annotate({ identifier: "ListProjectsResponse" });
   }
 }
-function __c68(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4995,16 +5070,16 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "ListRegionsResponseRegionsItem" });
     case 2:
-      return S.Array(__S(1089, __c68, 1));
+      return S.Array(__S(1057, __c66, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          regions: __S(1090, __c68, 2),
+          regions: __S(1058, __c66, 2),
         }),
       ).annotate({ identifier: "ListRegionsResponse" });
   }
 }
-function __c69(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5017,7 +5092,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ClaimOrganizationSSODomainRequest" });
   }
 }
-function __c70(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5033,14 +5108,14 @@ function __c70(j: number): any {
           domain: S.String,
           provider_alias: S.String,
           verified: S.Boolean,
-          verification: S.optional(S.NullOr(__S(1120, __c70, 0))),
+          verification: S.optional(S.NullOr(__S(1088, __c68, 0))),
           missing_since: S.optional(S.NullOr(S.String)),
           revokes_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "OrganizationSSODomain" });
   }
 }
-function __c71(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5048,17 +5123,17 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ListUserAPIKeysRequest" });
   }
 }
-function __c72(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: __S(832, __c52, 0).pipe(T.HttpBody()),
+          body: __S(800, __c50, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/webhooks/orb", code: 200 })),
       ).annotate({ identifier: "OrbWebhookRequest" });
   }
 }
-function __c73(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5066,7 +5141,7 @@ function __c73(j: number): any {
           installationId: S.String.pipe(T.Label()),
           productId: S.String,
           name: S.String,
-          metadata: __S(832, __c52, 0),
+          metadata: __S(800, __c50, 0),
           billingPlanId: S.String,
           externalId: S.optional(S.String),
         }).pipe(
@@ -5089,26 +5164,26 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          value: S.String,
-          environmentOverrides: S.optional(__S(1169, __c73, 1)),
+          value: S.String.pipe(T.SensitiveValue({})),
+          environmentOverrides: S.optional(__S(1137, __c71, 1)),
         }),
       ).annotate({ identifier: "Secret" });
     case 3:
-      return S.Array(__S(1170, __c73, 2));
+      return S.Array(__S(1138, __c71, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           productId: S.String,
           name: S.String,
-          metadata: __S(832, __c52, 0),
+          metadata: __S(800, __c50, 0),
           status: S.String,
-          secrets: __S(1171, __c73, 3),
+          secrets: __S(1139, __c71, 3),
         }),
       ).annotate({ identifier: "ProvisionedResource" });
   }
 }
-function __c74(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -5116,18 +5191,18 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           query: S.String,
-          params: S.optional(__S(1184, __c74, 0)),
+          params: S.optional(__S(1152, __c72, 0)),
           arrayMode: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "QueryItem" });
     case 2:
-      return S.Array(__S(1185, __c74, 1));
+      return S.Array(__S(1153, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           query: S.optional(S.String),
-          params: S.optional(__S(1184, __c74, 0)),
-          queries: S.optional(__S(1186, __c74, 2)),
+          params: S.optional(__S(1152, __c72, 0)),
+          queries: S.optional(__S(1154, __c72, 2)),
           arrayMode: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/sql", code: 200 })),
       ).annotate({ identifier: "QueryRequest" });
@@ -5137,7 +5212,7 @@ function __c74(j: number): any {
       });
   }
 }
-function __c75(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5152,12 +5227,12 @@ function __c75(j: number): any {
         S.Struct({
           marketplace: S.String,
           company_name: S.String,
-          aws: __S(1200, __c75, 0),
+          aws: __S(1168, __c73, 0),
         }).pipe(T.Http({ method: "POST", uri: "/marketplace/register", code: 200 })),
       ).annotate({ identifier: "RegisterMarketplaceRequest" });
   }
 }
-function __c76(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5174,7 +5249,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "RemoveOrganizationMemberRequest" });
   }
 }
-function __c77(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5190,7 +5265,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "RequestOrganizationDeletionRequest" });
   }
 }
-function __c78(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5207,7 +5282,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ResendOrganizationInvitationRequest" });
   }
 }
-function __c79(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5217,9 +5292,9 @@ function __c79(j: number): any {
           branchID: S.String.pipe(T.Label()),
           name: S.String,
           description: S.optional(S.String),
-          scaleToZero: S.optional(__S(1584, __c99, 0)),
-          backupConfiguration: S.optional(__S(1600, __c100, 0)),
-          configuration: S.optional(__S(464, __c29, 0)),
+          scaleToZero: S.optional(__S(1552, __c97, 0)),
+          backupConfiguration: S.optional(__S(1584, __c99, 0)),
+          configuration: S.optional(__S(1568, __c98, 0)),
           targetTime: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -5231,7 +5306,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "RestoreFromBackupRequest" });
   }
 }
-function __c80(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5250,7 +5325,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "RotateBranchCredentialsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5266,7 +5341,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "CreateBillingCheckoutSessionRequest" });
   }
 }
-function __c82(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5276,7 +5351,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "BillingCheckoutSessionResponse" });
   }
 }
-function __c83(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5284,7 +5359,7 @@ function __c83(j: number): any {
           jsonrpc: S.String,
           id: S.optional(S.Unknown),
           method: S.String,
-          params: S.optional(__S(832, __c52, 0)),
+          params: S.optional(__S(800, __c50, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/mcp", code: 200 })),
       ).annotate({ identifier: "SendMcpRequestRequest" });
     case 1:
@@ -5300,13 +5375,13 @@ function __c83(j: number): any {
         S.Struct({
           jsonrpc: S.String,
           id: S.Unknown,
-          result: S.optional(__S(832, __c52, 0)),
-          error: S.optional(__S(1329, __c83, 1)),
+          result: S.optional(__S(800, __c50, 0)),
+          error: S.optional(__S(1297, __c81, 1)),
         }),
       ).annotate({ identifier: "JSONRPCResponse" });
   }
 }
-function __c84(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5324,7 +5399,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "SetOrganizationMemberRoleRequest" });
   }
 }
-function __c85(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5342,17 +5417,17 @@ function __c85(j: number): any {
       ).annotate({ identifier: "SetOrganizationSSOProviderEnforcementRequest" });
   }
 }
-function __c86(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: __S(832, __c52, 0).pipe(T.HttpBody()),
+          body: __S(800, __c50, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/webhooks/stripe", code: 200 })),
       ).annotate({ identifier: "StripeWebhookRequest" });
   }
 }
-function __c87(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5369,7 +5444,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "UpdateBillingCustomerRequest" });
   }
 }
-function __c88(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5382,11 +5457,11 @@ function __c88(j: number): any {
           replicas: S.optional(S.Number),
           storage: S.optional(S.Number),
           instanceType: S.optional(S.String),
-          backupConfiguration: S.optional(__S(1600, __c100, 0)),
+          backupConfiguration: S.optional(__S(1584, __c99, 0)),
           hibernate: S.optional(S.Boolean),
-          scaleToZero: S.optional(__S(1584, __c99, 0)),
-          postgresConfigurationParameters: S.optional(__S(480, __c30, 0)),
-          preloadLibraries: S.optional(__S(720, __c45, 0)),
+          scaleToZero: S.optional(__S(1552, __c97, 0)),
+          postgresConfigurationParameters: S.optional(__S(1600, __c100, 0)),
+          preloadLibraries: S.optional(__S(688, __c43, 0)),
           image: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -5398,7 +5473,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateBranchRequest" });
   }
 }
-function __c89(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5416,7 +5491,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateGithubAppInstallationRequest" });
   }
 }
-function __c90(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5435,7 +5510,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateGithubRepositoryRequest" });
   }
 }
-function __c91(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5447,7 +5522,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationRequest" });
   }
 }
-function __c92(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5467,7 +5542,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationSSOProviderRequest" });
   }
 }
-function __c93(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5483,7 +5558,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "CreateBillingPaymentMethodSessionRequest" });
   }
 }
-function __c94(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5498,7 +5573,7 @@ function __c94(j: number): any {
           organizationID: S.String.pipe(T.Label()),
           projectID: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          configuration: S.optional(__S(1504, __c94, 0)),
+          configuration: S.optional(__S(1472, __c92, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5509,7 +5584,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c95(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5530,22 +5605,22 @@ function __c95(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           url: S.String,
-          contact: S.optional(__S(1521, __c95, 1)),
+          contact: S.optional(__S(1489, __c93, 1)),
         }),
       ).annotate({ identifier: "InstallationAccount" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           installationId: S.String.pipe(T.Label()),
-          scopes: __S(720, __c45, 0),
-          acceptedPolicies: __S(480, __c30, 0),
-          credentials: __S(1520, __c95, 0),
-          account: __S(1522, __c95, 2),
+          scopes: __S(688, __c43, 0),
+          acceptedPolicies: __S(1600, __c100, 0),
+          credentials: __S(1488, __c93, 0),
+          account: __S(1490, __c93, 2),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/installations/{installationId}", code: 200 })),
       ).annotate({ identifier: "UpsertInstallationRequest" });
   }
 }
-function __c96(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5562,7 +5637,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "VerifyOrganizationSSODomainRequest" });
   }
 }
-function __c97(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5570,7 +5645,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "WebsocketRequest" });
   }
 }
-function __c98(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5579,9 +5654,11 @@ function __c98(j: number): any {
           projectID: S.String.pipe(T.Label()),
           name: S.String,
           description: S.optional(S.String),
-          scaleToZero: S.optional(__S(1584, __c99, 0)),
-          backupConfiguration: S.optional(__S(1600, __c100, 0)),
+          scaleToZero: S.optional(__S(1552, __c97, 0)),
+          backupConfiguration: S.optional(__S(1584, __c99, 0)),
           mode: S.String,
+          parentID: S.optional(S.String),
+          configuration: S.optional(__S(1568, __c98, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5592,7 +5669,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateBranchRequest" });
   }
 }
-function __c99(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5603,7 +5680,23 @@ function __c99(j: number): any {
       ).annotate({ identifier: "ScaleToZeroConfiguration" });
   }
 }
-function __c100(j: number): any {
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.String,
+          storage: S.optional(S.Number),
+          instanceType: S.String,
+          image: S.String,
+          replicas: S.Number,
+          postgresConfigurationParameters: S.optional(__S(1600, __c100, 0)),
+          preloadLibraries: S.optional(__S(688, __c43, 0)),
+        }),
+      ).annotate({ identifier: "ClusterConfiguration" });
+  }
+}
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5612,6 +5705,12 @@ function __c100(j: number): any {
           backupTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupConfiguration" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
   }
 }
 function __c101(j: number): any {
@@ -5628,6 +5727,7 @@ function __c101(j: number): any {
           connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           region: S.String,
           publicAccess: S.Boolean,
+          backupsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BranchShortMetadata" });
   }

@@ -14,6 +14,7 @@
  * GetCustomers({}).pipe(Effect.provide(Stripe.ApiVersion.of("2026-09-30.endive")));
  * ```
  */
+
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";
 
@@ -22,7 +23,7 @@ import * as Layer from "effect/Layer";
  * `pnpm generate stripe` sets it to the spec's `info.version`; do not edit
  * it by hand.
  */
-export const API_VERSION = "2026-10-28.endive";
+export const API_VERSION = "2026-12-16.endive";
 
 export class ApiVersion
   extends /*@__PURE__*/ Context.Service<ApiVersion, string>()("Stripe::ApiVersion") {}

@@ -1,0 +1,14 @@
+{
+  "description": "Align cache#SmartTieredCacheEdit with distilled cloudflare/cache patchSmartTieredCache",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cache#EditSettingsSmartTieredCache/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.cache#Forbidden"
+        }
+      ]
+    }
+  ]
+}

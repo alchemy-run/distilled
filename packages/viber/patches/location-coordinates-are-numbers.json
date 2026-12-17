@@ -1,0 +1,25 @@
+{
+  "description": "The location message samples of send_message and post quote the coordinates as strings (\"lat\":\"37.7898\", https://developers.viber.com/docs/api/rest-bot-api/#location-message), so the converter types them as strings. Viber's own clients send numbers: viber-bot-python's Location.validate compares lat and lon against the ±90°/±180° bounds as numbers, and viber-bot-node's LocationMessage sends the latitude and longitude it is given (https://github.com/Viber/viber-bot-python/blob/master/viberbot/api/messages/data_types/location.py, https://github.com/Viber/viber-bot-node/blob/master/lib/message/location-message.js). Every location Viber sends back is numbers too: the message callback (\"lat\":50.76891) and get_account_info (\"lat\":0.2). Type the request coordinates as numbers.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.viber.chatapi#SendMessageRequestLocation/members/lat/target",
+      "value": "smithy.api#Double"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.viber.chatapi#SendMessageRequestLocation/members/lon/target",
+      "value": "smithy.api#Double"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.viber.chatapi#PostRequestLocation/members/lat/target",
+      "value": "smithy.api#Double"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.viber.chatapi#PostRequestLocation/members/lon/target",
+      "value": "smithy.api#Double"
+    }
+  ]
+}

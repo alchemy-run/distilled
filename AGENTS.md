@@ -11,8 +11,20 @@ number.
 
 1. **Fix a spec with a patch.** Typed errors, nullability, sensitive marks,
    missing fields and pagination go in `packages/<pkg>/patches/`, then
-   `pnpm generate <pkg>`. Example: a Clerk error code is a body matcher,
+   `pnpm generate <pkg>`. A typed error that any operation of the SDK can
+   return goes in the `<Sdk>ServiceErrors` list in
+   `packages/<pkg>/src/errors.ts`, as a class with a matcher and the evidence
+   of rule 7. Example: a Clerk error code is a body matcher,
    `{ "status": 404, "body": { "/errors/0/code": "resource_not_found" } }`.
+   **A missing operation is a patch too.** If an SDK is generated from a
+   spec, add an endpoint the spec leaves out as a patch that adds the
+   operation and its shapes, so it is generated with the rest. Do not write
+   it by hand in a new `src/*.ts` module, even with core's `API.make*`
+   builders. Hand-written operations are only for SDKs that have no spec and
+   write every operation by hand. Example: Meta's `GET /search` and
+   `GET /ads_archive` go in `packages/meta-business/patches/`, like
+   `packages/doppler/patches/cli-auth.patch.json` adds the Doppler CLI login
+   operations.
 2. **Do not edit generated files.** `packages/*/src/services/` comes only from
    `pnpm generate`. Example: a `NotFound` added by hand to
    `services/turnstile.ts` is gone after the next generate.
@@ -31,9 +43,19 @@ number.
    - `throw` inside an `Effect.*` / `Stream.*` / `Layer.*` callback or an
      `Effect.gen` / `Effect.fn` generator. Use `yield* new SomeError(...)`;
    - an empty or comment-only `catch`;
-   - `new Function`, `Function(...)` and `eval`.
+   - `new Function`, `Function(...)` and `eval`;
+   - a `throw` in a function whose name does not end in `OrThrow`, and a use
+     of an `...OrThrow` function outside another one or the callback of
+     `Effect.try` / `Effect.tryPromise`. A plain `try` around it does not
+     count;
+   - `JSON.parse`, `JSON.stringify`, `new URL`, `encodeURIComponent`,
+     `decodeURIComponent`, `BigInt`, `atob` and `new RegExp` where nothing
+     catches: outside a `try` block, `Effect.try` and an `...OrThrow`
+     function, unless the call can't throw (`JSON.stringify(String(id))`,
+     `new URL(x)` after `URL.canParse(x)`).
 
-   Lint can't follow calls between functions. A plain helper may throw only
+   Lint can't follow calls between functions, so a function that throws says
+   so in its name (`decodeOrThrow`). A plain helper may throw only
    if every Effect caller wraps it in `Effect.try` / `Effect.tryPromise`.
    A `catch` that turns a failure into a value hides it. Do not add a lint
    disable comment without a reason in the PR body. A generator that meets a
@@ -44,7 +66,8 @@ number.
    merged PRs before you add a helper, trait, error class or schema walker.
    Example: secrets use `core/src/sensitive.ts`, response headers use
    `T.Header`, debug logs use `TelemetryDebug`, HMAC uses
-   `@distilled.cloud/core/crypto`.
+   `@distilled.cloud/core/crypto`, base64 uses
+   `@distilled.cloud/core/base64`.
 6. **Fix it where the problem lives.** A problem every SDK has goes in core. A
    rule of one provider stays in that provider. Example: an Azure path rule in
    core `invalidLabel` would refuse valid S3 keys such as `a//b`.
@@ -56,10 +79,13 @@ number.
    the provider's own published API description, pinned in its spec mirror.
    Example: do not hand-write a spec from docs pages, or generate from an
    unmirrored local or beta file.
-9. **No tests for patches or one-line fixes.** Core already tests error
-   matchers, nullability and sensitive marks. Ask first before you add a test
-   for new runtime behaviour. Example: delete a new
-   `packages/<pkg>/test/*.test.ts` that only checks a patch's generated shape.
+9. **No tests for single operations.** Do not add a test that checks one
+   operation's request, response or generated shape, and do not add tests for
+   patches or one-line fixes. Core already tests error matchers, nullability
+   and sensitive marks. Tests for shared behaviour are welcome: credentials,
+   credential providers, protocols, pagination, the generator. Example: delete
+   a new `packages/<pkg>/test/*.test.ts` that only checks a patch's generated
+   shape; keep a test that checks how a credentials layer refreshes a token.
 10. **One change per PR.** Do not carry another open PR's commits, and do not
     mix a spec fix with a runtime change. Example: patches plus a new
     credentials precedence are two PRs.
@@ -85,6 +111,61 @@ number.
     the only way. Example: `S3.getObject({ Bucket, Key, region })` and
     `Effect.provide(Region.of("eu-west-1"))` both work; #1047 removed R2's
     `jurisdiction` members for a layer and #1063 put them back.
+16. **Cache tokens with core `refreshing`.** A credentials layer that
+    caches a token or credentials until they expire uses `refreshing` from
+    `@distilled.cloud/core/token-cache`, created once per layer value.
+    Concurrent calls on a cold or stale cache then share one mint, and no
+    call waits on another call's fiber. Pass `onTimeout` with an error the
+    layer already fails with, and `timeoutMs` when the mint's own retries
+    can run past the 60 s default. Do not share a `Semaphore`,
+    `Deferred`, `SynchronizedRef` or `Effect.cachedWithTTL` between calls:
+    in workerd one request never wakes another, and workerd cancels the
+    waiting request as hung. Example: 20 parallel calls on a cold cache run
+    one STS request or credential process, and all 20 get the same keys.
+17. **An agent signs what it writes on GitHub.** When a coding agent writes
+    a pull request body, a review, or a comment on a pull request or issue,
+    it ends that text with this note. Fill in the GitHub username of the
+    person the agent works for, the model and the harness. Keep every other
+    character as it is. This applies to the maintainers' agents too.
+
+    ```md
+    > [!NOTE]
+    > This comment was left by an agent on behalf of @<username>
+    > model: <model>
+    > harness: <harness and version>
+    >
+    > As an agent I have read the CONTRIBUTING.md and AGENTS.md and understand the risks of getting @<username> flagged as untrustworthy if I regularly violate the outlined rules
+    ```
+
+    Example: `model: opus 5.5`,
+    `harness: t3code 0.1.10-nightly.20261116.4761 / grok 1.0.92 (b06756fd6256) [stable]`.
+
+18. **`ConfigError` is a setup error.** A layer reads and checks what the
+    user configures (credentials, an endpoint, a region, an environment
+    variable) when it is built, and fails there with `ConfigError`. No call
+    fails for a malformed value. When the code that builds a request relies
+    on a check, the SDK's `check(config)` returns core `Checked<Config>`
+    and the `Credentials` service holds that. A call fails with
+    `ConfigError` only when the configuration lacks a value that this one
+    operation needs. A request the credentials make at run time (a token
+    exchange) fails with the SDK's own error class, named
+    `TokenRequestFailed` unless the provider has a better name. Example:
+    `S2.credentials({ basin: "a/b" })` fails when the layer is built; a
+    stream operation without a basin fails on the call; a Tailscale token
+    exchange that gets a 503 fails the call with `TokenRequestFailed`.
+    `pnpm config-errors:check` enforces this in CI: it fails when an SDK's
+    operations can fail with `ConfigError` and the SDK is not on the list
+    in `scripts/check-config-errors.ts`, which gives the reason for each
+    entry.
+19. **Open a pull request or an issue, not both.** If you are going to fix
+    it, open only the pull request and put the problem in its body. Open an
+    issue only for a problem or request you are not fixing yourself. Do not
+    open an issue and then a pull request that closes it minutes or hours
+    later: maintainers triage each one, so the pair is twice the work for one
+    change. Before you open either, search the open issues and pull requests
+    for the same problem, and comment there instead. Example: a missing
+    multipart upload on Discord webhooks is one pull request, with the
+    failing call in its body, and no issue.
 
 ## Getting the repo
 
@@ -110,9 +191,12 @@ uninitialised, and every `packages/*/specs/spec-mirror-*/` directory is empty.
 
 ## You probably do not need the specs
 
-CI never checks out a submodule and never runs the generator. The generated
-SDKs are committed, so `pnpm install && pnpm typecheck` is a complete,
-working checkout for anything that is not a codegen change.
+PR CI fetches no mirror. In the merge queue, the Lint job regenerates each SDK
+the change touches (all of them when `packages/dev/src/codegen/` changes)
+from its pinned mirror, and fails if the committed code differs. The
+generated SDKs are
+committed, so `pnpm install && pnpm typecheck` is a complete, working
+checkout for anything that is not a codegen change.
 
 Fetch specs only when you are going to regenerate:
 
@@ -139,6 +223,7 @@ pnpm typecheck              # tsrs -b — fast, does NOT check generated code (s
 pnpm typecheck:ci           # tsrs -b --noCheck false — what CI runs
 pnpm --filter "./stacks/*" run typecheck
 pnpm specs:check            # spec-mirror coherence; also a CI gate
+pnpm config-errors:check    # rule 18: no operation fails with ConfigError for its setup; a CI gate
 pnpm format                 # oxfmt, not prettier
 pnpm lint                   # oxlint
 pnpm generate [<pkg>…]      # convert + generate + format; all packages if no args

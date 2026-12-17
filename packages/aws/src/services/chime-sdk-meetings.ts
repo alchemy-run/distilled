@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -220,7 +221,7 @@ export class UnprocessableEntityException
     /*@__PURE__*/ T.HttpError(422),
   ).pipe(C.withBadRequestError) {}
 export type GuidString = string;
-export type ExternalUserId = string | redacted.Redacted<string>;
+export type ExternalUserId = redacted.Redacted<string>;
 export type MediaCapabilities = "SendReceive" | "Send" | "Receive" | "None" | (string & {});
 export interface AttendeeCapabilities {
   Audio: MediaCapabilities;
@@ -228,7 +229,7 @@ export interface AttendeeCapabilities {
   Content: MediaCapabilities;
 }
 export interface CreateAttendeeRequestItem {
-  ExternalUserId: string | redacted.Redacted<string>;
+  ExternalUserId: redacted.Redacted<string>;
   Capabilities?: AttendeeCapabilities | undefined;
 }
 export type CreateAttendeeRequestItemList = CreateAttendeeRequestItem[];
@@ -236,16 +237,16 @@ export interface BatchCreateAttendeeRequest {
   MeetingId: string;
   Attendees: CreateAttendeeRequestItem[];
 }
-export type JoinTokenString = string | redacted.Redacted<string>;
+export type JoinTokenString = redacted.Redacted<string>;
 export interface Attendee {
-  ExternalUserId?: string | redacted.Redacted<string> | undefined;
+  ExternalUserId?: redacted.Redacted<string> | undefined;
   AttendeeId?: string | undefined;
-  JoinToken?: string | redacted.Redacted<string> | undefined;
+  JoinToken?: redacted.Redacted<string> | undefined;
   Capabilities?: AttendeeCapabilities | undefined;
 }
 export type AttendeeList = Attendee[];
 export interface CreateAttendeeError_ {
-  ExternalUserId?: string | redacted.Redacted<string> | undefined;
+  ExternalUserId?: redacted.Redacted<string> | undefined;
   ErrorCode?: string | undefined;
   ErrorMessage?: string | undefined;
 }
@@ -266,20 +267,20 @@ export interface BatchUpdateAttendeeCapabilitiesExceptRequest {
 export interface BatchUpdateAttendeeCapabilitiesExceptResponse {}
 export interface CreateAttendeeRequest {
   MeetingId: string;
-  ExternalUserId: string | redacted.Redacted<string>;
+  ExternalUserId: redacted.Redacted<string>;
   Capabilities?: AttendeeCapabilities | undefined;
 }
 export interface CreateAttendeeResponse {
   Attendee?: Attendee | undefined;
 }
-export type ClientRequestToken = string | redacted.Redacted<string>;
+export type ClientRequestToken = redacted.Redacted<string>;
 export type MediaRegion = string;
-export type ExternalMeetingId = string | redacted.Redacted<string>;
-export type Arn = string | redacted.Redacted<string>;
+export type ExternalMeetingId = redacted.Redacted<string>;
+export type Arn = redacted.Redacted<string>;
 export interface NotificationsConfiguration {
-  LambdaFunctionArn?: string | redacted.Redacted<string> | undefined;
-  SnsTopicArn?: string | redacted.Redacted<string> | undefined;
-  SqsQueueArn?: string | redacted.Redacted<string> | undefined;
+  LambdaFunctionArn?: redacted.Redacted<string> | undefined;
+  SnsTopicArn?: redacted.Redacted<string> | undefined;
+  SqsQueueArn?: redacted.Redacted<string> | undefined;
 }
 export type MeetingFeatureStatus = "AVAILABLE" | "UNAVAILABLE" | (string & {});
 export interface AudioFeatures {
@@ -315,10 +316,10 @@ export interface Tag {
 export type TagList = Tag[];
 export type MediaPlacementNetworkType = "Ipv4Only" | "DualStack" | (string & {});
 export interface CreateMeetingRequest {
-  ClientRequestToken: string | redacted.Redacted<string>;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   MediaRegion: string;
-  MeetingHostId?: string | redacted.Redacted<string> | undefined;
-  ExternalMeetingId: string | redacted.Redacted<string>;
+  MeetingHostId?: redacted.Redacted<string> | undefined;
+  ExternalMeetingId: redacted.Redacted<string>;
   NotificationsConfiguration?: NotificationsConfiguration | undefined;
   MeetingFeatures?: MeetingFeaturesConfiguration | undefined;
   PrimaryMeetingId?: string | undefined;
@@ -339,8 +340,8 @@ export interface MediaPlacement {
 export type AmazonResourceName = string;
 export interface Meeting {
   MeetingId?: string | undefined;
-  MeetingHostId?: string | redacted.Redacted<string> | undefined;
-  ExternalMeetingId?: string | redacted.Redacted<string> | undefined;
+  MeetingHostId?: redacted.Redacted<string> | undefined;
+  ExternalMeetingId?: redacted.Redacted<string> | undefined;
   MediaRegion?: string | undefined;
   MediaPlacement?: MediaPlacement | undefined;
   MeetingFeatures?: MeetingFeaturesConfiguration | undefined;
@@ -353,10 +354,10 @@ export interface CreateMeetingResponse {
 }
 export type CreateMeetingWithAttendeesRequestItemList = CreateAttendeeRequestItem[];
 export interface CreateMeetingWithAttendeesRequest {
-  ClientRequestToken: string | redacted.Redacted<string>;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   MediaRegion: string;
-  MeetingHostId?: string | redacted.Redacted<string> | undefined;
-  ExternalMeetingId: string | redacted.Redacted<string>;
+  MeetingHostId?: redacted.Redacted<string> | undefined;
+  ExternalMeetingId: redacted.Redacted<string>;
   MeetingFeatures?: MeetingFeaturesConfiguration | undefined;
   NotificationsConfiguration?: NotificationsConfiguration | undefined;
   Attendees: CreateAttendeeRequestItem[];
@@ -560,6 +561,7 @@ export const batchCreateAttendee: API.OperationMethod<
     UnauthorizedException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchCreateAttendee",
@@ -627,6 +629,7 @@ export const batchUpdateAttendeeCapabilitiesExcept: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchUpdateAttendeeCapabilitiesExcept",
@@ -670,6 +673,7 @@ export const createAttendee: API.OperationMethod<
     UnauthorizedException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAttendee",
@@ -721,6 +725,7 @@ export const createMeeting: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMeeting",
@@ -772,6 +777,7 @@ export const createMeetingWithAttendees: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateMeetingWithAttendees",
@@ -811,6 +817,7 @@ export const deleteAttendee: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAttendee",
@@ -850,6 +857,7 @@ export const deleteMeeting: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteMeeting",
@@ -888,6 +896,7 @@ export const getAttendee: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAttendee",
@@ -926,6 +935,7 @@ export const getMeeting: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMeeting",
@@ -965,6 +975,7 @@ export const listAttendees: API.PaginatedOperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAttendees",
@@ -1008,6 +1019,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1062,6 +1074,7 @@ export const startMeetingTranscription: API.OperationMethod<
     UnauthorizedException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartMeetingTranscription",
@@ -1109,6 +1122,7 @@ export const stopMeetingTranscription: API.OperationMethod<
     UnauthorizedException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopMeetingTranscription",
@@ -1149,6 +1163,7 @@ export const tagResource: API.OperationMethod<
     TooManyTagsException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1202,6 +1217,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1269,6 +1285,7 @@ export const updateAttendeeCapabilities: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAttendeeCapabilities",
@@ -1423,7 +1440,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ClientRequestToken: SensitiveString.pipe(T.IdempotencyToken()),
+          ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
           MediaRegion: S.String,
           MeetingHostId: S.optional(SensitiveString),
           ExternalMeetingId: SensitiveString,
@@ -1530,7 +1547,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ClientRequestToken: SensitiveString.pipe(T.IdempotencyToken()),
+          ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
           MediaRegion: S.String,
           MeetingHostId: S.optional(SensitiveString),
           ExternalMeetingId: SensitiveString,

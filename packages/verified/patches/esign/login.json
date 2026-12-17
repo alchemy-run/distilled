@@ -1,0 +1,12 @@
+{
+  "description": "POST /auth is the login: it takes the account's email and password (the docs at https://docs.verified.eu/docs/api-documentation/584e632c71d0e-api-authentication send them as HTTP Basic) and returns the JWT every other route needs as `Authorization: Bearer`. The shared REST protocol sends the bearer token on every call, so this route can't be the way a caller gets one, and its output `token` would come back as a plain string. The credentials make this call themselves (`fromPassword`, `VERIFIED_EMAIL`/`VERIFIED_PASSWORD`). Same as Mollie's and Pinterest's patches/oauth-tokens.json.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.verified.esign#Esign/operations/0",
+      "value": { "target": "com.verified.esign#POSTAuth" }
+    },
+    { "op": "remove", "path": "/shapes/com.verified.esign#Esign/operations/0" },
+    { "op": "remove", "path": "/shapes/com.verified.esign#POSTAuth" }
+  ]
+}

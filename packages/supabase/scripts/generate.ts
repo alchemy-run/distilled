@@ -1,11 +1,11 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into an Effect
  * SDK.
  *
  * Input:  .generated-specs/supabase.json  (written by scripts/convert.ts)
- * Output: src/services/supabase.ts  +  src/services/index.ts
+ * Output: src/services/supabase.ts  +  src/services/index.ts, and the
+ *         operations convert marks unstable in src/unstable-services/
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Supabase's provider spec:
@@ -13,6 +13,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * sensitive / error matchers) and the protocol/retry names. Supabase's wire
  * is plain JSON with no envelope and no pagination, so the spec stays small.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -39,14 +41,11 @@ const spec: SdkSpec = {
 
   // Sensitive string members (api keys, signing keys, connection strings,
   // OAuth token exchange, …): decoded values arrive wrapped in `Redacted`,
-  // inputs accept `string | Redacted<string>` (unwrapped before hitting the
-  // wire) — see core/protocol-rest.
+  // and a caller sends `Redacted` (unwrapped before hitting the wire) — see
+  // core/protocol-rest.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits ? `T.Sensitive${m.nullable ? " | null" : ""}` : undefined,
-
   // oneOf/anyOf unions: the TS type is the case union; the schema is
   // `S.Unknown.pipe(T.UnionCases([...]))`. Supabase does NOT return merged
   // case keys (unlike Cloudflare), but the decode-side key-set match
@@ -60,6 +59,7 @@ const spec: SdkSpec = {
     contextType: "SupabaseOpContext",
     commonErrorType: "SupabaseOpError",
     commonErrorClasses: [],
+    serviceErrors: "SupabaseServiceErrors",
     protocol: "SupabaseProtocol",
     retry: "Retry.Retry",
   },
@@ -72,6 +72,7 @@ runGeneratorCli({
   // The RFC-6902 patch chain applies to the OpenAPI document in
   // scripts/convert.ts — there are no smithy-model patches.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: (model) => {
     // The converter records non-JSON request encodings as an operation
     // trait but only merges `multipart` into `smithy.api#http` (see

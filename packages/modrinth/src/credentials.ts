@@ -2,7 +2,7 @@
  * Modrinth credentials -- hand-written.
  *
  * The `Credentials` service holds an *effect* that resolves the current
- * credentials on every request (the protocol layer resolves it per request
+ * credentials on every request (the protocol resolves it per request
  * on the calling fiber).
  *
  * Most Labrinth endpoints are public. Authenticated calls send the token as
@@ -10,6 +10,7 @@
  * OAuth access tokens are both accepted. Requests without a uniquely
  * identifying User-Agent are rejected.
  */
+
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

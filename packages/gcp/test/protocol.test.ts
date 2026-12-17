@@ -3,6 +3,7 @@ import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
 import { fromAccessToken } from "../src/credential-providers/from-access-token.ts";
@@ -127,7 +128,7 @@ describe("request encoding", () => {
     await run(getObjects({ bucket: "my-bucket", object: "file.txt" }), layer);
     expect(calls[0].method).toBe("GET");
     expect(calls[0].url.href).toBe(
-      "https://storage.googleapis.com/storage/v1/b/my-bucket/o/file.txt",
+      "https://storage.googleapis.com/storage/v1/b/my-bucket/o/file.txt?alt=json",
     );
   });
 
@@ -135,8 +136,24 @@ describe("request encoding", () => {
     const { calls, layer } = fakeGoogle();
     await run(getProjectsLocationsSecrets({ name: "projects/p/secrets/a b%" }), layer);
     expect(calls[0].url.href).toBe(
-      "https://secretmanager.googleapis.com/v1/projects/p/secrets/a%20b%25",
+      "https://secretmanager.googleapis.com/v1/projects/p/secrets/a%20b%25?alt=json",
     );
+  });
+
+  test("{+name} reserved expansion keeps %XX escapes, so an escaped '/' is sent once", async () => {
+    const { calls, layer } = fakeGoogle();
+    await run(getProjectsLocationsSecrets({ name: "projects/p/secrets/a%2Fb%2fc d" }), layer);
+    expect(calls[0].url.pathname).toBe("/v1/projects/p/secrets/a%2Fb%2fc%20d");
+  });
+
+  test("{+name} refuses an escaped dot segment without sending a request", async () => {
+    const { calls, layer } = fakeGoogle();
+    const error = await runFlip(
+      getProjectsLocationsSecrets({ name: "projects/p/secrets/%2E%2e" }),
+      layer,
+    );
+    expect(error).toMatchObject({ _tag: "InvalidInput", member: "name" });
+    expect(calls).toHaveLength(0);
   });
 
   test("plain {param} labels are fully percent-encoded, including '/'", async () => {
@@ -172,7 +189,7 @@ describe("request encoding", () => {
       "storage.objects.list",
     ]);
     expect(calls[0].url.search).toBe(
-      "?permissions=storage.buckets.get&permissions=storage.objects.list",
+      "?permissions=storage.buckets.get&permissions=storage.objects.list&alt=json",
     );
   });
 
@@ -189,7 +206,7 @@ describe("request encoding", () => {
     );
     expect(calls[0].method).toBe("POST");
     expect(calls[0].url.href).toBe(
-      "https://secretmanager.googleapis.com/v1/projects/p/secrets?secretId=s",
+      "https://secretmanager.googleapis.com/v1/projects/p/secrets?secretId=s&alt=json",
     );
     expect(calls[0].headers["content-type"]).toBe("application/json");
     expect(JSON.parse(calls[0].body!)).toEqual({
@@ -216,7 +233,9 @@ describe("request encoding", () => {
       }),
       layer,
     );
-    expect(calls[0].url.href).toBe("https://datastore.googleapis.com/v1/projects/p:allocateIds");
+    expect(calls[0].url.href).toBe(
+      "https://datastore.googleapis.com/v1/projects/p:allocateIds?alt=json",
+    );
     expect(calls[0].headers["x-goog-request-params"]).toBe("project_id=p");
   });
 });
@@ -228,7 +247,7 @@ describe("endpoint selection", () => {
     const { calls, layer } = fakeGoogle();
     await run(getProjectsLocationsSecrets({ name: regional }), layer);
     expect(calls[0].url.href).toBe(
-      `https://secretmanager.europe-west1.rep.googleapis.com/v1/${regional}`,
+      `https://secretmanager.europe-west1.rep.googleapis.com/v1/${regional}?alt=json`,
     );
   });
 
@@ -255,7 +274,7 @@ describe("endpoint selection", () => {
       preferred.layer,
     );
     expect(preferred.calls[0].url.href).toBe(
-      `https://run.us-central1.rep.googleapis.com/v2/${name}`,
+      `https://run.us-central1.rep.googleapis.com/v2/${name}?alt=json`,
     );
   });
 
@@ -287,7 +306,7 @@ describe("endpoint selection", () => {
       ),
       layer,
     );
-    expect(calls[0].url.href).toBe("http://localhost:4443/proxy/storage/v1/b/b/o/o");
+    expect(calls[0].url.href).toBe("http://localhost:4443/proxy/storage/v1/b/b/o/o?alt=json");
   });
 
   test("an Endpoint override wins over regional routing", async () => {
@@ -298,14 +317,14 @@ describe("endpoint selection", () => {
       ),
       layer,
     );
-    expect(calls[0].url.href).toBe(`http://localhost:9000/v1/${regional}`);
+    expect(calls[0].url.href).toBe(`http://localhost:9000/v1/${regional}?alt=json`);
   });
 
   test("an Endpoint override resolving undefined is ignored", async () => {
     const { calls, layer } = fakeGoogle();
     await run(
       getObjects({ bucket: "b", object: "o" }).pipe(
-        Effect.provide(Layer.succeed(Endpoint.Endpoint, Effect.succeed(undefined))),
+        Effect.provide(Layer.succeed(Endpoint.Endpoint, Option.none())),
       ),
       layer,
     );

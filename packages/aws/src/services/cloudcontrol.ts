@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -313,7 +314,7 @@ export type TypeName = string;
 export type Identifier = string;
 export type Operation = string;
 export type OperationStatus = string;
-export type Properties = string | redacted.Redacted<string>;
+export type Properties = redacted.Redacted<string>;
 export type StatusMessage = string;
 export type HandlerErrorCode = string;
 export interface ProgressEvent {
@@ -324,7 +325,7 @@ export interface ProgressEvent {
   Operation?: string | undefined;
   OperationStatus?: string | undefined;
   EventTime?: Date | undefined;
-  ResourceModel?: string | redacted.Redacted<string> | undefined;
+  ResourceModel?: redacted.Redacted<string> | undefined;
   StatusMessage?: string | undefined;
   ErrorCode?: string | undefined;
   RetryAfter?: Date | undefined;
@@ -340,7 +341,7 @@ export interface CreateResourceInput {
   TypeVersionId?: string | undefined;
   RoleArn?: string | undefined;
   ClientToken?: string | undefined;
-  DesiredState: string | redacted.Redacted<string>;
+  DesiredState: redacted.Redacted<string>;
 }
 export interface CreateResourceOutput {
   ProgressEvent?: ProgressEvent | undefined;
@@ -363,7 +364,7 @@ export interface GetResourceInput {
 }
 export interface ResourceDescription {
   Identifier?: string | undefined;
-  Properties?: string | redacted.Redacted<string> | undefined;
+  Properties?: redacted.Redacted<string> | undefined;
 }
 export interface GetResourceOutput {
   TypeName?: string | undefined;
@@ -416,7 +417,7 @@ export interface ListResourcesInput {
   RoleArn?: string | undefined;
   NextToken?: string | undefined;
   MaxResults?: number | undefined;
-  ResourceModel?: string | redacted.Redacted<string> | undefined;
+  ResourceModel?: redacted.Redacted<string> | undefined;
 }
 export type ResourceDescriptions = ResourceDescription[];
 export interface ListResourcesOutput {
@@ -424,14 +425,14 @@ export interface ListResourcesOutput {
   ResourceDescriptions?: ResourceDescription[] | undefined;
   NextToken?: string | undefined;
 }
-export type PatchDocument = string | redacted.Redacted<string>;
+export type PatchDocument = redacted.Redacted<string>;
 export interface UpdateResourceInput {
   TypeName: string;
   TypeVersionId?: string | undefined;
   RoleArn?: string | undefined;
   ClientToken?: string | undefined;
   Identifier: string;
-  PatchDocument: string | redacted.Redacted<string>;
+  PatchDocument: redacted.Redacted<string>;
 }
 export interface UpdateResourceOutput {
   ProgressEvent?: ProgressEvent | undefined;
@@ -457,6 +458,7 @@ export const cancelResourceRequest: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<CancelResourceRequestInput>,
   output: __S(16, __c2, 0) as any as S.Schema<CancelResourceRequestOutput>,
   errors: [ConcurrentModificationException, RequestTokenNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelResourceRequest",
@@ -522,6 +524,7 @@ export const createResource: API.OperationMethod<
     TypeNotFoundException,
     UnsupportedActionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateResource",
@@ -587,6 +590,7 @@ export const deleteResource: API.OperationMethod<
     TypeNotFoundException,
     UnsupportedActionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResource",
@@ -647,6 +651,7 @@ export const getResource: API.OperationMethod<
     TypeNotFoundException,
     UnsupportedActionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResource",
@@ -669,6 +674,7 @@ export const getResourceRequestStatus: API.OperationMethod<
   input: __S(56, __c7, 0) as any as S.Schema<GetResourceRequestStatusInput>,
   output: __S(59, __c7, 3) as any as S.Schema<GetResourceRequestStatusOutput>,
   errors: [RequestTokenNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourceRequestStatus",
@@ -694,6 +700,7 @@ export const listResourceRequests: API.PaginatedOperationMethod<
   input: __S(66, __c8, 2) as any as S.Schema<ListResourceRequestsInput>,
   output: __S(68, __c8, 4) as any as S.Schema<ListResourceRequestsOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResourceRequests",
@@ -760,6 +767,7 @@ export const listResources: API.PaginatedOperationMethod<
     TypeNotFoundException,
     UnsupportedActionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResources",
@@ -841,6 +849,7 @@ export const updateResource: API.OperationMethod<
     TypeNotFoundException,
     UnsupportedActionException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateResource",

@@ -1,0 +1,13 @@
+{
+  "description": "DeleteVolume answers `202` with an `AsyncOperation` body when it starts the deletion, and `204` with no body (\"Volume deleted\") when the request repeats a completed deletion: its documentation says \"Repeating the request after the deletion completes confirms it without starting another.\" The converter keeps only the `202` body, whose `id` and `status` are required, so a `204` fails to decode. Within the volumes model `AsyncOperation` is the output of DeleteVolume only, so its members become optional: a `202` still carries both, and a `204` decodes as `{}`. Source: daytona/clients contract/api-openapi.json, DELETE /volumes/{id} responses.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.volumes#AsyncOperation/members/id/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.volumes#AsyncOperation/members/status/traits/smithy.api#required"
+    }
+  ]
+}

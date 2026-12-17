@@ -1,0 +1,325 @@
+{
+  "description": "Give a success body to the 11 operations whose spec response declares none, so the converter no longer drops the body to Unit. CircleCI's own summaries and API reference (https://circleci.com/docs/api/v3/jobs.md, the spec at https://circleci.com/fullopenapi.json) say each returns content: `GET /api/v3/jobs/{id}/stdout` and `/stderr` \"Returns the stdout [stderr] of a job step\" but declare only `204 No Content`; `/stdout/condensed` \"Returns a step's stdout condensed to its most error-relevant lines\" with no 2xx at all; `/tests`, `/test-atoms` and `/testsuite-metadata` \"Return a job's ... as JSON Lines\" behind a `204`; `GET /api/v3/orb/versions/{id}/source` \"Returns the raw YAML source of an orb version as text/plain\"; `GET /api/v3/sidecar/commands/{id}/output` \"Streams a command's output as Server-Sent Events\" (200 with no content). These 8 return the raw bytes as a BinaryStream with the Content-Type, since the spec names no media type for the logs. `GET /api/v3/sidecar/instances` (\"List sidecar instances.\"), `/sidecar/snapshots` (\"Lists sidecar snapshots.\") and `GET /api/v3/tool/releases` (\"List tool releases.\") declare no 2xx response; they return the JSON body untyped (Document), since neither the spec nor the reference gives its shape. The issue reporting the gap: https://github.com/alchemy-run/distilled/issues/2532.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetJobStdoutResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the log, from the response's `Content-Type` header."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetJobsByIdStdout/output/target",
+      "value": "com.circleci.api#GetJobStdoutResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetJobStderrResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the log, from the response's `Content-Type` header."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetJobsByIdStderr/output/target",
+      "value": "com.circleci.api#GetJobStderrResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetJobStdoutCondensedResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the condensed log, from the response's `Content-Type` header."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetJobsByIdStdoutCondensed/output/target",
+      "value": "com.circleci.api#GetJobStdoutCondensedResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetJobTestsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the JSON Lines body, from the response's `Content-Type` header."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetJobsByIdTests/output/target",
+      "value": "com.circleci.api#GetJobTestsResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetJobTestAtomsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the JSON Lines body, from the response's `Content-Type` header."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetJobsByIdTestAtoms/output/target",
+      "value": "com.circleci.api#GetJobTestAtomsResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetJobTestsuiteMetadataResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the JSON Lines body, from the response's `Content-Type` header."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetJobsByIdTestsuiteMetadata/output/target",
+      "value": "com.circleci.api#GetJobTestsuiteMetadataResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetOrbVersionSourceResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the orb source, from the response's `Content-Type` header (`text/plain`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetOrbVersionsByIdSource/output/target",
+      "value": "com.circleci.api#GetOrbVersionSourceResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#GetSidecarCommandOutputResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the stream, from the response's `Content-Type` header (`text/event-stream`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetSidecarCommandsByIdOutput/output/target",
+      "value": "com.circleci.api#GetSidecarCommandOutputResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#ListSidecarInstancesResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetSidecarInstances/output/target",
+      "value": "com.circleci.api#ListSidecarInstancesResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#ListSidecarSnapshotsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetSidecarSnapshots/output/target",
+      "value": "com.circleci.api#ListSidecarSnapshotsResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.circleci.api#ListToolReleasesResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.circleci.api#GetToolReleases/output/target",
+      "value": "com.circleci.api#ListToolReleasesResponse"
+    }
+  ]
+}

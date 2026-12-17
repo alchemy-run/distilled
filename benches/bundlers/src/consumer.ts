@@ -3,6 +3,7 @@
  * `pnpm publish` would, unpacked into `node_modules`, with the fixtures next
  * to them. No network: `effect` is linked from the workspace.
  */
+
 import { spawnSync } from "node:child_process";
 import * as fs from "node:fs";
 import { createRequire } from "node:module";
@@ -15,7 +16,15 @@ export const REPO = path.resolve(here, "../../..");
 const FIXTURES = path.resolve(here, "../fixtures");
 
 /** The packages the fixtures import, with what they depend on. */
-export const PACKAGES = ["core", "aws4signer", "s3", "aws", "cloudflare", "prisma"] as const;
+export const PACKAGES = [
+  "core",
+  "aws4signer",
+  "upload",
+  "s3",
+  "aws",
+  "cloudflare",
+  "prisma",
+] as const;
 
 const run = (cmd: string, args: string[], cwd: string) => {
   const r = spawnSync(cmd, args, { cwd, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });

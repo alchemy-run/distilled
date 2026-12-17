@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -187,7 +188,7 @@ export interface CancelQueryResponse {
   CancellationMessage?: string | undefined;
 }
 export type ScheduledQueryName = string;
-export type QueryString = string | redacted.Redacted<string>;
+export type QueryString = redacted.Redacted<string>;
 export type ScheduleExpression = string;
 export interface ScheduleConfiguration {
   ScheduleExpression: string;
@@ -251,7 +252,7 @@ export interface TimestreamConfiguration {
 export interface TargetConfiguration {
   TimestreamConfiguration: TimestreamConfiguration;
 }
-export type ClientToken = string | redacted.Redacted<string>;
+export type ClientToken = redacted.Redacted<string>;
 export type TagKey = string;
 export type TagValue = string;
 export interface Tag {
@@ -273,11 +274,11 @@ export interface ErrorReportConfiguration {
 }
 export interface CreateScheduledQueryRequest {
   Name: string;
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
   ScheduleConfiguration: ScheduleConfiguration;
   NotificationConfiguration: NotificationConfiguration;
   TargetConfiguration?: TargetConfiguration | undefined;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
   ScheduledQueryExecutionRoleArn: string;
   Tags?: Tag[] | undefined;
   KmsKeyId?: string | undefined;
@@ -393,7 +394,7 @@ export type ScheduledQueryRunSummaryList = ScheduledQueryRunSummary[];
 export interface ScheduledQueryDescription {
   Arn: string;
   Name: string;
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
   CreationTime?: Date | undefined;
   State: ScheduledQueryState;
   PreviousInvocationTime?: Date | undefined;
@@ -417,7 +418,7 @@ export interface ScheduledQueryInsights {
 export interface ExecuteScheduledQueryRequest {
   ScheduledQueryArn: string;
   InvocationTime: Date;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
   QueryInsights?: ScheduledQueryInsights | undefined;
 }
 export interface ExecuteScheduledQueryResponse {}
@@ -462,7 +463,7 @@ export interface ListTagsForResourceResponse {
   NextToken?: string | undefined;
 }
 export interface PrepareQueryRequest {
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
   ValidateOnly?: boolean | undefined;
 }
 export type ScalarType =
@@ -503,11 +504,11 @@ export interface ParameterMapping {
 }
 export type ParameterMappingList = ParameterMapping[];
 export interface PrepareQueryResponse {
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
   Columns: SelectColumn[];
   Parameters: ParameterMapping[];
 }
-export type ClientRequestToken = string | redacted.Redacted<string>;
+export type ClientRequestToken = redacted.Redacted<string>;
 export type PaginationToken = string;
 export type MaxQueryResults = number;
 export type QueryInsightsMode = "ENABLED_WITH_RATE_CONTROL" | "DISABLED" | (string & {});
@@ -515,8 +516,8 @@ export interface QueryInsights {
   Mode: QueryInsightsMode;
 }
 export interface QueryRequest {
-  QueryString: string | redacted.Redacted<string>;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  QueryString: redacted.Redacted<string>;
+  ClientToken?: redacted.Redacted<string> | undefined;
   NextToken?: string | undefined;
   MaxRows?: number | undefined;
   QueryInsights?: QueryInsights | undefined;
@@ -627,6 +628,7 @@ export const cancelQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelQuery",
@@ -667,6 +669,7 @@ export const createScheduledQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateScheduledQuery",
@@ -701,6 +704,7 @@ export const deleteScheduledQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteScheduledQuery",
@@ -733,6 +737,7 @@ export const describeAccountSettings: API.OperationMethod<
     InvalidEndpointException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeAccountSettings",
@@ -778,6 +783,7 @@ export const describeEndpoints: API.OperationMethod<
     ValidationException,
     TimestreamNotOnboarded,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeEndpoints",
@@ -812,6 +818,7 @@ export const describeScheduledQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeScheduledQuery",
@@ -848,6 +855,7 @@ export const executeScheduledQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExecuteScheduledQuery",
@@ -882,6 +890,7 @@ export const listScheduledQueries: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListScheduledQueries",
@@ -919,6 +928,7 @@ export const listTagsForResource: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -959,6 +969,7 @@ export const prepareQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PrepareQuery",
@@ -1027,6 +1038,7 @@ export const query: API.PaginatedOperationMethod<
     ValidationException,
     TimestreamNotOnboarded,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "Query",
@@ -1067,6 +1079,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1097,6 +1110,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1131,6 +1145,7 @@ export const updateAccountSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAccountSettings",
@@ -1165,6 +1180,7 @@ export const updateScheduledQuery: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateScheduledQuery",

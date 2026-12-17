@@ -1,0 +1,20 @@
+{
+  "description": "Align queues#SubscriptionsUpdate with distilled cloudflare/queues patchSubscription",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.queues#EditSubscription/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.queues#UnrecognizedEventType"
+        },
+        {
+          "target": "com.cloudflare.queues#SubscriptionNotFound"
+        },
+        {
+          "target": "com.cloudflare.queues#QueueNotFound"
+        }
+      ]
+    }
+  ]
+}

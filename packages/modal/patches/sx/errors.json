@@ -1,0 +1,150 @@
+{
+  "description": "Typed errors for the SX (persistent) sandbox RPCs. The gRPC protocol reports a non-zero grpc-status as `code` (5 = NOT_FOUND, 6 = ALREADY_EXISTS), which these matchers key on. A workspace without the persistent sandboxes beta rejects SxSandboxCreate with PERMISSION_DENIED (code 7) and 'Persistent Sandboxes are not available for this workspace yet'.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.sx#SxSandboxNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The SX sandbox doesn't exist (gRPC NOT_FOUND).",
+          "com.modal.protocols#errorMatchers": [
+            {
+              "code": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.sx#SxSandboxAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "An SX sandbox with this name already exists (gRPC ALREADY_EXISTS).",
+          "com.modal.protocols#errorMatchers": [
+            {
+              "code": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.sx#SxSandboxGet/errors",
+      "value": [
+        {
+          "target": "com.modal.sx#SxSandboxNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.sx#SxSandboxResume/errors",
+      "value": [
+        {
+          "target": "com.modal.sx#SxSandboxNotFound"
+        },
+        {
+          "target": "com.modal.sx#SxSandboxBusy"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.sx#SxSandboxTerminate/errors",
+      "value": [
+        {
+          "target": "com.modal.sx#SxSandboxNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.sx#SxSandboxCreate/errors",
+      "value": [
+        {
+          "target": "com.modal.sx#SxSandboxAlreadyExists"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.sx#SxSandboxBusy",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "server",
+          "smithy.api#documentation": "The previous session is still pausing, or another resume is in progress (gRPC UNAVAILABLE). Retry shortly.",
+          "com.modal.protocols#errorMatchers": [
+            {
+              "code": 14
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.sx#SxSandboxesNotAvailable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The workspace isn't in Modal's SX (persistent) sandboxes beta (gRPC PERMISSION_DENIED).",
+          "com.modal.protocols#errorMatchers": [
+            {
+              "code": 7,
+              "message": {
+                "includes": "are not available for this workspace"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.sx#SxSandboxCreate/errors/-",
+      "value": {
+        "target": "com.modal.sx#SxSandboxesNotAvailable"
+      }
+    }
+  ]
+}

@@ -1,7 +1,3 @@
-import type * as API from "@distilled.cloud/core/api";
-import type { API_ERRORS, ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import { makeRestProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
-import type { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * ClickHouseCloudProtocol -- the shared REST protocol instantiated for the
  * ClickHouse Cloud API.
@@ -26,31 +22,31 @@ import type { SdkError } from "@distilled.cloud/core/sdk-error";
  *           picks the class (core's `HTTP_STATUS_MAP`, then
  *           {@link UnknownClickHouseCloudError}).
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
-import * as Base64 from "effect/encoding/Base64";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
-import { ClickHouseCloudParseError, UnknownClickHouseCloudError } from "./errors.ts";
+import { Credentials } from "./credentials.ts";
+import {
+  ClickHouseCloudParseError,
+  UnknownClickHouseCloudError,
+  type ClickHouseCloudServiceError,
+} from "./errors.ts";
 
 /**
- * Error channel shared by every generated ClickHouse Cloud operation: the
- * spec types failures only as a per-operation status list against one shared
- * envelope, so every operation can fail with any of core's status classes.
- * Generated service files annotate operations with `API.OperationMethod<I,
- * O, ClickHouseCloudOpError, ClickHouseCloudOpContext>` explicitly so the
- * compiler never infers these back out of the schema generics.
+ * What every generated ClickHouse Cloud operation fails with besides its own
+ * errors: the service's errors, the protocol's, and what resolving the
+ * credentials fails with. Generated service files annotate operations with
+ * `API.OperationMethod<I, O, ClickHouseCloudOpError,
+ * ClickHouseCloudOpContext>` explicitly so the compiler never infers these
+ * back out of the schema generics.
  */
 export type ClickHouseCloudOpError =
-  | InstanceType<(typeof API_ERRORS)[number]>
-  | UnknownClickHouseCloudError
-  | ClickHouseCloudParseError
-  | ConfigError
-  | HttpClientError.HttpClientError
-  | InvalidInput
-  | SdkError;
+  | ClickHouseCloudServiceError
+  | ErrorOf<typeof ClickHouseCloudProtocol | typeof ClickHouseCloudPaginatedProtocol>;
 
 /** Context (requirements) shared by every generated ClickHouse Cloud operation. */
 export type ClickHouseCloudOpContext = Credentials | HttpClient.HttpClient;
@@ -61,22 +57,21 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 const unwrapResult = (body: unknown): unknown =>
   isObject(body) && "result" in body ? body.result : body;
 
-const makeProtocol = (unwrap: boolean): Layer.Layer<API.Protocol> =>
-  makeRestProtocol<Config>({
+const makeProtocol = (unwrap: boolean) =>
+  restProtocol({
     // Resolved on the CALLING fiber per request, so a key rotated between
-    // calls is picked up without rebuilding the layer.
-    credentials: Effect.flatMap(Credentials, (resolve) => resolve),
+    // calls is picked up.
+    credentials: /*@__PURE__*/ Effect.flatten(Credentials),
     baseUrl: (creds) => creds.apiBaseUrl,
     headers: (creds) => ({
-      Authorization: `Basic ${Base64.encode(`${creds.keyId}:${Redacted.value(creds.keySecret)}`)}`,
+      Authorization: `Basic ${toBase64(`${creds.keyId}:${Redacted.value(creds.keySecret)}`)}`,
     }),
     ...(unwrap ? { transformResponse: unwrapResult } : {}),
     unknownError: (info) => new UnknownClickHouseCloudError(unknownErrorProps(info)),
     parseError: ({ body, cause }) => new ClickHouseCloudParseError({ body, cause }),
   });
 
-export const ClickHouseCloudProtocol: Layer.Layer<API.Protocol> = /*@__PURE__*/ makeProtocol(true);
+export const ClickHouseCloudProtocol = /*@__PURE__*/ makeProtocol(true);
 
 /** The protocol for cursor-paginated operations: the envelope stays whole. */
-export const ClickHouseCloudPaginatedProtocol: Layer.Layer<API.Protocol> =
-  /*@__PURE__*/ makeProtocol(false);
+export const ClickHouseCloudPaginatedProtocol = /*@__PURE__*/ makeProtocol(false);

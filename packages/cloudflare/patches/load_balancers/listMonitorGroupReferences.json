@@ -1,0 +1,13 @@
+{
+  "description": "Align load_balancers#MonitorGroupsReferencesGet with distilled cloudflare/load-balancers getMonitorGroupReference",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.load_balancers#ListMonitorGroupReferences/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

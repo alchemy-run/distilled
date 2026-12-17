@@ -1,0 +1,13 @@
+{
+  "description": "draft_add and draft_update mark an article's image_info required, but it is \"Image-related information in image messages\" (article_type newspic), and the same pages' request examples for a rich media article (article_type news, the default) leave it out (https://developers.weixin.qq.com/doc/service/api/draftbox/draftmanage/api_draft_add.html, https://developers.weixin.qq.com/doc/service/api/draftbox/draftmanage/api_draft_update.html, \"Request Example\"). Required, it would make every rich media draft carry an empty image list. Make it optional on both.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.qq.weixin.mp#DraftAddRequestArticlesItem/members/image_info/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.qq.weixin.mp#DraftUpdateRequestArticles/members/image_info/traits/smithy.api#required"
+    }
+  ]
+}

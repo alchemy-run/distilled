@@ -1,0 +1,17 @@
+{
+  "description": "Align page_shield#PoliciesDelete with distilled cloudflare/page-shield deletePolicy",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#DeletePolicy/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.client_side_security#PolicyNotFound"
+        },
+        {
+          "target": "com.cloudflare.client_side_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

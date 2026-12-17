@@ -6,6 +6,7 @@
  * the server only ever renders the default, and the remembered choice is
  * adopted on the client in `restorePm`.
  */
+
 import { createSignal } from "solid-js";
 import { readStorage, writeStorage } from "./dom.ts";
 

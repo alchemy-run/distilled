@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -227,14 +228,14 @@ export class UnprocessableEntityException
     /*@__PURE__*/ T.HttpError(422),
   ).pipe(C.withBadRequestError) {}
 export type VoiceConnectorId = string;
-export type E164PhoneNumber = string | redacted.Redacted<string>;
-export type E164PhoneNumberList = (string | redacted.Redacted<string>)[];
+export type E164PhoneNumber = redacted.Redacted<string>;
+export type E164PhoneNumberList = redacted.Redacted<string>[];
 export interface AssociatePhoneNumbersWithVoiceConnectorRequest {
   VoiceConnectorId: string;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
+  E164PhoneNumbers: redacted.Redacted<string>[];
   ForceAssociate?: boolean | undefined;
 }
-export type SensitiveNonEmptyString = string | redacted.Redacted<string>;
+export type SensitiveNonEmptyString = redacted.Redacted<string>;
 export type ErrorCode =
   | "BadRequest"
   | "Conflict"
@@ -255,7 +256,7 @@ export type ErrorCode =
   | "Validation"
   | (string & {});
 export interface PhoneNumberError {
-  PhoneNumberId?: string | redacted.Redacted<string> | undefined;
+  PhoneNumberId?: redacted.Redacted<string> | undefined;
   ErrorCode?: ErrorCode | undefined;
   ErrorMessage?: string | undefined;
 }
@@ -266,7 +267,7 @@ export interface AssociatePhoneNumbersWithVoiceConnectorResponse {
 export type NonEmptyString = string;
 export interface AssociatePhoneNumbersWithVoiceConnectorGroupRequest {
   VoiceConnectorGroupId: string;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
+  E164PhoneNumbers: redacted.Redacted<string>[];
   ForceAssociate?: boolean | undefined;
 }
 export interface AssociatePhoneNumbersWithVoiceConnectorGroupResponse {
@@ -280,13 +281,13 @@ export interface BatchDeletePhoneNumberResponse {
   PhoneNumberErrors?: PhoneNumberError[] | undefined;
 }
 export type PhoneNumberProductType = "VoiceConnector" | "SipMediaApplicationDialIn" | (string & {});
-export type CallingName = string | redacted.Redacted<string>;
-export type PhoneNumberName = string | redacted.Redacted<string>;
+export type CallingName = redacted.Redacted<string>;
+export type PhoneNumberName = redacted.Redacted<string>;
 export interface UpdatePhoneNumberRequestItem {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
   ProductType?: PhoneNumberProductType | undefined;
-  CallingName?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export type UpdatePhoneNumberRequestItemList = UpdatePhoneNumberRequestItem[];
 export interface BatchUpdatePhoneNumberRequest {
@@ -297,8 +298,8 @@ export interface BatchUpdatePhoneNumberResponse {
 }
 export interface CreatePhoneNumberOrderRequest {
   ProductType: PhoneNumberProductType;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
-  Name?: string | redacted.Redacted<string> | undefined;
+  E164PhoneNumbers: redacted.Redacted<string>[];
+  Name?: redacted.Redacted<string> | undefined;
 }
 export type GuidString = string;
 export type PhoneNumberOrderStatus =
@@ -317,7 +318,7 @@ export type PhoneNumberOrderStatus =
 export type PhoneNumberOrderType = "New" | "Porting" | (string & {});
 export type OrderedPhoneNumberStatus = "Processing" | "Acquired" | "Failed" | (string & {});
 export interface OrderedPhoneNumber {
-  E164PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  E164PhoneNumber?: redacted.Redacted<string> | undefined;
   Status?: OrderedPhoneNumberStatus | undefined;
 }
 export type OrderedPhoneNumberList = OrderedPhoneNumber[];
@@ -335,8 +336,8 @@ export interface PhoneNumberOrder {
 export interface CreatePhoneNumberOrderResponse {
   PhoneNumberOrder?: PhoneNumberOrder | undefined;
 }
-export type ParticipantPhoneNumberList = (string | redacted.Redacted<string>)[];
-export type ProxySessionNameString = string | redacted.Redacted<string>;
+export type ParticipantPhoneNumberList = redacted.Redacted<string>[];
+export type ProxySessionNameString = redacted.Redacted<string>;
 export type PositiveInteger = number;
 export type Capability = "Voice" | "SMS" | (string & {});
 export type CapabilityList = Capability[];
@@ -350,8 +351,8 @@ export interface GeoMatchParams {
 }
 export interface CreateProxySessionRequest {
   VoiceConnectorId: string;
-  ParticipantPhoneNumbers: (string | redacted.Redacted<string>)[];
-  Name?: string | redacted.Redacted<string> | undefined;
+  ParticipantPhoneNumbers: redacted.Redacted<string>[];
+  Name?: redacted.Redacted<string> | undefined;
   ExpiryMinutes?: number | undefined;
   Capabilities: Capability[];
   NumberSelectionBehavior?: NumberSelectionBehavior | undefined;
@@ -362,8 +363,8 @@ export type NonEmptyString128 = string;
 export type String128 = string;
 export type ProxySessionStatus = "Open" | "InProgress" | "Closed" | (string & {});
 export interface Participant {
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
-  ProxyPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
+  ProxyPhoneNumber?: redacted.Redacted<string> | undefined;
 }
 export type Participants = Participant[];
 export interface ProxySession {
@@ -385,16 +386,16 @@ export interface CreateProxySessionResponse {
   ProxySession?: ProxySession | undefined;
 }
 export type SipMediaApplicationName = string;
-export type FunctionArn = string | redacted.Redacted<string>;
+export type FunctionArn = redacted.Redacted<string>;
 export interface SipMediaApplicationEndpoint {
-  LambdaArn?: string | redacted.Redacted<string> | undefined;
+  LambdaArn?: redacted.Redacted<string> | undefined;
 }
 export type SipMediaApplicationEndpointList = SipMediaApplicationEndpoint[];
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  Key: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
 export interface CreateSipMediaApplicationRequest {
@@ -415,17 +416,15 @@ export interface SipMediaApplication {
 export interface CreateSipMediaApplicationResponse {
   SipMediaApplication?: SipMediaApplication | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
-export type SipHeadersMap = { [key: string]: string | redacted.Redacted<string> | undefined };
-export type SMACreateCallArgumentsMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type SensitiveString = redacted.Redacted<string>;
+export type SipHeadersMap = { [key: string]: redacted.Redacted<string> | undefined };
+export type SMACreateCallArgumentsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateSipMediaApplicationCallRequest {
-  FromPhoneNumber: string | redacted.Redacted<string>;
-  ToPhoneNumber: string | redacted.Redacted<string>;
+  FromPhoneNumber: redacted.Redacted<string>;
+  ToPhoneNumber: redacted.Redacted<string>;
   SipMediaApplicationId: string;
-  SipHeaders?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  ArgumentsMap?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  SipHeaders?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  ArgumentsMap?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface SipMediaApplicationCall {
   TransactionId?: string | undefined;
@@ -535,10 +534,10 @@ export type NonEmptyString256 = string;
 export interface CreateVoiceProfileRequest {
   SpeakerSearchTaskId: string;
 }
-export type Arn = string | redacted.Redacted<string>;
+export type Arn = redacted.Redacted<string>;
 export interface VoiceProfile {
   VoiceProfileId?: string | undefined;
-  VoiceProfileArn?: string | redacted.Redacted<string> | undefined;
+  VoiceProfileArn?: redacted.Redacted<string> | undefined;
   VoiceProfileDomainId?: string | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
@@ -550,7 +549,7 @@ export interface CreateVoiceProfileResponse {
 export type VoiceProfileDomainName = string;
 export type VoiceProfileDomainDescription = string;
 export interface ServerSideEncryptionConfiguration {
-  KmsKeyArn: string | redacted.Redacted<string>;
+  KmsKeyArn: redacted.Redacted<string>;
 }
 export type ClientRequestId = string;
 export interface CreateVoiceProfileDomainRequest {
@@ -562,7 +561,7 @@ export interface CreateVoiceProfileDomainRequest {
 }
 export interface VoiceProfileDomain {
   VoiceProfileDomainId?: string | undefined;
-  VoiceProfileDomainArn?: string | redacted.Redacted<string> | undefined;
+  VoiceProfileDomainArn?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   Description?: string | undefined;
   ServerSideEncryptionConfiguration?: ServerSideEncryptionConfiguration | undefined;
@@ -573,7 +572,7 @@ export interface CreateVoiceProfileDomainResponse {
   VoiceProfileDomain?: VoiceProfileDomain | undefined;
 }
 export interface DeletePhoneNumberRequest {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
 }
 export interface DeletePhoneNumberResponse {}
 export interface DeleteProxySessionRequest {
@@ -621,10 +620,10 @@ export interface DeleteVoiceConnectorTerminationRequest {
   VoiceConnectorId: string;
 }
 export interface DeleteVoiceConnectorTerminationResponse {}
-export type SensitiveStringList = (string | redacted.Redacted<string>)[];
+export type SensitiveStringList = redacted.Redacted<string>[];
 export interface DeleteVoiceConnectorTerminationCredentialsRequest {
   VoiceConnectorId: string;
-  Usernames: (string | redacted.Redacted<string>)[];
+  Usernames: redacted.Redacted<string>[];
 }
 export interface DeleteVoiceConnectorTerminationCredentialsResponse {}
 export interface DeleteVoiceProfileRequest {
@@ -637,14 +636,14 @@ export interface DeleteVoiceProfileDomainRequest {
 export interface DeleteVoiceProfileDomainResponse {}
 export interface DisassociatePhoneNumbersFromVoiceConnectorRequest {
   VoiceConnectorId: string;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
+  E164PhoneNumbers: redacted.Redacted<string>[];
 }
 export interface DisassociatePhoneNumbersFromVoiceConnectorResponse {
   PhoneNumberErrors?: PhoneNumberError[] | undefined;
 }
 export interface DisassociatePhoneNumbersFromVoiceConnectorGroupRequest {
   VoiceConnectorGroupId: string;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
+  E164PhoneNumbers: redacted.Redacted<string>[];
 }
 export interface DisassociatePhoneNumbersFromVoiceConnectorGroupResponse {
   PhoneNumberErrors?: PhoneNumberError[] | undefined;
@@ -658,7 +657,7 @@ export interface GetGlobalSettingsResponse {
   VoiceConnector?: VoiceConnectorSettings | undefined;
 }
 export interface GetPhoneNumberRequest {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
 }
 export type Alpha2CountryCode = string;
 export type PhoneNumberType = "Local" | "TollFree" | (string & {});
@@ -701,8 +700,8 @@ export type CallingNameStatus =
   | "UpdateFailed"
   | (string & {});
 export interface PhoneNumber {
-  PhoneNumberId?: string | redacted.Redacted<string> | undefined;
-  E164PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  PhoneNumberId?: redacted.Redacted<string> | undefined;
+  E164PhoneNumber?: redacted.Redacted<string> | undefined;
   PhoneNumberArn?: string | undefined;
   Country?: string | undefined;
   Type?: PhoneNumberType | undefined;
@@ -710,13 +709,13 @@ export interface PhoneNumber {
   Status?: PhoneNumberStatus | undefined;
   Capabilities?: PhoneNumberCapabilities | undefined;
   Associations?: PhoneNumberAssociation[] | undefined;
-  CallingName?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
   CallingNameStatus?: CallingNameStatus | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
   DeletionTimestamp?: Date | undefined;
   OrderId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export interface GetPhoneNumberResponse {
   PhoneNumber?: PhoneNumber | undefined;
@@ -729,7 +728,7 @@ export interface GetPhoneNumberOrderResponse {
 }
 export interface GetPhoneNumberSettingsRequest {}
 export interface GetPhoneNumberSettingsResponse {
-  CallingName?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
   CallingNameUpdatedTimestamp?: Date | undefined;
 }
 export interface GetProxySessionRequest {
@@ -749,11 +748,11 @@ export interface GetSipMediaApplicationAlexaSkillConfigurationRequest {
   SipMediaApplicationId: string;
 }
 export type AlexaSkillStatus = "ACTIVE" | "INACTIVE" | (string & {});
-export type AlexaSkillId = string | redacted.Redacted<string>;
-export type AlexaSkillIdList = (string | redacted.Redacted<string>)[];
+export type AlexaSkillId = redacted.Redacted<string>;
+export type AlexaSkillIdList = redacted.Redacted<string>[];
 export interface SipMediaApplicationAlexaSkillConfiguration {
   AlexaSkillStatus: AlexaSkillStatus;
-  AlexaSkillIds: (string | redacted.Redacted<string>)[];
+  AlexaSkillIds: redacted.Redacted<string>[];
 }
 export interface GetSipMediaApplicationAlexaSkillConfigurationResponse {
   SipMediaApplicationAlexaSkillConfiguration?:
@@ -817,8 +816,8 @@ export interface GetVoiceConnectorEmergencyCallingConfigurationRequest {
   VoiceConnectorId: string;
 }
 export interface DNISEmergencyCallingConfiguration {
-  EmergencyPhoneNumber: string | redacted.Redacted<string>;
-  TestPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  EmergencyPhoneNumber: redacted.Redacted<string>;
+  TestPhoneNumber?: redacted.Redacted<string> | undefined;
   CallingCountry: string;
 }
 export type DNISEmergencyCallingConfigurationList = DNISEmergencyCallingConfiguration[];
@@ -898,7 +897,7 @@ export type StringList = string[];
 export interface Proxy {
   DefaultSessionExpiryMinutes?: number | undefined;
   Disabled?: boolean | undefined;
-  FallBackPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  FallBackPhoneNumber?: redacted.Redacted<string> | undefined;
   PhoneNumberCountries?: string[] | undefined;
 }
 export interface GetVoiceConnectorProxyResponse {
@@ -915,7 +914,7 @@ export interface StreamingNotificationTarget {
 export type StreamingNotificationTargetList = StreamingNotificationTarget[];
 export interface MediaInsightsConfiguration {
   Disabled?: boolean | undefined;
-  ConfigurationArn?: string | redacted.Redacted<string> | undefined;
+  ConfigurationArn?: redacted.Redacted<string> | undefined;
 }
 export interface StreamingConfiguration {
   DataRetentionInHours: number;
@@ -934,7 +933,7 @@ export type CallingRegion = string;
 export type CallingRegionList = string[];
 export interface Termination {
   CpsLimit?: number | undefined;
-  DefaultPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  DefaultPhoneNumber?: redacted.Redacted<string> | undefined;
   CallingRegions?: string[] | undefined;
   CidrAllowedList?: string[] | undefined;
   Disabled?: boolean | undefined;
@@ -1053,7 +1052,7 @@ export interface ListSupportedPhoneNumberCountriesResponse {
   PhoneNumberCountries?: PhoneNumberCountry[] | undefined;
 }
 export interface ListTagsForResourceRequest {
-  ResourceARN: string | redacted.Redacted<string>;
+  ResourceARN: redacted.Redacted<string>;
 }
 export interface ListTagsForResourceResponse {
   Tags?: Tag[] | undefined;
@@ -1080,7 +1079,7 @@ export interface ListVoiceConnectorTerminationCredentialsRequest {
   VoiceConnectorId: string;
 }
 export interface ListVoiceConnectorTerminationCredentialsResponse {
-  Usernames?: (string | redacted.Redacted<string>)[] | undefined;
+  Usernames?: redacted.Redacted<string>[] | undefined;
 }
 export interface ListVoiceProfileDomainsRequest {
   NextToken?: string | undefined;
@@ -1088,7 +1087,7 @@ export interface ListVoiceProfileDomainsRequest {
 }
 export interface VoiceProfileDomainSummary {
   VoiceProfileDomainId?: string | undefined;
-  VoiceProfileDomainArn?: string | redacted.Redacted<string> | undefined;
+  VoiceProfileDomainArn?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   Description?: string | undefined;
   CreatedTimestamp?: Date | undefined;
@@ -1106,7 +1105,7 @@ export interface ListVoiceProfilesRequest {
 }
 export interface VoiceProfileSummary {
   VoiceProfileId?: string | undefined;
-  VoiceProfileArn?: string | redacted.Redacted<string> | undefined;
+  VoiceProfileArn?: redacted.Redacted<string> | undefined;
   VoiceProfileDomainId?: string | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
@@ -1169,7 +1168,7 @@ export interface PutVoiceConnectorProxyRequest {
   VoiceConnectorId: string;
   DefaultSessionExpiryMinutes: number;
   PhoneNumberPoolCountries: string[];
-  FallBackPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  FallBackPhoneNumber?: redacted.Redacted<string> | undefined;
   Disabled?: boolean | undefined;
 }
 export interface PutVoiceConnectorProxyResponse {
@@ -1190,8 +1189,8 @@ export interface PutVoiceConnectorTerminationResponse {
   Termination?: Termination | undefined;
 }
 export interface Credential {
-  Username?: string | redacted.Redacted<string> | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export type CredentialList = Credential[];
 export interface PutVoiceConnectorTerminationCredentialsRequest {
@@ -1200,7 +1199,7 @@ export interface PutVoiceConnectorTerminationCredentialsRequest {
 }
 export interface PutVoiceConnectorTerminationCredentialsResponse {}
 export interface RestorePhoneNumberRequest {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
 }
 export interface RestorePhoneNumberResponse {
   PhoneNumber?: PhoneNumber | undefined;
@@ -1218,7 +1217,7 @@ export interface SearchAvailablePhoneNumbersRequest {
   NextToken?: string | undefined;
 }
 export interface SearchAvailablePhoneNumbersResponse {
-  E164PhoneNumbers?: (string | redacted.Redacted<string>)[] | undefined;
+  E164PhoneNumbers?: redacted.Redacted<string>[] | undefined;
   NextToken?: string | undefined;
 }
 export type CallLegType = "Caller" | "Callee" | (string & {});
@@ -1253,14 +1252,14 @@ export interface StopVoiceToneAnalysisTaskRequest {
 }
 export interface StopVoiceToneAnalysisTaskResponse {}
 export interface TagResourceRequest {
-  ResourceARN: string | redacted.Redacted<string>;
+  ResourceARN: redacted.Redacted<string>;
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
-  ResourceARN: string | redacted.Redacted<string>;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  ResourceARN: redacted.Redacted<string>;
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateGlobalSettingsRequest {
@@ -1268,16 +1267,16 @@ export interface UpdateGlobalSettingsRequest {
 }
 export interface UpdateGlobalSettingsResponse {}
 export interface UpdatePhoneNumberRequest {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
   ProductType?: PhoneNumberProductType | undefined;
-  CallingName?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatePhoneNumberResponse {
   PhoneNumber?: PhoneNumber | undefined;
 }
 export interface UpdatePhoneNumberSettingsRequest {
-  CallingName: string | redacted.Redacted<string>;
+  CallingName: redacted.Redacted<string>;
 }
 export interface UpdatePhoneNumberSettingsResponse {}
 export interface UpdateProxySessionRequest {
@@ -1297,13 +1296,11 @@ export interface UpdateSipMediaApplicationRequest {
 export interface UpdateSipMediaApplicationResponse {
   SipMediaApplication?: SipMediaApplication | undefined;
 }
-export type SMAUpdateCallArgumentsMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type SMAUpdateCallArgumentsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface UpdateSipMediaApplicationCallRequest {
   SipMediaApplicationId: string;
   TransactionId: string;
-  Arguments: { [key: string]: string | redacted.Redacted<string> | undefined };
+  Arguments: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface UpdateSipMediaApplicationCallResponse {
   SipMediaApplicationCall?: SipMediaApplicationCall | undefined;
@@ -1351,34 +1348,34 @@ export interface UpdateVoiceProfileDomainResponse {
 }
 export interface ValidateE911AddressRequest {
   AwsAccountId: string;
-  StreetNumber: string | redacted.Redacted<string>;
-  StreetInfo: string | redacted.Redacted<string>;
-  City: string | redacted.Redacted<string>;
-  State: string | redacted.Redacted<string>;
-  Country: string | redacted.Redacted<string>;
-  PostalCode: string | redacted.Redacted<string>;
+  StreetNumber: redacted.Redacted<string>;
+  StreetInfo: redacted.Redacted<string>;
+  City: redacted.Redacted<string>;
+  State: redacted.Redacted<string>;
+  Country: redacted.Redacted<string>;
+  PostalCode: redacted.Redacted<string>;
 }
 export type ValidationResult = number;
 export interface Address {
-  streetName?: string | redacted.Redacted<string> | undefined;
-  streetSuffix?: string | redacted.Redacted<string> | undefined;
-  postDirectional?: string | redacted.Redacted<string> | undefined;
-  preDirectional?: string | redacted.Redacted<string> | undefined;
-  streetNumber?: string | redacted.Redacted<string> | undefined;
-  city?: string | redacted.Redacted<string> | undefined;
-  state?: string | redacted.Redacted<string> | undefined;
-  postalCode?: string | redacted.Redacted<string> | undefined;
-  postalCodePlus4?: string | redacted.Redacted<string> | undefined;
-  country?: string | redacted.Redacted<string> | undefined;
+  streetName?: redacted.Redacted<string> | undefined;
+  streetSuffix?: redacted.Redacted<string> | undefined;
+  postDirectional?: redacted.Redacted<string> | undefined;
+  preDirectional?: redacted.Redacted<string> | undefined;
+  streetNumber?: redacted.Redacted<string> | undefined;
+  city?: redacted.Redacted<string> | undefined;
+  state?: redacted.Redacted<string> | undefined;
+  postalCode?: redacted.Redacted<string> | undefined;
+  postalCodePlus4?: redacted.Redacted<string> | undefined;
+  country?: redacted.Redacted<string> | undefined;
 }
 export interface CandidateAddress {
-  streetInfo?: string | redacted.Redacted<string> | undefined;
-  streetNumber?: string | redacted.Redacted<string> | undefined;
-  city?: string | redacted.Redacted<string> | undefined;
-  state?: string | redacted.Redacted<string> | undefined;
-  postalCode?: string | redacted.Redacted<string> | undefined;
-  postalCodePlus4?: string | redacted.Redacted<string> | undefined;
-  country?: string | redacted.Redacted<string> | undefined;
+  streetInfo?: redacted.Redacted<string> | undefined;
+  streetNumber?: redacted.Redacted<string> | undefined;
+  city?: redacted.Redacted<string> | undefined;
+  state?: redacted.Redacted<string> | undefined;
+  postalCode?: redacted.Redacted<string> | undefined;
+  postalCodePlus4?: redacted.Redacted<string> | undefined;
+  country?: redacted.Redacted<string> | undefined;
 }
 export type CandidateAddressList = CandidateAddress[];
 export interface ValidateE911AddressResponse {
@@ -1390,6 +1387,7 @@ export interface ValidateE911AddressResponse {
 export type AssociatePhoneNumbersWithVoiceConnectorError =
   | AccessDeniedException
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -1411,6 +1409,7 @@ export const associatePhoneNumbersWithVoiceConnector: API.OperationMethod<
   errors: [
     AccessDeniedException,
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -1418,6 +1417,7 @@ export const associatePhoneNumbersWithVoiceConnector: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociatePhoneNumbersWithVoiceConnector",
@@ -1456,6 +1456,7 @@ export const associatePhoneNumbersWithVoiceConnectorGroup: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociatePhoneNumbersWithVoiceConnectorGroup",
@@ -1496,6 +1497,7 @@ export const batchDeletePhoneNumber: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchDeletePhoneNumber",
@@ -1535,6 +1537,7 @@ export const batchUpdatePhoneNumber: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchUpdatePhoneNumber",
@@ -1573,6 +1576,7 @@ export const createPhoneNumberOrder: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePhoneNumberOrder",
@@ -1612,6 +1616,7 @@ export const createProxySession: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateProxySession",
@@ -1653,6 +1658,7 @@ export const createSipMediaApplication: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSipMediaApplication",
@@ -1693,6 +1699,7 @@ export const createSipMediaApplicationCall: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSipMediaApplicationCall",
@@ -1734,6 +1741,7 @@ export const createSipRule: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSipRule",
@@ -1775,6 +1783,7 @@ export const createVoiceConnector: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVoiceConnector",
@@ -1821,6 +1830,7 @@ export const createVoiceConnectorGroup: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVoiceConnectorGroup",
@@ -1871,6 +1881,7 @@ export const createVoiceProfile: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVoiceProfile",
@@ -1917,6 +1928,7 @@ export const createVoiceProfileDomain: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVoiceProfileDomain",
@@ -1960,6 +1972,7 @@ export const deletePhoneNumber: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePhoneNumber",
@@ -1999,6 +2012,7 @@ export const deleteProxySession: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteProxySession",
@@ -2037,6 +2051,7 @@ export const deleteSipMediaApplication: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSipMediaApplication",
@@ -2075,6 +2090,7 @@ export const deleteSipRule: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSipRule",
@@ -2115,6 +2131,7 @@ export const deleteVoiceConnector: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceConnector",
@@ -2124,6 +2141,7 @@ export const deleteVoiceConnector: API.OperationMethod<
 
 export type DeleteVoiceConnectorEmergencyCallingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2153,6 +2171,7 @@ export const deleteVoiceConnectorEmergencyCallingConfiguration: API.OperationMet
   ) as any as S.Schema<DeleteVoiceConnectorEmergencyCallingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2160,6 +2179,7 @@ export const deleteVoiceConnectorEmergencyCallingConfiguration: API.OperationMet
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceConnectorEmergencyCallingConfiguration",
@@ -2169,6 +2189,7 @@ export const deleteVoiceConnectorEmergencyCallingConfiguration: API.OperationMet
 
 export type DeleteVoiceConnectorExternalSystemsConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2197,6 +2218,7 @@ export const deleteVoiceConnectorExternalSystemsConfiguration: API.OperationMeth
   ) as any as S.Schema<DeleteVoiceConnectorExternalSystemsConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2204,6 +2226,7 @@ export const deleteVoiceConnectorExternalSystemsConfiguration: API.OperationMeth
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceConnectorExternalSystemsConfiguration",
@@ -2244,6 +2267,7 @@ export const deleteVoiceConnectorGroup: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceConnectorGroup",
@@ -2253,6 +2277,7 @@ export const deleteVoiceConnectorGroup: API.OperationMethod<
 
 export type DeleteVoiceConnectorOriginationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2276,6 +2301,7 @@ export const deleteVoiceConnectorOrigination: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorOriginationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2283,6 +2309,7 @@ export const deleteVoiceConnectorOrigination: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceConnectorOrigination",
@@ -2321,6 +2348,7 @@ export const deleteVoiceConnectorProxy: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceConnectorProxy",
@@ -2330,6 +2358,7 @@ export const deleteVoiceConnectorProxy: API.OperationMethod<
 
 export type DeleteVoiceConnectorStreamingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2350,6 +2379,7 @@ export const deleteVoiceConnectorStreamingConfiguration: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorStreamingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2357,6 +2387,7 @@ export const deleteVoiceConnectorStreamingConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceConnectorStreamingConfiguration",
@@ -2366,6 +2397,7 @@ export const deleteVoiceConnectorStreamingConfiguration: API.OperationMethod<
 
 export type DeleteVoiceConnectorTerminationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2389,6 +2421,7 @@ export const deleteVoiceConnectorTermination: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorTerminationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2396,6 +2429,7 @@ export const deleteVoiceConnectorTermination: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceConnectorTermination",
@@ -2405,6 +2439,7 @@ export const deleteVoiceConnectorTermination: API.OperationMethod<
 
 export type DeleteVoiceConnectorTerminationCredentialsError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2426,6 +2461,7 @@ export const deleteVoiceConnectorTerminationCredentials: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorTerminationCredentialsResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2433,6 +2469,7 @@ export const deleteVoiceConnectorTerminationCredentials: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceConnectorTerminationCredentials",
@@ -2473,6 +2510,7 @@ export const deleteVoiceProfile: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceProfile",
@@ -2513,6 +2551,7 @@ export const deleteVoiceProfileDomain: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVoiceProfileDomain",
@@ -2522,6 +2561,7 @@ export const deleteVoiceProfileDomain: API.OperationMethod<
 
 export type DisassociatePhoneNumbersFromVoiceConnectorError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2543,6 +2583,7 @@ export const disassociatePhoneNumbersFromVoiceConnector: API.OperationMethod<
   output: __S(74, __c9, 2) as any as S.Schema<DisassociatePhoneNumbersFromVoiceConnectorResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2550,6 +2591,7 @@ export const disassociatePhoneNumbersFromVoiceConnector: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociatePhoneNumbersFromVoiceConnector",
@@ -2595,6 +2637,7 @@ export const disassociatePhoneNumbersFromVoiceConnectorGroup: API.OperationMetho
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociatePhoneNumbersFromVoiceConnectorGroup",
@@ -2629,6 +2672,7 @@ export const getGlobalSettings: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetGlobalSettings",
@@ -2666,6 +2710,7 @@ export const getPhoneNumber: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPhoneNumber",
@@ -2704,6 +2749,7 @@ export const getPhoneNumberOrder: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPhoneNumberOrder",
@@ -2739,6 +2785,7 @@ export const getPhoneNumberSettings: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPhoneNumberSettings",
@@ -2777,6 +2824,7 @@ export const getProxySession: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetProxySession",
@@ -2814,6 +2862,7 @@ export const getSipMediaApplication: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSipMediaApplication",
@@ -2863,6 +2912,7 @@ export const getSipMediaApplicationAlexaSkillConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSipMediaApplicationAlexaSkillConfiguration",
@@ -2899,6 +2949,7 @@ export const getSipMediaApplicationLoggingConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSipMediaApplicationLoggingConfiguration",
@@ -2936,6 +2987,7 @@ export const getSipRule: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSipRule",
@@ -2976,6 +3028,7 @@ export const getSpeakerSearchTask: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSpeakerSearchTask",
@@ -3013,6 +3066,7 @@ export const getVoiceConnector: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnector",
@@ -3057,6 +3111,7 @@ export const getVoiceConnectorEmergencyCallingConfiguration: API.OperationMethod
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnectorEmergencyCallingConfiguration",
@@ -3102,6 +3157,7 @@ export const getVoiceConnectorExternalSystemsConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnectorExternalSystemsConfiguration",
@@ -3139,6 +3195,7 @@ export const getVoiceConnectorGroup: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnectorGroup",
@@ -3176,6 +3233,7 @@ export const getVoiceConnectorLoggingConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnectorLoggingConfiguration",
@@ -3212,6 +3270,7 @@ export const getVoiceConnectorOrigination: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnectorOrigination",
@@ -3251,6 +3310,7 @@ export const getVoiceConnectorProxy: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnectorProxy",
@@ -3289,6 +3349,7 @@ export const getVoiceConnectorStreamingConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnectorStreamingConfiguration",
@@ -3325,6 +3386,7 @@ export const getVoiceConnectorTermination: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnectorTermination",
@@ -3363,6 +3425,7 @@ export const getVoiceConnectorTerminationHealth: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceConnectorTerminationHealth",
@@ -3401,6 +3464,7 @@ export const getVoiceProfile: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceProfile",
@@ -3439,6 +3503,7 @@ export const getVoiceProfileDomain: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceProfileDomain",
@@ -3479,6 +3544,7 @@ export const getVoiceToneAnalysisTask: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVoiceToneAnalysisTask",
@@ -3513,6 +3579,7 @@ export const listAvailableVoiceConnectorRegions: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAvailableVoiceConnectorRegions",
@@ -3548,6 +3615,7 @@ export const listPhoneNumberOrders: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPhoneNumberOrders",
@@ -3592,6 +3660,7 @@ export const listPhoneNumbers: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPhoneNumbers",
@@ -3636,6 +3705,7 @@ export const listProxySessions: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListProxySessions",
@@ -3676,6 +3746,7 @@ export const listSipMediaApplications: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSipMediaApplications",
@@ -3719,6 +3790,7 @@ export const listSipRules: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSipRules",
@@ -3761,6 +3833,7 @@ export const listSupportedPhoneNumberCountries: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSupportedPhoneNumberCountries",
@@ -3795,6 +3868,7 @@ export const listTagsForResource: API.OperationMethod<
     ServiceUnavailableException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3831,6 +3905,7 @@ export const listVoiceConnectorGroups: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVoiceConnectorGroups",
@@ -3872,6 +3947,7 @@ export const listVoiceConnectors: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVoiceConnectors",
@@ -3913,6 +3989,7 @@ export const listVoiceConnectorTerminationCredentials: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVoiceConnectorTerminationCredentials",
@@ -3950,6 +4027,7 @@ export const listVoiceProfileDomains: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVoiceProfileDomains",
@@ -3992,6 +4070,7 @@ export const listVoiceProfiles: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListVoiceProfiles",
@@ -4046,6 +4125,7 @@ export const putSipMediaApplicationAlexaSkillConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutSipMediaApplicationAlexaSkillConfiguration",
@@ -4082,6 +4162,7 @@ export const putSipMediaApplicationLoggingConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutSipMediaApplicationLoggingConfiguration",
@@ -4091,6 +4172,7 @@ export const putSipMediaApplicationLoggingConfiguration: API.OperationMethod<
 
 export type PutVoiceConnectorEmergencyCallingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4119,6 +4201,7 @@ export const putVoiceConnectorEmergencyCallingConfiguration: API.OperationMethod
   ) as any as S.Schema<PutVoiceConnectorEmergencyCallingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4126,6 +4209,7 @@ export const putVoiceConnectorEmergencyCallingConfiguration: API.OperationMethod
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutVoiceConnectorEmergencyCallingConfiguration",
@@ -4172,6 +4256,7 @@ export const putVoiceConnectorExternalSystemsConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutVoiceConnectorExternalSystemsConfiguration",
@@ -4181,6 +4266,7 @@ export const putVoiceConnectorExternalSystemsConfiguration: API.OperationMethod<
 
 export type PutVoiceConnectorLoggingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4201,6 +4287,7 @@ export const putVoiceConnectorLoggingConfiguration: API.OperationMethod<
   output: __S(673, __c84, 1) as any as S.Schema<PutVoiceConnectorLoggingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4208,6 +4295,7 @@ export const putVoiceConnectorLoggingConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutVoiceConnectorLoggingConfiguration",
@@ -4218,6 +4306,7 @@ export const putVoiceConnectorLoggingConfiguration: API.OperationMethod<
 export type PutVoiceConnectorOriginationError =
   | AccessDeniedException
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4239,6 +4328,7 @@ export const putVoiceConnectorOrigination: API.OperationMethod<
   errors: [
     AccessDeniedException,
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4246,6 +4336,7 @@ export const putVoiceConnectorOrigination: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutVoiceConnectorOrigination",
@@ -4286,6 +4377,7 @@ export const putVoiceConnectorProxy: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutVoiceConnectorProxy",
@@ -4295,6 +4387,7 @@ export const putVoiceConnectorProxy: API.OperationMethod<
 
 export type PutVoiceConnectorStreamingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4315,6 +4408,7 @@ export const putVoiceConnectorStreamingConfiguration: API.OperationMethod<
   output: __S(724, __c90, 4) as any as S.Schema<PutVoiceConnectorStreamingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4322,6 +4416,7 @@ export const putVoiceConnectorStreamingConfiguration: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutVoiceConnectorStreamingConfiguration",
@@ -4332,6 +4427,7 @@ export const putVoiceConnectorStreamingConfiguration: API.OperationMethod<
 export type PutVoiceConnectorTerminationError =
   | AccessDeniedException
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4353,6 +4449,7 @@ export const putVoiceConnectorTermination: API.OperationMethod<
   errors: [
     AccessDeniedException,
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4360,6 +4457,7 @@ export const putVoiceConnectorTermination: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutVoiceConnectorTermination",
@@ -4369,6 +4467,7 @@ export const putVoiceConnectorTermination: API.OperationMethod<
 
 export type PutVoiceConnectorTerminationCredentialsError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4389,6 +4488,7 @@ export const putVoiceConnectorTerminationCredentials: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<PutVoiceConnectorTerminationCredentialsResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4396,6 +4496,7 @@ export const putVoiceConnectorTerminationCredentials: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutVoiceConnectorTerminationCredentials",
@@ -4434,6 +4535,7 @@ export const restorePhoneNumber: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RestorePhoneNumber",
@@ -4471,6 +4573,7 @@ export const searchAvailablePhoneNumbers: API.PaginatedOperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SearchAvailablePhoneNumbers",
@@ -4525,6 +4628,7 @@ export const startSpeakerSearchTask: API.OperationMethod<
     UnauthorizedClientException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartSpeakerSearchTask",
@@ -4576,6 +4680,7 @@ export const startVoiceToneAnalysisTask: API.OperationMethod<
     UnauthorizedClientException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartVoiceToneAnalysisTask",
@@ -4618,6 +4723,7 @@ export const stopSpeakerSearchTask: API.OperationMethod<
     UnauthorizedClientException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopSpeakerSearchTask",
@@ -4660,6 +4766,7 @@ export const stopVoiceToneAnalysisTask: API.OperationMethod<
     UnauthorizedClientException,
     UnprocessableEntityException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopVoiceToneAnalysisTask",
@@ -4696,6 +4803,7 @@ export const tagResource: API.OperationMethod<
     ServiceUnavailableException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -4730,6 +4838,7 @@ export const untagResource: API.OperationMethod<
     ServiceUnavailableException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -4764,6 +4873,7 @@ export const updateGlobalSettings: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateGlobalSettings",
@@ -4811,6 +4921,7 @@ export const updatePhoneNumber: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePhoneNumber",
@@ -4848,6 +4959,7 @@ export const updatePhoneNumberSettings: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePhoneNumberSettings",
@@ -4886,6 +4998,7 @@ export const updateProxySession: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateProxySession",
@@ -4924,6 +5037,7 @@ export const updateSipMediaApplication: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSipMediaApplication",
@@ -4964,6 +5078,7 @@ export const updateSipMediaApplicationCall: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSipMediaApplicationCall",
@@ -5004,6 +5119,7 @@ export const updateSipRule: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSipRule",
@@ -5013,6 +5129,7 @@ export const updateSipRule: API.OperationMethod<
 
 export type UpdateVoiceConnectorError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -5033,6 +5150,7 @@ export const updateVoiceConnector: API.OperationMethod<
   output: __S(256, __c32, 0) as any as S.Schema<UpdateVoiceConnectorResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -5040,6 +5158,7 @@ export const updateVoiceConnector: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateVoiceConnector",
@@ -5078,6 +5197,7 @@ export const updateVoiceConnectorGroup: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateVoiceConnectorGroup",
@@ -5129,6 +5249,7 @@ export const updateVoiceProfile: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateVoiceProfile",
@@ -5167,6 +5288,7 @@ export const updateVoiceProfileDomain: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateVoiceProfileDomain",
@@ -5208,6 +5330,7 @@ export const validateE911Address: API.OperationMethod<
     ThrottledClientException,
     UnauthorizedClientException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ValidateE911Address",

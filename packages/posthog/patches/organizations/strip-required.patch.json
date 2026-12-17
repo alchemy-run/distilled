@@ -3,95 +3,95 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#PaginatedOrganizationList/members/count/traits"
+      "path": "/shapes/com.posthog.organizations#PaginatedOrganizationListOutput/members/count/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#PaginatedOrganizationList/members/results/traits"
+      "path": "/shapes/com.posthog.organizations#PaginatedOrganizationListOutput/members/results/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/id/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/id/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/name/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/name/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/slug/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/slug/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/created_at/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/created_at/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/updated_at/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/updated_at/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/membership_level/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/membership_level/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/plugins_access_level/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/plugins_access_level/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/teams/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/teams/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/projects/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/projects/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/available_product_features/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/available_product_features/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/is_member_join_email_enabled/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/is_member_join_email_enabled/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/metadata/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/metadata/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/customer_id/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/customer_id/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/member_count/traits"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/member_count/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/is_ai_training_locked/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/is_ai_training_locked/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/is_ai_training_cta_shown/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/is_ai_training_cta_shown/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/has_signed_baa/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/has_signed_baa/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/is_active/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/is_active/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/is_not_active_reason/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/is_not_active_reason/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/is_pending_deletion/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/is_pending_deletion/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.organizations#Organization/members/uses_most_specific_access_resolution/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.organizations#OrganizationOutput/members/uses_most_specific_access_resolution/traits/smithy.api#required"
     },
     {
       "op": "remove",
@@ -512,14 +512,6 @@
     {
       "op": "remove",
       "path": "/shapes/com.posthog.organizations#ProjectBackwardCompat/members/product_intents/traits"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.posthog.organizations#ProjectBackwardCompat/members/secret_api_token/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.posthog.organizations#ProjectBackwardCompat/members/secret_api_token_backup/traits/smithy.api#required"
     },
     {
       "op": "remove",

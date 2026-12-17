@@ -25,7 +25,7 @@ its bundles in the temp directory.
 
 ## How
 
-`src/consumer.ts` builds core, aws4signer, s3, aws, cloudflare and prisma the
+`src/consumer.ts` builds core, aws4signer, upload, s3, aws, cloudflare and prisma the
 way `pnpm build` does, packs each one with `pnpm pack`, and unpacks the
 tarballs into `node_modules` of a new temp project, with the workspace's
 `effect` linked in. The bundlers see exactly what npm users install, and
@@ -50,8 +50,8 @@ module failed to load`.
 `fixtures/grpc-sockets.mjs` runs the gRPC transport for Workers. A Node module
 hook (`fixtures/sockets-hooks.mjs`) resolves `cloudflare:sockets` to a stub, so
 the check proves the bundled `import()` reaches the runtime. webpack replaces
-`import(variable)` with an empty context that always rejects, so its case is
-an expected failure (`it.fails`); see `todo.md`.
+`import(variable)` with an empty context that always rejects, so the import
+carries `/* webpackIgnore: true */`.
 
 ## Results (2026-11-08, one laptop run, 3 runs)
 

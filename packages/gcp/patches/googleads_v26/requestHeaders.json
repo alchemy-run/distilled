@@ -1,0 +1,3899 @@
+{
+  "description": "Add the `login-customer-id` and `linked-customer-id` request headers to every Google Ads operation. The discovery document declares no headers, but Google documents both for every REST call (https://developers.google.com/google-ads/api/rest/auth#request_headers): a manager account must send `login-customer-id` to act on a client account, and a partner sends `linked-customer-id` to act on a linked advertiser.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#AddOperationsCustomersBatchJobsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#AddOperationsCustomersBatchJobsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#AddOperationsCustomersOfflineUserDataJobsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#AddOperationsCustomersOfflineUserDataJobsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#AppendLeadConversationCustomersLocalServicesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#AppendLeadConversationCustomersLocalServicesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ApplyCustomersRecommendationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ApplyCustomersRecommendationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ApplyIncentiveCustomersIncentivesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ApplyIncentiveCustomersIncentivesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#BookCampaignsCustomersReservationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#BookCampaignsCustomersReservationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CancelCustomersOperationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CancelCustomersOperationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CheckLocalServicesEligibilityCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CheckLocalServicesEligibilityCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomerClientCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomerClientCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersAccountLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersAccountLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersDataLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersDataLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersOfflineUserDataJobsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersOfflineUserDataJobsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersProductLinkInvitationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersProductLinkInvitationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersProductLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#CreateCustomersProductLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#DeleteCustomersOperationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#DeleteCustomersOperationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#DismissCustomersRecommendationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#DismissCustomersRecommendationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#EnablePMaxBrandGuidelinesCustomersCampaignsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#EnablePMaxBrandGuidelinesCustomersCampaignsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#EndExperimentCustomersExperimentsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#EndExperimentCustomersExperimentsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#FetchIncentiveIncentivesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#FetchIncentiveIncentivesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateAdGroupThemesCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateAdGroupThemesCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateAudienceCompositionInsightsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateAudienceCompositionInsightsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateAudienceDefinitionCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateAudienceDefinitionCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateAudienceOverlapInsightsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateAudienceOverlapInsightsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateBenchmarksMetricsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateBenchmarksMetricsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateConversionRatesV26Request/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateConversionRatesV26Request/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateCreatorInsightsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateCreatorInsightsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateCustomersRecommendationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateCustomersRecommendationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateImagesCustomersAssetGenerationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateImagesCustomersAssetGenerationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateInsightsFinderReportCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateInsightsFinderReportCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateKeywordForecastMetricsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateKeywordForecastMetricsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateKeywordHistoricalMetricsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateKeywordHistoricalMetricsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateKeywordIdeasCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateKeywordIdeasCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GeneratePMaxDraftCampaignCustomersSmartCampaignSettingsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GeneratePMaxDraftCampaignCustomersSmartCampaignSettingsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateReachForecastCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateReachForecastCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateShareablePreviewsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateShareablePreviewsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateSuggestedTargetingInsightsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateSuggestedTargetingInsightsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateTargetingSuggestionMetricsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateTargetingSuggestionMetricsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateTextCustomersAssetGenerationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateTextCustomersAssetGenerationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateTrendingInsightsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GenerateTrendingInsightsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GetCustomersOperationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GetCustomersOperationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GetGoogleAdsFieldsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GetGoogleAdsFieldsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GetIdentityVerificationCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GetIdentityVerificationCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GetSmartCampaignStatusCustomersSmartCampaignSettingsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GetSmartCampaignStatusCustomersSmartCampaignSettingsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GraduateExperimentCustomersExperimentsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#GraduateExperimentCustomersExperimentsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListAccessibleCustomersCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListAccessibleCustomersCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListAsyncErrorsCustomersCampaignDraftsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListAsyncErrorsCustomersCampaignDraftsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListBenchmarksAvailableDatesV26Request/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListBenchmarksAvailableDatesV26Request/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListBenchmarksLocationsV26Request/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListBenchmarksLocationsV26Request/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListBenchmarksProductsV26Request/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListBenchmarksProductsV26Request/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListBenchmarksSourcesV26Request/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListBenchmarksSourcesV26Request/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListCustomersInvoicesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListCustomersInvoicesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListCustomersOperationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListCustomersOperationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListCustomersPaymentsAccountsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListCustomersPaymentsAccountsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListExperimentAsyncErrorsCustomersExperimentsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListExperimentAsyncErrorsCustomersExperimentsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListInsightsEligibleDatesAudienceInsightsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListInsightsEligibleDatesAudienceInsightsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListPlannableLocationsV26Request/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListPlannableLocationsV26Request/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListPlannableProductsV26Request/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListPlannableProductsV26Request/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListPlannableUserInterestsV26Request/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListPlannableUserInterestsV26Request/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListPlannableUserListsV26Request/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListPlannableUserListsV26Request/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListResultsCustomersBatchJobsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ListResultsCustomersBatchJobsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MoveManagerLinkCustomersCustomerManagerLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MoveManagerLinkCustomersCustomerManagerLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAccountBudgetProposalsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAccountBudgetProposalsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAccountLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAccountLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupAdLabelsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupAdLabelsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupAdsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupAdsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupAssetSetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupAssetSetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupAssetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupAssetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupBidModifiersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupBidModifiersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupCriteriaRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupCriteriaRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupCriterionCustomizersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupCriterionCustomizersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupCriterionLabelsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupCriterionLabelsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupCustomizersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupCustomizersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupLabelsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupLabelsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdGroupsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdParametersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdParametersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAdsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetGroupAssetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetGroupAssetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetGroupListingGroupFiltersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetGroupListingGroupFiltersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetGroupSignalsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetGroupSignalsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetGroupsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetGroupsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetSetAssetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetSetAssetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetSetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetSetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAssetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAudiencesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersAudiencesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBatchJobsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBatchJobsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBiddingDataExclusionsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBiddingDataExclusionsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBiddingSeasonalityAdjustmentsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBiddingSeasonalityAdjustmentsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBiddingStrategiesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBiddingStrategiesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBillingSetupsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersBillingSetupsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignAssetSetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignAssetSetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignAssetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignAssetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignBidModifiersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignBidModifiersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignBudgetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignBudgetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignConversionGoalsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignConversionGoalsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignCriteriaRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignCriteriaRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignCustomizersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignCustomizersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignDraftsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignDraftsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignGoalConfigsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignGoalConfigsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignGroupsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignGroupsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignLabelsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignLabelsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignSharedSetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignSharedSetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCampaignsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionActionsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionActionsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionCustomVariablesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionCustomVariablesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionGoalCampaignConfigsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionGoalCampaignConfigsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionValueRuleSetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionValueRuleSetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionValueRulesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersConversionValueRulesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomAudiencesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomAudiencesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomConversionGoalsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomConversionGoalsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomInterestsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomInterestsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerAssetSetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerAssetSetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerAssetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerAssetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerBudgetNetworkSettingsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerBudgetNetworkSettingsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerClientLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerClientLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerConversionGoalsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerConversionGoalsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerCustomizersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerCustomizersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerLabelsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerLabelsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerManagerLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerManagerLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerNegativeCriteriaRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerNegativeCriteriaRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerSkAdNetworkConversionValueSchemasRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerSkAdNetworkConversionValueSchemasRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerUserAccessInvitationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerUserAccessInvitationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerUserAccessesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomerUserAccessesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomizerAttributesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersCustomizerAttributesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersExperimentArmsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersExperimentArmsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersExperimentsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersExperimentsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersGoalsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersGoalsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersGoogleAdsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersGoogleAdsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlanAdGroupKeywordsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlanAdGroupKeywordsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlanAdGroupsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlanAdGroupsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlanCampaignKeywordsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlanCampaignKeywordsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlanCampaignsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlanCampaignsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlansRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersKeywordPlansRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersLabelsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersLabelsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersRemarketingActionsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersRemarketingActionsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersSharedCriteriaRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersSharedCriteriaRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersSharedSetsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersSharedSetsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersSmartCampaignSettingsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersSmartCampaignSettingsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersUserListCustomerTypesRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersUserListCustomerTypesRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersUserListsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateCustomersUserListsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateRecommendationSubscriptionCustomersRecommendationSubscriptionsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#MutateRecommendationSubscriptionCustomersRecommendationSubscriptionsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#PromoteCustomersCampaignDraftsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#PromoteCustomersCampaignDraftsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#PromoteExperimentCustomersExperimentsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#PromoteExperimentCustomersExperimentsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ProvideLeadFeedbackCustomersLocalServicesLeadsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ProvideLeadFeedbackCustomersLocalServicesLeadsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#QuoteCampaignsCustomersReservationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#QuoteCampaignsCustomersReservationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RegenerateShareableLinkIdCustomersThirdPartyAppAnalyticsLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RegenerateShareableLinkIdCustomersThirdPartyAppAnalyticsLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveAutomaticallyCreatedAssetsCustomersAdGroupAdsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveAutomaticallyCreatedAssetsCustomersAdGroupAdsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCampaignAutomaticallyCreatedAssetCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCampaignAutomaticallyCreatedAssetCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCustomersDataLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCustomersDataLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCustomersProductLinkInvitationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCustomersProductLinkInvitationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCustomersProductLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCustomersProductLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCustomersYouTubeVideoUploadsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RemoveCustomersYouTubeVideoUploadsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ResolveCustomersMultiPartyAuthReviewRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ResolveCustomersMultiPartyAuthReviewRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RunCustomersBatchJobsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RunCustomersBatchJobsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RunCustomersOfflineUserDataJobsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#RunCustomersOfflineUserDataJobsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ScheduleExperimentCustomersExperimentsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#ScheduleExperimentCustomersExperimentsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchAudienceInsightsAttributesCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchAudienceInsightsAttributesCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchCustomersGoogleAdsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchCustomersGoogleAdsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchGoogleAdsFieldsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchGoogleAdsFieldsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchStreamCustomersGoogleAdsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchStreamCustomersGoogleAdsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#StartIdentityVerificationCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#StartIdentityVerificationCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestBrandsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestBrandsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestGeoTargetConstantsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestGeoTargetConstantsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestKeywordThemeConstantsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestKeywordThemeConstantsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestKeywordThemesCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestKeywordThemesCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestSmartCampaignAdCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestSmartCampaignAdCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestSmartCampaignBudgetOptionsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestSmartCampaignBudgetOptionsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestTravelAssetsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SuggestTravelAssetsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UpdateCustomersDataLinksRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UpdateCustomersDataLinksRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UpdateCustomersProductLinkInvitationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UpdateCustomersProductLinkInvitationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UpdateCustomersYouTubeVideoUploadsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UpdateCustomersYouTubeVideoUploadsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadCallConversionsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadCallConversionsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadClickConversionsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadClickConversionsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadConversionAdjustmentsCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadConversionAdjustmentsCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadMediaRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadMediaRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadUserDataCustomersRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#UploadUserDataCustomersRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#WaitCustomersOperationsRequest/members/loginCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "login-customer-id",
+          "smithy.api#documentation": "Customer ID (digits only, no hyphens) of the manager account the call acts as. Required when the credentials belong to a manager account that calls one of its client accounts."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#WaitCustomersOperationsRequest/members/linkedCustomerId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "linked-customer-id",
+          "smithy.api#documentation": "Customer ID of the advertiser account a partner (a third-party app analytics provider or data partner) acts on through a link. Sent with `loginCustomerId` set to the partner's own customer ID."
+        }
+      }
+    }
+  ]
+}

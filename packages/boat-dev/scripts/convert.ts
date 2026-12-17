@@ -15,6 +15,7 @@
  * collide or read poorly on a single service module — those are renamed
  * here via `operationNames` (lookup by `"METHOD path"`).
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 
@@ -30,6 +31,8 @@ await runOpenApiConvert({
     namespace: "com.boat.api",
     serviceName: "Boat",
     skipDeprecated: true,
+    // eventsStream and attachCommand answer `application/x-ndjson`.
+    serverStreaming: true,
     // Create / stop / resume / fork / prompt / delete answer 202 with a
     // JSON body; without 202 those ops would generate as void.
     successStatuses: ["200", "201", "202", "204"],

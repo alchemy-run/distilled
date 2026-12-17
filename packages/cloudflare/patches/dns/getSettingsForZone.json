@@ -1,0 +1,14 @@
+{
+  "description": "Align dns#SettingsZoneGet with distilled cloudflare/dns getSettingZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns#DnsSettingsForAZoneListDnsSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.dns#Forbidden"
+        }
+      ]
+    }
+  ]
+}

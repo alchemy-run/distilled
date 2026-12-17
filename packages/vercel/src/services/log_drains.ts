@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { VercelServiceErrors } from "../errors.ts";
 import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -35,7 +36,30 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class Conflict
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Conflict>()("Conflict", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,49 +87,14 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
-
-/** The delivery log format */
-export type CreateConfigurableLogDrainRequestDeliveryFormat = "json" | "ndjson";
-/** Headers to be sent together with the request */
-export type CreateConfigurableLogDrainRequestHeadersMap = { [key: string]: string | undefined };
-export type CreateConfigurableLogDrainRequestProjectIdsList = Array<string>;
-export type CreateConfigurableLogDrainRequestSourcesItem =
-  | "static"
-  | "lambda"
-  | "build"
-  | "edge"
-  | "external"
-  | "firewall";
-export type CreateConfigurableLogDrainRequestSourcesList = Array<
-  CreateConfigurableLogDrainRequestSourcesItem | (string & {})
->;
-export type CreateConfigurableLogDrainRequestEnvironmentsItem = "preview" | "production";
-export type CreateConfigurableLogDrainRequestEnvironmentsList = Array<
-  CreateConfigurableLogDrainRequestEnvironmentsItem | (string & {})
->;
-export interface CreateConfigurableLogDrainRequest {
-  /** The Team identifier to perform the request on behalf of. */
-  teamId?: string | undefined;
-  /** The Team slug to perform the request on behalf of. */
-  slug?: string | undefined;
-  /** The delivery log format */
-  deliveryFormat: CreateConfigurableLogDrainRequestDeliveryFormat | (string & {});
-  /** The log drain url */
-  url: string;
-  /** Headers to be sent together with the request */
-  headers?: CreateConfigurableLogDrainRequestHeadersMap | undefined;
-  projectIds?: CreateConfigurableLogDrainRequestProjectIdsList | undefined;
-  sources: CreateConfigurableLogDrainRequestSourcesList;
-  environments?: CreateConfigurableLogDrainRequestEnvironmentsList | undefined;
-  /** Custom secret of log drain */
-  secret?: string | Redacted.Redacted<string> | undefined;
-  /** The sampling rate for this log drain. It should be a percentage rate between 0 and 100. With max 2 decimal points */
-  samplingRate?: number | undefined;
-  /** The custom name of this log drain. */
-  name?: string | undefined;
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
 }
-export type CreateConfigurableLogDrainResponse = unknown;
+
 export type CreateLogDrainRequestProjectIdsList = Array<string>;
 /** The delivery log format */
 export type CreateLogDrainRequestDeliveryFormat = "json" | "ndjson";
@@ -128,7 +123,7 @@ export interface CreateLogDrainRequest {
   name: string;
   projectIds?: CreateLogDrainRequestProjectIdsList | undefined;
   /** A secret to sign log drain notification headers so a consumer can verify their authenticity */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The delivery log format */
   deliveryFormat?: CreateLogDrainRequestDeliveryFormat | (string & {}) | undefined;
   /** The url where you will receive logs. The protocol must be `https://` or `http://` when type is `json` and `ndjson`. */
@@ -335,6 +330,33 @@ export interface GetAllLogDrainsResponseBodyCase0Item {
   projectsMetadata?: GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataList | null | undefined;
 }
 export type GetAllLogDrainsResponseBodyCase0List = Array<GetAllLogDrainsResponseBodyCase0Item>;
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase0Mode =
+  "jwt_bearer";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase0Type = "oidc";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase0Mode;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase0Type;
+}
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase1Mode =
+  "token_exchange";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase1Type = "oidc";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase1Type;
+}
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Auth =
+  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase0
+  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0AuthCase1;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Compression =
   | "gzip"
   | "none";
@@ -354,13 +376,43 @@ export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Secret =
   | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0SecretCase1;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Type = "http";
 export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0 {
+  auth?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Auth | undefined;
   compression?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Compression | undefined;
   encoding: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Encoding;
   endpoint: string;
   headers: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0HeadersMap;
   secret?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Type;
 }
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase0Mode =
+  "jwt_bearer";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase0Type = "oidc";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase0Mode;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase0Type;
+}
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase1Mode =
+  "token_exchange";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase1Type = "oidc";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase1Type;
+}
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Auth =
+  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase0
+  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1AuthCase1;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Encoding = "json" | "proto";
 export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint {
   traces: string;
@@ -378,10 +430,13 @@ export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Secret =
   | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1SecretCase1;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Type = "otlphttp";
 export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1 {
+  auth?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Auth | undefined;
   encoding: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Encoding;
   endpoint: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint;
   headers: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1HeadersMap;
   secret?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Type;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase2Type = "clickhouse";
@@ -390,7 +445,9 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase2 {
   table: string;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase2Type;
 }
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Compression = "none";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Compression =
+  | "gzip"
+  | "none";
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Encoding =
   | "json"
   | "ndjson";
@@ -413,6 +470,7 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3 {
   encoding: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Encoding;
   endpoint: string;
   fileStructure: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3FileStructure;
+  kmsKeyId?: string | undefined;
   objectAcl?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3ObjectAcl | undefined;
   region: string;
   roleArn: string;
@@ -436,6 +494,7 @@ export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDelivery =
   | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase4;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDisabledReason =
   | "account-plan-downgrade"
+  | "auto-paused-delivery-errors"
   | "disabled-by-admin"
   | "disabled-by-owner"
   | "feature-not-available"
@@ -457,6 +516,7 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSchemas {
   ai_gateway?: unknown | undefined;
   analytics?: unknown | undefined;
   audit_log?: unknown | undefined;
+  cdn_request?: unknown | undefined;
   connect?: unknown | undefined;
   log?: unknown | undefined;
   speed_insights?: unknown | undefined;
@@ -492,13 +552,19 @@ export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStatsState =
   | "healthy"
   | "unknown";
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStats {
-  /** All delivery attempts in the window. */
+  /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
-  /** Delivery attempts that did not succeed in the window. */
+  /** Deliveries that finally failed in the window. */
   failures: number;
   state: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStatsState;
+  /** Deliveries that finally failed in the window, after any automatic retries. */
+  totalFailedDeliveries: number;
+  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
+  totalRetriedDeliveries: number;
+  /** Deliveries delivered in the window, on the first try or after automatic retries. */
+  totalSuccessfulDeliveries: number;
   window: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStatsWindow;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0DeploymentEnvironmentsItem =
@@ -548,9 +614,15 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCa
   text: string;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase1Type;
 }
+export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase2Type = "kql";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase2 {
+  text: string;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase2Type;
+}
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2Filter =
   | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase1;
+  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase1
+  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase2;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2Version = "v2";
 export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2 {
   filter: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2Filter;
@@ -573,12 +645,41 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase0Item {
   status?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2 | undefined;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase0List =
   Array<GetAllLogDrainsResponseBodyCase1DrainsCase0Item>;
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase0Mode =
+  "jwt_bearer";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase0Type = "oidc";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase0Mode;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase0Type;
+}
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase1Mode =
+  "token_exchange";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase1Type = "oidc";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase1Type;
+}
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Auth =
+  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase0
+  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0AuthCase1;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Compression =
   | "gzip"
   | "none";
@@ -598,13 +699,43 @@ export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Secret =
   | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0SecretCase1;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Type = "http";
 export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0 {
+  auth?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Auth | undefined;
   compression?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Compression | undefined;
   encoding: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Encoding;
   endpoint: string;
   headers: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0HeadersMap;
   secret?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Type;
 }
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase0Mode =
+  "jwt_bearer";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase0Type = "oidc";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase0Mode;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase0Type;
+}
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase1Mode =
+  "token_exchange";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase1Type = "oidc";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase1Type;
+}
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Auth =
+  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase0
+  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1AuthCase1;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Encoding = "json" | "proto";
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Endpoint =
   GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint;
@@ -621,10 +752,13 @@ export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Secret =
   | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1SecretCase1;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Type = "otlphttp";
 export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1 {
+  auth?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Auth | undefined;
   encoding: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Encoding;
   endpoint: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint;
   headers: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1HeadersMap;
   secret?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Type;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase2Type = "clickhouse";
@@ -633,7 +767,9 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase2 {
   table: string;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase2Type;
 }
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Compression = "none";
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Compression =
+  | "gzip"
+  | "none";
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Encoding =
   | "json"
   | "ndjson";
@@ -656,6 +792,7 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3 {
   encoding: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Encoding;
   endpoint: string;
   fileStructure: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3FileStructure;
+  kmsKeyId?: string | undefined;
   objectAcl?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3ObjectAcl | undefined;
   region: string;
   roleArn: string;
@@ -679,6 +816,7 @@ export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDelivery =
   | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase4;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDisabledReason =
   | "account-plan-downgrade"
+  | "auto-paused-delivery-errors"
   | "disabled-by-admin"
   | "disabled-by-owner"
   | "feature-not-available"
@@ -728,13 +866,19 @@ export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStatsState =
   | "healthy"
   | "unknown";
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStats {
-  /** All delivery attempts in the window. */
+  /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
-  /** Delivery attempts that did not succeed in the window. */
+  /** Deliveries that finally failed in the window. */
   failures: number;
   state: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStatsState;
+  /** Deliveries that finally failed in the window, after any automatic retries. */
+  totalFailedDeliveries: number;
+  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
+  totalRetriedDeliveries: number;
+  /** Deliveries delivered in the window, on the first try or after automatic retries. */
+  totalSuccessfulDeliveries: number;
   window: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStatsWindow;
 }
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0DeploymentEnvironmentsItem =
@@ -784,9 +928,15 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCa
   text: string;
   type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase1Type;
 }
+export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase2Type = "kql";
+export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase2 {
+  text: string;
+  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase2Type;
+}
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2Filter =
   | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase1;
+  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase1
+  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase2;
 export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2Version = "v2";
 export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2 {
   filter: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2Filter;
@@ -831,8 +981,10 @@ export interface GetAllLogDrainsResponseBodyCase1DrainsCase1Item {
   status?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours: `failing` when more than 5 delivery attempts and at least 1% of all attempts did not succeed, `healthy` otherwise, and `unknown` when there were no attempts or the stats could not be loaded. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -1041,23 +1193,6 @@ export interface GetIntegrationLogDrainsResponseBodyItem {
 export type GetIntegrationLogDrainsResponseBodyList =
   Array<GetIntegrationLogDrainsResponseBodyItem>;
 export type GetIntegrationLogDrainsResponse = GetIntegrationLogDrainsResponseBodyList;
-export type CreateConfigurableLogDrainError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Creates a Configurable Log Drain (deprecated) Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed) */
-export const createConfigurableLogDrain: API.OperationMethod<
-  CreateConfigurableLogDrainRequest,
-  CreateConfigurableLogDrainResponse,
-  CreateConfigurableLogDrainError,
-  VercelOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateConfigurableLogDrainRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CreateConfigurableLogDrainResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  protocol: VercelProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateConfigurableLogDrain",
-}));
-
 export type CreateLogDrainError = BadRequest | Forbidden | NotFound | VercelOpError;
 /** Creates a new Integration Log Drain (deprecated) Creates an Integration log drain. This endpoint must be called with an OAuth2 client (integration), since log drains are tied to integrations. If it is called with a different token type it will produce a 400 error. */
 export const createLogDrain: API.OperationMethod<
@@ -1066,16 +1201,22 @@ export const createLogDrain: API.OperationMethod<
   CreateLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CreateLogDrainRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<CreateLogDrainResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateLogDrainRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<CreateLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateLogDrain",
 }));
 
-export type DeleteConfigurableLogDrainError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type DeleteConfigurableLogDrainError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
 /** Deletes a Configurable Log Drain (deprecated) Deletes a Configurable Log Drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated team can be deleted. */
 export const deleteConfigurableLogDrain: API.OperationMethod<
   DeleteConfigurableLogDrainRequest,
@@ -1083,9 +1224,10 @@ export const deleteConfigurableLogDrain: API.OperationMethod<
   DeleteConfigurableLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteConfigurableLogDrainRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<DeleteConfigurableLogDrainResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(8, __c2, 0) as any as S.Schema<DeleteConfigurableLogDrainRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<DeleteConfigurableLogDrainResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1100,9 +1242,10 @@ export const deleteIntegrationLogDrain: API.OperationMethod<
   DeleteIntegrationLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteIntegrationLogDrainRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<DeleteIntegrationLogDrainResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteIntegrationLogDrainRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<DeleteIntegrationLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1117,9 +1260,10 @@ export const getAllLogDrains: API.OperationMethod<
   GetAllLogDrainsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetAllLogDrainsRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<GetAllLogDrainsResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetAllLogDrainsRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<GetAllLogDrainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1134,9 +1278,10 @@ export const getConfigurableLogDrain: API.OperationMethod<
   GetConfigurableLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31, __c7, 3) as any as S.Schema<GetConfigurableLogDrainRequest>,
-  output: __S(30, __c7, 2) as any as S.Schema<GetConfigurableLogDrainResponse>,
+  input: __S(27, __c6, 3) as any as S.Schema<GetConfigurableLogDrainRequest>,
+  output: __S(26, __c6, 2) as any as S.Schema<GetConfigurableLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1151,9 +1296,10 @@ export const getIntegrationLogDrains: API.OperationMethod<
   GetIntegrationLogDrainsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetIntegrationLogDrainsRequest>,
-  output: __S(35, __c8, 3) as any as S.Schema<GetIntegrationLogDrainsResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetIntegrationLogDrainsRequest>,
+  output: __S(31, __c7, 3) as any as S.Schema<GetIntegrationLogDrainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1168,48 +1314,14 @@ function __c0(j: number): any {
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          deliveryFormat: S.String,
-          url: S.String,
-          headers: S.optional(__S(4, __c1, 0)),
-          projectIds: S.optional(__S(5, __c1, 1)),
-          sources: __S(6, __c1, 2),
-          environments: S.optional(__S(6, __c1, 2)),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          samplingRate: S.optional(S.Number),
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/log-drains", code: 200 })),
-      ).annotate({ identifier: "CreateConfigurableLogDrainRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateConfigurableLogDrainResponse",
-      });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-    case 1:
-      return S.Array(S.String);
-    case 2:
-      return S.Array(S.String);
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
           name: S.String,
-          projectIds: S.optional(__S(5, __c1, 1)),
+          projectIds: S.optional(__S(4, __c1, 0)),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           deliveryFormat: S.optional(S.String),
           url: S.String,
-          sources: S.optional(__S(6, __c1, 2)),
-          headers: S.optional(__S(4, __c1, 0)),
-          environments: S.optional(__S(6, __c1, 2)),
+          sources: S.optional(__S(5, __c1, 1)),
+          headers: S.optional(__S(6, __c1, 2)),
+          environments: S.optional(__S(5, __c1, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/integrations/log-drains", code: 200 })),
       ).annotate({ identifier: "CreateLogDrainRequest" });
     case 1:
@@ -1221,22 +1333,32 @@ function __c2(j: number): any {
           createdAt: S.Number,
           createdFrom: S.optional(S.String),
           deliveryFormat: S.optional(S.String),
-          environments: S.optional(__S(6, __c1, 2)),
-          headers: S.optional(__S(4, __c1, 0)),
+          environments: S.optional(__S(5, __c1, 1)),
+          headers: S.optional(__S(6, __c1, 2)),
           id: S.String,
           name: S.String,
           ownerId: S.String,
           projectId: S.optional(S.NullOr(S.String)),
-          projectIds: S.optional(__S(5, __c1, 1)),
+          projectIds: S.optional(__S(4, __c1, 0)),
           samplingRate: S.optional(S.Number),
           source: S.Unknown,
-          sources: S.optional(__S(6, __c1, 2)),
+          sources: S.optional(__S(5, __c1, 1)),
           url: S.String,
         }),
       ).annotate({ identifier: "CreateLogDrainResponse" });
   }
 }
-function __c3(j: number): any {
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1248,7 +1370,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteConfigurableLogDrainRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1256,7 +1378,7 @@ function __c4(j: number): any {
       });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1268,7 +1390,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteIntegrationLogDrainRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1287,7 +1409,7 @@ function __c6(j: number): any {
       });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1299,7 +1421,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataItem" });
     case 1:
-      return S.Array(__S(28, __c7, 0));
+      return S.Array(__S(24, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1309,7 +1431,7 @@ function __c7(j: number): any {
           integrationConfigurationUri: S.optional(S.String),
           integrationIcon: S.optional(S.String),
           integrationWebsite: S.optional(S.String),
-          projectsMetadata: S.optional(S.NullOr(__S(29, __c7, 1))),
+          projectsMetadata: S.optional(S.NullOr(__S(25, __c6, 1))),
         }),
       ).annotate({ identifier: "GetAllLogDrainsResponseBodyCase0Item" });
     case 3:
@@ -1322,7 +1444,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetConfigurableLogDrainRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1340,23 +1462,23 @@ function __c8(j: number): any {
           createdAt: S.Number,
           createdFrom: S.optional(S.String),
           deliveryFormat: S.optional(S.String),
-          environments: S.optional(__S(6, __c1, 2)),
-          headers: S.optional(__S(4, __c1, 0)),
+          environments: S.optional(__S(5, __c1, 1)),
+          headers: S.optional(__S(6, __c1, 2)),
           id: S.String,
           name: S.String,
           ownerId: S.String,
           projectId: S.optional(S.NullOr(S.String)),
-          projectIds: S.optional(__S(5, __c1, 1)),
+          projectIds: S.optional(__S(4, __c1, 0)),
           samplingRate: S.optional(S.Number),
           source: S.Unknown,
-          sources: S.optional(__S(6, __c1, 2)),
+          sources: S.optional(__S(5, __c1, 1)),
           url: S.String,
         }),
       ).annotate({ identifier: "GetIntegrationLogDrainsResponseBodyItem" });
     case 2:
-      return S.Array(__S(33, __c8, 1));
+      return S.Array(__S(29, __c7, 1));
     case 3:
-      return S.suspend(() => __S(34, __c8, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(30, __c7, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetIntegrationLogDrainsResponse",
       });
   }

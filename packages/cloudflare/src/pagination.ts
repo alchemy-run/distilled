@@ -1,4 +1,3 @@
-import * as Pagination from "@distilled.cloud/core/pagination";
 /**
  * Cloudflare pagination -- hand-written.
  *
@@ -7,6 +6,8 @@ import * as Pagination from "@distilled.cloud/core/pagination";
  * alongside the `result` items, and the {@link cloudflarePaginate} strategy,
  * which knows how Cloudflare's page-mode traversal terminates.
  */
+
+import * as Pagination from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as S from "effect/Schema";
 import * as Stream from "effect/Stream";

@@ -1,0 +1,17 @@
+{
+  "description": "Align pages#ProjectsCreate with distilled cloudflare/pages createProject",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pages#CreatePage/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pages#ProjectAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.pages#Forbidden"
+        }
+      ]
+    }
+  ]
+}

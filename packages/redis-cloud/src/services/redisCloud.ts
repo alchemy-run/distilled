@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownRedisCloudError } from "../errors.ts";
+import { RedisCloudServiceErrors } from "../errors.ts";
 import {
   RedisCloudProtocol,
   type RedisCloudOpError,
@@ -39,7 +39,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -50,7 +56,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -61,7 +73,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -72,7 +90,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -83,7 +107,13 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AcceptActiveActiveTgwResourceShareRequest {
   /** Subscription ID. */
@@ -903,12 +933,28 @@ export interface CreateActiveActiveTgwAttachmentRequest {
   TgwId: number;
 }
 export interface CreateActiveActiveTgwAttachmentResponse {}
+/** Optional. List of VPC CIDRs. */
+export type CreateActiveActiveVpcPeeringRequestVpcCidrsList = Array<string>;
 export interface CreateActiveActiveVpcPeeringRequest {
   /** Subscription ID. */
   subscriptionId: number;
   provider?: string | undefined;
   /** Name of region to create a VPC peering from. */
   sourceRegion: string;
+  /** Name of region to create a VPC peering to. */
+  destinationRegion?: string | undefined;
+  /** AWS Account ID. */
+  awsAccountId?: string | undefined;
+  /** VPC ID. */
+  vpcId?: string | undefined;
+  /** Optional. VPC CIDR. */
+  vpcCidr?: string | undefined;
+  /** Optional. List of VPC CIDRs. */
+  vpcCidrs?: CreateActiveActiveVpcPeeringRequestVpcCidrsList | undefined;
+  /** VPC project ID. */
+  vpcProjectUid?: string | undefined;
+  /** VPC network name. */
+  vpcNetworkName?: string | undefined;
 }
 /** Optional. Cloud provider. Default: 'AWS' */
 export type CreateCloudAccountRequestProvider = "AWS" | "GCP";
@@ -918,13 +964,13 @@ export interface CreateCloudAccountRequest {
   /** Optional. Cloud provider. Default: 'AWS' */
   provider?: CreateCloudAccountRequestProvider | (string & {}) | undefined;
   /** Cloud provider access key. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Cloud provider secret key. */
-  accessSecretKey: string | Redacted.Redacted<string>;
+  accessSecretKey: Redacted.Redacted<string>;
   /** Cloud provider management console username. */
   consoleUsername: string;
   /** Cloud provider management console password. */
-  consolePassword: string | Redacted.Redacted<string>;
+  consolePassword: Redacted.Redacted<string>;
   /** Cloud provider management console login URL. */
   signInLoginUrl: string;
 }
@@ -1130,11 +1176,11 @@ export interface CreateDatabaseRequest {
   /** Optional. When 'true', requires TLS authentication for all connections - mTLS with valid clientTlsCertificates, regular TLS when clientTlsCertificates is not provided. Default: 'false' */
   enableTls?: boolean | undefined;
   /** Optional. Password to access the database. If not set, a random 32-character alphanumeric password will be automatically generated. Can only be set if 'protocol' is 'redis'. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Memcached (SASL) Username to access the database. If not set, the username will be set to a 'mc-' prefix followed by a random 5 character long alphanumeric. Can only be set if 'protocol' is 'memcached'. */
   saslUsername?: string | undefined;
   /** Optional. Memcached (SASL) Password to access the database. If not set, a random 32 character long alphanumeric password will be automatically generated. Can only be set if 'protocol' is 'memcached'. */
-  saslPassword?: string | Redacted.Redacted<string> | undefined;
+  saslPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. Redis database alert details. */
   alerts?: CreateDatabaseRequestAlertsList | undefined;
   /** Optional. Redis advanced capabilities (also known as modules) to be provisioned in the database. Use GET /database-modules to get a list of available advanced capabilities. Don't specify modules for database versions 8 and above. All capabilities are bundled in the database by default. */
@@ -1292,7 +1338,7 @@ export interface CreateFixedDatabaseRequest {
   /** Optional. When 'true', requires TLS authentication for all connections - mTLS with valid clientTlsCertificates, regular TLS when clientTlsCertificates is not provided. Default: 'false' */
   enableTls?: boolean | undefined;
   /** Optional. Password to access the database. If not set, a random 32-character alphanumeric password will be automatically generated. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Redis database alert details. */
   alerts?: CreateFixedDatabaseRequestAlertsList | undefined;
   /** Optional. Redis advanced capabilities (also known as modules) to be provisioned in the database. Use GET /database-modules to get a list of available advanced capabilities. Can only be set if 'protocol' is 'redis'. Don't specify modules for database versions 8 and above. All capabilities are bundled in the database by default. */
@@ -1310,7 +1356,7 @@ export interface MemoryStoreModelCredentials {
   /** How the supplied secret is interpreted. Required */
   type: MemoryStoreModelCredentialsType | (string & {});
   /** The provider API key. Required on create. On update an omitted or blank value keeps the current key, so only the key being rotated needs to be sent */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Requested model selection for one purpose (LLM or embedding). On create, llm and longTermMemory.embedding must be supplied together to opt the store into customer-selected models; supplying only one is rejected. Omitting both keeps the platform-owned configuration, and such a store cannot be moved onto customer-selected models later: an update with llm is rejected with /errors/model-config-immutable */
 export interface MemoryStoreModelConfig {
@@ -1484,7 +1530,7 @@ export interface CreateMemoryStoreApiKeyRequest {
 /** New memory store API key */
 export interface MemoryStoreApiKeyCreateResponse {
   /** Generated API key. Returned only once. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** Type of the principal */
 export type CreatePrivateLinkRequestType =
@@ -1814,13 +1860,29 @@ export interface CreateUserRequest {
   /** Name of the database access role to assign to this user. Use GET '/acl/roles' to get a list of database access roles. */
   role: string;
   /** The database password for this user. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateUserResponse {}
+/** Optional. List of VPC CIDRs. */
+export type CreateVpcPeeringRequestVpcCidrsList = Array<string>;
 export interface CreateVpcPeeringRequest {
   /** Subscription ID. */
   subscriptionId: number;
   provider?: string | undefined;
+  /** Deployment region as defined by the cloud provider. */
+  region?: string | undefined;
+  /** AWS Account ID. */
+  awsAccountId?: string | undefined;
+  /** VPC ID. */
+  vpcId?: string | undefined;
+  /** Optional. VPC CIDR. */
+  vpcCidr?: string | undefined;
+  /** Optional. List of VPC CIDRs. */
+  vpcCidrs?: CreateVpcPeeringRequestVpcCidrsList | undefined;
+  /** VPC project ID. */
+  vpcProjectUid?: string | undefined;
+  /** VPC network name. */
+  vpcNetworkName?: string | undefined;
 }
 export interface CreateVpcPeeringResponse {}
 export interface DeleteAclRoleRequest {
@@ -1960,7 +2022,7 @@ export interface DeleteFixedDatabaseByIDRequest {
   /** Optional. When 'true', requires TLS authentication for all connections - mTLS with valid clientTlsCertificates, regular TLS when clientTlsCertificates is not provided. If enableTls is set to 'false' while mTLS is required, it will remove the mTLS requirement and erase previously provided clientTlsCertificates. */
   enableTls?: boolean | undefined;
   /** Optional. Changes the password used to access the database with the 'default' user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. When 'true', allows connecting to the database with the 'default' user. When 'false', only defined access control users can connect to the database. */
   enableDefaultUser?: boolean | undefined;
   /** Optional. Changes Redis database alert details. */
@@ -2331,7 +2393,7 @@ export interface CloudAccount {
   id?: number | undefined;
   name?: string | undefined;
   status?: string | undefined;
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   signInLoginUrl?: string | undefined;
   awsUserArn?: string | undefined;
   awsConsoleRoleArn?: string | undefined;
@@ -3216,13 +3278,13 @@ export interface UpdateCloudAccountRequest {
   /** name */
   name?: string | undefined;
   /** Cloud provider access key. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Cloud provider secret key. */
-  accessSecretKey: string | Redacted.Redacted<string>;
+  accessSecretKey: Redacted.Redacted<string>;
   /** Cloud provider management console username. */
   consoleUsername: string;
   /** Cloud provider management console password. */
-  consolePassword: string | Redacted.Redacted<string>;
+  consolePassword: Redacted.Redacted<string>;
   /** Optional. Cloud provider management console login URL. */
   signInLoginUrl?: string | undefined;
 }
@@ -3265,7 +3327,7 @@ export interface LocalRegionPropertiesInput {
   /** Optional. Type and rate of data persistence for this region. If set, 'globalDataPersistence' will not apply to this region. */
   dataPersistence?: LocalRegionPropertiesInputDataPersistence | (string & {}) | undefined;
   /** Optional. Changes the password used to access the database in this region. If set, 'globalPassword' will not apply to this region. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. List of source IP addresses or subnet masks to whitelist in this region. If set, Redis clients will be able to connect to the database in this region only from within the specified source IP addresses ranges, and 'globalSourceIp' will not apply to this region. Example: ['192.168.10.0/32', '192.168.12.0/24'] */
   sourceIp?: LocalRegionPropertiesInputSourceIpList | undefined;
   /** Optional. Redis database alert settings for this region. If set, 'glboalAlerts' will not apply to this region. */
@@ -3318,7 +3380,7 @@ export interface UpdateCrdbLocalPropertiesRequest {
     | (string & {})
     | undefined;
   /** Optional. Changes the password used to access the database in all regions that don't set a local 'password'. */
-  globalPassword?: string | Redacted.Redacted<string> | undefined;
+  globalPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. When 'true', allows connecting to the database with the 'default' user in all regions that don't set local 'enableDefaultUser'. When 'false', only defined access control users can connect to the database. */
   globalEnableDefaultUser?: boolean | undefined;
   /** Optional. List of source IP addresses or subnet masks to whitelist in all regions that don't set local 'sourceIp' settings. If set, Redis clients will be able to connect to this database only from within the specified source IP addresses ranges. Example: ['192.168.10.0/32', '192.168.12.0/24'] */
@@ -3399,11 +3461,11 @@ export interface UpdateDatabaseRequest {
   /** Optional. If set to 'true', the database will use the external endpoint for OSS Cluster API. This setting blocks the database's private endpoint. Can only be set if 'supportOSSClusterAPI' is 'true'. */
   useExternalEndpointForOSSClusterApi?: boolean | undefined;
   /** Optional. Changes the password used to access the database with the 'default' user. Can only be set if 'protocol' is 'redis'. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. Changes the Memcached (SASL) username to access the database. Can only be set if 'protocol' is 'memcached'. */
   saslUsername?: string | undefined;
   /** Optional. Changes the Memcached (SASL) password to access the database. Can only be set if 'protocol' is 'memcached'. */
-  saslPassword?: string | Redacted.Redacted<string> | undefined;
+  saslPassword?: Redacted.Redacted<string> | undefined;
   /** Optional. List of source IP addresses or subnet masks to allow. If specified, Redis clients will be able to connect to this database only from within the specified source IP addresses ranges. Example: '['192.168.10.0/32', '192.168.12.0/24']' */
   sourceIp?: UpdateDatabaseRequestSourceIpList | undefined;
   /** Optional. A public key client TLS/SSL certificate with new line characters replaced with '\n'. If specified, mTLS authentication will be required to authenticate user connections if it is not already required. If set to an empty string, TLS client certificates will be removed and mTLS will not be required. TLS connection may still apply, depending on the value of 'enableTls'. */
@@ -3506,9 +3568,36 @@ export interface UpdateRoleRequest {
   redisRules?: UpdateRoleRequestRedisRulesList | undefined;
 }
 export interface UpdateRoleResponse {}
+/** Optional. The payment method for the subscription. If set to 'credit-card' , 'paymentMethodId' must be defined. */
+export type UpdateSubscriptionRequestPaymentMethod = "credit-card" | "marketplace";
+/** Optional. The grace period for deleting the subscription if Redis cannot access the provided key. Required when applying customer managed keys for a new subscription. */
+export type UpdateSubscriptionRequestDeletionGracePeriod =
+  | "alerts-only"
+  | "immediate"
+  | "15-minutes"
+  | "30-minutes"
+  | "1-hour"
+  | "4-hours"
+  | "8-hours"
+  | "12-hours"
+  | "24-hours";
+/** The customer managed keys (CMK) to use for this subscription. If is active-active subscription, must set a key for each region. */
+export type UpdateSubscriptionRequestCustomerManagedKeysList = Array<CustomerManagedKey>;
 export interface UpdateSubscriptionRequest {
   /** Subscription ID. */
   subscriptionId: number;
+  /** Optional. Updated subscription name. */
+  name?: string | undefined;
+  /** Optional. The payment method ID you'd like to use for this subscription. Must be a valid payment method ID for this account. Use GET /payment-methods to get all payment methods for your account. This value is optional if 'paymentMethod' is 'marketplace', but required if 'paymentMethod' is 'credit-card'. */
+  paymentMethodId?: number | undefined;
+  /** Optional. The payment method for the subscription. If set to 'credit-card' , 'paymentMethodId' must be defined. */
+  paymentMethod?: UpdateSubscriptionRequestPaymentMethod | (string & {}) | undefined;
+  /** Optional. When 'false', all databases on this subscription will reject any connection attempt to the public endpoint and any connection attempt to the private endpoint that does not come from an IP address in the private address space defined in [RFC 1918](https://datatracker.ietf.org/doc/html/rfc1918#section-3 ). You must use a [private connectivity method](https://redis.io/docs/latest/operate/rc/security/database-security/block-public-endpoints/#private-connectivity-methods ) to connect to a database with a blocked public endpoint. */
+  publicEndpointAccess?: boolean | undefined;
+  /** Optional. The grace period for deleting the subscription if Redis cannot access the provided key. Required when applying customer managed keys for a new subscription. */
+  deletionGracePeriod?: UpdateSubscriptionRequestDeletionGracePeriod | (string & {}) | undefined;
+  /** The customer managed keys (CMK) to use for this subscription. If is active-active subscription, must set a key for each region. */
+  customerManagedKeys?: UpdateSubscriptionRequestCustomerManagedKeysList | undefined;
 }
 /** Optional. The payment method for the subscription. If set to 'credit-card' , 'paymentMethodId' must be defined. */
 export type UpdateSubscription1RequestPaymentMethod = "credit-card" | "marketplace";
@@ -3649,7 +3738,7 @@ export interface UpdateUser1Request {
   /** Optional. Changes the ACL role assigned to the user. Use GET '/acl/roles' to get a list of database access roles. */
   role?: string | undefined;
   /** Optional. Changes the user's database password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Optional. List of VPC CIDRs. */
 export type UpdateVpcPeeringRequestVpcCidrsList = Array<string>;
@@ -3693,9 +3782,10 @@ export const acceptActiveActiveTgwResourceShare: API.OperationMethod<
   AcceptActiveActiveTgwResourceShareError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<AcceptActiveActiveTgwResourceShareRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<AcceptActiveActiveTgwResourceShareResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4448, __c139, 0) as any as S.Schema<AcceptActiveActiveTgwResourceShareRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<AcceptActiveActiveTgwResourceShareResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3715,9 +3805,10 @@ export const acceptTgwResourceShare: API.OperationMethod<
   AcceptTgwResourceShareError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<AcceptTgwResourceShareRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<AcceptTgwResourceShareResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4864, __c152, 0) as any as S.Schema<AcceptTgwResourceShareRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<AcceptTgwResourceShareResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3737,9 +3828,10 @@ export const addNewRegionToActiveActiveSubscription: API.OperationMethod<
   AddNewRegionToActiveActiveSubscriptionError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5250, __c164, 2) as any as S.Schema<AddNewRegionToActiveActiveSubscriptionRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(5282, __c165, 2) as any as S.Schema<AddNewRegionToActiveActiveSubscriptionRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3754,9 +3846,10 @@ export const backupDatabase: API.OperationMethod<
   BackupDatabaseError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<BackupDatabaseRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(5760, __c180, 0) as any as S.Schema<BackupDatabaseRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3771,9 +3864,10 @@ export const backupDatabase1: API.OperationMethod<
   BackupDatabase1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<BackupDatabase1Request>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(6144, __c192, 0) as any as S.Schema<BackupDatabase1Request>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3795,8 +3889,9 @@ export const createActiveActivePrivateLink: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateActiveActivePrivateLinkRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3818,8 +3913,9 @@ export const createActiveActivePrivateLinkPrincipal: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<CreateActiveActivePrivateLinkPrincipalRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3841,8 +3937,9 @@ export const createActiveActivePscService: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<CreateActiveActivePscServiceRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateActiveActivePscServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateActiveActivePscServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3864,8 +3961,9 @@ export const createActiveActivePscServiceEndpoint: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<CreateActiveActivePscServiceEndpointRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateActiveActivePscServiceEndpointResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateActiveActivePscServiceEndpointResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3887,8 +3985,9 @@ export const createActiveActiveTgwAttachment: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<CreateActiveActiveTgwAttachmentRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateActiveActiveTgwAttachmentResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateActiveActiveTgwAttachmentResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3910,8 +4009,9 @@ export const createActiveActiveVpcPeering: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1888, __c59, 0) as any as S.Schema<CreateActiveActiveVpcPeeringRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3933,8 +4033,9 @@ export const createCloudAccount: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<CreateCloudAccountRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateCloudAccountResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateCloudAccountResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3956,8 +4057,9 @@ export const createCostReport: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2625, __c82, 1) as any as S.Schema<CreateCostReportRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateCostReportResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateCostReportResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3979,8 +4081,9 @@ export const createDatabase: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2976, __c93, 0) as any as S.Schema<CreateDatabaseRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateDatabaseResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateDatabaseResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4003,7 +4106,8 @@ export const createEndpointsRedirection: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3200, __c100, 0) as any as S.Schema<CreateEndpointsRedirectionRequest>,
   output: __S(3234, __c101, 2) as any as S.Schema<EndpointsRedirectionResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4025,8 +4129,9 @@ export const createFixedDatabase: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3264, __c102, 0) as any as S.Schema<CreateFixedDatabaseRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4048,8 +4153,9 @@ export const createMemoryStore: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3297, __c103, 1) as any as S.Schema<CreateMemoryStoreRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateMemoryStoreResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateMemoryStoreResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4072,7 +4178,8 @@ export const createMemoryStoreApiKey: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3424, __c107, 0) as any as S.Schema<CreateMemoryStoreApiKeyRequest>,
   output: __S(3425, __c107, 1) as any as S.Schema<MemoryStoreApiKeyCreateResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4094,8 +4201,9 @@ export const createPrivateLink: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3456, __c108, 0) as any as S.Schema<CreatePrivateLinkRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4117,8 +4225,9 @@ export const createPrivateLinkPrincipal: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3488, __c109, 0) as any as S.Schema<CreatePrivateLinkPrincipalRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4140,8 +4249,9 @@ export const createPscService: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3520, __c110, 0) as any as S.Schema<CreatePscServiceRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreatePscServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreatePscServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4163,8 +4273,9 @@ export const createPscServiceEndpoint: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<CreatePscServiceEndpointRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreatePscServiceEndpointResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreatePscServiceEndpointResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4186,8 +4297,9 @@ export const createRedisRule: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3584, __c112, 0) as any as S.Schema<CreateRedisRuleRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateRedisRuleResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateRedisRuleResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4209,8 +4321,9 @@ export const createRole: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3616, __c113, 0) as any as S.Schema<CreateRoleRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateRoleResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateRoleResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4231,9 +4344,10 @@ export const createSubscription: API.OperationMethod<
   CreateSubscriptionError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3690, __c115, 10) as any as S.Schema<CreateSubscriptionRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateSubscriptionResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  input: __S(3688, __c115, 8) as any as S.Schema<CreateSubscriptionRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateSubscriptionResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4254,9 +4368,10 @@ export const createSubscription1: API.OperationMethod<
   CreateSubscription1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<CreateSubscription1Request>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateSubscription1Response>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  input: __S(3776, __c118, 0) as any as S.Schema<CreateSubscription1Request>,
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateSubscription1Response>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4277,9 +4392,10 @@ export const createTag: API.OperationMethod<
   CreateTagError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<CreateTagRequest>,
-  output: __S(3808, __c119, 0) as any as S.Schema<CloudTag>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  input: __S(3808, __c119, 0) as any as S.Schema<CreateTagRequest>,
+  output: __S(3840, __c120, 0) as any as S.Schema<CloudTag>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4300,9 +4416,10 @@ export const createTag1: API.OperationMethod<
   CreateTag1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<CreateTag1Request>,
-  output: __S(3808, __c119, 0) as any as S.Schema<CloudTag>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  input: __S(3872, __c121, 0) as any as S.Schema<CreateTag1Request>,
+  output: __S(3840, __c120, 0) as any as S.Schema<CloudTag>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4323,9 +4440,10 @@ export const createTgwAttachment: API.OperationMethod<
   CreateTgwAttachmentError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<CreateTgwAttachmentRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateTgwAttachmentResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  input: __S(3904, __c122, 0) as any as S.Schema<CreateTgwAttachmentRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateTgwAttachmentResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4346,9 +4464,10 @@ export const createUser: API.OperationMethod<
   CreateUserError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<CreateUserRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateUserResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  input: __S(3936, __c123, 0) as any as S.Schema<CreateUserRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateUserResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4369,9 +4488,10 @@ export const createVpcPeering: API.OperationMethod<
   CreateVpcPeeringError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<CreateVpcPeeringRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<CreateVpcPeeringResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity, UnknownRedisCloudError],
+  input: __S(3968, __c124, 0) as any as S.Schema<CreateVpcPeeringRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<CreateVpcPeeringResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4386,9 +4506,10 @@ export const deleteAclRole: API.OperationMethod<
   DeleteAclRoleError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<DeleteAclRoleRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4000, __c125, 0) as any as S.Schema<DeleteAclRoleRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4408,9 +4529,10 @@ export const deleteActiveActivePrivateLink: API.OperationMethod<
   DeleteActiveActivePrivateLinkError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<DeleteActiveActivePrivateLinkRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4032, __c126, 0) as any as S.Schema<DeleteActiveActivePrivateLinkRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4430,9 +4552,10 @@ export const deleteActiveActivePrivateLinkPrincipals: API.OperationMethod<
   DeleteActiveActivePrivateLinkPrincipalsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<DeleteActiveActivePrivateLinkPrincipalsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4064, __c127, 0) as any as S.Schema<DeleteActiveActivePrivateLinkPrincipalsRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4452,9 +4575,10 @@ export const deleteActiveActivePscService: API.OperationMethod<
   DeleteActiveActivePscServiceError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<DeleteActiveActivePscServiceRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeleteActiveActivePscServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4096, __c128, 0) as any as S.Schema<DeleteActiveActivePscServiceRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeleteActiveActivePscServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4474,9 +4598,10 @@ export const deleteActiveActivePscServiceEndpoint: API.OperationMethod<
   DeleteActiveActivePscServiceEndpointError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<DeleteActiveActivePscServiceEndpointRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeleteActiveActivePscServiceEndpointResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4128, __c129, 0) as any as S.Schema<DeleteActiveActivePscServiceEndpointRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeleteActiveActivePscServiceEndpointResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4496,9 +4621,10 @@ export const deleteActiveActiveTgwAttachment: API.OperationMethod<
   DeleteActiveActiveTgwAttachmentError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<DeleteActiveActiveTgwAttachmentRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeleteActiveActiveTgwAttachmentResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4160, __c130, 0) as any as S.Schema<DeleteActiveActiveTgwAttachmentRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeleteActiveActiveTgwAttachmentResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4518,9 +4644,10 @@ export const deleteActiveActiveVpcPeering: API.OperationMethod<
   DeleteActiveActiveVpcPeeringError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<DeleteActiveActiveVpcPeeringRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4192, __c131, 0) as any as S.Schema<DeleteActiveActiveVpcPeeringRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4540,9 +4667,10 @@ export const deleteCloudAccount: API.OperationMethod<
   DeleteCloudAccountError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<DeleteCloudAccountRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4224, __c132, 0) as any as S.Schema<DeleteCloudAccountRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4562,9 +4690,10 @@ export const deleteDatabaseById: API.OperationMethod<
   DeleteDatabaseByIdError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<DeleteDatabaseByIdRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4256, __c133, 0) as any as S.Schema<DeleteDatabaseByIdRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4584,9 +4713,10 @@ export const deleteFixedDatabaseByID: API.OperationMethod<
   DeleteFixedDatabaseByIDError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<DeleteFixedDatabaseByIDRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4288, __c134, 0) as any as S.Schema<DeleteFixedDatabaseByIDRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4606,9 +4736,10 @@ export const deleteFixedDatabaseByID1: API.OperationMethod<
   DeleteFixedDatabaseByID1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<DeleteFixedDatabaseByID1Request>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4320, __c135, 0) as any as S.Schema<DeleteFixedDatabaseByID1Request>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4628,9 +4759,10 @@ export const deleteMemoryStore: API.OperationMethod<
   DeleteMemoryStoreError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<DeleteMemoryStoreRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeleteMemoryStoreResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4352, __c136, 0) as any as S.Schema<DeleteMemoryStoreRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeleteMemoryStoreResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4650,9 +4782,10 @@ export const deleteMemoryStoreApiKey: API.OperationMethod<
   DeleteMemoryStoreApiKeyError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<DeleteMemoryStoreApiKeyRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeleteMemoryStoreApiKeyResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4384, __c137, 0) as any as S.Schema<DeleteMemoryStoreApiKeyRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeleteMemoryStoreApiKeyResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4672,9 +4805,10 @@ export const deletePrivateLink: API.OperationMethod<
   DeletePrivateLinkError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<DeletePrivateLinkRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4416, __c138, 0) as any as S.Schema<DeletePrivateLinkRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4694,9 +4828,10 @@ export const deletePrivateLinkPrincipals: API.OperationMethod<
   DeletePrivateLinkPrincipalsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<DeletePrivateLinkPrincipalsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4512, __c141, 0) as any as S.Schema<DeletePrivateLinkPrincipalsRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4716,9 +4851,10 @@ export const deletePscService: API.OperationMethod<
   DeletePscServiceError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<DeletePscServiceRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeletePscServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4544, __c142, 0) as any as S.Schema<DeletePscServiceRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeletePscServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4738,9 +4874,10 @@ export const deletePscServiceEndpoint: API.OperationMethod<
   DeletePscServiceEndpointError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<DeletePscServiceEndpointRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeletePscServiceEndpointResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4576, __c143, 0) as any as S.Schema<DeletePscServiceEndpointRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeletePscServiceEndpointResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4755,9 +4892,10 @@ export const deleteRedisRule: API.OperationMethod<
   DeleteRedisRuleError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<DeleteRedisRuleRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeleteRedisRuleResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4608, __c144, 0) as any as S.Schema<DeleteRedisRuleRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeleteRedisRuleResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4777,9 +4915,10 @@ export const deleteRegionsFromActiveActiveSubscription: API.OperationMethod<
   DeleteRegionsFromActiveActiveSubscriptionError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4610, __c144, 2) as any as S.Schema<DeleteRegionsFromActiveActiveSubscriptionRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4642, __c145, 2) as any as S.Schema<DeleteRegionsFromActiveActiveSubscriptionRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4799,9 +4938,10 @@ export const deleteSubscription: API.OperationMethod<
   DeleteSubscriptionError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<DeleteSubscriptionRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4672, __c146, 0) as any as S.Schema<DeleteSubscriptionRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4821,9 +4961,10 @@ export const deleteSubscriptionById1: API.OperationMethod<
   DeleteSubscriptionById1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<DeleteSubscriptionById1Request>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4704, __c147, 0) as any as S.Schema<DeleteSubscriptionById1Request>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4838,9 +4979,10 @@ export const deleteTag: API.OperationMethod<
   DeleteTagError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<DeleteTagRequest>,
-  output: __S(4736, __c148, 0) as any as S.Schema<DeleteTagResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4736, __c148, 0) as any as S.Schema<DeleteTagRequest>,
+  output: __S(4768, __c149, 0) as any as S.Schema<DeleteTagResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4855,9 +4997,10 @@ export const deleteTag1: API.OperationMethod<
   DeleteTag1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<DeleteTag1Request>,
-  output: __S(4736, __c148, 0) as any as S.Schema<DeleteTag1Response>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4800, __c150, 0) as any as S.Schema<DeleteTag1Request>,
+  output: __S(4768, __c149, 0) as any as S.Schema<DeleteTag1Response>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4877,9 +5020,10 @@ export const deleteTgwAttachment: API.OperationMethod<
   DeleteTgwAttachmentError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<DeleteTgwAttachmentRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeleteTgwAttachmentResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4832, __c151, 0) as any as S.Schema<DeleteTgwAttachmentRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeleteTgwAttachmentResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4894,9 +5038,10 @@ export const deleteUser: API.OperationMethod<
   DeleteUserError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4896, __c153, 0) as any as S.Schema<DeleteUserRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4911,9 +5056,10 @@ export const deleteUser2: API.OperationMethod<
   DeleteUser2Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<DeleteUserRequest2>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4928, __c154, 0) as any as S.Schema<DeleteUserRequest2>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4933,9 +5079,10 @@ export const deleteVpcPeering: API.OperationMethod<
   DeleteVpcPeeringError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<DeleteVpcPeeringRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DeleteVpcPeeringResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(4960, __c155, 0) as any as S.Schema<DeleteVpcPeeringRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DeleteVpcPeeringResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4956,16 +5103,17 @@ export const disassociateActiveActivePrivateLinkConnections: API.OperationMethod
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4960,
-    __c155,
+    4992,
+    __c156,
     0,
   ) as any as S.Schema<DisassociateActiveActivePrivateLinkConnectionsRequest>,
   output: __S(
-    4448,
-    __c139,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<DisassociateActiveActivePrivateLinkConnectionsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4985,9 +5133,10 @@ export const disassociatePrivateLinkConnections: API.OperationMethod<
   DisassociatePrivateLinkConnectionsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<DisassociatePrivateLinkConnectionsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<DisassociatePrivateLinkConnectionsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(5056, __c158, 0) as any as S.Schema<DisassociatePrivateLinkConnectionsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<DisassociatePrivateLinkConnectionsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5007,9 +5156,10 @@ export const emptyMemoryStore: API.OperationMethod<
   EmptyMemoryStoreError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<EmptyMemoryStoreRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<EmptyMemoryStoreResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(5088, __c159, 0) as any as S.Schema<EmptyMemoryStoreRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<EmptyMemoryStoreResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5024,9 +5174,10 @@ export const flushCrdb: API.OperationMethod<
   FlushCrdbError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<FlushCrdbRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(5120, __c160, 0) as any as S.Schema<FlushCrdbRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5046,9 +5197,10 @@ export const flushMemoryStore: API.OperationMethod<
   FlushMemoryStoreError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<FlushMemoryStoreRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<FlushMemoryStoreResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  input: __S(5152, __c161, 0) as any as S.Schema<FlushMemoryStoreRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<FlushMemoryStoreResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5063,9 +5215,10 @@ export const getAccountPaymentMethods: API.OperationMethod<
   GetAccountPaymentMethodsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<GetAccountPaymentMethodsRequest>,
-  output: __S(5184, __c162, 0) as any as S.Schema<PaymentMethods>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5184, __c162, 0) as any as S.Schema<GetAccountPaymentMethodsRequest>,
+  output: __S(5216, __c163, 0) as any as S.Schema<PaymentMethods>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5080,9 +5233,10 @@ export const getAccountSessionLogs: API.OperationMethod<
   GetAccountSessionLogsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<GetAccountSessionLogsRequest>,
-  output: __S(5219, __c163, 3) as any as S.Schema<AccountSessionLogEntries>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5248, __c164, 0) as any as S.Schema<GetAccountSessionLogsRequest>,
+  output: __S(5251, __c164, 3) as any as S.Schema<AccountSessionLogEntries>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5097,9 +5251,10 @@ export const getAccountSystemLogs: API.OperationMethod<
   GetAccountSystemLogsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<GetAccountSystemLogsRequest>,
-  output: __S(5411, __c169, 3) as any as S.Schema<AccountSystemLogEntries>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5440, __c170, 0) as any as S.Schema<GetAccountSystemLogsRequest>,
+  output: __S(5443, __c170, 3) as any as S.Schema<AccountSystemLogEntries>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5114,9 +5269,10 @@ export const getActiveActivePrivateLink: API.OperationMethod<
   GetActiveActivePrivateLinkError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<GetActiveActivePrivateLinkRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetActiveActivePrivateLinkResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5472, __c171, 0) as any as S.Schema<GetActiveActivePrivateLinkRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GetActiveActivePrivateLinkResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5135,9 +5291,10 @@ export const getActiveActivePrivateLinkEndpointScript: API.OperationMethod<
   GetActiveActivePrivateLinkEndpointScriptError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<GetActiveActivePrivateLinkEndpointScriptRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetActiveActivePrivateLinkEndpointScriptResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5504, __c172, 0) as any as S.Schema<GetActiveActivePrivateLinkEndpointScriptRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GetActiveActivePrivateLinkEndpointScriptResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5152,9 +5309,10 @@ export const getActiveActivePscService: API.OperationMethod<
   GetActiveActivePscServiceError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<GetActiveActivePscServiceRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetActiveActivePscServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5536, __c173, 0) as any as S.Schema<GetActiveActivePscServiceRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GetActiveActivePscServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5173,9 +5331,10 @@ export const getActiveActivePscServiceEndpoints: API.OperationMethod<
   GetActiveActivePscServiceEndpointsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<GetActiveActivePscServiceEndpointsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetActiveActivePscServiceEndpointsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5568, __c174, 0) as any as S.Schema<GetActiveActivePscServiceEndpointsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GetActiveActivePscServiceEndpointsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5190,9 +5349,10 @@ export const getActiveActiveTgws: API.OperationMethod<
   GetActiveActiveTgwsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<GetActiveActiveTgwsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5600, __c175, 0) as any as S.Schema<GetActiveActiveTgwsRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5211,9 +5371,10 @@ export const getActiveActiveTgwSharedInvitations: API.OperationMethod<
   GetActiveActiveTgwSharedInvitationsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<GetActiveActiveTgwSharedInvitationsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5632, __c176, 0) as any as S.Schema<GetActiveActiveTgwSharedInvitationsRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5228,9 +5389,10 @@ export const getActiveActiveVpcPeerings: API.OperationMethod<
   GetActiveActiveVpcPeeringsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<GetActiveActiveVpcPeeringsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5664, __c177, 0) as any as S.Schema<GetActiveActiveVpcPeeringsRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5250,16 +5412,17 @@ export const getActiveActivPscServiceEndpointCreationScript: API.OperationMethod
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5664,
-    __c177,
+    5696,
+    __c178,
     0,
   ) as any as S.Schema<GetActiveActivPscServiceEndpointCreationScriptRequest>,
   output: __S(
-    4448,
-    __c139,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<GetActiveActivPscServiceEndpointCreationScriptResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5279,16 +5442,17 @@ export const getActiveActivPscServiceEndpointDeletionScript: API.OperationMethod
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5696,
-    __c178,
+    5728,
+    __c179,
     0,
   ) as any as S.Schema<GetActiveActivPscServiceEndpointDeletionScriptRequest>,
   output: __S(
-    4448,
-    __c139,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<GetActiveActivPscServiceEndpointDeletionScriptResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5307,9 +5471,10 @@ export const getAllFixedSubscriptionsPlans: API.OperationMethod<
   GetAllFixedSubscriptionsPlansError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<GetAllFixedSubscriptionsPlansRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<FixedSubscriptionsPlans>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5792, __c181, 0) as any as S.Schema<GetAllFixedSubscriptionsPlansRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<FixedSubscriptionsPlans>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5324,9 +5489,10 @@ export const getAllRedisRules: API.OperationMethod<
   GetAllRedisRulesError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<GetAllRedisRulesRequest>,
-  output: __S(5184, __c162, 0) as any as S.Schema<AccountACLRedisRules>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5856, __c183, 0) as any as S.Schema<GetAllRedisRulesRequest>,
+  output: __S(5216, __c163, 0) as any as S.Schema<AccountACLRedisRules>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5341,9 +5507,10 @@ export const getAllSubscriptions: API.OperationMethod<
   GetAllSubscriptionsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<GetAllSubscriptionsRequest>,
-  output: __S(5184, __c162, 0) as any as S.Schema<AccountSubscriptions>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5888, __c184, 0) as any as S.Schema<GetAllSubscriptionsRequest>,
+  output: __S(5216, __c163, 0) as any as S.Schema<AccountSubscriptions>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5358,9 +5525,10 @@ export const getAllSubscriptions1: API.OperationMethod<
   GetAllSubscriptions1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<GetAllSubscriptions1Request>,
-  output: __S(5184, __c162, 0) as any as S.Schema<FixedSubscriptions>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5920, __c185, 0) as any as S.Schema<GetAllSubscriptions1Request>,
+  output: __S(5216, __c163, 0) as any as S.Schema<FixedSubscriptions>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5375,9 +5543,10 @@ export const getAllTasks: API.OperationMethod<
   GetAllTasksError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetAllTasksRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetAllTasksResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5952, __c186, 0) as any as S.Schema<GetAllTasksRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GetAllTasksResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5392,9 +5561,10 @@ export const getAllUsers: API.OperationMethod<
   GetAllUsersError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<GetAllUsersRequest>,
-  output: __S(5953, __c186, 1) as any as S.Schema<AccountUsers>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(5984, __c187, 0) as any as S.Schema<GetAllUsersRequest>,
+  output: __S(5985, __c187, 1) as any as S.Schema<AccountUsers>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5409,9 +5579,10 @@ export const getAllUsers1: API.OperationMethod<
   GetAllUsers1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<GetAllUsers1Request>,
-  output: __S(5184, __c162, 0) as any as S.Schema<AccountACLUsers>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6016, __c188, 0) as any as S.Schema<GetAllUsers1Request>,
+  output: __S(5216, __c163, 0) as any as S.Schema<AccountACLUsers>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5426,9 +5597,10 @@ export const getCidrWhiteList: API.OperationMethod<
   GetCidrWhiteListError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<GetCidrWhiteListRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetCidrWhiteListResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6048, __c189, 0) as any as S.Schema<GetCidrWhiteListRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GetCidrWhiteListResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5443,9 +5615,10 @@ export const getCloudAccount: API.OperationMethod<
   GetCloudAccountError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<GetCloudAccountRequest>,
-  output: __S(6049, __c189, 1) as any as S.Schema<CloudAccount>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6080, __c190, 0) as any as S.Schema<GetCloudAccountRequest>,
+  output: __S(6081, __c190, 1) as any as S.Schema<CloudAccount>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5460,9 +5633,10 @@ export const getCloudAccounts: API.OperationMethod<
   GetCloudAccountsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<GetCloudAccountsRequest>,
-  output: __S(5184, __c162, 0) as any as S.Schema<CloudAccounts>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6112, __c191, 0) as any as S.Schema<GetCloudAccountsRequest>,
+  output: __S(5216, __c163, 0) as any as S.Schema<CloudAccounts>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5477,9 +5651,10 @@ export const getCostReport: API.OperationMethod<
   GetCostReportError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetCostReportRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetCostReportResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6176, __c193, 0) as any as S.Schema<GetCostReportRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GetCostReportResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5494,9 +5669,10 @@ export const getCurrentAccount: API.OperationMethod<
   GetCurrentAccountError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<GetCurrentAccountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<RootAccount>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6208, __c194, 0) as any as S.Schema<GetCurrentAccountRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<RootAccount>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5515,9 +5691,10 @@ export const getDatabaseAvailableVersions: API.OperationMethod<
   GetDatabaseAvailableVersionsError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<GetDatabaseAvailableVersionsRequest>,
-  output: __S(6242, __c195, 2) as any as S.Schema<DatabaseAvailableVersionsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6240, __c195, 0) as any as S.Schema<GetDatabaseAvailableVersionsRequest>,
+  output: __S(6274, __c196, 2) as any as S.Schema<DatabaseAvailableVersionsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5532,9 +5709,10 @@ export const getDatabaseBackupStatus: API.OperationMethod<
   GetDatabaseBackupStatusError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetDatabaseBackupStatusRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6304, __c197, 0) as any as S.Schema<GetDatabaseBackupStatusRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5549,9 +5727,10 @@ export const getDatabaseBackupStatus1: API.OperationMethod<
   GetDatabaseBackupStatus1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<GetDatabaseBackupStatus1Request>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6336, __c198, 0) as any as S.Schema<GetDatabaseBackupStatus1Request>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5566,9 +5745,10 @@ export const getDatabaseImportStatus: API.OperationMethod<
   GetDatabaseImportStatusError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<GetDatabaseImportStatusRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6368, __c199, 0) as any as S.Schema<GetDatabaseImportStatusRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5583,9 +5763,10 @@ export const getDatabaseImportStatus1: API.OperationMethod<
   GetDatabaseImportStatus1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetDatabaseImportStatus1Request>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6400, __c200, 0) as any as S.Schema<GetDatabaseImportStatus1Request>,
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5604,9 +5785,10 @@ export const getDatabaseRedisVersionUpgradeStatus: API.OperationMethod<
   GetDatabaseRedisVersionUpgradeStatusError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<GetDatabaseRedisVersionUpgradeStatusRequest>,
-  output: __S(6432, __c201, 0) as any as S.Schema<DatabaseVersionUpgradeStatus>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6432, __c201, 0) as any as S.Schema<GetDatabaseRedisVersionUpgradeStatusRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<DatabaseVersionUpgradeStatus>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5621,9 +5803,10 @@ export const getDatabaseTraffic: API.OperationMethod<
   GetDatabaseTrafficError,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetDatabaseTrafficRequest>,
-  output: __S(6496, __c203, 0) as any as S.Schema<DatabaseTrafficStateResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6496, __c203, 0) as any as S.Schema<GetDatabaseTrafficRequest>,
+  output: __S(6528, __c204, 0) as any as S.Schema<DatabaseTrafficStateResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5638,9 +5821,10 @@ export const getDatabaseTraffic1: API.OperationMethod<
   GetDatabaseTraffic1Error,
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<GetDatabaseTraffic1Request>,
-  output: __S(6496, __c203, 0) as any as S.Schema<DatabaseTrafficStateResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  input: __S(6560, __c205, 0) as any as S.Schema<GetDatabaseTraffic1Request>,
+  output: __S(6528, __c204, 0) as any as S.Schema<DatabaseTrafficStateResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5660,8 +5844,9 @@ export const getDataIntegrationWorkspaces: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<GetDataIntegrationWorkspacesRequest>,
-  output: __S(4736, __c148, 0) as any as S.Schema<GetDataIntegrationWorkspacesResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(4768, __c149, 0) as any as S.Schema<GetDataIntegrationWorkspacesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5678,7 +5863,8 @@ export const getDataPersistenceOptions: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<GetDataPersistenceOptionsRequest>,
   output: __S(67, __c2, 3) as any as S.Schema<DataPersistenceOptions>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5699,7 +5885,8 @@ export const getEndpointsRedirectionStatus: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<GetEndpointsRedirectionStatusRequest>,
   output: __S(3234, __c101, 2) as any as S.Schema<EndpointsRedirectionResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5719,8 +5906,9 @@ export const getEssentialsDatabaseAvailableVersions: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetEssentialsDatabaseAvailableVersionsRequest>,
-  output: __S(6242, __c195, 2) as any as S.Schema<DatabaseAvailableVersionsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(6274, __c196, 2) as any as S.Schema<DatabaseAvailableVersionsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5744,8 +5932,9 @@ export const getEssentialsDatabaseRedisVersionUpgradeStatus: API.OperationMethod
     __c5,
     0,
   ) as any as S.Schema<GetEssentialsDatabaseRedisVersionUpgradeStatusRequest>,
-  output: __S(6432, __c201, 0) as any as S.Schema<DatabaseVersionUpgradeStatus>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(6464, __c202, 0) as any as S.Schema<DatabaseVersionUpgradeStatus>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5765,8 +5954,9 @@ export const getFixedSubscriptionDatabases: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<GetFixedSubscriptionDatabasesRequest>,
-  output: __S(5184, __c162, 0) as any as S.Schema<AccountFixedSubscriptionDatabases>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(5216, __c163, 0) as any as S.Schema<AccountFixedSubscriptionDatabases>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5787,7 +5977,8 @@ export const getFixedSubscriptionsPlanById: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<GetFixedSubscriptionsPlanByIdRequest>,
   output: __S(225, __c7, 1) as any as S.Schema<FixedSubscriptionsPlan>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5807,8 +5998,9 @@ export const getFixedSubscriptionsPlansBySubscriptionId: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<GetFixedSubscriptionsPlansBySubscriptionIdRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<FixedSubscriptionsPlans>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(5824, __c182, 0) as any as S.Schema<FixedSubscriptionsPlans>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5825,7 +6017,8 @@ export const getMemoryStore: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetMemoryStoreRequest>,
   output: __S(292, __c9, 4) as any as S.Schema<MemoryStoreResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5841,8 +6034,9 @@ export const getPrivateLink: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetPrivateLinkRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetPrivateLinkResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<GetPrivateLinkResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5862,8 +6056,9 @@ export const getPrivateLinkEndpointScript: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetPrivateLinkEndpointScriptRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetPrivateLinkEndpointScriptResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<GetPrivateLinkEndpointScriptResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5879,8 +6074,9 @@ export const getPscService: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetPscServiceRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetPscServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<GetPscServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5900,8 +6096,9 @@ export const getPscServiceEndpointCreationScript: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetPscServiceEndpointCreationScriptRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetPscServiceEndpointCreationScriptResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<GetPscServiceEndpointCreationScriptResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5921,8 +6118,9 @@ export const getPscServiceEndpointDeletionScript: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetPscServiceEndpointDeletionScriptRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetPscServiceEndpointDeletionScriptResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<GetPscServiceEndpointDeletionScriptResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5938,8 +6136,9 @@ export const getPscServiceEndpoints: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetPscServiceEndpointsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetPscServiceEndpointsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<GetPscServiceEndpointsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5956,7 +6155,8 @@ export const getRedisVersions: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<GetRedisVersionsRequest>,
   output: __S(610, __c19, 2) as any as S.Schema<RedisVersions>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5973,7 +6173,8 @@ export const getRedisVersions1: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<GetRedisVersions1Request>,
   output: __S(610, __c19, 2) as any as S.Schema<RedisVersions>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -5994,7 +6195,8 @@ export const getRegionsFromActiveActiveSubscription: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<GetRegionsFromActiveActiveSubscriptionRequest>,
   output: __S(673, __c21, 1) as any as S.Schema<ActiveActiveSubscriptionRegions>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6010,8 +6212,9 @@ export const getRoles: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<GetRolesRequest>,
-  output: __S(5184, __c162, 0) as any as S.Schema<AccountACLRoles>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(5216, __c163, 0) as any as S.Schema<AccountACLRoles>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6028,7 +6231,8 @@ export const getSlowLog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<GetSlowLogRequest>,
   output: __S(770, __c24, 2) as any as S.Schema<DatabaseSlowLogEntries>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6045,7 +6249,8 @@ export const getSlowLog1: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<GetSlowLog1Request>,
   output: __S(770, __c24, 2) as any as S.Schema<DatabaseSlowLogEntries>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6062,7 +6267,8 @@ export const getSubscription: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<GetSubscriptionRequest>,
   output: __S(866, __c27, 2) as any as S.Schema<Subscription>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6079,7 +6285,8 @@ export const getSubscriptionById1: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<GetSubscriptionById1Request>,
   output: __S(897, __c28, 1) as any as S.Schema<FixedSubscription>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6096,7 +6303,8 @@ export const getSubscriptionDatabase: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<GetSubscriptionDatabaseRequest>,
   output: __S(929, __c29, 1) as any as S.Schema<Database>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6117,7 +6325,8 @@ export const getSubscriptionDatabaseByID1: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<GetSubscriptionDatabaseByID1Request>,
   output: __S(962, __c30, 2) as any as S.Schema<FixedDatabase>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6138,7 +6347,8 @@ export const getSubscriptionDatabaseCertificate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<GetSubscriptionDatabaseCertificateRequest>,
   output: __S(993, __c31, 1) as any as S.Schema<DatabaseCertificate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6154,8 +6364,9 @@ export const getSubscriptionDatabases: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<GetSubscriptionDatabasesRequest>,
-  output: __S(5184, __c162, 0) as any as S.Schema<AccountSubscriptionDatabases>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(5216, __c163, 0) as any as S.Schema<AccountSubscriptionDatabases>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6176,7 +6387,8 @@ export const getSubscriptionMaintenanceWindows: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<GetSubscriptionMaintenanceWindowsRequest>,
   output: __S(1060, __c33, 4) as any as S.Schema<SubscriptionMaintenanceWindows>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6193,7 +6405,8 @@ export const getSubscriptionPricing: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<GetSubscriptionPricingRequest>,
   output: __S(1091, __c34, 3) as any as S.Schema<SubscriptionPricings>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6214,7 +6427,8 @@ export const getSupportedDatabaseModules: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<GetSupportedDatabaseModulesRequest>,
   output: __S(1123, __c35, 3) as any as S.Schema<ModulesData>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6231,7 +6445,8 @@ export const getSupportedRegions: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<GetSupportedRegionsRequest>,
   output: __S(1187, __c37, 3) as any as S.Schema<Regions>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6252,7 +6467,8 @@ export const getSupportedSearchScalingFactors: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<GetSupportedSearchScalingFactorsRequest>,
   output: __S(1217, __c38, 1) as any as S.Schema<SearchScalingFactorsData>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6269,7 +6485,8 @@ export const getTags: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<GetTagsRequest>,
   output: __S(1280, __c40, 0) as any as S.Schema<CloudTags>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6286,7 +6503,8 @@ export const getTags1: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<GetTags1Request>,
   output: __S(1280, __c40, 0) as any as S.Schema<CloudTags>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6302,8 +6520,9 @@ export const getTask: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<GetTaskRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6319,8 +6538,9 @@ export const getTgws: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<GetTgwsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6336,8 +6556,9 @@ export const getTgwSharedInvitations: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<GetTgwSharedInvitationsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6354,7 +6575,8 @@ export const getUser: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<GetUserRequest>,
   output: __S(1442, __c45, 2) as any as S.Schema<AccountUser>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6371,7 +6593,8 @@ export const getUserByID: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<GetUserByIDRequest>,
   output: __S(1473, __c46, 1) as any as S.Schema<ACLUser>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6387,8 +6610,9 @@ export const getVpcPeering: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<GetVpcPeeringRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GetVpcPeeringResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<GetVpcPeeringResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6404,8 +6628,9 @@ export const importDatabase: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<ImportDatabaseRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6421,8 +6646,9 @@ export const importDatabase1: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<ImportDatabase1Request>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6443,8 +6669,9 @@ export const listMemoryStoreApiKeys: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<ListMemoryStoreApiKeysRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<ListMemoryStoreApiKeysResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<ListMemoryStoreApiKeysResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6466,7 +6693,8 @@ export const listMemoryStores: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<ListMemoryStoresRequest>,
   output: __S(1667, __c52, 3) as any as S.Schema<MemoryStoreListResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6487,8 +6715,9 @@ export const proxyDataIntegrationWorkspace5: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<ProxyDataIntegrationWorkspace5Request>,
-  output: __S(4736, __c148, 0) as any as S.Schema<ProxyDataIntegrationWorkspace5Response>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4768, __c149, 0) as any as S.Schema<ProxyDataIntegrationWorkspace5Response>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6509,8 +6738,9 @@ export const proxyDataIntegrationWorkspace6: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<ProxyDataIntegrationWorkspace6Request>,
-  output: __S(4736, __c148, 0) as any as S.Schema<ProxyDataIntegrationWorkspace6Response>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4768, __c149, 0) as any as S.Schema<ProxyDataIntegrationWorkspace6Response>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6531,8 +6761,9 @@ export const proxyDataIntegrationWorkspace7: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<ProxyDataIntegrationWorkspace7Request>,
-  output: __S(4736, __c148, 0) as any as S.Schema<ProxyDataIntegrationWorkspace7Response>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4768, __c149, 0) as any as S.Schema<ProxyDataIntegrationWorkspace7Response>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6553,8 +6784,9 @@ export const proxyDataIntegrationWorkspace8: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<ProxyDataIntegrationWorkspace8Request>,
-  output: __S(4736, __c148, 0) as any as S.Schema<ProxyDataIntegrationWorkspace8Response>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4768, __c149, 0) as any as S.Schema<ProxyDataIntegrationWorkspace8Response>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6575,8 +6807,9 @@ export const proxyDataIntegrationWorkspace9: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<ProxyDataIntegrationWorkspace9Request>,
-  output: __S(4736, __c148, 0) as any as S.Schema<ProxyDataIntegrationWorkspace9Response>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4768, __c149, 0) as any as S.Schema<ProxyDataIntegrationWorkspace9Response>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6597,8 +6830,9 @@ export const rejectActiveActiveTgwResourceShare: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<RejectActiveActiveTgwResourceShareRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<RejectActiveActiveTgwResourceShareResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<RejectActiveActiveTgwResourceShareResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6619,8 +6853,9 @@ export const rejectTgwResourceShare: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<RejectTgwResourceShareRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<RejectTgwResourceShareResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<RejectTgwResourceShareResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6641,8 +6876,9 @@ export const resumeBdbTraffic: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<ResumeBdbTrafficRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<ResumeBdbTrafficResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<ResumeBdbTrafficResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6663,8 +6899,9 @@ export const resumeBdbTraffic1: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1984, __c62, 0) as any as S.Schema<ResumeBdbTraffic1Request>,
-  output: __S(4448, __c139, 0) as any as S.Schema<ResumeBdbTraffic1Response>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<ResumeBdbTraffic1Response>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6686,7 +6923,8 @@ export const revertEndpointsRedirection: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<RevertEndpointsRedirectionRequest>,
   output: __S(3234, __c101, 2) as any as S.Schema<EndpointsRedirectionResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6707,8 +6945,9 @@ export const updateActiveActivePscServiceEndpoint: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<UpdateActiveActivePscServiceEndpointRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateActiveActivePscServiceEndpointResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateActiveActivePscServiceEndpointResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6729,8 +6968,9 @@ export const updateActiveActiveTgwAttachmentCidrs: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<UpdateActiveActiveTgwAttachmentCidrsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateActiveActiveTgwAttachmentCidrsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateActiveActiveTgwAttachmentCidrsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6751,8 +6991,9 @@ export const updateActiveActiveVpcPeering: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<UpdateActiveActiveVpcPeeringRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6773,8 +7014,9 @@ export const updateCloudAccount: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<UpdateCloudAccountRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateCloudAccountResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateCloudAccountResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6795,8 +7037,9 @@ export const updateCrdbLocalProperties: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2210, __c69, 2) as any as S.Schema<UpdateCrdbLocalPropertiesRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6812,8 +7055,9 @@ export const updateDatabase: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<UpdateDatabaseRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6834,8 +7078,9 @@ export const updateMemoryStore: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2307, __c72, 3) as any as S.Schema<UpdateMemoryStoreRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateMemoryStoreResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateMemoryStoreResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6856,8 +7101,9 @@ export const updatePscServiceEndpoint: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<UpdatePscServiceEndpointRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdatePscServiceEndpointResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdatePscServiceEndpointResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6873,8 +7119,9 @@ export const updateRedisRule: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2368, __c74, 0) as any as S.Schema<UpdateRedisRuleRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateRedisRuleResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateRedisRuleResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6890,8 +7137,9 @@ export const updateRole: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2400, __c75, 0) as any as S.Schema<UpdateRoleRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateRoleResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateRoleResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6912,8 +7160,9 @@ export const updateSubscription: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<UpdateSubscriptionRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6934,8 +7183,9 @@ export const updateSubscription1: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2464, __c77, 0) as any as S.Schema<UpdateSubscription1Request>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateSubscription1Response>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateSubscription1Response>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6956,8 +7206,9 @@ export const updateSubscriptionCidrWhiteList: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<UpdateSubscriptionCidrWhiteListRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateSubscriptionCidrWhiteListResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateSubscriptionCidrWhiteListResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -6978,8 +7229,9 @@ export const updateSubscriptionMaintenanceWindows: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2530, __c79, 2) as any as S.Schema<UpdateSubscriptionMaintenanceWindowsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7000,8 +7252,9 @@ export const updateSubscriptionResourceTags: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c80, 0) as any as S.Schema<UpdateSubscriptionResourceTagsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateSubscriptionResourceTagsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateSubscriptionResourceTagsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7017,8 +7270,9 @@ export const updateTag: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<UpdateTagRequest>,
-  output: __S(3808, __c119, 0) as any as S.Schema<CloudTag>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(3840, __c120, 0) as any as S.Schema<CloudTag>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7034,8 +7288,9 @@ export const updateTag1: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2688, __c84, 0) as any as S.Schema<UpdateTag1Request>,
-  output: __S(3808, __c119, 0) as any as S.Schema<CloudTag>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(3840, __c120, 0) as any as S.Schema<CloudTag>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7052,7 +7307,8 @@ export const updateTags: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2720, __c85, 0) as any as S.Schema<UpdateTagsRequest>,
   output: __S(1280, __c40, 0) as any as S.Schema<CloudTags>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7069,7 +7325,8 @@ export const updateTags1: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2752, __c86, 0) as any as S.Schema<UpdateTags1Request>,
   output: __S(1280, __c40, 0) as any as S.Schema<CloudTags>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7090,8 +7347,9 @@ export const updateTgwAttachmentCidrs: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<UpdateTgwAttachmentCidrsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateTgwAttachmentCidrsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateTgwAttachmentCidrsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7107,8 +7365,9 @@ export const updateUser: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7124,8 +7383,9 @@ export const updateUser1: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<UpdateUser1Request>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7146,8 +7406,9 @@ export const updateVpcPeering: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2880, __c90, 0) as any as S.Schema<UpdateVpcPeeringRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<UpdateVpcPeeringResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(4480, __c140, 0) as any as S.Schema<UpdateVpcPeeringResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7168,8 +7429,9 @@ export const upgradeDatabaseRedisVersion: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2912, __c91, 0) as any as S.Schema<UpgradeDatabaseRedisVersionRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7190,8 +7452,9 @@ export const upgradeEssentialsDatabaseRedisVersion: API.OperationMethod<
   RedisCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2944, __c92, 0) as any as S.Schema<UpgradeEssentialsDatabaseRedisVersionRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<TaskStateUpdate>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownRedisCloudError],
+  output: __S(5409, __c169, 1) as any as S.Schema<TaskStateUpdate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: RedisCloudServiceErrors,
   protocol: RedisCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -7249,7 +7512,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataPersistence: S.optional(__S(66, __c2, 2)),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "DataPersistenceOptions" });
   }
@@ -7353,7 +7616,7 @@ function __c7(j: number): any {
           supportClustering: S.optional(S.Boolean),
           supportSsl: S.optional(S.Boolean),
           customerSupport: S.optional(S.String),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "FixedSubscriptionsPlan" });
   }
@@ -7395,7 +7658,7 @@ function __c9(j: number): any {
           url: S.optional(S.String),
           provider: S.optional(S.String),
           region: S.optional(S.String),
-          egressIps: S.optional(__S(5280, __c165, 0)),
+          egressIps: S.optional(__S(5312, __c166, 0)),
           isAccessible: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MemoryStoreEndpoint" });
@@ -7411,7 +7674,7 @@ function __c9(j: number): any {
           databaseName: S.optional(S.String),
           databaseProvider: S.optional(S.String),
           databaseRegion: S.optional(S.String),
-          databaseAccessCidrs: S.optional(__S(5280, __c165, 0)),
+          databaseAccessCidrs: S.optional(__S(5312, __c166, 0)),
           subscriptionId: S.optional(S.String),
           shortMemory: S.optional(__S(3360, __c105, 0)),
           longTermMemory: S.optional(__S(289, __c9, 1)),
@@ -7617,7 +7880,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.optional(S.Number),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "ActiveActiveSubscriptionRegions" });
   }
@@ -7665,7 +7928,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           entries: S.optional(__S(769, __c24, 1)),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "DatabaseSlowLogEntries" });
   }
@@ -7716,11 +7979,11 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           redisServiceAccount: S.optional(S.String),
-          googlePredefinedRoles: S.optional(__S(5280, __c165, 0)),
-          googleCustomPermissions: S.optional(__S(5280, __c165, 0)),
+          googlePredefinedRoles: S.optional(__S(5312, __c166, 0)),
+          googleCustomPermissions: S.optional(__S(5312, __c166, 0)),
           redisIamRole: S.optional(S.String),
           requiredKeyPolicyStatements: S.optional(S.Unknown),
-          deletionGracePeriodOptions: S.optional(__S(5280, __c165, 0)),
+          deletionGracePeriodOptions: S.optional(__S(5312, __c166, 0)),
         }),
       ).annotate({ identifier: "CustomerManagedKeyAccessDetails" });
     case 2:
@@ -7734,7 +7997,7 @@ function __c27(j: number): any {
           memoryStorage: S.optional(S.String),
           numberOfDatabases: S.optional(S.Number),
           paymentMethodType: S.optional(S.String),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
           persistentStorageEncryptionType: S.optional(S.String),
           deletionGracePeriod: S.optional(S.String),
           customerManagedKeyAccessDetails: S.optional(__S(865, __c27, 1)),
@@ -7780,7 +8043,7 @@ function __c28(j: number): any {
           supportClustering: S.optional(S.Boolean),
           customerSupport: S.optional(S.String),
           creationDate: S.optional(S.String),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
           databaseStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "FixedSubscription" });
@@ -7805,7 +8068,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           databaseId: S.optional(S.Number),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "Database" });
   }
@@ -7864,7 +8127,7 @@ function __c30(j: number): any {
           privateEndpoint: S.optional(S.String),
           dynamicEndpoints: S.optional(__S(961, __c30, 1)),
           replicaAsSourceEndpoints: S.optional(__S(961, __c30, 1)),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "FixedDatabase" });
   }
@@ -7923,7 +8186,7 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          days: S.optional(__S(5280, __c165, 0)),
+          days: S.optional(__S(5312, __c166, 0)),
           startHour: S.optional(S.Number),
           durationInHours: S.optional(S.Number),
         }),
@@ -8001,7 +8264,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           modules: S.optional(__S(1122, __c35, 2)),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "ModulesData" });
   }
@@ -8050,7 +8313,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           regions: S.optional(__S(1186, __c37, 2)),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "Regions" });
   }
@@ -8066,8 +8329,8 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          queryPerformanceFactors: S.optional(__S(5280, __c165, 0)),
-          links: S.optional(__S(5345, __c167, 1)),
+          queryPerformanceFactors: S.optional(__S(5312, __c166, 0)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "SearchScalingFactorsData" });
   }
@@ -8094,7 +8357,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
           accountId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CloudTags" });
@@ -8206,7 +8469,7 @@ function __c46(j: number): any {
           name: S.optional(S.String),
           role: S.optional(S.String),
           status: S.optional(S.String),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "ACLUser" });
   }
@@ -8249,7 +8512,7 @@ function __c49(j: number): any {
           subscriptionId: S.Number.pipe(T.Label()),
           databaseId: S.Number.pipe(T.Label()),
           sourceType: S.String,
-          importFromUri: __S(5280, __c165, 0),
+          importFromUri: __S(5312, __c166, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8268,7 +8531,7 @@ function __c50(j: number): any {
           subscriptionId: S.Number.pipe(T.Label()),
           databaseId: S.Number.pipe(T.Label()),
           sourceType: S.String,
-          importFromUri: __S(5280, __c165, 0),
+          importFromUri: __S(5312, __c166, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8427,6 +8690,13 @@ function __c59(j: number): any {
           subscriptionId: S.Number.pipe(T.Label()),
           provider: S.optional(S.String),
           sourceRegion: S.String,
+          destinationRegion: S.optional(S.String),
+          awsAccountId: S.optional(S.String),
+          vpcId: S.optional(S.String),
+          vpcCidr: S.optional(S.String),
+          vpcCidrs: S.optional(__S(5312, __c166, 0)),
+          vpcProjectUid: S.optional(S.String),
+          vpcNetworkName: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8567,7 +8837,7 @@ function __c67(j: number): any {
           subscriptionId: S.Number.pipe(T.Label()),
           peeringId: S.Number.pipe(T.Label()),
           vpcCidr: S.optional(S.String),
-          vpcCidrs: S.optional(__S(5280, __c165, 0)),
+          vpcCidrs: S.optional(__S(5312, __c166, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -8601,10 +8871,10 @@ function __c69(j: number): any {
         S.Struct({
           region: S.optional(S.String),
           remoteBackup: S.optional(__S(3008, __c94, 0)),
-          localThroughputMeasurement: S.optional(__S(5312, __c166, 0)),
+          localThroughputMeasurement: S.optional(__S(5344, __c167, 0)),
           dataPersistence: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sourceIp: S.optional(__S(5280, __c165, 0)),
+          sourceIp: S.optional(__S(5312, __c166, 0)),
           alerts: S.optional(__S(3075, __c96, 3)),
           respVersion: S.optional(S.String),
           enableDefaultUser: S.optional(S.Boolean),
@@ -8629,7 +8899,7 @@ function __c69(j: number): any {
           globalDataPersistence: S.optional(S.String),
           globalPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           globalEnableDefaultUser: S.optional(S.Boolean),
-          globalSourceIp: S.optional(__S(5280, __c165, 0)),
+          globalSourceIp: S.optional(__S(5312, __c166, 0)),
           globalAlerts: S.optional(__S(3075, __c96, 3)),
           regions: S.optional(__S(2209, __c69, 1)),
           dataEvictionPolicy: S.optional(S.String),
@@ -8660,15 +8930,15 @@ function __c70(j: number): any {
           dataPersistence: S.optional(S.String),
           dataEvictionPolicy: S.optional(S.String),
           replication: S.optional(S.Boolean),
-          regexRules: S.optional(__S(5280, __c165, 0)),
-          replicaOf: S.optional(__S(5280, __c165, 0)),
+          regexRules: S.optional(__S(5312, __c166, 0)),
+          replicaOf: S.optional(__S(5312, __c166, 0)),
           replica: S.optional(__S(3106, __c97, 2)),
           supportOSSClusterApi: S.optional(S.Boolean),
           useExternalEndpointForOSSClusterApi: S.optional(S.Boolean),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           saslUsername: S.optional(S.String),
           saslPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sourceIp: S.optional(__S(5280, __c165, 0)),
+          sourceIp: S.optional(__S(5312, __c166, 0)),
           clientSslCertificate: S.optional(S.String),
           clientTlsCertificates: S.optional(__S(3073, __c96, 1)),
           enableTls: S.optional(S.Boolean),
@@ -8794,6 +9064,12 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.Number.pipe(T.Label()),
+          name: S.optional(S.String),
+          paymentMethodId: S.optional(S.Number),
+          paymentMethod: S.optional(S.String),
+          publicEndpointAccess: S.optional(S.Boolean),
+          deletionGracePeriod: S.optional(S.String),
+          customerManagedKeys: S.optional(__S(3713, __c116, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/subscriptions/{subscriptionId}", code: 200 })),
       ).annotate({ identifier: "UpdateSubscriptionRequest" });
   }
@@ -8820,8 +9096,8 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.Number.pipe(T.Label()),
-          cidrIps: S.optional(__S(5280, __c165, 0)),
-          securityGroupIds: S.optional(__S(5280, __c165, 0)),
+          cidrIps: S.optional(__S(5312, __c166, 0)),
+          securityGroupIds: S.optional(__S(5312, __c166, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/v1/subscriptions/{subscriptionId}/cidr", code: 200 }),
         ),
@@ -8835,7 +9111,7 @@ function __c79(j: number): any {
         S.Struct({
           startHour: S.Number,
           durationInHours: S.Number,
-          days: __S(5280, __c165, 0),
+          days: __S(5312, __c166, 0),
         }),
       ).annotate({ identifier: "MaintenanceWindowSpec" });
     case 1:
@@ -8862,7 +9138,7 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.Number.pipe(T.Label()),
-          resourceTags: __S(3713, __c116, 1),
+          resourceTags: __S(3745, __c117, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -8905,7 +9181,7 @@ function __c82(j: number): any {
           subscriptionIds: S.optional(__S(2624, __c82, 0)),
           databaseIds: S.optional(__S(2624, __c82, 0)),
           subscriptionType: S.optional(S.String),
-          regions: S.optional(__S(5280, __c165, 0)),
+          regions: S.optional(__S(5312, __c166, 0)),
           tags: S.optional(__S(2657, __c83, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/cost-report", code: 200 })),
       ).annotate({ identifier: "CreateCostReportRequest" });
@@ -9029,7 +9305,7 @@ function __c90(j: number): any {
           subscriptionId: S.Number.pipe(T.Label()),
           peeringId: S.Number.pipe(T.Label()),
           vpcCidr: S.optional(S.String),
-          vpcCidrs: S.optional(__S(5280, __c165, 0)),
+          vpcCidrs: S.optional(__S(5312, __c166, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -9096,7 +9372,7 @@ function __c93(j: number): any {
           dataPersistence: S.optional(S.String),
           dataEvictionPolicy: S.optional(S.String),
           replication: S.optional(S.Boolean),
-          replicaOf: S.optional(__S(5280, __c165, 0)),
+          replicaOf: S.optional(__S(5312, __c166, 0)),
           replica: S.optional(__S(3106, __c97, 2)),
           throughputMeasurement: S.optional(__S(3168, __c99, 0)),
           localThroughputMeasurement: S.optional(__S(3136, __c98, 0)),
@@ -9104,7 +9380,7 @@ function __c93(j: number): any {
           ramPercentage: S.optional(S.Number),
           periodicBackupPath: S.optional(S.String),
           remoteBackup: S.optional(__S(3008, __c94, 0)),
-          sourceIp: S.optional(__S(5280, __c165, 0)),
+          sourceIp: S.optional(__S(5312, __c166, 0)),
           clientSslCertificate: S.optional(S.String),
           clientTlsCertificates: S.optional(__S(3073, __c96, 1)),
           enableTls: S.optional(S.Boolean),
@@ -9198,7 +9474,7 @@ function __c97(j: number): any {
 function __c98(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5312, __c166, 0));
+      return S.Array(__S(5344, __c167, 0));
   }
 }
 function __c99(j: number): any {
@@ -9278,9 +9554,9 @@ function __c102(j: number): any {
           dataEvictionPolicy: S.optional(S.String),
           replication: S.optional(S.Boolean),
           periodicBackupPath: S.optional(S.String),
-          sourceIps: S.optional(__S(5280, __c165, 0)),
-          regexRules: S.optional(__S(5280, __c165, 0)),
-          replicaOf: S.optional(__S(5280, __c165, 0)),
+          sourceIps: S.optional(__S(5312, __c166, 0)),
+          regexRules: S.optional(__S(5312, __c166, 0)),
+          replicaOf: S.optional(__S(5312, __c166, 0)),
           replica: S.optional(__S(3106, __c97, 2)),
           clientSslCertificate: S.optional(S.String),
           clientTlsCertificates: S.optional(__S(3073, __c96, 1)),
@@ -9592,7 +9868,7 @@ function __c114(j: number): any {
         S.Struct({
           subscriptionId: S.Number,
           databaseId: S.Number,
-          regions: S.optional(__S(5280, __c165, 0)),
+          regions: S.optional(__S(5312, __c166, 0)),
         }),
       ).annotate({ identifier: "AclRoleDatabaseSpec" });
     case 1:
@@ -9613,51 +9889,42 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceName: S.String,
-          region: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomerManagedKey" });
-    case 1:
-      return S.Array(__S(3680, __c115, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          customerManagedKeys: __S(3681, __c115, 1),
+          customerManagedKeys: __S(3713, __c116, 1),
           deletionGracePeriod: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerManagedKeyProperties" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           deploymentCIDR: S.optional(S.String),
           vpcId: S.optional(S.String),
-          subnetIds: S.optional(__S(5280, __c165, 0)),
+          subnetIds: S.optional(__S(5312, __c166, 0)),
           securityGroupId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionRegionNetworkingSpec" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           region: S.String,
           multipleAvailabilityZones: S.optional(S.Boolean),
-          preferredAvailabilityZones: S.optional(__S(5280, __c165, 0)),
-          networking: S.optional(__S(3683, __c115, 3)),
+          preferredAvailabilityZones: S.optional(__S(5312, __c166, 0)),
+          networking: S.optional(__S(3681, __c115, 1)),
         }),
       ).annotate({ identifier: "SubscriptionRegionSpec" });
-    case 5:
-      return S.Array(__S(3684, __c115, 4));
-    case 6:
+    case 3:
+      return S.Array(__S(3682, __c115, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           provider: S.optional(S.String),
           cloudAccountId: S.optional(S.Number),
-          regions: __S(3685, __c115, 5),
-          resourceTags: S.optional(__S(3713, __c116, 1)),
+          regions: __S(3683, __c115, 3),
+          resourceTags: S.optional(__S(3745, __c117, 1)),
         }),
       ).annotate({ identifier: "SubscriptionSpec" });
-    case 7:
-      return S.Array(__S(3686, __c115, 6));
-    case 8:
+    case 5:
+      return S.Array(__S(3684, __c115, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -9681,9 +9948,9 @@ function __c115(j: number): any {
           queryPerformanceFactor: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionDatabaseSpec" });
-    case 9:
-      return S.Array(__S(3688, __c115, 8));
-    case 10:
+    case 7:
+      return S.Array(__S(3686, __c115, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -9693,9 +9960,9 @@ function __c115(j: number): any {
           paymentMethodId: S.optional(S.Number),
           memoryStorage: S.optional(S.String),
           persistentStorageEncryptionType: S.optional(S.String),
-          persistentStorageEncryptionKeys: S.optional(__S(3682, __c115, 2)),
-          cloudProviders: __S(3687, __c115, 7),
-          databases: __S(3689, __c115, 9),
+          persistentStorageEncryptionKeys: S.optional(__S(3680, __c115, 0)),
+          cloudProviders: __S(3685, __c115, 5),
+          databases: __S(3687, __c115, 7),
           redisVersion: S.optional(S.String),
           publicEndpointAccess: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/subscriptions", code: 200 })),
@@ -9707,15 +9974,28 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          value: S.optional(S.String),
+          resourceName: S.String,
+          region: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ResourceTag" });
+      ).annotate({ identifier: "CustomerManagedKey" });
     case 1:
       return S.Array(__S(3712, __c116, 0));
   }
 }
 function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResourceTag" });
+    case 1:
+      return S.Array(__S(3744, __c117, 0));
+  }
+}
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9728,7 +10008,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "CreateSubscription1Request" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9747,12 +10027,12 @@ function __c118(j: number): any {
       ).annotate({ identifier: "CreateTagRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
           key: S.optional(S.String),
           value: S.optional(S.String),
           createdAt: S.optional(S.String),
@@ -9761,7 +10041,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "CloudTag" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9780,7 +10060,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "CreateTag1Request" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9797,7 +10077,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "CreateTgwAttachmentRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9809,20 +10089,27 @@ function __c122(j: number): any {
       ).annotate({ identifier: "CreateUserRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.Number.pipe(T.Label()),
           provider: S.optional(S.String),
+          region: S.optional(S.String),
+          awsAccountId: S.optional(S.String),
+          vpcId: S.optional(S.String),
+          vpcCidr: S.optional(S.String),
+          vpcCidrs: S.optional(__S(5312, __c166, 0)),
+          vpcProjectUid: S.optional(S.String),
+          vpcNetworkName: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/subscriptions/{subscriptionId}/peerings", code: 200 }),
         ),
       ).annotate({ identifier: "CreateVpcPeeringRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9832,7 +10119,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "DeleteAclRoleRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9849,7 +10136,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "DeleteActiveActivePrivateLinkRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9867,7 +10154,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DeleteActiveActivePrivateLinkPrincipalsRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9884,7 +10171,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DeleteActiveActivePscServiceRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9903,7 +10190,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "DeleteActiveActivePscServiceEndpointRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9921,7 +10208,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "DeleteActiveActiveTgwAttachmentRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9938,7 +10225,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "DeleteActiveActiveVpcPeeringRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9950,7 +10237,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "DeleteCloudAccountRequest" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9967,7 +10254,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "DeleteDatabaseByIdRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9986,10 +10273,10 @@ function __c133(j: number): any {
           dataEvictionPolicy: S.optional(S.String),
           replication: S.optional(S.Boolean),
           periodicBackupPath: S.optional(S.String),
-          sourceIps: S.optional(__S(5280, __c165, 0)),
-          replicaOf: S.optional(__S(5280, __c165, 0)),
+          sourceIps: S.optional(__S(5312, __c166, 0)),
+          replicaOf: S.optional(__S(5312, __c166, 0)),
           replica: S.optional(__S(3106, __c97, 2)),
-          regexRules: S.optional(__S(5280, __c165, 0)),
+          regexRules: S.optional(__S(5312, __c166, 0)),
           clientSslCertificate: S.optional(S.String),
           clientTlsCertificates: S.optional(__S(3073, __c96, 1)),
           enableTls: S.optional(S.Boolean),
@@ -10006,7 +10293,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "DeleteFixedDatabaseByIDRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10023,7 +10310,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "DeleteFixedDatabaseByID1Request" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10034,7 +10321,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "DeleteMemoryStoreRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10051,7 +10338,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "DeleteMemoryStoreApiKeyRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10067,7 +10354,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "DeletePrivateLinkRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10085,7 +10372,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "AcceptActiveActiveTgwResourceShareRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -10093,7 +10380,7 @@ function __c139(j: number): any {
       });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10110,7 +10397,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "DeletePrivateLinkPrincipalsRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10126,7 +10413,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "DeletePscServiceRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10144,7 +10431,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "DeletePscServiceEndpointRequest" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10156,7 +10443,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "DeleteRedisRuleRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10165,12 +10452,12 @@ function __c144(j: number): any {
         }),
       ).annotate({ identifier: "ActiveActiveRegionToDelete" });
     case 1:
-      return S.Array(__S(4608, __c144, 0));
+      return S.Array(__S(4640, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.Number.pipe(T.Label()),
-          regions: S.optional(__S(4609, __c144, 1)),
+          regions: S.optional(__S(4641, __c145, 1)),
           dryRun: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -10182,7 +10469,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "DeleteRegionsFromActiveActiveSubscriptionRequest" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10192,7 +10479,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionRequest" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10204,7 +10491,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionById1Request" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10222,7 +10509,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "DeleteTagRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -10230,7 +10517,7 @@ function __c148(j: number): any {
       });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10248,7 +10535,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "DeleteTag1Request" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10265,7 +10552,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "DeleteTgwAttachmentRequest" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10282,7 +10569,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "AcceptTgwResourceShareRequest" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10292,7 +10579,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10302,7 +10589,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest2" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10319,14 +10606,14 @@ function __c154(j: number): any {
       ).annotate({ identifier: "DeleteVpcPeeringRequest" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.Number.pipe(T.Label()),
           regionId: S.Number.pipe(T.Label()),
-          connections: __S(4993, __c156, 1),
+          connections: __S(5025, __c157, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10337,7 +10624,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "DisassociateActiveActivePrivateLinkConnectionsRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10349,16 +10636,16 @@ function __c156(j: number): any {
         }),
       ).annotate({ identifier: "PrivateLinkConnectionDisassociate" });
     case 1:
-      return S.Array(__S(4992, __c156, 0));
+      return S.Array(__S(5024, __c157, 0));
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.Number.pipe(T.Label()),
-          connections: __S(4993, __c156, 1),
+          connections: __S(5025, __c157, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10369,7 +10656,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "DisassociatePrivateLinkConnectionsRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10385,7 +10672,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "EmptyMemoryStoreRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10402,7 +10689,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "FlushCrdbRequest" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10414,7 +10701,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "FlushMemoryStoreRequest" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10422,18 +10709,18 @@ function __c161(j: number): any {
       ).annotate({ identifier: "GetAccountPaymentMethodsRequest" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.optional(S.Number),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "PaymentMethods" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10458,27 +10745,27 @@ function __c163(j: number): any {
         }),
       ).annotate({ identifier: "AccountSessionLogEntry" });
     case 2:
-      return S.Array(__S(5217, __c163, 1));
+      return S.Array(__S(5249, __c164, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(5218, __c163, 2)),
-          links: S.optional(__S(5345, __c167, 1)),
+          entries: S.optional(__S(5250, __c164, 2)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "AccountSessionLogEntries" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          localThroughputMeasurement: S.optional(__S(5312, __c166, 0)),
+          localThroughputMeasurement: S.optional(__S(5344, __c167, 0)),
         }),
       ).annotate({ identifier: "CrdbRegionSpec" });
     case 1:
-      return S.Array(__S(5248, __c164, 0));
+      return S.Array(__S(5280, __c165, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10486,12 +10773,12 @@ function __c164(j: number): any {
           region: S.optional(S.String),
           vpcId: S.optional(S.String),
           deploymentCIDR: S.optional(S.String),
-          subnetIds: S.optional(__S(5280, __c165, 0)),
+          subnetIds: S.optional(__S(5312, __c166, 0)),
           securityGroupId: S.optional(S.String),
           multipleAvailabilityZones: S.optional(S.Boolean),
-          preferredAvailabilityZones: S.optional(__S(5280, __c165, 0)),
+          preferredAvailabilityZones: S.optional(__S(5312, __c166, 0)),
           dryRun: S.optional(S.Boolean),
-          databases: S.optional(__S(5249, __c164, 1)),
+          databases: S.optional(__S(5281, __c165, 1)),
           respVersion: S.optional(S.String),
           customerManagedKeyResourceName: S.optional(S.String),
         }).pipe(
@@ -10500,13 +10787,13 @@ function __c164(j: number): any {
       ).annotate({ identifier: "AddNewRegionToActiveActiveSubscriptionRequest" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10518,15 +10805,15 @@ function __c166(j: number): any {
       ).annotate({ identifier: "LocalThroughput" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
     case 1:
-      return S.Array(__S(5344, __c167, 0));
+      return S.Array(__S(5376, __c168, 0));
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10546,13 +10833,13 @@ function __c168(j: number): any {
           status: S.optional(S.String),
           description: S.optional(S.String),
           timestamp: S.optional(S.String),
-          response: S.optional(__S(5376, __c168, 0)),
-          links: S.optional(__S(5345, __c167, 1)),
+          response: S.optional(__S(5408, __c169, 0)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "TaskStateUpdate" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10578,17 +10865,17 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "AccountSystemLogEntry" });
     case 2:
-      return S.Array(__S(5409, __c169, 1));
+      return S.Array(__S(5441, __c170, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(5410, __c169, 2)),
-          links: S.optional(__S(5345, __c167, 1)),
+          entries: S.optional(__S(5442, __c170, 2)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "AccountSystemLogEntries" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10605,7 +10892,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "GetActiveActivePrivateLinkRequest" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10622,7 +10909,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GetActiveActivePrivateLinkEndpointScriptRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10639,7 +10926,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GetActiveActivePscServiceRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10657,7 +10944,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "GetActiveActivePscServiceEndpointsRequest" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10674,7 +10961,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "GetActiveActiveTgwsRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10691,7 +10978,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "GetActiveActiveTgwSharedInvitationsRequest" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10707,7 +10994,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "GetActiveActiveVpcPeeringsRequest" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10726,7 +11013,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "GetActiveActivPscServiceEndpointCreationScriptRequest" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10745,7 +11032,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GetActiveActivPscServiceEndpointDeletionScriptRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10764,7 +11051,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "BackupDatabaseRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10775,17 +11062,17 @@ function __c180(j: number): any {
       ).annotate({ identifier: "GetAllFixedSubscriptionsPlansRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
         }),
       ).annotate({ identifier: "FixedSubscriptionsPlans" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10793,7 +11080,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "GetAllRedisRulesRequest" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10801,7 +11088,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "GetAllSubscriptionsRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10809,7 +11096,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GetAllSubscriptions1Request" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10817,7 +11104,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetAllTasksRequest" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10831,7 +11118,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "AccountUsers" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10839,7 +11126,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "GetAllUsers1Request" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10851,7 +11138,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "GetCidrWhiteListRequest" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10869,13 +11156,13 @@ function __c189(j: number): any {
           signInLoginUrl: S.optional(S.String),
           awsUserArn: S.optional(S.String),
           awsConsoleRoleArn: S.optional(S.String),
-          links: S.optional(__S(5345, __c167, 1)),
+          links: S.optional(__S(5377, __c168, 1)),
           provider: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudAccount" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10883,7 +11170,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "GetCloudAccountsRequest" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10901,7 +11188,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "BackupDatabase1Request" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10911,7 +11198,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "GetCostReportRequest" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10919,7 +11206,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetCurrentAccountRequest" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10936,7 +11223,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "GetDatabaseAvailableVersionsRequest" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10945,16 +11232,16 @@ function __c195(j: number): any {
         }),
       ).annotate({ identifier: "TargetVersion" });
     case 1:
-      return S.Array(__S(6240, __c195, 0));
+      return S.Array(__S(6272, __c196, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targets: S.optional(__S(6241, __c195, 1)),
+          targets: S.optional(__S(6273, __c196, 1)),
         }),
       ).annotate({ identifier: "DatabaseAvailableVersionsResponse" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10972,7 +11259,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "GetDatabaseBackupStatusRequest" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10989,7 +11276,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "GetDatabaseBackupStatus1Request" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11006,7 +11293,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "GetDatabaseImportStatusRequest" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11023,7 +11310,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetDatabaseImportStatus1Request" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11040,7 +11327,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "GetDatabaseRedisVersionUpgradeStatusRequest" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11053,7 +11340,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "DatabaseVersionUpgradeStatus" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11070,7 +11357,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetDatabaseTrafficRequest" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11085,7 +11372,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "DatabaseTrafficStateResponse" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

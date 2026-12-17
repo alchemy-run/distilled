@@ -2,6 +2,7 @@
  * Credentials from an HTTP credential endpoint: ECS task roles, EKS pod
  * identity, and local credential agents.
  */
+
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schedule from "effect/Schedule";
@@ -49,6 +50,17 @@ const checkUrl = (url: URL): CredentialSourceError | undefined => {
   - EKS container host 169.254.170.23 or [fd00:ec2::23]`,
   });
 };
+
+/**
+ * `AWS_CONTAINER_CREDENTIALS_RELATIVE_URI` names a path on the ECS host. A
+ * value that resolves to another host (`@host`, `//host`, `.suffix`, a full
+ * URL) is refused.
+ */
+export const isEcsHostUrl = (url: URL): boolean =>
+  url.protocol === "http:" && url.host === CMDS_IP && url.username === "" && url.password === "";
+
+export const notEcsHostMessage = (relative: string): string =>
+  `${ENV_CMDS_RELATIVE_URI} ${JSON.stringify(String(relative))} does not name a path on ${CMDS_IP}`;
 
 const validateToken = (token: string) =>
   token.includes("\r\n")
@@ -116,6 +128,9 @@ Set ${ENV_CMDS_FULL_URI} or ${ENV_CMDS_RELATIVE_URI}.`,
           cause,
         }),
       );
+    }
+    if (relative && !isEcsHostUrl(url)) {
+      return Effect.fail(new CredentialSourceError({ message: notEcsHostMessage(relative) }));
     }
     const rejected = checkUrl(url);
     if (rejected) return Effect.fail(rejected);

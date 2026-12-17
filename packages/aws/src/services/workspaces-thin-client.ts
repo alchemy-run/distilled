@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -174,9 +175,9 @@ export class ValidationException
     },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type EnvironmentName = string | redacted.Redacted<string>;
+export type EnvironmentName = redacted.Redacted<string>;
 export type Arn = string;
-export type DesktopEndpoint = string | redacted.Redacted<string>;
+export type DesktopEndpoint = redacted.Redacted<string>;
 export type SoftwareSetUpdateSchedule =
   | "USE_MAINTENANCE_WINDOW"
   | "APPLY_IMMEDIATELY"
@@ -213,9 +214,9 @@ export type DeviceCreationTagKey = string;
 export type DeviceCreationTagValue = string;
 export type DeviceCreationTagsMap = { [key: string]: string | undefined };
 export interface CreateEnvironmentRequest {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   desktopArn: string;
-  desktopEndpoint?: string | redacted.Redacted<string> | undefined;
+  desktopEndpoint?: redacted.Redacted<string> | undefined;
   softwareSetUpdateSchedule?: SoftwareSetUpdateSchedule | undefined;
   maintenanceWindow?: MaintenanceWindow | undefined;
   softwareSetUpdateMode?: SoftwareSetUpdateMode | undefined;
@@ -227,14 +228,14 @@ export interface CreateEnvironmentRequest {
 }
 export type EnvironmentId = string;
 export type DesktopType = "workspaces" | "appstream" | "workspaces-web" | (string & {});
-export type ActivationCode = string | redacted.Redacted<string>;
+export type ActivationCode = redacted.Redacted<string>;
 export interface EnvironmentSummary {
   id?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   desktopArn?: string | undefined;
-  desktopEndpoint?: string | redacted.Redacted<string> | undefined;
+  desktopEndpoint?: redacted.Redacted<string> | undefined;
   desktopType?: DesktopType | undefined;
-  activationCode?: string | redacted.Redacted<string> | undefined;
+  activationCode?: redacted.Redacted<string> | undefined;
   softwareSetUpdateSchedule?: SoftwareSetUpdateSchedule | undefined;
   maintenanceWindow?: MaintenanceWindow | undefined;
   softwareSetUpdateMode?: SoftwareSetUpdateMode | undefined;
@@ -268,7 +269,7 @@ export interface DeregisterDeviceResponse {}
 export interface GetDeviceRequest {
   id: string;
 }
-export type DeviceName = string | redacted.Redacted<string>;
+export type DeviceName = redacted.Redacted<string>;
 export type DeviceStatus =
   | "REGISTERED"
   | "DEREGISTERING"
@@ -281,11 +282,11 @@ export type DeviceSoftwareSetComplianceStatus =
   | "NOT_COMPLIANT"
   | (string & {});
 export type SoftwareSetUpdateStatus = "AVAILABLE" | "IN_PROGRESS" | "UP_TO_DATE" | (string & {});
-export type UserId = string | redacted.Redacted<string>;
+export type UserId = redacted.Redacted<string>;
 export interface Device {
   id?: string | undefined;
   serialNumber?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   model?: string | undefined;
   environmentId?: string | undefined;
   status?: DeviceStatus | undefined;
@@ -303,7 +304,7 @@ export interface Device {
   updatedAt?: Date | undefined;
   arn?: string | undefined;
   kmsKeyArn?: string | undefined;
-  lastUserId?: string | redacted.Redacted<string> | undefined;
+  lastUserId?: redacted.Redacted<string> | undefined;
 }
 export interface GetDeviceResponse {
   device?: Device | undefined;
@@ -318,11 +319,11 @@ export type EnvironmentSoftwareSetComplianceStatus =
   | (string & {});
 export interface Environment {
   id?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   desktopArn?: string | undefined;
-  desktopEndpoint?: string | redacted.Redacted<string> | undefined;
+  desktopEndpoint?: redacted.Redacted<string> | undefined;
   desktopType?: DesktopType | undefined;
-  activationCode?: string | redacted.Redacted<string> | undefined;
+  activationCode?: redacted.Redacted<string> | undefined;
   registeredDevicesCount?: number | undefined;
   softwareSetUpdateSchedule?: SoftwareSetUpdateSchedule | undefined;
   maintenanceWindow?: MaintenanceWindow | undefined;
@@ -370,7 +371,7 @@ export interface ListDevicesRequest {
 export interface DeviceSummary {
   id?: string | undefined;
   serialNumber?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   model?: string | undefined;
   environmentId?: string | undefined;
   status?: DeviceStatus | undefined;
@@ -383,7 +384,7 @@ export interface DeviceSummary {
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
   arn?: string | undefined;
-  lastUserId?: string | redacted.Redacted<string> | undefined;
+  lastUserId?: redacted.Redacted<string> | undefined;
 }
 export type DeviceList = DeviceSummary[];
 export interface ListDevicesResponse {
@@ -435,7 +436,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateDeviceRequest {
   id: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   desiredSoftwareSetId?: string | undefined;
   softwareSetUpdateSchedule?: SoftwareSetUpdateSchedule | undefined;
 }
@@ -445,9 +446,9 @@ export interface UpdateDeviceResponse {
 export type SoftwareSetIdOrEmptyString = string;
 export interface UpdateEnvironmentRequest {
   id: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   desktopArn?: string | undefined;
-  desktopEndpoint?: string | redacted.Redacted<string> | undefined;
+  desktopEndpoint?: redacted.Redacted<string> | undefined;
   softwareSetUpdateSchedule?: SoftwareSetUpdateSchedule | undefined;
   maintenanceWindow?: MaintenanceWindow | undefined;
   softwareSetUpdateMode?: SoftwareSetUpdateMode | undefined;
@@ -509,6 +510,7 @@ export const createEnvironment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEnvironment",
@@ -544,6 +546,7 @@ export const deleteDevice: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDevice",
@@ -579,6 +582,7 @@ export const deleteEnvironment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEnvironment",
@@ -614,6 +618,7 @@ export const deregisterDevice: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterDevice",
@@ -647,6 +652,7 @@ export const getDevice: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDevice",
@@ -680,6 +686,7 @@ export const getEnvironment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEnvironment",
@@ -713,6 +720,7 @@ export const getSoftwareSet: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSoftwareSet",
@@ -745,6 +753,7 @@ export const listDevices: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDevices",
@@ -783,6 +792,7 @@ export const listEnvironments: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEnvironments",
@@ -821,6 +831,7 @@ export const listSoftwareSets: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSoftwareSets",
@@ -860,6 +871,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -895,6 +907,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -930,6 +943,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -963,6 +977,7 @@ export const updateDevice: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDevice",
@@ -998,6 +1013,7 @@ export const updateEnvironment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEnvironment",
@@ -1031,6 +1047,7 @@ export const updateSoftwareSet: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSoftwareSet",

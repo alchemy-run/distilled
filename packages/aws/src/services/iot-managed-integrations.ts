@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -181,7 +182,7 @@ export interface CreateAccountAssociationRequest {
   Tags?: { [key: string]: string | undefined } | undefined;
   GeneralAuthorization?: GeneralAuthorizationName | undefined;
 }
-export type OAuthAuthorizationUrlOutput = string | redacted.Redacted<string>;
+export type OAuthAuthorizationUrlOutput = redacted.Redacted<string>;
 export type AccountAssociationId = string;
 export type AssociationState =
   | "ASSOCIATION_IN_PROGRESS"
@@ -192,7 +193,7 @@ export type AssociationState =
   | (string & {});
 export type AccountAssociationArn = string;
 export interface CreateAccountAssociationResponse {
-  OAuthAuthorizationUrl: string | redacted.Redacted<string>;
+  OAuthAuthorizationUrl: redacted.Redacted<string>;
   AccountAssociationId: string;
   AssociationState: AssociationState;
   Arn?: string | undefined;
@@ -266,9 +267,9 @@ export interface CreateConnectorDestinationRequest {
 export interface CreateConnectorDestinationResponse {
   Id?: string | undefined;
 }
-export type CredentialLockerName = string | redacted.Redacted<string>;
+export type CredentialLockerName = redacted.Redacted<string>;
 export interface CreateCredentialLockerRequest {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ClientToken?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -311,8 +312,8 @@ export interface CreateEventLogConfigurationResponse {
   Id?: string | undefined;
 }
 export type Role = "CONTROLLER" | "DEVICE" | (string & {});
-export type Owner = string | redacted.Redacted<string>;
-export type AuthMaterialString = string | redacted.Redacted<string>;
+export type Owner = redacted.Redacted<string>;
+export type AuthMaterialString = redacted.Redacted<string>;
 export type AuthMaterialType =
   | "CUSTOM_PROTOCOL_QR_BAR_CODE"
   | "WIFI_SETUP_QR_BAR_CODE"
@@ -329,9 +330,9 @@ export interface WiFiSimpleSetupConfiguration {
   EnableAsProvisionee?: boolean | undefined;
   TimeoutInMinutes?: number | undefined;
 }
-export type SerialNumber = string | redacted.Redacted<string>;
-export type Brand = string | redacted.Redacted<string>;
-export type Model = string | redacted.Redacted<string>;
+export type SerialNumber = redacted.Redacted<string>;
+export type Brand = redacted.Redacted<string>;
+export type Model = redacted.Redacted<string>;
 export type Name = string;
 export type CapabilityReportVersion = string;
 export type NodeId = string;
@@ -380,26 +381,26 @@ export interface CapabilitySchemaItem {
 }
 export type CapabilitySchemas = CapabilitySchemaItem[];
 export type Capabilities = string;
-export type Classification = string | redacted.Redacted<string>;
+export type Classification = redacted.Redacted<string>;
 export type AttributeName = string;
 export type AttributeValue = string;
 export type MetaData = { [key: string]: string | undefined };
 export interface CreateManagedThingRequest {
   Role: Role;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   CredentialLockerId?: string | undefined;
-  AuthenticationMaterial: string | redacted.Redacted<string>;
+  AuthenticationMaterial: redacted.Redacted<string>;
   AuthenticationMaterialType: AuthMaterialType;
   WiFiSimpleSetupConfiguration?: WiFiSimpleSetupConfiguration | undefined;
-  SerialNumber?: string | redacted.Redacted<string> | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
+  SerialNumber?: redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   CapabilityReport?: CapabilityReport | undefined;
   CapabilitySchemas?: CapabilitySchemaItem[] | undefined;
   Capabilities?: string | undefined;
   ClientToken?: string | undefined;
-  Classification?: string | redacted.Redacted<string> | undefined;
+  Classification?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   MetaData?: { [key: string]: string | undefined } | undefined;
 }
@@ -492,7 +493,7 @@ export interface CreateOtaTaskResponse {
   TaskArn?: string | undefined;
   Description?: string | undefined;
 }
-export type OtaTaskConfigurationName = string | redacted.Redacted<string>;
+export type OtaTaskConfigurationName = redacted.Redacted<string>;
 export type AbortCriteriaAction = "CANCEL" | (string & {});
 export type AbortCriteriaFailureType = "FAILED" | "REJECTED" | "TIMED_OUT" | "ALL" | (string & {});
 export type MinNumberOfExecutedThings = number;
@@ -536,7 +537,7 @@ export interface PushConfig {
 }
 export interface CreateOtaTaskConfigurationRequest {
   Description?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   PushConfig?: PushConfig | undefined;
   ClientToken?: string | undefined;
 }
@@ -544,13 +545,13 @@ export interface CreateOtaTaskConfigurationResponse {
   TaskConfigurationId?: string | undefined;
 }
 export type ProvisioningType = "FLEET_PROVISIONING" | "JITR" | (string & {});
-export type CaCertificate = string | redacted.Redacted<string>;
-export type ClaimCertificate = string | redacted.Redacted<string>;
+export type CaCertificate = redacted.Redacted<string>;
+export type ClaimCertificate = redacted.Redacted<string>;
 export type ProvisioningProfileName = string;
 export interface CreateProvisioningProfileRequest {
   ProvisioningType: ProvisioningType;
-  CaCertificate?: string | redacted.Redacted<string> | undefined;
-  ClaimCertificate?: string | redacted.Redacted<string> | undefined;
+  CaCertificate?: redacted.Redacted<string> | undefined;
+  ClaimCertificate?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   ClientToken?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
@@ -564,15 +565,15 @@ export type ProvisioningProfileStatus =
   | "DELETE_IN_PROGRESS"
   | "DELETE_FAILED"
   | (string & {});
-export type ClaimCertificatePrivateKey = string | redacted.Redacted<string>;
+export type ClaimCertificatePrivateKey = redacted.Redacted<string>;
 export interface CreateProvisioningProfileResponse {
   Arn?: string | undefined;
   Name?: string | undefined;
   ProvisioningType?: ProvisioningType | undefined;
   Id?: string | undefined;
   Status?: ProvisioningProfileStatus | undefined;
-  ClaimCertificate?: string | redacted.Redacted<string> | undefined;
-  ClaimCertificatePrivateKey?: string | redacted.Redacted<string> | undefined;
+  ClaimCertificate?: redacted.Redacted<string> | undefined;
+  ClaimCertificatePrivateKey?: redacted.Redacted<string> | undefined;
 }
 export interface DeleteAccountAssociationRequest {
   AccountAssociationId: string;
@@ -636,7 +637,7 @@ export interface GetAccountAssociationResponse {
   Name?: string | undefined;
   Description?: string | undefined;
   Arn?: string | undefined;
-  OAuthAuthorizationUrl: string | redacted.Redacted<string>;
+  OAuthAuthorizationUrl: redacted.Redacted<string>;
   Tags?: { [key: string]: string | undefined } | undefined;
   GeneralAuthorization?: GeneralAuthorizationName | undefined;
 }
@@ -672,7 +673,7 @@ export interface GetCredentialLockerRequest {
 export interface GetCredentialLockerResponse {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -781,12 +782,12 @@ export type ProvisioningStatus =
   | "ISOLATED"
   | "DELETED"
   | (string & {});
-export type UniversalProductCode = string | redacted.Redacted<string>;
-export type InternationalArticleNumber = string | redacted.Redacted<string>;
+export type UniversalProductCode = redacted.Redacted<string>;
+export type InternationalArticleNumber = redacted.Redacted<string>;
 export type ConnectorPolicyId = string;
-export type ConnectorDeviceId = string | redacted.Redacted<string>;
-export type DeviceSpecificKey = string | redacted.Redacted<string>;
-export type MacAddress = string | redacted.Redacted<string>;
+export type ConnectorDeviceId = redacted.Redacted<string>;
+export type DeviceSpecificKey = redacted.Redacted<string>;
+export type MacAddress = redacted.Redacted<string>;
 export type ParentControllerId = string;
 export type UpdatedAt = Date;
 export type SetupAt = Date;
@@ -794,24 +795,24 @@ export type HubNetworkMode = "STANDARD" | "NETWORK_WIDE_EXCLUSION" | (string & {
 export interface GetManagedThingResponse {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   CredentialLockerId?: string | undefined;
   AdvertisedProductId?: string | undefined;
   Role?: Role | undefined;
   ProvisioningStatus?: ProvisioningStatus | undefined;
   Name?: string | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  SerialNumber?: string | redacted.Redacted<string> | undefined;
-  UniversalProductCode?: string | redacted.Redacted<string> | undefined;
-  InternationalArticleNumber?: string | redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  SerialNumber?: redacted.Redacted<string> | undefined;
+  UniversalProductCode?: redacted.Redacted<string> | undefined;
+  InternationalArticleNumber?: redacted.Redacted<string> | undefined;
   ConnectorPolicyId?: string | undefined;
   ConnectorDestinationId?: string | undefined;
-  ConnectorDeviceId?: string | redacted.Redacted<string> | undefined;
-  DeviceSpecificKey?: string | redacted.Redacted<string> | undefined;
-  MacAddress?: string | redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
+  DeviceSpecificKey?: redacted.Redacted<string> | undefined;
+  MacAddress?: redacted.Redacted<string> | undefined;
   ParentControllerId?: string | undefined;
-  Classification?: string | redacted.Redacted<string> | undefined;
+  Classification?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
   ActivatedAt?: Date | undefined;
@@ -947,7 +948,7 @@ export interface GetOtaTaskConfigurationRequest {
 }
 export interface GetOtaTaskConfigurationResponse {
   TaskConfigurationId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   PushConfig?: PushConfig | undefined;
   Description?: string | undefined;
   CreatedAt?: Date | undefined;
@@ -961,7 +962,7 @@ export interface GetProvisioningProfileResponse {
   ProvisioningType?: ProvisioningType | undefined;
   Id?: string | undefined;
   Status?: ProvisioningProfileStatus | undefined;
-  ClaimCertificate?: string | redacted.Redacted<string> | undefined;
+  ClaimCertificate?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface GetRuntimeLogConfigurationRequest {
@@ -1071,7 +1072,7 @@ export interface ListCredentialLockersRequest {
 export interface CredentialLockerSummary {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
 }
 export type CredentialLockerListDefinition = CredentialLockerSummary[];
@@ -1121,15 +1122,15 @@ export type DeviceTypeList = string[];
 export type DiscoveryModification = "DISCOVERED" | "UPDATED" | "NO_CHANGE" | (string & {});
 export type DiscoveredAt = Date;
 export interface DiscoveredDeviceSummary {
-  ConnectorDeviceId?: string | redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
   ConnectorDeviceName?: string | undefined;
   DeviceTypes?: string[] | undefined;
   ManagedThingId?: string | undefined;
   Modification?: DiscoveryModification | undefined;
   DiscoveredAt?: Date | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
-  AuthenticationMaterial?: string | redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
+  AuthenticationMaterial?: redacted.Redacted<string> | undefined;
 }
 export type DiscoveredDeviceListDefinition = DiscoveredDeviceSummary[];
 export interface ListDiscoveredDevicesResponse {
@@ -1169,14 +1170,14 @@ export interface ListManagedThingAccountAssociationsResponse {
   NextToken?: string | undefined;
 }
 export interface ListManagedThingsRequest {
-  OwnerFilter?: string | redacted.Redacted<string> | undefined;
+  OwnerFilter?: redacted.Redacted<string> | undefined;
   CredentialLockerFilter?: string | undefined;
   RoleFilter?: Role | undefined;
   ParentControllerIdentifierFilter?: string | undefined;
   ConnectorPolicyIdFilter?: string | undefined;
   ConnectorDestinationIdFilter?: string | undefined;
-  ConnectorDeviceIdFilter?: string | redacted.Redacted<string> | undefined;
-  SerialNumberFilter?: string | redacted.Redacted<string> | undefined;
+  ConnectorDeviceIdFilter?: redacted.Redacted<string> | undefined;
+  SerialNumberFilter?: redacted.Redacted<string> | undefined;
   ProvisioningStatusFilter?: ProvisioningStatus | undefined;
   NextToken?: string | undefined;
   MaxResults?: number | undefined;
@@ -1185,19 +1186,19 @@ export interface ManagedThingSummary {
   Id?: string | undefined;
   Arn?: string | undefined;
   AdvertisedProductId?: string | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  Classification?: string | redacted.Redacted<string> | undefined;
-  ConnectorDeviceId?: string | redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  Classification?: redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
   ConnectorPolicyId?: string | undefined;
   ConnectorDestinationId?: string | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   CredentialLockerId?: string | undefined;
   ParentControllerId?: string | undefined;
   ProvisioningStatus?: ProvisioningStatus | undefined;
   Role?: Role | undefined;
-  SerialNumber?: string | redacted.Redacted<string> | undefined;
+  SerialNumber?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
   ActivatedAt?: Date | undefined;
@@ -1244,7 +1245,7 @@ export interface ListOtaTaskConfigurationsRequest {
 }
 export interface OtaTaskConfigurationSummary {
   TaskConfigurationId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
 }
 export type OtaTaskConfigurationListDefinition = OtaTaskConfigurationSummary[];
@@ -1390,7 +1391,7 @@ export interface ResetRuntimeLogConfigurationRequest {
 }
 export interface ResetRuntimeLogConfigurationResponse {}
 export type ConnectorId = string;
-export type ThirdPartyUserId = string | redacted.Redacted<string>;
+export type ThirdPartyUserId = redacted.Redacted<string>;
 export type ConnectorEventOperation =
   | "DEVICE_COMMAND_RESPONSE"
   | "DEVICE_DISCOVERY"
@@ -1399,7 +1400,7 @@ export type ConnectorEventOperation =
   | (string & {});
 export type ConnectorEventOperationVersion = string;
 export type ConnectorEventStatusCode = number;
-export type ConnectorEventMessage = string | redacted.Redacted<string>;
+export type ConnectorEventMessage = redacted.Redacted<string>;
 export type TraceId = string;
 export type ClusterId = string;
 export type SpecVersion = string;
@@ -1452,7 +1453,7 @@ export interface MatterCapabilityReport {
 }
 export type DeviceMetadata = unknown;
 export interface Device {
-  ConnectorDeviceId: string | redacted.Redacted<string>;
+  ConnectorDeviceId: redacted.Redacted<string>;
   ConnectorDeviceName?: string | undefined;
   CapabilityReport: MatterCapabilityReport;
   CapabilitySchemas?: CapabilitySchemaItem[] | undefined;
@@ -1476,13 +1477,13 @@ export interface MatterEndpoint {
 }
 export interface SendConnectorEventRequest {
   ConnectorId: string;
-  UserId?: string | redacted.Redacted<string> | undefined;
+  UserId?: redacted.Redacted<string> | undefined;
   Operation: ConnectorEventOperation;
   OperationVersion?: string | undefined;
   StatusCode?: number | undefined;
-  Message?: string | redacted.Redacted<string> | undefined;
+  Message?: redacted.Redacted<string> | undefined;
   DeviceDiscoveryId?: string | undefined;
-  ConnectorDeviceId?: string | redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
   TraceId?: string | undefined;
   Devices?: Device[] | undefined;
   MatterEndpoint?: MatterEndpoint | undefined;
@@ -1525,14 +1526,14 @@ export interface StartAccountAssociationRefreshRequest {
   AccountAssociationId: string;
 }
 export interface StartAccountAssociationRefreshResponse {
-  OAuthAuthorizationUrl: string | redacted.Redacted<string>;
+  OAuthAuthorizationUrl: redacted.Redacted<string>;
 }
 export type CustomProtocolDetailKey = string;
 export type CustomProtocolDetailValue = string;
 export type CustomProtocolDetail = { [key: string]: string | undefined };
-export type DiscoveryAuthMaterialString = string | redacted.Redacted<string>;
+export type DiscoveryAuthMaterialString = redacted.Redacted<string>;
 export type DiscoveryAuthMaterialType = "ZWAVE_INSTALL_CODE" | (string & {});
-export type ConnectorDeviceIdList = (string | redacted.Redacted<string>)[];
+export type ConnectorDeviceIdList = redacted.Redacted<string>[];
 export type ProtocolType = "ZWAVE" | "ZIGBEE" | "CUSTOM" | (string & {});
 export interface StartDeviceDiscoveryRequest {
   DiscoveryType: DiscoveryType;
@@ -1540,11 +1541,11 @@ export interface StartDeviceDiscoveryRequest {
   ControllerIdentifier?: string | undefined;
   ConnectorAssociationIdentifier?: string | undefined;
   AccountAssociationId?: string | undefined;
-  AuthenticationMaterial?: string | redacted.Redacted<string> | undefined;
+  AuthenticationMaterial?: redacted.Redacted<string> | undefined;
   AuthenticationMaterialType?: DiscoveryAuthMaterialType | undefined;
   ClientToken?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
-  ConnectorDeviceIdList?: (string | redacted.Redacted<string>)[] | undefined;
+  ConnectorDeviceIdList?: redacted.Redacted<string>[] | undefined;
   Protocol?: ProtocolType | undefined;
   EndDeviceIdentifier?: string | undefined;
 }
@@ -1611,17 +1612,17 @@ export interface UpdateEventLogConfigurationRequest {
 export interface UpdateEventLogConfigurationResponse {}
 export interface UpdateManagedThingRequest {
   Identifier: string;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   CredentialLockerId?: string | undefined;
-  SerialNumber?: string | redacted.Redacted<string> | undefined;
+  SerialNumber?: redacted.Redacted<string> | undefined;
   WiFiSimpleSetupConfiguration?: WiFiSimpleSetupConfiguration | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   CapabilityReport?: CapabilityReport | undefined;
   CapabilitySchemas?: CapabilitySchemaItem[] | undefined;
   Capabilities?: string | undefined;
-  Classification?: string | redacted.Redacted<string> | undefined;
+  Classification?: redacted.Redacted<string> | undefined;
   HubNetworkMode?: HubNetworkMode | undefined;
   MetaData?: { [key: string]: string | undefined } | undefined;
 }
@@ -1671,6 +1672,7 @@ export const createAccountAssociation: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAccountAssociation",
@@ -1703,6 +1705,7 @@ export const createCloudConnector: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCloudConnector",
@@ -1739,6 +1742,7 @@ export const createConnectorDestination: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateConnectorDestination",
@@ -1777,6 +1781,7 @@ export const createCredentialLocker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateCredentialLocker",
@@ -1809,6 +1814,7 @@ export const createDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDestination",
@@ -1843,6 +1849,7 @@ export const createEventLogConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEventLogConfiguration",
@@ -1881,6 +1888,7 @@ export const createManagedThing: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateManagedThing",
@@ -1913,6 +1921,7 @@ export const createNotificationConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateNotificationConfiguration",
@@ -1949,6 +1958,7 @@ export const createOtaTask: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateOtaTask",
@@ -1981,6 +1991,7 @@ export const createOtaTaskConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateOtaTaskConfiguration",
@@ -2019,6 +2030,7 @@ export const createProvisioningProfile: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateProvisioningProfile",
@@ -2055,6 +2067,7 @@ export const deleteAccountAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAccountAssociation",
@@ -2089,6 +2102,7 @@ export const deleteCloudConnector: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCloudConnector",
@@ -2123,6 +2137,7 @@ export const deleteConnectorDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteConnectorDestination",
@@ -2159,6 +2174,7 @@ export const deleteCredentialLocker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteCredentialLocker",
@@ -2191,6 +2207,7 @@ export const deleteDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDestination",
@@ -2223,6 +2240,7 @@ export const deleteEventLogConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEventLogConfiguration",
@@ -2261,6 +2279,7 @@ export const deleteManagedThing: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteManagedThing",
@@ -2293,6 +2312,7 @@ export const deleteNotificationConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteNotificationConfiguration",
@@ -2327,6 +2347,7 @@ export const deleteOtaTask: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteOtaTask",
@@ -2359,6 +2380,7 @@ export const deleteOtaTaskConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteOtaTaskConfiguration",
@@ -2397,6 +2419,7 @@ export const deleteProvisioningProfile: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteProvisioningProfile",
@@ -2431,6 +2454,7 @@ export const deregisterAccountAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterAccountAssociation",
@@ -2465,6 +2489,7 @@ export const getAccountAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccountAssociation",
@@ -2497,6 +2522,7 @@ export const getCloudConnector: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCloudConnector",
@@ -2529,6 +2555,7 @@ export const getConnectorDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetConnectorDestination",
@@ -2563,6 +2590,7 @@ export const getCredentialLocker: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCredentialLocker",
@@ -2599,6 +2627,7 @@ export const getCustomEndpoint: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCustomEndpoint",
@@ -2635,6 +2664,7 @@ export const getDefaultEncryptionConfiguration: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDefaultEncryptionConfiguration",
@@ -2667,6 +2697,7 @@ export const getDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDestination",
@@ -2703,6 +2734,7 @@ export const getDeviceDiscovery: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeviceDiscovery",
@@ -2735,6 +2767,7 @@ export const getEventLogConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEventLogConfiguration",
@@ -2769,6 +2802,7 @@ export const getHubConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetHubConfiguration",
@@ -2805,6 +2839,7 @@ export const getManagedThing: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetManagedThing",
@@ -2841,6 +2876,7 @@ export const getManagedThingCapabilities: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetManagedThingCapabilities",
@@ -2877,6 +2913,7 @@ export const getManagedThingCertificate: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetManagedThingCertificate",
@@ -2913,6 +2950,7 @@ export const getManagedThingConnectivityData: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetManagedThingConnectivityData",
@@ -2951,6 +2989,7 @@ export const getManagedThingMetaData: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetManagedThingMetaData",
@@ -2987,6 +3026,7 @@ export const getManagedThingState: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetManagedThingState",
@@ -3019,6 +3059,7 @@ export const getNotificationConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetNotificationConfiguration",
@@ -3051,6 +3092,7 @@ export const getOtaTask: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetOtaTask",
@@ -3083,6 +3125,7 @@ export const getOtaTaskConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetOtaTaskConfiguration",
@@ -3119,6 +3162,7 @@ export const getProvisioningProfile: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetProvisioningProfile",
@@ -3151,6 +3195,7 @@ export const getRuntimeLogConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRuntimeLogConfiguration",
@@ -3187,6 +3232,7 @@ export const getSchemaVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSchemaVersion",
@@ -3220,6 +3266,7 @@ export const listAccountAssociations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAccountAssociations",
@@ -3257,6 +3304,7 @@ export const listCloudConnectors: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCloudConnectors",
@@ -3294,6 +3342,7 @@ export const listConnectorDestinations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListConnectorDestinations",
@@ -3333,6 +3382,7 @@ export const listCredentialLockers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCredentialLockers",
@@ -3370,6 +3420,7 @@ export const listDestinations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDestinations",
@@ -3411,6 +3462,7 @@ export const listDeviceDiscoveries: API.PaginatedOperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDeviceDiscoveries",
@@ -3454,6 +3506,7 @@ export const listDiscoveredDevices: API.PaginatedOperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDiscoveredDevices",
@@ -3491,6 +3544,7 @@ export const listEventLogConfigurations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEventLogConfigurations",
@@ -3528,6 +3582,7 @@ export const listManagedThingAccountAssociations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListManagedThingAccountAssociations",
@@ -3569,6 +3624,7 @@ export const listManagedThings: API.PaginatedOperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListManagedThings",
@@ -3612,6 +3668,7 @@ export const listManagedThingSchemas: API.PaginatedOperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListManagedThingSchemas",
@@ -3649,6 +3706,7 @@ export const listNotificationConfigurations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListNotificationConfigurations",
@@ -3686,6 +3744,7 @@ export const listOtaTaskConfigurations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListOtaTaskConfigurations",
@@ -3725,6 +3784,7 @@ export const listOtaTaskExecutions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListOtaTaskExecutions",
@@ -3764,6 +3824,7 @@ export const listOtaTasks: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListOtaTasks",
@@ -3805,6 +3866,7 @@ export const listProvisioningProfiles: API.PaginatedOperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListProvisioningProfiles",
@@ -3846,6 +3908,7 @@ export const listSchemaVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSchemaVersions",
@@ -3882,6 +3945,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3918,6 +3982,7 @@ export const putDefaultEncryptionConfiguration: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutDefaultEncryptionConfiguration",
@@ -3952,6 +4017,7 @@ export const putHubConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutHubConfiguration",
@@ -3984,6 +4050,7 @@ export const putRuntimeLogConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutRuntimeLogConfiguration",
@@ -4018,6 +4085,7 @@ export const registerAccountAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterAccountAssociation",
@@ -4054,6 +4122,7 @@ export const registerCustomEndpoint: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterCustomEndpoint",
@@ -4086,6 +4155,7 @@ export const resetRuntimeLogConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ResetRuntimeLogConfiguration",
@@ -4120,6 +4190,7 @@ export const sendConnectorEvent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendConnectorEvent",
@@ -4156,6 +4227,7 @@ export const sendManagedThingCommand: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendManagedThingCommand",
@@ -4192,6 +4264,7 @@ export const startAccountAssociationRefresh: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartAccountAssociationRefresh",
@@ -4230,6 +4303,7 @@ export const startDeviceDiscovery: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartDeviceDiscovery",
@@ -4262,6 +4336,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -4294,6 +4369,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     UnauthorizedException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -4330,6 +4406,7 @@ export const updateAccountAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAccountAssociation",
@@ -4364,6 +4441,7 @@ export const updateCloudConnector: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateCloudConnector",
@@ -4396,6 +4474,7 @@ export const updateConnectorDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateConnectorDestination",
@@ -4428,6 +4507,7 @@ export const updateDestination: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDestination",
@@ -4460,6 +4540,7 @@ export const updateEventLogConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEventLogConfiguration",
@@ -4498,6 +4579,7 @@ export const updateManagedThing: API.OperationMethod<
     UnauthorizedException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateManagedThing",
@@ -4530,6 +4612,7 @@ export const updateNotificationConfiguration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateNotificationConfiguration",
@@ -4562,6 +4645,7 @@ export const updateOtaTask: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateOtaTask",

@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -173,19 +174,19 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type EmailContactArn = string;
-export type Token = string | redacted.Redacted<string>;
+export type Token = redacted.Redacted<string>;
 export interface ActivateEmailContactRequest {
   arn: string;
-  code: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
 }
 export interface ActivateEmailContactResponse {}
-export type EmailContactName = string | redacted.Redacted<string>;
+export type EmailContactName = redacted.Redacted<string>;
 export type EmailContactAddress = string;
 export type TagKey = string;
 export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
 export interface CreateEmailContactRequest {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   emailAddress: string;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -199,14 +200,14 @@ export interface DeleteEmailContactResponse {}
 export interface GetEmailContactRequest {
   arn: string;
 }
-export type SensitiveEmailContactAddress = string | redacted.Redacted<string>;
+export type SensitiveEmailContactAddress = redacted.Redacted<string>;
 export type EmailContactStatus = string;
 export type CreationTime = Date;
 export type UpdateTime = Date;
 export interface EmailContact {
   arn: string;
-  name: string | redacted.Redacted<string>;
-  address: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  address: redacted.Redacted<string>;
   status: string;
   creationTime: Date;
   updateTime: Date;
@@ -282,6 +283,7 @@ export const activateEmailContact: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ActivateEmailContact",
@@ -316,6 +318,7 @@ export const createEmailContact: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateEmailContact",
@@ -352,6 +355,7 @@ export const deleteEmailContact: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEmailContact",
@@ -384,6 +388,7 @@ export const getEmailContact: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEmailContact",
@@ -415,6 +420,7 @@ export const listEmailContacts: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEmailContacts",
@@ -453,6 +459,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -489,6 +496,7 @@ export const sendActivationCode: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendActivationCode",
@@ -521,6 +529,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -553,6 +562,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",

@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -700,7 +701,7 @@ export type TokenString = string;
 export interface CreateTokenResponse {
   TokenId?: string | undefined;
   TokenType?: TokenType | undefined;
-  Token?: string | redacted.Redacted<string> | undefined;
+  Token?: redacted.Redacted<string> | undefined;
 }
 export interface DeleteGrantRequest {
   GrantArn: string;
@@ -753,11 +754,11 @@ export interface ExtendLicenseConsumptionResponse {
   Expiration?: string | undefined;
 }
 export interface GetAccessTokenRequest {
-  Token: string | redacted.Redacted<string>;
+  Token: redacted.Redacted<string>;
   TokenProperties?: string[] | undefined;
 }
 export interface GetAccessTokenResponse {
-  AccessToken?: string | redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
 }
 export interface GetGrantRequest {
   GrantArn: string;
@@ -1430,6 +1431,7 @@ export const acceptGrant: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AcceptGrant",
@@ -1468,6 +1470,7 @@ export const checkInLicense: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CheckInLicense",
@@ -1512,6 +1515,7 @@ export const checkoutBorrowLicense: API.OperationMethod<
     UnsupportedDigitalSignatureMethodException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CheckoutBorrowLicense",
@@ -1557,6 +1561,7 @@ export const checkoutLicense: API.OperationMethod<
     UnsupportedDigitalSignatureMethodException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CheckoutLicense",
@@ -1576,7 +1581,9 @@ export type CreateGrantError =
 /**
  * Creates a grant for the specified license. A grant shares the use of license
  * entitlements with a specific Amazon Web Services account, an organization, or an
- * organizational unit (OU). For more information, see Granted licenses in License Manager in the *License Manager User Guide*.
+ * organizational unit (OU). For more information, see Granted licenses in License Manager
+ * in the
+ * License Manager User Guide.
  *
  * Set the type of grant with the `GrantType` field:
  *
@@ -1611,6 +1618,7 @@ export const createGrant: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateGrant",
@@ -1629,7 +1637,9 @@ export type CreateGrantVersionError =
   | CommonErrors;
 /**
  * Creates a new version of the specified grant. For more information, see
- * Granted licenses in License Manager in the *License Manager User Guide*.
+ * Granted licenses in License Manager
+ * in the
+ * License Manager User Guide.
  */
 export const createGrantVersion: API.OperationMethod<
   CreateGrantVersionRequest & RegionInput,
@@ -1648,6 +1658,7 @@ export const createGrantVersion: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateGrantVersion",
@@ -1684,6 +1695,7 @@ export const createLicense: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLicense",
@@ -1718,6 +1730,7 @@ export const createLicenseAssetGroup: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLicenseAssetGroup",
@@ -1752,6 +1765,7 @@ export const createLicenseAssetRuleset: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLicenseAssetRuleset",
@@ -1792,6 +1806,7 @@ export const createLicenseConfiguration: API.OperationMethod<
     ResourceLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLicenseConfiguration",
@@ -1826,6 +1841,7 @@ export const createLicenseConversionTaskForResource: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLicenseConversionTaskForResource",
@@ -1864,6 +1880,7 @@ export const createLicenseManagerReportGenerator: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLicenseManagerReportGenerator",
@@ -1902,6 +1919,7 @@ export const createLicenseVersion: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateLicenseVersion",
@@ -1944,6 +1962,7 @@ export const createToken: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateToken",
@@ -1980,6 +1999,7 @@ export const deleteGrant: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteGrant",
@@ -2018,6 +2038,7 @@ export const deleteLicense: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLicense",
@@ -2052,6 +2073,7 @@ export const deleteLicenseAssetGroup: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLicenseAssetGroup",
@@ -2086,6 +2108,7 @@ export const deleteLicenseAssetRuleset: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLicenseAssetRuleset",
@@ -2122,6 +2145,7 @@ export const deleteLicenseConfiguration: API.OperationMethod<
     ServerInternalException,
     LicenseConfigurationNotFound,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLicenseConfiguration",
@@ -2163,6 +2187,7 @@ export const deleteLicenseManagerReportGenerator: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLicenseManagerReportGenerator",
@@ -2199,6 +2224,7 @@ export const deleteToken: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteToken",
@@ -2235,6 +2261,7 @@ export const extendLicenseConsumption: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExtendLicenseConsumption",
@@ -2270,6 +2297,7 @@ export const getAccessToken: API.OperationMethod<
     ValidationException,
     InvalidParameterValueException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccessToken",
@@ -2308,6 +2336,7 @@ export const getGrant: API.OperationMethod<
     ValidationException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetGrant",
@@ -2344,6 +2373,7 @@ export const getLicense: API.OperationMethod<
     ValidationException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLicense",
@@ -2378,6 +2408,7 @@ export const getLicenseAssetGroup: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLicenseAssetGroup",
@@ -2412,6 +2443,7 @@ export const getLicenseAssetRuleset: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLicenseAssetRuleset",
@@ -2446,6 +2478,7 @@ export const getLicenseConfiguration: API.OperationMethod<
     ServerInternalException,
     LicenseConfigurationNotFound,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLicenseConfiguration",
@@ -2478,6 +2511,7 @@ export const getLicenseConversionTask: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLicenseConversionTask",
@@ -2516,6 +2550,7 @@ export const getLicenseManagerReportGenerator: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLicenseManagerReportGenerator",
@@ -2550,6 +2585,7 @@ export const getLicenseUsage: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLicenseUsage",
@@ -2580,6 +2616,7 @@ export const getServiceSettings: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServiceSettings",
@@ -2614,6 +2651,7 @@ export const listAssetsForLicenseAssetGroup: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAssetsForLicenseAssetGroup",
@@ -2652,6 +2690,7 @@ export const listAssociationsForLicenseConfiguration: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAssociationsForLicenseConfiguration",
@@ -2688,6 +2727,7 @@ export const listDistributedGrants: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDistributedGrants",
@@ -2728,6 +2768,7 @@ export const listFailuresForLicenseConfigurationOperations: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFailuresForLicenseConfigurationOperations",
@@ -2762,6 +2803,7 @@ export const listLicenseAssetGroups: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLicenseAssetGroups",
@@ -2796,6 +2838,7 @@ export const listLicenseAssetRulesets: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLicenseAssetRulesets",
@@ -2830,6 +2873,7 @@ export const listLicenseConfigurations: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLicenseConfigurations",
@@ -2864,6 +2908,7 @@ export const listLicenseConfigurationsForOrganization: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLicenseConfigurationsForOrganization",
@@ -2896,6 +2941,7 @@ export const listLicenseConversionTasks: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLicenseConversionTasks",
@@ -2934,6 +2980,7 @@ export const listLicenseManagerReportGenerators: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLicenseManagerReportGenerators",
@@ -2968,6 +3015,7 @@ export const listLicenses: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLicenses",
@@ -3000,6 +3048,7 @@ export const listLicenseSpecificationsForResource: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLicenseSpecificationsForResource",
@@ -3032,6 +3081,7 @@ export const listLicenseVersions: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListLicenseVersions",
@@ -3070,6 +3120,7 @@ export const listReceivedGrants: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReceivedGrants",
@@ -3106,6 +3157,7 @@ export const listReceivedGrantsForOrganization: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReceivedGrantsForOrganization",
@@ -3142,6 +3194,7 @@ export const listReceivedLicenses: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReceivedLicenses",
@@ -3178,6 +3231,7 @@ export const listReceivedLicensesForOrganization: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReceivedLicensesForOrganization",
@@ -3214,6 +3268,7 @@ export const listResourceInventory: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResourceInventory",
@@ -3249,6 +3304,7 @@ export const listTagsForResource: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3281,6 +3337,7 @@ export const listTokens: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTokens",
@@ -3317,6 +3374,7 @@ export const listUsageForLicenseConfiguration: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListUsageForLicenseConfiguration",
@@ -3353,6 +3411,7 @@ export const rejectGrant: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RejectGrant",
@@ -3396,6 +3455,7 @@ export const tagResource: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -3430,6 +3490,7 @@ export const untagResource: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -3464,6 +3525,7 @@ export const updateLicenseAssetGroup: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLicenseAssetGroup",
@@ -3498,6 +3560,7 @@ export const updateLicenseAssetRuleset: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLicenseAssetRuleset",
@@ -3536,6 +3599,7 @@ export const updateLicenseConfiguration: API.OperationMethod<
     ServerInternalException,
     LicenseConfigurationNotFound,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLicenseConfiguration",
@@ -3576,6 +3640,7 @@ export const updateLicenseManagerReportGenerator: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLicenseManagerReportGenerator",
@@ -3618,6 +3683,7 @@ export const updateLicenseSpecificationsForResource: API.OperationMethod<
     RateLimitExceededException,
     ServerInternalException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateLicenseSpecificationsForResource",
@@ -3654,6 +3720,7 @@ export const updateServiceSettings: API.OperationMethod<
     ServerInternalException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateServiceSettings",

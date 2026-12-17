@@ -1,0 +1,115 @@
+{
+  "description": "Page ClawHub's 10 cursor-paginated list operations, which the converter's detection does not recognise. Each takes `cursor` (\"Pagination cursor for any non-trending sort.\") and `limit` query parameters and returns `{ items, nextCursor }`, per the spec at https://clawhub.ai/api/v1/openapi.json; checked live on 2026-12-04 (PR #2329: GET /api/v1/skills?limit=10 and the other list routes return a `nextCursor` that the next request accepts).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1Skills/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SkillsSlugVersions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1Packages/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1PackagesNameVersions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1Plugins/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1CodePlugins/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1BundlePlugins/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SdkUsage/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SdkUsageCoverage/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#GetApiV1SdkUsagePlugin/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

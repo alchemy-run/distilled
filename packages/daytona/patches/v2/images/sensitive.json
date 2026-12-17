@@ -1,0 +1,10 @@
+{
+  "description": "Redact the presigned upload URLs of a build-context upload. `BuildContextUploadPart.url` is \"A presigned URL that accepts one `PUT` of exactly `bytes` bytes until `urls_expire_at`. It is a credential: do not log or share it.\" The converter's name rules do not mark a member called `url`. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.images#BuildContextUploadPart/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

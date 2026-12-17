@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -191,12 +192,12 @@ export interface BatchAssociateAssessmentReportEvidenceResponse {
   evidenceIds?: string[] | undefined;
   errors?: AssessmentReportEvidenceError[] | undefined;
 }
-export type DelegationComment = string | redacted.Redacted<string>;
+export type DelegationComment = redacted.Redacted<string>;
 export type ControlSetId = string;
 export type IamArn = string;
 export type RoleType = "PROCESS_OWNER" | "RESOURCE_OWNER" | (string & {});
 export interface CreateDelegationRequest {
-  comment?: string | redacted.Redacted<string> | undefined;
+  comment?: redacted.Redacted<string> | undefined;
   controlSetId?: string | undefined;
   roleArn?: string | undefined;
   roleType?: RoleType | undefined;
@@ -206,12 +207,12 @@ export interface BatchCreateDelegationByAssessmentRequest {
   createDelegationRequests: CreateDelegationRequest[];
   assessmentId: string;
 }
-export type AssessmentName = string | redacted.Redacted<string>;
+export type AssessmentName = redacted.Redacted<string>;
 export type DelegationStatus = "IN_PROGRESS" | "UNDER_REVIEW" | "COMPLETE" | (string & {});
-export type CreatedBy = string | redacted.Redacted<string>;
+export type CreatedBy = redacted.Redacted<string>;
 export interface Delegation {
   id?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
   assessmentId?: string | undefined;
   status?: DelegationStatus | undefined;
   roleArn?: string | undefined;
@@ -219,8 +220,8 @@ export interface Delegation {
   creationTime?: Date | undefined;
   lastUpdated?: Date | undefined;
   controlSetId?: string | undefined;
-  comment?: string | redacted.Redacted<string> | undefined;
-  createdBy?: string | redacted.Redacted<string> | undefined;
+  comment?: redacted.Redacted<string> | undefined;
+  createdBy?: redacted.Redacted<string> | undefined;
 }
 export type Delegations = Delegation[];
 export interface BatchCreateDelegationByAssessmentError_ {
@@ -257,12 +258,12 @@ export interface BatchDisassociateAssessmentReportEvidenceResponse {
   errors?: AssessmentReportEvidenceError[] | undefined;
 }
 export type S3Url = string;
-export type ManualEvidenceTextResponse = string | redacted.Redacted<string>;
-export type ManualEvidenceLocalFileName = string | redacted.Redacted<string>;
+export type ManualEvidenceTextResponse = redacted.Redacted<string>;
+export type ManualEvidenceLocalFileName = redacted.Redacted<string>;
 export interface ManualEvidence {
   s3ResourcePath?: string | undefined;
-  textResponse?: string | redacted.Redacted<string> | undefined;
-  evidenceFileName?: string | redacted.Redacted<string> | undefined;
+  textResponse?: redacted.Redacted<string> | undefined;
+  evidenceFileName?: redacted.Redacted<string> | undefined;
 }
 export type ManualEvidenceList = ManualEvidence[];
 export interface BatchImportEvidenceToAssessmentControlRequest {
@@ -281,18 +282,18 @@ export type BatchImportEvidenceToAssessmentControlErrors =
 export interface BatchImportEvidenceToAssessmentControlResponse {
   errors?: BatchImportEvidenceToAssessmentControlError_[] | undefined;
 }
-export type AssessmentDescription = string | redacted.Redacted<string>;
+export type AssessmentDescription = redacted.Redacted<string>;
 export type AssessmentReportDestinationType = "S3" | (string & {});
 export interface AssessmentReportsDestination {
   destinationType?: AssessmentReportDestinationType | undefined;
   destination?: string | undefined;
 }
 export type AccountId = string;
-export type EmailAddress = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
 export type AccountName = string;
 export interface AWSAccount {
   id?: string | undefined;
-  emailAddress?: string | redacted.Redacted<string> | undefined;
+  emailAddress?: redacted.Redacted<string> | undefined;
   name?: string | undefined;
 }
 export type AWSAccounts = AWSAccount[];
@@ -314,8 +315,8 @@ export type TagKey = string;
 export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
 export interface CreateAssessmentRequest {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   assessmentReportsDestination: AssessmentReportsDestination;
   scope: Scope;
   roles: Role[];
@@ -323,13 +324,13 @@ export interface CreateAssessmentRequest {
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type AuditManagerArn = string;
-export type ComplianceType = string | redacted.Redacted<string>;
+export type ComplianceType = redacted.Redacted<string>;
 export type AssessmentStatus = "ACTIVE" | "INACTIVE" | (string & {});
 export interface AssessmentMetadata {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   status?: AssessmentStatus | undefined;
   assessmentReportsDestination?: AssessmentReportsDestination | undefined;
   scope?: Scope | undefined;
@@ -341,22 +342,22 @@ export interface AssessmentMetadata {
 export type AssessmentFrameworkDescription = string;
 export type Filename = string;
 export interface FrameworkMetadata {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   description?: string | undefined;
   logo?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
 }
 export type NonEmptyString = string;
 export type ControlSetStatus = "ACTIVE" | "UNDER_REVIEW" | "REVIEWED" | (string & {});
 export type ControlName = string;
-export type ControlDescription = string | redacted.Redacted<string>;
+export type ControlDescription = redacted.Redacted<string>;
 export type ControlStatus = "UNDER_REVIEW" | "REVIEWED" | "INACTIVE" | (string & {});
 export type ControlResponse = "MANUAL" | "AUTOMATE" | "DEFER" | "IGNORE" | (string & {});
-export type Username = string | redacted.Redacted<string>;
-export type ControlCommentBody = string | redacted.Redacted<string>;
+export type Username = redacted.Redacted<string>;
+export type ControlCommentBody = redacted.Redacted<string>;
 export interface ControlComment {
-  authorName?: string | redacted.Redacted<string> | undefined;
-  commentBody?: string | redacted.Redacted<string> | undefined;
+  authorName?: redacted.Redacted<string> | undefined;
+  commentBody?: redacted.Redacted<string> | undefined;
   postedDate?: Date | undefined;
 }
 export type ControlComments = ControlComment[];
@@ -364,7 +365,7 @@ export type EvidenceSources = string[];
 export interface AssessmentControl {
   id?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: ControlStatus | undefined;
   response?: ControlResponse | undefined;
   comments?: ControlComment[] | undefined;
@@ -415,16 +416,16 @@ export type CreateAssessmentFrameworkControlSets = CreateAssessmentFrameworkCont
 export interface CreateAssessmentFrameworkRequest {
   name: string;
   description?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   controlSets: CreateAssessmentFrameworkControlSet[];
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type FrameworkType = "Standard" | "Custom" | (string & {});
 export type ControlSources = string;
 export type ControlType = "Standard" | "Custom" | "Core" | (string & {});
-export type TestingInformation = string | redacted.Redacted<string>;
-export type ActionPlanTitle = string | redacted.Redacted<string>;
-export type ActionPlanInstructions = string | redacted.Redacted<string>;
+export type TestingInformation = redacted.Redacted<string>;
+export type ActionPlanTitle = redacted.Redacted<string>;
+export type ActionPlanInstructions = redacted.Redacted<string>;
 export type SourceName = string;
 export type SourceDescription = string;
 export type SourceSetUpOption =
@@ -447,7 +448,7 @@ export interface SourceKeyword {
   keywordValue?: string | undefined;
 }
 export type SourceFrequency = "DAILY" | "WEEKLY" | "MONTHLY" | (string & {});
-export type TroubleshootingText = string | redacted.Redacted<string>;
+export type TroubleshootingText = redacted.Redacted<string>;
 export interface ControlMappingSource {
   sourceId?: string | undefined;
   sourceName?: string | undefined;
@@ -456,26 +457,26 @@ export interface ControlMappingSource {
   sourceType?: SourceType | undefined;
   sourceKeyword?: SourceKeyword | undefined;
   sourceFrequency?: SourceFrequency | undefined;
-  troubleshootingText?: string | redacted.Redacted<string> | undefined;
+  troubleshootingText?: redacted.Redacted<string> | undefined;
 }
 export type ControlMappingSources = ControlMappingSource[];
-export type LastUpdatedBy = string | redacted.Redacted<string>;
+export type LastUpdatedBy = redacted.Redacted<string>;
 export type ControlState = "ACTIVE" | "END_OF_SUPPORT" | (string & {});
 export interface Control {
   arn?: string | undefined;
   id?: string | undefined;
   type?: ControlType | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  testingInformation?: string | redacted.Redacted<string> | undefined;
-  actionPlanTitle?: string | redacted.Redacted<string> | undefined;
-  actionPlanInstructions?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  testingInformation?: redacted.Redacted<string> | undefined;
+  actionPlanTitle?: redacted.Redacted<string> | undefined;
+  actionPlanInstructions?: redacted.Redacted<string> | undefined;
   controlSources?: string | undefined;
   controlMappingSources?: ControlMappingSource[] | undefined;
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
-  createdBy?: string | redacted.Redacted<string> | undefined;
-  lastUpdatedBy?: string | redacted.Redacted<string> | undefined;
+  createdBy?: redacted.Redacted<string> | undefined;
+  lastUpdatedBy?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   state?: ControlState | undefined;
 }
@@ -491,26 +492,26 @@ export interface Framework {
   id?: string | undefined;
   name?: string | undefined;
   type?: FrameworkType | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   description?: string | undefined;
   logo?: string | undefined;
   controlSources?: string | undefined;
   controlSets?: ControlSet[] | undefined;
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
-  createdBy?: string | redacted.Redacted<string> | undefined;
-  lastUpdatedBy?: string | redacted.Redacted<string> | undefined;
+  createdBy?: redacted.Redacted<string> | undefined;
+  lastUpdatedBy?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateAssessmentFrameworkResponse {
   framework?: Framework | undefined;
 }
 export type AssessmentReportName = string;
-export type AssessmentReportDescription = string | redacted.Redacted<string>;
+export type AssessmentReportDescription = redacted.Redacted<string>;
 export type QueryStatement = string;
 export interface CreateAssessmentReportRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   assessmentId: string;
   queryStatement?: string | undefined;
 }
@@ -518,11 +519,11 @@ export type AssessmentReportStatus = "COMPLETE" | "IN_PROGRESS" | "FAILED" | (st
 export interface AssessmentReport {
   id?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   awsAccountId?: string | undefined;
   assessmentId?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
-  author?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
+  author?: redacted.Redacted<string> | undefined;
   status?: AssessmentReportStatus | undefined;
   creationTime?: Date | undefined;
 }
@@ -536,15 +537,15 @@ export interface CreateControlMappingSource {
   sourceType?: SourceType | undefined;
   sourceKeyword?: SourceKeyword | undefined;
   sourceFrequency?: SourceFrequency | undefined;
-  troubleshootingText?: string | redacted.Redacted<string> | undefined;
+  troubleshootingText?: redacted.Redacted<string> | undefined;
 }
 export type CreateControlMappingSources = CreateControlMappingSource[];
 export interface CreateControlRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  testingInformation?: string | redacted.Redacted<string> | undefined;
-  actionPlanTitle?: string | redacted.Redacted<string> | undefined;
-  actionPlanInstructions?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  testingInformation?: redacted.Redacted<string> | undefined;
+  actionPlanTitle?: redacted.Redacted<string> | undefined;
+  actionPlanInstructions?: redacted.Redacted<string> | undefined;
   controlMappingSources: CreateControlMappingSource[];
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -668,7 +669,7 @@ export interface GetDelegationsRequest {
 }
 export interface DelegationMetadata {
   id?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
   assessmentId?: string | undefined;
   status?: DelegationStatus | undefined;
   roleArn?: string | undefined;
@@ -730,7 +731,7 @@ export interface GetEvidenceByEvidenceFolderResponse {
   nextToken?: string | undefined;
 }
 export interface GetEvidenceFileUploadUrlRequest {
-  fileName: string | redacted.Redacted<string>;
+  fileName: redacted.Redacted<string>;
 }
 export interface GetEvidenceFileUploadUrlResponse {
   evidenceFileName?: string | undefined;
@@ -843,7 +844,7 @@ export type SettingAttribute =
 export interface GetSettingsRequest {
   attribute: SettingAttribute;
 }
-export type SNSTopic = string | redacted.Redacted<string>;
+export type SNSTopic = redacted.Redacted<string>;
 export type KmsKey = string;
 export type CloudTrailArn = string;
 export type EvidenceFinderEnablementStatus =
@@ -874,7 +875,7 @@ export interface DefaultExportDestination {
 }
 export interface Settings {
   isAwsOrgEnabled?: boolean | undefined;
-  snsTopic?: string | redacted.Redacted<string> | undefined;
+  snsTopic?: redacted.Redacted<string> | undefined;
   defaultAssessmentReportsDestination?: AssessmentReportsDestination | undefined;
   defaultProcessOwners?: Role[] | undefined;
   kmsKey?: string | undefined;
@@ -923,7 +924,7 @@ export interface AssessmentFrameworkMetadata {
   name?: string | undefined;
   description?: string | undefined;
   logo?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   controlsCount?: number | undefined;
   controlSetsCount?: number | undefined;
   createdAt?: Date | undefined;
@@ -966,7 +967,7 @@ export interface AssessmentFrameworkShareRequest {
   comment?: string | undefined;
   standardControlsCount?: number | undefined;
   customControlsCount?: number | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
 }
 export type AssessmentFrameworkShareRequestList = AssessmentFrameworkShareRequest[];
 export interface ListAssessmentFrameworkShareRequestsResponse {
@@ -980,10 +981,10 @@ export interface ListAssessmentReportsRequest {
 export interface AssessmentReportMetadata {
   id?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   assessmentId?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
-  author?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
+  author?: redacted.Redacted<string> | undefined;
   status?: AssessmentReportStatus | undefined;
   creationTime?: Date | undefined;
 }
@@ -998,9 +999,9 @@ export interface ListAssessmentsRequest {
   maxResults?: number | undefined;
 }
 export interface AssessmentMetadataItem {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   status?: AssessmentStatus | undefined;
   roles?: Role[] | undefined;
   delegations?: Delegation[] | undefined;
@@ -1099,7 +1100,7 @@ export type TimestampUUID = string;
 export interface Notification {
   id?: string | undefined;
   assessmentId?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
   controlSetId?: string | undefined;
   controlSetName?: string | undefined;
   description?: string | undefined;
@@ -1153,8 +1154,8 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateAssessmentRequest {
   assessmentId: string;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
-  assessmentDescription?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
+  assessmentDescription?: redacted.Redacted<string> | undefined;
   scope: Scope;
   assessmentReportsDestination?: AssessmentReportsDestination | undefined;
   roles?: Role[] | undefined;
@@ -1167,7 +1168,7 @@ export interface UpdateAssessmentControlRequest {
   controlSetId: string;
   controlId: string;
   controlStatus?: ControlStatus | undefined;
-  commentBody?: string | redacted.Redacted<string> | undefined;
+  commentBody?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateAssessmentControlResponse {
   control?: AssessmentControl | undefined;
@@ -1176,7 +1177,7 @@ export interface UpdateAssessmentControlSetStatusRequest {
   assessmentId: string;
   controlSetId: string;
   status: ControlSetStatus;
-  comment: string | redacted.Redacted<string>;
+  comment: redacted.Redacted<string>;
 }
 export interface UpdateAssessmentControlSetStatusResponse {
   controlSet?: AssessmentControlSet | undefined;
@@ -1191,7 +1192,7 @@ export interface UpdateAssessmentFrameworkRequest {
   frameworkId: string;
   name: string;
   description?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   controlSets: UpdateAssessmentFrameworkControlSet[];
 }
 export interface UpdateAssessmentFrameworkResponse {
@@ -1216,10 +1217,10 @@ export interface UpdateAssessmentStatusResponse {
 export interface UpdateControlRequest {
   controlId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  testingInformation?: string | redacted.Redacted<string> | undefined;
-  actionPlanTitle?: string | redacted.Redacted<string> | undefined;
-  actionPlanInstructions?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  testingInformation?: redacted.Redacted<string> | undefined;
+  actionPlanTitle?: redacted.Redacted<string> | undefined;
+  actionPlanInstructions?: redacted.Redacted<string> | undefined;
   controlMappingSources: ControlMappingSource[];
 }
 export interface UpdateControlResponse {
@@ -1284,6 +1285,7 @@ export const associateAssessmentReportEvidenceFolder: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateAssessmentReportEvidenceFolder",
@@ -1315,6 +1317,7 @@ export const batchAssociateAssessmentReportEvidence: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchAssociateAssessmentReportEvidence",
@@ -1345,6 +1348,7 @@ export const batchCreateDelegationByAssessment: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchCreateDelegationByAssessment",
@@ -1375,6 +1379,7 @@ export const batchDeleteDelegationByAssessment: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchDeleteDelegationByAssessment",
@@ -1405,6 +1410,7 @@ export const batchDisassociateAssessmentReportEvidence: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchDisassociateAssessmentReportEvidence",
@@ -1456,6 +1462,7 @@ export const batchImportEvidenceToAssessmentControl: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchImportEvidenceToAssessmentControl",
@@ -1490,6 +1497,7 @@ export const createAssessment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAssessment",
@@ -1522,6 +1530,7 @@ export const createAssessmentFramework: API.OperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAssessmentFramework",
@@ -1552,6 +1561,7 @@ export const createAssessmentReport: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAssessmentReport",
@@ -1584,6 +1594,7 @@ export const createControl: API.OperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateControl",
@@ -1614,6 +1625,7 @@ export const deleteAssessment: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAssessment",
@@ -1644,6 +1656,7 @@ export const deleteAssessmentFramework: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAssessmentFramework",
@@ -1674,6 +1687,7 @@ export const deleteAssessmentFrameworkShare: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAssessmentFrameworkShare",
@@ -1724,6 +1738,7 @@ export const deleteAssessmentReport: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAssessmentReport",
@@ -1759,6 +1774,7 @@ export const deleteControl: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteControl",
@@ -1797,6 +1813,7 @@ export const deregisterAccount: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterAccount",
@@ -1879,6 +1896,7 @@ export const deregisterOrganizationAdminAccount: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeregisterOrganizationAdminAccount",
@@ -1913,6 +1931,7 @@ export const disassociateAssessmentReportEvidenceFolder: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateAssessmentReportEvidenceFolder",
@@ -1933,6 +1952,7 @@ export const getAccountStatus: API.OperationMethod<
   input: __S(448, __c28, 0) as any as S.Schema<GetAccountStatusRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<GetAccountStatusResponse>,
   errors: [InternalServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAccountStatus",
@@ -1963,6 +1983,7 @@ export const getAssessment: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAssessment",
@@ -1993,6 +2014,7 @@ export const getAssessmentFramework: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAssessmentFramework",
@@ -2023,6 +2045,7 @@ export const getAssessmentReportUrl: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAssessmentReportUrl",
@@ -2054,6 +2077,7 @@ export const getChangeLogs: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetChangeLogs",
@@ -2089,6 +2113,7 @@ export const getControl: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetControl",
@@ -2114,6 +2139,7 @@ export const getDelegations: API.PaginatedOperationMethod<
   input: __S(544, __c34, 0) as any as S.Schema<GetDelegationsRequest>,
   output: __S(547, __c34, 3) as any as S.Schema<GetDelegationsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDelegations",
@@ -2149,6 +2175,7 @@ export const getEvidence: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEvidence",
@@ -2180,6 +2207,7 @@ export const getEvidenceByEvidenceFolder: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEvidenceByEvidenceFolder",
@@ -2228,6 +2256,7 @@ export const getEvidenceFileUploadUrl: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEvidenceFileUploadUrl",
@@ -2258,6 +2287,7 @@ export const getEvidenceFolder: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEvidenceFolder",
@@ -2289,6 +2319,7 @@ export const getEvidenceFoldersByAssessment: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEvidenceFoldersByAssessment",
@@ -2326,6 +2357,7 @@ export const getEvidenceFoldersByAssessmentControl: API.PaginatedOperationMethod
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEvidenceFoldersByAssessmentControl",
@@ -2351,6 +2383,7 @@ export const getInsights: API.OperationMethod<
   input: __S(704, __c44, 0) as any as S.Schema<GetInsightsRequest>,
   output: __S(706, __c44, 2) as any as S.Schema<GetInsightsResponse>,
   errors: [AccessDeniedException, InternalServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetInsights",
@@ -2381,6 +2414,7 @@ export const getInsightsByAssessment: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetInsightsByAssessment",
@@ -2412,6 +2446,7 @@ export const getOrganizationAdminAccount: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetOrganizationAdminAccount",
@@ -2447,6 +2482,7 @@ export const getServicesInScope: API.OperationMethod<
   input: __S(768, __c48, 0) as any as S.Schema<GetServicesInScopeRequest>,
   output: __S(771, __c48, 3) as any as S.Schema<GetServicesInScopeResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServicesInScope",
@@ -2467,6 +2503,7 @@ export const getSettings: API.OperationMethod<
   input: __S(784, __c49, 0) as any as S.Schema<GetSettingsRequest>,
   output: __S(803, __c50, 3) as any as S.Schema<GetSettingsResponse>,
   errors: [AccessDeniedException, InternalServerException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSettings",
@@ -2508,6 +2545,7 @@ export const listAssessmentControlInsightsByControlDomain: API.PaginatedOperatio
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAssessmentControlInsightsByControlDomain",
@@ -2539,6 +2577,7 @@ export const listAssessmentFrameworks: API.PaginatedOperationMethod<
   input: __S(848, __c53, 0) as any as S.Schema<ListAssessmentFrameworksRequest>,
   output: __S(851, __c53, 3) as any as S.Schema<ListAssessmentFrameworksResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAssessmentFrameworks",
@@ -2569,6 +2608,7 @@ export const listAssessmentFrameworkShareRequests: API.PaginatedOperationMethod<
   input: __S(864, __c54, 0) as any as S.Schema<ListAssessmentFrameworkShareRequestsRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<ListAssessmentFrameworkShareRequestsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAssessmentFrameworkShareRequests",
@@ -2599,6 +2639,7 @@ export const listAssessmentReports: API.PaginatedOperationMethod<
   input: __S(896, __c56, 0) as any as S.Schema<ListAssessmentReportsRequest>,
   output: __S(899, __c56, 3) as any as S.Schema<ListAssessmentReportsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAssessmentReports",
@@ -2629,6 +2670,7 @@ export const listAssessments: API.PaginatedOperationMethod<
   input: __S(912, __c57, 0) as any as S.Schema<ListAssessmentsRequest>,
   output: __S(915, __c57, 3) as any as S.Schema<ListAssessmentsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAssessments",
@@ -2678,6 +2720,7 @@ export const listControlDomainInsights: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListControlDomainInsights",
@@ -2726,6 +2769,7 @@ export const listControlDomainInsightsByAssessment: API.PaginatedOperationMethod
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListControlDomainInsightsByAssessment",
@@ -2768,6 +2812,7 @@ export const listControlInsightsByControlDomain: API.PaginatedOperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListControlInsightsByControlDomain",
@@ -2798,6 +2843,7 @@ export const listControls: API.PaginatedOperationMethod<
   input: __S(992, __c62, 0) as any as S.Schema<ListControlsRequest>,
   output: __S(995, __c62, 3) as any as S.Schema<ListControlsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListControls",
@@ -2829,6 +2875,7 @@ export const listKeywordsForDataSource: API.PaginatedOperationMethod<
   input: __S(1008, __c63, 0) as any as S.Schema<ListKeywordsForDataSourceRequest>,
   output: __S(1009, __c63, 1) as any as S.Schema<ListKeywordsForDataSourceResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKeywordsForDataSource",
@@ -2859,6 +2906,7 @@ export const listNotifications: API.PaginatedOperationMethod<
   input: __S(1024, __c64, 0) as any as S.Schema<ListNotificationsRequest>,
   output: __S(1027, __c64, 3) as any as S.Schema<ListNotificationsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListNotifications",
@@ -2888,6 +2936,7 @@ export const listTagsForResource: API.OperationMethod<
   input: __S(1040, __c65, 0) as any as S.Schema<ListTagsForResourceRequest>,
   output: __S(1041, __c65, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -2922,6 +2971,7 @@ export const registerAccount: API.OperationMethod<
     ValidationException,
     AuditManagerMaintenanceMode,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterAccount",
@@ -2955,6 +3005,7 @@ export const registerOrganizationAdminAccount: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RegisterOrganizationAdminAccount",
@@ -3019,6 +3070,7 @@ export const startAssessmentFrameworkShare: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartAssessmentFrameworkShare",
@@ -3043,6 +3095,7 @@ export const tagResource: API.OperationMethod<
   input: __S(1120, __c70, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(1312, __c82, 0) as any as S.Schema<TagResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -3067,6 +3120,7 @@ export const untagResource: API.OperationMethod<
   input: __S(1136, __c71, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(1312, __c82, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -3101,6 +3155,7 @@ export const updateAssessment: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAssessment",
@@ -3131,6 +3186,7 @@ export const updateAssessmentControl: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAssessmentControl",
@@ -3161,6 +3217,7 @@ export const updateAssessmentControlSetStatus: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAssessmentControlSetStatus",
@@ -3193,6 +3250,7 @@ export const updateAssessmentFramework: API.OperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAssessmentFramework",
@@ -3225,6 +3283,7 @@ export const updateAssessmentFrameworkShare: API.OperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAssessmentFrameworkShare",
@@ -3257,6 +3316,7 @@ export const updateAssessmentStatus: API.OperationMethod<
     ServiceQuotaExceededException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAssessmentStatus",
@@ -3287,6 +3347,7 @@ export const updateControl: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateControl",
@@ -3311,6 +3372,7 @@ export const updateSettings: API.OperationMethod<
   input: __S(1264, __c79, 0) as any as S.Schema<UpdateSettingsRequest>,
   output: __S(803, __c50, 3) as any as S.Schema<UpdateSettingsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSettings",
@@ -3341,6 +3403,7 @@ export const validateAssessmentReportIntegrity: API.OperationMethod<
     ResourceNotFoundException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ValidateAssessmentReportIntegrity",

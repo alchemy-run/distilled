@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -268,12 +269,12 @@ export interface CreateDetectorVersionResult {
   status?: DetectorVersionStatus | undefined;
 }
 export type NoDashIdentifier = string;
-export type Elements = string | redacted.Redacted<string>;
-export type ElementsList = (string | redacted.Redacted<string>)[];
+export type Elements = redacted.Redacted<string>;
+export type ElementsList = redacted.Redacted<string>[];
 export type VariableType = string;
 export interface CreateListRequest {
   name: string;
-  elements?: (string | redacted.Redacted<string>)[] | undefined;
+  elements?: redacted.Redacted<string>[] | undefined;
   variableType?: string | undefined;
   description?: string | undefined;
   tags?: Tag[] | undefined;
@@ -324,14 +325,14 @@ export interface CreateModelVersionResult {
   modelVersionNumber?: string | undefined;
   status?: string | undefined;
 }
-export type RuleExpression = string | redacted.Redacted<string>;
+export type RuleExpression = redacted.Redacted<string>;
 export type Language = "DETECTORPL" | (string & {});
 export type NonEmptyListOfStrings = string[];
 export interface CreateRuleRequest {
   ruleId: string;
   detectorId: string;
   description?: string | undefined;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
   language: Language;
   outcomes: string[];
   tags?: Tag[] | undefined;
@@ -709,8 +710,8 @@ export interface GetEventRequest {
   eventTypeName: string;
 }
 export type AttributeKey = string;
-export type AttributeValue = string | redacted.Redacted<string>;
-export type EventAttributeMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type AttributeValue = redacted.Redacted<string>;
+export type EventAttributeMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type EntityRestrictedString = string;
 export interface Entity {
   entityType: string;
@@ -721,7 +722,7 @@ export interface Event {
   eventId?: string | undefined;
   eventTypeName?: string | undefined;
   eventTimestamp?: string | undefined;
-  eventVariables?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  eventVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   currentLabel?: string | undefined;
   labelTimestamp?: string | undefined;
   entities?: Entity[] | undefined;
@@ -731,8 +732,8 @@ export interface GetEventResult {
 }
 export type UtcTimestampISO8601 = string;
 export type VariableName = string;
-export type VariableValue = string | redacted.Redacted<string>;
-export type EventVariableMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type VariableValue = redacted.Redacted<string>;
+export type EventVariableMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type ContentType = string;
 export interface ModelEndpointDataBlob {
   byteBuffer?: Uint8Array | undefined;
@@ -746,7 +747,7 @@ export interface GetEventPredictionRequest {
   eventTypeName: string;
   entities: Entity[];
   eventTimestamp: string;
-  eventVariables: { [key: string]: string | redacted.Redacted<string> | undefined };
+  eventVariables: { [key: string]: redacted.Redacted<string> | undefined };
   externalModelEndpointDataBlobs?: { [key: string]: ModelEndpointDataBlob | undefined } | undefined;
 }
 export type ModelPredictionMap = { [key: string]: number | undefined };
@@ -783,18 +784,18 @@ export interface GetEventPredictionMetadataRequest {
   detectorVersionId: string;
   predictionTimestamp: string;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface EventVariableSummary {
-  name?: string | redacted.Redacted<string> | undefined;
-  value?: string | redacted.Redacted<string> | undefined;
-  source?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  value?: redacted.Redacted<string> | undefined;
+  source?: redacted.Redacted<string> | undefined;
 }
 export type ListOfEventVariableSummaries = EventVariableSummary[];
 export interface EvaluatedRule {
   ruleId?: string | undefined;
   ruleVersion?: string | undefined;
-  expression?: string | redacted.Redacted<string> | undefined;
-  expressionWithValues?: string | redacted.Redacted<string> | undefined;
+  expression?: redacted.Redacted<string> | undefined;
+  expressionWithValues?: redacted.Redacted<string> | undefined;
   outcomes?: string[] | undefined;
   evaluated?: boolean | undefined;
   matched?: boolean | undefined;
@@ -964,7 +965,7 @@ export interface GetListElementsRequest {
   maxResults?: number | undefined;
 }
 export interface GetListElementsResult {
-  elements?: (string | redacted.Redacted<string>)[] | undefined;
+  elements?: redacted.Redacted<string>[] | undefined;
   nextToken?: string | undefined;
 }
 export type ListsMetadataMaxResults = number;
@@ -1053,7 +1054,7 @@ export interface RuleDetail {
   description?: string | undefined;
   detectorId?: string | undefined;
   ruleVersion?: string | undefined;
-  expression?: string | redacted.Redacted<string> | undefined;
+  expression?: redacted.Redacted<string> | undefined;
   language?: Language | undefined;
   outcomes?: string[] | undefined;
   lastUpdatedTime?: string | undefined;
@@ -1170,7 +1171,7 @@ export interface SendEventRequest {
   eventId: string;
   eventTypeName: string;
   eventTimestamp: string;
-  eventVariables: { [key: string]: string | redacted.Redacted<string> | undefined };
+  eventVariables: { [key: string]: redacted.Redacted<string> | undefined };
   assignedLabel?: string | undefined;
   labelTimestamp?: string | undefined;
   entities: Entity[];
@@ -1219,7 +1220,7 @@ export interface UpdateEventLabelResult {}
 export type ListUpdateMode = "REPLACE" | "APPEND" | "REMOVE" | (string & {});
 export interface UpdateListRequest {
   name: string;
-  elements?: (string | redacted.Redacted<string>)[] | undefined;
+  elements?: redacted.Redacted<string>[] | undefined;
   description?: string | undefined;
   updateMode?: ListUpdateMode | undefined;
   variableType?: string | undefined;
@@ -1261,7 +1262,7 @@ export interface UpdateRuleMetadataResult {}
 export interface UpdateRuleVersionRequest {
   rule: Rule;
   description?: string | undefined;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
   language: Language;
   outcomes: string[];
   tags?: Tag[] | undefined;
@@ -1299,6 +1300,7 @@ export const batchCreateVariable: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchCreateVariable",
@@ -1329,6 +1331,7 @@ export const batchGetVariable: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetVariable",
@@ -1361,6 +1364,7 @@ export const cancelBatchImportJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelBatchImportJob",
@@ -1393,6 +1397,7 @@ export const cancelBatchPredictionJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelBatchPredictionJob",
@@ -1425,6 +1430,7 @@ export const createBatchImportJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateBatchImportJob",
@@ -1457,6 +1463,7 @@ export const createBatchPredictionJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateBatchPredictionJob",
@@ -1489,6 +1496,7 @@ export const createDetectorVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDetectorVersion",
@@ -1522,6 +1530,7 @@ export const createList: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateList",
@@ -1552,6 +1561,7 @@ export const createModel: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateModel",
@@ -1584,6 +1594,7 @@ export const createModelVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateModelVersion",
@@ -1614,6 +1625,7 @@ export const createRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateRule",
@@ -1644,6 +1656,7 @@ export const createVariable: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateVariable",
@@ -1674,6 +1687,7 @@ export const deleteBatchImportJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBatchImportJob",
@@ -1704,6 +1718,7 @@ export const deleteBatchPredictionJob: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBatchPredictionJob",
@@ -1738,6 +1753,7 @@ export const deleteDetector: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDetector",
@@ -1774,6 +1790,7 @@ export const deleteDetectorVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDetectorVersion",
@@ -1810,6 +1827,7 @@ export const deleteEntityType: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEntityType",
@@ -1843,6 +1861,7 @@ export const deleteEvent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEvent",
@@ -1877,6 +1896,7 @@ export const deleteEventsByEventType: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEventsByEventType",
@@ -1913,6 +1933,7 @@ export const deleteEventType: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteEventType",
@@ -1947,6 +1968,7 @@ export const deleteExternalModel: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteExternalModel",
@@ -1978,6 +2000,7 @@ export const deleteLabel: API.OperationMethod<
   input: __S(864, __c27, 0) as any as S.Schema<DeleteLabelRequest>,
   output: __S(2880, __c90, 0) as any as S.Schema<DeleteLabelResult>,
   errors: [ConflictException, InternalServerException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteLabel",
@@ -2012,6 +2035,7 @@ export const deleteList: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteList",
@@ -2048,6 +2072,7 @@ export const deleteModel: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteModel",
@@ -2084,6 +2109,7 @@ export const deleteModelVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteModelVersion",
@@ -2120,6 +2146,7 @@ export const deleteOutcome: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteOutcome",
@@ -2154,6 +2181,7 @@ export const deleteRule: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteRule",
@@ -2192,6 +2220,7 @@ export const deleteVariable: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteVariable",
@@ -2224,6 +2253,7 @@ export const describeDetector: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeDetector",
@@ -2257,6 +2287,7 @@ export const describeModelVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeModelVersions",
@@ -2298,6 +2329,7 @@ export const getBatchImportJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBatchImportJobs",
@@ -2336,6 +2368,7 @@ export const getBatchPredictionJobs: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBatchPredictionJobs",
@@ -2373,6 +2406,7 @@ export const getDeleteEventsByEventTypeStatus: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDeleteEventsByEventTypeStatus",
@@ -2411,6 +2445,7 @@ export const getDetectors: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDetectors",
@@ -2448,6 +2483,7 @@ export const getDetectorVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDetectorVersion",
@@ -2486,6 +2522,7 @@ export const getEntityTypes: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEntityTypes",
@@ -2523,6 +2560,7 @@ export const getEvent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEvent",
@@ -2559,6 +2597,7 @@ export const getEventPrediction: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEventPrediction",
@@ -2591,6 +2630,7 @@ export const getEventPredictionMetadata: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEventPredictionMetadata",
@@ -2629,6 +2669,7 @@ export const getEventTypes: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetEventTypes",
@@ -2672,6 +2713,7 @@ export const getExternalModels: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetExternalModels",
@@ -2707,6 +2749,7 @@ export const getKMSEncryptionKey: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetKMSEncryptionKey",
@@ -2745,6 +2788,7 @@ export const getLabels: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetLabels",
@@ -2783,6 +2827,7 @@ export const getListElements: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetListElements",
@@ -2821,6 +2866,7 @@ export const getListsMetadata: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetListsMetadata",
@@ -2866,6 +2912,7 @@ export const getModels: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetModels",
@@ -2903,6 +2950,7 @@ export const getModelVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetModelVersion",
@@ -2941,6 +2989,7 @@ export const getOutcomes: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetOutcomes",
@@ -2981,6 +3030,7 @@ export const getRules: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetRules",
@@ -3024,6 +3074,7 @@ export const getVariables: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetVariables",
@@ -3071,6 +3122,7 @@ export const listEventPredictions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListEventPredictions",
@@ -3109,6 +3161,7 @@ export const listTagsForResource: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3146,6 +3199,7 @@ export const putDetector: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutDetector",
@@ -3178,6 +3232,7 @@ export const putEntityType: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutEntityType",
@@ -3210,6 +3265,7 @@ export const putEventType: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutEventType",
@@ -3242,6 +3298,7 @@ export const putExternalModel: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutExternalModel",
@@ -3276,6 +3333,7 @@ export const putKMSEncryptionKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutKMSEncryptionKey",
@@ -3308,6 +3366,7 @@ export const putLabel: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutLabel",
@@ -3340,6 +3399,7 @@ export const putOutcome: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutOutcome",
@@ -3374,6 +3434,7 @@ export const sendEvent: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "SendEvent",
@@ -3404,6 +3465,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -3434,6 +3496,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -3468,6 +3531,7 @@ export const updateDetectorVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDetectorVersion",
@@ -3501,6 +3565,7 @@ export const updateDetectorVersionMetadata: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDetectorVersionMetadata",
@@ -3536,6 +3601,7 @@ export const updateDetectorVersionStatus: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDetectorVersionStatus",
@@ -3570,6 +3636,7 @@ export const updateEventLabel: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateEventLabel",
@@ -3604,6 +3671,7 @@ export const updateList: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateList",
@@ -3638,6 +3706,7 @@ export const updateModel: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateModel",
@@ -3672,6 +3741,7 @@ export const updateModelVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateModelVersion",
@@ -3714,6 +3784,7 @@ export const updateModelVersionStatus: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateModelVersionStatus",
@@ -3748,6 +3819,7 @@ export const updateRuleMetadata: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRuleMetadata",
@@ -3782,6 +3854,7 @@ export const updateRuleVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateRuleVersion",
@@ -3816,6 +3889,7 @@ export const updateVariable: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateVariable",

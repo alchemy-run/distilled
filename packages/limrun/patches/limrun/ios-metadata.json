@@ -1,0 +1,13 @@
+{
+  "description": "iOS instances carry `metadata.name`, which the spec leaves out (it has it only on macOS). On 2026-12-03, `POST /v1/ios_instances?wait=true`, `GET /v1/ios_instances/{id}` and `GET /v1/ios_instances` all returned `metadata.name`; strict decoding rejected it at `metadata.name` (`[0].metadata.name` for the list).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#IOSInstanceMetadata/members/name",
+      "before": "organizationId",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}

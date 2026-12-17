@@ -11,8 +11,9 @@
     "rootDir": "./src",
     "paths": {
       "@distilled.cloud/core/*": ["../core/src/*"],
-      "@distilled.cloud/aws4signer": ["../aws4signer/src/index.ts"]
+      "@distilled.cloud/aws4signer": ["../aws4signer/src/index.ts"],
+      "@distilled.cloud/upload": ["../upload/src/index.ts"]
     }
   },
-  "references": [{ "path": "../core" }, { "path": "../aws4signer" }]
+  "references": [{ "path": "../core" }, { "path": "../aws4signer" }, { "path": "../upload" }]
 }

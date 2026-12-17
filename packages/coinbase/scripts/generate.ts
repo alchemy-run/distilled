@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the
  * Coinbase CDP Effect SDK.
@@ -15,6 +14,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * no paginated op variants are emitted: the CDP pageToken/nextPageToken ops
  * stay plain operations and callers loop manually.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -37,16 +38,12 @@ const coinbaseSpec: SdkSpec = {
   ],
 
   // Sensitive strings (webhook secrets, private keys, access tokens): the
-  // schema member carries T.SensitiveValue; the protocol delivers Redacted
-  // values and accepts string | Redacted on input (mirrors v0's
+  // schema member carries T.SensitiveValue; the protocol wraps decoded values
+  // in Redacted and unwraps the Redacted values a caller sends (mirrors v0's
   // SensitiveString/SensitiveOutputString fields).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the protocol
   // passes union content through verbatim (wire names ARE the TS names for
@@ -63,7 +60,7 @@ const coinbaseSpec: SdkSpec = {
   operationDecl: {
     contextType: "CoinbaseOpContext",
     commonErrorType: "CoinbaseOpError",
-    commonErrorClasses: ["UnknownCoinbaseError"],
+    serviceErrors: "CoinbaseServiceErrors",
     protocol: "CoinbaseProtocol",
     retry: "Retry.Retry",
   },
@@ -84,8 +81,9 @@ runGeneratorCli({
   description: "Generate the Coinbase CDP Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  // No patch chain: v0 coinbase ships zero patches (its patchDir never
-  // existed on disk), and convert.ts runs with patchesDir: false too.
+  // Patches are Smithy ops applied by finalizeConvert in scripts/convert.ts;
+  // generate only compiles the patched models.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: () => coinbaseSpec,
 });

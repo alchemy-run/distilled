@@ -1,0 +1,17 @@
+{
+  "description": "Align vectorize#IndexesDelete with distilled cloudflare/vectorize deleteIndex",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.vectorize#DeleteVectorize/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.vectorize#NotFound"
+        },
+        {
+          "target": "com.cloudflare.vectorize#Gone"
+        }
+      ]
+    }
+  ]
+}

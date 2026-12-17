@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -162,9 +163,56 @@ export interface AddKeyReplicationRegionsInput {
   ReplicationRegions: string[];
 }
 export type KeyArn = string;
-export type KeyUsage = string;
-export type KeyClass = string;
-export type KeyAlgorithm = string;
+export type KeyUsage =
+  | "TR31_B0_BASE_DERIVATION_KEY"
+  | "TR31_C0_CARD_VERIFICATION_KEY"
+  | "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY"
+  | "TR31_D1_ASYMMETRIC_KEY_FOR_DATA_ENCRYPTION"
+  | "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS"
+  | "TR31_E1_EMV_MKEY_CONFIDENTIALITY"
+  | "TR31_E2_EMV_MKEY_INTEGRITY"
+  | "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS"
+  | "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION"
+  | "TR31_E6_EMV_MKEY_OTHER"
+  | "TR31_K0_KEY_ENCRYPTION_KEY"
+  | "TR31_K1_KEY_BLOCK_PROTECTION_KEY"
+  | "TR31_K3_ASYMMETRIC_KEY_FOR_KEY_AGREEMENT"
+  | "TR31_M0_ISO_16609_MAC_KEY"
+  | "TR31_M3_ISO_9797_3_MAC_KEY"
+  | "TR31_M1_ISO_9797_1_MAC_KEY"
+  | "TR31_M6_ISO_9797_5_CMAC_KEY"
+  | "TR31_M7_HMAC_KEY"
+  | "TR31_P0_PIN_ENCRYPTION_KEY"
+  | "TR31_P1_PIN_GENERATION_KEY"
+  | "TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE"
+  | "TR31_V1_IBM3624_PIN_VERIFICATION_KEY"
+  | "TR31_V2_VISA_PIN_VERIFICATION_KEY"
+  | "TR31_K2_TR34_ASYMMETRIC_KEY"
+  | "TR31_11_ZKA_MASTER_KEY"
+  | (string & {});
+export type KeyClass =
+  | "SYMMETRIC_KEY"
+  | "ASYMMETRIC_KEY_PAIR"
+  | "PRIVATE_KEY"
+  | "PUBLIC_KEY"
+  | (string & {});
+export type KeyAlgorithm =
+  | "TDES_2KEY"
+  | "TDES_3KEY"
+  | "AES_128"
+  | "AES_192"
+  | "AES_256"
+  | "HMAC_SHA256"
+  | "HMAC_SHA384"
+  | "HMAC_SHA512"
+  | "HMAC_SHA224"
+  | "RSA_2048"
+  | "RSA_3072"
+  | "RSA_4096"
+  | "ECC_NIST_P256"
+  | "ECC_NIST_P384"
+  | "ECC_NIST_P521"
+  | (string & {});
 export interface KeyModesOfUse {
   Encrypt?: boolean | undefined;
   Decrypt?: boolean | undefined;
@@ -177,29 +225,59 @@ export interface KeyModesOfUse {
   NoRestrictions?: boolean | undefined;
 }
 export interface KeyAttributes {
-  KeyUsage: string;
-  KeyClass: string;
-  KeyAlgorithm: string;
+  KeyUsage: KeyUsage;
+  KeyClass: KeyClass;
+  KeyAlgorithm: KeyAlgorithm;
   KeyModesOfUse: KeyModesOfUse;
 }
 export type KeyCheckValue = string;
-export type KeyCheckValueAlgorithm = string;
-export type KeyState = string;
-export type KeyOrigin = string;
-export type DeriveKeyUsage = string;
-export type MultiRegionKeyType = string;
-export type KeyReplicationState = string;
+export type KeyCheckValueAlgorithm = "CMAC" | "ANSI_X9_24" | "HMAC" | "SHA_1" | (string & {});
+export type KeyState =
+  | "CREATE_IN_PROGRESS"
+  | "CREATE_COMPLETE"
+  | "DELETE_PENDING"
+  | "DELETE_COMPLETE"
+  | (string & {});
+export type KeyOrigin = "EXTERNAL" | "AWS_PAYMENT_CRYPTOGRAPHY" | (string & {});
+export type DeriveKeyUsage =
+  | "TR31_B0_BASE_DERIVATION_KEY"
+  | "TR31_C0_CARD_VERIFICATION_KEY"
+  | "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY"
+  | "TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS"
+  | "TR31_E1_EMV_MKEY_CONFIDENTIALITY"
+  | "TR31_E2_EMV_MKEY_INTEGRITY"
+  | "TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS"
+  | "TR31_E5_EMV_MKEY_CARD_PERSONALIZATION"
+  | "TR31_E6_EMV_MKEY_OTHER"
+  | "TR31_K0_KEY_ENCRYPTION_KEY"
+  | "TR31_K1_KEY_BLOCK_PROTECTION_KEY"
+  | "TR31_M3_ISO_9797_3_MAC_KEY"
+  | "TR31_M1_ISO_9797_1_MAC_KEY"
+  | "TR31_M6_ISO_9797_5_CMAC_KEY"
+  | "TR31_M7_HMAC_KEY"
+  | "TR31_P0_PIN_ENCRYPTION_KEY"
+  | "TR31_P1_PIN_GENERATION_KEY"
+  | "TR31_V1_IBM3624_PIN_VERIFICATION_KEY"
+  | "TR31_V2_VISA_PIN_VERIFICATION_KEY"
+  | (string & {});
+export type MultiRegionKeyType = "PRIMARY" | "REPLICA" | (string & {});
+export type KeyReplicationState =
+  | "IN_PROGRESS"
+  | "DELETE_IN_PROGRESS"
+  | "FAILED"
+  | "SYNCHRONIZED"
+  | (string & {});
 export interface ReplicationStatusType {
-  Status: string;
+  Status: KeyReplicationState;
   StatusMessage?: string | undefined;
 }
 export type ReplicationStatus = { [key: string]: ReplicationStatusType | undefined };
 export type MpaSessionArn = string;
-export type SessionStatus = string;
+export type SessionStatus = "PENDING" | "APPROVED" | "FAILED" | "CANCELLED" | (string & {});
 export type MpaStatusMessage = string;
 export interface MpaStatus {
   MpaSessionArn: string;
-  Status: string;
+  Status: SessionStatus;
   InitiationDate: Date;
   StatusMessage?: string | undefined;
 }
@@ -207,18 +285,18 @@ export interface Key {
   KeyArn: string;
   KeyAttributes: KeyAttributes;
   KeyCheckValue: string;
-  KeyCheckValueAlgorithm: string;
+  KeyCheckValueAlgorithm: KeyCheckValueAlgorithm;
   Enabled: boolean;
   Exportable: boolean;
-  KeyState: string;
-  KeyOrigin: string;
+  KeyState: KeyState;
+  KeyOrigin: KeyOrigin;
   CreateTimestamp: Date;
   UsageStartTimestamp?: Date | undefined;
   UsageStopTimestamp?: Date | undefined;
   DeletePendingTimestamp?: Date | undefined;
   DeleteTimestamp?: Date | undefined;
-  DeriveKeyUsage?: string | undefined;
-  MultiRegionKeyType?: string | undefined;
+  DeriveKeyUsage?: DeriveKeyUsage | undefined;
+  MultiRegionKeyType?: MultiRegionKeyType | undefined;
   PrimaryRegion?: string | undefined;
   ReplicationStatus?: { [key: string]: ReplicationStatusType | undefined } | undefined;
   UsingDefaultReplicationRegions?: boolean | undefined;
@@ -227,19 +305,19 @@ export interface Key {
 export interface AddKeyReplicationRegionsOutput {
   Key: Key;
 }
-export type MpaOperation = string;
+export type MpaOperation = "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE" | (string & {});
 export type MpaTeamArn = string;
-export type MpaRequesterComment = string | redacted.Redacted<string>;
+export type MpaRequesterComment = redacted.Redacted<string>;
 export interface AssociateMpaTeamInput {
-  Action: string;
+  Action: MpaOperation;
   MpaTeamArn: string;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
-export type AssociationState = string;
+export type AssociationState = "ACTIVE" | "UPDATE_PENDING" | "DELETE_PENDING" | (string & {});
 export interface MpaTeamAssociation {
-  Action: string;
+  Action: MpaOperation;
   MpaTeamArn: string;
-  AssociationState: string;
+  AssociationState: AssociationState;
   MpaStatus?: MpaStatus | undefined;
 }
 export interface AssociateMpaTeamOutput {
@@ -266,11 +344,11 @@ export interface Tag {
 export type Tags = Tag[];
 export interface CreateKeyInput {
   KeyAttributes: KeyAttributes;
-  KeyCheckValueAlgorithm?: string | undefined;
+  KeyCheckValueAlgorithm?: KeyCheckValueAlgorithm | undefined;
   Exportable: boolean;
   Enabled?: boolean | undefined;
   Tags?: Tag[] | undefined;
-  DeriveKeyUsage?: string | undefined;
+  DeriveKeyUsage?: DeriveKeyUsage | undefined;
   ReplicationRegions?: string[] | undefined;
 }
 export interface CreateKeyOutput {
@@ -299,8 +377,8 @@ export interface DisableDefaultKeyReplicationRegionsOutput {
   EnabledReplicationRegions: string[];
 }
 export interface DisassociateMpaTeamInput {
-  Action: string;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  Action: MpaOperation;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export interface DisassociateMpaTeamOutput {
   MpaTeamAssociation: MpaTeamAssociation;
@@ -311,16 +389,16 @@ export interface EnableDefaultKeyReplicationRegionsInput {
 export interface EnableDefaultKeyReplicationRegionsOutput {
   EnabledReplicationRegions: string[];
 }
-export type KeyExportability = string;
+export type KeyExportability = "EXPORTABLE" | "NON_EXPORTABLE" | "SENSITIVE" | (string & {});
 export type KeyVersion = string;
-export type OptionalBlockId = string | redacted.Redacted<string>;
-export type OptionalBlockValue = string | redacted.Redacted<string>;
-export type OptionalBlocks = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type OptionalBlockId = redacted.Redacted<string>;
+export type OptionalBlockValue = redacted.Redacted<string>;
+export type OptionalBlocks = { [key: string]: redacted.Redacted<string> | undefined };
 export interface KeyBlockHeaders {
   KeyModesOfUse?: KeyModesOfUse | undefined;
-  KeyExportability?: string | undefined;
+  KeyExportability?: KeyExportability | undefined;
   KeyVersion?: string | undefined;
-  OptionalBlocks?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  OptionalBlocks?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface ExportTr31KeyBlock {
   WrappingKeyIdentifier: string;
@@ -328,7 +406,7 @@ export interface ExportTr31KeyBlock {
 }
 export type CertificateType = string;
 export type ExportTokenId = string;
-export type Tr34KeyBlockFormat = string;
+export type Tr34KeyBlockFormat = "X9_TR34_2012" | (string & {});
 export type EvenHexLengthBetween16And32 = string;
 export interface ExportTr34KeyBlock {
   CertificateAuthorityPublicKeyIdentifier: string;
@@ -336,15 +414,15 @@ export interface ExportTr34KeyBlock {
   ExportToken?: string | undefined;
   SigningKeyIdentifier?: string | undefined;
   SigningKeyCertificate?: string | undefined;
-  KeyBlockFormat: string;
+  KeyBlockFormat: Tr34KeyBlockFormat;
   RandomNonce?: string | undefined;
   KeyBlockHeaders?: KeyBlockHeaders | undefined;
 }
-export type WrappingKeySpec = string;
+export type WrappingKeySpec = "RSA_OAEP_SHA_256" | "RSA_OAEP_SHA_512" | (string & {});
 export interface ExportKeyCryptogram {
   CertificateAuthorityPublicKeyIdentifier: string;
   WrappingKeyCertificate: string;
-  WrappingSpec?: string | undefined;
+  WrappingSpec?: WrappingKeySpec | undefined;
 }
 export type SymmetricKeyAlgorithm =
   | "TDES_2KEY"
@@ -423,21 +501,25 @@ export interface ExportDukptInitialKey {
 }
 export interface ExportAttributes {
   ExportDukptInitialKey?: ExportDukptInitialKey | undefined;
-  KeyCheckValueAlgorithm?: string | undefined;
+  KeyCheckValueAlgorithm?: KeyCheckValueAlgorithm | undefined;
 }
 export interface ExportKeyInput {
   KeyMaterial: ExportKeyMaterial;
   ExportKeyIdentifier: string;
   ExportAttributes?: ExportAttributes | undefined;
 }
-export type WrappedKeyMaterialFormat = string;
-export type KeyMaterial = string | redacted.Redacted<string>;
+export type WrappedKeyMaterialFormat =
+  | "KEY_CRYPTOGRAM"
+  | "TR31_KEY_BLOCK"
+  | "TR34_KEY_BLOCK"
+  | (string & {});
+export type KeyMaterial = redacted.Redacted<string>;
 export interface WrappedKey {
   WrappingKeyArn: string;
-  WrappedKeyMaterialFormat: string;
-  KeyMaterial: string | redacted.Redacted<string>;
+  WrappedKeyMaterialFormat: WrappedKeyMaterialFormat;
+  KeyMaterial: redacted.Redacted<string>;
   KeyCheckValue?: string | undefined;
-  KeyCheckValueAlgorithm?: string | undefined;
+  KeyCheckValueAlgorithm?: KeyCheckValueAlgorithm | undefined;
 }
 export interface ExportKeyOutput {
   WrappedKey?: WrappedKey | undefined;
@@ -448,7 +530,7 @@ export interface GetAliasInput {
 export interface GetAliasOutput {
   Alias: Alias;
 }
-export type SigningAlgorithmType = string;
+export type SigningAlgorithmType = "SHA224" | "SHA256" | "SHA384" | "SHA512" | (string & {});
 export interface CertificateSubjectType {
   CommonName: string;
   OrganizationUnit?: string | undefined;
@@ -460,12 +542,12 @@ export interface CertificateSubjectType {
 }
 export interface GetCertificateSigningRequestInput {
   KeyIdentifier: string;
-  SigningAlgorithm: string;
+  SigningAlgorithm: SigningAlgorithmType;
   CertificateSubject: CertificateSubjectType;
 }
-export type CertificateSigningRequestType = string | redacted.Redacted<string>;
+export type CertificateSigningRequestType = redacted.Redacted<string>;
 export interface GetCertificateSigningRequestOutput {
-  CertificateSigningRequest: string | redacted.Redacted<string>;
+  CertificateSigningRequest: redacted.Redacted<string>;
 }
 export interface GetDefaultKeyReplicationRegionsInput {}
 export interface GetDefaultKeyReplicationRegionsOutput {
@@ -478,34 +560,40 @@ export interface GetKeyOutput {
   Key: Key;
 }
 export interface GetMpaTeamAssociationInput {
-  Action: string;
+  Action: MpaOperation;
 }
 export interface GetMpaTeamAssociationOutput {
   MpaTeamAssociation: MpaTeamAssociation;
 }
-export type KeyMaterialType = string;
+export type KeyMaterialType =
+  | "TR34_KEY_BLOCK"
+  | "TR31_KEY_BLOCK"
+  | "ROOT_PUBLIC_KEY_CERTIFICATE"
+  | "TRUSTED_PUBLIC_KEY_CERTIFICATE"
+  | "KEY_CRYPTOGRAM"
+  | (string & {});
 export interface GetParametersForExportInput {
-  KeyMaterialType: string;
-  SigningKeyAlgorithm: string;
+  KeyMaterialType: KeyMaterialType;
+  SigningKeyAlgorithm: KeyAlgorithm;
   ReuseLastGeneratedToken?: boolean | undefined;
 }
 export interface GetParametersForExportOutput {
   SigningKeyCertificate: string;
   SigningKeyCertificateChain: string;
-  SigningKeyAlgorithm: string;
+  SigningKeyAlgorithm: KeyAlgorithm;
   ExportToken: string;
   ParametersValidUntilTimestamp: Date;
 }
 export interface GetParametersForImportInput {
-  KeyMaterialType: string;
-  WrappingKeyAlgorithm: string;
+  KeyMaterialType: KeyMaterialType;
+  WrappingKeyAlgorithm: KeyAlgorithm;
   ReuseLastGeneratedToken?: boolean | undefined;
 }
 export type ImportTokenId = string;
 export interface GetParametersForImportOutput {
   WrappingKeyCertificate: string;
   WrappingKeyCertificateChain: string;
-  WrappingKeyAlgorithm: string;
+  WrappingKeyAlgorithm: KeyAlgorithm;
   ImportToken: string;
   ParametersValidUntilTimestamp: Date;
 }
@@ -533,29 +621,29 @@ export interface TrustedCertificatePublicKey {
   PublicKeyCertificate: string;
   CertificateAuthorityPublicKeyIdentifier: string;
 }
-export type Tr31WrappedKeyBlock = string | redacted.Redacted<string>;
+export type Tr31WrappedKeyBlock = redacted.Redacted<string>;
 export interface ImportTr31KeyBlock {
   WrappingKeyIdentifier: string;
-  WrappedKeyBlock: string | redacted.Redacted<string>;
+  WrappedKeyBlock: redacted.Redacted<string>;
 }
-export type Tr34WrappedKeyBlock = string | redacted.Redacted<string>;
+export type Tr34WrappedKeyBlock = redacted.Redacted<string>;
 export interface ImportTr34KeyBlock {
   CertificateAuthorityPublicKeyIdentifier: string;
   SigningKeyCertificate: string;
   ImportToken?: string | undefined;
   WrappingKeyIdentifier?: string | undefined;
   WrappingKeyCertificate?: string | undefined;
-  WrappedKeyBlock: string | redacted.Redacted<string>;
-  KeyBlockFormat: string;
+  WrappedKeyBlock: redacted.Redacted<string>;
+  KeyBlockFormat: Tr34KeyBlockFormat;
   RandomNonce?: string | undefined;
 }
-export type WrappedKeyCryptogram = string | redacted.Redacted<string>;
+export type WrappedKeyCryptogram = redacted.Redacted<string>;
 export interface ImportKeyCryptogram {
   KeyAttributes: KeyAttributes;
   Exportable: boolean;
-  WrappedKeyCryptogram: string | redacted.Redacted<string>;
+  WrappedKeyCryptogram: redacted.Redacted<string>;
   ImportToken: string;
-  WrappingSpec?: string | undefined;
+  WrappingSpec?: WrappingKeySpec | undefined;
 }
 export interface ImportDiffieHellmanTr31KeyBlock {
   PrivateKeyIdentifier: string;
@@ -565,15 +653,15 @@ export interface ImportDiffieHellmanTr31KeyBlock {
   KeyDerivationFunction: KeyDerivationFunction;
   KeyDerivationHashAlgorithm: KeyDerivationHashAlgorithm;
   DerivationData: DiffieHellmanDerivationData;
-  WrappedKeyBlock: string | redacted.Redacted<string>;
+  WrappedKeyBlock: redacted.Redacted<string>;
 }
 export interface ImportAs2805KeyCryptogram {
   As2805KeyVariant: As2805KeyVariant;
   KeyModesOfUse: KeyModesOfUse;
-  KeyAlgorithm: string;
+  KeyAlgorithm: KeyAlgorithm;
   Exportable: boolean;
   WrappingKeyIdentifier: string;
-  WrappedKeyCryptogram: string | redacted.Redacted<string>;
+  WrappedKeyCryptogram: redacted.Redacted<string>;
 }
 export type ImportKeyMaterial =
   | {
@@ -641,11 +729,11 @@ export type ImportKeyMaterial =
     };
 export interface ImportKeyInput {
   KeyMaterial: ImportKeyMaterial;
-  KeyCheckValueAlgorithm?: string | undefined;
+  KeyCheckValueAlgorithm?: KeyCheckValueAlgorithm | undefined;
   Enabled?: boolean | undefined;
   Tags?: Tag[] | undefined;
   ReplicationRegions?: string[] | undefined;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export interface ImportKeyOutput {
   Key: Key;
@@ -663,18 +751,18 @@ export interface ListAliasesOutput {
   NextToken?: string | undefined;
 }
 export interface ListKeysInput {
-  KeyState?: string | undefined;
+  KeyState?: KeyState | undefined;
   NextToken?: string | undefined;
   MaxResults?: number | undefined;
 }
 export interface KeySummary {
   KeyArn: string;
-  KeyState: string;
+  KeyState: KeyState;
   KeyAttributes: KeyAttributes;
   KeyCheckValue: string;
   Exportable: boolean;
   Enabled: boolean;
-  MultiRegionKeyType?: string | undefined;
+  MultiRegionKeyType?: MultiRegionKeyType | undefined;
   PrimaryRegion?: string | undefined;
 }
 export type KeySummaryList = KeySummary[];
@@ -785,6 +873,7 @@ export const addKeyReplicationRegions: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AddKeyReplicationRegions",
@@ -831,6 +920,7 @@ export const associateMpaTeam: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateMpaTeam",
@@ -885,6 +975,7 @@ export const createAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateAlias",
@@ -915,6 +1006,20 @@ export type CreateKeyError =
  *
  * To maintain the single-use principle of cryptographic keys in payments, ECDH derived keys should not be used for multiple purposes, such as a `TR31_P0_PIN_ENCRYPTION_KEY` and `TR31_K1_KEY_BLOCK_PROTECTION_KEY`. When creating ECC key pairs in Amazon Web Services Payment Cryptography you can optionally set the `DeriveKeyUsage` parameter, which defines the key usage bound to the symmetric key that will be derived using the ECC key pair.
  *
+ * You can use the `CreateKey` operation to generate a `TR31_11_ZKA_MASTER_KEY` key used for session key derivation.
+ *
+ * Set the following parameters:
+ *
+ * - `KeyClass`: `SYMMETRIC_KEY`
+ *
+ * - `KeyAlgorithm`: `TDES_2KEY`
+ *
+ * - `KeyModesOfUse`: `DeriveKey`
+ *
+ * - `KeyUsage`: `TR31_11_ZKA_MASTER_KEY`
+ *
+ * `TDES_2KEY` is the only key algorithm allowed, and `DeriveKey` is the only key mode of use allowed, for this key usage.
+ *
  * **Cross-account use**: This operation can't be used across different Amazon Web Services accounts.
  *
  * **Related operations:**
@@ -943,6 +1048,7 @@ export const createKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateKey",
@@ -993,6 +1099,7 @@ export const deleteAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteAlias",
@@ -1043,6 +1150,7 @@ export const deleteKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteKey",
@@ -1087,6 +1195,7 @@ export const deleteResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourcePolicy",
@@ -1135,6 +1244,7 @@ export const disableDefaultKeyReplicationRegions: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisableDefaultKeyReplicationRegions",
@@ -1181,6 +1291,7 @@ export const disassociateMpaTeam: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateMpaTeam",
@@ -1229,6 +1340,7 @@ export const enableDefaultKeyReplicationRegions: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "EnableDefaultKeyReplicationRegions",
@@ -1353,6 +1465,7 @@ export const exportKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExportKey",
@@ -1399,6 +1512,7 @@ export const getAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetAlias",
@@ -1433,6 +1547,7 @@ export const getCertificateSigningRequest: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetCertificateSigningRequest",
@@ -1479,6 +1594,7 @@ export const getDefaultKeyReplicationRegions: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDefaultKeyReplicationRegions",
@@ -1523,6 +1639,7 @@ export const getKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetKey",
@@ -1569,6 +1686,7 @@ export const getMpaTeamAssociation: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetMpaTeamAssociation",
@@ -1619,6 +1737,7 @@ export const getParametersForExport: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetParametersForExport",
@@ -1669,6 +1788,7 @@ export const getParametersForImport: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetParametersForImport",
@@ -1707,6 +1827,7 @@ export const getPublicKeyCertificate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPublicKeyCertificate",
@@ -1749,6 +1870,7 @@ export const getResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcePolicy",
@@ -1855,6 +1977,22 @@ export type ImportKeyError =
  *
  * - `CertificateAuthorityPublicKeyIdentifier`: The `keyARN` of the CA that signed the public key certificate of the receiving ECC key pair.
  *
+ * **To import keys with key usage `TR31_11_ZKA_MASTER_KEY` **
+ *
+ * Using this operation, you can import a `TR31_11_ZKA_MASTER_KEY` key as a `Tr31KeyBlock`, `DiffieHellmanTr31KeyBlock`, `Tr34KeyBlock`, or `KeyCryptogram`. You can use the imported key for session key derivation.
+ *
+ * The key under import must have the following attributes:
+ *
+ * - `KeyClass`: `SYMMETRIC_KEY`
+ *
+ * - `KeyAlgorithm`: `TDES_2KEY`
+ *
+ * - `KeyModesOfUse`: `DeriveKey`
+ *
+ * - `KeyUsage`: `TR31_11_ZKA_MASTER_KEY`
+ *
+ * When you use `KeyCryptogram`, provide these values in `KeyAttributes` for the key under import.
+ *
  * **Cross-account use:** This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see Resource-based policies.
  *
  * **Related operations:**
@@ -1881,6 +2019,7 @@ export const importKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ImportKey",
@@ -1930,6 +2069,7 @@ export const listAliases: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListAliases",
@@ -1983,6 +2123,7 @@ export const listKeys: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListKeys",
@@ -2034,6 +2175,7 @@ export const listTagsForResource: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -2092,6 +2234,7 @@ export const putResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutResourcePolicy",
@@ -2140,6 +2283,7 @@ export const removeKeyReplicationRegions: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RemoveKeyReplicationRegions",
@@ -2190,6 +2334,7 @@ export const restoreKey: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RestoreKey",
@@ -2234,6 +2379,7 @@ export const startKeyUsage: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartKeyUsage",
@@ -2282,6 +2428,7 @@ export const stopKeyUsage: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopKeyUsage",
@@ -2332,6 +2479,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -2378,6 +2526,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -2426,6 +2575,7 @@ export const updateAlias: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateAlias",

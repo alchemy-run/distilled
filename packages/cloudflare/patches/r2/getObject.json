@@ -1,0 +1,28 @@
+{
+  "description": "Align r2#BucketsObjectsGet with distilled cloudflare/r2 getBucketObject",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.r2#GetObjectRequest/members/ifModifiedSince"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.r2#GetObjectRequest/members/ifNoneMatch"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#GetObjectRequest/members/object_key",
+      "path": "/shapes/com.cloudflare.r2#GetObjectRequest/members/object_name"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.r2#GetObject/traits/smithy.api#http/uri",
+      "value": "/accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_name}"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#GetObjectRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#GetObjectRequest/members/jurisdiction"
+    }
+  ]
+}

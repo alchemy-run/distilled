@@ -1,0 +1,149 @@
+{
+  "description": "Type a missing device as DeviceNotFound, distinct from a missing tailnet (TailnetNotFound) or a missing service (ServiceNotFound). Operations targeting {deviceId} answer 404 'no manageable device matching this ID found' when the device does not exist (live GET/DELETE /device/{deviceId}, POST /device/{deviceId}/tags, GET /device/{deviceId}/attributes, GET /device/{deviceId}/routes, and GET /tailnet/{tailnet}/services/{serviceName}/device/{deviceId}/approved, 2026-11-22 and 2026-12-13).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#DeviceNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "No manageable device matching this ID exists in the tailnet (HTTP 404, 'no manageable device matching this ID found').",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "no manageable device matching this ID found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#AuthorizeDevice/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#CreateDeviceInvites/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#DeleteCustomDevicePostureAttributes/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#DeleteDevice/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ExpireDeviceKey/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#GetDevice/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#GetDevicePostureAttributes/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#GetServiceDeviceApproval/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ListDeviceInvites/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ListDeviceRoutes/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#SetCustomDevicePostureAttributes/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#SetDeviceIp/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#SetDeviceName/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#SetDeviceRoutes/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#SetDeviceTags/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#UpdateDeviceKey/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#UpdateServiceDeviceApproval/errors/-",
+      "value": {
+        "target": "com.tailscale.api#DeviceNotFound"
+      }
+    }
+  ]
+}

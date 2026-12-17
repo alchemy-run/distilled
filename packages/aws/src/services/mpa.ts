@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -157,24 +158,24 @@ export interface ApprovalTeamRequestApprover {
   PrimaryIdentitySourceArn: string;
 }
 export type ApprovalTeamRequestApprovers = ApprovalTeamRequestApprover[];
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type QualifiedPolicyArn = string;
 export interface PolicyReference {
   PolicyArn: string;
 }
 export type PoliciesReferences = PolicyReference[];
 export type ApprovalTeamName = string;
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
-export type Tags = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
+export type Tags = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateApprovalTeamRequest {
   ClientToken?: string | undefined;
   ApprovalStrategy: ApprovalStrategy;
   Approvers: ApprovalTeamRequestApprover[];
-  Description: string | redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   Policies: PolicyReference[];
   Name: string;
-  Tags?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type IsoTimestamp = Date;
 export type ApprovalTeamArn = string;
@@ -195,7 +196,7 @@ export interface IdentitySourceParameters {
 export interface CreateIdentitySourceRequest {
   IdentitySourceParameters: IdentitySourceParameters;
   ClientToken?: string | undefined;
-  Tags?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type IdentitySourceType = "IAM_IDENTITY_CENTER" | (string & {});
 export interface CreateIdentitySourceResponse {
@@ -275,7 +276,7 @@ export interface GetApprovalTeamResponse {
   NumberOfApprovers?: number | undefined;
   Approvers?: GetApprovalTeamResponseApprover[] | undefined;
   Arn?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   Status?: ApprovalTeamStatus | undefined;
   StatusCode?: ApprovalTeamStatusCode | undefined;
@@ -319,7 +320,7 @@ export type PolicyVersionId = number;
 export type PolicyType = "AWS_MANAGED" | "AWS_RAM" | (string & {});
 export type PolicyName = string;
 export type PolicyStatus = "ATTACHABLE" | "DEPRECATED" | (string & {});
-export type PolicyDocument = string | redacted.Redacted<string>;
+export type PolicyDocument = redacted.Redacted<string>;
 export interface PolicyVersion {
   Arn: string;
   PolicyArn: string;
@@ -330,7 +331,7 @@ export interface PolicyVersion {
   Status: PolicyStatus;
   CreationTime: Date;
   LastUpdatedTime: Date;
-  Document: string | redacted.Redacted<string>;
+  Document: redacted.Redacted<string>;
 }
 export interface GetPolicyVersionResponse {
   PolicyVersion: PolicyVersion;
@@ -345,14 +346,14 @@ export interface GetResourcePolicyResponse {
   PolicyType: PolicyType;
   PolicyVersionArn?: string | undefined;
   PolicyName: string;
-  PolicyDocument: string | redacted.Redacted<string>;
+  PolicyDocument: redacted.Redacted<string>;
 }
 export interface GetSessionRequest {
   SessionArn: string;
 }
-export type SessionKey = string | redacted.Redacted<string>;
-export type SessionValue = string | redacted.Redacted<string>;
-export type SessionMetadata = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type SessionKey = redacted.Redacted<string>;
+export type SessionValue = redacted.Redacted<string>;
+export type SessionMetadata = { [key: string]: redacted.Redacted<string> | undefined };
 export type SessionStatus =
   | "PENDING"
   | "CANCELLED"
@@ -371,7 +372,7 @@ export type ActionName = string;
 export type ServicePrincipal = string;
 export type AccountId = string;
 export type Region = string;
-export type RequesterComment = string | redacted.Redacted<string>;
+export type RequesterComment = redacted.Redacted<string>;
 export type ActionCompletionStrategy = "AUTO_COMPLETION_UPON_APPROVAL" | (string & {});
 export type SessionResponse = "APPROVED" | "REJECTED" | "NO_RESPONSE" | (string & {});
 export interface GetSessionResponseApproverResponse {
@@ -394,8 +395,8 @@ export interface GetSessionResponse {
   InitiationTime?: Date | undefined;
   ExpirationTime?: Date | undefined;
   CompletionTime?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
-  Metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Description?: redacted.Redacted<string> | undefined;
+  Metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Status?: SessionStatus | undefined;
   StatusCode?: SessionStatusCode | undefined;
   StatusMessage?: string | undefined;
@@ -405,7 +406,7 @@ export interface GetSessionResponse {
   RequesterPrincipalArn?: string | undefined;
   RequesterAccountId?: string | undefined;
   RequesterRegion?: string | undefined;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
   ActionCompletionStrategy?: ActionCompletionStrategy | undefined;
   ApproverResponses?: GetSessionResponseApproverResponse[] | undefined;
   AdditionalSecurityRequirements?: AdditionalSecurityRequirement[] | undefined;
@@ -421,7 +422,7 @@ export interface ListApprovalTeamsResponseApprovalTeam {
   NumberOfApprovers?: number | undefined;
   Arn?: string | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Status?: ApprovalTeamStatus | undefined;
   StatusCode?: ApprovalTeamStatusCode | undefined;
   StatusMessage?: string | undefined;
@@ -545,7 +546,7 @@ export interface ListSessionsResponseSession {
   InitiationTime?: Date | undefined;
   ExpirationTime?: Date | undefined;
   CompletionTime?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ActionName?: string | undefined;
   ProtectedResourceArn?: string | undefined;
   RequesterServicePrincipal?: string | undefined;
@@ -567,7 +568,7 @@ export interface ListTagsForResourceRequest {
   ResourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  Tags?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartActiveApprovalTeamDeletionRequest {
   PendingWindowDays?: number | undefined;
@@ -587,13 +588,13 @@ export interface StartApprovalTeamBaselineResponse {
 }
 export interface TagResourceRequest {
   ResourceArn: string;
-  Tags: { [key: string]: string | redacted.Redacted<string> | undefined };
+  Tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceArn: string;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export type UpdateAction = "SYNCHRONIZE_MFA_DEVICES" | (string & {});
@@ -601,7 +602,7 @@ export type UpdateActions = UpdateAction[];
 export interface UpdateApprovalTeamRequest {
   ApprovalStrategy?: ApprovalStrategy | undefined;
   Approvers?: ApprovalTeamRequestApprover[] | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Arn: string;
   UpdateActions?: UpdateAction[] | undefined;
 }
@@ -635,6 +636,7 @@ export const cancelSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CancelSession",
@@ -669,6 +671,7 @@ export const createApprovalTeam: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateApprovalTeam",
@@ -701,6 +704,7 @@ export const createIdentitySource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateIdentitySource",
@@ -733,6 +737,7 @@ export const deleteIdentitySource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIdentitySource",
@@ -769,6 +774,7 @@ export const deleteInactiveApprovalTeamVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteInactiveApprovalTeamVersion",
@@ -801,6 +807,7 @@ export const getApprovalTeam: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetApprovalTeam",
@@ -833,6 +840,7 @@ export const getIdentitySource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIdentitySource",
@@ -865,6 +873,7 @@ export const getPolicyVersion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPolicyVersion",
@@ -897,6 +906,7 @@ export const getResourcePolicy: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcePolicy",
@@ -929,6 +939,7 @@ export const getSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSession",
@@ -960,6 +971,7 @@ export const listApprovalTeams: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListApprovalTeams",
@@ -997,6 +1009,7 @@ export const listIdentitySources: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIdentitySources",
@@ -1034,6 +1047,7 @@ export const listPolicies: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPolicies",
@@ -1073,6 +1087,7 @@ export const listPolicyVersions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPolicyVersions",
@@ -1112,6 +1127,7 @@ export const listResourcePolicies: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListResourcePolicies",
@@ -1151,6 +1167,7 @@ export const listSessions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSessions",
@@ -1189,6 +1206,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1227,6 +1245,7 @@ export const startActiveApprovalTeamDeletion: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartActiveApprovalTeamDeletion",
@@ -1259,6 +1278,7 @@ export const startApprovalTeamBaseline: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartApprovalTeamBaseline",
@@ -1293,6 +1313,7 @@ export const tagResource: API.OperationMethod<
     TooManyTagsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1325,6 +1346,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1365,6 +1387,7 @@ export const updateApprovalTeam: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateApprovalTeam",

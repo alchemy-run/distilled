@@ -1,0 +1,20 @@
+{
+  "description": "Align api_gateway#OperationsDelete with distilled cloudflare/api-gateway deleteOperation",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#DeleteOperation/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.web_assets#OperationNotFound"
+        },
+        {
+          "target": "com.cloudflare.web_assets#Forbidden"
+        }
+      ]
+    }
+  ]
+}

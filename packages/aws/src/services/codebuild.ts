@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -247,6 +248,7 @@ export type EnvironmentType =
   | "ARM_EC2"
   | "WINDOWS_EC2"
   | "MAC_ARM"
+  | "ARM_LAMBDA_MICROVM"
   | (string & {});
 export type ComputeType =
   | "BUILD_GENERAL1_SMALL"
@@ -261,6 +263,11 @@ export type ComputeType =
   | "BUILD_LAMBDA_10GB"
   | "ATTRIBUTE_BASED_COMPUTE"
   | "CUSTOM_INSTANCE_TYPE"
+  | "BUILD_MICROVM_BASE_512MB"
+  | "BUILD_MICROVM_BASE_1GB"
+  | "BUILD_MICROVM_BASE_2GB"
+  | "BUILD_MICROVM_BASE_4GB"
+  | "BUILD_MICROVM_BASE_8GB"
   | (string & {});
 export type MachineType = "GENERAL" | "NVME" | (string & {});
 export interface ComputeConfiguration {
@@ -530,7 +537,7 @@ export interface BatchGetCommandExecutionsInput {
   sandboxId: string;
   commandExecutionIds: string[];
 }
-export type SensitiveNonEmptyString = string | redacted.Redacted<string>;
+export type SensitiveNonEmptyString = redacted.Redacted<string>;
 export type CommandType = "SHELL" | (string & {});
 export interface CommandExecution {
   id?: string | undefined;
@@ -539,11 +546,11 @@ export interface CommandExecution {
   startTime?: Date | undefined;
   endTime?: Date | undefined;
   status?: string | undefined;
-  command?: string | redacted.Redacted<string> | undefined;
+  command?: redacted.Redacted<string> | undefined;
   type?: CommandType | undefined;
   exitCode?: string | undefined;
-  standardOutputContent?: string | redacted.Redacted<string> | undefined;
-  standardErrContent?: string | redacted.Redacted<string> | undefined;
+  standardOutputContent?: redacted.Redacted<string> | undefined;
+  standardErrContent?: redacted.Redacted<string> | undefined;
   logs?: LogsLocation | undefined;
   sandboxArn?: string | undefined;
 }
@@ -1124,7 +1131,7 @@ export type AuthType =
   | (string & {});
 export interface ImportSourceCredentialsInput {
   username?: string | undefined;
-  token: string | redacted.Redacted<string>;
+  token: redacted.Redacted<string>;
   serverType: ServerType;
   authType: AuthType;
   shouldOverwrite?: boolean | undefined;
@@ -1177,19 +1184,25 @@ export interface ListBuildsForProjectOutput {
   ids?: string[] | undefined;
   nextToken?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface ListCommandExecutionsForSandboxInput {
   sandboxId: string;
   maxResults?: number | undefined;
   sortOrder?: SortOrderType | undefined;
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListCommandExecutionsForSandboxOutput {
   commandExecutions?: CommandExecution[] | undefined;
   nextToken?: string | undefined;
 }
 export interface ListCuratedEnvironmentImagesInput {}
-export type PlatformType = "DEBIAN" | "AMAZON_LINUX" | "UBUNTU" | "WINDOWS_SERVER" | (string & {});
+export type PlatformType =
+  | "DEBIAN"
+  | "AMAZON_LINUX"
+  | "UBUNTU"
+  | "WINDOWS_SERVER"
+  | "ARM_LAMBDA_MICROVM"
+  | (string & {});
 export type LanguageType =
   | "JAVA"
   | "PYTHON"
@@ -1224,7 +1237,7 @@ export interface ListCuratedEnvironmentImagesOutput {
 }
 export type FleetSortByType = "NAME" | "CREATED_TIME" | "LAST_MODIFIED_TIME" | (string & {});
 export interface ListFleetsInput {
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
   maxResults?: number | undefined;
   sortOrder?: SortOrderType | undefined;
   sortBy?: FleetSortByType | undefined;
@@ -1292,7 +1305,7 @@ export interface ListSandboxesForProjectInput {
   projectName: string;
   maxResults?: number | undefined;
   sortOrder?: SortOrderType | undefined;
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListSandboxesForProjectOutput {
   ids?: string[] | undefined;
@@ -1431,7 +1444,7 @@ export interface StartBuildBatchOutput {
 }
 export interface StartCommandExecutionInput {
   sandboxId: string;
-  command: string | redacted.Redacted<string>;
+  command: redacted.Redacted<string>;
   type?: CommandType | undefined;
 }
 export interface StartCommandExecutionOutput {
@@ -1439,7 +1452,7 @@ export interface StartCommandExecutionOutput {
 }
 export interface StartSandboxInput {
   projectName?: string | undefined;
-  idempotencyToken?: string | redacted.Redacted<string> | undefined;
+  idempotencyToken?: redacted.Redacted<string> | undefined;
 }
 export interface StartSandboxOutput {
   sandbox?: Sandbox | undefined;
@@ -1559,6 +1572,7 @@ export const batchDeleteBuilds: API.OperationMethod<
   input: __S(1152, __c72, 0) as any as S.Schema<BatchDeleteBuildsInput>,
   output: __S(1153, __c72, 1) as any as S.Schema<BatchDeleteBuildsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchDeleteBuilds",
@@ -1579,6 +1593,7 @@ export const batchGetBuildBatches: API.OperationMethod<
   input: __S(1280, __c80, 0) as any as S.Schema<BatchGetBuildBatchesInput>,
   output: __S(1282, __c80, 2) as any as S.Schema<BatchGetBuildBatchesOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetBuildBatches",
@@ -1599,6 +1614,7 @@ export const batchGetBuilds: API.OperationMethod<
   input: __S(1456, __c91, 0) as any as S.Schema<BatchGetBuildsInput>,
   output: __S(1458, __c91, 2) as any as S.Schema<BatchGetBuildsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetBuilds",
@@ -1619,6 +1635,7 @@ export const batchGetCommandExecutions: API.OperationMethod<
   input: __S(1520, __c95, 0) as any as S.Schema<BatchGetCommandExecutionsInput>,
   output: __S(1521, __c95, 1) as any as S.Schema<BatchGetCommandExecutionsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetCommandExecutions",
@@ -1639,6 +1656,7 @@ export const batchGetFleets: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<BatchGetFleetsInput>,
   output: __S(2, __c0, 2) as any as S.Schema<BatchGetFleetsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetFleets",
@@ -1659,6 +1677,7 @@ export const batchGetProjects: API.OperationMethod<
   input: __S(48, __c3, 0) as any as S.Schema<BatchGetProjectsInput>,
   output: __S(50, __c3, 2) as any as S.Schema<BatchGetProjectsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetProjects",
@@ -1679,6 +1698,7 @@ export const batchGetReportGroups: API.OperationMethod<
   input: __S(112, __c7, 0) as any as S.Schema<BatchGetReportGroupsInput>,
   output: __S(114, __c7, 2) as any as S.Schema<BatchGetReportGroupsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetReportGroups",
@@ -1699,6 +1719,7 @@ export const batchGetReports: API.OperationMethod<
   input: __S(160, __c10, 0) as any as S.Schema<BatchGetReportsInput>,
   output: __S(166, __c10, 6) as any as S.Schema<BatchGetReportsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetReports",
@@ -1719,6 +1740,7 @@ export const batchGetSandboxes: API.OperationMethod<
   input: __S(176, __c11, 0) as any as S.Schema<BatchGetSandboxesInput>,
   output: __S(178, __c11, 2) as any as S.Schema<BatchGetSandboxesOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "BatchGetSandboxes",
@@ -1743,6 +1765,7 @@ export const createFleet: API.OperationMethod<
   input: __S(208, __c13, 0) as any as S.Schema<CreateFleetInput>,
   output: __S(225, __c14, 1) as any as S.Schema<CreateFleetOutput>,
   errors: [AccountLimitExceededException, InvalidInputException, ResourceAlreadyExistsException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateFleet",
@@ -1767,6 +1790,7 @@ export const createProject: API.OperationMethod<
   input: __S(240, __c15, 0) as any as S.Schema<CreateProjectInput>,
   output: __S(256, __c16, 0) as any as S.Schema<CreateProjectOutput>,
   errors: [AccountLimitExceededException, InvalidInputException, ResourceAlreadyExistsException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateProject",
@@ -1791,6 +1815,7 @@ export const createReportGroup: API.OperationMethod<
   input: __S(272, __c17, 0) as any as S.Schema<CreateReportGroupInput>,
   output: __S(288, __c18, 0) as any as S.Schema<CreateReportGroupOutput>,
   errors: [AccountLimitExceededException, InvalidInputException, ResourceAlreadyExistsException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateReportGroup",
@@ -1830,6 +1855,7 @@ export const createWebhook: API.OperationMethod<
     ResourceAlreadyExistsException,
     ResourceNotFoundException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateWebhook",
@@ -1850,6 +1876,7 @@ export const deleteBuildBatch: API.OperationMethod<
   input: __S(336, __c21, 0) as any as S.Schema<DeleteBuildBatchInput>,
   output: __S(337, __c21, 1) as any as S.Schema<DeleteBuildBatchOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBuildBatch",
@@ -1870,6 +1897,7 @@ export const deleteFleet: API.OperationMethod<
   input: __S(352, __c22, 0) as any as S.Schema<DeleteFleetInput>,
   output: __S(368, __c23, 0) as any as S.Schema<DeleteFleetOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteFleet",
@@ -1890,6 +1918,7 @@ export const deleteProject: API.OperationMethod<
   input: __S(384, __c24, 0) as any as S.Schema<DeleteProjectInput>,
   output: __S(368, __c23, 0) as any as S.Schema<DeleteProjectOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteProject",
@@ -1910,6 +1939,7 @@ export const deleteReport: API.OperationMethod<
   input: __S(400, __c25, 0) as any as S.Schema<DeleteReportInput>,
   output: __S(368, __c23, 0) as any as S.Schema<DeleteReportOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteReport",
@@ -1930,6 +1960,7 @@ export const deleteReportGroup: API.OperationMethod<
   input: __S(416, __c26, 0) as any as S.Schema<DeleteReportGroupInput>,
   output: __S(368, __c23, 0) as any as S.Schema<DeleteReportGroupOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteReportGroup",
@@ -1950,6 +1981,7 @@ export const deleteResourcePolicy: API.OperationMethod<
   input: __S(432, __c27, 0) as any as S.Schema<DeleteResourcePolicyInput>,
   output: __S(368, __c23, 0) as any as S.Schema<DeleteResourcePolicyOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteResourcePolicy",
@@ -1973,6 +2005,7 @@ export const deleteSourceCredentials: API.OperationMethod<
   input: __S(448, __c28, 0) as any as S.Schema<DeleteSourceCredentialsInput>,
   output: __S(464, __c29, 0) as any as S.Schema<DeleteSourceCredentialsOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSourceCredentials",
@@ -1999,6 +2032,7 @@ export const deleteWebhook: API.OperationMethod<
   input: __S(480, __c30, 0) as any as S.Schema<DeleteWebhookInput>,
   output: __S(368, __c23, 0) as any as S.Schema<DeleteWebhookOutput>,
   errors: [InvalidInputException, OAuthProviderException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteWebhook",
@@ -2020,6 +2054,7 @@ export const describeCodeCoverages: API.PaginatedOperationMethod<
   input: __S(496, __c31, 0) as any as S.Schema<DescribeCodeCoveragesInput>,
   output: __S(499, __c31, 3) as any as S.Schema<DescribeCodeCoveragesOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeCodeCoverages",
@@ -2050,6 +2085,7 @@ export const describeTestCases: API.PaginatedOperationMethod<
   input: __S(513, __c32, 1) as any as S.Schema<DescribeTestCasesInput>,
   output: __S(516, __c32, 4) as any as S.Schema<DescribeTestCasesOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DescribeTestCases",
@@ -2079,6 +2115,7 @@ export const getReportGroupTrend: API.OperationMethod<
   input: __S(528, __c33, 0) as any as S.Schema<GetReportGroupTrendInput>,
   output: __S(532, __c33, 4) as any as S.Schema<GetReportGroupTrendOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetReportGroupTrend",
@@ -2102,6 +2139,7 @@ export const getResourcePolicy: API.OperationMethod<
   input: __S(544, __c34, 0) as any as S.Schema<GetResourcePolicyInput>,
   output: __S(545, __c34, 1) as any as S.Schema<GetResourcePolicyOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetResourcePolicy",
@@ -2127,6 +2165,7 @@ export const importSourceCredentials: API.OperationMethod<
   input: __S(560, __c35, 0) as any as S.Schema<ImportSourceCredentialsInput>,
   output: __S(464, __c29, 0) as any as S.Schema<ImportSourceCredentialsOutput>,
   errors: [AccountLimitExceededException, InvalidInputException, ResourceAlreadyExistsException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ImportSourceCredentials",
@@ -2150,6 +2189,7 @@ export const invalidateProjectCache: API.OperationMethod<
   input: __S(576, __c36, 0) as any as S.Schema<InvalidateProjectCacheInput>,
   output: __S(368, __c23, 0) as any as S.Schema<InvalidateProjectCacheOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "InvalidateProjectCache",
@@ -2171,6 +2211,7 @@ export const listBuildBatches: API.PaginatedOperationMethod<
   input: __S(592, __c37, 0) as any as S.Schema<ListBuildBatchesInput>,
   output: __S(608, __c38, 0) as any as S.Schema<ListBuildBatchesOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBuildBatches",
@@ -2201,6 +2242,7 @@ export const listBuildBatchesForProject: API.PaginatedOperationMethod<
   input: __S(640, __c40, 0) as any as S.Schema<ListBuildBatchesForProjectInput>,
   output: __S(608, __c38, 0) as any as S.Schema<ListBuildBatchesForProjectOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBuildBatchesForProject",
@@ -2228,6 +2270,7 @@ export const listBuilds: API.PaginatedOperationMethod<
   input: __S(656, __c41, 0) as any as S.Schema<ListBuildsInput>,
   output: __S(608, __c38, 0) as any as S.Schema<ListBuildsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBuilds",
@@ -2254,6 +2297,7 @@ export const listBuildsForProject: API.PaginatedOperationMethod<
   input: __S(672, __c42, 0) as any as S.Schema<ListBuildsForProjectInput>,
   output: __S(608, __c38, 0) as any as S.Schema<ListBuildsForProjectOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBuildsForProject",
@@ -2279,6 +2323,7 @@ export const listCommandExecutionsForSandbox: API.PaginatedOperationMethod<
   input: __S(688, __c43, 0) as any as S.Schema<ListCommandExecutionsForSandboxInput>,
   output: __S(689, __c43, 1) as any as S.Schema<ListCommandExecutionsForSandboxOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCommandExecutionsForSandbox",
@@ -2305,6 +2350,7 @@ export const listCuratedEnvironmentImages: API.OperationMethod<
   input: __S(704, __c44, 0) as any as S.Schema<ListCuratedEnvironmentImagesInput>,
   output: __S(711, __c44, 7) as any as S.Schema<ListCuratedEnvironmentImagesOutput>,
   errors: [],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListCuratedEnvironmentImages",
@@ -2326,6 +2372,7 @@ export const listFleets: API.PaginatedOperationMethod<
   input: __S(720, __c45, 0) as any as S.Schema<ListFleetsInput>,
   output: __S(721, __c45, 1) as any as S.Schema<ListFleetsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListFleets",
@@ -2353,6 +2400,7 @@ export const listProjects: API.PaginatedOperationMethod<
   input: __S(736, __c46, 0) as any as S.Schema<ListProjectsInput>,
   output: __S(752, __c47, 0) as any as S.Schema<ListProjectsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListProjects",
@@ -2375,6 +2423,7 @@ export const listReportGroups: API.PaginatedOperationMethod<
   input: __S(768, __c48, 0) as any as S.Schema<ListReportGroupsInput>,
   output: __S(784, __c49, 0) as any as S.Schema<ListReportGroupsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReportGroups",
@@ -2402,6 +2451,7 @@ export const listReports: API.PaginatedOperationMethod<
   input: __S(800, __c50, 0) as any as S.Schema<ListReportsInput>,
   output: __S(816, __c51, 0) as any as S.Schema<ListReportsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReports",
@@ -2432,6 +2482,7 @@ export const listReportsForReportGroup: API.PaginatedOperationMethod<
   input: __S(832, __c52, 0) as any as S.Schema<ListReportsForReportGroupInput>,
   output: __S(816, __c51, 0) as any as S.Schema<ListReportsForReportGroupOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListReportsForReportGroup",
@@ -2459,6 +2510,7 @@ export const listSandboxes: API.PaginatedOperationMethod<
   input: __S(848, __c53, 0) as any as S.Schema<ListSandboxesInput>,
   output: __S(608, __c38, 0) as any as S.Schema<ListSandboxesOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSandboxes",
@@ -2489,6 +2541,7 @@ export const listSandboxesForProject: API.PaginatedOperationMethod<
   input: __S(864, __c54, 0) as any as S.Schema<ListSandboxesForProjectInput>,
   output: __S(608, __c38, 0) as any as S.Schema<ListSandboxesForProjectOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSandboxesForProject",
@@ -2516,6 +2569,7 @@ export const listSharedProjects: API.PaginatedOperationMethod<
   input: __S(880, __c55, 0) as any as S.Schema<ListSharedProjectsInput>,
   output: __S(752, __c47, 0) as any as S.Schema<ListSharedProjectsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSharedProjects",
@@ -2543,6 +2597,7 @@ export const listSharedReportGroups: API.PaginatedOperationMethod<
   input: __S(896, __c56, 0) as any as S.Schema<ListSharedReportGroupsInput>,
   output: __S(784, __c49, 0) as any as S.Schema<ListSharedReportGroupsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSharedReportGroups",
@@ -2569,6 +2624,7 @@ export const listSourceCredentials: API.OperationMethod<
   input: __S(912, __c57, 0) as any as S.Schema<ListSourceCredentialsInput>,
   output: __S(915, __c57, 3) as any as S.Schema<ListSourceCredentialsOutput>,
   errors: [InvalidInputException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSourceCredentials",
@@ -2593,6 +2649,7 @@ export const putResourcePolicy: API.OperationMethod<
   input: __S(928, __c58, 0) as any as S.Schema<PutResourcePolicyInput>,
   output: __S(929, __c58, 1) as any as S.Schema<PutResourcePolicyOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "PutResourcePolicy",
@@ -2617,6 +2674,7 @@ export const retryBuild: API.OperationMethod<
   input: __S(944, __c59, 0) as any as S.Schema<RetryBuildInput>,
   output: __S(960, __c60, 0) as any as S.Schema<RetryBuildOutput>,
   errors: [AccountLimitExceededException, InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RetryBuild",
@@ -2637,6 +2695,7 @@ export const retryBuildBatch: API.OperationMethod<
   input: __S(976, __c61, 0) as any as S.Schema<RetryBuildBatchInput>,
   output: __S(992, __c62, 0) as any as S.Schema<RetryBuildBatchOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "RetryBuildBatch",
@@ -2665,6 +2724,7 @@ export const startBuild: API.OperationMethod<
   input: __S(1008, __c63, 0) as any as S.Schema<StartBuildInput>,
   output: __S(960, __c60, 0) as any as S.Schema<StartBuildOutput>,
   errors: [AccountLimitExceededException, InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartBuild",
@@ -2685,6 +2745,7 @@ export const startBuildBatch: API.OperationMethod<
   input: __S(1024, __c64, 0) as any as S.Schema<StartBuildBatchInput>,
   output: __S(992, __c62, 0) as any as S.Schema<StartBuildBatchOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartBuildBatch",
@@ -2708,6 +2769,7 @@ export const startCommandExecution: API.OperationMethod<
   input: __S(1040, __c65, 0) as any as S.Schema<StartCommandExecutionInput>,
   output: __S(1041, __c65, 1) as any as S.Schema<StartCommandExecutionOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartCommandExecution",
@@ -2732,6 +2794,7 @@ export const startSandbox: API.OperationMethod<
   input: __S(1056, __c66, 0) as any as S.Schema<StartSandboxInput>,
   output: __S(1072, __c67, 0) as any as S.Schema<StartSandboxOutput>,
   errors: [AccountSuspendedException, InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartSandbox",
@@ -2755,6 +2818,7 @@ export const startSandboxConnection: API.OperationMethod<
   input: __S(1088, __c68, 0) as any as S.Schema<StartSandboxConnectionInput>,
   output: __S(1090, __c68, 2) as any as S.Schema<StartSandboxConnectionOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StartSandboxConnection",
@@ -2775,6 +2839,7 @@ export const stopBuild: API.OperationMethod<
   input: __S(1104, __c69, 0) as any as S.Schema<StopBuildInput>,
   output: __S(960, __c60, 0) as any as S.Schema<StopBuildOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopBuild",
@@ -2795,6 +2860,7 @@ export const stopBuildBatch: API.OperationMethod<
   input: __S(1120, __c70, 0) as any as S.Schema<StopBuildBatchInput>,
   output: __S(992, __c62, 0) as any as S.Schema<StopBuildBatchOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopBuildBatch",
@@ -2815,6 +2881,7 @@ export const stopSandbox: API.OperationMethod<
   input: __S(1136, __c71, 0) as any as S.Schema<StopSandboxInput>,
   output: __S(1072, __c67, 0) as any as S.Schema<StopSandboxOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "StopSandbox",
@@ -2839,6 +2906,7 @@ export const updateFleet: API.OperationMethod<
   input: __S(1200, __c75, 0) as any as S.Schema<UpdateFleetInput>,
   output: __S(225, __c14, 1) as any as S.Schema<UpdateFleetOutput>,
   errors: [AccountLimitExceededException, InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateFleet",
@@ -2859,6 +2927,7 @@ export const updateProject: API.OperationMethod<
   input: __S(1216, __c76, 0) as any as S.Schema<UpdateProjectInput>,
   output: __S(256, __c16, 0) as any as S.Schema<UpdateProjectOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateProject",
@@ -2908,6 +2977,7 @@ export const updateProjectVisibility: API.OperationMethod<
   input: __S(1232, __c77, 0) as any as S.Schema<UpdateProjectVisibilityInput>,
   output: __S(1233, __c77, 1) as any as S.Schema<UpdateProjectVisibilityOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateProjectVisibility",
@@ -2931,6 +3001,7 @@ export const updateReportGroup: API.OperationMethod<
   input: __S(1248, __c78, 0) as any as S.Schema<UpdateReportGroupInput>,
   output: __S(288, __c18, 0) as any as S.Schema<UpdateReportGroupOutput>,
   errors: [InvalidInputException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateReportGroup",
@@ -2957,6 +3028,7 @@ export const updateWebhook: API.OperationMethod<
   input: __S(1264, __c79, 0) as any as S.Schema<UpdateWebhookInput>,
   output: __S(320, __c20, 0) as any as S.Schema<UpdateWebhookOutput>,
   errors: [InvalidInputException, OAuthProviderException, ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateWebhook",

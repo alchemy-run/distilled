@@ -25,10 +25,6 @@ const tailscaleSpec: SdkSpec = {
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   union: ({ name, caseTargets, tsRef }) => [
     `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
@@ -51,7 +47,7 @@ const tailscaleSpec: SdkSpec = {
   operationDecl: {
     contextType: "TailscaleOpContext",
     commonErrorType: "TailscaleOpError",
-    commonErrorClasses: ["UnknownTailscaleError"],
+    serviceErrors: "TailscaleServiceErrors",
     protocol: "TailscaleProtocol",
     retry: "Retry.Retry",
   },
@@ -72,5 +68,6 @@ runGeneratorCli({
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: () => tailscaleSpec,
 });

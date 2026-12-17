@@ -1,0 +1,315 @@
+{
+  "description": "Add Gradle snapshots, which the spec omits. The official TypeScript SDK has them beside the Xcode and iOS snapshots (limrun-inc/typescript-sdk@1b7fd5d src/resources/snapshots.ts, `GradleSnapshots.list/get/delete` and `GradleSnapshot`). Observed on 2026-12-04: `GET /v1/organizations/{organizationId}/gradle_snapshots?limit=2` answered 200 `{\"snapshots\":[]}`; `GET` and `DELETE .../gradle_snapshots/{key}` for a missing key answered 404 `{\"message\":\"no Gradle snapshot under this key\"}`; another organization's path answered 403 `{\"message\":\"organization token does not match the requested organization\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GradleSnapshot",
+      "value": {
+        "type": "structure",
+        "members": {
+          "key": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "compatKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "archiveFormat": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "archiveSizeBytes": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "uncompressedSizeBytes": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sha256": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "publishedAt": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sourceInstanceId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "expiresAt": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A Gradle cache snapshot a Gradle instance saved."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GradleSnapshotList",
+      "value": {
+        "type": "structure",
+        "members": {
+          "snapshots": {
+            "target": "com.limrun#GradleSnapshotListSnapshotsList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "nextOffset": {
+            "target": "smithy.api#Integer"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GradleSnapshotListSnapshotsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.limrun#GradleSnapshot"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#ListGradleSnapshotsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "organizationId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "prefix": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "prefix"
+            }
+          },
+          "limit": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "limit"
+            }
+          },
+          "offset": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "offset"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetGradleSnapshotRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "organizationId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "key": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteGradleSnapshotRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "organizationId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "key": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GradleSnapshotNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The organization has no Gradle snapshot under this key.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "no Gradle snapshot under this key"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#ListGradleSnapshots",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.limrun#ListGradleSnapshotsRequest"
+        },
+        "output": {
+          "target": "com.limrun#GradleSnapshotList"
+        },
+        "errors": [
+          {
+            "target": "com.limrun#BadRequest"
+          },
+          {
+            "target": "com.limrun#Forbidden"
+          }
+        ],
+        "traits": {
+          "smithy.api#documentation": "List saved Gradle snapshots, newest publication first.",
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/v1/organizations/{organizationId}/gradle_snapshots",
+            "code": 200
+          },
+          "smithy.api#paginated": {
+            "mode": "cursor",
+            "inputToken": "offset",
+            "outputToken": "nextOffset",
+            "items": "snapshots",
+            "pageSize": "limit"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetGradleSnapshot",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.limrun#GetGradleSnapshotRequest"
+        },
+        "output": {
+          "target": "com.limrun#GradleSnapshot"
+        },
+        "errors": [
+          {
+            "target": "com.limrun#BadRequest"
+          },
+          {
+            "target": "com.limrun#Forbidden"
+          },
+          {
+            "target": "com.limrun#GradleSnapshotNotFound"
+          }
+        ],
+        "traits": {
+          "smithy.api#documentation": "Read a saved Gradle snapshot.",
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/v1/organizations/{organizationId}/gradle_snapshots/{key}",
+            "code": 200
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#DeleteGradleSnapshot",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.limrun#DeleteGradleSnapshotRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "errors": [
+          {
+            "target": "com.limrun#BadRequest"
+          },
+          {
+            "target": "com.limrun#Forbidden"
+          },
+          {
+            "target": "com.limrun#GradleSnapshotNotFound"
+          },
+          {
+            "target": "com.limrun#Conflict"
+          }
+        ],
+        "traits": {
+          "smithy.api#documentation": "Delete a Gradle snapshot's archive and record. Running instances can save this key again.",
+          "smithy.api#http": {
+            "method": "DELETE",
+            "uri": "/v1/organizations/{organizationId}/gradle_snapshots/{key}",
+            "code": 200
+          }
+        }
+      }
+    }
+  ]
+}

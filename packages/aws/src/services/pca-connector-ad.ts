@@ -6,6 +6,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -20,7 +21,7 @@ const auth = /*@__PURE__*/ T.AwsAuthSigv4({ name: "pca-connector-ad" });
 const ver = /*@__PURE__*/ T.ServiceVersion("2018-05-10");
 const proto = /*@__PURE__*/ T.AwsProtocolsRestJson1();
 const rules = /*@__PURE__*/ T.EndpointResolver((p, _) => {
-  const { Region, UseDualStack = false, UseFIPS = false, Endpoint } = p;
+  const { UseDualStack = false, UseFIPS = false, Endpoint, Region } = p;
   const e = (u: unknown, p = {}, h = {}): T.EndpointResolverResult => ({
     type: "endpoint" as const,
     endpoint: { url: u as string, properties: p, headers: h },
@@ -42,6 +43,22 @@ const rules = /*@__PURE__*/ T.EndpointResolver((p, _) => {
     {
       const PartitionResult = _.partition(Region);
       if (PartitionResult != null && PartitionResult !== false) {
+        if (
+          _.getAttr(PartitionResult, "name") === "aws-us-gov" &&
+          UseFIPS === true &&
+          UseDualStack === false
+        ) {
+          return e(`https://pca-connector-ad.${Region}.${_.getAttr(PartitionResult, "dnsSuffix")}`);
+        }
+        if (
+          _.getAttr(PartitionResult, "name") === "aws-us-gov" &&
+          UseFIPS === true &&
+          UseDualStack === true
+        ) {
+          return e(
+            `https://pca-connector-ad.${Region}.${_.getAttr(PartitionResult, "dualStackDnsSuffix")}`,
+          );
+        }
         if (UseFIPS === true && UseDualStack === true) {
           if (
             true === _.getAttr(PartitionResult, "supportsFIPS") &&
@@ -55,7 +72,7 @@ const rules = /*@__PURE__*/ T.EndpointResolver((p, _) => {
             "FIPS and DualStack are enabled, but this partition does not support one or both",
           );
         }
-        if (UseFIPS === true) {
+        if (UseFIPS === true && UseDualStack === false) {
           if (_.getAttr(PartitionResult, "supportsFIPS") === true) {
             return e(
               `https://pca-connector-ad-fips.${Region}.${_.getAttr(PartitionResult, "dnsSuffix")}`,
@@ -63,7 +80,7 @@ const rules = /*@__PURE__*/ T.EndpointResolver((p, _) => {
           }
           return err("FIPS is enabled but this partition does not support FIPS");
         }
-        if (UseDualStack === true) {
+        if (UseFIPS === false && UseDualStack === true) {
           if (true === _.getAttr(PartitionResult, "supportsDualStack")) {
             return e(
               `https://pca-connector-ad.${Region}.${_.getAttr(PartitionResult, "dualStackDnsSuffix")}`,
@@ -611,6 +628,7 @@ export type ServicePrincipalNameStatusReason =
   | "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT"
   | "SPN_LIMIT_EXCEEDED"
   | "INTERNAL_FAILURE"
+  | "DIRECTORY_NOT_ACTIVE"
   | (string & {});
 export interface ServicePrincipalName {
   DirectoryRegistrationArn?: string | undefined;
@@ -790,8 +808,8 @@ export interface UpdateTemplateGroupAccessControlEntryRequest {
 export interface UpdateTemplateGroupAccessControlEntryResponse {}
 export type ValidationExceptionReason =
   | "FIELD_VALIDATION_FAILED"
-  | "INVALID_CA_SUBJECT"
   | "INVALID_PERMISSION"
+  | "INVALID_CA_SUBJECT"
   | "INVALID_STATE"
   | "MISMATCHED_CONNECTOR"
   | "MISMATCHED_VPC"
@@ -809,8 +827,7 @@ export type CreateConnectorError =
   | ValidationException
   | CommonErrors;
 /**
- * Creates a connector between Amazon Web Services Private CA and an Active Directory. You must specify the private CA,
- * directory ID, and security groups.
+ * Creates a connector between Amazon Web Services Private CA and an Active Directory. You must specify the private CA, directory ID, and security groups.
  */
 export const createConnector: API.OperationMethod<
   CreateConnectorRequest & RegionInput,
@@ -829,6 +846,7 @@ export const createConnector: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateConnector",
@@ -845,8 +863,7 @@ export type CreateDirectoryRegistrationError =
   | ValidationException
   | CommonErrors;
 /**
- * Creates a directory registration that authorizes communication between Amazon Web Services Private CA and an
- * Active Directory
+ * Creates a directory registration that authorizes communication between Amazon Web Services Private CA and an Active Directory
  */
 export const createDirectoryRegistration: API.OperationMethod<
   CreateDirectoryRegistrationRequest & RegionInput,
@@ -864,6 +881,7 @@ export const createDirectoryRegistration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDirectoryRegistration",
@@ -880,9 +898,7 @@ export type CreateServicePrincipalNameError =
   | ValidationException
   | CommonErrors;
 /**
- * Creates a service principal name (SPN) for the service account in Active Directory. Kerberos
- * authentication uses SPNs to associate a service instance with a service sign-in
- * account.
+ * Creates a service principal name (SPN) for the service account in Active Directory. Kerberos authentication uses SPNs to associate a service instance with a service sign-in account.
  */
 export const createServicePrincipalName: API.OperationMethod<
   CreateServicePrincipalNameRequest & RegionInput,
@@ -900,6 +916,7 @@ export const createServicePrincipalName: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateServicePrincipalName",
@@ -917,8 +934,7 @@ export type CreateTemplateError =
   | ValidationException
   | CommonErrors;
 /**
- * Creates an Active Directory compatible certificate template. The connectors issues certificates
- * using these templates based on the requester's Active Directory group membership.
+ * Creates an Active Directory compatible certificate template. The connectors issues certificates using these templates based on the requester's Active Directory group membership.
  */
 export const createTemplate: API.OperationMethod<
   CreateTemplateRequest & RegionInput,
@@ -937,6 +953,7 @@ export const createTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTemplate",
@@ -954,8 +971,7 @@ export type CreateTemplateGroupAccessControlEntryError =
   | ValidationException
   | CommonErrors;
 /**
- * Create a group access control entry. Allow or deny Active Directory groups from enrolling and/or
- * autoenrolling with the template based on the group security identifiers (SIDs).
+ * Create a group access control entry. Allow or deny Active Directory groups from enrolling and/or autoenrolling with the template based on the group security identifiers (SIDs).
  */
 export const createTemplateGroupAccessControlEntry: API.OperationMethod<
   CreateTemplateGroupAccessControlEntryRequest & RegionInput,
@@ -974,6 +990,7 @@ export const createTemplateGroupAccessControlEntry: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTemplateGroupAccessControlEntry",
@@ -990,11 +1007,7 @@ export type DeleteConnectorError =
   | ValidationException
   | CommonErrors;
 /**
- * Deletes a connector for Active Directory. You must provide the Amazon Resource Name (ARN) of the
- * connector that you want to delete. You can find the ARN by calling the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors
- * action. Deleting a connector does not deregister your directory with Amazon Web Services Private CA. You can
- * deregister your directory by calling the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration
- * action.
+ * Deletes a connector for Active Directory. You must provide the Amazon Resource Name (ARN) of the connector that you want to delete. You can find the ARN by calling the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors action. Deleting a connector does not deregister your directory with Amazon Web Services Private CA. You can deregister your directory by calling the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration action.
  */
 export const deleteConnector: API.OperationMethod<
   DeleteConnectorRequest & RegionInput,
@@ -1012,6 +1025,7 @@ export const deleteConnector: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteConnector",
@@ -1027,8 +1041,7 @@ export type DeleteDirectoryRegistrationError =
   | ValidationException
   | CommonErrors;
 /**
- * Deletes a directory registration. Deleting a directory registration deauthorizes
- * Amazon Web Services Private CA with the directory.
+ * Deletes a directory registration. Deleting a directory registration deauthorizes Amazon Web Services Private CA with the directory.
  */
 export const deleteDirectoryRegistration: API.OperationMethod<
   DeleteDirectoryRegistrationRequest & RegionInput,
@@ -1045,6 +1058,7 @@ export const deleteDirectoryRegistration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDirectoryRegistration",
@@ -1060,8 +1074,7 @@ export type DeleteServicePrincipalNameError =
   | ValidationException
   | CommonErrors;
 /**
- * Deletes the service principal name (SPN) used by a connector to authenticate with your
- * Active Directory.
+ * Deletes the service principal name (SPN) used by a connector to authenticate with your Active Directory.
  */
 export const deleteServicePrincipalName: API.OperationMethod<
   DeleteServicePrincipalNameRequest & RegionInput,
@@ -1078,6 +1091,7 @@ export const deleteServicePrincipalName: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteServicePrincipalName",
@@ -1094,8 +1108,7 @@ export type DeleteTemplateError =
   | ValidationException
   | CommonErrors;
 /**
- * Deletes a template. Certificates issued using the template are still valid until they
- * are revoked or expired.
+ * Deletes a template. Certificates issued using the template are still valid until they are revoked or expired.
  */
 export const deleteTemplate: API.OperationMethod<
   DeleteTemplateRequest & RegionInput,
@@ -1113,6 +1126,7 @@ export const deleteTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTemplate",
@@ -1147,6 +1161,7 @@ export const deleteTemplateGroupAccessControlEntry: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTemplateGroupAccessControlEntry",
@@ -1162,8 +1177,7 @@ export type GetConnectorError =
   | ValidationException
   | CommonErrors;
 /**
- * Lists information about your connector. You specify the connector on input by its ARN
- * (Amazon Resource Name).
+ * Lists information about your connector. You specify the connector on input by its ARN (Amazon Resource Name).
  */
 export const getConnector: API.OperationMethod<
   GetConnectorRequest & RegionInput,
@@ -1180,6 +1194,7 @@ export const getConnector: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetConnector",
@@ -1212,6 +1227,7 @@ export const getDirectoryRegistration: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDirectoryRegistration",
@@ -1227,8 +1243,7 @@ export type GetServicePrincipalNameError =
   | ValidationException
   | CommonErrors;
 /**
- * Lists the service principal name that the connector uses to authenticate with
- * Active Directory.
+ * Lists the service principal name that the connector uses to authenticate with Active Directory.
  */
 export const getServicePrincipalName: API.OperationMethod<
   GetServicePrincipalNameRequest & RegionInput,
@@ -1245,6 +1260,7 @@ export const getServicePrincipalName: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetServicePrincipalName",
@@ -1260,8 +1276,7 @@ export type GetTemplateError =
   | ValidationException
   | CommonErrors;
 /**
- * Retrieves a certificate template that the connector uses to issue certificates from a
- * private CA.
+ * Retrieves a certificate template that the connector uses to issue certificates from a private CA.
  */
 export const getTemplate: API.OperationMethod<
   GetTemplateRequest & RegionInput,
@@ -1278,6 +1293,7 @@ export const getTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTemplate",
@@ -1310,6 +1326,7 @@ export const getTemplateGroupAccessControlEntry: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTemplateGroupAccessControlEntry",
@@ -1341,6 +1358,7 @@ export const listConnectors: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListConnectors",
@@ -1361,8 +1379,7 @@ export type ListDirectoryRegistrationsError =
   | ValidationException
   | CommonErrors;
 /**
- * Lists the directory registrations that you created by using the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration
- * action.
+ * Lists the directory registrations that you created by using the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration action.
  */
 export const listDirectoryRegistrations: API.PaginatedOperationMethod<
   ListDirectoryRegistrationsRequest & RegionInput,
@@ -1379,6 +1396,7 @@ export const listDirectoryRegistrations: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDirectoryRegistrations",
@@ -1400,8 +1418,7 @@ export type ListServicePrincipalNamesError =
   | ValidationException
   | CommonErrors;
 /**
- * Lists the service principal names that the connector uses to authenticate with
- * Active Directory.
+ * Lists the service principal names that the connector uses to authenticate with Active Directory.
  */
 export const listServicePrincipalNames: API.PaginatedOperationMethod<
   ListServicePrincipalNamesRequest & RegionInput,
@@ -1419,6 +1436,7 @@ export const listServicePrincipalNames: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListServicePrincipalNames",
@@ -1457,6 +1475,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -1490,6 +1509,7 @@ export const listTemplateGroupAccessControlEntries: API.PaginatedOperationMethod
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTemplateGroupAccessControlEntries",
@@ -1529,6 +1549,7 @@ export const listTemplates: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTemplates",
@@ -1567,6 +1588,7 @@ export const tagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -1599,6 +1621,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -1633,6 +1656,7 @@ export const updateTemplate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateTemplate",
@@ -1667,6 +1691,7 @@ export const updateTemplateGroupAccessControlEntry: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateTemplateGroupAccessControlEntry",

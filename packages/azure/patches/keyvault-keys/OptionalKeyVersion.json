@@ -1,0 +1,45 @@
+{
+  "description": "The spec marks `{key-version}` required on the key operations, but Key Vault documents it as optional: an empty segment addresses the latest version, as on GetKey. Make it optional on every operation that takes it, so callers can target the latest version without an empty path label (which the protocol rejects).",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#DecryptRequest/members/keyVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#EncryptRequest/members/keyVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#ReleaseRequest/members/keyVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#SecureunwrapkeyRequest/members/keyVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#SecurewrapkeyRequest/members/keyVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#SignRequest/members/keyVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#UnwrapKeyRequest/members/keyVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#UpdateKeyRequest/members/keyVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#VerifyRequest/members/keyVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_keys#WrapKeyRequest/members/keyVersion/traits/smithy.api#required"
+    }
+  ]
+}

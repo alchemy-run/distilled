@@ -1,0 +1,63 @@
+{
+  "description": "openapi.json now has GET /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts with its `tags` filter, but not its pagination. Measured on the live API 2026-11-07 (`result_info: { count, cursor }`): `limit` sets the page size (`per_page` and `page` are ignored), `result_info.cursor` is the last script's name, and passing it back as `cursor` returns the next page; an empty cursor ends the list. Add `limit` and `cursor` and the cursor pagination, and the typed DispatchNamespaceNotFound error the SDK carried before the OpenAPI move. The list items are the script objects themselves (measured 2026-11-07, the op distilled hand-authored before the OpenAPI move: `result` holds script objects, which that op typed with the script shape of the get response), so `result` is retargeted from the `workers_namespace-script-response` wrapper that openapi.json declares to a list of `WorkersScriptResponseOutput`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsRequest/members/limit",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "How many scripts to return per page.",
+          "smithy.api#httpQuery": "limit"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsRequest/members/cursor",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The `result_info.cursor` of the previous page.",
+          "smithy.api#httpQuery": "cursor"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScripts/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_for_platforms#DispatchNamespaceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScripts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "resultInfo.cursor",
+        "items": "result",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponseScriptList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.cloudflare.workers_for_platforms#WorkersScriptResponseOutput"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponse/members/result/target",
+      "value": "com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponseScriptList"
+    }
+  ]
+}

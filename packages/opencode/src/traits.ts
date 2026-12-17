@@ -10,6 +10,8 @@ export {
   Body,
   Header,
   Query,
+  DeepObject,
+  QueryParams,
   Label,
   Http,
   ResponseCode,
@@ -44,3 +46,12 @@ export {
   rawResponseSymbol,
   rawResponseRootSymbol,
 } from "@distilled.cloud/core/protocol-rest";
+
+import { make as makeSse } from "@distilled.cloud/core/sse";
+
+/**
+ * The framing of OpenCode's event streams (`subscribeEvent`, the session
+ * log): each Server-Sent Event is one message, `{ id?, event, data }`, with
+ * `data` parsed from its JSON line.
+ */
+export const sseEvents = /*@__PURE__*/ makeSse({ envelope: true });

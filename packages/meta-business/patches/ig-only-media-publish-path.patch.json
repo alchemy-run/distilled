@@ -1,0 +1,10 @@
+{
+  "description": "IGUserForIGOnlyAPI's publish edge is `media_publish`. The node spec names it `mediapublish`, so the operation posts to `/{ig_user_for_ig_only_api_id}/mediapublish`, which the Graph API does not serve. Meta's content publishing guide gives `POST /<IG_ID>/media_publish` for Instagram API with Instagram Login and with Facebook Login alike (https://developers.facebook.com/docs/instagram-platform/content-publishing/), the path IGUser's own operation already has.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#CreateIGUserForIGOnlyAPIMediapublish/traits/smithy.api#http/uri",
+      "value": "/{ig_user_for_ig_only_api_id}/media_publish"
+    }
+  ]
+}

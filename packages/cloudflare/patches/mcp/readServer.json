@@ -1,0 +1,20 @@
+{
+  "description": "Align zero_trust#AccessAiControlsMcpServersRead with distilled cloudflare/zero-trust readAccessAiControlMcpServer",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mcp#ReadServer/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mcp#McpServerNotFound"
+        },
+        {
+          "target": "com.cloudflare.mcp#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.mcp#McpServerInvalidId"
+        }
+      ]
+    }
+  ]
+}

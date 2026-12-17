@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownMuxError } from "../errors.ts";
+import { MuxServiceErrors } from "../errors.ts";
 import { paginatePage } from "../pagination.ts";
 import { MuxProtocol, type MuxOpError, type MuxOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: SystemErrorResponse | UnauthorizedResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -60,7 +63,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: UnauthorizedResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -80,7 +86,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: SystemErrorResponse | UnauthorizedResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class PreconditionFailed
@@ -96,7 +105,27 @@ export class PreconditionFailed
     [{ status: 412 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: UnauthorizedResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class WebhookAddressInUse
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<WebhookAddressInUse>()("WebhookAddressInUse", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(9, __c1, 1)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError, C.withAlreadyExistsError),
+    [{ status: 400, message: { includes: "webhook with this address already exists" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: SystemErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateSigningKeyRequest {}
@@ -106,7 +135,7 @@ export interface SigningKey {
   /** Time at which the object was created. Measured in seconds since the Unix epoch. */
   created_at: string;
   /** A Base64 encoded private key that can be used with the RS256 algorithm when creating a [JWT](https://jwt.io/). **Note that this value is only returned once when creating a URL signing key.** */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
 }
 export interface SigningKeyResponse {
   data: SigningKey;
@@ -125,10 +154,10 @@ export interface Webhook {
   /** Time at which the webhook was created, as an ISO 8601 UTC datetime. */
   created_at: string;
   /** Secret used to verify that webhook payloads were sent by Mux. **Note that this value is only returned once when creating a webhook.** */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface WebhookResponse {
-  data?: Webhook | undefined;
+  data: Webhook;
 }
 export interface DeleteSigningKeyRequest {
   /** The ID of the signing key. */
@@ -263,16 +292,17 @@ export const createSigningKey: API.OperationMethod<
   CreateSigningKeyError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CreateSigningKeyRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<SigningKeyResponse>,
-  errors: [UnknownMuxError],
+  input: __S(64, __c8, 0) as any as S.Schema<CreateSigningKeyRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<SigningKeyResponse>,
+  errors: [],
+  serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSigningKey",
 }));
 
-export type CreateWebhookError = BadRequest | MuxOpError;
+export type CreateWebhookError = BadRequest | WebhookAddressInUse | MuxOpError;
 /** Create a webhook Creates a new webhook for the current environment. New webhooks start out enabled. The `address` must be unique among the environment's webhooks. **The `signing_secret` is only returned in this response and cannot be retrieved again.** Store it securely and use it to verify that webhook payloads were sent by Mux. */
 export const createWebhook: API.OperationMethod<
   CreateWebhookRequest,
@@ -280,9 +310,10 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<WebhookResponse>,
-  errors: [BadRequest, UnknownMuxError],
+  input: __S(88, __c11, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<WebhookResponse>,
+  errors: [BadRequest, WebhookAddressInUse],
+  serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -297,9 +328,10 @@ export const deleteSigningKey: API.OperationMethod<
   DeleteSigningKeyError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DeleteSigningKeyRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteSigningKeyResponse>,
-  errors: [UnknownMuxError],
+  input: __S(112, __c14, 0) as any as S.Schema<DeleteSigningKeyRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<DeleteSigningKeyResponse>,
+  errors: [],
+  serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -314,9 +346,10 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteWebhookResponse>,
-  errors: [NotFound, UnknownMuxError],
+  input: __S(128, __c16, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<DeleteWebhookResponse>,
+  errors: [NotFound],
+  serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -331,9 +364,10 @@ export const getSigningKey: API.OperationMethod<
   GetSigningKeyError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetSigningKeyRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<SigningKeyResponse>,
-  errors: [UnknownMuxError],
+  input: __S(136, __c17, 0) as any as S.Schema<GetSigningKeyRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<SigningKeyResponse>,
+  errors: [],
+  serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -348,9 +382,10 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<WebhookResponse>,
-  errors: [NotFound, UnknownMuxError],
+  input: __S(16, __c2, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<WebhookResponse>,
+  errors: [NotFound],
+  serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -365,9 +400,10 @@ export const getWhoami: API.OperationMethod<
   GetWhoamiError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetWhoamiRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<WhoAmIResponse>,
-  errors: [UnknownMuxError],
+  input: __S(24, __c3, 0) as any as S.Schema<GetWhoamiRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<WhoAmIResponse>,
+  errors: [],
+  serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -384,9 +420,10 @@ export const listSigningKeys: API.PaginatedOperationMethod<
   SigningKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<ListSigningKeysRequest>,
-    output: __S(26, __c3, 2) as any as S.Schema<ListSigningKeysResponse>,
-    errors: [UnknownMuxError],
+    input: __S(32, __c4, 0) as any as S.Schema<ListSigningKeysRequest>,
+    output: __S(34, __c4, 2) as any as S.Schema<ListSigningKeysResponse>,
+    errors: [],
+    serviceErrors: MuxServiceErrors,
     protocol: MuxProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -411,9 +448,10 @@ export const listUsageExports: API.PaginatedOperationMethod<
   UsageExport
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c4, 0) as any as S.Schema<ListUsageExportsRequest>,
-    output: __S(36, __c4, 4) as any as S.Schema<ListUsageExportsResponse>,
-    errors: [BadRequest, Forbidden, NotFound, PreconditionFailed, UnknownMuxError],
+    input: __S(40, __c5, 0) as any as S.Schema<ListUsageExportsRequest>,
+    output: __S(44, __c5, 4) as any as S.Schema<ListUsageExportsResponse>,
+    errors: [BadRequest, Forbidden, NotFound, PreconditionFailed],
+    serviceErrors: MuxServiceErrors,
     protocol: MuxProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -433,9 +471,10 @@ export const listWebhooks: API.PaginatedOperationMethod<
   Webhook
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListWebhooksRequest>,
-    output: __S(42, __c5, 2) as any as S.Schema<ListWebhooksResponse>,
-    errors: [BadRequest, UnknownMuxError],
+    input: __S(48, __c6, 0) as any as S.Schema<ListWebhooksRequest>,
+    output: __S(50, __c6, 2) as any as S.Schema<ListWebhooksResponse>,
+    errors: [BadRequest],
+    serviceErrors: MuxServiceErrors,
     protocol: MuxProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -445,7 +484,7 @@ export const listWebhooks: API.PaginatedOperationMethod<
   paginatePage,
 ) as any;
 
-export type UpdateWebhookError = BadRequest | NotFound | MuxOpError;
+export type UpdateWebhookError = BadRequest | NotFound | WebhookAddressInUse | MuxOpError;
 /** Update a webhook Updates the address and/or enabled status of an existing webhook. Omitted fields are left unchanged; at least one of `address` or `enabled` must be provided. The new `address` must be unique among the environment's webhooks. */
 export const updateWebhook: API.OperationMethod<
   UpdateWebhookRequest,
@@ -453,9 +492,10 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   MuxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<WebhookResponse>,
-  errors: [BadRequest, NotFound, UnknownMuxError],
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<WebhookResponse>,
+  errors: [BadRequest, NotFound, WebhookAddressInUse],
+  serviceErrors: MuxServiceErrors,
   protocol: MuxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -490,6 +530,16 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          WEBHOOK_ID: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/system/v1/webhooks/{WEBHOOK_ID}", code: 200 })),
+      ).annotate({ identifier: "GetWebhookRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/system/v1/whoami", code: 200 })),
       ).annotate({ identifier: "GetWhoamiRequest" });
     case 1:
@@ -507,13 +557,13 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(17, __c2, 1),
+          data: __S(25, __c3, 1),
           total_row_count: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "WhoAmIResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -523,16 +573,16 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/system/v1/signing-keys", code: 200 })),
       ).annotate({ identifier: "ListSigningKeysRequest" });
     case 1:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(25, __c3, 1),
+          data: __S(33, __c4, 1),
         }),
       ).annotate({ identifier: "ListSigningKeysResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -553,7 +603,7 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "UsageExport" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(41, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -566,13 +616,13 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(34, __c4, 2),
-          meta: __S(35, __c4, 3),
+          data: __S(42, __c5, 2),
+          meta: __S(43, __c5, 3),
         }),
       ).annotate({ identifier: "ListUsageExportsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -582,11 +632,11 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/system/v1/webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(96, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(41, __c5, 1),
+          data: __S(49, __c6, 1),
           total_row_count: S.optional(S.Number),
           page: S.optional(S.Number),
           limit: S.optional(S.Number),
@@ -594,7 +644,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ListWebhooksResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -606,7 +656,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -614,17 +664,17 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateSigningKeyRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(72, __c9, 0),
+          data: __S(80, __c10, 0),
         }),
       ).annotate({ identifier: "SigningKeyResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -636,7 +686,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "SigningKey" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -646,7 +696,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -660,17 +710,17 @@ function __c11(j: number): any {
       ).annotate({ identifier: "Webhook" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(88, __c11, 0)),
+          data: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "WebhookResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -682,13 +732,13 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteSigningKeyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteSigningKeyResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -698,7 +748,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -708,16 +758,6 @@ function __c16(j: number): any {
           T.Http({ method: "GET", uri: "/system/v1/signing-keys/{SIGNING_KEY_ID}", code: 200 }),
         ),
       ).annotate({ identifier: "GetSigningKeyRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WEBHOOK_ID: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/system/v1/webhooks/{WEBHOOK_ID}", code: 200 })),
-      ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -1,0 +1,10 @@
+{
+  "description": "The authorization code the token endpoint exchanges for an access token is a one-time credential (authorization-code-flow, step 3): keep it Redacted like `client_secret` and `refresh_token`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateAccessTokenRequest/members/code/traits",
+      "value": { "smithy.api#sensitive": {} }
+    }
+  ]
+}

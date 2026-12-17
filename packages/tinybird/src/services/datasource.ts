@@ -3,7 +3,7 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownTinybirdError } from "../errors.ts";
+import { TinybirdServiceErrors } from "../errors.ts";
 import { TinybirdProtocol, type TinybirdOpError, type TinybirdOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -64,7 +64,7 @@ export interface CreateDatasourceRequest {
   /** Default: `false`. When using `true` and sending the data in the request body, Tinybird will return block status while loading using Line-delimited JSON. */
   progress?: string | undefined;
   /** Auth token with create or append permissions. Required only if no Bearer Authorization header is found */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Default: `true` The `type_guessing` parameter is not taken into account when replacing or appending data to an existing Data Source. When using `false` all columns are created as `String` otherwise it tries to guess the column types based on the CSV contents. Sometimes you are not familiar with the data and the first step is to get familiar with it: by disabling the type guessing, we enable you to quickly import everything as strings that you can explore with SQL and cast to the right type or shape in whatever way you see fit via a Pipe. */
   type_guessing?: string | undefined;
   /** Optional. Enables returning debug information from logs. It can include `blocks`, `block_log` and/or `hook_log` */
@@ -107,7 +107,7 @@ export interface DeleteDatasourceRequest {
   /** Default: `false`. It allows you to test the deletion. When using `true` it will execute all deletion validations and return the possible affected materializations and other dependencies of a given Data Source. */
   dry_run?: string | undefined;
   /** Auth token. Only required if no Bearer Authorization header is sent. It must have `DROP:datasource_name` scope for the given Data Source. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type DeleteDatasourceResponseBodyMap = { [key: string]: unknown | undefined };
 export type DeleteDatasourceResponse = DeleteDatasourceResponseBodyMap;
@@ -143,7 +143,7 @@ export interface UpdateDatasourceRequest {
   /** new name for the Data Source */
   name?: string | undefined;
   /** Auth token. Only required if no Bearer Authorization header is sent. It should have `DATASOURCES:CREATE` scope for the given Data Source */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Connector ID to link it to */
   connector?: string | undefined;
   /** Optional: custom query to collect from the external data source */
@@ -161,7 +161,8 @@ export const alterDatasource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AlterDatasourceRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<AlterDatasourceResponse>,
-  errors: [UnknownTinybirdError],
+  errors: [],
+  serviceErrors: TinybirdServiceErrors,
   protocol: TinybirdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -178,7 +179,8 @@ export const createDatasource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c2, 0) as any as S.Schema<CreateDatasourceRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<CreateDatasourceResponse>,
-  errors: [UnknownTinybirdError],
+  errors: [],
+  serviceErrors: TinybirdServiceErrors,
   protocol: TinybirdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -195,7 +197,8 @@ export const deleteDatasource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6, __c3, 0) as any as S.Schema<DeleteDatasourceRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<DeleteDatasourceResponse>,
-  errors: [UnknownTinybirdError],
+  errors: [],
+  serviceErrors: TinybirdServiceErrors,
   protocol: TinybirdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -212,7 +215,8 @@ export const deleteDatasourceRows: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c4, 0) as any as S.Schema<DeleteDatasourceRowsRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<DeleteDatasourceRowsResponse>,
-  errors: [UnknownTinybirdError],
+  errors: [],
+  serviceErrors: TinybirdServiceErrors,
   protocol: TinybirdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -229,7 +233,8 @@ export const getDatasource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10, __c5, 0) as any as S.Schema<GetDatasourceRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<GetDatasourceResponse>,
-  errors: [UnknownTinybirdError],
+  errors: [],
+  serviceErrors: TinybirdServiceErrors,
   protocol: TinybirdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -246,7 +251,8 @@ export const listDatasources: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c6, 0) as any as S.Schema<ListDatasourcesRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<ListDatasourcesResponse>,
-  errors: [UnknownTinybirdError],
+  errors: [],
+  serviceErrors: TinybirdServiceErrors,
   protocol: TinybirdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -263,7 +269,8 @@ export const truncateDatasource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14, __c7, 0) as any as S.Schema<TruncateDatasourceRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<TruncateDatasourceResponse>,
-  errors: [UnknownTinybirdError],
+  errors: [],
+  serviceErrors: TinybirdServiceErrors,
   protocol: TinybirdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -280,7 +287,8 @@ export const updateDatasource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c8, 0) as any as S.Schema<UpdateDatasourceRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<UpdateDatasourceResponse>,
-  errors: [UnknownTinybirdError],
+  errors: [],
+  serviceErrors: TinybirdServiceErrors,
   protocol: TinybirdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,

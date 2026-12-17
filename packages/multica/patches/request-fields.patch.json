@@ -1,0 +1,33 @@
+{
+  "description": "Request fields Multica's typed client declares stricter than the server reads them. `SetAgentRuntimeSkillEnabled.name` and `UpdateAgentApps.apps[].level` are optional: the handlers decode them into plain Go strings, `name` is trimmed and may be empty, and an empty `level` becomes the agent's default level (server/internal/handler/agent_runtime_skills.go, connected_apps.go in multica-ai/multica@6a42e75). A live PUT /api/agents/{id}/runtime-skills/enabled without `name` returned 204 on 2026-12-07. `CreateProject.icon`, `CreateAutopilot.issue_title_template` and the `label` of a project resource on create accept `null`, as their update requests already declare: POST /api/projects with `\"icon\": null`, POST /api/autopilots with `\"issue_title_template\": null` and POST /api/projects/{id}/resources with `\"label\": null` each returned 201 on 2026-12-07.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#SetAgentRuntimeSkillEnabledRequest/members/name/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#UpdateAgentAppsRequestAppsItem/members/level/traits/smithy.api#required"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#CreateProjectRequest/members/icon/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#CreateAutopilotRequest/members/issue_title_template/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#CreateProjectResourceRequest/members/label/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#CreateProjectResourceRequest2/members/label/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    }
+  ]
+}

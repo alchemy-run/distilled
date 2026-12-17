@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the HydraDB Smithy model into the HydraDB Effect SDK.
  *
@@ -12,6 +11,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * names its docs, curl examples and webhook payloads use), so no member
  * renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -49,16 +50,12 @@ const hydraDbSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (webhook signing secrets, connector credentials):
-  // the schema member carries T.SensitiveValue; the REST protocol delivers
-  // Redacted values and accepts string | Redacted on input.
+  // Sensitive strings (webhook signing secrets, connector credentials): the
+  // schema member carries T.SensitiveValue; the protocol wraps decoded values
+  // in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // `oneOf`/`anyOf` unions get a schema per arm, validated as written.
   unionStyle: "untagged",
@@ -66,10 +63,7 @@ const hydraDbSpec: SdkSpec = {
   operationDecl: {
     contextType: "HydraDBOpContext",
     commonErrorType: "HydraDBOpError",
-    // No per-status error classes beyond 413/415: every failure is the shared
-    // envelope, so every status rides HydraDBOpError and the protocol picks
-    // the class (see src/errors.ts).
-    commonErrorClasses: ["UnknownHydraDBError"],
+    serviceErrors: "HydraDBServiceErrors",
     protocol: "HydraDBProtocol",
     retry: "Retry.Retry",
   },

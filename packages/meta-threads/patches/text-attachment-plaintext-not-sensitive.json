@@ -1,0 +1,21 @@
+{
+  "description": "`text_attachment.plaintext` is the long-form text of a post's text attachment (\"Text attachments allow you to share long-form writing in a post or a reply with up to 10,000 characters\", https://developers.facebook.com/documentation/threads/create-posts/text-attachments). It is public post content. The converter marks every member named `plaintext` sensitive; this removes the mark so the value stays a plain string.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.threads#GetMediaResponseTextAttachment/members/plaintext/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.threads#ListUserThreadsResponseDataItemTextAttachment/members/plaintext/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.threads#ListUserMentionsResponseDataItemTextAttachment/members/plaintext/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.meta.threads#ListUserGhostPostsResponseDataItemTextAttachment/members/plaintext/traits/smithy.api#sensitive"
+    }
+  ]
+}

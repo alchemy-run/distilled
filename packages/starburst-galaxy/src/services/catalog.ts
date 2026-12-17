@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { UnknownStarburstGalaxyError } from "../errors.ts";
+import { StarburstGalaxyServiceErrors } from "../errors.ts";
 import { paginateToken } from "../pagination.ts";
 import {
   StarburstGalaxyProtocol,
@@ -39,7 +39,12 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -49,7 +54,12 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -59,7 +69,12 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +84,12 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateBigQueryCatalogRequest {
   /** Catalog name */
@@ -81,12 +101,21 @@ export interface CreateBigQueryCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text BigQuery JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   /** The Google Cloud Project ID. Mutually required with parentProjectId */
   projectId?: string | undefined;
   /** The Google Cloud Project ID to bill for the export. Mutually required with projectId */
   parentProjectId?: string | undefined;
 }
+/** Tags assigned directly to this catalog (read only) */
+export interface TagName {
+  /** Tag ID (read only) */
+  tagId: string;
+  /** Tag name (read only) */
+  name: string;
+}
+/** Tags assigned directly to this catalog (read only) */
+export type BigQueryCatalogTagsList = Array<TagName>;
 /** A catalog connecting to BigQuery */
 export interface BigQueryCatalog {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -102,14 +131,15 @@ export interface BigQueryCatalog {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text BigQuery JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   /** The Google Cloud Project ID. Mutually required with parentProjectId */
   projectId?: string | undefined;
   /** The Google Cloud Project ID to bill for the export. Mutually required with projectId */
   parentProjectId?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: BigQueryCatalogTagsList | undefined;
 }
-/** Cassandra cloud kind. Defaults to AWS. */
-export type CreateCassandraCatalogRequestCloudKind = "AWS" | "AZURE" | "GCP";
+export type CloudKind = "AWS" | "AZURE" | "GCP";
 export type CreateCassandraCatalogRequestApacheCassandraConnectionDeploymentType =
   "apacheCassandra";
 /** Connect to Cassandra instance */
@@ -123,7 +153,7 @@ export interface CreateCassandraCatalogRequestApacheCassandraConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Cassandra cloud kind. Defaults to AWS. */
-  cloudKind?: CreateCassandraCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   deploymentType: CreateCassandraCatalogRequestApacheCassandraConnectionDeploymentType;
   /** Cassandra hosts */
   contactPoints: string;
@@ -134,7 +164,9 @@ export interface CreateCassandraCatalogRequestApacheCassandraConnection {
   /** Cassandra username */
   username: string;
   /** Cassandra password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
+  tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
 }
@@ -150,14 +182,14 @@ export interface CreateCassandraCatalogRequestAstraDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Cassandra cloud kind. Defaults to AWS. */
-  cloudKind?: CreateCassandraCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   deploymentType: CreateCassandraCatalogRequestAstraDBConnectionDeploymentType;
   /** AstraDB database ID */
   databaseId: string;
   /** AstraDB region */
   region: string;
   /** AstraDB token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Create a new Cassandra catalog, with options to also allow configuring AstraDB connectivity */
 export type CreateCassandraCatalogRequest =
@@ -166,9 +198,9 @@ export type CreateCassandraCatalogRequest =
 export interface CreateCassandraCatalogRequest2 {
   body: CreateCassandraCatalogRequest;
 }
-/** Cassandra cloud kind. Defaults to AWS. */
-export type CassandraCatalogCloudKind = "AWS" | "AZURE" | "GCP";
 export type CassandraCatalogApacheCassandraConnectionDeploymentType = "apacheCassandra";
+/** Tags assigned directly to this catalog (read only) */
+export type CassandraCatalogApacheCassandraConnectionTagsList = Array<TagName>;
 /** Connect to Cassandra instance */
 export interface CassandraCatalogApacheCassandraConnection {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -184,8 +216,10 @@ export interface CassandraCatalogApacheCassandraConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Cassandra cloud kind. Defaults to AWS. */
-  cloudKind?: CassandraCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   deploymentType: CassandraCatalogApacheCassandraConnectionDeploymentType;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: CassandraCatalogApacheCassandraConnectionTagsList | undefined;
   /** Cassandra hosts */
   contactPoints: string;
   /** Local datacenter */
@@ -195,11 +229,15 @@ export interface CassandraCatalogApacheCassandraConnection {
   /** Cassandra username */
   username: string;
   /** Cassandra password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
+  tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
 }
 export type CassandraCatalogAstraDBConnectionDeploymentType = "astraDB";
+/** Tags assigned directly to this catalog (read only) */
+export type CassandraCatalogAstraDBConnectionTagsList = Array<TagName>;
 /** Connect to AstraDB instance */
 export interface CassandraCatalogAstraDBConnection {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -215,14 +253,16 @@ export interface CassandraCatalogAstraDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Cassandra cloud kind. Defaults to AWS. */
-  cloudKind?: CassandraCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   deploymentType: CassandraCatalogAstraDBConnectionDeploymentType;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: CassandraCatalogAstraDBConnectionTagsList | undefined;
   /** AstraDB database ID */
   databaseId: string;
   /** AstraDB region */
   region: string;
   /** AstraDB token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** A catalog connecting to Cassandra, with options for integration with AstraDB */
 export type CassandraCatalog =
@@ -241,7 +281,7 @@ export interface CreateGcsCatalogRequestGcsGalaxyMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: CreateGcsCatalogRequestGcsGalaxyMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -268,7 +308,7 @@ export interface CreateGcsCatalogRequestGcsHiveMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: CreateGcsCatalogRequestGcsHiveMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -293,6 +333,8 @@ export interface CreateGcsCatalogRequest2 {
   body: CreateGcsCatalogRequest;
 }
 export type GcsCatalogGcsGalaxyMetastoreMetastoreType = "galaxy";
+/** Tags assigned directly to this catalog (read only) */
+export type GcsCatalogGcsGalaxyMetastoreTagsList = Array<TagName>;
 /** Store metadata in the Galaxy metastore */
 export interface GcsCatalogGcsGalaxyMetastore {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -308,7 +350,7 @@ export interface GcsCatalogGcsGalaxyMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: GcsCatalogGcsGalaxyMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -318,12 +360,16 @@ export interface GcsCatalogGcsGalaxyMetastore {
   externalTableWritesEnabled?: boolean | undefined;
   /** Maximum metadata staleness in seconds (30, 60, 90, or 120) */
   metadataMaxStalenessSeconds?: number | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: GcsCatalogGcsGalaxyMetastoreTagsList | undefined;
   /** GCS bucket to use when storing data for new schemas */
   defaultBucket: string;
   /** Default location to store data for new schemas */
   defaultDataLocation: string;
 }
 export type GcsCatalogGcsHiveMetastoreMetastoreType = "hive";
+/** Tags assigned directly to this catalog (read only) */
+export type GcsCatalogGcsHiveMetastoreTagsList = Array<TagName>;
 /** Store metadata in a Hive metastore */
 export interface GcsCatalogGcsHiveMetastore {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -339,7 +385,7 @@ export interface GcsCatalogGcsHiveMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: GcsCatalogGcsHiveMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -349,6 +395,8 @@ export interface GcsCatalogGcsHiveMetastore {
   externalTableWritesEnabled?: boolean | undefined;
   /** Maximum metadata staleness in seconds (30, 60, 90, or 120) */
   metadataMaxStalenessSeconds?: number | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: GcsCatalogGcsHiveMetastoreTagsList | undefined;
   /** Hive metastore host url */
   hiveMetastoreHost: string;
   /** Hive metastore host port. Defaults to 9083. */
@@ -359,8 +407,6 @@ export interface GcsCatalogGcsHiveMetastore {
 /** A catalog connecting to GCS */
 export type GcsCatalog = GcsCatalogGcsGalaxyMetastore | GcsCatalogGcsHiveMetastore;
 export type CreateGcsCatalogResponse = GcsCatalog;
-/** MongoDB cloud kind. Defaults to AWS. */
-export type CreateMongoDBCatalogRequestCloudKind = "AWS" | "AZURE" | "GCP";
 export type CreateMongoDBCatalogRequestDirectMongoDBConnectionConnectionType = "direct";
 /** MongoDB regions */
 export type CreateMongoDBCatalogRequestDirectMongoDBConnectionRegionsList = Array<string>;
@@ -375,14 +421,14 @@ export interface CreateMongoDBCatalogRequestDirectMongoDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MongoDB cloud kind. Defaults to AWS. */
-  cloudKind?: CreateMongoDBCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: CreateMongoDBCatalogRequestDirectMongoDBConnectionConnectionType;
   /** MongoDB regions */
   regions: CreateMongoDBCatalogRequestDirectMongoDBConnectionRegionsList;
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -406,14 +452,14 @@ export interface CreateMongoDBCatalogRequestSshTunnelMongoDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MongoDB cloud kind. Defaults to AWS. */
-  cloudKind?: CreateMongoDBCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: CreateMongoDBCatalogRequestSshTunnelMongoDBConnectionConnectionType;
   /** MongoDB regions */
   regions: CreateMongoDBCatalogRequestSshTunnelMongoDBConnectionRegionsList;
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -439,14 +485,14 @@ export interface CreateMongoDBCatalogRequestPrivateLinkMongoDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MongoDB cloud kind. Defaults to AWS. */
-  cloudKind?: CreateMongoDBCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: CreateMongoDBCatalogRequestPrivateLinkMongoDBConnectionConnectionType;
   /** MongoDB regions */
   regions: CreateMongoDBCatalogRequestPrivateLinkMongoDBConnectionRegionsList;
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -464,11 +510,11 @@ export type CreateMongoDBCatalogRequest =
 export interface CreateMongoDBCatalogRequest2 {
   body: CreateMongoDBCatalogRequest;
 }
-/** MongoDB cloud kind. Defaults to AWS. */
-export type MongoDBCatalogCloudKind = "AWS" | "AZURE" | "GCP";
 export type MongoDBCatalogDirectMongoDBConnectionConnectionType = "direct";
 /** MongoDB regions */
 export type MongoDBCatalogDirectMongoDBConnectionRegionsList = Array<string>;
+/** Tags assigned directly to this catalog (read only) */
+export type MongoDBCatalogDirectMongoDBConnectionTagsList = Array<TagName>;
 /** Connect directly to MongoDB instance */
 export interface MongoDBCatalogDirectMongoDBConnection {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -484,26 +530,30 @@ export interface MongoDBCatalogDirectMongoDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MongoDB cloud kind. Defaults to AWS. */
-  cloudKind?: MongoDBCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   connectionType: MongoDBCatalogDirectMongoDBConnectionConnectionType;
   /** MongoDB regions */
   regions: MongoDBCatalogDirectMongoDBConnectionRegionsList;
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** Is federated database. Defaults to false. */
   federatedDatabaseEnabled?: boolean | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: MongoDBCatalogDirectMongoDBConnectionTagsList | undefined;
   /** MongoDB hosts */
   hosts: string;
 }
 export type MongoDBCatalogSshTunnelMongoDBConnectionConnectionType = "sshTunnel";
 /** MongoDB regions */
 export type MongoDBCatalogSshTunnelMongoDBConnectionRegionsList = Array<string>;
+/** Tags assigned directly to this catalog (read only) */
+export type MongoDBCatalogSshTunnelMongoDBConnectionTagsList = Array<TagName>;
 /** Connect to MongoDB via SSH Tunnel */
 export interface MongoDBCatalogSshTunnelMongoDBConnection {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -519,20 +569,22 @@ export interface MongoDBCatalogSshTunnelMongoDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MongoDB cloud kind. Defaults to AWS. */
-  cloudKind?: MongoDBCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   connectionType: MongoDBCatalogSshTunnelMongoDBConnectionConnectionType;
   /** MongoDB regions */
   regions: MongoDBCatalogSshTunnelMongoDBConnectionRegionsList;
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** Is federated database. Defaults to false. */
   federatedDatabaseEnabled?: boolean | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: MongoDBCatalogSshTunnelMongoDBConnectionTagsList | undefined;
   /** SSH tunnel identifier */
   sshTunnelId: string;
   /** MongoDB hosts */
@@ -541,6 +593,8 @@ export interface MongoDBCatalogSshTunnelMongoDBConnection {
 export type MongoDBCatalogPrivateLinkMongoDBConnectionConnectionType = "privateLink";
 /** MongoDB regions */
 export type MongoDBCatalogPrivateLinkMongoDBConnectionRegionsList = Array<string>;
+/** Tags assigned directly to this catalog (read only) */
+export type MongoDBCatalogPrivateLinkMongoDBConnectionTagsList = Array<TagName>;
 /** Connect to MongoDB via PrivateLink */
 export interface MongoDBCatalogPrivateLinkMongoDBConnection {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -556,20 +610,22 @@ export interface MongoDBCatalogPrivateLinkMongoDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MongoDB cloud kind. Defaults to AWS. */
-  cloudKind?: MongoDBCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   connectionType: MongoDBCatalogPrivateLinkMongoDBConnectionConnectionType;
   /** MongoDB regions */
   regions: MongoDBCatalogPrivateLinkMongoDBConnectionRegionsList;
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** Is federated database. Defaults to false. */
   federatedDatabaseEnabled?: boolean | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: MongoDBCatalogPrivateLinkMongoDBConnectionTagsList | undefined;
   /** PrivateLink Identifier */
   privateLinkId: string;
 }
@@ -579,8 +635,6 @@ export type MongoDBCatalog =
   | MongoDBCatalogSshTunnelMongoDBConnection
   | MongoDBCatalogPrivateLinkMongoDBConnection;
 export type CreateMongoDBCatalogResponse = MongoDBCatalog;
-/** MySQL cloud kind. Defaults to AWS. */
-export type CreateMySQLCatalogRequestCloudKind = "AWS" | "AZURE" | "GCP";
 export type CreateMySQLCatalogRequestDirectMySQLConnectionConnectionType = "direct";
 /** Connect directly to MySQL instance */
 export interface CreateMySQLCatalogRequestDirectMySQLConnection {
@@ -593,14 +647,14 @@ export interface CreateMySQLCatalogRequestDirectMySQLConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MySQL cloud kind. Defaults to AWS. */
-  cloudKind?: CreateMySQLCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: CreateMySQLCatalogRequestDirectMySQLConnectionConnectionType;
   /** MySQL database port. Defaults to 3306. */
   port?: number | undefined;
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** MySQL host */
   host: string;
 }
@@ -616,14 +670,14 @@ export interface CreateMySQLCatalogRequestSshTunnelMySQLConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MySQL cloud kind. Defaults to AWS. */
-  cloudKind?: CreateMySQLCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: CreateMySQLCatalogRequestSshTunnelMySQLConnectionConnectionType;
   /** MySQL database port. Defaults to 3306. */
   port?: number | undefined;
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SSH tunnel identifier */
   sshTunnelId: string;
   /** MySQL host */
@@ -641,14 +695,14 @@ export interface CreateMySQLCatalogRequestPrivateLinkMySQLConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MySQL cloud kind. Defaults to AWS. */
-  cloudKind?: CreateMySQLCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: CreateMySQLCatalogRequestPrivateLinkMySQLConnectionConnectionType;
   /** MySQL database port. Defaults to 3306. */
   port?: number | undefined;
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** PrivateLink Identifier */
   privateLinkId: string;
 }
@@ -660,9 +714,9 @@ export type CreateMySQLCatalogRequest =
 export interface CreateMySQLCatalogRequest2 {
   body: CreateMySQLCatalogRequest;
 }
-/** MySQL cloud kind. Defaults to AWS. */
-export type MySQLCatalogCloudKind = "AWS" | "AZURE" | "GCP";
 export type MySQLCatalogDirectMySQLConnectionConnectionType = "direct";
+/** Tags assigned directly to this catalog (read only) */
+export type MySQLCatalogDirectMySQLConnectionTagsList = Array<TagName>;
 /** Connect directly to MySQL instance */
 export interface MySQLCatalogDirectMySQLConnection {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -678,18 +732,22 @@ export interface MySQLCatalogDirectMySQLConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MySQL cloud kind. Defaults to AWS. */
-  cloudKind?: MySQLCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   connectionType: MySQLCatalogDirectMySQLConnectionConnectionType;
   /** MySQL database port. Defaults to 3306. */
   port?: number | undefined;
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: MySQLCatalogDirectMySQLConnectionTagsList | undefined;
   /** MySQL host */
   host: string;
 }
 export type MySQLCatalogSshTunnelMySQLConnectionConnectionType = "sshTunnel";
+/** Tags assigned directly to this catalog (read only) */
+export type MySQLCatalogSshTunnelMySQLConnectionTagsList = Array<TagName>;
 /** Connect to MySQL via SSH Tunnel */
 export interface MySQLCatalogSshTunnelMySQLConnection {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -705,20 +763,24 @@ export interface MySQLCatalogSshTunnelMySQLConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MySQL cloud kind. Defaults to AWS. */
-  cloudKind?: MySQLCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   connectionType: MySQLCatalogSshTunnelMySQLConnectionConnectionType;
   /** MySQL database port. Defaults to 3306. */
   port?: number | undefined;
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: MySQLCatalogSshTunnelMySQLConnectionTagsList | undefined;
   /** SSH tunnel identifier */
   sshTunnelId: string;
   /** MySQL host */
   host: string;
 }
 export type MySQLCatalogPrivateLinkMySQLConnectionConnectionType = "privateLink";
+/** Tags assigned directly to this catalog (read only) */
+export type MySQLCatalogPrivateLinkMySQLConnectionTagsList = Array<TagName>;
 /** Connect to MySQL via PrivateLink */
 export interface MySQLCatalogPrivateLinkMySQLConnection {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -734,14 +796,16 @@ export interface MySQLCatalogPrivateLinkMySQLConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MySQL cloud kind. Defaults to AWS. */
-  cloudKind?: MySQLCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   connectionType: MySQLCatalogPrivateLinkMySQLConnectionConnectionType;
   /** MySQL database port. Defaults to 3306. */
   port?: number | undefined;
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: MySQLCatalogPrivateLinkMySQLConnectionTagsList | undefined;
   /** PrivateLink Identifier */
   privateLinkId: string;
 }
@@ -763,16 +827,18 @@ export interface CreateOpenSearchCatalogRequestOpenSearchBasicAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: CreateOpenSearchCatalogRequestOpenSearchBasicAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuthAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -786,16 +852,18 @@ export interface CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
@@ -811,12 +879,14 @@ export interface CreateOpenSearchCatalogRequestOpenSearchCrossAccountRoleAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: CreateOpenSearchCatalogRequestOpenSearchCrossAccountRoleAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS cross account role ARN */
   roleArn: string;
   /** AWS region */
@@ -831,6 +901,8 @@ export interface CreateOpenSearchCatalogRequest2 {
   body: CreateOpenSearchCatalogRequest;
 }
 export type OpenSearchCatalogOpenSearchBasicAuthAuthType = "basic";
+/** Tags assigned directly to this catalog (read only) */
+export type OpenSearchCatalogOpenSearchBasicAuthTagsList = Array<TagName>;
 /** Authenticate with a username and password */
 export interface OpenSearchCatalogOpenSearchBasicAuth {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -846,18 +918,24 @@ export interface OpenSearchCatalogOpenSearchBasicAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogOpenSearchBasicAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: OpenSearchCatalogOpenSearchBasicAuthTagsList | undefined;
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type OpenSearchCatalogOpenSearchAccessKeyAuthAuthType = "accessKey";
+/** Tags assigned directly to this catalog (read only) */
+export type OpenSearchCatalogOpenSearchAccessKeyAuthTagsList = Array<TagName>;
 /** Authenticate with an AWS access key and secret key pair */
 export interface OpenSearchCatalogOpenSearchAccessKeyAuth {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -873,20 +951,26 @@ export interface OpenSearchCatalogOpenSearchAccessKeyAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogOpenSearchAccessKeyAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: OpenSearchCatalogOpenSearchAccessKeyAuthTagsList | undefined;
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
 export type OpenSearchCatalogOpenSearchCrossAccountRoleAuthAuthType = "role";
+/** Tags assigned directly to this catalog (read only) */
+export type OpenSearchCatalogOpenSearchCrossAccountRoleAuthTagsList = Array<TagName>;
 /** Authenticate with an AWS cross account role */
 export interface OpenSearchCatalogOpenSearchCrossAccountRoleAuth {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -902,12 +986,16 @@ export interface OpenSearchCatalogOpenSearchCrossAccountRoleAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogOpenSearchCrossAccountRoleAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: OpenSearchCatalogOpenSearchCrossAccountRoleAuthTagsList | undefined;
   /** AWS cross account role ARN */
   roleArn: string;
   /** AWS region */
@@ -919,8 +1007,6 @@ export type OpenSearchCatalog =
   | OpenSearchCatalogOpenSearchAccessKeyAuth
   | OpenSearchCatalogOpenSearchCrossAccountRoleAuth;
 export type CreateOpenSearchCatalogResponse = OpenSearchCatalog;
-/** PostgreSQL cloud kind. Defaults to AWS. */
-export type CreatePostgresqlCatalogRequestCloudKind = "AWS" | "AZURE" | "GCP";
 export interface CreatePostgresqlCatalogRequest {
   /** Catalog name */
   name: string;
@@ -931,7 +1017,7 @@ export interface CreatePostgresqlCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** PostgreSQL cloud kind. Defaults to AWS. */
-  cloudKind?: CreatePostgresqlCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   /** PostgreSQL database endpoint */
   endpoint?: string | undefined;
   /** PostgreSQL database port. Defaults to 5432. */
@@ -941,7 +1027,7 @@ export interface CreatePostgresqlCatalogRequest {
   /** PostgreSQL database username */
   username: string;
   /** PostgreSQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use TLS for PostgreSQL connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
@@ -949,8 +1035,8 @@ export interface CreatePostgresqlCatalogRequest {
   /** PrivateLink identifier */
   privateLinkId?: string | undefined;
 }
-/** PostgreSQL cloud kind. Defaults to AWS. */
-export type PostgresqlCatalogCloudKind = "AWS" | "AZURE" | "GCP";
+/** Tags assigned directly to this catalog (read only) */
+export type PostgresqlCatalogTagsList = Array<TagName>;
 /** A catalog connecting to PostgreSQL */
 export interface PostgresqlCatalog {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -966,7 +1052,7 @@ export interface PostgresqlCatalog {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** PostgreSQL cloud kind. Defaults to AWS. */
-  cloudKind?: PostgresqlCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   /** PostgreSQL database endpoint */
   endpoint?: string | undefined;
   /** PostgreSQL database port. Defaults to 5432. */
@@ -976,13 +1062,15 @@ export interface PostgresqlCatalog {
   /** PostgreSQL database username */
   username: string;
   /** PostgreSQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use TLS for PostgreSQL connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** PrivateLink identifier */
   privateLinkId?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: PostgresqlCatalogTagsList | undefined;
 }
 export type CreateRedshiftCatalogRequestBasicAuthType = "basic";
 /** Authenticate with a username and password */
@@ -995,15 +1083,17 @@ export interface CreateRedshiftCatalogRequestBasic {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: CreateRedshiftCatalogRequestBasicAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateRedshiftCatalogRequestAccessKeyAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -1016,17 +1106,19 @@ export interface CreateRedshiftCatalogRequestAccessKey {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: CreateRedshiftCatalogRequestAccessKeyAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
@@ -1041,11 +1133,13 @@ export interface CreateRedshiftCatalogRequestRedshiftCrossAccountRoleAuth {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: CreateRedshiftCatalogRequestRedshiftCrossAccountRoleAuthAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** AWS cross account role ARN */
@@ -1062,6 +1156,8 @@ export interface CreateRedshiftCatalogRequest2 {
   body: CreateRedshiftCatalogRequest;
 }
 export type RedshiftCatalogBasicAuthType = "basic";
+/** Tags assigned directly to this catalog (read only) */
+export type RedshiftCatalogBasicTagsList = Array<TagName>;
 /** Authenticate with a username and password */
 export interface RedshiftCatalogBasic {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -1076,17 +1172,23 @@ export interface RedshiftCatalogBasic {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: RedshiftCatalogBasicAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: RedshiftCatalogBasicTagsList | undefined;
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type RedshiftCatalogAccessKeyAuthType = "accessKey";
+/** Tags assigned directly to this catalog (read only) */
+export type RedshiftCatalogAccessKeyTagsList = Array<TagName>;
 /** Authenticate with an AWS access key and secret key pair */
 export interface RedshiftCatalogAccessKey {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -1101,21 +1203,27 @@ export interface RedshiftCatalogAccessKey {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: RedshiftCatalogAccessKeyAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: RedshiftCatalogAccessKeyTagsList | undefined;
   /** Username */
   username: string;
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
 export type RedshiftCatalogRedshiftCrossAccountRoleAuthAuthType = "role";
+/** Tags assigned directly to this catalog (read only) */
+export type RedshiftCatalogRedshiftCrossAccountRoleAuthTagsList = Array<TagName>;
 /** Authenticate with an AWS cross account role */
 export interface RedshiftCatalogRedshiftCrossAccountRoleAuth {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -1130,11 +1238,15 @@ export interface RedshiftCatalogRedshiftCrossAccountRoleAuth {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: RedshiftCatalogRedshiftCrossAccountRoleAuthAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: RedshiftCatalogRedshiftCrossAccountRoleAuthTagsList | undefined;
   /** Username */
   username: string;
   /** AWS cross account role ARN */
@@ -1162,7 +1274,7 @@ export interface CreateS3CatalogRequestGalaxyMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: CreateS3CatalogRequestGalaxyMetastoreMetastoreType;
@@ -1193,7 +1305,7 @@ export interface CreateS3CatalogRequestGlueMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: CreateS3CatalogRequestGlueMetastoreMetastoreType;
@@ -1214,7 +1326,7 @@ export interface CreateS3CatalogRequestGlueMetastore {
   /** AWS access key for AWS Glue access */
   glueAccessKey?: string | undefined;
   /** AWS secret key for AWS Glue access */
-  glueSecretKey?: string | Redacted.Redacted<string> | undefined;
+  glueSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role for AWS Glue access */
   glueRoleArn?: string | undefined;
 }
@@ -1232,7 +1344,7 @@ export interface CreateS3CatalogRequestHiveMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: CreateS3CatalogRequestHiveMetastoreMetastoreType;
@@ -1260,6 +1372,8 @@ export interface CreateS3CatalogRequest2 {
   body: CreateS3CatalogRequest;
 }
 export type S3CatalogGalaxyMetastoreMetastoreType = "galaxy";
+/** Tags assigned directly to this catalog (read only) */
+export type S3CatalogGalaxyMetastoreTagsList = Array<TagName>;
 /** Store metadata in the Galaxy metastore */
 export interface S3CatalogGalaxyMetastore {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -1277,7 +1391,7 @@ export interface S3CatalogGalaxyMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogGalaxyMetastoreMetastoreType;
@@ -1289,12 +1403,16 @@ export interface S3CatalogGalaxyMetastore {
   externalTableWritesEnabled?: boolean | undefined;
   /** Maximum metadata staleness in seconds (30, 60, 90, or 120) */
   metadataMaxStalenessSeconds?: number | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: S3CatalogGalaxyMetastoreTagsList | undefined;
   /** S3 bucket to use when storing data for new schemas */
   defaultBucket: string;
   /** Default location to store data for new schemas */
   defaultDataLocation: string;
 }
 export type S3CatalogGlueMetastoreMetastoreType = "glue";
+/** Tags assigned directly to this catalog (read only) */
+export type S3CatalogGlueMetastoreTagsList = Array<TagName>;
 /** Store metadata in AWS Glue */
 export interface S3CatalogGlueMetastore {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -1312,7 +1430,7 @@ export interface S3CatalogGlueMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogGlueMetastoreMetastoreType;
@@ -1324,6 +1442,8 @@ export interface S3CatalogGlueMetastore {
   externalTableWritesEnabled?: boolean | undefined;
   /** Maximum metadata staleness in seconds (30, 60, 90, or 120) */
   metadataMaxStalenessSeconds?: number | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: S3CatalogGlueMetastoreTagsList | undefined;
   /** AWS region */
   region: string;
   /** S3 bucket to use when storing data for new schemas */
@@ -1333,11 +1453,13 @@ export interface S3CatalogGlueMetastore {
   /** AWS access key for AWS Glue access */
   glueAccessKey?: string | undefined;
   /** AWS secret key for AWS Glue access */
-  glueSecretKey?: string | Redacted.Redacted<string> | undefined;
+  glueSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role for AWS Glue access */
   glueRoleArn?: string | undefined;
 }
 export type S3CatalogHiveMetastoreMetastoreType = "hive";
+/** Tags assigned directly to this catalog (read only) */
+export type S3CatalogHiveMetastoreTagsList = Array<TagName>;
 /** Store metadata in a Hive metastore */
 export interface S3CatalogHiveMetastore {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -1355,7 +1477,7 @@ export interface S3CatalogHiveMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogHiveMetastoreMetastoreType;
@@ -1367,6 +1489,8 @@ export interface S3CatalogHiveMetastore {
   externalTableWritesEnabled?: boolean | undefined;
   /** Maximum metadata staleness in seconds (30, 60, 90, or 120) */
   metadataMaxStalenessSeconds?: number | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: S3CatalogHiveMetastoreTagsList | undefined;
   /** Hive metastore host url */
   hiveMetastoreHost: string;
   /** Hive metastore host port. Defaults to 9083. */
@@ -1377,8 +1501,6 @@ export interface S3CatalogHiveMetastore {
 /** A catalog connecting to S3 */
 export type S3Catalog = S3CatalogGalaxyMetastore | S3CatalogGlueMetastore | S3CatalogHiveMetastore;
 export type CreateS3CatalogResponse = S3Catalog;
-/** Snowflake cloud kind. Defaults to AWS. */
-export type CreateSnowflakeCatalogRequestCloudKind = "AWS" | "AZURE" | "GCP";
 export interface CreateSnowflakeCatalogRequest {
   /** Catalog name */
   name: string;
@@ -1389,7 +1511,7 @@ export interface CreateSnowflakeCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Snowflake cloud kind. Defaults to AWS. */
-  cloudKind?: CreateSnowflakeCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   /** Snowflake account identifier */
   accountIdentifier: string;
   /** Snowflake database name */
@@ -1397,11 +1519,11 @@ export interface CreateSnowflakeCatalogRequest {
   /** Snowflake username */
   username: string;
   /** Snowflake password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded or plain text PEM Snowflake private key */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Snowflake private key passphrase */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
   /** Snowflake authentication type */
   authenticationType?: string | undefined;
   /** Snowflake warehouse name */
@@ -1409,8 +1531,8 @@ export interface CreateSnowflakeCatalogRequest {
   /** Snowflake role */
   role?: string | undefined;
 }
-/** Snowflake cloud kind. Defaults to AWS. */
-export type SnowflakeCatalogCloudKind = "AWS" | "AZURE" | "GCP";
+/** Tags assigned directly to this catalog (read only) */
+export type SnowflakeCatalogTagsList = Array<TagName>;
 /** A catalog connecting to Snowflake */
 export interface SnowflakeCatalog {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -1426,7 +1548,7 @@ export interface SnowflakeCatalog {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Snowflake cloud kind. Defaults to AWS. */
-  cloudKind?: SnowflakeCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   /** Snowflake account identifier */
   accountIdentifier: string;
   /** Snowflake database name */
@@ -1434,20 +1556,20 @@ export interface SnowflakeCatalog {
   /** Snowflake username */
   username: string;
   /** Snowflake password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded or plain text PEM Snowflake private key */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Snowflake private key passphrase */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
   /** Snowflake authentication type */
   authenticationType?: string | undefined;
   /** Snowflake warehouse name */
   warehouse?: string | undefined;
   /** Snowflake role */
   role?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: SnowflakeCatalogTagsList | undefined;
 }
-/** SQL Server cloud kind. Defaults to AWS. */
-export type CreateSqlServerCatalogRequestCloudKind = "AWS" | "AZURE" | "GCP";
 export interface CreateSqlServerCatalogRequest {
   /** Catalog name */
   name: string;
@@ -1458,7 +1580,7 @@ export interface CreateSqlServerCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** SQL Server cloud kind. Defaults to AWS. */
-  cloudKind?: CreateSqlServerCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   /** SQL Server database endpoint */
   endpoint?: string | undefined;
   /** SQL Server database port. Defaults to 1433. */
@@ -1468,14 +1590,14 @@ export interface CreateSqlServerCatalogRequest {
   /** SQL Server database username */
   username: string;
   /** SQL Server database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** PrivateLink identifier */
   privateLinkId?: string | undefined;
 }
-/** SQL Server cloud kind. Defaults to AWS. */
-export type SqlServerCatalogCloudKind = "AWS" | "AZURE" | "GCP";
+/** Tags assigned directly to this catalog (read only) */
+export type SqlServerCatalogTagsList = Array<TagName>;
 /** A catalog connecting to SQL Server */
 export interface SqlServerCatalog {
   /** Used to ensure consistency for resource updates. A syncToken that is returned from the server is valid until the resource is updated when a new syncToken will be generated. Only the latest version of the object is maintained. (read only) */
@@ -1491,7 +1613,7 @@ export interface SqlServerCatalog {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** SQL Server cloud kind. Defaults to AWS. */
-  cloudKind?: SqlServerCatalogCloudKind | undefined;
+  cloudKind?: CloudKind | undefined;
   /** SQL Server database endpoint */
   endpoint?: string | undefined;
   /** SQL Server database port. Defaults to 1433. */
@@ -1501,11 +1623,13 @@ export interface SqlServerCatalog {
   /** SQL Server database username */
   username: string;
   /** SQL Server database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** PrivateLink identifier */
   privateLinkId?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: SqlServerCatalogTagsList | undefined;
 }
 export interface DeleteBigQueryCatalogRequest {
   /** A catalog connecting to BigQuery */
@@ -1613,11 +1737,14 @@ export interface GetSqlServerCatalogRequest {
   /** A catalog connecting to SQL Server */
   catalogId: string;
 }
+export type ListBigQueryCatalogsRequestTagList = Array<string>;
 export interface ListBigQueryCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListBigQueryCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedBigQueryCatalogResultList = Array<BigQueryCatalog>;
@@ -1627,11 +1754,14 @@ export interface PaginatedBigQueryCatalog {
   /** A page of results. */
   result: PaginatedBigQueryCatalogResultList;
 }
+export type ListCassandraCatalogsRequestTagList = Array<string>;
 export interface ListCassandraCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListCassandraCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedCassandraCatalogResultList = Array<CassandraCatalog>;
@@ -1641,18 +1771,27 @@ export interface PaginatedCassandraCatalog {
   /** A page of results. */
   result: PaginatedCassandraCatalogResultList;
 }
+export type ListCatalogsRequestTagList = Array<string>;
 export interface ListCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListCatalogsRequestTagList | undefined;
 }
+/** Tags assigned directly to this catalog (read only) */
+export type CatalogTagsList = Array<TagName>;
 /** A catalog (read only) */
 export interface Catalog {
   /** Catalog ID (read only) */
   catalogId: string;
   /** Catalog name (read only) */
   catalogName: string;
+  /** Type segment of the type-specific catalog endpoint that serves this catalog. Absent if no such endpoint exists (read only) */
+  catalogType?: string | undefined;
+  /** Tags assigned directly to this catalog (read only) */
+  tags?: CatalogTagsList | undefined;
 }
 /** A page of results. */
 export type PaginatedCatalogResultList = Array<Catalog>;
@@ -1662,11 +1801,14 @@ export interface PaginatedCatalog {
   /** A page of results. */
   result: PaginatedCatalogResultList;
 }
+export type ListGcsCatalogsRequestTagList = Array<string>;
 export interface ListGcsCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListGcsCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedGcsCatalogResultList = Array<GcsCatalog>;
@@ -1676,11 +1818,14 @@ export interface PaginatedGcsCatalog {
   /** A page of results. */
   result: PaginatedGcsCatalogResultList;
 }
+export type ListMongoDBCatalogsRequestTagList = Array<string>;
 export interface ListMongoDBCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListMongoDBCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedMongoDBCatalogResultList = Array<MongoDBCatalog>;
@@ -1690,11 +1835,14 @@ export interface PaginatedMongoDBCatalog {
   /** A page of results. */
   result: PaginatedMongoDBCatalogResultList;
 }
+export type ListMySQLCatalogsRequestTagList = Array<string>;
 export interface ListMySQLCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListMySQLCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedMySQLCatalogResultList = Array<MySQLCatalog>;
@@ -1704,11 +1852,14 @@ export interface PaginatedMySQLCatalog {
   /** A page of results. */
   result: PaginatedMySQLCatalogResultList;
 }
+export type ListOpenSearchCatalogsRequestTagList = Array<string>;
 export interface ListOpenSearchCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListOpenSearchCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedOpenSearchCatalogResultList = Array<OpenSearchCatalog>;
@@ -1718,11 +1869,14 @@ export interface PaginatedOpenSearchCatalog {
   /** A page of results. */
   result: PaginatedOpenSearchCatalogResultList;
 }
+export type ListPostgresqlCatalogsRequestTagList = Array<string>;
 export interface ListPostgresqlCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListPostgresqlCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedPostgresqlCatalogResultList = Array<PostgresqlCatalog>;
@@ -1732,11 +1886,14 @@ export interface PaginatedPostgresqlCatalog {
   /** A page of results. */
   result: PaginatedPostgresqlCatalogResultList;
 }
+export type ListRedshiftCatalogsRequestTagList = Array<string>;
 export interface ListRedshiftCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListRedshiftCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedRedshiftCatalogResultList = Array<RedshiftCatalog>;
@@ -1746,11 +1903,14 @@ export interface PaginatedRedshiftCatalog {
   /** A page of results. */
   result: PaginatedRedshiftCatalogResultList;
 }
+export type ListS3CatalogsRequestTagList = Array<string>;
 export interface ListS3CatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListS3CatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedS3CatalogResultList = Array<S3Catalog>;
@@ -1760,11 +1920,14 @@ export interface PaginatedS3Catalog {
   /** A page of results. */
   result: PaginatedS3CatalogResultList;
 }
+export type ListSnowflakeCatalogsRequestTagList = Array<string>;
 export interface ListSnowflakeCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListSnowflakeCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedSnowflakeCatalogResultList = Array<SnowflakeCatalog>;
@@ -1774,11 +1937,14 @@ export interface PaginatedSnowflakeCatalog {
   /** A page of results. */
   result: PaginatedSnowflakeCatalogResultList;
 }
+export type ListSqlServerCatalogsRequestTagList = Array<string>;
 export interface ListSqlServerCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListSqlServerCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedSqlServerCatalogResultList = Array<SqlServerCatalog>;
@@ -1800,14 +1966,12 @@ export interface UpdateBigQueryCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text BigQuery JSON key */
-  credentialsKey?: string | Redacted.Redacted<string> | undefined;
+  credentialsKey?: Redacted.Redacted<string> | undefined;
   /** The Google Cloud Project ID. Mutually required with parentProjectId */
   projectId?: string | undefined;
   /** The Google Cloud Project ID to bill for the export. Mutually required with projectId */
   parentProjectId?: string | undefined;
 }
-/** Cassandra cloud kind. Defaults to AWS. */
-export type CassandraCatalogPatchCloudKind = "AWS" | "AZURE" | "GCP";
 export type CassandraCatalogPatchApacheCassandraConnectionDeploymentType = "apacheCassandra";
 /** Connect to Cassandra instance */
 export interface CassandraCatalogPatchApacheCassandraConnection {
@@ -1820,7 +1984,7 @@ export interface CassandraCatalogPatchApacheCassandraConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Cassandra cloud kind. Defaults to AWS. */
-  cloudKind?: CassandraCatalogPatchCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   deploymentType: CassandraCatalogPatchApacheCassandraConnectionDeploymentType;
   /** Cassandra hosts */
   contactPoints?: string | undefined;
@@ -1831,7 +1995,9 @@ export interface CassandraCatalogPatchApacheCassandraConnection {
   /** Cassandra username */
   username?: string | undefined;
   /** Cassandra password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
+  /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
+  tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
 }
@@ -1847,14 +2013,14 @@ export interface CassandraCatalogPatchAstraDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Cassandra cloud kind. Defaults to AWS. */
-  cloudKind?: CassandraCatalogPatchCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   deploymentType: CassandraCatalogPatchAstraDBConnectionDeploymentType;
   /** AstraDB database ID */
   databaseId?: string | undefined;
   /** AstraDB region */
   region?: string | undefined;
   /** AstraDB token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** A catalog connecting to Cassandra, with options for integration with AstraDB */
 export type CassandraCatalogPatch =
@@ -1878,7 +2044,7 @@ export interface GcsCatalogPatchGcsGalaxyMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey?: string | Redacted.Redacted<string> | undefined;
+  credentialsKey?: Redacted.Redacted<string> | undefined;
   metastoreType: GcsCatalogPatchGcsGalaxyMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -1905,7 +2071,7 @@ export interface GcsCatalogPatchGcsHiveMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey?: string | Redacted.Redacted<string> | undefined;
+  credentialsKey?: Redacted.Redacted<string> | undefined;
   metastoreType: GcsCatalogPatchGcsHiveMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -1930,8 +2096,6 @@ export interface UpdateGcsCatalogRequest {
   body: GcsCatalogPatch;
 }
 export type UpdateGcsCatalogResponse = GcsCatalog;
-/** MongoDB cloud kind. Defaults to AWS. */
-export type MongoDBCatalogPatchCloudKind = "AWS" | "AZURE" | "GCP";
 export type MongoDBCatalogPatchDirectMongoDBConnectionConnectionType = "direct";
 /** MongoDB regions */
 export type MongoDBCatalogPatchDirectMongoDBConnectionRegionsList = Array<string>;
@@ -1946,14 +2110,14 @@ export interface MongoDBCatalogPatchDirectMongoDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MongoDB cloud kind. Defaults to AWS. */
-  cloudKind?: MongoDBCatalogPatchCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: MongoDBCatalogPatchDirectMongoDBConnectionConnectionType;
   /** MongoDB regions */
   regions?: MongoDBCatalogPatchDirectMongoDBConnectionRegionsList | undefined;
   /** MongoDB username */
   username?: string | undefined;
   /** MongoDB password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -1977,14 +2141,14 @@ export interface MongoDBCatalogPatchSshTunnelMongoDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MongoDB cloud kind. Defaults to AWS. */
-  cloudKind?: MongoDBCatalogPatchCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: MongoDBCatalogPatchSshTunnelMongoDBConnectionConnectionType;
   /** MongoDB regions */
   regions?: MongoDBCatalogPatchSshTunnelMongoDBConnectionRegionsList | undefined;
   /** MongoDB username */
   username?: string | undefined;
   /** MongoDB password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -2010,14 +2174,14 @@ export interface MongoDBCatalogPatchPrivateLinkMongoDBConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MongoDB cloud kind. Defaults to AWS. */
-  cloudKind?: MongoDBCatalogPatchCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: MongoDBCatalogPatchPrivateLinkMongoDBConnectionConnectionType;
   /** MongoDB regions */
   regions?: MongoDBCatalogPatchPrivateLinkMongoDBConnectionRegionsList | undefined;
   /** MongoDB username */
   username?: string | undefined;
   /** MongoDB password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -2038,8 +2202,6 @@ export interface UpdateMongoDBCatalogRequest {
   body: MongoDBCatalogPatch;
 }
 export type UpdateMongoDBCatalogResponse = MongoDBCatalog;
-/** MySQL cloud kind. Defaults to AWS. */
-export type MySQLCatalogPatchCloudKind = "AWS" | "AZURE" | "GCP";
 export type MySQLCatalogPatchDirectMySQLConnectionConnectionType = "direct";
 /** Connect directly to MySQL instance */
 export interface MySQLCatalogPatchDirectMySQLConnection {
@@ -2052,14 +2214,14 @@ export interface MySQLCatalogPatchDirectMySQLConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MySQL cloud kind. Defaults to AWS. */
-  cloudKind?: MySQLCatalogPatchCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: MySQLCatalogPatchDirectMySQLConnectionConnectionType;
   /** MySQL database port. Defaults to 3306. */
   port?: number | undefined;
   /** MySQL database username */
   username?: string | undefined;
   /** MySQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** MySQL host */
   host?: string | undefined;
 }
@@ -2075,14 +2237,14 @@ export interface MySQLCatalogPatchSshTunnelMySQLConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MySQL cloud kind. Defaults to AWS. */
-  cloudKind?: MySQLCatalogPatchCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: MySQLCatalogPatchSshTunnelMySQLConnectionConnectionType;
   /** MySQL database port. Defaults to 3306. */
   port?: number | undefined;
   /** MySQL database username */
   username?: string | undefined;
   /** MySQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** MySQL host */
@@ -2100,14 +2262,14 @@ export interface MySQLCatalogPatchPrivateLinkMySQLConnection {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** MySQL cloud kind. Defaults to AWS. */
-  cloudKind?: MySQLCatalogPatchCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   connectionType: MySQLCatalogPatchPrivateLinkMySQLConnectionConnectionType;
   /** MySQL database port. Defaults to 3306. */
   port?: number | undefined;
   /** MySQL database username */
   username?: string | undefined;
   /** MySQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** PrivateLink Identifier */
   privateLinkId?: string | undefined;
 }
@@ -2134,16 +2296,18 @@ export interface OpenSearchCatalogPatchOpenSearchBasicAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogPatchOpenSearchBasicAuthAuthType;
-  /** OpenSearch cluster endpoint */
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** Password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type OpenSearchCatalogPatchOpenSearchAccessKeyAuthAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -2157,16 +2321,18 @@ export interface OpenSearchCatalogPatchOpenSearchAccessKeyAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogPatchOpenSearchAccessKeyAuthAuthType;
-  /** OpenSearch cluster endpoint */
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS region */
   region?: string | undefined;
 }
@@ -2182,12 +2348,14 @@ export interface OpenSearchCatalogPatchOpenSearchCrossAccountRoleAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogPatchOpenSearchCrossAccountRoleAuthAuthType;
-  /** OpenSearch cluster endpoint */
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   /** AWS region */
@@ -2204,8 +2372,6 @@ export interface UpdateOpenSearchCatalogRequest {
   body: OpenSearchCatalogPatch;
 }
 export type UpdateOpenSearchCatalogResponse = OpenSearchCatalog;
-/** PostgreSQL cloud kind. Defaults to AWS. */
-export type UpdatePostgresqlCatalogRequestCloudKind = "AWS" | "AZURE" | "GCP";
 export interface UpdatePostgresqlCatalogRequest {
   /** A catalog connecting to PostgreSQL */
   catalogId: string;
@@ -2218,7 +2384,7 @@ export interface UpdatePostgresqlCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** PostgreSQL cloud kind. Defaults to AWS. */
-  cloudKind?: UpdatePostgresqlCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   /** PostgreSQL database endpoint */
   endpoint?: string | undefined;
   /** PostgreSQL database port. Defaults to 5432. */
@@ -2228,7 +2394,7 @@ export interface UpdatePostgresqlCatalogRequest {
   /** PostgreSQL database username */
   username?: string | undefined;
   /** PostgreSQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use TLS for PostgreSQL connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
@@ -2247,15 +2413,17 @@ export interface RedshiftCatalogPatchBasic {
   readOnly?: boolean | undefined;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   authType: RedshiftCatalogPatchBasicAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** Password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type RedshiftCatalogPatchAccessKeyAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -2268,17 +2436,19 @@ export interface RedshiftCatalogPatchAccessKey {
   readOnly?: boolean | undefined;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   authType: RedshiftCatalogPatchAccessKeyAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS region */
   region?: string | undefined;
 }
@@ -2293,11 +2463,13 @@ export interface RedshiftCatalogPatchRedshiftCrossAccountRoleAuth {
   readOnly?: boolean | undefined;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   authType: RedshiftCatalogPatchRedshiftCrossAccountRoleAuthAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** AWS cross account role ARN */
@@ -2330,7 +2502,7 @@ export interface S3CatalogPatchGalaxyMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogPatchGalaxyMetastoreMetastoreType;
@@ -2361,7 +2533,7 @@ export interface S3CatalogPatchGlueMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogPatchGlueMetastoreMetastoreType;
@@ -2382,7 +2554,7 @@ export interface S3CatalogPatchGlueMetastore {
   /** AWS access key for AWS Glue access */
   glueAccessKey?: string | undefined;
   /** AWS secret key for AWS Glue access */
-  glueSecretKey?: string | Redacted.Redacted<string> | undefined;
+  glueSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role for AWS Glue access */
   glueRoleArn?: string | undefined;
 }
@@ -2400,7 +2572,7 @@ export interface S3CatalogPatchHiveMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogPatchHiveMetastoreMetastoreType;
@@ -2430,8 +2602,6 @@ export interface UpdateS3CatalogRequest {
   body: S3CatalogPatch;
 }
 export type UpdateS3CatalogResponse = S3Catalog;
-/** Snowflake cloud kind. Defaults to AWS. */
-export type UpdateSnowflakeCatalogRequestCloudKind = "AWS" | "AZURE" | "GCP";
 export interface UpdateSnowflakeCatalogRequest {
   /** A catalog connecting to Snowflake */
   catalogId: string;
@@ -2444,7 +2614,7 @@ export interface UpdateSnowflakeCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Snowflake cloud kind. Defaults to AWS. */
-  cloudKind?: UpdateSnowflakeCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   /** Snowflake account identifier */
   accountIdentifier?: string | undefined;
   /** Snowflake database name */
@@ -2452,11 +2622,11 @@ export interface UpdateSnowflakeCatalogRequest {
   /** Snowflake username */
   username?: string | undefined;
   /** Snowflake password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded or plain text PEM Snowflake private key */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Snowflake private key passphrase */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
   /** Snowflake authentication type */
   authenticationType?: string | undefined;
   /** Snowflake warehouse name */
@@ -2464,8 +2634,6 @@ export interface UpdateSnowflakeCatalogRequest {
   /** Snowflake role */
   role?: string | undefined;
 }
-/** SQL Server cloud kind. Defaults to AWS. */
-export type UpdateSqlServerCatalogRequestCloudKind = "AWS" | "AZURE" | "GCP";
 export interface UpdateSqlServerCatalogRequest {
   /** A catalog connecting to SQL Server */
   catalogId: string;
@@ -2478,7 +2646,7 @@ export interface UpdateSqlServerCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** SQL Server cloud kind. Defaults to AWS. */
-  cloudKind?: UpdateSqlServerCatalogRequestCloudKind | (string & {}) | undefined;
+  cloudKind?: CloudKind | (string & {}) | undefined;
   /** SQL Server database endpoint */
   endpoint?: string | undefined;
   /** SQL Server database port. Defaults to 1433. */
@@ -2488,7 +2656,7 @@ export interface UpdateSqlServerCatalogRequest {
   /** SQL Server database username */
   username?: string | undefined;
   /** SQL Server database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** PrivateLink identifier */
@@ -2591,7 +2759,8 @@ export const createBigQueryCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c38, 0) as any as S.Schema<CreateBigQueryCatalogRequest>,
   output: __S(312, __c39, 0) as any as S.Schema<BigQueryCatalog>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2610,9 +2779,10 @@ export const createCassandraCatalog: API.OperationMethod<
   CreateCassandraCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(403, __c50, 3) as any as S.Schema<CreateCassandraCatalogRequest2>,
-  output: __S(416, __c52, 0) as any as S.Schema<CreateCassandraCatalogResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  input: __S(411, __c51, 3) as any as S.Schema<CreateCassandraCatalogRequest2>,
+  output: __S(424, __c53, 0) as any as S.Schema<CreateCassandraCatalogResponse>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2627,9 +2797,10 @@ export const createGcsCatalog: API.OperationMethod<
   CreateGcsCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(507, __c63, 3) as any as S.Schema<CreateGcsCatalogRequest2>,
-  output: __S(520, __c65, 0) as any as S.Schema<CreateGcsCatalogResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  input: __S(515, __c64, 3) as any as S.Schema<CreateGcsCatalogRequest2>,
+  output: __S(528, __c66, 0) as any as S.Schema<CreateGcsCatalogResponse>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2644,9 +2815,10 @@ export const createMongoDBCatalog: API.OperationMethod<
   CreateMongoDBCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(620, __c77, 4) as any as S.Schema<CreateMongoDBCatalogRequest2>,
-  output: __S(640, __c80, 0) as any as S.Schema<CreateMongoDBCatalogResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  input: __S(628, __c78, 4) as any as S.Schema<CreateMongoDBCatalogRequest2>,
+  output: __S(648, __c81, 0) as any as S.Schema<CreateMongoDBCatalogResponse>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2661,9 +2833,10 @@ export const createMySQLCatalog: API.OperationMethod<
   CreateMySQLCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(660, __c82, 4) as any as S.Schema<CreateMySQLCatalogRequest2>,
-  output: __S(672, __c84, 0) as any as S.Schema<CreateMySQLCatalogResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  input: __S(668, __c83, 4) as any as S.Schema<CreateMySQLCatalogRequest2>,
+  output: __S(680, __c85, 0) as any as S.Schema<CreateMySQLCatalogResponse>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2682,9 +2855,10 @@ export const createOpenSearchCatalog: API.OperationMethod<
   CreateOpenSearchCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(684, __c85, 4) as any as S.Schema<CreateOpenSearchCatalogRequest2>,
-  output: __S(696, __c87, 0) as any as S.Schema<CreateOpenSearchCatalogResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  input: __S(692, __c86, 4) as any as S.Schema<CreateOpenSearchCatalogRequest2>,
+  output: __S(704, __c88, 0) as any as S.Schema<CreateOpenSearchCatalogResponse>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2705,7 +2879,8 @@ export const createPostgresqlCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreatePostgresqlCatalogRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<PostgresqlCatalog>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2722,7 +2897,8 @@ export const createRedshiftCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c2, 4) as any as S.Schema<CreateRedshiftCatalogRequest2>,
   output: __S(32, __c4, 0) as any as S.Schema<CreateRedshiftCatalogResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2739,7 +2915,8 @@ export const createS3Catalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(44, __c5, 4) as any as S.Schema<CreateS3CatalogRequest2>,
   output: __S(56, __c7, 0) as any as S.Schema<CreateS3CatalogResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2760,7 +2937,8 @@ export const createSnowflakeCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<CreateSnowflakeCatalogRequest>,
   output: __S(72, __c9, 0) as any as S.Schema<SnowflakeCatalog>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2781,7 +2959,8 @@ export const createSqlServerCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<CreateSqlServerCatalogRequest>,
   output: __S(88, __c11, 0) as any as S.Schema<SqlServerCatalog>,
-  errors: [BadRequest, Forbidden, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2798,7 +2977,8 @@ export const deleteBigQueryCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<DeleteBigQueryCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteBigQueryCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2819,7 +2999,8 @@ export const deleteCassandraCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<DeleteCassandraCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteCassandraCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2836,7 +3017,8 @@ export const deleteGcsCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<DeleteGcsCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteGcsCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2853,7 +3035,8 @@ export const deleteMongoDBCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<DeleteMongoDBCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteMongoDBCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2870,7 +3053,8 @@ export const deleteMySQLCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<DeleteMySQLCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteMySQLCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2891,7 +3075,8 @@ export const deleteOpenSearchCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c18, 0) as any as S.Schema<DeleteOpenSearchCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteOpenSearchCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2912,7 +3097,8 @@ export const deletePostgresqlCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<DeletePostgresqlCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeletePostgresqlCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2929,7 +3115,8 @@ export const deleteRedshiftCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<DeleteRedshiftCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteRedshiftCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2946,7 +3133,8 @@ export const deleteS3Catalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(168, __c21, 0) as any as S.Schema<DeleteS3CatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteS3CatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2967,7 +3155,8 @@ export const deleteSnowflakeCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<DeleteSnowflakeCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteSnowflakeCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2988,7 +3177,8 @@ export const deleteSqlServerCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<DeleteSqlServerCatalogRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteSqlServerCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3005,7 +3195,8 @@ export const getBigQueryCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c24, 0) as any as S.Schema<GetBigQueryCatalogRequest>,
   output: __S(312, __c39, 0) as any as S.Schema<BigQueryCatalog>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3021,8 +3212,9 @@ export const getCassandraCatalog: API.OperationMethod<
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<GetCassandraCatalogRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<GetCassandraCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  output: __S(424, __c53, 0) as any as S.Schema<GetCassandraCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3038,8 +3230,9 @@ export const getGcsCatalog: API.OperationMethod<
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c26, 0) as any as S.Schema<GetGcsCatalogRequest>,
-  output: __S(520, __c65, 0) as any as S.Schema<GetGcsCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  output: __S(528, __c66, 0) as any as S.Schema<GetGcsCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3055,8 +3248,9 @@ export const getMongoDBCatalog: API.OperationMethod<
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<GetMongoDBCatalogRequest>,
-  output: __S(640, __c80, 0) as any as S.Schema<GetMongoDBCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  output: __S(648, __c81, 0) as any as S.Schema<GetMongoDBCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3072,8 +3266,9 @@ export const getMySQLCatalog: API.OperationMethod<
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<GetMySQLCatalogRequest>,
-  output: __S(672, __c84, 0) as any as S.Schema<GetMySQLCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  output: __S(680, __c85, 0) as any as S.Schema<GetMySQLCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3089,8 +3284,9 @@ export const getOpenSearchCatalog: API.OperationMethod<
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<GetOpenSearchCatalogRequest>,
-  output: __S(696, __c87, 0) as any as S.Schema<GetOpenSearchCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  output: __S(704, __c88, 0) as any as S.Schema<GetOpenSearchCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3107,7 +3303,8 @@ export const getPostgresqlCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c30, 0) as any as S.Schema<GetPostgresqlCatalogRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<PostgresqlCatalog>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3124,7 +3321,8 @@ export const getRedshiftCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(248, __c31, 0) as any as S.Schema<GetRedshiftCatalogRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<GetRedshiftCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3141,7 +3339,8 @@ export const getS3Catalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c32, 0) as any as S.Schema<GetS3CatalogRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<GetS3CatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3158,7 +3357,8 @@ export const getSnowflakeCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(264, __c33, 0) as any as S.Schema<GetSnowflakeCatalogRequest>,
   output: __S(72, __c9, 0) as any as S.Schema<SnowflakeCatalog>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3175,7 +3375,8 @@ export const getSqlServerCatalog: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c34, 0) as any as S.Schema<GetSqlServerCatalogRequest>,
   output: __S(88, __c11, 0) as any as S.Schema<SqlServerCatalog>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3194,7 +3395,8 @@ export const listBigQueryCatalogs: API.PaginatedOperationMethod<
   () => ({
     input: __S(280, __c35, 0) as any as S.Schema<ListBigQueryCatalogsRequest>,
     output: __S(282, __c35, 2) as any as S.Schema<PaginatedBigQueryCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3222,7 +3424,8 @@ export const listCassandraCatalogs: API.PaginatedOperationMethod<
   () => ({
     input: __S(288, __c36, 0) as any as S.Schema<ListCassandraCatalogsRequest>,
     output: __S(290, __c36, 2) as any as S.Schema<PaginatedCassandraCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3250,7 +3453,8 @@ export const listCatalogs: API.PaginatedOperationMethod<
   () => ({
     input: __S(296, __c37, 0) as any as S.Schema<ListCatalogsRequest>,
     output: __S(299, __c37, 3) as any as S.Schema<PaginatedCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3276,9 +3480,10 @@ export const listGcsCatalogs: API.PaginatedOperationMethod<
   GcsCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c40, 0) as any as S.Schema<ListGcsCatalogsRequest>,
-    output: __S(322, __c40, 2) as any as S.Schema<PaginatedGcsCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    input: __S(328, __c41, 0) as any as S.Schema<ListGcsCatalogsRequest>,
+    output: __S(330, __c41, 2) as any as S.Schema<PaginatedGcsCatalog>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3304,9 +3509,10 @@ export const listMongoDBCatalogs: API.PaginatedOperationMethod<
   MongoDBCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(328, __c41, 0) as any as S.Schema<ListMongoDBCatalogsRequest>,
-    output: __S(330, __c41, 2) as any as S.Schema<PaginatedMongoDBCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    input: __S(336, __c42, 0) as any as S.Schema<ListMongoDBCatalogsRequest>,
+    output: __S(338, __c42, 2) as any as S.Schema<PaginatedMongoDBCatalog>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3332,9 +3538,10 @@ export const listMySQLCatalogs: API.PaginatedOperationMethod<
   MySQLCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c42, 0) as any as S.Schema<ListMySQLCatalogsRequest>,
-    output: __S(338, __c42, 2) as any as S.Schema<PaginatedMySQLCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    input: __S(344, __c43, 0) as any as S.Schema<ListMySQLCatalogsRequest>,
+    output: __S(346, __c43, 2) as any as S.Schema<PaginatedMySQLCatalog>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3364,9 +3571,10 @@ export const listOpenSearchCatalogs: API.PaginatedOperationMethod<
   OpenSearchCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(344, __c43, 0) as any as S.Schema<ListOpenSearchCatalogsRequest>,
-    output: __S(346, __c43, 2) as any as S.Schema<PaginatedOpenSearchCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    input: __S(352, __c44, 0) as any as S.Schema<ListOpenSearchCatalogsRequest>,
+    output: __S(354, __c44, 2) as any as S.Schema<PaginatedOpenSearchCatalog>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3396,9 +3604,10 @@ export const listPostgresqlCatalogs: API.PaginatedOperationMethod<
   PostgresqlCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c44, 0) as any as S.Schema<ListPostgresqlCatalogsRequest>,
-    output: __S(354, __c44, 2) as any as S.Schema<PaginatedPostgresqlCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    input: __S(360, __c45, 0) as any as S.Schema<ListPostgresqlCatalogsRequest>,
+    output: __S(362, __c45, 2) as any as S.Schema<PaginatedPostgresqlCatalog>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3424,9 +3633,10 @@ export const listRedshiftCatalogs: API.PaginatedOperationMethod<
   RedshiftCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(360, __c45, 0) as any as S.Schema<ListRedshiftCatalogsRequest>,
-    output: __S(362, __c45, 2) as any as S.Schema<PaginatedRedshiftCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    input: __S(368, __c46, 0) as any as S.Schema<ListRedshiftCatalogsRequest>,
+    output: __S(370, __c46, 2) as any as S.Schema<PaginatedRedshiftCatalog>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3452,9 +3662,10 @@ export const listS3Catalogs: API.PaginatedOperationMethod<
   S3Catalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(368, __c46, 0) as any as S.Schema<ListS3CatalogsRequest>,
-    output: __S(370, __c46, 2) as any as S.Schema<PaginatedS3Catalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    input: __S(376, __c47, 0) as any as S.Schema<ListS3CatalogsRequest>,
+    output: __S(378, __c47, 2) as any as S.Schema<PaginatedS3Catalog>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3480,9 +3691,10 @@ export const listSnowflakeCatalogs: API.PaginatedOperationMethod<
   SnowflakeCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(376, __c47, 0) as any as S.Schema<ListSnowflakeCatalogsRequest>,
-    output: __S(378, __c47, 2) as any as S.Schema<PaginatedSnowflakeCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    input: __S(384, __c48, 0) as any as S.Schema<ListSnowflakeCatalogsRequest>,
+    output: __S(386, __c48, 2) as any as S.Schema<PaginatedSnowflakeCatalog>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3508,9 +3720,10 @@ export const listSqlServerCatalogs: API.PaginatedOperationMethod<
   SqlServerCatalog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c48, 0) as any as S.Schema<ListSqlServerCatalogsRequest>,
-    output: __S(386, __c48, 2) as any as S.Schema<PaginatedSqlServerCatalog>,
-    errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+    input: __S(392, __c49, 0) as any as S.Schema<ListSqlServerCatalogsRequest>,
+    output: __S(394, __c49, 2) as any as S.Schema<PaginatedSqlServerCatalog>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -3539,9 +3752,10 @@ export const updateBigQueryCatalog: API.OperationMethod<
   UpdateBigQueryCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<UpdateBigQueryCatalogRequest>,
+  input: __S(400, __c50, 0) as any as S.Schema<UpdateBigQueryCatalogRequest>,
   output: __S(312, __c39, 0) as any as S.Schema<BigQueryCatalog>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3561,9 +3775,10 @@ export const updateCassandraCatalog: API.OperationMethod<
   UpdateCassandraCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(427, __c53, 3) as any as S.Schema<UpdateCassandraCatalogRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<UpdateCassandraCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  input: __S(435, __c54, 3) as any as S.Schema<UpdateCassandraCatalogRequest>,
+  output: __S(424, __c53, 0) as any as S.Schema<UpdateCassandraCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3583,9 +3798,10 @@ export const updateGcsCatalog: API.OperationMethod<
   UpdateGcsCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(435, __c54, 3) as any as S.Schema<UpdateGcsCatalogRequest>,
-  output: __S(520, __c65, 0) as any as S.Schema<UpdateGcsCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  input: __S(443, __c55, 3) as any as S.Schema<UpdateGcsCatalogRequest>,
+  output: __S(528, __c66, 0) as any as S.Schema<UpdateGcsCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3605,9 +3821,10 @@ export const updateMongoDBCatalog: API.OperationMethod<
   UpdateMongoDBCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(444, __c55, 4) as any as S.Schema<UpdateMongoDBCatalogRequest>,
-  output: __S(640, __c80, 0) as any as S.Schema<UpdateMongoDBCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  input: __S(452, __c56, 4) as any as S.Schema<UpdateMongoDBCatalogRequest>,
+  output: __S(648, __c81, 0) as any as S.Schema<UpdateMongoDBCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3627,9 +3844,10 @@ export const updateMySQLCatalog: API.OperationMethod<
   UpdateMySQLCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(452, __c56, 4) as any as S.Schema<UpdateMySQLCatalogRequest>,
-  output: __S(672, __c84, 0) as any as S.Schema<UpdateMySQLCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  input: __S(460, __c57, 4) as any as S.Schema<UpdateMySQLCatalogRequest>,
+  output: __S(680, __c85, 0) as any as S.Schema<UpdateMySQLCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3649,9 +3867,10 @@ export const updateOpenSearchCatalog: API.OperationMethod<
   UpdateOpenSearchCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(460, __c57, 4) as any as S.Schema<UpdateOpenSearchCatalogRequest>,
-  output: __S(696, __c87, 0) as any as S.Schema<UpdateOpenSearchCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  input: __S(468, __c58, 4) as any as S.Schema<UpdateOpenSearchCatalogRequest>,
+  output: __S(704, __c88, 0) as any as S.Schema<UpdateOpenSearchCatalogResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3671,9 +3890,10 @@ export const updatePostgresqlCatalog: API.OperationMethod<
   UpdatePostgresqlCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<UpdatePostgresqlCatalogRequest>,
+  input: __S(472, __c59, 0) as any as S.Schema<UpdatePostgresqlCatalogRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<PostgresqlCatalog>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3693,9 +3913,10 @@ export const updateRedshiftCatalog: API.OperationMethod<
   UpdateRedshiftCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(476, __c59, 4) as any as S.Schema<UpdateRedshiftCatalogRequest>,
+  input: __S(484, __c60, 4) as any as S.Schema<UpdateRedshiftCatalogRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<UpdateRedshiftCatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3715,9 +3936,10 @@ export const updateS3Catalog: API.OperationMethod<
   UpdateS3CatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(484, __c60, 4) as any as S.Schema<UpdateS3CatalogRequest>,
+  input: __S(492, __c61, 4) as any as S.Schema<UpdateS3CatalogRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<UpdateS3CatalogResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3737,9 +3959,10 @@ export const updateSnowflakeCatalog: API.OperationMethod<
   UpdateSnowflakeCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<UpdateSnowflakeCatalogRequest>,
+  input: __S(496, __c62, 0) as any as S.Schema<UpdateSnowflakeCatalogRequest>,
   output: __S(72, __c9, 0) as any as S.Schema<SnowflakeCatalog>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3759,9 +3982,10 @@ export const updateSqlServerCatalog: API.OperationMethod<
   UpdateSqlServerCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<UpdateSqlServerCatalogRequest>,
+  input: __S(504, __c63, 0) as any as S.Schema<UpdateSqlServerCatalogRequest>,
   output: __S(88, __c11, 0) as any as S.Schema<SqlServerCatalog>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnknownStarburstGalaxyError],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3780,9 +4004,10 @@ export const validateBigQueryCatalog: API.OperationMethod<
   ValidateBigQueryCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<ValidateBigQueryCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(536, __c67, 0) as any as S.Schema<ValidateBigQueryCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3801,9 +4026,10 @@ export const validateCassandraCatalog: API.OperationMethod<
   ValidateCassandraCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<ValidateCassandraCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(552, __c69, 0) as any as S.Schema<ValidateCassandraCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3818,9 +4044,10 @@ export const validateGcsCatalog: API.OperationMethod<
   ValidateGcsCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<ValidateGcsCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(560, __c70, 0) as any as S.Schema<ValidateGcsCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3839,9 +4066,10 @@ export const validateMongoDBCatalog: API.OperationMethod<
   ValidateMongoDBCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<ValidateMongoDBCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(568, __c71, 0) as any as S.Schema<ValidateMongoDBCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3856,9 +4084,10 @@ export const validateMySQLCatalog: API.OperationMethod<
   ValidateMySQLCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<ValidateMySQLCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(576, __c72, 0) as any as S.Schema<ValidateMySQLCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3877,9 +4106,10 @@ export const validateOpenSearchCatalog: API.OperationMethod<
   ValidateOpenSearchCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c72, 0) as any as S.Schema<ValidateOpenSearchCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(584, __c73, 0) as any as S.Schema<ValidateOpenSearchCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3898,9 +4128,10 @@ export const validatePostgresqlCatalog: API.OperationMethod<
   ValidatePostgresqlCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<ValidatePostgresqlCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(592, __c74, 0) as any as S.Schema<ValidatePostgresqlCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3919,9 +4150,10 @@ export const validateRedshiftCatalog: API.OperationMethod<
   ValidateRedshiftCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<ValidateRedshiftCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(600, __c75, 0) as any as S.Schema<ValidateRedshiftCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3936,9 +4168,10 @@ export const validateS3Catalog: API.OperationMethod<
   ValidateS3CatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<ValidateS3CatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(608, __c76, 0) as any as S.Schema<ValidateS3CatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3957,9 +4190,10 @@ export const validateSnowflakeCatalog: API.OperationMethod<
   ValidateSnowflakeCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<ValidateSnowflakeCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(616, __c77, 0) as any as S.Schema<ValidateSnowflakeCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -3978,9 +4212,10 @@ export const validateSqlServerCatalog: API.OperationMethod<
   ValidateSqlServerCatalogError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<ValidateSqlServerCatalogRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<Validate>,
-  errors: [BadRequest, Forbidden, NotFound, UnknownStarburstGalaxyError],
+  input: __S(656, __c82, 0) as any as S.Schema<ValidateSqlServerCatalogRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Validate>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -4036,6 +4271,7 @@ function __c1(j: number): any {
           tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
           privateLinkId: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
         }),
       ).annotate({ identifier: "PostgresqlCatalog" });
   }
@@ -4049,9 +4285,10 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -4063,9 +4300,10 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
@@ -4079,9 +4317,10 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           roleArn: S.String,
           region: S.String,
@@ -4110,9 +4349,11 @@ function __c3(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -4126,9 +4367,11 @@ function __c3(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
@@ -4144,9 +4387,11 @@ function __c3(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           roleArn: S.String,
           region: S.String,
@@ -4259,6 +4504,7 @@ function __c6(j: number): any {
           externalTableCreationEnabled: S.optional(S.Boolean),
           externalTableWritesEnabled: S.optional(S.Boolean),
           metadataMaxStalenessSeconds: S.optional(S.Number),
+          tags: S.optional(__S(321, __c40, 1)),
           defaultBucket: S.String,
           defaultDataLocation: S.String,
         }),
@@ -4280,6 +4526,7 @@ function __c6(j: number): any {
           externalTableCreationEnabled: S.optional(S.Boolean),
           externalTableWritesEnabled: S.optional(S.Boolean),
           metadataMaxStalenessSeconds: S.optional(S.Number),
+          tags: S.optional(__S(321, __c40, 1)),
           region: S.String,
           defaultBucket: S.String,
           defaultDataLocation: S.String,
@@ -4305,6 +4552,7 @@ function __c6(j: number): any {
           externalTableCreationEnabled: S.optional(S.Boolean),
           externalTableWritesEnabled: S.optional(S.Boolean),
           metadataMaxStalenessSeconds: S.optional(S.Number),
+          tags: S.optional(__S(321, __c40, 1)),
           hiveMetastoreHost: S.String,
           hiveMetastorePort: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
@@ -4372,6 +4620,7 @@ function __c9(j: number): any {
           authenticationType: S.optional(S.String),
           warehouse: S.optional(S.String),
           role: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
         }),
       ).annotate({ identifier: "SnowflakeCatalog" });
   }
@@ -4422,6 +4671,7 @@ function __c11(j: number): any {
           password: S.String.pipe(T.SensitiveValue({})),
           sshTunnelId: S.optional(S.String),
           privateLinkId: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
         }),
       ).annotate({ identifier: "SqlServerCatalog" });
   }
@@ -4793,6 +5043,7 @@ function __c35(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/bigquery/catalog", code: 200 }),
         ),
@@ -4815,12 +5066,13 @@ function __c36(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/cassandra/catalog", code: 200 }),
         ),
       ).annotate({ identifier: "ListCassandraCatalogsRequest" });
     case 1:
-      return S.Array(__S(410, __c51, 2));
+      return S.Array(__S(418, __c52, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4837,6 +5089,7 @@ function __c37(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/public/api/v1/catalog", code: 200 })),
       ).annotate({ identifier: "ListCatalogsRequest" });
     case 1:
@@ -4844,6 +5097,8 @@ function __c37(j: number): any {
         S.Struct({
           catalogId: S.String,
           catalogName: S.String,
+          catalogType: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
         }),
       ).annotate({ identifier: "Catalog" });
     case 2:
@@ -4889,6 +5144,7 @@ function __c39(j: number): any {
           credentialsKey: S.String.pipe(T.SensitiveValue({})),
           projectId: S.optional(S.String),
           parentProjectId: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
         }),
       ).annotate({ identifier: "BigQueryCatalog" });
   }
@@ -4898,21 +5154,12 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/public/api/v1/catalogType/gcs/catalog", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListGcsCatalogsRequest" });
-    case 1:
-      return S.Array(__S(514, __c64, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          result: __S(321, __c40, 1),
+          tagId: S.String,
+          name: S.String,
         }),
-      ).annotate({ identifier: "PaginatedGcsCatalog" });
+      ).annotate({ identifier: "TagName" });
+    case 1:
+      return S.Array(__S(320, __c40, 0));
   }
 }
 function __c41(j: number): any {
@@ -4922,19 +5169,20 @@ function __c41(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
-          T.Http({ method: "GET", uri: "/public/api/v1/catalogType/mongodb/catalog", code: 200 }),
+          T.Http({ method: "GET", uri: "/public/api/v1/catalogType/gcs/catalog", code: 200 }),
         ),
-      ).annotate({ identifier: "ListMongoDBCatalogsRequest" });
+      ).annotate({ identifier: "ListGcsCatalogsRequest" });
     case 1:
-      return S.Array(__S(627, __c78, 3));
+      return S.Array(__S(522, __c65, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
           result: __S(329, __c41, 1),
         }),
-      ).annotate({ identifier: "PaginatedMongoDBCatalog" });
+      ).annotate({ identifier: "PaginatedGcsCatalog" });
   }
 }
 function __c42(j: number): any {
@@ -4944,19 +5192,20 @@ function __c42(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
-          T.Http({ method: "GET", uri: "/public/api/v1/catalogType/mysql/catalog", code: 200 }),
+          T.Http({ method: "GET", uri: "/public/api/v1/catalogType/mongodb/catalog", code: 200 }),
         ),
-      ).annotate({ identifier: "ListMySQLCatalogsRequest" });
+      ).annotate({ identifier: "ListMongoDBCatalogsRequest" });
     case 1:
-      return S.Array(__S(667, __c83, 3));
+      return S.Array(__S(643, __c80, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
           result: __S(337, __c42, 1),
         }),
-      ).annotate({ identifier: "PaginatedMySQLCatalog" });
+      ).annotate({ identifier: "PaginatedMongoDBCatalog" });
   }
 }
 function __c43(j: number): any {
@@ -4966,23 +5215,20 @@ function __c43(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/public/api/v1/catalogType/opensearch/catalog",
-            code: 200,
-          }),
+          T.Http({ method: "GET", uri: "/public/api/v1/catalogType/mysql/catalog", code: 200 }),
         ),
-      ).annotate({ identifier: "ListOpenSearchCatalogsRequest" });
+      ).annotate({ identifier: "ListMySQLCatalogsRequest" });
     case 1:
-      return S.Array(__S(691, __c86, 3));
+      return S.Array(__S(675, __c84, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
           result: __S(345, __c43, 1),
         }),
-      ).annotate({ identifier: "PaginatedOpenSearchCatalog" });
+      ).annotate({ identifier: "PaginatedMySQLCatalog" });
   }
 }
 function __c44(j: number): any {
@@ -4992,6 +5238,34 @@ function __c44(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/public/api/v1/catalogType/opensearch/catalog",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListOpenSearchCatalogsRequest" });
+    case 1:
+      return S.Array(__S(699, __c87, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          result: __S(353, __c44, 1),
+        }),
+      ).annotate({ identifier: "PaginatedOpenSearchCatalog" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5006,18 +5280,19 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          result: __S(353, __c44, 1),
+          result: __S(361, __c45, 1),
         }),
       ).annotate({ identifier: "PaginatedPostgresqlCatalog" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/redshift/catalog", code: 200 }),
         ),
@@ -5028,29 +5303,9 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          result: __S(361, __c45, 1),
-        }),
-      ).annotate({ identifier: "PaginatedRedshiftCatalog" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/public/api/v1/catalogType/s3/catalog", code: 200 })),
-      ).annotate({ identifier: "ListS3CatalogsRequest" });
-    case 1:
-      return S.Array(__S(51, __c6, 3));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
           result: __S(369, __c46, 1),
         }),
-      ).annotate({ identifier: "PaginatedS3Catalog" });
+      ).annotate({ identifier: "PaginatedRedshiftCatalog" });
   }
 }
 function __c47(j: number): any {
@@ -5060,6 +5315,28 @@ function __c47(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/public/api/v1/catalogType/s3/catalog", code: 200 })),
+      ).annotate({ identifier: "ListS3CatalogsRequest" });
+    case 1:
+      return S.Array(__S(51, __c6, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          result: __S(377, __c47, 1),
+        }),
+      ).annotate({ identifier: "PaginatedS3Catalog" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/snowflake/catalog", code: 200 }),
         ),
@@ -5070,18 +5347,19 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          result: __S(377, __c47, 1),
+          result: __S(385, __c48, 1),
         }),
       ).annotate({ identifier: "PaginatedSnowflakeCatalog" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/sqlserver/catalog", code: 200 }),
         ),
@@ -5092,12 +5370,12 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          result: __S(385, __c48, 1),
+          result: __S(393, __c49, 1),
         }),
       ).annotate({ identifier: "PaginatedSqlServerCatalog" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5120,7 +5398,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "UpdateBigQueryCatalogRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5136,6 +5414,7 @@ function __c50(j: number): any {
           port: S.optional(S.Number),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
+          tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateCassandraCatalogRequestApacheCassandraConnection" });
@@ -5154,11 +5433,11 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "CreateCassandraCatalogRequestAstraDBConnection" });
     case 2:
-      return S.Union([__S(400, __c50, 0), __S(401, __c50, 1)]);
+      return S.Union([__S(408, __c51, 0), __S(409, __c51, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          body: __S(402, __c50, 2).pipe(T.HttpBody()),
+          body: __S(410, __c51, 2).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5169,7 +5448,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CreateCassandraCatalogRequest2" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5182,11 +5461,13 @@ function __c51(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           deploymentType: S.String,
+          tags: S.optional(__S(321, __c40, 1)),
           contactPoints: S.String,
           localDatacenter: S.String,
           port: S.optional(S.Number),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
+          tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CassandraCatalogApacheCassandraConnection" });
@@ -5201,24 +5482,25 @@ function __c51(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           deploymentType: S.String,
+          tags: S.optional(__S(321, __c40, 1)),
           databaseId: S.String,
           region: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CassandraCatalogAstraDBConnection" });
     case 2:
-      return S.Union([__S(408, __c51, 0), __S(409, __c51, 1)]);
+      return S.Union([__S(416, __c52, 0), __S(417, __c52, 1)]);
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(410, __c51, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(418, __c52, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateCassandraCatalogResponse",
       });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5234,6 +5516,7 @@ function __c53(j: number): any {
           port: S.optional(S.Number),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CassandraCatalogPatchApacheCassandraConnection" });
@@ -5252,12 +5535,12 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "CassandraCatalogPatchAstraDBConnection" });
     case 2:
-      return S.Union([__S(424, __c53, 0), __S(425, __c53, 1)]);
+      return S.Union([__S(432, __c54, 0), __S(433, __c54, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           catalogId: S.String.pipe(T.Label()),
-          body: __S(426, __c53, 2).pipe(T.HttpBody()),
+          body: __S(434, __c54, 2).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5268,7 +5551,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdateCassandraCatalogRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5306,12 +5589,12 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "GcsCatalogPatchGcsHiveMetastore" });
     case 2:
-      return S.Union([__S(432, __c54, 0), __S(433, __c54, 1)]);
+      return S.Union([__S(440, __c55, 0), __S(441, __c55, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           catalogId: S.String.pipe(T.Label()),
-          body: __S(434, __c54, 2).pipe(T.HttpBody()),
+          body: __S(442, __c55, 2).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5322,7 +5605,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateGcsCatalogRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5380,12 +5663,12 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "MongoDBCatalogPatchPrivateLinkMongoDBConnection" });
     case 3:
-      return S.Union([__S(440, __c55, 0), __S(441, __c55, 1), __S(442, __c55, 2)]);
+      return S.Union([__S(448, __c56, 0), __S(449, __c56, 1), __S(450, __c56, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           catalogId: S.String.pipe(T.Label()),
-          body: __S(443, __c55, 3).pipe(T.HttpBody()),
+          body: __S(451, __c56, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5396,7 +5679,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateMongoDBCatalogRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5445,12 +5728,12 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "MySQLCatalogPatchPrivateLinkMySQLConnection" });
     case 3:
-      return S.Union([__S(448, __c56, 0), __S(449, __c56, 1), __S(450, __c56, 2)]);
+      return S.Union([__S(456, __c57, 0), __S(457, __c57, 1), __S(458, __c57, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           catalogId: S.String.pipe(T.Label()),
-          body: __S(451, __c56, 3).pipe(T.HttpBody()),
+          body: __S(459, __c57, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5461,7 +5744,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateMySQLCatalogRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5474,6 +5757,7 @@ function __c57(j: number): any {
           endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -5489,6 +5773,7 @@ function __c57(j: number): any {
           endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           accessKey: S.optional(S.String),
           secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           region: S.optional(S.String),
@@ -5505,17 +5790,18 @@ function __c57(j: number): any {
           endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           roleArn: S.optional(S.String),
           region: S.optional(S.String),
         }),
       ).annotate({ identifier: "OpenSearchCatalogPatchOpenSearchCrossAccountRoleAuth" });
     case 3:
-      return S.Union([__S(456, __c57, 0), __S(457, __c57, 1), __S(458, __c57, 2)]);
+      return S.Union([__S(464, __c58, 0), __S(465, __c58, 1), __S(466, __c58, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           catalogId: S.String.pipe(T.Label()),
-          body: __S(459, __c57, 3).pipe(T.HttpBody()),
+          body: __S(467, __c58, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5526,7 +5812,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateOpenSearchCatalogRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5555,7 +5841,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UpdatePostgresqlCatalogRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5567,6 +5853,7 @@ function __c59(j: number): any {
           endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -5581,6 +5868,7 @@ function __c59(j: number): any {
           endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           accessKey: S.optional(S.String),
           secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -5597,18 +5885,19 @@ function __c59(j: number): any {
           endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           roleArn: S.optional(S.String),
           region: S.optional(S.String),
         }),
       ).annotate({ identifier: "RedshiftCatalogPatchRedshiftCrossAccountRoleAuth" });
     case 3:
-      return S.Union([__S(472, __c59, 0), __S(473, __c59, 1), __S(474, __c59, 2)]);
+      return S.Union([__S(480, __c60, 0), __S(481, __c60, 1), __S(482, __c60, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           catalogId: S.String.pipe(T.Label()),
-          body: __S(475, __c59, 3).pipe(T.HttpBody()),
+          body: __S(483, __c60, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5619,7 +5908,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateRedshiftCatalogRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5684,12 +5973,12 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "S3CatalogPatchHiveMetastore" });
     case 3:
-      return S.Union([__S(480, __c60, 0), __S(481, __c60, 1), __S(482, __c60, 2)]);
+      return S.Union([__S(488, __c61, 0), __S(489, __c61, 1), __S(490, __c61, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           catalogId: S.String.pipe(T.Label()),
-          body: __S(483, __c60, 3).pipe(T.HttpBody()),
+          body: __S(491, __c61, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5700,7 +5989,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateS3CatalogRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5730,7 +6019,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateSnowflakeCatalogRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5758,7 +6047,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UpdateSqlServerCatalogRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5796,18 +6085,18 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "CreateGcsCatalogRequestGcsHiveMetastore" });
     case 2:
-      return S.Union([__S(504, __c63, 0), __S(505, __c63, 1)]);
+      return S.Union([__S(512, __c64, 0), __S(513, __c64, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          body: __S(506, __c63, 2).pipe(T.HttpBody()),
+          body: __S(514, __c64, 2).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "POST", uri: "/public/api/v1/catalogType/gcs/catalog", code: 200 }),
         ),
       ).annotate({ identifier: "CreateGcsCatalogRequest2" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5824,6 +6113,7 @@ function __c64(j: number): any {
           externalTableCreationEnabled: S.optional(S.Boolean),
           externalTableWritesEnabled: S.optional(S.Boolean),
           metadataMaxStalenessSeconds: S.optional(S.Number),
+          tags: S.optional(__S(321, __c40, 1)),
           defaultBucket: S.String,
           defaultDataLocation: S.String,
         }),
@@ -5843,24 +6133,25 @@ function __c64(j: number): any {
           externalTableCreationEnabled: S.optional(S.Boolean),
           externalTableWritesEnabled: S.optional(S.Boolean),
           metadataMaxStalenessSeconds: S.optional(S.Number),
+          tags: S.optional(__S(321, __c40, 1)),
           hiveMetastoreHost: S.String,
           hiveMetastorePort: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcsCatalogGcsHiveMetastore" });
     case 2:
-      return S.Union([__S(512, __c64, 0), __S(513, __c64, 1)]);
+      return S.Union([__S(520, __c65, 0), __S(521, __c65, 1)]);
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(514, __c64, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(522, __c65, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateGcsCatalogResponse",
       });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5876,7 +6167,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ValidateBigQueryCatalogRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5889,7 +6180,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "Validate" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5905,7 +6196,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ValidateCassandraCatalogRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5921,7 +6212,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ValidateGcsCatalogRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5937,7 +6228,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ValidateMongoDBCatalogRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5953,7 +6244,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ValidateMySQLCatalogRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5969,7 +6260,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ValidateOpenSearchCatalogRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5985,7 +6276,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ValidatePostgresqlCatalogRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6001,7 +6292,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ValidateRedshiftCatalogRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6017,7 +6308,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "ValidateS3CatalogRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6033,7 +6324,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "ValidateSnowflakeCatalogRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6091,18 +6382,24 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "CreateMongoDBCatalogRequestPrivateLinkMongoDBConnection" });
     case 3:
-      return S.Union([__S(616, __c77, 0), __S(617, __c77, 1), __S(618, __c77, 2)]);
+      return S.Union([__S(624, __c78, 0), __S(625, __c78, 1), __S(626, __c78, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          body: __S(619, __c77, 3).pipe(T.HttpBody()),
+          body: __S(627, __c78, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "POST", uri: "/public/api/v1/catalogType/mongodb/catalog", code: 200 }),
         ),
       ).annotate({ identifier: "CreateMongoDBCatalogRequest2" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6121,6 +6418,7 @@ function __c78(j: number): any {
           dnsSeedListEnabled: S.optional(S.Boolean),
           tlsEnabled: S.optional(S.Boolean),
           federatedDatabaseEnabled: S.optional(S.Boolean),
+          tags: S.optional(__S(321, __c40, 1)),
           hosts: S.String,
         }),
       ).annotate({ identifier: "MongoDBCatalogDirectMongoDBConnection" });
@@ -6141,6 +6439,7 @@ function __c78(j: number): any {
           dnsSeedListEnabled: S.optional(S.Boolean),
           tlsEnabled: S.optional(S.Boolean),
           federatedDatabaseEnabled: S.optional(S.Boolean),
+          tags: S.optional(__S(321, __c40, 1)),
           sshTunnelId: S.String,
           hosts: S.String,
         }),
@@ -6162,28 +6461,23 @@ function __c78(j: number): any {
           dnsSeedListEnabled: S.optional(S.Boolean),
           tlsEnabled: S.optional(S.Boolean),
           federatedDatabaseEnabled: S.optional(S.Boolean),
+          tags: S.optional(__S(321, __c40, 1)),
           privateLinkId: S.String,
         }),
       ).annotate({ identifier: "MongoDBCatalogPrivateLinkMongoDBConnection" });
     case 3:
-      return S.Union([__S(624, __c78, 0), __S(625, __c78, 1), __S(626, __c78, 2)]);
+      return S.Union([__S(640, __c80, 0), __S(641, __c80, 1), __S(642, __c80, 2)]);
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => __S(627, __c78, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(643, __c80, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateMongoDBCatalogResponse",
       });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6199,7 +6493,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "ValidateSqlServerCatalogRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6248,18 +6542,18 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "CreateMySQLCatalogRequestPrivateLinkMySQLConnection" });
     case 3:
-      return S.Union([__S(656, __c82, 0), __S(657, __c82, 1), __S(658, __c82, 2)]);
+      return S.Union([__S(664, __c83, 0), __S(665, __c83, 1), __S(666, __c83, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          body: __S(659, __c82, 3).pipe(T.HttpBody()),
+          body: __S(667, __c83, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "POST", uri: "/public/api/v1/catalogType/mysql/catalog", code: 200 }),
         ),
       ).annotate({ identifier: "CreateMySQLCatalogRequest2" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6275,6 +6569,7 @@ function __c83(j: number): any {
           port: S.optional(S.Number),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
+          tags: S.optional(__S(321, __c40, 1)),
           host: S.String,
         }),
       ).annotate({ identifier: "MySQLCatalogDirectMySQLConnection" });
@@ -6292,6 +6587,7 @@ function __c83(j: number): any {
           port: S.optional(S.Number),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
+          tags: S.optional(__S(321, __c40, 1)),
           sshTunnelId: S.String,
           host: S.String,
         }),
@@ -6310,22 +6606,23 @@ function __c83(j: number): any {
           port: S.optional(S.Number),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
+          tags: S.optional(__S(321, __c40, 1)),
           privateLinkId: S.String,
         }),
       ).annotate({ identifier: "MySQLCatalogPrivateLinkMySQLConnection" });
     case 3:
-      return S.Union([__S(664, __c83, 0), __S(665, __c83, 1), __S(666, __c83, 2)]);
+      return S.Union([__S(672, __c84, 0), __S(673, __c84, 1), __S(674, __c84, 2)]);
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(667, __c83, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(675, __c84, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateMySQLCatalogResponse",
       });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6335,9 +6632,10 @@ function __c85(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -6350,9 +6648,10 @@ function __c85(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
           region: S.String,
@@ -6366,19 +6665,20 @@ function __c85(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           roleArn: S.String,
           region: S.String,
         }),
       ).annotate({ identifier: "CreateOpenSearchCatalogRequestOpenSearchCrossAccountRoleAuth" });
     case 3:
-      return S.Union([__S(680, __c85, 0), __S(681, __c85, 1), __S(682, __c85, 2)]);
+      return S.Union([__S(688, __c86, 0), __S(689, __c86, 1), __S(690, __c86, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          body: __S(683, __c85, 3).pipe(T.HttpBody()),
+          body: __S(691, __c86, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6389,7 +6689,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateOpenSearchCatalogRequest2" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6401,9 +6701,11 @@ function __c86(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -6418,9 +6720,11 @@ function __c86(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
           region: S.String,
@@ -6436,21 +6740,23 @@ function __c86(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
+          tags: S.optional(__S(321, __c40, 1)),
           roleArn: S.String,
           region: S.String,
         }),
       ).annotate({ identifier: "OpenSearchCatalogOpenSearchCrossAccountRoleAuth" });
     case 3:
-      return S.Union([__S(688, __c86, 0), __S(689, __c86, 1), __S(690, __c86, 2)]);
+      return S.Union([__S(696, __c87, 0), __S(697, __c87, 1), __S(698, __c87, 2)]);
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(691, __c86, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(699, __c87, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateOpenSearchCatalogResponse",
       });
   }

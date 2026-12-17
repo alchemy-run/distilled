@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Discord
  * Effect SDK.
@@ -22,12 +21,15 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  *     array — there is no next-token in the response body to drive an
  *     auto-paginator, so the cursor params stay raw input fields.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "@distilled.cloud/dev/codegen/openapi";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 /** Stamped by patches/discord/001-form-data-files.json — see that file. */
@@ -37,6 +39,16 @@ const FORM_DATA_FILE_TRAIT = "com.distilled.discord#formDataFile";
 const spec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
+  // `Blob` members (multipart `files[n]` parts) take bytes; the REST
+  // protocol sends each as a binary form part under its wire name.
+  prelude: {
+    ...JSON_PRELUDE,
+    Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
+  },
+  tsPrelude: {
+    ...TS_JSON_PRELUDE,
+    Blob: "Blob | Uint8Array | ArrayBuffer",
+  },
 
   extraBindings: [
     {
@@ -58,16 +70,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (OAuth access/refresh tokens, lobby + partner-SDK
-  // client secrets): the schema member carries T.SensitiveValue; the REST
-  // protocol delivers Redacted values and accepts string | Redacted on input.
+  // Sensitive strings (OAuth access/refresh tokens, lobby + partner-SDK client
+  // secrets): the schema member carries T.SensitiveValue; the protocol wraps
+  // decoded values in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Discord's `oneOf`/`anyOf` schemas both mean "exactly one of these" (the
   // spec marks them `x-discord-union`) and the response carries only the
@@ -79,7 +87,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "DiscordOpContext",
     commonErrorType: "DiscordOpError",
-    commonErrorClasses: ["UnknownDiscordError"],
+    serviceErrors: "DiscordServiceErrors",
     protocol: "DiscordProtocol",
     retry: "Retry.Retry",
   },

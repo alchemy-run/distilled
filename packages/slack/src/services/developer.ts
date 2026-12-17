@@ -4,7 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
-import { SlackError, SlackRateLimited } from "../errors.ts";
+import { SlackServiceErrors } from "../errors.ts";
 import { SlackProtocol, type SlackOpError, type SlackOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -37,7 +37,14 @@ export class AppNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
     [{ body: { "/error": "app_not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `at_active_sandbox_limit` -- The developer already has as many active sandboxes as their account allows. */
 export class AtActiveSandboxLimit
@@ -50,7 +57,14 @@ export class AtActiveSandboxLimit
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "at_active_sandbox_limit" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `cannot_add_owner` -- The user can't be added. */
 export class CannotAddOwner
@@ -63,7 +77,14 @@ export class CannotAddOwner
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "cannot_add_owner" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `cannot_remove_owner` -- The user can't be removed. */
 export class CannotRemoveOwner
@@ -76,7 +97,14 @@ export class CannotRemoveOwner
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "cannot_remove_owner" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `domain_long` -- The domain is too long. */
 export class DomainLong
@@ -89,7 +117,14 @@ export class DomainLong
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "domain_long" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `domain_taken` -- The domain is in use. */
 export class DomainTaken
@@ -102,7 +137,14 @@ export class DomainTaken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAlreadyExistsError),
     [{ body: { "/error": "domain_taken" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_app_id` -- The app ID passed in was invalid. */
 export class InvalidAppId
@@ -115,7 +157,14 @@ export class InvalidAppId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_app_id" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_archive_ttl` -- The archive date is outside what the account allows. */
 export class InvalidArchiveTtl
@@ -128,7 +177,14 @@ export class InvalidArchiveTtl
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_archive_ttl" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_sandbox_team_id` -- The ID is not a sandbox's. */
 export class InvalidSandboxTeamId
@@ -141,7 +197,14 @@ export class InvalidSandboxTeamId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_sandbox_team_id" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `invalid_template_id` -- No such template. */
 export class InvalidTemplateId
@@ -154,7 +217,14 @@ export class InvalidTemplateId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_template_id" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `no_permission` -- The token's user may not manage this app. */
 export class NoPermission
@@ -167,7 +237,14 @@ export class NoPermission
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "no_permission" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `sandbox_not_found` -- No such sandbox. */
 export class SandboxNotFound
@@ -180,7 +257,14 @@ export class SandboxNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
     [{ body: { "/error": "sandbox_not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `team_is_restricted` -- The token's team may not manage sandboxes. */
 export class TeamIsRestricted
@@ -193,7 +277,14 @@ export class TeamIsRestricted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "team_is_restricted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `user_already_owner` -- The user is already a collaborator. */
 export class UserAlreadyOwner
@@ -206,7 +297,14 @@ export class UserAlreadyOwner
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "user_already_owner" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly needed?: string;
+  declare readonly provided?: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AddAppCollaboratorRequest {
   /** The app. */
@@ -228,7 +326,7 @@ export interface CreateSandboxRequest {
   /** Team domain. Slack generates one if omitted. */
   domain?: string | undefined;
   /** Password the owner signs in to the sandbox with. Give this or `is_password_free`. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Sign in through a link emailed to the owner instead of a password. */
   is_password_free?: boolean | undefined;
   /** Locale, such as `en-us`. */
@@ -328,9 +426,9 @@ export interface LoginSandboxResponse {
   /** The user's ID in the sandbox. */
   sandbox_user_id?: string | undefined;
   /** User token for the developer APIs in the sandbox. It expires at `exp`. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Refresh token for `tooling.tokens.rotate`. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** When `access_token` expires, in Unix seconds. */
   exp?: number | undefined;
   /** The kind of sandbox. */
@@ -386,9 +484,8 @@ export const addAppCollaborator: API.OperationMethod<
     InvalidAppId,
     NoPermission,
     UserAlreadyOwner,
-    SlackError,
-    SlackRateLimited,
   ],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -419,9 +516,8 @@ export const createSandbox: API.OperationMethod<
     InvalidArchiveTtl,
     InvalidTemplateId,
     TeamIsRestricted,
-    SlackError,
-    SlackRateLimited,
   ],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -442,7 +538,8 @@ export const deleteSandbox: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<DeleteSandboxRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteSandboxResponse>,
-  errors: [InvalidSandboxTeamId, SandboxNotFound, TeamIsRestricted, SlackError, SlackRateLimited],
+  errors: [InvalidSandboxTeamId, SandboxNotFound, TeamIsRestricted],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -459,7 +556,8 @@ export const listAppCollaborators: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<ListAppCollaboratorsRequest>,
   output: __S(19, __c4, 3) as any as S.Schema<ListAppCollaboratorsResponse>,
-  errors: [AppNotFound, InvalidAppId, NoPermission, SlackError, SlackRateLimited],
+  errors: [AppNotFound, InvalidAppId, NoPermission],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -476,7 +574,8 @@ export const listSandboxes: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<ListSandboxesRequest>,
   output: __S(23, __c5, 3) as any as S.Schema<ListSandboxesResponse>,
-  errors: [TeamIsRestricted, SlackError, SlackRateLimited],
+  errors: [TeamIsRestricted],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -497,7 +596,8 @@ export const loginSandbox: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<LoginSandboxRequest>,
   output: __S(25, __c6, 1) as any as S.Schema<LoginSandboxResponse>,
-  errors: [InvalidSandboxTeamId, SandboxNotFound, TeamIsRestricted, SlackError, SlackRateLimited],
+  errors: [InvalidSandboxTeamId, SandboxNotFound, TeamIsRestricted],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -528,9 +628,8 @@ export const removeAppCollaborator: API.OperationMethod<
     InvalidAppId,
     NoPermission,
     UserAlreadyOwner,
-    SlackError,
-    SlackRateLimited,
   ],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -561,9 +660,8 @@ export const updateAppCollaborator: API.OperationMethod<
     InvalidAppId,
     NoPermission,
     UserAlreadyOwner,
-    SlackError,
-    SlackRateLimited,
   ],
+  serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,

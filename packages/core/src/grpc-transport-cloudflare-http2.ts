@@ -23,6 +23,7 @@
  * it when the stream ends or the reader stops, and the trailers settle when
  * it ends.
  */
+
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -35,6 +36,7 @@ import {
   layer as transportLayer,
   type Reply,
   hasNoBody,
+  resetTrailers,
   respond,
   type Trailers,
 } from "./grpc-transport.ts";
@@ -52,24 +54,17 @@ interface Socket {
   close(): Promise<void>;
 }
 
-// A non-literal specifier keeps bundlers from resolving it for runtimes
-// other than workerd, which resolves its built-in modules at runtime.
-/** Run `f`, failing with what it throws as is. */
-const attempt = <A>(f: () => A): Effect.Effect<A, unknown> =>
-  Effect.try({ try: f, catch: (cause) => cause });
-
-/** Await `f`, failing with what it rejects with as is. */
-const attemptPromise = <A>(f: () => PromiseLike<A>): Effect.Effect<A, unknown> =>
-  Effect.tryPromise({ try: () => f(), catch: (cause) => cause });
-
+// A variable, and webpackIgnore, so bundlers leave this import for workerd.
 const SOCKETS_MODULE = "cloudflare:sockets";
 let connectFn: Connect | undefined;
 const loadConnect: Effect.Effect<Connect, unknown> = /*@__PURE__*/ Effect.suspend(() =>
   connectFn !== undefined
     ? Effect.succeed(connectFn)
-    : attemptPromise(() => import(SOCKETS_MODULE) as Promise<{ connect: Connect }>).pipe(
-        Effect.map((module) => (connectFn = module.connect)),
-      ),
+    : Effect.tryPromise({
+        try: () =>
+          import(/* webpackIgnore: true */ SOCKETS_MODULE) as Promise<{ connect: Connect }>,
+        catch: (cause) => cause,
+      }).pipe(Effect.map((module) => (connectFn = module.connect))),
 );
 
 /** Headers HTTP/2 forbids or derives itself. */
@@ -216,7 +211,7 @@ const closer = (socket: Socket, signal: AbortSignal): Effect.Effect<void> => {
   signal.addEventListener("abort", onAbort, { once: true });
   return Effect.suspend(() =>
     markClosed()
-      ? attemptPromise(() => socket.close()).pipe(
+      ? Effect.tryPromise({ try: () => socket.close(), catch: (cause) => cause }).pipe(
           Effect.ignore({ log: "Debug", message: "closing a cloudflare:sockets socket failed" }),
         )
       : Effect.void,
@@ -235,12 +230,14 @@ const send = (request: HttpClientRequest.HttpClientRequest, url: URL, signal: Ab
     }
     const connect = yield* loadConnect;
     const tls = url.protocol === "https:";
-    const socket = yield* attempt(() =>
-      connect(
-        { hostname: url.hostname, port: Number(url.port || (tls ? 443 : 80)) },
-        { secureTransport: tls ? "on" : "off", allowHalfOpen: false },
-      ),
-    );
+    const socket = yield* Effect.try({
+      try: () =>
+        connect(
+          { hostname: url.hostname, port: Number(url.port || (tls ? 443 : 80)) },
+          { secureTransport: tls ? "on" : "off", allowHalfOpen: false },
+        ),
+      catch: (cause) => cause,
+    });
     const close = closer(socket, signal);
     // A call that fails before it returns a body leaves no one else to close the socket.
     return yield* exchange(request, url, socket, close).pipe(
@@ -260,8 +257,9 @@ const exchange = (
     const tls = url.protocol === "https:";
     const writer = socket.writable.getWriter();
     const reader = socket.readable.getReader();
-    const write = (bytes: Uint8Array) => attemptPromise(() => writer.write(bytes));
-    const read = attemptPromise(() => reader.read());
+    const write = (bytes: Uint8Array) =>
+      Effect.tryPromise({ try: () => writer.write(bytes), catch: (cause) => cause });
+    const read = Effect.tryPromise({ try: () => reader.read(), catch: (cause) => cause });
     const hpack = makeDecoder();
     // What the server lets this end send.
     let sendWindow = DEFAULT_WINDOW;
@@ -409,9 +407,15 @@ const exchange = (
           }
           case RST_STREAM: {
             if (payload.length !== 4) return fail("malformed RST_STREAM");
-            if (stream === STREAM) {
-              fail(`the server reset the stream (HTTP/2 error ${uint32(payload, 0)})`);
+            if (stream !== STREAM) return;
+            // A reset ends the call with the gRPC status its code maps to;
+            // before the response headers, as a reply of trailers alone.
+            if (responseHeaders === undefined) {
+              status = 200;
+              responseHeaders = { "content-type": "application/grpc" };
             }
+            trailers = { ...resetTrailers(uint32(payload, 0)) };
+            ended = true;
             return;
           }
           case GOAWAY: {
@@ -433,7 +437,10 @@ const exchange = (
         if ((flags & END_HEADERS) === 0) return;
         const complete = block;
         block = undefined;
-        const fields = yield* attempt(() => hpack.decode(concat(complete.fragments)));
+        const fields = yield* Effect.try({
+          try: () => hpack.decodeOrThrow(concat(complete.fragments)),
+          catch: (cause) => cause,
+        });
         onHeaders(fields, complete.endStream);
       });
 

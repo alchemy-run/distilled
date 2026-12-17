@@ -1,0 +1,47 @@
+{
+  "description": "The 2026-11 discovery document added a `sourceConsistencyGroup` query parameter (\"begin_interface: MixerMutationRequestBuilder\") to instantSnapshotGroups.insert and regionInstantSnapshotGroups.insert. It shares its name with the InstantSnapshotGroup body field, so the flattened request sent the value as the query parameter and left the body's field empty: the API answered 400 \"Invalid value for field 'resource.sourceConsistencyGroup': ''\". Drop the query parameter so the value reaches the body. Also type the 'empty consistency group' refusal both inserts answer while a just-added disk propagates.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.compute_v1#InsertInstantSnapshotGroupsRequest/members/sourceConsistencyGroup"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gcp.compute_v1#InsertRegionInstantSnapshotGroupsRequest/members/sourceConsistencyGroup"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_v1#EmptyConsistencyGroup",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The consistency group has no disks yet (\"Cannot take an instant snapshot group on an empty consistency group.\"). A disk just added to the group's resource policy can take a moment to count.",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "message": {
+                "includes": "empty consistency group"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_v1#InsertInstantSnapshotGroups/errors/-",
+      "value": {
+        "target": "com.gcp.compute_v1#EmptyConsistencyGroup"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_v1#InsertRegionInstantSnapshotGroups/errors/-",
+      "value": {
+        "target": "com.gcp.compute_v1#EmptyConsistencyGroup"
+      }
+    }
+  ]
+}

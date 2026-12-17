@@ -10,7 +10,7 @@
  * ```ts
  * import * as Doppler from "@distilled.cloud/doppler";
  *
- * const projects = yield* Doppler.Services.doppler.projectsList({});
+ * const projects = yield* Doppler.listProjects({});
  * ```
  */
 export * from "./credentials.ts";

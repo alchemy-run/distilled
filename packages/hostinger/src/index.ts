@@ -11,6 +11,10 @@
  *
  * const domains = yield* Hostinger.Services.hostinger.domainsGetDomainListV1({});
  * ```
+ *
+ * Operations the spec marks `x-scalar-stability: experimental` (VPS Docker
+ * Manager) are not re-exported here; import them from
+ * `@distilled.cloud/hostinger/unstable/hostinger`.
  */
 export * from "./credentials.ts";
 export * from "./errors.ts";
@@ -24,4 +28,10 @@ export * as Services from "./services/index.ts";
 // same-named shared ones from ./errors.ts -- the ops actually raise the
 // service-local classes.
 export * from "./services/hostinger.ts";
-export { BadRequest, Conflict, NotFound, UnprocessableEntity } from "./services/hostinger.ts";
+export {
+  BadRequest,
+  Conflict,
+  Forbidden,
+  NotFound,
+  UnprocessableEntity,
+} from "./services/hostinger.ts";

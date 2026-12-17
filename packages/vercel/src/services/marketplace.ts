@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { VercelServiceErrors } from "../errors.ts";
 import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -35,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateEventRequestEventCase0Type = "installation.updated";
 export interface CreateEventRequestEventCase0 {
@@ -138,9 +163,15 @@ export interface GetAccountInfoResponseContact {
   email: string;
   name?: string | undefined;
 }
+/** Up to 3 contacts for the integration. `contact` comes first, followed by the confirmed owners of the team, longest-standing first. For a personal account, the account owner. */
+export type GetAccountInfoResponseContactsItem = GetAccountInfoResponseContact;
+/** Up to 3 contacts for the integration. `contact` comes first, followed by the confirmed owners of the team, longest-standing first. For a personal account, the account owner. */
+export type GetAccountInfoResponseContactsList = Array<GetAccountInfoResponseContact>;
 export interface GetAccountInfoResponse {
   /** The best contact for the integration, which can change as team members and their roles change. */
   contact: GetAccountInfoResponseContact | null;
+  /** Up to 3 contacts for the integration. `contact` comes first, followed by the confirmed owners of the team, longest-standing first. For a personal account, the account owner. */
+  contacts: GetAccountInfoResponseContactsList;
   /** The name of the team the installation is tied to. */
   name?: string | undefined;
   /** A URL linking to the installation in the Vercel Dashboard. */
@@ -176,6 +207,16 @@ export interface GetIntegrationResourceRequest {
   /** The ID provided by the 3rd party provider for the given resource */
   resourceId: string;
 }
+/** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens */
+export type GetIntegrationResourceResponseCredentialTypesItem = "oidc" | "static";
+/** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens */
+export type GetIntegrationResourceResponseCredentialTypesList =
+  Array<GetIntegrationResourceResponseCredentialTypesItem>;
+/** Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own. */
+export type GetIntegrationResourceResponseCredentialTypesSource =
+  | "global"
+  | "integration"
+  | "resource";
 export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValueCase2List =
   Array<string>;
 export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue =
@@ -267,6 +308,10 @@ export type GetIntegrationResourceResponseStatus =
 export interface GetIntegrationResourceResponse {
   /** The ID of the billing plan the resource is subscribed to, if applicable */
   billingPlanId?: string | undefined;
+  /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens */
+  credentialTypes: GetIntegrationResourceResponseCredentialTypesList;
+  /** Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own. */
+  credentialTypesSource: GetIntegrationResourceResponseCredentialTypesSource;
   /** The roles and claim rules Vercel resolves into the resource tokens it mints for this resource */
   customClaims?: GetIntegrationResourceResponseCustomClaims | undefined;
   /** The ID provided by the 3rd party provider for the given resource */
@@ -385,7 +430,7 @@ export interface GetInvoiceRequest {
 }
 /** Invoice discounts. */
 export interface GetInvoiceResponseDiscountsItem {
-  /** Discount amount. A dollar-based decimal string. */
+  /** Discount amount as submitted by the partner (unrounded). A dollar-based decimal string. */
   amount: string;
   /** Partner's billing plan ID. */
   billingPlanId: string;
@@ -412,7 +457,7 @@ export interface GetInvoiceResponseItemsItem {
   end?: string | undefined;
   /** Invoice item name. */
   name: string;
-  /** Item price. A dollar-based decimal string. */
+  /** Item price as submitted by the partner (unrounded). A dollar-based decimal string. */
   price: string;
   /** Item quantity. */
   quantity: number;
@@ -420,7 +465,7 @@ export interface GetInvoiceResponseItemsItem {
   resourceId?: string | undefined;
   /** Start and end are only needed if different from the period's start/end. ISO 8601 timestamp. */
   start?: string | undefined;
-  /** Item total. A dollar-based decimal string. */
+  /** Item total as submitted by the partner (unrounded). Use the top-level "total" field for Vercel's computed cent-rounded invoice total. A dollar-based decimal string. */
   total: string;
   /** Units for item's quantity. */
   units: string;
@@ -482,7 +527,7 @@ export interface GetInvoiceResponse {
   state: GetInvoiceResponseState;
   /** Whether the invoice is in the testmode (no real transaction created). */
   test?: boolean | undefined;
-  /** Invoice total amount. A dollar-based decimal string. */
+  /** Vercel's computed pre-tax USD invoice total (sum of cent-rounded items minus sum of cent-rounded discounts), formatted to two decimal places. */
   total: string;
   /** System update date. ISO 8601 timestamp. */
   updated: string;
@@ -557,7 +602,7 @@ export interface ImportResourceRequestSecretsItemEnvironmentOverrides {
 }
 export interface ImportResourceRequestSecretsItem {
   name: string;
-  value: string;
+  value: Redacted.Redacted<string>;
   prefix?: string | undefined;
   /** A map of environments to override values for the secret, used for setting different values across deployments in production, preview, and development environments. Note: the same value will be used for all deployments in the given environment. */
   environmentOverrides?: ImportResourceRequestSecretsItemEnvironmentOverrides | undefined;
@@ -644,8 +689,8 @@ export interface ReplaceInstallationsByIntegrationConfigurationIdResourcesByReso
 }
 export interface RevokeInstallationCredentialRequest {
   integrationConfigurationId: string;
-  token: string;
-  client_secret: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   client_id?: string | undefined;
 }
 export interface RevokeInstallationCredentialResponse {
@@ -654,12 +699,12 @@ export interface RevokeInstallationCredentialResponse {
 }
 export interface RotateInstallationCredentialRequest {
   integrationConfigurationId: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   client_id?: string | undefined;
 }
 export type RotateInstallationCredentialResponseTokenType = "oauth2-token";
 export interface RotateInstallationCredentialResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
   scope: string;
   token_type: RotateInstallationCredentialResponseTokenType;
@@ -768,11 +813,11 @@ export interface SubmitInvoiceRequestItemsItem {
   end?: string | undefined;
   name: string;
   details?: string | undefined;
-  /** Currency amount as a decimal string. */
+  /** Non-negative unit price in USD as a decimal string. Fractional cents are accepted; Vercel computes the billed line amount from unrounded `price * quantity` and then rounds that line total to integer cents (`Math.round(price * quantity * 100)`). */
   price: string;
   quantity: number;
   units: string;
-  /** Currency amount as a decimal string. */
+  /** Expected line item total in USD as a decimal string. Must match `price * quantity` within $0.01 (`|price * quantity - total| <= 0.01`). Billed line totals are computed from `price * quantity` rounded to integer cents, not from this field. */
   total: string;
 }
 export type SubmitInvoiceRequestItemsList = Array<SubmitInvoiceRequestItemsItem>;
@@ -787,14 +832,18 @@ export interface SubmitInvoiceRequestDiscountsItem {
   end?: string | undefined;
   name: string;
   details?: string | undefined;
-  /** Currency amount as a decimal string. */
+  /** Non-negative discount amount in USD as a decimal string. Rounded independently to integer cents (`Math.round(amount * 100)`) and subtracted from the sum of rounded items. Whole cents are recommended. */
   amount: string;
 }
+/** Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items. */
 export type SubmitInvoiceRequestDiscountsList = Array<SubmitInvoiceRequestDiscountsItem>;
+/** Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration). */
 export type SubmitInvoiceRequestTestResult = "paid" | "notpaid" | "overdue";
-/** Test mode */
+/** Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation. */
 export interface SubmitInvoiceRequestTest {
+  /** When `true` (default), validation errors return HTTP 400 without creating a test invoice. When `false`, business-rule validation still runs and returns `validationErrors` in the HTTP 200 response while creating the test invoice; request schema errors, invalid `final: true`, and duplicate `externalId` values still return HTTP 400 without creating a record. */
   validate?: boolean | undefined;
+  /** Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration). */
   result?: SubmitInvoiceRequestTestResult | (string & {}) | undefined;
 }
 export interface SubmitInvoiceRequest {
@@ -808,10 +857,11 @@ export interface SubmitInvoiceRequest {
   /** Subscription period for this billing cycle. */
   period: SubmitBillingDataRequestPeriod;
   items: SubmitInvoiceRequestItemsList;
+  /** Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items. */
   discounts?: SubmitInvoiceRequestDiscountsList | undefined;
   /** Set this to `true` if this is the final invoice for the installation. Can only be set when the installation is pending deletion. */
   final?: boolean | undefined;
-  /** Test mode */
+  /** Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation. */
   test?: SubmitInvoiceRequestTest | undefined;
 }
 export type SubmitInvoiceResponseValidationErrorsList = Array<string>;
@@ -966,8 +1016,14 @@ export type UpdateResourceRequestExtrasMap = { [key: string]: unknown | undefine
 /** A map of environments to override values for the secret, used for setting different values across deployments in production, preview, and development environments. Note: the same value will be used for all deployments in the given environment. */
 export type UpdateResourceRequestSecretsCase0ItemEnvironmentOverrides =
   ImportResourceRequestSecretsItemEnvironmentOverrides;
-export type UpdateResourceRequestSecretsCase0Item = ImportResourceRequestSecretsItem;
-export type UpdateResourceRequestSecretsCase0List = Array<ImportResourceRequestSecretsItem>;
+export interface UpdateResourceRequestSecretsCase0Item {
+  name: string;
+  value: string;
+  prefix?: string | undefined;
+  /** A map of environments to override values for the secret, used for setting different values across deployments in production, preview, and development environments. Note: the same value will be used for all deployments in the given environment. */
+  environmentOverrides?: ImportResourceRequestSecretsItemEnvironmentOverrides | undefined;
+}
+export type UpdateResourceRequestSecretsCase0List = Array<UpdateResourceRequestSecretsCase0Item>;
 /** A map of environments to override values for the secret, used for setting different values across deployments in production, preview, and development environments. Note: the same value will be used for all deployments in the given environment. */
 export type UpdateResourceRequestSecretsCase1SecretsItemEnvironmentOverrides =
   ImportResourceRequestSecretsItemEnvironmentOverrides;
@@ -1051,12 +1107,16 @@ export type UpdateResourceSecretsByIdRequestSecretsItemEnvironmentOverrides =
   ImportResourceRequestSecretsItemEnvironmentOverrides;
 export type UpdateResourceSecretsByIdRequestSecretsItem = ImportResourceRequestSecretsItem;
 export type UpdateResourceSecretsByIdRequestSecretsList = Array<ImportResourceRequestSecretsItem>;
+/** Names of secrets to remove from the resource. Requires `partial: true`. The listed secrets are removed and all other existing secrets are kept. A name cannot be in both `secrets` and `removeSecrets`. */
+export type UpdateResourceSecretsByIdRequestRemoveSecretsList = Array<string>;
 export interface UpdateResourceSecretsByIdRequest {
   integrationConfigurationId: string;
   resourceId: string;
   secrets: UpdateResourceSecretsByIdRequestSecretsList;
   /** If true, will only overwrite the provided secrets instead of replacing all secrets. */
   partial?: boolean | undefined;
+  /** Names of secrets to remove from the resource. Requires `partial: true`. The listed secrets are removed and all other existing secrets are kept. A name cannot be in both `secrets` and `removeSecrets`. */
+  removeSecrets?: UpdateResourceSecretsByIdRequestRemoveSecretsList | undefined;
 }
 export interface UpdateResourceSecretsByIdResponse {}
 export type CreateEventError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -1067,9 +1127,10 @@ export const createEvent: API.OperationMethod<
   CreateEventError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<CreateEventRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<CreateEventResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<CreateEventRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<CreateEventResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1089,16 +1150,17 @@ export const createInstallationsByIntegrationConfigurationIdResourcesByResourceI
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    450,
-    __c28,
+    466,
+    __c29,
     2,
   ) as any as S.Schema<CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsRequest>,
   output: __S(
-    432,
-    __c27,
+    448,
+    __c28,
     0,
   ) as any as S.Schema<CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1118,16 +1180,17 @@ export const deleteInstallationResourceExperimentationItem: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    464,
-    __c29,
+    480,
+    __c30,
     0,
   ) as any as S.Schema<DeleteInstallationResourceExperimentationItemRequest>,
   output: __S(
-    432,
-    __c27,
+    448,
+    __c28,
     0,
   ) as any as S.Schema<DeleteInstallationResourceExperimentationItemResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1142,9 +1205,10 @@ export const deleteIntegrationResource: API.OperationMethod<
   DeleteIntegrationResourceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DeleteIntegrationResourceRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<DeleteIntegrationResourceResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<DeleteIntegrationResourceRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<DeleteIntegrationResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1152,16 +1216,17 @@ export const deleteIntegrationResource: API.OperationMethod<
 }));
 
 export type FinalizeInstallationError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Finalize Installation This endpoint allows the partner to mark an installation as finalized. This means you will not send any more invoices for the installation. Use this after a customer has requested uninstall and you have sent any remaining invoices. This will allow the uninstall process to proceed immediately after all invoices have been paid. <br/> Use the `credentials.access_token` we provided in the [Upsert Installation](#upsert-installation) body to authorize this request. */
+/** Finalize Installation This endpoint allows the partner to mark an installation as finalized. This means you will not send any more invoices for the installation. Use this after a customer has requested uninstall and you have sent any remaining invoices. This will allow the uninstall process to proceed immediately after all invoices have been paid. */
 export const finalizeInstallation: API.OperationMethod<
   FinalizeInstallationRequest,
   FinalizeInstallationResponse,
   FinalizeInstallationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<FinalizeInstallationRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<FinalizeInstallationResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<FinalizeInstallationRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<FinalizeInstallationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1176,9 +1241,10 @@ export const getAccountInfo: API.OperationMethod<
   GetAccountInfoError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetAccountInfoRequest>,
-  output: __S(514, __c32, 2) as any as S.Schema<GetAccountInfoResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetAccountInfoRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<GetAccountInfoResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1208,6 +1274,7 @@ export const getInstallationResourceExperimentationGlobalConfig: API.OperationMe
     1,
   ) as any as S.Schema<GetInstallationResourceExperimentationGlobalConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1225,6 +1292,7 @@ export const getIntegrationResource: API.OperationMethod<
   input: __S(32, __c2, 0) as any as S.Schema<GetIntegrationResourceRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<GetIntegrationResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1239,9 +1307,10 @@ export const getIntegrationResources: API.OperationMethod<
   GetIntegrationResourcesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetIntegrationResourcesRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<GetIntegrationResourcesResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetIntegrationResourcesRequest>,
+  output: __S(102, __c6, 6) as any as S.Schema<GetIntegrationResourcesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1256,9 +1325,10 @@ export const getInvoice: API.OperationMethod<
   GetInvoiceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(102, __c6, 6) as any as S.Schema<GetInvoiceResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetInvoiceRequest>,
+  output: __S(118, __c7, 6) as any as S.Schema<GetInvoiceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1273,9 +1343,10 @@ export const getMember: API.OperationMethod<
   GetMemberError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetMemberRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<GetMemberResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetMemberRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<GetMemberResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1295,16 +1366,17 @@ export const headInstallationResourceExperimentationGlobalConfig: API.OperationM
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    128,
-    __c8,
+    144,
+    __c9,
     0,
   ) as any as S.Schema<HeadInstallationResourceExperimentationGlobalConfigRequest>,
   output: __S(
-    432,
-    __c27,
+    448,
+    __c28,
     0,
   ) as any as S.Schema<HeadInstallationResourceExperimentationGlobalConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1319,9 +1391,10 @@ export const importResource: API.OperationMethod<
   ImportResourceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(149, __c9, 5) as any as S.Schema<ImportResourceRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<ImportResourceResponse>,
+  input: __S(165, __c10, 5) as any as S.Schema<ImportResourceRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<ImportResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1342,8 +1415,8 @@ export const replaceInstallationsByIntegrationConfigurationIdResourcesByResource
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    224,
-    __c14,
+    240,
+    __c15,
     0,
   ) as any as S.Schema<ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigRequest>,
   output: __S(
@@ -1352,6 +1425,7 @@ export const replaceInstallationsByIntegrationConfigurationIdResourcesByResource
     1,
   ) as any as S.Schema<ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1371,9 +1445,10 @@ export const revokeInstallationCredential: API.OperationMethod<
   RevokeInstallationCredentialError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<RevokeInstallationCredentialRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<RevokeInstallationCredentialResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<RevokeInstallationCredentialRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<RevokeInstallationCredentialResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1393,9 +1468,10 @@ export const rotateInstallationCredential: API.OperationMethod<
   RotateInstallationCredentialError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<RotateInstallationCredentialRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<RotateInstallationCredentialResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<RotateInstallationCredentialRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<RotateInstallationCredentialResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1403,16 +1479,17 @@ export const rotateInstallationCredential: API.OperationMethod<
 }));
 
 export type SubmitBillingDataError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Submit Billing Data Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour. <br/> Use the `credentials.access_token` we provided in the [Upsert Installation](#upsert-installation) body to authorize this request. */
+/** Submit Billing Data Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour. */
 export const submitBillingData: API.OperationMethod<
   SubmitBillingDataRequest,
   SubmitBillingDataResponse,
   SubmitBillingDataError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(274, __c17, 2) as any as S.Schema<SubmitBillingDataRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<SubmitBillingDataResponse>,
+  input: __S(290, __c18, 2) as any as S.Schema<SubmitBillingDataRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<SubmitBillingDataResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1420,16 +1497,17 @@ export const submitBillingData: API.OperationMethod<
 }));
 
 export type SubmitInvoiceError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
-/** Submit Invoice This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.<br/> <br/> Use the `credentials.access_token` we provided in the [Upsert Installation](#upsert-installation) body to authorize this request. <br/> There are several limitations to the invoice submission:<br/> <br/> 1. A resource can only be billed once per the billing period and the billing plan.<br/> 2. The billing plan used to bill the resource must have been active for this resource during the billing period.<br/> 3. The billing plan used must be a subscription plan.<br/> 4. The interim usage data must be sent hourly for all types of subscriptions. See [Send subscription billing and usage data](#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.<br/> 5. If provided, `externalId` must be unique for the installation.<br/> */
+/** Submit Invoice This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.<br/> <br/> There are several limitations to the invoice submission:<br/> <br/> 1. A resource can only be billed once per the billing period and the billing plan.<br/> 2. The billing plan used to bill the resource must have been active for this resource during the billing period.<br/> 3. The billing plan used must be a subscription plan.<br/> 4. The interim usage data must be sent hourly for all types of subscriptions. See [Send subscription billing and usage data](#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.<br/> 5. If provided, `externalId` must be unique for the installation.<br/> */
 export const submitInvoice: API.OperationMethod<
   SubmitInvoiceRequest,
   SubmitInvoiceResponse,
   SubmitInvoiceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(309, __c19, 5) as any as S.Schema<SubmitInvoiceRequest>,
-  output: __S(310, __c19, 6) as any as S.Schema<SubmitInvoiceResponse>,
+  input: __S(325, __c20, 5) as any as S.Schema<SubmitInvoiceRequest>,
+  output: __S(326, __c20, 6) as any as S.Schema<SubmitInvoiceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1437,16 +1515,17 @@ export const submitInvoice: API.OperationMethod<
 }));
 
 export type SubmitPrepaymentBalancesError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Submit Prepayment Balances Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour. <br/> Use the `credentials.access_token` we provided in the [Upsert Installation](#upsert-installation) body to authorize this request. */
+/** Submit Prepayment Balances Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour. */
 export const submitPrepaymentBalances: API.OperationMethod<
   SubmitPrepaymentBalancesRequest,
   SubmitPrepaymentBalancesResponse,
   SubmitPrepaymentBalancesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(322, __c20, 2) as any as S.Schema<SubmitPrepaymentBalancesRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<SubmitPrepaymentBalancesResponse>,
+  input: __S(338, __c21, 2) as any as S.Schema<SubmitPrepaymentBalancesRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<SubmitPrepaymentBalancesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1461,9 +1540,10 @@ export const updateInstallation: API.OperationMethod<
   UpdateInstallationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<UpdateInstallationRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<UpdateInstallationResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<UpdateInstallationRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<UpdateInstallationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1483,16 +1563,17 @@ export const updateInstallationsByIntegrationConfigurationIdResourcesByResourceI
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    352,
-    __c22,
+    368,
+    __c23,
     0,
   ) as any as S.Schema<UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdRequest>,
   output: __S(
-    432,
-    __c27,
+    448,
+    __c28,
     0,
   ) as any as S.Schema<UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse>,
   errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1500,16 +1581,17 @@ export const updateInstallationsByIntegrationConfigurationIdResourcesByResourceI
 }));
 
 export type UpdateInvoiceError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
-/** Invoice Actions This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the [Submit Invoice API](#submit-invoice-api). */
+/** Invoice Actions This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the [Submit Invoice API](#submit-invoice-api).<br/> <br/> We recommend identifying the invoice by the Vercel invoice ID returned when it was submitted, rather than by your own external invoice ID. The Vercel invoice ID keeps identifying the invoice if the installation changes later, for example when it is transferred to another team, while an external invoice ID can stop resolving. */
 export const updateInvoice: API.OperationMethod<
   UpdateInvoiceRequest,
   UpdateInvoiceResponse,
   UpdateInvoiceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(369, __c23, 1) as any as S.Schema<UpdateInvoiceRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<UpdateInvoiceResponse>,
+  input: __S(385, __c24, 1) as any as S.Schema<UpdateInvoiceRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<UpdateInvoiceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1524,9 +1606,10 @@ export const updateResource: API.OperationMethod<
   UpdateResourceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(389, __c24, 5) as any as S.Schema<UpdateResourceRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<UpdateResourceResponse>,
+  input: __S(404, __c25, 4) as any as S.Schema<UpdateResourceRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<UpdateResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1546,9 +1629,10 @@ export const updateResourceSecretsById: API.OperationMethod<
   UpdateResourceSecretsByIdError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<UpdateResourceSecretsByIdRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<UpdateResourceSecretsByIdResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<UpdateResourceSecretsByIdRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<UpdateResourceSecretsByIdResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1649,6 +1733,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           billingPlanId: S.optional(S.String),
+          credentialTypes: __S(80, __c5, 0),
+          credentialTypesSource: S.String,
           customClaims: S.optional(__S(37, __c2, 5)),
           id: S.String,
           internalId: S.String,
@@ -1701,6 +1787,12 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
@@ -1730,7 +1822,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authentication: S.optional(__S(51, __c3, 3)),
-          experimentation: S.optional(__S(82, __c5, 2)),
+          experimentation: S.optional(__S(98, __c6, 2)),
         }),
       ).annotate({ identifier: "GetIntegrationResourcesResponseResourcesItemProtocolSettings" });
     case 4:
@@ -1738,26 +1830,26 @@ function __c5(j: number): any {
         S.Struct({
           billingPlanId: S.optional(S.String),
           internalId: S.String,
-          metadata: S.optional(__S(81, __c5, 1)),
+          metadata: S.optional(__S(97, __c6, 1)),
           name: S.String,
           notification: S.optional(__S(48, __c3, 0)),
           partnerId: S.String,
           productId: S.String,
-          protocolSettings: S.optional(__S(83, __c5, 3)),
+          protocolSettings: S.optional(__S(99, __c6, 3)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIntegrationResourcesResponseResourcesItem" });
     case 5:
-      return S.Array(__S(84, __c5, 4));
+      return S.Array(__S(100, __c6, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(85, __c5, 5),
+          resources: __S(101, __c6, 5),
         }),
       ).annotate({ identifier: "GetIntegrationResourcesResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1785,7 +1877,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "GetInvoiceResponseDiscountsItem" });
     case 2:
-      return S.Array(__S(97, __c6, 1));
+      return S.Array(__S(113, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1802,7 +1894,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "GetInvoiceResponseItemsItem" });
     case 4:
-      return S.Array(__S(99, __c6, 3));
+      return S.Array(__S(115, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1814,18 +1906,18 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           created: S.String,
-          discounts: S.optional(__S(98, __c6, 2)),
+          discounts: S.optional(__S(114, __c7, 2)),
           externalId: S.optional(S.String),
           invoiceDate: S.String,
           invoiceId: S.String,
           invoiceNumber: S.optional(S.String),
-          items: __S(100, __c6, 4),
+          items: __S(116, __c7, 4),
           memo: S.optional(S.String),
           outstandingTotal: S.optional(S.String),
           paidAt: S.optional(S.String),
           paidTotal: S.optional(S.String),
           pendingRefundTotal: S.optional(S.String),
-          period: __S(101, __c6, 5),
+          period: __S(117, __c7, 5),
           refundedAt: S.optional(S.String),
           refundedTotal: S.optional(S.String),
           refundReason: S.optional(S.String),
@@ -1838,7 +1930,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetInvoiceResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1864,7 +1956,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetMemberResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1881,7 +1973,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "HeadInstallationResourceExperimentationGlobalConfigRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1897,18 +1989,18 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          when: S.optional(__S(192, __c12, 0)),
-          claims: __S(145, __c9, 1),
+          when: S.optional(__S(208, __c13, 0)),
+          claims: __S(161, __c10, 1),
         }),
       ).annotate({ identifier: "ImportResourceRequestCustomClaimsClaimRulesItem" });
     case 3:
-      return S.Array(__S(146, __c9, 2));
+      return S.Array(__S(162, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           roles: S.optional(__S(64, __c4, 0)),
           defaultRole: S.optional(S.String),
-          claimRules: S.optional(__S(147, __c9, 3)),
+          claimRules: S.optional(__S(163, __c10, 3)),
         }),
       ).annotate({ identifier: "ImportResourceRequestCustomClaims" });
     case 5:
@@ -1920,12 +2012,12 @@ function __c9(j: number): any {
           productId: S.String,
           name: S.String,
           status: S.String,
-          metadata: S.optional(__S(160, __c10, 0)),
-          billingPlan: S.optional(__S(178, __c11, 2)),
-          notification: S.optional(__S(144, __c9, 0)),
-          extras: S.optional(__S(160, __c10, 0)),
-          secrets: S.optional(__S(210, __c13, 2)),
-          customClaims: S.optional(__S(148, __c9, 4)),
+          metadata: S.optional(__S(176, __c11, 0)),
+          billingPlan: S.optional(__S(194, __c12, 2)),
+          notification: S.optional(__S(160, __c10, 0)),
+          extras: S.optional(__S(176, __c11, 0)),
+          secrets: S.optional(__S(226, __c14, 2)),
+          customClaims: S.optional(__S(164, __c10, 4)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -1936,13 +2028,13 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ImportResourceRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1952,7 +2044,7 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ImportResourceRequestBillingPlanDetailsItem" });
     case 1:
-      return S.Array(__S(176, __c11, 0));
+      return S.Array(__S(192, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1963,8 +2055,8 @@ function __c11(j: number): any {
             description: S.optional(S.String),
             paymentMethodRequired: S.optional(S.Boolean),
             cost: S.optional(S.String),
-            details: S.optional(__S(177, __c11, 1)),
-            highlightedDetails: S.optional(__S(177, __c11, 1)),
+            details: S.optional(__S(193, __c12, 1)),
+            highlightedDetails: S.optional(__S(193, __c12, 1)),
             effectiveDate: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1972,7 +2064,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ImportResourceRequestBillingPlan" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1989,7 +2081,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ImportResourceResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2003,23 +2095,23 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          value: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
           prefix: S.optional(S.String),
-          environmentOverrides: S.optional(__S(208, __c13, 0)),
+          environmentOverrides: S.optional(__S(224, __c14, 0)),
         }),
       ).annotate({ identifier: "ImportResourceRequestSecretsItem" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(225, __c14, 1));
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           resourceId: S.String.pipe(T.Label()),
-          data: __S(160, __c10, 0),
+          data: __S(176, __c11, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2033,13 +2125,13 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
           client_secret: S.String.pipe(T.SensitiveValue({})),
           client_id: S.optional(S.String),
         }).pipe(
@@ -2059,7 +2151,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "RevokeInstallationCredentialResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2086,7 +2178,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "RotateInstallationCredentialResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2101,16 +2193,16 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "SubmitBillingDataRequestUsageItem" });
     case 1:
-      return S.Array(__S(272, __c17, 0));
+      return S.Array(__S(288, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           timestamp: S.String,
           eod: S.String,
-          period: __S(288, __c18, 0),
+          period: __S(304, __c19, 0),
           billing: S.Unknown,
-          usage: __S(273, __c17, 1),
+          usage: __S(289, __c18, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2121,7 +2213,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "SubmitBillingDataRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2132,7 +2224,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "SubmitBillingDataRequestPeriod" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2150,7 +2242,7 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "SubmitInvoiceRequestItemsItem" });
     case 1:
-      return S.Array(__S(304, __c19, 0));
+      return S.Array(__S(320, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2164,7 +2256,7 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "SubmitInvoiceRequestDiscountsItem" });
     case 3:
-      return S.Array(__S(306, __c19, 2));
+      return S.Array(__S(322, __c20, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2179,11 +2271,11 @@ function __c19(j: number): any {
           externalId: S.optional(S.String),
           invoiceDate: S.String,
           memo: S.optional(S.String),
-          period: __S(288, __c18, 0),
-          items: __S(305, __c19, 1),
-          discounts: S.optional(__S(307, __c19, 3)),
+          period: __S(304, __c19, 0),
+          items: __S(321, __c20, 1),
+          discounts: S.optional(__S(323, __c20, 3)),
           final: S.optional(S.Boolean),
-          test: S.optional(__S(308, __c19, 4)),
+          test: S.optional(__S(324, __c20, 4)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2202,7 +2294,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SubmitInvoiceResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2214,13 +2306,13 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "SubmitPrepaymentBalancesRequestBalancesItem" });
     case 1:
-      return S.Array(__S(320, __c20, 0));
+      return S.Array(__S(336, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           timestamp: S.String,
-          balances: __S(321, __c20, 1),
+          balances: __S(337, __c21, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2231,7 +2323,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SubmitPrepaymentBalancesRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2239,7 +2331,7 @@ function __c21(j: number): any {
           integrationConfigurationId: S.String.pipe(T.Label()),
           status: S.optional(S.String),
           externalId: S.optional(S.String),
-          billingPlan: S.optional(__S(178, __c11, 2)),
+          billingPlan: S.optional(__S(194, __c12, 2)),
           notification: S.optional(S.Unknown),
         }).pipe(
           T.Http({
@@ -2251,7 +2343,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UpdateInstallationRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2280,7 +2372,7 @@ function __c22(j: number): any {
       });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2295,7 +2387,7 @@ function __c23(j: number): any {
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           invoiceId: S.String.pipe(T.Label()),
-          body: __S(368, __c23, 0).pipe(T.HttpBody()),
+          body: __S(384, __c24, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2306,30 +2398,28 @@ function __c23(j: number): any {
       ).annotate({ identifier: "UpdateInvoiceRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          when: S.optional(__S(192, __c12, 0)),
-          claims: __S(384, __c24, 0),
+          when: S.optional(__S(208, __c13, 0)),
+          claims: __S(400, __c25, 0),
         }),
       ).annotate({ identifier: "UpdateResourceRequestCustomClaimsClaimRulesItem" });
     case 2:
-      return S.Array(__S(385, __c24, 1));
+      return S.Array(__S(401, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           roles: S.optional(__S(64, __c4, 0)),
           defaultRole: S.optional(S.String),
-          claimRules: S.optional(__S(386, __c24, 2)),
+          claimRules: S.optional(__S(402, __c25, 2)),
         }),
       ).annotate({ identifier: "UpdateResourceRequestCustomClaims" });
     case 4:
-      return S.Array(S.String);
-    case 5:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
@@ -2337,13 +2427,13 @@ function __c24(j: number): any {
           ownership: S.optional(S.String),
           name: S.optional(S.String),
           status: S.optional(S.String),
-          metadata: S.optional(__S(160, __c10, 0)),
-          billingPlan: S.optional(__S(178, __c11, 2)),
+          metadata: S.optional(__S(176, __c11, 0)),
+          billingPlan: S.optional(__S(194, __c12, 2)),
           notification: S.optional(S.Unknown),
-          extras: S.optional(__S(160, __c10, 0)),
+          extras: S.optional(__S(176, __c11, 0)),
           secrets: S.optional(S.Unknown),
-          customClaims: S.optional(__S(387, __c24, 3)),
-          credentialTypes: S.optional(__S(388, __c24, 4)),
+          customClaims: S.optional(__S(403, __c25, 3)),
+          credentialTypes: S.optional(__S(80, __c5, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2354,15 +2444,16 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UpdateResourceRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           resourceId: S.String.pipe(T.Label()),
-          secrets: __S(210, __c13, 2),
+          secrets: __S(226, __c14, 2),
           partial: S.optional(S.Boolean),
+          removeSecrets: S.optional(__S(64, __c4, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2373,7 +2464,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateResourceSecretsByIdRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2390,13 +2481,13 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CreateEventRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CreateEventResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2416,13 +2507,13 @@ function __c28(j: number): any {
           "CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsRequestItemsItem",
       });
     case 1:
-      return S.Array(__S(448, __c28, 0));
+      return S.Array(__S(464, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           resourceId: S.String.pipe(T.Label()),
-          items: __S(449, __c28, 1),
+          items: __S(465, __c29, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2436,7 +2527,7 @@ function __c28(j: number): any {
       });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2454,7 +2545,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteInstallationResourceExperimentationItemRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2471,7 +2562,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteIntegrationResourceRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2487,7 +2578,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "FinalizeInstallationRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2509,9 +2600,12 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "GetAccountInfoResponseContact" });
     case 2:
+      return S.Array(__S(529, __c33, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          contact: S.NullOr(__S(513, __c32, 1)),
+          contact: S.NullOr(__S(529, __c33, 1)),
+          contacts: __S(530, __c33, 2),
           name: S.optional(S.String),
           url: S.String,
         }),

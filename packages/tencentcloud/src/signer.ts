@@ -14,6 +14,7 @@
  * `name:value` with both lowercased and trimmed, sorted by name. Hashing and
  * HMAC run on core's swappable {@link Crypto} service.
  */
+
 import { Crypto, hex, type CryptoError } from "@distilled.cloud/core/crypto";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";

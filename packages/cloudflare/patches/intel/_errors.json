@@ -1,5 +1,5 @@
 {
-  "description": "Errors shared by the intel operations. Declared once here rather than repeated in every operation's patch file (#421); each operation still lists the ones it returns in its own `errors` array.",
+  "description": "Errors shared by the intel operations, declared once here; each operation lists the ones it returns in its own `errors` array (#421).",
   "patches": [
     {
       "op": "add",

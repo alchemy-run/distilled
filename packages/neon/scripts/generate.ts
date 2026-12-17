@@ -1,11 +1,11 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Neon
  * Effect SDK.
  *
  * Input:  .generated-specs/neon.json  (written by scripts/convert.ts)
- * Output: src/services/neon.ts  +  src/services/index.ts
+ * Output: src/services/neon.ts  +  src/services/index.ts, and the operations
+ *         convert marks unstable in src/unstable-services/neon.ts
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Neon's provider spec.
@@ -14,6 +14,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * snake_case fields), so no member renaming or wire dictionaries appear
  * here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
@@ -24,7 +26,6 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
 /** Neon's provider spec for the shared smithy→SDK compiler. */
 const neonSpec: SdkSpec = {
-  schemaType: "Codec",
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
   prelude: {
@@ -47,9 +48,9 @@ const neonSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (connection URIs, passwords, API keys): the schema
-  // member carries T.SensitiveValue; the REST protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // Sensitive strings (connection URIs, passwords, API keys): the schema member
+  // carries T.SensitiveValue; the protocol wraps decoded values in Redacted and
+  // unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
@@ -57,23 +58,8 @@ const neonSpec: SdkSpec = {
     SENSITIVE_TRAIT in m.traits
       ? `S.Union([${ref(m.target)}, S.Redacted(${ref(m.target)}, { disallowJsonEncode: true })])`
       : undefined,
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   shapeOverride: ({ name, def }) => {
-    if (
-      def.type === "structure" &&
-      Object.keys(def.members ?? {}).length === 1 &&
-      def.members.body?.target === "smithy.api#Blob" &&
-      RAW_RESPONSE_TRAIT in (def.members.body.traits ?? {})
-    ) {
-      return [
-        `export type ${name} = Uint8Array;`,
-        `export const ${name} = S.instanceOf(Uint8Array).pipe(T.BinaryResponse()) as S.Codec<${name}>;`,
-      ];
-    }
     if (
       def.type !== "enum" ||
       (!name.includes("Trigger") &&
@@ -99,8 +85,8 @@ const neonSpec: SdkSpec = {
     name === "TriggerUpdateRequest" ||
     name === "NeonAuthEmailServerConfig" ||
     name === "NeonAuthEmailServerConfigResponse"
-      ? `export const ${name} = S.suspend(() => S.Union([${caseTargets.map(tsRef).join(", ")}])) as S.Codec<${name}>;\n`
-      : `export const ${name} = S.Unknown as any as S.Codec<${name}>;\n`,
+      ? `export const ${name} = S.suspend(() => S.Union([${caseTargets.map(tsRef).join(", ")}])) as S.Schema<${name}>;\n`
+      : `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
   ],
 
   // Cursor mode uses each operation's modeled pagination.cursor or pagination.next.
@@ -114,7 +100,7 @@ const neonSpec: SdkSpec = {
   operationDecl: {
     contextType: "NeonOpContext",
     commonErrorType: "NeonOpError",
-    commonErrorClasses: ["UnknownNeonError"],
+    serviceErrors: "NeonServiceErrors",
     protocol: "NeonProtocol",
     retry: "Retry.Retry",
   },
@@ -138,5 +124,6 @@ runGeneratorCli({
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: () => neonSpec,
 });

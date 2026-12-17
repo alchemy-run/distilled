@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import { ConvexServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import { ConvexProtocol, type ConvexOpError, type ConvexOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
@@ -34,7 +35,12 @@ export class AccessTokenInvalid
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "AccessTokenInvalid" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DeployKeyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -44,7 +50,12 @@ export class DeployKeyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "DeployKeyNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DeploymentAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -54,7 +65,12 @@ export class DeploymentAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "DeploymentAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DeploymentNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -64,7 +80,12 @@ export class DeploymentNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "DeploymentNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DeploymentReferenceAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -77,7 +98,12 @@ export class DeploymentReferenceAlreadyExists
       },
     ).pipe(C.withBadRequestError),
     [{ body: { "/code": "DeploymentReferenceAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidDeploymentReference
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -87,7 +113,12 @@ export class InvalidDeploymentReference
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "InvalidDeploymentReference" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidProjectTag
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -97,7 +128,12 @@ export class InvalidProjectTag
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "InvalidProjectTag" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotAllowed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -107,7 +143,12 @@ export class NotAllowed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "NotAllowed" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OperationNotPermitted
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -117,7 +158,12 @@ export class OperationNotPermitted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "OperationNotPermitted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PreviewDeployKeyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -127,7 +173,12 @@ export class PreviewDeployKeyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "PreviewDeployKeyNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ProjectNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -137,7 +188,12 @@ export class ProjectNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "ProjectNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnexpectedAuthHeaderFormat
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -147,7 +203,12 @@ export class UnexpectedAuthHeaderFormat
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "UnexpectedAuthHeaderFormat" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VanityDomainsDisabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -157,7 +218,12 @@ export class VanityDomainsDisabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "VanityDomainsDisabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CancelTeamMemberInviteRequest {
   /** Team ID */
@@ -187,6 +253,7 @@ export type RoleStatementAction =
   | "project:receive"
   | "project:update"
   | "project:delete"
+  | "project:recover"
   | "project:view"
   | "project:updateMemberRole"
   | "defaultEnvironmentVariable:create"
@@ -204,6 +271,7 @@ export type RoleStatementAction =
   | "deployment:updateIsDefault"
   | "deployment:updateType"
   | "deployment:delete"
+  | "deployment:recover"
   | "deployment:view"
   | "deployment:integrations:view"
   | "deployment:integrations:write"
@@ -218,6 +286,7 @@ export type RoleStatementAction =
   | "billing:paymentMethod:update"
   | "billing:contact:update"
   | "billing:address:update"
+  | "billing:taxId:update"
   | "billing:subscription:changePlan"
   | "billing:spendingLimit:update"
   | "billing:view"
@@ -226,6 +295,9 @@ export type RoleStatementAction =
   | "team:domain:create"
   | "team:domain:delete"
   | "team:domain:view"
+  | "team:wildcardDomain:create"
+  | "team:wildcardDomain:delete"
+  | "team:wildcardDomain:view"
   | "team:projectTags:view"
   | "team:token:create"
   | "team:token:update"
@@ -285,7 +357,8 @@ export type RoleStatementAction =
   | "deployment:usageLimits:view"
   | "deployment:usageLimits:write"
   | "deployment:usage:view"
-  | "deployment:aiGateway:use";
+  | "deployment:aiGateway:use"
+  | "deployment:integrations:createIdentityToken";
 export type RoleStatementActionsCase1List = Array<RoleStatementAction | (string & {})>;
 export type RoleStatementActions = RoleStatementWildcardAction | RoleStatementActionsCase1List;
 /** A single permission rule within a custom role. */
@@ -339,7 +412,10 @@ export type CreateDeployKeyRequestAllowedActionsItem =
   | "deployment:usageLimits:view"
   | "deployment:usageLimits:write"
   | "deployment:usage:view"
-  | "deployment:aiGateway:use";
+  | "deployment:aiGateway:use"
+  | "deployment:backups:configurePeriodic"
+  | "deployment:backups:disablePeriodic"
+  | "deployment:integrations:createIdentityToken";
 /** Optional list of allowed operations for this deploy key. If omitted, the key is allowed every action the caller is currently allowed to perform on this deployment. Must contain at least one action if provided. */
 export type CreateDeployKeyRequestAllowedActionsList = Array<
   CreateDeployKeyRequestAllowedActionsItem | (string & {})
@@ -484,7 +560,8 @@ export type ManagedByCase0 = "vercel";
 export interface ManagedByCase1 {
   oauthApp: string;
 }
-export type ManagedBy = ManagedByCase0 | ManagedByCase1;
+export type ManagedByCase2 = "agent";
+export type ManagedBy = ManagedByCase0 | ManagedByCase1 | ManagedByCase2;
 export interface TeamResponse {
   id: number;
   name: string;
@@ -593,7 +670,7 @@ export interface ProjectResponse {
   prodDeploymentReference?: string | null | undefined;
   /** The reference of the requesting member's default development deployment for this project, if one exists and is a cloud deployment (e.g. "dev/jane-doe"). */
   devDeploymentReference?: string | null | undefined;
-  tags?: ProjectResponseTagsList | null | undefined;
+  tags: ProjectResponseTagsList;
 }
 export interface GetProjectBySlugRequest {
   /** Team ID or slug */
@@ -677,11 +754,13 @@ export type ListAuditLogEventsRequestAction =
   | "project:receive"
   | "project:update"
   | "project:delete"
+  | "project:recover"
   | "defaultEnvironmentVariable:create"
   | "defaultEnvironmentVariable:update"
   | "defaultEnvironmentVariable:delete"
   | "deployment:create"
   | "deployment:delete"
+  | "deployment:recover"
   | "member:invite"
   | "member:cancelInvitation"
   | "member:remove"
@@ -690,6 +769,7 @@ export type ListAuditLogEventsRequestAction =
   | "billing:paymentMethod:update"
   | "billing:contact:update"
   | "billing:address:update"
+  | "billing:taxId:update"
   | "billing:subscription:create"
   | "billing:subscription:resume"
   | "billing:subscription:cancel"
@@ -711,6 +791,8 @@ export type ListAuditLogEventsRequestAction =
   | "team:domain:delete"
   | "deployment:customDomain:create"
   | "deployment:customDomain:delete"
+  | "team:wildcardDomain:create"
+  | "team:wildcardDomain:delete"
   | "deployment:backups:create"
   | "deployment:backups:import"
   | "deployment:backups:configurePeriodic"
@@ -746,7 +828,9 @@ export type ListAuditLogEventsRequestAction =
   | "deployment:update"
   | "customRole:create"
   | "customRole:update"
-  | "customRole:delete";
+  | "customRole:delete"
+  | "agent:authorize"
+  | "agent:delete";
 export interface ListAuditLogEventsRequest {
   /** Team ID */
   teamId: number;
@@ -807,11 +891,13 @@ export type AuditLogEventResponseAction =
   | "project:receive"
   | "project:update"
   | "project:delete"
+  | "project:recover"
   | "defaultEnvironmentVariable:create"
   | "defaultEnvironmentVariable:update"
   | "defaultEnvironmentVariable:delete"
   | "deployment:create"
   | "deployment:delete"
+  | "deployment:recover"
   | "member:invite"
   | "member:cancelInvitation"
   | "member:remove"
@@ -820,6 +906,7 @@ export type AuditLogEventResponseAction =
   | "billing:paymentMethod:update"
   | "billing:contact:update"
   | "billing:address:update"
+  | "billing:taxId:update"
   | "billing:subscription:create"
   | "billing:subscription:resume"
   | "billing:subscription:cancel"
@@ -841,6 +928,8 @@ export type AuditLogEventResponseAction =
   | "team:domain:delete"
   | "deployment:customDomain:create"
   | "deployment:customDomain:delete"
+  | "team:wildcardDomain:create"
+  | "team:wildcardDomain:delete"
   | "deployment:backups:create"
   | "deployment:backups:import"
   | "deployment:backups:configurePeriodic"
@@ -876,7 +965,9 @@ export type AuditLogEventResponseAction =
   | "deployment:update"
   | "customRole:create"
   | "customRole:update"
-  | "customRole:delete";
+  | "customRole:delete"
+  | "agent:authorize"
+  | "agent:delete";
 export interface AuditLogEventResponse {
   /** Team ID */
   teamId: number;
@@ -958,6 +1049,58 @@ export interface PaginatedDefaultEnvironmentVariablesResponse {
   items: PaginatedDefaultEnvironmentVariablesResponseItemsList;
   pagination: PaginationMetadata;
 }
+export interface ListDeletedDeploymentsRequest {
+  /** Project ID */
+  projectId: number;
+  /** Cursor from the previous page. */
+  cursor?: string | undefined;
+  /** Maximum number of deployments to return (1-100, defaults to 100). */
+  limit?: number | undefined;
+}
+/** The reason a deleted deployment can't be recovered. */
+export type UnrecoverableReason = "previewDeployment" | "vercelManagedTeam";
+export interface DeletedDeployment {
+  id: number;
+  name: string;
+  deploymentType: string;
+  /** The deployment's reference when it was deleted. */
+  reference: string;
+  /** Whether this was a default deployment when it was deleted. */
+  isDefault: boolean;
+  creator?: number | null | undefined;
+  /** When the deployment was deleted, in milliseconds since epoch. */
+  deletedAt: number;
+  /** Platform API no longer supports recovery after this time (ms since epoch). */
+  recoverableUntil: number;
+  unrecoverableReason?: UnrecoverableReason | null | undefined;
+}
+export type PaginatedDeletedDeploymentsResponseItemsList = Array<DeletedDeployment>;
+export interface PaginatedDeletedDeploymentsResponse {
+  items: PaginatedDeletedDeploymentsResponseItemsList;
+  pagination: PaginationMetadata;
+}
+export interface ListDeletedProjectsRequest {
+  /** Team ID */
+  teamId: number;
+  /** Cursor from the previous page. */
+  cursor?: string | undefined;
+  /** Maximum number of projects to return (1-100, defaults to 100). */
+  limit?: number | undefined;
+}
+export interface DeletedProject {
+  id: number;
+  name: string;
+  slug: string;
+  /** Deletion time in milliseconds since epoch. */
+  deletedAt: number;
+  /** Recovery deadline in milliseconds since epoch. */
+  recoverableUntil: number;
+}
+export type PaginatedDeletedProjectsResponseItemsList = Array<DeletedProject>;
+export interface PaginatedDeletedProjectsResponse {
+  items: PaginatedDeletedProjectsResponseItemsList;
+  pagination: PaginationMetadata;
+}
 export interface ListDeployKeysRequest {
   /** Deployment name */
   deploymentName: string;
@@ -988,7 +1131,10 @@ export type PlatformDeployKeyResponseAllowedActionsItem =
   | "deployment:usageLimits:view"
   | "deployment:usageLimits:write"
   | "deployment:usage:view"
-  | "deployment:aiGateway:use";
+  | "deployment:aiGateway:use"
+  | "deployment:backups:configurePeriodic"
+  | "deployment:backups:disablePeriodic"
+  | "deployment:integrations:createIdentityToken";
 /** The same operations as `allowedOperations`, in the colon-based action format (e.g. `"deployment:data:view"`). Unlike `allowedOperations`, this is always present: an unrestricted key (where `allowedOperations` is omitted) lists every deployment action here. */
 export type PlatformDeployKeyResponseAllowedActionsList =
   Array<PlatformDeployKeyResponseAllowedActionsItem>;
@@ -1235,6 +1381,20 @@ export interface MintAiGatewayJwtRequest {
 export interface MintLocalAiGatewayJwtResponse {
   token: Redacted.Redacted<string>;
 }
+export interface RecoverDeploymentRequest {
+  /** Team ID */
+  teamId: number;
+  /** Deployment Name */
+  deploymentName: string;
+}
+export interface RecoverDeploymentResponse {}
+export interface RecoverProjectRequest {
+  /** Team ID */
+  teamId: number;
+  /** Project ID */
+  projectId: number;
+}
+export interface RecoverProjectResponse {}
 export interface TransferDeploymentRequest {
   /** Deployment Name */
   deploymentName: string;
@@ -1305,6 +1465,11 @@ export interface UpdateTeamMemberRoleRequest {
   customRoles?: UpdateTeamMemberRoleRequestCustomRolesList | null | undefined;
 }
 export interface UpdateTeamMemberRoleResponse {}
+export interface ValidateCustomDomainsRequest {
+  /** Deployment name */
+  deploymentName: string;
+}
+export interface ValidateCustomDomainsResponse {}
 export type CancelTeamMemberInviteError =
   | AccessTokenInvalid
   | OperationNotPermitted
@@ -1320,6 +1485,7 @@ export const cancelTeamMemberInvite: API.OperationMethod<
   input: __S(0, __c0, 0) as any as S.Schema<CancelTeamMemberInviteRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<CancelTeamMemberInviteResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1349,6 +1515,7 @@ export const createCustomDomain: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1370,6 +1537,7 @@ export const createCustomRole: API.OperationMethod<
   input: __S(12, __c3, 0) as any as S.Schema<CreateCustomRoleRequest>,
   output: __S(18, __c4, 2) as any as S.Schema<CustomRoleResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1399,6 +1567,7 @@ export const createDeployKey: API.OperationMethod<
     NotAllowed,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1432,6 +1601,7 @@ export const createDeployment: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1453,6 +1623,7 @@ export const createPersonalAccessToken: API.OperationMethod<
   input: __S(36, __c9, 0) as any as S.Schema<CreatePersonalAccessTokenRequest>,
   output: __S(37, __c9, 1) as any as S.Schema<CreatePersonalAccessTokenResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1475,6 +1646,7 @@ export const createPreviewDeployKey: API.OperationMethod<
   input: __S(40, __c10, 0) as any as S.Schema<CreatePreviewDeployKeyRequest>,
   output: __S(41, __c10, 1) as any as S.Schema<PlatformCreatePreviewDeployKeyResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1502,6 +1674,7 @@ export const createProject: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1523,6 +1696,7 @@ export const createTeam: API.OperationMethod<
   input: __S(52, __c13, 0) as any as S.Schema<CreateTeamRequest>,
   output: __S(53, __c13, 1) as any as S.Schema<TeamResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1544,6 +1718,7 @@ export const createTeamAccessToken: API.OperationMethod<
   input: __S(57, __c14, 1) as any as S.Schema<CreateTeamAccessTokenRequest>,
   output: __S(58, __c14, 2) as any as S.Schema<CreateTeamAccessTokenResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1571,6 +1746,7 @@ export const deleteCustomDomain: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1592,6 +1768,7 @@ export const deleteCustomRole: API.OperationMethod<
   input: __S(64, __c16, 0) as any as S.Schema<DeleteCustomRoleRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteCustomRoleResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1621,6 +1798,7 @@ export const deleteDeployKey: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1633,7 +1811,7 @@ export type DeleteDeploymentError =
   | OperationNotPermitted
   | UnexpectedAuthHeaderFormat
   | ConvexOpError;
-/** Delete deployment Delete a deployment. This will delete all data and files in the deployment, so we recommend creating and downloading a backup before calling this endpoint. This does not delete the project itself. */
+/** Delete deployment Delete a deployment. This takes the deployment offline and soft-delete the backing data. Deleted development and production deployments are recoverable for 7 days. */
 export const deleteDeployment: API.OperationMethod<
   DeleteDeploymentRequest,
   DeleteDeploymentResponse,
@@ -1648,6 +1826,7 @@ export const deleteDeployment: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1669,6 +1848,7 @@ export const deletePersonalAccessToken: API.OperationMethod<
   input: __S(76, __c19, 0) as any as S.Schema<DeletePersonalAccessTokenRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeletePersonalAccessTokenResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1698,6 +1878,7 @@ export const deletePreviewDeployKey: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1720,6 +1901,7 @@ export const deleteProject: API.OperationMethod<
   input: __S(84, __c21, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1741,6 +1923,7 @@ export const deleteTeamAccessToken: API.OperationMethod<
   input: __S(88, __c22, 0) as any as S.Schema<DeleteTeamAccessTokenRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteTeamAccessTokenResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1768,6 +1951,7 @@ export const getDeployment: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1790,6 +1974,7 @@ export const getProject: API.OperationMethod<
   input: __S(96, __c24, 0) as any as S.Schema<GetProjectRequest>,
   output: __S(100, __c25, 0) as any as S.Schema<ProjectResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1812,6 +1997,7 @@ export const getProjectBySlug: API.OperationMethod<
   input: __S(104, __c26, 0) as any as S.Schema<GetProjectBySlugRequest>,
   output: __S(100, __c25, 0) as any as S.Schema<ProjectResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1841,6 +2027,7 @@ export const getProjectDeployment: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1870,6 +2057,7 @@ export const getProjectDeploymentBySlug: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1891,6 +2079,7 @@ export const getTokenDetails: API.OperationMethod<
   input: __S(116, __c29, 0) as any as S.Schema<GetTokenDetailsRequest>,
   output: __S(117, __c29, 1) as any as S.Schema<GetTokenDetailsResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1912,6 +2101,7 @@ export const inviteTeamMember: API.OperationMethod<
   input: __S(120, __c30, 0) as any as S.Schema<InviteTeamMemberRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<InviteTeamMemberResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1935,6 +2125,7 @@ export const listAuditLogEvents: API.PaginatedOperationMethod<
     input: __S(128, __c32, 0) as any as S.Schema<ListAuditLogEventsRequest>,
     output: __S(131, __c32, 3) as any as S.Schema<ListAuditLogEventsResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+    serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -1973,6 +2164,7 @@ export const listCustomDomains: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -1996,6 +2188,7 @@ export const listCustomRoles: API.PaginatedOperationMethod<
     input: __S(140, __c35, 0) as any as S.Schema<ListCustomRolesRequest>,
     output: __S(142, __c35, 2) as any as S.Schema<ListCustomRolesResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+    serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -2027,11 +2220,70 @@ export const listDefaultEnvironmentVariables: API.OperationMethod<
   input: __S(144, __c36, 0) as any as S.Schema<ListDefaultEnvironmentVariablesRequest>,
   output: __S(147, __c36, 3) as any as S.Schema<PaginatedDefaultEnvironmentVariablesResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDefaultEnvironmentVariables",
 }));
+
+export type ListDeletedDeploymentsError = ConvexOpError;
+/** List recently deleted deployments List the deployments in a project that were deleted in the last 7 days. Deleted development and production deployments are recoverable for 7 days. */
+export const listDeletedDeployments: API.PaginatedOperationMethod<
+  ListDeletedDeploymentsRequest,
+  PaginatedDeletedDeploymentsResponse,
+  ListDeletedDeploymentsError,
+  ConvexOpContext,
+  DeletedDeployment
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(148, __c37, 0) as any as S.Schema<ListDeletedDeploymentsRequest>,
+    output: __S(151, __c37, 3) as any as S.Schema<PaginatedDeletedDeploymentsResponse>,
+    errors: [],
+    serviceErrors: ConvexServiceErrors,
+    protocol: ConvexProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDeletedDeployments",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "pagination.nextCursor",
+      items: "items",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListDeletedProjectsError = ConvexOpError;
+/** List deleted projects List a team's deleted projects within the recovery window, newest first. Deleted projects are recoverable for 7 days before they are purged. */
+export const listDeletedProjects: API.PaginatedOperationMethod<
+  ListDeletedProjectsRequest,
+  PaginatedDeletedProjectsResponse,
+  ListDeletedProjectsError,
+  ConvexOpContext,
+  DeletedProject
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(152, __c38, 0) as any as S.Schema<ListDeletedProjectsRequest>,
+    output: __S(155, __c38, 3) as any as S.Schema<PaginatedDeletedProjectsResponse>,
+    errors: [],
+    serviceErrors: ConvexServiceErrors,
+    protocol: ConvexProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDeletedProjects",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "pagination.nextCursor",
+      items: "items",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListDeployKeysError =
   | DeploymentNotFound
@@ -2046,14 +2298,15 @@ export const listDeployKeys: API.OperationMethod<
   ListDeployKeysError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(148, __c37, 0) as any as S.Schema<ListDeployKeysRequest>,
-  output: __S(149, __c37, 1) as any as S.Schema<ListDeployKeysResponse>,
+  input: __S(156, __c39, 0) as any as S.Schema<ListDeployKeysRequest>,
+  output: __S(157, __c39, 1) as any as S.Schema<ListDeployKeysResponse>,
   errors: [
     DeploymentNotFound,
     AccessTokenInvalid,
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2072,9 +2325,10 @@ export const listDeploymentClasses: API.OperationMethod<
   ListDeploymentClassesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(156, __c39, 0) as any as S.Schema<ListDeploymentClassesRequest>,
-  output: __S(159, __c39, 3) as any as S.Schema<ListDeploymentClassesResponse>,
+  input: __S(164, __c41, 0) as any as S.Schema<ListDeploymentClassesRequest>,
+  output: __S(167, __c41, 3) as any as S.Schema<ListDeploymentClassesResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2093,9 +2347,10 @@ export const listDeploymentRegions: API.OperationMethod<
   ListDeploymentRegionsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c40, 0) as any as S.Schema<ListDeploymentRegionsRequest>,
-  output: __S(163, __c40, 3) as any as S.Schema<ListDeploymentRegionsResponse>,
+  input: __S(168, __c42, 0) as any as S.Schema<ListDeploymentRegionsRequest>,
+  output: __S(171, __c42, 3) as any as S.Schema<ListDeploymentRegionsResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2115,9 +2370,10 @@ export const listDeployments: API.OperationMethod<
   ListDeploymentsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(164, __c41, 0) as any as S.Schema<ListDeploymentsRequest>,
-  output: __S(165, __c41, 1) as any as S.Schema<ListDeploymentsResponse>,
+  input: __S(172, __c43, 0) as any as S.Schema<ListDeploymentsRequest>,
+  output: __S(173, __c43, 1) as any as S.Schema<ListDeploymentsResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2136,9 +2392,10 @@ export const listLocalDeployments: API.OperationMethod<
   ListLocalDeploymentsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<ListLocalDeploymentsRequest>,
-  output: __S(173, __c43, 1) as any as S.Schema<ListLocalDeploymentsResponse>,
+  input: __S(180, __c45, 0) as any as S.Schema<ListLocalDeploymentsRequest>,
+  output: __S(181, __c45, 1) as any as S.Schema<ListLocalDeploymentsResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2157,9 +2414,10 @@ export const listPendingTeamInvites: API.OperationMethod<
   ListPendingTeamInvitesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c44, 0) as any as S.Schema<ListPendingTeamInvitesRequest>,
-  output: __S(179, __c44, 3) as any as S.Schema<PlatformListInvitationsResponse>,
+  input: __S(184, __c46, 0) as any as S.Schema<ListPendingTeamInvitesRequest>,
+  output: __S(187, __c46, 3) as any as S.Schema<PlatformListInvitationsResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2180,9 +2438,10 @@ export const listPersonalAccessTokens: API.PaginatedOperationMethod<
   PersonalAccessTokenResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(184, __c46, 0) as any as S.Schema<ListPersonalAccessTokensRequest>,
-    output: __S(187, __c46, 3) as any as S.Schema<PaginatedPersonalAccessTokensResponse>,
+    input: __S(192, __c48, 0) as any as S.Schema<ListPersonalAccessTokensRequest>,
+    output: __S(195, __c48, 3) as any as S.Schema<PaginatedPersonalAccessTokensResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+    serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -2211,9 +2470,10 @@ export const listPreviewDeployKeys: API.OperationMethod<
   ListPreviewDeployKeysError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(188, __c47, 0) as any as S.Schema<ListPreviewDeployKeysRequest>,
-  output: __S(189, __c47, 1) as any as S.Schema<PlatformListPreviewDeployKeysResponse>,
+  input: __S(196, __c49, 0) as any as S.Schema<ListPreviewDeployKeysRequest>,
+  output: __S(197, __c49, 1) as any as S.Schema<PlatformListPreviewDeployKeysResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2234,9 +2494,10 @@ export const listProjects: API.PaginatedOperationMethod<
   ProjectResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c48, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(194, __c48, 2) as any as S.Schema<PlatformPaginatedProjectsResponse>,
+    input: __S(200, __c50, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(202, __c50, 2) as any as S.Schema<PlatformPaginatedProjectsResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+    serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -2266,9 +2527,10 @@ export const listProjectTags: API.PaginatedOperationMethod<
   ProjectTagResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(196, __c49, 0) as any as S.Schema<ListProjectTagsRequest>,
-    output: __S(199, __c49, 3) as any as S.Schema<ProjectTagsResponse>,
+    input: __S(204, __c51, 0) as any as S.Schema<ListProjectTagsRequest>,
+    output: __S(207, __c51, 3) as any as S.Schema<ProjectTagsResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+    serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -2298,9 +2560,10 @@ export const listTeamAccessTokens: API.PaginatedOperationMethod<
   TeamAccessTokenResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(200, __c50, 0) as any as S.Schema<ListTeamAccessTokensRequest>,
-    output: __S(203, __c50, 3) as any as S.Schema<ListTeamAccessTokensResponse>,
+    input: __S(208, __c52, 0) as any as S.Schema<ListTeamAccessTokensRequest>,
+    output: __S(211, __c52, 3) as any as S.Schema<ListTeamAccessTokensResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+    serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -2330,9 +2593,10 @@ export const listTeamDeployments: API.PaginatedOperationMethod<
   PlatformDeploymentResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(204, __c51, 0) as any as S.Schema<ListTeamDeploymentsRequest>,
-    output: __S(205, __c51, 1) as any as S.Schema<PaginatedDeploymentsResponse>,
+    input: __S(212, __c53, 0) as any as S.Schema<ListTeamDeploymentsRequest>,
+    output: __S(213, __c53, 1) as any as S.Schema<PaginatedDeploymentsResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+    serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
@@ -2360,9 +2624,10 @@ export const listTeamMembers: API.OperationMethod<
   ListTeamMembersError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c52, 0) as any as S.Schema<ListTeamMembersRequest>,
-  output: __S(211, __c52, 3) as any as S.Schema<PlatformListTeamMembersResponse>,
+  input: __S(216, __c54, 0) as any as S.Schema<ListTeamMembersRequest>,
+  output: __S(219, __c54, 3) as any as S.Schema<PlatformListTeamMembersResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2382,18 +2647,55 @@ export const mintAiGatewayJwt: API.OperationMethod<
   MintAiGatewayJwtError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(213, __c53, 1) as any as S.Schema<MintAiGatewayJwtRequest>,
-  output: __S(214, __c53, 2) as any as S.Schema<MintLocalAiGatewayJwtResponse>,
+  input: __S(221, __c55, 1) as any as S.Schema<MintAiGatewayJwtRequest>,
+  output: __S(222, __c55, 2) as any as S.Schema<MintLocalAiGatewayJwtResponse>,
   errors: [
     DeploymentNotFound,
     AccessTokenInvalid,
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "MintAiGatewayJwt",
+}));
+
+export type RecoverDeploymentError = ConvexOpError;
+/** Recover deployment Bring back a deployment that's still available for recovery. Notes: - Development and production deployments are recoverable for 7 days after deletion - Custom domains are not recovered - Deployments are recovered without an expiration time - If another deployment has become the default in the meantime, the recovered one comes back as a non-default deployment. */
+export const recoverDeployment: API.OperationMethod<
+  RecoverDeploymentRequest,
+  RecoverDeploymentResponse,
+  RecoverDeploymentError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c56, 0) as any as S.Schema<RecoverDeploymentRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<RecoverDeploymentResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RecoverDeployment",
+}));
+
+export type RecoverProjectError = ConvexOpError;
+/** Recover project Recover a recently deleted project and its eligible deployments. Deleted projects are recoverable for 7 days before they are purged. */
+export const recoverProject: API.OperationMethod<
+  RecoverProjectRequest,
+  RecoverProjectResponse,
+  RecoverProjectError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(228, __c57, 0) as any as S.Schema<RecoverProjectRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<RecoverProjectResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RecoverProject",
 }));
 
 export type TransferDeploymentError =
@@ -2410,7 +2712,7 @@ export const transferDeployment: API.OperationMethod<
   TransferDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c54, 0) as any as S.Schema<TransferDeploymentRequest>,
+  input: __S(232, __c58, 0) as any as S.Schema<TransferDeploymentRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<TransferDeploymentResponse>,
   errors: [
     ProjectNotFound,
@@ -2419,6 +2721,7 @@ export const transferDeployment: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2437,9 +2740,10 @@ export const updateCustomRole: API.OperationMethod<
   UpdateCustomRoleError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(220, __c55, 0) as any as S.Schema<UpdateCustomRoleRequest>,
+  input: __S(236, __c59, 0) as any as S.Schema<UpdateCustomRoleRequest>,
   output: __S(18, __c4, 2) as any as S.Schema<CustomRoleResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2459,9 +2763,10 @@ export const updateDefaultEnvironmentVariables: API.OperationMethod<
   UpdateDefaultEnvironmentVariablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c56, 2) as any as S.Schema<UpdateDefaultEnvironmentVariablesRequest>,
+  input: __S(242, __c60, 2) as any as S.Schema<UpdateDefaultEnvironmentVariablesRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<UpdateDefaultEnvironmentVariablesResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2483,7 +2788,7 @@ export const updateDeployment: API.OperationMethod<
   UpdateDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(228, __c57, 0) as any as S.Schema<UpdateDeploymentRequest>,
+  input: __S(244, __c61, 0) as any as S.Schema<UpdateDeploymentRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<UpdateDeploymentResponse>,
   errors: [
     DeploymentNotFound,
@@ -2493,6 +2798,7 @@ export const updateDeployment: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2513,7 +2819,7 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c58, 0) as any as S.Schema<UpdateProjectRequest>,
+  input: __S(248, __c62, 0) as any as S.Schema<UpdateProjectRequest>,
   output: __S(100, __c25, 0) as any as S.Schema<ProjectResponse>,
   errors: [
     ProjectNotFound,
@@ -2522,6 +2828,7 @@ export const updateProject: API.OperationMethod<
     OperationNotPermitted,
     UnexpectedAuthHeaderFormat,
   ],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
@@ -2540,13 +2847,32 @@ export const updateTeamMemberRole: API.OperationMethod<
   UpdateTeamMemberRoleError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(236, __c59, 0) as any as S.Schema<UpdateTeamMemberRoleRequest>,
+  input: __S(252, __c63, 0) as any as S.Schema<UpdateTeamMemberRoleRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<UpdateTeamMemberRoleResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
+  serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateTeamMemberRole",
+}));
+
+export type ValidateCustomDomainsError = ConvexOpError;
+/** Validate custom domains Revalidate the DNS records of the deployment's custom domains that aren't verified yet. */
+export const validateCustomDomains: API.OperationMethod<
+  ValidateCustomDomainsRequest,
+  ValidateCustomDomainsResponse,
+  ValidateCustomDomainsError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c64, 0) as any as S.Schema<ValidateCustomDomainsRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<ValidateCustomDomainsResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ValidateCustomDomains",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -2950,7 +3276,7 @@ function __c25(j: number): any {
           devDeploymentName: S.optional(S.NullOr(S.String)),
           prodDeploymentReference: S.optional(S.NullOr(S.String)),
           devDeploymentReference: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(48, __c12, 0))),
+          tags: __S(48, __c12, 0),
         }),
       ).annotate({ identifier: "ProjectResponse" });
   }
@@ -3183,6 +3509,80 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          projectId: S.Number.pipe(T.Label("project_id")),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/list_deleted_deployments",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDeletedDeploymentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.String,
+          deploymentType: S.String,
+          reference: S.String,
+          isDefault: S.Boolean,
+          creator: S.optional(S.NullOr(S.Number)),
+          deletedAt: S.Number,
+          recoverableUntil: S.Number,
+          unrecoverableReason: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DeletedDeployment" });
+    case 2:
+      return S.Array(__S(149, __c37, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(150, __c37, 2),
+          pagination: __S(132, __c33, 0),
+        }),
+      ).annotate({ identifier: "PaginatedDeletedDeploymentsResponse" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/teams/{team_id}/list_deleted_projects", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListDeletedProjectsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.String,
+          slug: S.String,
+          deletedAt: S.Number,
+          recoverableUntil: S.Number,
+        }),
+      ).annotate({ identifier: "DeletedProject" });
+    case 2:
+      return S.Array(__S(153, __c38, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(154, __c38, 2),
+          pagination: __S(132, __c33, 0),
+        }),
+      ).annotate({ identifier: "PaginatedDeletedProjectsResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           deploymentName: S.String.pipe(T.Label("deployment_name")),
         }).pipe(
           T.Http({
@@ -3193,12 +3593,12 @@ function __c37(j: number): any {
         ),
       ).annotate({ identifier: "ListDeployKeysRequest" });
     case 1:
-      return S.suspend(() => __S(153, __c38, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(161, __c40, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDeployKeysResponse",
       });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3214,10 +3614,10 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "PlatformDeployKeyResponse" });
     case 1:
-      return S.Array(__S(152, __c38, 0));
+      return S.Array(__S(160, __c40, 0));
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3235,16 +3635,16 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentClassMetadata" });
     case 2:
-      return S.Array(__S(157, __c39, 1));
+      return S.Array(__S(165, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(158, __c39, 2),
+          items: __S(166, __c41, 2),
         }),
       ).annotate({ identifier: "ListDeploymentClassesResponse" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3263,16 +3663,16 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentRegionMetadata" });
     case 2:
-      return S.Array(__S(161, __c40, 1));
+      return S.Array(__S(169, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(162, __c40, 2),
+          items: __S(170, __c42, 2),
         }),
       ).annotate({ identifier: "ListDeploymentRegionsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3286,18 +3686,18 @@ function __c41(j: number): any {
         ),
       ).annotate({ identifier: "ListDeploymentsRequest" });
     case 1:
-      return S.suspend(() => __S(168, __c42, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(176, __c44, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDeploymentsResponse",
       });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3310,12 +3710,12 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(168, __c42, 0),
+          items: __S(176, __c44, 0),
         }),
       ).annotate({ identifier: "ListLocalDeploymentsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3329,20 +3729,20 @@ function __c44(j: number): any {
           email: S.String,
           expired: S.Boolean,
           role: S.String,
-          customRoles: S.optional(S.NullOr(__S(181, __c45, 1))),
+          customRoles: S.optional(S.NullOr(__S(189, __c47, 1))),
         }),
       ).annotate({ identifier: "InvitationResponse" });
     case 2:
-      return S.Array(__S(177, __c44, 1));
+      return S.Array(__S(185, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(178, __c44, 2),
+          items: __S(186, __c46, 2),
         }),
       ).annotate({ identifier: "PlatformListInvitationsResponse" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3352,10 +3752,10 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "TeamMemberCustomRole" });
     case 1:
-      return S.Array(__S(180, __c45, 0));
+      return S.Array(__S(188, __c47, 0));
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3376,17 +3776,17 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "PersonalAccessTokenResponse" });
     case 2:
-      return S.Array(__S(185, __c46, 1));
+      return S.Array(__S(193, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(186, __c46, 2),
+          items: __S(194, __c48, 2),
           pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PaginatedPersonalAccessTokensResponse" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3404,12 +3804,12 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(153, __c38, 1),
+          items: __S(161, __c40, 1),
         }),
       ).annotate({ identifier: "PlatformListPreviewDeployKeysResponse" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3426,13 +3826,13 @@ function __c48(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(193, __c48, 1),
+          items: __S(201, __c50, 1),
           pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PlatformPaginatedProjectsResponse" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3449,17 +3849,17 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "ProjectTagResponse" });
     case 2:
-      return S.Array(__S(197, __c49, 1));
+      return S.Array(__S(205, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(198, __c49, 2),
+          items: __S(206, __c51, 2),
           pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "ProjectTagsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3481,17 +3881,17 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "TeamAccessTokenResponse" });
     case 2:
-      return S.Array(__S(201, __c50, 1));
+      return S.Array(__S(209, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(202, __c50, 2),
+          items: __S(210, __c52, 2),
           pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "ListTeamAccessTokensResponse" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3511,13 +3911,13 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(168, __c42, 0),
+          items: __S(176, __c44, 0),
           pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PaginatedDeploymentsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3532,22 +3932,22 @@ function __c52(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           email: S.String,
           role: S.String,
-          customRoles: S.optional(S.NullOr(__S(181, __c45, 1))),
+          customRoles: S.optional(S.NullOr(__S(189, __c47, 1))),
           directoryManaged: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "TeamMember" });
     case 2:
-      return S.Array(__S(209, __c52, 1));
+      return S.Array(__S(217, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(210, __c52, 2),
+          items: __S(218, __c54, 2),
           directorySynced: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "PlatformListTeamMembersResponse" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3561,7 +3961,7 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deploymentName: S.String.pipe(T.Label("deployment_name")),
-          attribution: __S(212, __c53, 0),
+          attribution: __S(220, __c55, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3578,7 +3978,41 @@ function __c53(j: number): any {
       ).annotate({ identifier: "MintLocalAiGatewayJwtResponse" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+          deploymentName: S.String.pipe(T.Label("deployment_name")),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/teams/{team_id}/deployments/{deployment_name}/recover",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RecoverDeploymentRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+          projectId: S.Number.pipe(T.Label("project_id")),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/teams/{team_id}/projects/{project_id}/recover",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RecoverProjectRequest" });
+  }
+}
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3591,7 +4025,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "TransferDeploymentRequest" });
   }
 }
-function __c55(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3605,7 +4039,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateCustomRoleRequest" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3617,12 +4051,12 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "DefaultEnvironmentVariableChangeArgs" });
     case 1:
-      return S.Array(__S(224, __c56, 0));
+      return S.Array(__S(240, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           projectId: S.Number.pipe(T.Label("project_id")),
-          changes: __S(225, __c56, 1),
+          changes: __S(241, __c60, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3633,7 +4067,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateDefaultEnvironmentVariablesRequest" });
   }
 }
-function __c57(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3650,7 +4084,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateDeploymentRequest" });
   }
 }
-function __c58(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3663,7 +4097,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c59(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3676,6 +4110,22 @@ function __c59(j: number): any {
           T.Http({ method: "POST", uri: "/teams/{team_id}/update_team_member_role", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateTeamMemberRoleRequest" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentName: S.String.pipe(T.Label("deployment_name")),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/deployments/{deployment_name}/validate_custom_domains",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ValidateCustomDomainsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

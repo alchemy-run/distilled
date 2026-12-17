@@ -7,6 +7,7 @@ import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
+import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
@@ -244,17 +245,17 @@ export interface AssociateUserSettingsResponse {
   portalArn: string;
   userSettingsArn: string;
 }
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  Key: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
 export type KeyArn = string;
 export type StringType = string;
 export type EncryptionContextMap = { [key: string]: string | undefined };
-export type BrowserPolicy = string | redacted.Redacted<string>;
+export type BrowserPolicy = redacted.Redacted<string>;
 export type ClientToken = string;
 export type Category =
   | "Cults"
@@ -286,63 +287,63 @@ export type Category =
   | "ParkedDomains"
   | (string & {});
 export type BlockedCategories = Category[];
-export type UrlPattern = string | redacted.Redacted<string>;
-export type UrlPatternList = (string | redacted.Redacted<string>)[];
+export type UrlPattern = redacted.Redacted<string>;
+export type UrlPatternList = redacted.Redacted<string>[];
 export interface WebContentFilteringPolicy {
   blockedCategories?: Category[] | undefined;
-  allowedUrls?: (string | redacted.Redacted<string>)[] | undefined;
-  blockedUrls?: (string | redacted.Redacted<string>)[] | undefined;
+  allowedUrls?: redacted.Redacted<string>[] | undefined;
+  blockedUrls?: redacted.Redacted<string>[] | undefined;
 }
 export interface CreateBrowserSettingsRequest {
   tags?: Tag[] | undefined;
   customerManagedKey?: string | undefined;
   additionalEncryptionContext?: { [key: string]: string | undefined } | undefined;
-  browserPolicy?: string | redacted.Redacted<string> | undefined;
+  browserPolicy?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   webContentFilteringPolicy?: WebContentFilteringPolicy | undefined;
 }
 export interface CreateBrowserSettingsResponse {
   browserSettingsArn: string;
 }
-export type DisplayNameSafe = string | redacted.Redacted<string>;
-export type DescriptionSafe = string | redacted.Redacted<string>;
-export type BuiltInPatternId = string | redacted.Redacted<string>;
-export type PatternName = string | redacted.Redacted<string>;
-export type Regex = string | redacted.Redacted<string>;
+export type DisplayNameSafe = redacted.Redacted<string>;
+export type DescriptionSafe = redacted.Redacted<string>;
+export type BuiltInPatternId = redacted.Redacted<string>;
+export type PatternName = redacted.Redacted<string>;
+export type Regex = redacted.Redacted<string>;
 export interface CustomPattern {
-  patternName: string | redacted.Redacted<string>;
-  patternRegex: string | redacted.Redacted<string>;
-  patternDescription?: string | redacted.Redacted<string> | undefined;
-  keywordRegex?: string | redacted.Redacted<string> | undefined;
+  patternName: redacted.Redacted<string>;
+  patternRegex: redacted.Redacted<string>;
+  patternDescription?: redacted.Redacted<string> | undefined;
+  keywordRegex?: redacted.Redacted<string> | undefined;
 }
 export type RedactionPlaceHolderType = string;
-export type RedactionPlaceHolderText = string | redacted.Redacted<string>;
+export type RedactionPlaceHolderText = redacted.Redacted<string>;
 export interface RedactionPlaceHolder {
   redactionPlaceHolderType: string;
-  redactionPlaceHolderText?: string | redacted.Redacted<string> | undefined;
+  redactionPlaceHolderText?: redacted.Redacted<string> | undefined;
 }
-export type InlineRedactionUrl = string | redacted.Redacted<string>;
-export type InlineRedactionUrls = (string | redacted.Redacted<string>)[];
+export type InlineRedactionUrl = redacted.Redacted<string>;
+export type InlineRedactionUrls = redacted.Redacted<string>[];
 export type ConfidenceLevel = number;
 export interface InlineRedactionPattern {
-  builtInPatternId?: string | redacted.Redacted<string> | undefined;
+  builtInPatternId?: redacted.Redacted<string> | undefined;
   customPattern?: CustomPattern | undefined;
   redactionPlaceHolder: RedactionPlaceHolder;
-  enforcedUrls?: (string | redacted.Redacted<string>)[] | undefined;
-  exemptUrls?: (string | redacted.Redacted<string>)[] | undefined;
+  enforcedUrls?: redacted.Redacted<string>[] | undefined;
+  exemptUrls?: redacted.Redacted<string>[] | undefined;
   confidenceLevel?: number | undefined;
 }
 export type InlineRedactionPatterns = InlineRedactionPattern[];
-export type GlobalInlineRedactionUrls = (string | redacted.Redacted<string>)[];
+export type GlobalInlineRedactionUrls = redacted.Redacted<string>[];
 export interface InlineRedactionConfiguration {
   inlineRedactionPatterns: InlineRedactionPattern[];
-  globalEnforcedUrls?: (string | redacted.Redacted<string>)[] | undefined;
-  globalExemptUrls?: (string | redacted.Redacted<string>)[] | undefined;
+  globalEnforcedUrls?: redacted.Redacted<string>[] | undefined;
+  globalExemptUrls?: redacted.Redacted<string>[] | undefined;
   globalConfidenceLevel?: number | undefined;
 }
 export interface CreateDataProtectionSettingsRequest {
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   tags?: Tag[] | undefined;
   customerManagedKey?: string | undefined;
   additionalEncryptionContext?: { [key: string]: string | undefined } | undefined;
@@ -352,12 +353,12 @@ export interface CreateDataProtectionSettingsRequest {
 export interface CreateDataProtectionSettingsResponse {
   dataProtectionSettingsArn: string;
 }
-export type IdentityProviderName = string | redacted.Redacted<string>;
+export type IdentityProviderName = redacted.Redacted<string>;
 export type IdentityProviderType = string;
 export type IdentityProviderDetails = { [key: string]: string | undefined };
 export interface CreateIdentityProviderRequest {
   portalArn: string;
-  identityProviderName: string | redacted.Redacted<string>;
+  identityProviderName: redacted.Redacted<string>;
   identityProviderType: string;
   identityProviderDetails: { [key: string]: string | undefined };
   clientToken?: string | undefined;
@@ -367,17 +368,17 @@ export type SubresourceARN = string;
 export interface CreateIdentityProviderResponse {
   identityProviderArn: string;
 }
-export type DisplayName = string | redacted.Redacted<string>;
-export type Description = string | redacted.Redacted<string>;
-export type IpRange = string | redacted.Redacted<string>;
+export type DisplayName = redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
+export type IpRange = redacted.Redacted<string>;
 export interface IpRule {
-  ipRange: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  ipRange: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type IpRuleList = IpRule[];
 export interface CreateIpAccessSettingsRequest {
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   tags?: Tag[] | undefined;
   customerManagedKey?: string | undefined;
   additionalEncryptionContext?: { [key: string]: string | undefined } | undefined;
@@ -407,7 +408,7 @@ export type InstanceType = string;
 export type MaxConcurrentSessions = number;
 export type PortalCustomDomain = string;
 export interface CreatePortalRequest {
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
   tags?: Tag[] | undefined;
   customerManagedKey?: string | undefined;
   additionalEncryptionContext?: { [key: string]: string | undefined } | undefined;
@@ -445,14 +446,14 @@ export type Events = Event[];
 export type EventFilter =
   | { all: Record<string, never>; include?: undefined }
   | { all?: undefined; include: Event[] };
-export type S3Bucket = string | redacted.Redacted<string>;
-export type S3KeyPrefix = string | redacted.Redacted<string>;
+export type S3Bucket = redacted.Redacted<string>;
+export type S3KeyPrefix = redacted.Redacted<string>;
 export type S3BucketOwner = string;
 export type LogFileFormat = "JSONLines" | "Json" | (string & {});
 export type FolderStructure = "Flat" | "NestedByDate" | (string & {});
 export interface S3LogConfiguration {
-  bucket: string | redacted.Redacted<string>;
-  keyPrefix?: string | redacted.Redacted<string> | undefined;
+  bucket: redacted.Redacted<string>;
+  keyPrefix?: redacted.Redacted<string> | undefined;
   bucketOwner?: string | undefined;
   logFileFormat: LogFileFormat;
   folderStructure: FolderStructure;
@@ -463,7 +464,7 @@ export interface LogConfiguration {
 export interface CreateSessionLoggerRequest {
   eventFilter: EventFilter;
   logConfiguration: LogConfiguration;
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
   customerManagedKey?: string | undefined;
   additionalEncryptionContext?: { [key: string]: string | undefined } | undefined;
   tags?: Tag[] | undefined;
@@ -494,13 +495,13 @@ export interface CreateUserAccessLoggingSettingsResponse {
 export type EnabledType = string;
 export type DisconnectTimeoutInMinutes = number;
 export type IdleDisconnectTimeoutInMinutes = number;
-export type CookieDomain = string | redacted.Redacted<string>;
-export type CookieName = string | redacted.Redacted<string>;
-export type CookiePath = string | redacted.Redacted<string>;
+export type CookieDomain = redacted.Redacted<string>;
+export type CookieName = redacted.Redacted<string>;
+export type CookiePath = redacted.Redacted<string>;
 export interface CookieSpecification {
-  domain: string | redacted.Redacted<string>;
-  name?: string | redacted.Redacted<string> | undefined;
-  path?: string | redacted.Redacted<string> | undefined;
+  domain: redacted.Redacted<string>;
+  name?: redacted.Redacted<string> | undefined;
+  path?: redacted.Redacted<string> | undefined;
 }
 export type CookieSpecifications = CookieSpecification[];
 export interface CookieSynchronizationConfiguration {
@@ -554,14 +555,14 @@ export interface LocalizedBrandingStrings {
 }
 export type LocalizedBrandingStringMap = { [key in Locale]?: LocalizedBrandingStrings | undefined };
 export type ColorTheme = "Light" | "Dark" | (string & {});
-export type Markdown = string | redacted.Redacted<string>;
+export type Markdown = redacted.Redacted<string>;
 export interface BrandingConfigurationCreateInput {
   logo: IconImageInput;
   wallpaper?: WallpaperImageInput | undefined;
   favicon: IconImageInput;
   localizedStrings: { [key: string]: LocalizedBrandingStrings | undefined };
   colorTheme: ColorTheme;
-  termsOfService?: string | redacted.Redacted<string> | undefined;
+  termsOfService?: redacted.Redacted<string> | undefined;
 }
 export interface CreateUserSettingsRequest {
   copyAllowed: string;
@@ -670,7 +671,7 @@ export type ArnList = string[];
 export interface BrowserSettings {
   browserSettingsArn: string;
   associatedPortalArns?: string[] | undefined;
-  browserPolicy?: string | redacted.Redacted<string> | undefined;
+  browserPolicy?: redacted.Redacted<string> | undefined;
   customerManagedKey?: string | undefined;
   additionalEncryptionContext?: { [key: string]: string | undefined } | undefined;
   webContentFilteringPolicy?: WebContentFilteringPolicy | undefined;
@@ -685,8 +686,8 @@ export interface DataProtectionSettings {
   dataProtectionSettingsArn: string;
   inlineRedactionConfiguration?: InlineRedactionConfiguration | undefined;
   associatedPortalArns?: string[] | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   creationDate?: Date | undefined;
   customerManagedKey?: string | undefined;
   additionalEncryptionContext?: { [key: string]: string | undefined } | undefined;
@@ -699,7 +700,7 @@ export interface GetIdentityProviderRequest {
 }
 export interface IdentityProvider {
   identityProviderArn: string;
-  identityProviderName?: string | redacted.Redacted<string> | undefined;
+  identityProviderName?: redacted.Redacted<string> | undefined;
   identityProviderType?: string | undefined;
   identityProviderDetails?: { [key: string]: string | undefined } | undefined;
 }
@@ -713,8 +714,8 @@ export interface IpAccessSettings {
   ipAccessSettingsArn: string;
   associatedPortalArns?: string[] | undefined;
   ipRules?: IpRule[] | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   creationDate?: Date | undefined;
   customerManagedKey?: string | undefined;
   additionalEncryptionContext?: { [key: string]: string | undefined } | undefined;
@@ -748,7 +749,7 @@ export interface Portal {
   browserType?: string | undefined;
   portalStatus?: string | undefined;
   portalEndpoint?: string | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
   creationDate?: Date | undefined;
   browserSettingsArn?: string | undefined;
   dataProtectionSettingsArn?: string | undefined;
@@ -781,15 +782,15 @@ export interface GetSessionRequest {
   portalId: string;
   sessionId: string;
 }
-export type Username = string | redacted.Redacted<string>;
-export type IpAddress = string | redacted.Redacted<string>;
-export type IpAddressList = (string | redacted.Redacted<string>)[];
+export type Username = redacted.Redacted<string>;
+export type IpAddress = redacted.Redacted<string>;
+export type IpAddressList = redacted.Redacted<string>[];
 export type SessionStatus = "Active" | "Terminated" | (string & {});
 export interface Session {
   portalArn?: string | undefined;
   sessionId?: string | undefined;
-  username?: string | redacted.Redacted<string> | undefined;
-  clientIpAddresses?: (string | redacted.Redacted<string>)[] | undefined;
+  username?: redacted.Redacted<string> | undefined;
+  clientIpAddresses?: redacted.Redacted<string>[] | undefined;
   status?: SessionStatus | undefined;
   startTime?: Date | undefined;
   endTime?: Date | undefined;
@@ -807,7 +808,7 @@ export interface SessionLogger {
   customerManagedKey?: string | undefined;
   additionalEncryptionContext?: { [key: string]: string | undefined } | undefined;
   associatedPortalArns?: string[] | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
   creationDate?: Date | undefined;
 }
 export interface GetSessionLoggerResponse {
@@ -867,7 +868,7 @@ export interface BrandingConfiguration {
   favicon: ImageMetadata;
   localizedStrings: { [key: string]: LocalizedBrandingStrings | undefined };
   colorTheme: ColorTheme;
-  termsOfService?: string | redacted.Redacted<string> | undefined;
+  termsOfService?: redacted.Redacted<string> | undefined;
 }
 export interface UserSettings {
   userSettingsArn: string;
@@ -910,8 +911,8 @@ export interface ListDataProtectionSettingsRequest {
 }
 export interface DataProtectionSettingsSummary {
   dataProtectionSettingsArn: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   creationDate?: Date | undefined;
 }
 export type DataProtectionSettingsList = DataProtectionSettingsSummary[];
@@ -926,7 +927,7 @@ export interface ListIdentityProvidersRequest {
 }
 export interface IdentityProviderSummary {
   identityProviderArn: string;
-  identityProviderName?: string | redacted.Redacted<string> | undefined;
+  identityProviderName?: redacted.Redacted<string> | undefined;
   identityProviderType?: string | undefined;
 }
 export type IdentityProviderList = IdentityProviderSummary[];
@@ -940,8 +941,8 @@ export interface ListIpAccessSettingsRequest {
 }
 export interface IpAccessSettingsSummary {
   ipAccessSettingsArn: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   creationDate?: Date | undefined;
 }
 export type IpAccessSettingsList = IpAccessSettingsSummary[];
@@ -972,7 +973,7 @@ export interface PortalSummary {
   browserType?: string | undefined;
   portalStatus?: string | undefined;
   portalEndpoint?: string | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
   creationDate?: Date | undefined;
   browserSettingsArn?: string | undefined;
   dataProtectionSettingsArn?: string | undefined;
@@ -999,7 +1000,7 @@ export interface ListSessionLoggersRequest {
 export interface SessionLoggerSummary {
   sessionLoggerArn: string;
   logConfiguration?: LogConfiguration | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
   creationDate?: Date | undefined;
 }
 export type SessionLoggerList = SessionLoggerSummary[];
@@ -1010,7 +1011,7 @@ export interface ListSessionLoggersResponse {
 export type SessionSortBy = "StartTimeAscending" | "StartTimeDescending" | (string & {});
 export interface ListSessionsRequest {
   portalId: string;
-  username?: string | redacted.Redacted<string> | undefined;
+  username?: redacted.Redacted<string> | undefined;
   sessionId?: string | undefined;
   sortBy?: SessionSortBy | undefined;
   status?: SessionStatus | undefined;
@@ -1020,7 +1021,7 @@ export interface ListSessionsRequest {
 export interface SessionSummary {
   portalArn?: string | undefined;
   sessionId?: string | undefined;
-  username?: string | redacted.Redacted<string> | undefined;
+  username?: redacted.Redacted<string> | undefined;
   status?: SessionStatus | undefined;
   startTime?: Date | undefined;
   endTime?: Date | undefined;
@@ -1109,15 +1110,15 @@ export interface TagResourceRequest {
   clientToken?: string | undefined;
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   resourceArn: string;
-  tagKeys: (string | redacted.Redacted<string>)[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateBrowserSettingsRequest {
   browserSettingsArn: string;
-  browserPolicy?: string | redacted.Redacted<string> | undefined;
+  browserPolicy?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   webContentFilteringPolicy?: WebContentFilteringPolicy | undefined;
 }
@@ -1127,8 +1128,8 @@ export interface UpdateBrowserSettingsResponse {
 export interface UpdateDataProtectionSettingsRequest {
   dataProtectionSettingsArn: string;
   inlineRedactionConfiguration?: InlineRedactionConfiguration | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface UpdateDataProtectionSettingsResponse {
@@ -1136,7 +1137,7 @@ export interface UpdateDataProtectionSettingsResponse {
 }
 export interface UpdateIdentityProviderRequest {
   identityProviderArn: string;
-  identityProviderName?: string | redacted.Redacted<string> | undefined;
+  identityProviderName?: redacted.Redacted<string> | undefined;
   identityProviderType?: string | undefined;
   identityProviderDetails?: { [key: string]: string | undefined } | undefined;
   clientToken?: string | undefined;
@@ -1146,8 +1147,8 @@ export interface UpdateIdentityProviderResponse {
 }
 export interface UpdateIpAccessSettingsRequest {
   ipAccessSettingsArn: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   ipRules?: IpRule[] | undefined;
   clientToken?: string | undefined;
 }
@@ -1166,7 +1167,7 @@ export interface UpdateNetworkSettingsResponse {
 }
 export interface UpdatePortalRequest {
   portalArn: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
   authenticationType?: string | undefined;
   instanceType?: string | undefined;
   maxConcurrentSessions?: number | undefined;
@@ -1179,7 +1180,7 @@ export interface UpdateSessionLoggerRequest {
   sessionLoggerArn: string;
   eventFilter?: EventFilter | undefined;
   logConfiguration?: LogConfiguration | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateSessionLoggerResponse {
   sessionLogger: SessionLogger;
@@ -1208,7 +1209,7 @@ export interface BrandingConfigurationUpdateInput {
   favicon?: IconImageInput | undefined;
   localizedStrings?: { [key: string]: LocalizedBrandingStrings | undefined } | undefined;
   colorTheme?: ColorTheme | undefined;
-  termsOfService?: string | redacted.Redacted<string> | undefined;
+  termsOfService?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateUserSettingsRequest {
   userSettingsArn: string;
@@ -1270,6 +1271,7 @@ export const associateBrowserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateBrowserSettings",
@@ -1304,6 +1306,7 @@ export const associateDataProtectionSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateDataProtectionSettings",
@@ -1338,6 +1341,7 @@ export const associateIpAccessSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateIpAccessSettings",
@@ -1372,6 +1376,7 @@ export const associateNetworkSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateNetworkSettings",
@@ -1406,6 +1411,7 @@ export const associateSessionLogger: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateSessionLogger",
@@ -1440,6 +1446,7 @@ export const associateTrustStore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateTrustStore",
@@ -1474,6 +1481,7 @@ export const associateUserAccessLoggingSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateUserAccessLoggingSettings",
@@ -1508,6 +1516,7 @@ export const associateUserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "AssociateUserSettings",
@@ -1544,6 +1553,7 @@ export const createBrowserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateBrowserSettings",
@@ -1580,6 +1590,7 @@ export const createDataProtectionSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateDataProtectionSettings",
@@ -1616,6 +1627,7 @@ export const createIdentityProvider: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateIdentityProvider",
@@ -1650,6 +1662,7 @@ export const createIpAccessSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateIpAccessSettings",
@@ -1684,6 +1697,7 @@ export const createNetworkSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateNetworkSettings",
@@ -1720,6 +1734,7 @@ export const createPortal: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreatePortal",
@@ -1754,6 +1769,7 @@ export const createSessionLogger: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateSessionLogger",
@@ -1788,6 +1804,7 @@ export const createTrustStore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateTrustStore",
@@ -1822,6 +1839,7 @@ export const createUserAccessLoggingSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateUserAccessLoggingSettings",
@@ -1858,6 +1876,7 @@ export const createUserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "CreateUserSettings",
@@ -1890,6 +1909,7 @@ export const deleteBrowserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteBrowserSettings",
@@ -1922,6 +1942,7 @@ export const deleteDataProtectionSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteDataProtectionSettings",
@@ -1954,6 +1975,7 @@ export const deleteIdentityProvider: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIdentityProvider",
@@ -1986,6 +2008,7 @@ export const deleteIpAccessSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteIpAccessSettings",
@@ -2018,6 +2041,7 @@ export const deleteNetworkSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteNetworkSettings",
@@ -2050,6 +2074,7 @@ export const deletePortal: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeletePortal",
@@ -2082,6 +2107,7 @@ export const deleteSessionLogger: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteSessionLogger",
@@ -2114,6 +2140,7 @@ export const deleteTrustStore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteTrustStore",
@@ -2146,6 +2173,7 @@ export const deleteUserAccessLoggingSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteUserAccessLoggingSettings",
@@ -2178,6 +2206,7 @@ export const deleteUserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DeleteUserSettings",
@@ -2212,6 +2241,7 @@ export const disassociateBrowserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateBrowserSettings",
@@ -2246,6 +2276,7 @@ export const disassociateDataProtectionSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateDataProtectionSettings",
@@ -2280,6 +2311,7 @@ export const disassociateIpAccessSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateIpAccessSettings",
@@ -2314,6 +2346,7 @@ export const disassociateNetworkSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateNetworkSettings",
@@ -2346,6 +2379,7 @@ export const disassociateSessionLogger: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateSessionLogger",
@@ -2380,6 +2414,7 @@ export const disassociateTrustStore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateTrustStore",
@@ -2414,6 +2449,7 @@ export const disassociateUserAccessLoggingSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateUserAccessLoggingSettings",
@@ -2448,6 +2484,7 @@ export const disassociateUserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "DisassociateUserSettings",
@@ -2480,6 +2517,7 @@ export const expireSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ExpireSession",
@@ -2512,6 +2550,7 @@ export const getBrowserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetBrowserSettings",
@@ -2544,6 +2583,7 @@ export const getDataProtectionSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetDataProtectionSettings",
@@ -2576,6 +2616,7 @@ export const getIdentityProvider: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIdentityProvider",
@@ -2608,6 +2649,7 @@ export const getIpAccessSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetIpAccessSettings",
@@ -2640,6 +2682,7 @@ export const getNetworkSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetNetworkSettings",
@@ -2672,6 +2715,7 @@ export const getPortal: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPortal",
@@ -2704,6 +2748,7 @@ export const getPortalServiceProviderMetadata: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetPortalServiceProviderMetadata",
@@ -2736,6 +2781,7 @@ export const getSession: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSession",
@@ -2768,6 +2814,7 @@ export const getSessionLogger: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetSessionLogger",
@@ -2800,6 +2847,7 @@ export const getTrustStore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTrustStore",
@@ -2832,6 +2880,7 @@ export const getTrustStoreCertificate: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetTrustStoreCertificate",
@@ -2864,6 +2913,7 @@ export const getUserAccessLoggingSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetUserAccessLoggingSettings",
@@ -2896,6 +2946,7 @@ export const getUserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "GetUserSettings",
@@ -2927,6 +2978,7 @@ export const listBrowserSettings: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListBrowserSettings",
@@ -2963,6 +3015,7 @@ export const listDataProtectionSettings: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListDataProtectionSettings",
@@ -3000,6 +3053,7 @@ export const listIdentityProviders: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIdentityProviders",
@@ -3036,6 +3090,7 @@ export const listIpAccessSettings: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListIpAccessSettings",
@@ -3072,6 +3127,7 @@ export const listNetworkSettings: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListNetworkSettings",
@@ -3108,6 +3164,7 @@ export const listPortals: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListPortals",
@@ -3144,6 +3201,7 @@ export const listSessionLoggers: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSessionLoggers",
@@ -3183,6 +3241,7 @@ export const listSessions: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListSessions",
@@ -3221,6 +3280,7 @@ export const listTagsForResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTagsForResource",
@@ -3254,6 +3314,7 @@ export const listTrustStoreCertificates: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTrustStoreCertificates",
@@ -3290,6 +3351,7 @@ export const listTrustStores: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListTrustStores",
@@ -3326,6 +3388,7 @@ export const listUserAccessLoggingSettings: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListUserAccessLoggingSettings",
@@ -3362,6 +3425,7 @@ export const listUserSettings: API.PaginatedOperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "ListUserSettings",
@@ -3401,6 +3465,7 @@ export const tagResource: API.OperationMethod<
     TooManyTagsException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "TagResource",
@@ -3433,6 +3498,7 @@ export const untagResource: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UntagResource",
@@ -3465,6 +3531,7 @@ export const updateBrowserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateBrowserSettings",
@@ -3497,6 +3564,7 @@ export const updateDataProtectionSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateDataProtectionSettings",
@@ -3529,6 +3597,7 @@ export const updateIdentityProvider: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateIdentityProvider",
@@ -3561,6 +3630,7 @@ export const updateIpAccessSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateIpAccessSettings",
@@ -3593,6 +3663,7 @@ export const updateNetworkSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateNetworkSettings",
@@ -3629,6 +3700,7 @@ export const updatePortal: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdatePortal",
@@ -3661,6 +3733,7 @@ export const updateSessionLogger: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateSessionLogger",
@@ -3695,6 +3768,7 @@ export const updateTrustStore: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateTrustStore",
@@ -3727,6 +3801,7 @@ export const updateUserAccessLoggingSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateUserAccessLoggingSettings",
@@ -3759,6 +3834,7 @@ export const updateUserSettings: API.OperationMethod<
     ThrottlingException,
     ValidationException,
   ],
+  serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
   operationName: "UpdateUserSettings",

@@ -12,7 +12,8 @@
     "tsBuildInfoFile": "./.test-types/tsconfig.test.tsbuildinfo",
     "rewriteRelativeImportExtensions": false,
     "paths": {
-      "@distilled.cloud/core/*": ["../core/src/*"]
+      "@distilled.cloud/core/*": ["../core/src/*"],
+      "@distilled.cloud/upload": ["../upload/src/index.ts"]
     }
   },
   "references": [

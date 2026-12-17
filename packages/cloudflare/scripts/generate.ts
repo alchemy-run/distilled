@@ -9,7 +9,7 @@
  * `@distilled.cloud/dev/codegen`; this script is Cloudflare's provider
  * spec: the envelope / form-data / nullable / key-dictionary trait
  * vocabulary and pipes, opaque union-cases, error matchers, resultInfo
- * injection, protocol/retry names, the import header, and route aliases.
+ * injection, protocol/retry names and the import header.
  */
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
@@ -27,12 +27,10 @@ const DEEP_QUERY_TRAIT = "com.cloudflare.protocols#deepQuery";
 const HOST_TRAIT = "com.cloudflare.protocols#host";
 const JURISDICTION_TRAIT = "com.cloudflare.protocols#jurisdiction";
 const VERBATIM_PAYLOAD_TRAIT = "com.cloudflare.protocols#verbatimPayload";
+const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
 /** Cloudflare's provider spec for the shared smithy→SDK compiler. */
-const makeCfSpec = (
-  keyDictionary?: Record<string, string | ReadonlyArray<string>>,
-  opAliases?: Array<{ alias: string; target: string }>,
-): SdkSpec => ({
+const makeCfSpec = (keyDictionary?: Record<string, string | ReadonlyArray<string>>): SdkSpec => ({
   // Docs wire names are snake_case; the TS surface is camelCase.
   // Verbatim (emitted quoted) when camelizing would mangle the v0 surface:
   // dashed keys ("cve-2021-44228"), digit segments ("lan_1", "tls_1_3"),
@@ -83,17 +81,24 @@ const makeCfSpec = (
     // Struct-valued query member expanded into dotted query params
     // (`account.id=…`) by core's buildRequest; value = wire base name.
     [DEEP_QUERY_TRAIT]: "T.DeepQuery",
+    // Sensitive strings (tokens, credentials): the schema member carries
+    // T.SensitiveValue; the protocol wraps decoded values in Redacted and
+    // unwraps the Redacted values a caller sends.
+    [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
 
-  // Blob-targeted members accept binary-ish payload forms (v0 surface):
-  // a whole-body Blob is a raw object upload; a body-bound Blob is a
-  // binary form part (e.g. the KV value).
-  memberTsType: (m) =>
-    m.target === "smithy.api#Blob"
-      ? m.binding === "rawBody"
-        ? "Blob | Uint8Array | ArrayBuffer | string"
-        : "string | File | Blob"
-      : undefined,
+  // A body-bound Blob is a binary form part (e.g. the KV value). A whole-body
+  // Blob (a raw object upload) is core's `RawBody`, set by the generator.
+  memberTsType: (m) => (m.target === "smithy.api#Blob" ? "string | File | Blob" : undefined),
+
+  // Sensitive member types reference Redacted; pull the import in when used.
+  postProcess: (code) =>
+    code.includes("Redacted.Redacted<")
+      ? code.replace(
+          `import * as S from "@distilled.cloud/core/schema-lite";\n`,
+          `import * as S from "@distilled.cloud/core/schema-lite";\nimport * as Redacted from "effect/Redacted";\n`,
+        )
+      : code,
 
   sourceNote: ".generated-specs",
 
@@ -151,35 +156,29 @@ const makeCfSpec = (
     },
   },
 
-  // Cloudflare returns every union case's keys (null for the inactive
-  // ones), so the protocol discriminates by key-set at decode time.
-  unionStyle: "opaque-cases",
-  // A union case's member-level dictionary (`{}` on a Worker binding's
-  // `json` or `props`) travels on `T.UnionCases`.
-  memberKeyDictionaryTrait: KEY_DICTIONARY_TRAIT,
+  // Each union case is a real schema, so the protocol renames a case's
+  // members by their own wire names, and a case member's own dictionary
+  // (`{}` on a Worker binding's `json` or `props`) stays a member pipe.
+  unionStyle: "untagged",
 
   operationDecl: {
     contextType: "CloudflareOpContext",
     commonErrorType: "CloudflareOpError",
-    commonErrorClasses: ["CloudflareRateLimited", "CloudflareError"],
+    serviceErrors: "CloudflareServiceErrors",
     protocol: "CloudflareProtocol",
     retry: "Retry.Retry",
   },
-
-  // Some routes exist under several distilled export names upstream.
-  opAliases,
 });
 
 runGeneratorCli({
   description: "Generate the Cloudflare Effect SDK from the Smithy models",
   convert: ({ resource }) =>
-    import("./spec-to-smithy.ts").then(({ convert }) => convert({ resource })),
+    import("./convert.ts").then(({ convert }) => convert({ resource: resource || undefined })),
   root: `${import.meta.dirname}/..`,
-  excludeModel: (f) => f === "cloudflare.protocols.json",
-  manualSpecsDir: "manual-specs",
-  // Per-service fallback key dictionary and route aliases arrive via the
-  // model's metadata (baked into .generated-specs by spec-to-smithy).
-  spec: (model) => makeCfSpec(model.metadata?.keyDictionary, model.metadata?.opAliases),
+  unstableOutDir: "src/unstable-services",
+  // The per-service fallback key dictionary arrives via the model's metadata
+  // (patches, baked into .generated-specs by scripts/convert.ts).
+  spec: (model) => makeCfSpec(model.metadata?.keyDictionary),
   // R2's S3 API, under the R2 import path; the layer is hand-written.
   append: (resource) =>
     resource === "r2" ? 'export { layerS3, S3CredentialsError } from "../layer-s3.ts";' : undefined,

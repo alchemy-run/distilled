@@ -1,0 +1,43 @@
+{
+  "description": "Creating an envelope answers 201 with the new envelope's uid, `{ \"uid\": \"/envelopes/Bkid3Cd9FG\" }`: the \"Publish an envelope\" guide (https://docs.verified.eu/docs/api-documentation/9295621b73bec-publish-an-envelope) shows it for POST /envelope-descriptors/default/envelopes, and the spec's own example shows it for POST /envelope-descriptors/{envelope-descriptor-id}/envelopes. The spec declares no body for the first and a bare `{ type: object }` for the second, so both outputs came out with nothing to read the uid from, and the uid is what every next call (documents, recipients, publish) needs.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.verified.esign#CreateEnvelopeDescriptorsDefaultEnvelopeResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "uid": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The new envelope, `/envelopes/<envelope-id>`."
+            }
+          }
+        },
+        "traits": { "smithy.api#output": {} }
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.verified.esign#POSTEnvelopeDescriptorsDefaultEnvelopes/output/target",
+      "value": "smithy.api#Unit"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.verified.esign#POSTEnvelopeDescriptorsDefaultEnvelopes/output/target",
+      "value": "com.verified.esign#CreateEnvelopeDescriptorsDefaultEnvelopeResponse"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.verified.esign#POSTEnvelopeDescriptorsEnvelopeDescriptorIdEnvelopesResponse/members",
+      "value": {
+        "uid": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "The new envelope, `/envelopes/<envelope-id>`."
+          }
+        }
+      }
+    }
+  ]
+}

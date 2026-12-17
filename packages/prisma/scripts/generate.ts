@@ -1,10 +1,10 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into an Effect SDK.
  *
  * Input:  .generated-specs/management.json  (from scripts/convert.ts)
- * Output: src/services/management.ts  +  services/index.ts
+ * Output: src/services/management.ts  +  services/index.ts, and the
+ *         operations convert marks unstable in src/unstable-services/
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Prisma's provider
@@ -16,6 +16,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * variants: the cursor-paginated list ops are emitted as plain operations
  * and callers loop manually.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -40,13 +42,11 @@ const spec: SdkSpec = {
   ],
 
   // `smithy.api#sensitive` members (connection strings, API keys, …): the
-  // REST protocol wraps decoded values in `Redacted` and unwraps them on the
-  // way in, so the TS surface is `string | Redacted.Redacted<string>`.
+  // REST protocol wraps decoded values in `Redacted` and unwraps the
+  // `Redacted` values a caller sends, so both ways they are `Redacted`.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits ? "string | Redacted.Redacted<string>" : undefined,
   postProcess: (code) =>
     code.includes("Redacted.Redacted<")
       ? code.replace(
@@ -88,7 +88,7 @@ const spec: SdkSpec = {
   operationDecl: {
     contextType: "PrismaOpContext",
     commonErrorType: "PrismaOpError",
-    commonErrorClasses: ["UnknownPrismaError"],
+    serviceErrors: "PrismaServiceErrors",
     protocol: "PrismaProtocol",
     retry: "Retry.Retry",
   },
@@ -101,6 +101,7 @@ runGeneratorCli({
   // The RFC-6902 patch chain applies to the OpenAPI document in
   // scripts/convert.ts, not to the Smithy model.
   patchesDir: false,
+  unstableOutDir: "src/unstable-services",
   spec: () => spec,
   // A bucket's S3 API, under the management import path; the layer is
   // hand-written.

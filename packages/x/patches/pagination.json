@@ -1,0 +1,518 @@
+{
+  "description": "Page X's list operations, which the converter's detection does not recognise. X API v2 lists answer `meta.next_token` beside the items in `data`, and take that token back as `pagination_token` (or `next_token` on the search and count endpoints, which accept both; X's docs use `next_token` there) with `max_results` as the page size; `meta.next_token` is absent on the last page. Read off the spec's parameter descriptions (`pagination_token`: \"The next_token or previous_token from a previous response, to fetch that page\") and each response's `meta` schema, and X's pagination guide (https://docs.x.com/x-api/fundamentals/pagination). Lists whose response documents no `meta.next_token` (activity subscriptions, scheduled and user broadcasts, bookmark folders) stay single-page.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetBroadcastChat/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatConversationEvents/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatConversationPinnedMessages/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatConversations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatGroupAdminRequests/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatMessageRequests/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetChatMutedUsers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetConnectionHistory/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEvents/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByConversationId/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetDirectMessagesEventsByParticipantId/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsFollowers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsMembers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetListsPosts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostDrafts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsCountsAll/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "next_token",
+        "outputToken": "meta.next_token",
+        "items": "data"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsCountsRecent/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "next_token",
+        "outputToken": "meta.next_token",
+        "items": "data"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsLikingUsers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsQuotedPosts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsRepostedBy/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetPostsReposts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetRules/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesBuyers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetSpacesPosts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersAffiliates/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBlocking/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersBookmarks/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowedLists/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersFollowing/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersLikedPosts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersListMemberships/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMeFollowing/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMentions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersMuting/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersOwnedLists/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersPosts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersRepostsOfMe/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#GetUsersTimeline/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#ListBroadcasts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchCommunities/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "next_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchCommunityNotesWritten/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchEligiblePosts/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pagination_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsAll/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "next_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchPostsRecent/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "next_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#SearchUsers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "next_token",
+        "outputToken": "meta.next_token",
+        "items": "data",
+        "pageSize": "max_results"
+      }
+    }
+  ]
+}

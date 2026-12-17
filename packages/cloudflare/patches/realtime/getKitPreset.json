@@ -1,0 +1,17 @@
+{
+  "description": "Align realtime_kit#PresetsGetPresetById with distilled cloudflare/realtime-kit getPresetByIdPreset",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetKitPreset/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#RealtimeKitPresetNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

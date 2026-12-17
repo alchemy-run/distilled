@@ -1,0 +1,27 @@
+{
+  "description": "Align r2#BucketsEdit with distilled cloudflare/r2 patchBucket",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2#EditBucket/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.r2#NoSuchBucket"
+        },
+        {
+          "target": "com.cloudflare.r2#InvalidRoute"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#EditBucketRequest/members/cfR2StorageClass",
+      "path": "/shapes/com.cloudflare.r2#EditBucketRequest/members/storageClass"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#EditBucketRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#EditBucketRequest/members/jurisdiction"
+    }
+  ]
+}

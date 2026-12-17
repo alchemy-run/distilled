@@ -1,0 +1,17 @@
+{
+  "description": "Align client_certificates#Get with distilled cloudflare/client-certificates getClientCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#GetClientCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#ClientCertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}
