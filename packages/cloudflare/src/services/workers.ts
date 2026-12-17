@@ -575,6 +575,24 @@ export class ScriptModuleNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The Worker's top-level code used more CPU at startup than Cloudflare allows. Cloudflare measures startup CPU on every upload and the reading varies between uploads of one bundle, so a Worker near the limit can pass on another upload. */
+export class ScriptStartupCpuLimitExceeded
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScriptStartupCpuLimitExceeded>()("ScriptStartupCpuLimitExceeded", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10021, message: { includes: "exceeded CPU time limit" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class ScriptStartupError
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<ScriptStartupError>()("ScriptStartupError", {
@@ -6867,8 +6885,8 @@ export const bulkEditSecrets: API.OperationMethod<
   BulkEditSecretsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(290, __c9, 2) as any as S.Schema<BulkEditSecretsRequest>,
-  output: __S(292, __c9, 4) as any as S.Schema<BulkEditSecretsResponse>,
+  input: __S(322, __c10, 2) as any as S.Schema<BulkEditSecretsRequest>,
+  output: __S(324, __c10, 4) as any as S.Schema<BulkEditSecretsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6885,8 +6903,8 @@ export const createAssetUpload: API.OperationMethod<
   CreateAssetUploadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<CreateAssetUploadRequest>,
-  output: __S(481, __c15, 1) as any as S.Schema<CreateAssetUploadResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<CreateAssetUploadRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<CreateAssetUploadResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6903,8 +6921,8 @@ export const createAssetUploadSession: API.OperationMethod<
   CreateAssetUploadSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(514, __c16, 2) as any as S.Schema<CreateAssetUploadSessionRequest>,
-  output: __S(516, __c16, 4) as any as S.Schema<CreateAssetUploadSessionResponse>,
+  input: __S(546, __c17, 2) as any as S.Schema<CreateAssetUploadSessionRequest>,
+  output: __S(548, __c17, 4) as any as S.Schema<CreateAssetUploadSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6924,8 +6942,8 @@ export const createDeployment: API.OperationMethod<
   CreateDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(577, __c18, 1) as any as S.Schema<CreateDeploymentRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<CreateDeploymentResponse>,
+  input: __S(609, __c19, 1) as any as S.Schema<CreateDeploymentRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<CreateDeploymentResponse>,
   errors: [WorkerNotFound, DurableObjectExportNotInCode],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6942,8 +6960,8 @@ export const createLegacyScriptSubdomain: API.OperationMethod<
   CreateLegacyScriptSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<CreateLegacyScriptSubdomainRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<CreateLegacyScriptSubdomainResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<CreateLegacyScriptSubdomainRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<CreateLegacyScriptSubdomainResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6963,8 +6981,8 @@ export const createLegacyScriptVersion: API.OperationMethod<
   CreateLegacyScriptVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<CreateLegacyScriptVersionRequest>,
-  output: __S(769, __c24, 1) as any as S.Schema<CreateLegacyScriptVersionResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<CreateLegacyScriptVersionRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<CreateLegacyScriptVersionResponse>,
   errors: [WorkerNotFound, UnknownWorkerEntrypoint],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6986,8 +7004,8 @@ export const createRoute: API.OperationMethod<
   CreateRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<CreateRouteRequest>,
-  output: __S(1568, __c49, 0) as any as S.Schema<CreateRouteResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<CreateRouteRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CreateRouteResponse>,
   errors: [InvalidRoutePattern, InvalidRoute, Forbidden, RouteScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7004,8 +7022,8 @@ export const createScriptEdgePreview: API.OperationMethod<
   CreateScriptEdgePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<CreateScriptEdgePreviewRequest>,
-  output: __S(1683, __c52, 19) as any as S.Schema<CreateScriptEdgePreviewResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<CreateScriptEdgePreviewRequest>,
+  output: __S(1715, __c53, 19) as any as S.Schema<CreateScriptEdgePreviewResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7022,8 +7040,8 @@ export const createServiceEdgePreview: API.OperationMethod<
   CreateServiceEdgePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<CreateServiceEdgePreviewRequest>,
-  output: __S(1683, __c52, 19) as any as S.Schema<CreateServiceEdgePreviewResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<CreateServiceEdgePreviewRequest>,
+  output: __S(1715, __c53, 19) as any as S.Schema<CreateServiceEdgePreviewResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7040,8 +7058,8 @@ export const createSubdomainEdgePreviewSession: API.OperationMethod<
   CreateSubdomainEdgePreviewSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<CreateSubdomainEdgePreviewSessionRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<CreateSubdomainEdgePreviewSessionResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<CreateSubdomainEdgePreviewSessionRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<CreateSubdomainEdgePreviewSessionResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7058,8 +7076,8 @@ export const createVersion: API.OperationMethod<
   CreateVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<CreateVersionRequest>,
-  output: __S(2016, __c63, 0) as any as S.Schema<CreateVersionResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<CreateVersionRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<CreateVersionResponse>,
   errors: [WorkerNotFound, UnknownWorkerEntrypoint],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7076,8 +7094,8 @@ export const createWorker: API.OperationMethod<
   CreateWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<CreateWorkerRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<CreateWorkerResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<CreateWorkerRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<CreateWorkerResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7094,8 +7112,8 @@ export const createZoneEdgePreviewSession: API.OperationMethod<
   CreateZoneEdgePreviewSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<CreateZoneEdgePreviewSessionRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<CreateZoneEdgePreviewSessionResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<CreateZoneEdgePreviewSessionRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<CreateZoneEdgePreviewSessionResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7112,8 +7130,8 @@ export const deleteDeployment: API.OperationMethod<
   DeleteDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<DeleteDeploymentRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<DeleteDomainResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<DeleteDeploymentRequest>,
+  output: __S(2368, __c74, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [WorkerNotFound, DeploymentNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7130,8 +7148,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<DeleteDomainRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<DeleteDomainResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<DeleteDomainRequest>,
+  output: __S(2368, __c74, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [DomainNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7152,8 +7170,8 @@ export const deleteLegacyScript: API.OperationMethod<
   DeleteLegacyScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<DeleteLegacyScriptRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<DeleteLegacyScriptResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<DeleteLegacyScriptRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<DeleteLegacyScriptResponse>,
   errors: [WorkerNotFound, QueueConsumerConflict, ServiceBindingConflict],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7170,8 +7188,8 @@ export const deleteLegacyScriptSubdomain: API.OperationMethod<
   DeleteLegacyScriptSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<DeleteLegacyScriptSubdomainRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteLegacyScriptSubdomainResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<DeleteLegacyScriptSubdomainRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteLegacyScriptSubdomainResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7188,8 +7206,8 @@ export const deleteRoute: API.OperationMethod<
   DeleteRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<DeleteRouteRequest>,
-  output: __S(2529, __c79, 1) as any as S.Schema<DeleteRouteResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<DeleteRouteRequest>,
+  output: __S(2561, __c80, 1) as any as S.Schema<DeleteRouteResponse>,
   errors: [RouteNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7206,8 +7224,8 @@ export const deleteSecret: API.OperationMethod<
   DeleteSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<DeleteSecretRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<DeleteSecretResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<DeleteSecretResponse>,
   errors: [WorkerNotFound, SecretNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7224,8 +7242,8 @@ export const deleteSubdomain: API.OperationMethod<
   DeleteSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<DeleteSubdomainRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<DeleteSubdomainResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<DeleteSubdomainRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<DeleteSubdomainResponse>,
   errors: [InvalidRoute, SubdomainNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7242,8 +7260,8 @@ export const deleteTail: API.OperationMethod<
   DeleteTailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<DeleteTailRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<DeleteDomainResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<DeleteTailRequest>,
+  output: __S(2368, __c74, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7260,8 +7278,8 @@ export const deleteVersion: API.OperationMethod<
   DeleteVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<DeleteVersionRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<DeleteDomainResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<DeleteVersionRequest>,
+  output: __S(2368, __c74, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [WorkerNotFound, WorkerVersionNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7278,8 +7296,8 @@ export const deleteWorker: API.OperationMethod<
   DeleteWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<DeleteWorkerRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<DeleteDomainResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<DeleteWorkerRequest>,
+  output: __S(2368, __c74, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7299,8 +7317,8 @@ export const editLegacyScriptAndVersionSettings: API.OperationMethod<
   EditLegacyScriptAndVersionSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2754, __c86, 2) as any as S.Schema<EditLegacyScriptAndVersionSettingsRequest>,
-  output: __S(2817, __c88, 1) as any as S.Schema<EditLegacyScriptAndVersionSettingsResponse>,
+  input: __S(2786, __c87, 2) as any as S.Schema<EditLegacyScriptAndVersionSettingsRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<EditLegacyScriptAndVersionSettingsResponse>,
   errors: [WorkerNotFound, ContentTypeRequired],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7317,8 +7335,8 @@ export const editLegacyScriptSettings: API.OperationMethod<
   EditLegacyScriptSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2881, __c90, 1) as any as S.Schema<EditLegacyScriptSettingsRequest>,
-  output: __S(2945, __c92, 1) as any as S.Schema<EditLegacyScriptSettingsResponse>,
+  input: __S(2913, __c91, 1) as any as S.Schema<EditLegacyScriptSettingsRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<EditLegacyScriptSettingsResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7335,8 +7353,8 @@ export const editServiceEnvironmentSettings: API.OperationMethod<
   EditServiceEnvironmentSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2978, __c93, 2) as any as S.Schema<EditServiceEnvironmentSettingsRequest>,
-  output: __S(2945, __c92, 1) as any as S.Schema<EditServiceEnvironmentSettingsResponse>,
+  input: __S(3010, __c94, 2) as any as S.Schema<EditServiceEnvironmentSettingsRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<EditServiceEnvironmentSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7353,8 +7371,8 @@ export const editVersionLatest: API.OperationMethod<
   EditVersionLatestError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<EditVersionLatestRequest>,
-  output: __S(2016, __c63, 0) as any as S.Schema<EditVersionLatestResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<EditVersionLatestRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<EditVersionLatestResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7371,8 +7389,8 @@ export const editWorker: API.OperationMethod<
   EditWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<EditWorkerRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<EditWorkerResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<EditWorkerRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<EditWorkerResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7389,8 +7407,8 @@ export const getAccountSettings: API.OperationMethod<
   GetAccountSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<GetAccountSettingsRequest>,
-  output: __S(3104, __c97, 0) as any as S.Schema<GetAccountSettingsResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<GetAccountSettingsRequest>,
+  output: __S(3136, __c98, 0) as any as S.Schema<GetAccountSettingsResponse>,
   errors: [InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7407,8 +7425,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<GetDeploymentResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<GetDeploymentResponse>,
   errors: [WorkerNotFound, DeploymentNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7425,8 +7443,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(3200, __c100, 0) as any as S.Schema<GetDomainResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<GetDomainResponse>,
   errors: [DomainNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7447,8 +7465,8 @@ export const getLegacyScript: API.OperationMethod<
   GetLegacyScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<GetLegacyScriptRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<GetLegacyScriptResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<GetLegacyScriptRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<GetLegacyScriptResponse>,
   errors: [WorkerNotFound, InvalidRoute, WorkerHasNoVersions],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7468,8 +7486,8 @@ export const getLegacyScriptAndVersionSettings: API.OperationMethod<
   GetLegacyScriptAndVersionSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<GetLegacyScriptAndVersionSettingsRequest>,
-  output: __S(2817, __c88, 1) as any as S.Schema<GetLegacyScriptAndVersionSettingsResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<GetLegacyScriptAndVersionSettingsRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<GetLegacyScriptAndVersionSettingsResponse>,
   errors: [WorkerNotFound, WorkerHasNoVersions],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7486,8 +7504,8 @@ export const getLegacyScriptContent: API.OperationMethod<
   GetLegacyScriptContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<GetLegacyScriptContentRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<GetLegacyScriptContentResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<GetLegacyScriptContentRequest>,
+  output: __S(3360, __c105, 0) as any as S.Schema<GetLegacyScriptContentResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7504,8 +7522,8 @@ export const getLegacyScriptSettings: API.OperationMethod<
   GetLegacyScriptSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<GetLegacyScriptSettingsRequest>,
-  output: __S(2945, __c92, 1) as any as S.Schema<GetLegacyScriptSettingsResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<GetLegacyScriptSettingsRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<GetLegacyScriptSettingsResponse>,
   errors: [WorkerNotFound, WorkerHasNoVersions],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7522,8 +7540,8 @@ export const getLegacyScriptSubdomain: API.OperationMethod<
   GetLegacyScriptSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<GetLegacyScriptSubdomainRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<GetLegacyScriptSubdomainResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<GetLegacyScriptSubdomainRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<GetLegacyScriptSubdomainResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7540,8 +7558,8 @@ export const getLegacyScriptUsageModel: API.OperationMethod<
   GetLegacyScriptUsageModelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<GetLegacyScriptUsageModelRequest>,
-  output: __S(3457, __c108, 1) as any as S.Schema<GetLegacyScriptUsageModelResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<GetLegacyScriptUsageModelRequest>,
+  output: __S(3489, __c109, 1) as any as S.Schema<GetLegacyScriptUsageModelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7558,8 +7576,8 @@ export const getLegacyScriptVersion: API.OperationMethod<
   GetLegacyScriptVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<GetLegacyScriptVersionRequest>,
-  output: __S(3489, __c109, 1) as any as S.Schema<GetLegacyScriptVersionResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<GetLegacyScriptVersionRequest>,
+  output: __S(3521, __c110, 1) as any as S.Schema<GetLegacyScriptVersionResponse>,
   errors: [WorkerNotFound, VersionNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7581,8 +7599,8 @@ export const getRoute: API.OperationMethod<
   GetRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<GetRouteRequest>,
-  output: __S(1568, __c49, 0) as any as S.Schema<GetRouteResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<GetRouteRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<GetRouteResponse>,
   errors: [WorkerNotFound, RouteNotFound, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7599,8 +7617,8 @@ export const getScriptSchedule: API.OperationMethod<
   GetScriptScheduleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<GetScriptScheduleRequest>,
-  output: __S(3586, __c112, 2) as any as S.Schema<GetScriptScheduleResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<GetScriptScheduleRequest>,
+  output: __S(3618, __c113, 2) as any as S.Schema<GetScriptScheduleResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7617,8 +7635,8 @@ export const getSecret: API.OperationMethod<
   GetSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<GetSecretRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<GetSecretResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<GetSecretRequest>,
+  output: __S(3680, __c115, 0) as any as S.Schema<GetSecretResponse>,
   errors: [WorkerNotFound, SecretNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7635,8 +7653,8 @@ export const getServiceEnvironmentContent: API.OperationMethod<
   GetServiceEnvironmentContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<GetServiceEnvironmentContentRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<GetServiceEnvironmentContentResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<GetServiceEnvironmentContentRequest>,
+  output: __S(3360, __c105, 0) as any as S.Schema<GetServiceEnvironmentContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7653,8 +7671,8 @@ export const getServiceEnvironmentSettings: API.OperationMethod<
   GetServiceEnvironmentSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<GetServiceEnvironmentSettingsRequest>,
-  output: __S(2945, __c92, 1) as any as S.Schema<GetServiceEnvironmentSettingsResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<GetServiceEnvironmentSettingsRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<GetServiceEnvironmentSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7671,8 +7689,8 @@ export const getSubdomain: API.OperationMethod<
   GetSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetSubdomainRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<GetSubdomainResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetSubdomainRequest>,
+  output: __S(3808, __c119, 0) as any as S.Schema<GetSubdomainResponse>,
   errors: [InvalidRoute, SubdomainNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7689,8 +7707,8 @@ export const getVersion: API.OperationMethod<
   GetVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<GetVersionRequest>,
-  output: __S(2016, __c63, 0) as any as S.Schema<GetVersionResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<GetVersionRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<GetVersionResponse>,
   errors: [WorkerNotFound, WorkerVersionNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7707,8 +7725,8 @@ export const getVersionLatest: API.OperationMethod<
   GetVersionLatestError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetVersionLatestRequest>,
-  output: __S(2016, __c63, 0) as any as S.Schema<GetVersionLatestResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<GetVersionLatestRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<GetVersionLatestResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7725,8 +7743,8 @@ export const getWorker: API.OperationMethod<
   GetWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<GetWorkerRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GetWorkerResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<GetWorkerRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GetWorkerResponse>,
   errors: [WorkerNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7743,8 +7761,8 @@ export const listDeployments: API.OperationMethod<
   ListDeploymentsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<ListDeploymentsRequest>,
-  output: __S(3907, __c122, 3) as any as S.Schema<ListDeploymentsResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<ListDeploymentsRequest>,
+  output: __S(3939, __c123, 3) as any as S.Schema<ListDeploymentsResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7763,8 +7781,8 @@ export const listDomains: API.PaginatedOperationMethod<
   WorkersDomain
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3936, __c123, 0) as any as S.Schema<ListDomainsRequest>,
-    output: __S(3939, __c123, 3) as any as S.Schema<ListDomainsResponse>,
+    input: __S(3968, __c124, 0) as any as S.Schema<ListDomainsRequest>,
+    output: __S(3971, __c124, 3) as any as S.Schema<ListDomainsResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7786,8 +7804,8 @@ export const listLegacyScripts: API.PaginatedOperationMethod<
   ListLegacyScriptsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3968, __c124, 0) as any as S.Schema<ListLegacyScriptsRequest>,
-    output: __S(3971, __c124, 3) as any as S.Schema<ListLegacyScriptsResponse>,
+    input: __S(4000, __c125, 0) as any as S.Schema<ListLegacyScriptsRequest>,
+    output: __S(4003, __c125, 3) as any as S.Schema<ListLegacyScriptsResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7807,8 +7825,8 @@ export const listLegacyScriptVersions: API.OperationMethod<
   ListLegacyScriptVersionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<ListLegacyScriptVersionsRequest>,
-  output: __S(4067, __c127, 3) as any as S.Schema<ListLegacyScriptVersionsResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<ListLegacyScriptVersionsRequest>,
+  output: __S(4099, __c128, 3) as any as S.Schema<ListLegacyScriptVersionsResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7825,8 +7843,8 @@ export const listPlacementRegions: API.OperationMethod<
   ListPlacementRegionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<ListPlacementRegionsRequest>,
-  output: __S(4101, __c128, 5) as any as S.Schema<ListPlacementRegionsResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<ListPlacementRegionsRequest>,
+  output: __S(4133, __c129, 5) as any as S.Schema<ListPlacementRegionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7845,8 +7863,8 @@ export const listRoutes: API.PaginatedOperationMethod<
   WorkersRoute
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4128, __c129, 0) as any as S.Schema<ListRoutesRequest>,
-    output: __S(4129, __c129, 1) as any as S.Schema<ListRoutesResponse>,
+    input: __S(4160, __c130, 0) as any as S.Schema<ListRoutesRequest>,
+    output: __S(4161, __c130, 1) as any as S.Schema<ListRoutesResponse>,
     errors: [InvalidRoute, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7868,8 +7886,8 @@ export const listSecrets: API.PaginatedOperationMethod<
   WorkersSecretOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4160, __c130, 0) as any as S.Schema<ListSecretsRequest>,
-    output: __S(4162, __c130, 2) as any as S.Schema<ListSecretsResponse>,
+    input: __S(4192, __c131, 0) as any as S.Schema<ListSecretsRequest>,
+    output: __S(4194, __c131, 2) as any as S.Schema<ListSecretsResponse>,
     errors: [WorkerNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7889,8 +7907,8 @@ export const listTail: API.OperationMethod<
   ListTailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<ListTailRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<ListTailResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<ListTailRequest>,
+  output: __S(4256, __c133, 0) as any as S.Schema<ListTailResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7909,8 +7927,8 @@ export const listVersions: API.PaginatedOperationMethod<
   WorkersVersionOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4256, __c133, 0) as any as S.Schema<ListVersionsRequest>,
-    output: __S(4259, __c133, 3) as any as S.Schema<ListVersionsResponse>,
+    input: __S(4288, __c134, 0) as any as S.Schema<ListVersionsRequest>,
+    output: __S(4291, __c134, 3) as any as S.Schema<ListVersionsResponse>,
     errors: [WorkerNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7938,8 +7956,8 @@ export const listWorkers: API.PaginatedOperationMethod<
   Worker
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4288, __c134, 0) as any as S.Schema<ListWorkersRequest>,
-    output: __S(4291, __c134, 3) as any as S.Schema<ListWorkersResponse>,
+    input: __S(4320, __c135, 0) as any as S.Schema<ListWorkersRequest>,
+    output: __S(4323, __c135, 3) as any as S.Schema<ListWorkersResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7967,8 +7985,8 @@ export const searchScript: API.PaginatedOperationMethod<
   SearchScriptResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4320, __c135, 0) as any as S.Schema<SearchScriptRequest>,
-    output: __S(4323, __c135, 3) as any as S.Schema<SearchScriptResponse>,
+    input: __S(4352, __c136, 0) as any as S.Schema<SearchScriptRequest>,
+    output: __S(4355, __c136, 3) as any as S.Schema<SearchScriptResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7994,8 +8012,8 @@ export const startTail: API.OperationMethod<
   StartTailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4353, __c136, 1) as any as S.Schema<StartTailRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<StartTailResponse>,
+  input: __S(4385, __c137, 1) as any as S.Schema<StartTailRequest>,
+  output: __S(4256, __c133, 0) as any as S.Schema<StartTailResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8012,8 +8030,8 @@ export const updateAccountSettings: API.OperationMethod<
   UpdateAccountSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<UpdateAccountSettingsRequest>,
-  output: __S(3104, __c97, 0) as any as S.Schema<UpdateAccountSettingsResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<UpdateAccountSettingsRequest>,
+  output: __S(3136, __c98, 0) as any as S.Schema<UpdateAccountSettingsResponse>,
   errors: [InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8035,8 +8053,8 @@ export const updateDomain: API.OperationMethod<
   UpdateDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<UpdateDomainRequest>,
-  output: __S(3200, __c100, 0) as any as S.Schema<UpdateDomainResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<UpdateDomainRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<UpdateDomainResponse>,
   errors: [WorkerNotFound, InvalidRoute, HostnameAlreadyInUse, HostnameHasExternalDnsRecords],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8066,6 +8084,7 @@ export type UpdateLegacyScriptError =
   | UnknownWorkerEntrypoint
   | DurableObjectExportNotInCode
   | DurableObjectDeletedClassStillInCode
+  | ScriptStartupCpuLimitExceeded
   | CloudflareOpError;
 /** Upload Worker Upload Worker code and configuration. For ES module and other module-based Workers, use `multipart/form-data` with a JSON `metadata` part whose `main_module` field names the entrypoint file. Upload each module as a separate file part; JavaScript ES module parts use the `application/javascript+module` content type. Raw `application/javascript` and `text/javascript` request bodies accept only legacy service-worker syntax using `addEventListener`. They do not accept ES module syntax such as `export default`. To upload a module Worker, use the multipart request format instead. Learn more about multipart metadata in the [documentation](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/). */
 export const updateLegacyScript: API.OperationMethod<
@@ -8074,8 +8093,8 @@ export const updateLegacyScript: API.OperationMethod<
   UpdateLegacyScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<UpdateLegacyScriptRequest>,
-  output: __S(4449, __c139, 1) as any as S.Schema<UpdateLegacyScriptResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<UpdateLegacyScriptRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<UpdateLegacyScriptResponse>,
   errors: [
     InvalidRoute,
     InvalidWorkerScript,
@@ -8097,6 +8116,7 @@ export const updateLegacyScript: API.OperationMethod<
     UnknownWorkerEntrypoint,
     DurableObjectExportNotInCode,
     DurableObjectDeletedClassStillInCode,
+    ScriptStartupCpuLimitExceeded,
   ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8110,6 +8130,7 @@ export type UpdateLegacyScriptContentError =
   | InvalidWorkerScript
   | ScriptStartupError
   | ScriptModuleNotFound
+  | ScriptStartupCpuLimitExceeded
   | CloudflareOpError;
 /** Replace Worker Script Content Replace Worker script content without touching config or metadata. */
 export const updateLegacyScriptContent: API.OperationMethod<
@@ -8118,9 +8139,15 @@ export const updateLegacyScriptContent: API.OperationMethod<
   UpdateLegacyScriptContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<UpdateLegacyScriptContentRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<UpdateLegacyScriptContentResponse>,
-  errors: [WorkerNotFound, InvalidWorkerScript, ScriptStartupError, ScriptModuleNotFound],
+  input: __S(32, __c1, 0) as any as S.Schema<UpdateLegacyScriptContentRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<UpdateLegacyScriptContentResponse>,
+  errors: [
+    WorkerNotFound,
+    InvalidWorkerScript,
+    ScriptStartupError,
+    ScriptModuleNotFound,
+    ScriptStartupCpuLimitExceeded,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -8136,8 +8163,8 @@ export const updateLegacyScriptUsageModel: API.OperationMethod<
   UpdateLegacyScriptUsageModelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<UpdateLegacyScriptUsageModelRequest>,
-  output: __S(3457, __c108, 1) as any as S.Schema<UpdateLegacyScriptUsageModelResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<UpdateLegacyScriptUsageModelRequest>,
+  output: __S(3489, __c109, 1) as any as S.Schema<UpdateLegacyScriptUsageModelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8154,8 +8181,8 @@ export const updateRoute: API.OperationMethod<
   UpdateRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<UpdateRouteRequest>,
-  output: __S(1568, __c49, 0) as any as S.Schema<UpdateRouteResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<UpdateRouteRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<UpdateRouteResponse>,
   errors: [RouteNotFound, InvalidRoutePattern],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8172,8 +8199,8 @@ export const updateScriptSchedule: API.OperationMethod<
   UpdateScriptScheduleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(130, __c4, 2) as any as S.Schema<UpdateScriptScheduleRequest>,
-  output: __S(3586, __c112, 2) as any as S.Schema<UpdateScriptScheduleResponse>,
+  input: __S(162, __c5, 2) as any as S.Schema<UpdateScriptScheduleRequest>,
+  output: __S(3618, __c113, 2) as any as S.Schema<UpdateScriptScheduleResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8190,8 +8217,8 @@ export const updateSecret: API.OperationMethod<
   UpdateSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<UpdateSecretRequest>,
-  output: __S(3648, __c114, 0) as any as S.Schema<UpdateSecretResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<UpdateSecretRequest>,
+  output: __S(3680, __c115, 0) as any as S.Schema<UpdateSecretResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8208,8 +8235,8 @@ export const updateServiceEnvironmentContent: API.OperationMethod<
   UpdateServiceEnvironmentContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<UpdateServiceEnvironmentContentRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<UpdateServiceEnvironmentContentResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<UpdateServiceEnvironmentContentRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<UpdateServiceEnvironmentContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8230,8 +8257,8 @@ export const updateSubdomain: API.OperationMethod<
   UpdateSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<UpdateSubdomainRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<UpdateSubdomainResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<UpdateSubdomainRequest>,
+  output: __S(3808, __c119, 0) as any as S.Schema<UpdateSubdomainResponse>,
   errors: [SubdomainAlreadyExists, InvalidRoute, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8248,8 +8275,8 @@ export const updateWorker: API.OperationMethod<
   UpdateWorkerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<UpdateWorkerRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<UpdateWorkerResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<UpdateWorkerRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<UpdateWorkerResponse>,
   errors: [WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8266,8 +8293,170 @@ function __c0(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          files: S.optional(__S(544, __c17, 0).pipe(T.FormDataFile())),
-          metadata: __S(32, __c1, 0),
+          bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
+          files: S.optional(S.Unknown.pipe(T.FormDataFile())),
+          metadata: __S(864, __c27, 0).pipe(
+            T.KeyDictionary({
+              abrLevel: "abr_level",
+              allowedDestinationAddresses: "allowed_destination_addresses",
+              allowedSenderAddresses: "allowed_sender_addresses",
+              appId: "app_id",
+              authorEmail: "author_email",
+              authorId: "author_id",
+              bodyPart: "body_part",
+              bucketName: "bucket_name",
+              bytesRead: "bytes_read",
+              cacheOptions: "cache_options",
+              capnpSchema: "capnp_schema",
+              certId: "cert_id",
+              certificateId: "certificate_id",
+              className: "class_name",
+              compatibilityDate: "compatibility_date",
+              compatibilityFlags: "compatibility_flags",
+              contentBase64: "content_base64",
+              contentType: "content_type",
+              cpuMs: "cpu_ms",
+              createdOn: "created_on",
+              crossAccountGrant: "cross_account_grant",
+              crossVersionCache: "cross_version_cache",
+              databaseId: "database_id",
+              defaultUsageModel: "default_usage_model",
+              deletedClasses: "deleted_classes",
+              deliveryDelay: "delivery_delay",
+              destinationAddress: "destination_address",
+              destinationConf: "destination_conf",
+              dispatchNamespace: "dispatch_namespace",
+              documentationUrl: "documentation_url",
+              enableTimer: "enable_timer",
+              entryPoint: "entry_point",
+              environmentIsDefault: "environment_is_default",
+              environmentName: "environment_name",
+              errorMessage: "error_message",
+              exchangeUrl: "exchange_url",
+              expiresAt: "expires_at",
+              fromScript: "from_script",
+              greenCompute: "green_compute",
+              hasAssets: "has_assets",
+              hasModules: "has_modules",
+              headSamplingRate: "head_sampling_rate",
+              htmlHandling: "html_handling",
+              indexName: "index_name",
+              instanceName: "instance_name",
+              invocationLogs: "invocation_logs",
+              keepAssets: "keep_assets",
+              keepBindings: "keep_bindings",
+              keyBase64: "key_base64",
+              keyJwk: "key_jwk",
+              lastAnalyzedAt: "last_analyzed_at",
+              lastComplete: "last_complete",
+              lastDeployedFrom: "last_deployed_from",
+              lastError: "last_error",
+              mainModule: "main_module",
+              migrationTag: "migration_tag",
+              minimalMode: "minimal_mode",
+              mitigationTimeout: "mitigation_timeout",
+              modifiedOn: "modified_on",
+              namedHandlers: "named_handlers",
+              namespaceId: "namespace_id",
+              networkId: "network_id",
+              newClasses: "new_classes",
+              newSqliteClasses: "new_sqlite_classes",
+              newTag: "new_tag",
+              notFoundHandling: "not_found_handling",
+              oldName: "old_name",
+              oldTag: "old_tag",
+              perPage: "per_page",
+              placementMode: "placement_mode",
+              placementStatus: "placement_status",
+              previewToken: "preview_token",
+              previewsEnabled: "previews_enabled",
+              propagationPolicy: "propagation_policy",
+              queueName: "queue_name",
+              renamedClasses: "renamed_classes",
+              resultInfo: "result_info",
+              rowsRead: "rows_read",
+              runWorkerFirst: "run_worker_first",
+              scriptName: "script_name",
+              scriptRuntime: "script_runtime",
+              secretName: "secret_name",
+              serveDirectly: "serve_directly",
+              serviceId: "service_id",
+              serviceName: "service_name",
+              startupTimeMs: "startup_time_ms",
+              storeId: "store_id",
+              streamingTailConsumers: "streaming_tail_consumers",
+              tailConsumers: "tail_consumers",
+              tailUrl: "tail_url",
+              totalCount: "total_count",
+              transferredClasses: "transferred_classes",
+              tunnelId: "tunnel_id",
+              usageModel: "usage_model",
+              versionId: "version_id",
+              versionTags: "version_tags",
+              workersDev: "workers_dev",
+              workflowName: "workflow_name",
+              zoneId: "zone_id",
+              zoneName: "zone_name",
+              renamedTo: "renamed_to",
+              transferredTo: "transferred_to",
+              transferFrom: "transfer_from",
+            }),
+          ),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/workers/scripts/{script_name}",
+              code: 200,
+              contentType: "multipart",
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateLegacyScriptRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cacheOptions: S.optional(S.NullOr(__S(1888, __c59, 0)).pipe(T.Body("cache_options"))),
+          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
+          compatibilityFlags: S.optional(
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("compatibility_flags")),
+          ),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          etag: S.optional(S.NullOr(S.String)),
+          exports: S.optional(S.NullOr(__S(1378, __c43, 2))),
+          handlers: S.optional(S.NullOr(__S(576, __c18, 0))),
+          hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
+          hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
+          id: S.optional(S.NullOr(S.String)),
+          lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
+          logpush: S.optional(S.NullOr(S.Boolean)),
+          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          namedHandlers: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(2880, __c90, 0))),
+          placement: S.optional(S.NullOr(__S(4040, __c126, 8))),
+          placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
+          placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
+          tag: S.optional(S.NullOr(S.String)),
+          tags: S.optional(S.NullOr(__S(576, __c18, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(2818, __c88, 2)).pipe(T.Body("tail_consumers"))),
+          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
+          entryPoint: S.optional(S.NullOr(S.String).pipe(T.Body("entry_point"))),
+          startupTimeMs: S.Number.pipe(T.Body("startup_time_ms")),
+          deploymentId: S.optional(S.NullOr(S.String).pipe(T.Body("deployment_id"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateLegacyScriptResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          scriptName: S.String.pipe(T.Label("script_name")),
+          files: S.optional(__S(576, __c18, 0).pipe(T.FormDataFile())),
+          metadata: __S(64, __c2, 0),
           cfworkerbodypart: S.optional(S.String.pipe(T.Header("CF-WORKER-BODY-PART"))),
           cfworkermainmodulepart: S.optional(S.String.pipe(T.Header("CF-WORKER-MAIN-MODULE-PART"))),
         })
@@ -8283,7 +8472,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "UpdateLegacyScriptContentRequest" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8295,15 +8484,15 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(1856, __c58, 0)).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(S.NullOr(__S(1888, __c59, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("compatibility_flags")),
           ),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(1282, __c40, 2))),
-          handlers: S.optional(S.NullOr(__S(544, __c17, 0))),
+          exports: S.optional(S.NullOr(__S(1378, __c43, 2))),
+          handlers: S.optional(S.NullOr(__S(576, __c18, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
           id: S.optional(S.NullOr(S.String)),
@@ -8311,20 +8500,20 @@ function __c1(j: number): any {
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(1409, __c44, 1)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          namedHandlers: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(2880, __c90, 0))),
           placement: S.optional(S.NullOr(__S(4040, __c126, 8))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
           tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(544, __c17, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(2786, __c87, 2)).pipe(T.Body("tail_consumers"))),
+          tags: S.optional(S.NullOr(__S(576, __c18, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(2818, __c88, 2)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateLegacyScriptContentResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8332,7 +8521,7 @@ function __c2(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          userLimits: S.optional(S.NullOr(__S(3456, __c108, 0)).pipe(T.Body("user_limits"))),
+          userLimits: S.optional(S.NullOr(__S(3488, __c109, 0)).pipe(T.Body("user_limits"))),
         })
           .pipe(
             T.Http({
@@ -8345,7 +8534,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateLegacyScriptUsageModelRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8362,7 +8551,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpdateRouteRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8371,13 +8560,13 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "WorkersScheduleInput" });
     case 1:
-      return S.Array(__S(128, __c4, 0));
+      return S.Array(__S(160, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          body: __S(129, __c4, 1).pipe(T.HttpBody()),
+          body: __S(161, __c5, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -8390,7 +8579,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateScriptScheduleRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8417,7 +8606,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateSecretRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8427,8 +8616,8 @@ function __c6(j: number): any {
           environmentName: S.String.pipe(T.Label("environment_name")),
           cFWORKERBODYPART: S.optional(S.String.pipe(T.Header("CF-WORKER-BODY-PART"))),
           cFWORKERMAINMODULEPART: S.optional(S.String.pipe(T.Header("CF-WORKER-MAIN-MODULE-PART"))),
-          files: S.optional(__S(544, __c17, 0).pipe(T.FormDataFile())),
-          metadata: __S(32, __c1, 0),
+          files: S.optional(__S(576, __c18, 0).pipe(T.FormDataFile())),
+          metadata: __S(64, __c2, 0),
         })
           .pipe(
             T.Http({
@@ -8442,7 +8631,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "UpdateServiceEnvironmentContentRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8457,7 +8646,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdateSubdomainRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8466,11 +8655,11 @@ function __c8(j: number): any {
           workerId: S.String.pipe(T.Label("worker_id")),
           logpush: S.Boolean,
           name: S.String,
-          observability: __S(2178, __c68, 2),
-          previewsBaseConfig: S.optional(__S(2242, __c70, 2).pipe(T.Body("previews_base_config"))),
-          subdomain: __S(2179, __c68, 3),
-          tags: __S(544, __c17, 0),
-          tailConsumers: __S(801, __c25, 1).pipe(T.Body("tail_consumers")),
+          observability: __S(2210, __c69, 2),
+          previewsBaseConfig: S.optional(__S(2274, __c71, 2).pipe(T.Body("previews_base_config"))),
+          subdomain: __S(2211, __c69, 3),
+          tags: __S(576, __c18, 0),
+          tailConsumers: __S(929, __c29, 1).pipe(T.Body("tail_consumers")),
         })
           .pipe(
             T.Http({
@@ -8483,19 +8672,19 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdateWorkerRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(416, __c13, 0), __S(417, __c13, 1)]);
+      return S.Union([__S(448, __c14, 0), __S(449, __c14, 1)]);
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(288, __c9, 0)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(320, __c10, 0)));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          secrets: S.optional(__S(289, __c9, 1)),
-          versionTags: S.optional(__S(320, __c10, 0).pipe(T.Body("version_tags"))),
+          secrets: S.optional(__S(321, __c10, 1)),
+          versionTags: S.optional(__S(352, __c11, 0).pipe(T.Body("version_tags"))),
         })
           .pipe(
             T.Http({
@@ -8507,31 +8696,17 @@ function __c9(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkEditSecretsRequest" });
     case 3:
-      return S.Record(S.String, __S(448, __c14, 0));
+      return S.Record(S.String, __S(480, __c15, 0));
     case 4:
       return S.suspend(() =>
-        __S(291, __c9, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(323, __c10, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkEditSecretsResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
   }
 }
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.Unknown,
-          format: S.String,
-          name: S.String,
-          type: S.String,
-          usages: __S(384, __c12, 0),
-        }),
-      ).annotate({ identifier: "BindingKindSecretKeyOutput" });
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c12(j: number): any {
@@ -8548,6 +8723,20 @@ function __c12(j: number): any {
   }
 }
 function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.Unknown,
+          format: S.String,
+          name: S.String,
+          type: S.String,
+          usages: __S(384, __c12, 0),
+        }),
+      ).annotate({ identifier: "BindingKindSecretKeyOutput" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8571,20 +8760,20 @@ function __c13(j: number): any {
       ).annotate({ identifier: "BindingKindSecretKey" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(385, __c12, 1), __S(352, __c11, 0)]);
+      return S.Union([__S(385, __c12, 1), __S(416, __c13, 0)]);
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           base64: S.Boolean.pipe(T.Query()),
-          body: S.optional(__S(320, __c10, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(352, __c11, 0).pipe(T.HttpBody())),
           jwtToken: S.optional(S.String.pipe(T.Header("Authorization"))),
         })
           .pipe(
@@ -8605,7 +8794,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateAssetUploadResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8615,13 +8804,13 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "ManifestValue" });
     case 1:
-      return S.Record(S.String, __S(512, __c16, 0));
+      return S.Record(S.String, __S(544, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          manifest: __S(513, __c16, 1),
+          manifest: __S(545, __c17, 1),
         })
           .pipe(
             T.Http({
@@ -8633,23 +8822,23 @@ function __c16(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAssetUploadSessionRequest" });
     case 3:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(576, __c18, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          buckets: S.optional(S.NullOr(__S(515, __c16, 3))),
+          buckets: S.optional(S.NullOr(__S(547, __c17, 3))),
           jwt: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAssetUploadSessionResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8663,12 +8852,12 @@ function __c18(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          annotations: S.optional(__S(576, __c18, 0)),
+          annotations: S.optional(__S(608, __c19, 0)),
           codeUpdateStrategy: S.optional(
-            S.NullOr(__S(608, __c19, 0)).pipe(T.Body("code_update_strategy")),
+            S.NullOr(__S(640, __c20, 0)).pipe(T.Body("code_update_strategy")),
           ),
           strategy: S.String,
-          versions: __S(673, __c21, 1),
+          versions: __S(705, __c22, 1),
         })
           .pipe(
             T.Http({
@@ -8681,7 +8870,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateDeploymentRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8692,23 +8881,23 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CodeUpdateStrategy" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(674, __c21, 2))),
+          annotations: S.optional(S.NullOr(__S(706, __c22, 2))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
           source: S.String,
           strategy: S.String,
-          versions: __S(673, __c21, 1),
+          versions: __S(705, __c22, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDeploymentResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8718,7 +8907,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "CreateDeploymentRequestVersion" });
     case 1:
-      return S.Array(__S(672, __c21, 0));
+      return S.Array(__S(704, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8728,7 +8917,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateDeploymentResponseAnnotations" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8749,7 +8938,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateLegacyScriptSubdomainRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8760,7 +8949,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateLegacyScriptSubdomainResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8769,7 +8958,7 @@ function __c24(j: number): any {
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
-          metadata: __S(1504, __c47, 0).pipe(
+          metadata: __S(864, __c27, 0).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
@@ -8891,18 +9080,393 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(1440, __c45, 0))),
+          metadata: S.optional(S.NullOr(__S(1536, __c48, 0))),
           number: S.optional(S.NullOr(S.Number)),
-          resources: __S(1378, __c43, 2),
+          resources: __S(1474, __c46, 2),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(1194, __c37, 10)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(1322, __c41, 10)).pipe(T.Body("exports_reconciliation")),
           ),
           startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateLegacyScriptVersionResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workersMessage: S.optional(S.String.pipe(T.Body("workers/message"))),
+          workersTag: S.optional(S.String.pipe(T.Body("workers/tag"))),
+          workersAlias: S.optional(S.String.pipe(T.Body("workers/alias"))),
+        }),
+      ).annotate({ identifier: "PutScriptMetadataAnnotations" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
+          notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
+          runWorkerFirst: S.optional(__S(1440, __c45, 0).pipe(T.Body("run_worker_first"))),
+          serveDirectly: S.optional(S.Boolean.pipe(T.Body("serve_directly"))),
+          headers: S.optional(S.String.pipe(T.Body("_headers"))),
+          redirects: S.optional(S.String.pipe(T.Body("_redirects"))),
+        }),
+      ).annotate({ identifier: "PutScriptAssetsConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(__S(833, __c26, 1)),
+          jwt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PutScriptMetadataAssets" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          instanceName: S.String.pipe(T.Body("instance_name")),
+          name: S.String,
+          namespace: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingAiSearch" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          databaseId: S.String.pipe(T.Body("database_id")),
+          name: S.String,
+          id: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingD1" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.optional(S.String),
+          environment: S.optional(S.String),
+          service: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PutScriptBindingDispatchNamespaceOutboundWorker" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          params: S.optional(__S(929, __c29, 1)),
+          worker: S.optional(__S(837, __c26, 5)),
+        }),
+      ).annotate({ identifier: "PutScriptBindingDispatchNamespaceOutbound" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespace: S.String,
+          outbound: S.optional(__S(838, __c26, 6)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingDispatchNamespace" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          className: S.String.pipe(T.Body("class_name")),
+          dispatchNamespace: S.optional(S.String.pipe(T.Body("dispatch_namespace"))),
+          environment: S.optional(S.String),
+          namespaceId: S.optional(S.String.pipe(T.Body("namespace_id"))),
+          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingDurableObjectNamespace" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          oldName: S.optional(S.String.pipe(T.Body("old_name"))),
+          versionId: S.optional(S.String.pipe(T.Body("version_id"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingInherit" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          period: S.Number,
+          mitigationTimeout: S.optional(S.Number.pipe(T.Body("mitigation_timeout"))),
+        }),
+      ).annotate({ identifier: "PutScriptBindingRatelimitSimple" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+          simple: __S(842, __c26, 10),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingRatelimit" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          bucketName: S.String.pipe(T.Body("bucket_name")),
+          name: S.String,
+          jurisdiction: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingR2Bucket" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          allowedDestinationAddresses: S.optional(
+            __S(576, __c18, 0).pipe(T.Body("allowed_destination_addresses")),
+          ),
+          allowedSenderAddresses: S.optional(
+            __S(576, __c18, 0).pipe(T.Body("allowed_sender_addresses")),
+          ),
+          destinationAddress: S.optional(S.String.pipe(T.Body("destination_address"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingSendEmail" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          service: S.String,
+          entrypoint: S.optional(S.String),
+          environment: S.optional(S.String),
+          props: S.optional(S.Unknown.pipe(T.KeyDictionary({}))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingService" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.Unknown,
+          format: S.String,
+          name: S.String,
+          usages: __S(384, __c12, 0),
+          keyBase64: S.optional(S.String.pipe(T.Body("key_base64"))),
+          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingSecretKey" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          workflowName: S.String.pipe(T.Body("workflow_name")),
+          className: S.String.pipe(T.Body("class_name")),
+          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingWorkflow" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          networkId: S.optional(S.String.pipe(T.Body("network_id"))),
+          tunnelId: S.optional(S.String.pipe(T.Body("tunnel_id"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingVpcNetwork" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          provider: S.String,
+          audience: S.optional(S.String),
+          roleArn: S.optional(S.String.pipe(T.Body("role_arn"))),
+          region: S.optional(S.String),
+          workloadIdentityProvider: S.optional(S.String.pipe(T.Body("workload_identity_provider"))),
+          serviceAccount: S.optional(S.String.pipe(T.Body("service_account"))),
+          scopes: S.optional(__S(576, __c18, 0)),
+          subject: S.optional(S.String),
+          targetUrl: S.optional(S.String.pipe(T.Body("target_url"))),
+          organizationId: S.optional(S.String.pipe(T.Body("organization_id"))),
+          federationRuleId: S.optional(S.String.pipe(T.Body("federation_rule_id"))),
+          serviceAccountId: S.optional(S.String.pipe(T.Body("service_account_id"))),
+          workspaceId: S.optional(S.String.pipe(T.Body("workspace_id"))),
+          identityProviderId: S.optional(S.String.pipe(T.Body("identity_provider_id"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingFederatedCredential" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          audience: S.String,
+          alg: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutScriptBindingOidcToken" });
+    case 20:
+      return S.Union([
+        __S(385, __c12, 1),
+        __S(835, __c26, 3),
+        __S(1280, __c40, 0),
+        __S(1281, __c40, 1),
+        __S(385, __c12, 1),
+        __S(385, __c12, 1),
+        __S(836, __c26, 4),
+        __S(1282, __c40, 2),
+        __S(839, __c26, 7),
+        __S(840, __c26, 8),
+        __S(1283, __c40, 3),
+        __S(841, __c26, 9),
+        __S(385, __c12, 1),
+        __S(1284, __c40, 4),
+        __S(1285, __c40, 5),
+        __S(385, __c12, 1),
+        __S(1286, __c40, 6),
+        __S(1287, __c40, 7),
+        __S(1288, __c40, 8),
+        __S(1289, __c40, 9),
+        __S(843, __c26, 11),
+        __S(844, __c26, 12),
+        __S(1287, __c40, 7),
+        __S(845, __c26, 13),
+        __S(846, __c26, 14),
+        __S(1282, __c40, 2),
+        __S(1290, __c40, 10),
+        __S(385, __c12, 1),
+        __S(1291, __c40, 11),
+        __S(1292, __c40, 12),
+        __S(847, __c26, 15),
+        __S(848, __c26, 16),
+        __S(1282, __c40, 2),
+        __S(1293, __c40, 13),
+        __S(849, __c26, 17),
+        __S(385, __c12, 1),
+        __S(1280, __c40, 0),
+        __S(385, __c12, 1),
+        __S(1294, __c40, 14),
+        __S(850, __c26, 18),
+        __S(851, __c26, 19),
+      ]);
+    case 21:
+      return S.Array(__S(852, __c26, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          deletedClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("new_sqlite_classes"))),
+          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
+          renamedClasses: S.optional(__S(993, __c31, 1).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(1217, __c38, 1).pipe(T.Body("transferred_classes"))),
+        }),
+      ).annotate({ identifier: "PutScriptSingleStepMigration" });
+    case 23:
+      return S.Union([__S(854, __c26, 22), __S(1220, __c38, 4)]);
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
+          destinations: S.optional(__S(576, __c18, 0)),
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          persist: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PutScriptObservabilityLogs" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          destinations: S.optional(__S(576, __c18, 0)),
+          enabled: S.optional(S.Boolean),
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          persist: S.optional(S.Boolean),
+          propagationPolicy: S.optional(S.String.pipe(T.Body("propagation_policy"))),
+        }),
+      ).annotate({ identifier: "PutScriptObservabilityTraces" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          logs: S.optional(S.NullOr(__S(856, __c26, 24))),
+          traces: S.optional(S.NullOr(__S(857, __c26, 25))),
+          issues: S.optional(__S(1344, __c42, 0)),
+          redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
+        }),
+      ).annotate({ identifier: "PutScriptMetadataObservability" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.String,
+          environment: S.optional(S.String),
+          namespace: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PutScriptTailConsumer" });
+    case 28:
+      return S.Array(__S(859, __c26, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          crossVersionCache: S.optional(S.Boolean.pipe(T.Body("cross_version_cache"))),
+        }),
+      ).annotate({ identifier: "PutScriptMetadataCache" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          cache: S.optional(__S(861, __c26, 29)),
+          storage: S.optional(S.String),
+          container: S.optional(S.String),
+          state: S.optional(S.String),
+          renamedTo: S.optional(S.String.pipe(T.Body("renamed_to"))),
+          transferredTo: S.optional(S.String.pipe(T.Body("transferred_to"))),
+          transferFrom: S.optional(S.String.pipe(T.Body("transfer_from"))),
+        }),
+      ).annotate({ identifier: "PutScriptMetadataExport" });
+    case 31:
+      return S.Record(S.String, __S(862, __c26, 30));
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          annotations: S.optional(__S(832, __c26, 0)),
+          assets: S.optional(__S(834, __c26, 2)),
+          bindings: S.optional(__S(853, __c26, 21)),
+          bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
+          compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
+          compatibilityFlags: S.optional(__S(576, __c18, 0).pipe(T.Body("compatibility_flags"))),
+          containers: S.optional(__S(897, __c28, 1)),
+          keepAssets: S.optional(S.Boolean.pipe(T.Body("keep_assets"))),
+          keepBindings: S.optional(__S(576, __c18, 0).pipe(T.Body("keep_bindings"))),
+          limits: S.optional(__S(1024, __c32, 0)),
+          logpush: S.optional(S.Boolean),
+          mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
+          migrations: S.optional(__S(855, __c26, 23)),
+          observability: S.optional(__S(858, __c26, 26)),
+          placement: S.optional(__S(1188, __c37, 4)),
+          tags: S.optional(__S(576, __c18, 0)),
+          tailConsumers: S.optional(S.NullOr(__S(860, __c26, 28)).pipe(T.Body("tail_consumers"))),
+          usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
+          cacheOptions: S.optional(__S(861, __c26, 29).pipe(T.Body("cache_options"))),
+          streamingTailConsumers: S.optional(
+            S.NullOr(__S(860, __c26, 28)).pipe(T.Body("streaming_tail_consumers")),
+          ),
+          codeUpdateStrategy: S.optional(__S(640, __c20, 0).pipe(T.Body("code_update_strategy"))),
+          exports: S.optional(__S(863, __c26, 31).pipe(T.KeyDictionary({}))),
+        }),
+      ).annotate({ identifier: "PutScriptMetadata" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.String.pipe(T.Body("class_name")),
+          name: S.optional(S.String),
+          images: S.optional(__S(1056, __c33, 0).pipe(T.KeyDictionary({}))),
+        }),
+      ).annotate({ identifier: "PutScriptContainer" });
+    case 1:
+      return S.Array(__S(896, __c28, 0));
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8911,10 +9475,10 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "PutScriptBindingDispatchNamespaceOutboundParam" });
     case 1:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(928, __c29, 0));
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8936,7 +9500,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "PutScriptPlacementHost" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8946,16 +9510,10 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "PutScriptMigrationRenamedClass" });
     case 1:
-      return S.Array(__S(864, __c27, 0));
+      return S.Array(__S(992, __c31, 0));
   }
 }
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8966,21 +9524,13 @@ function __c29(j: number): any {
       ).annotate({ identifier: "PutScriptMetadataLimits" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.String.pipe(T.Body("class_name")),
-          name: S.optional(S.String),
-          images: S.optional(__S(896, __c28, 0).pipe(T.KeyDictionary({}))),
-        }),
-      ).annotate({ identifier: "PutScriptContainer" });
-    case 1:
-      return S.Array(__S(960, __c30, 0));
+      return S.Record(S.String, S.String);
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8991,15 +9541,15 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateLegacyScriptVersionResponseScriptRuntimeLimits" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(832, __c26, 0), __S(833, __c26, 1), __S(834, __c26, 2)]);
+      return S.Union([__S(960, __c30, 0), __S(961, __c30, 1), __S(962, __c30, 2)]);
     case 1:
-      return S.Array(__S(1024, __c32, 0));
+      return S.Array(__S(1120, __c35, 0));
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9009,7 +9559,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "PutScriptPlacementSmart" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9036,23 +9586,57 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          target: __S(1025, __c32, 1),
+          target: __S(1121, __c35, 1),
         }),
       ).annotate({ identifier: "PutScriptPlacementTargetedList" });
     case 4:
       return S.Union([
-        __S(1056, __c33, 0),
-        __S(832, __c26, 0),
-        __S(833, __c26, 1),
-        __S(834, __c26, 2),
-        __S(1088, __c34, 0),
-        __S(1089, __c34, 1),
-        __S(1090, __c34, 2),
-        __S(1091, __c34, 3),
+        __S(1152, __c36, 0),
+        __S(960, __c30, 0),
+        __S(961, __c30, 1),
+        __S(962, __c30, 2),
+        __S(1184, __c37, 0),
+        __S(1185, __c37, 1),
+        __S(1186, __c37, 2),
+        __S(1187, __c37, 3),
       ]);
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          fromScript: S.optional(S.String.pipe(T.Body("from_script"))),
+          to: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PutScriptMigrationTransferredClass" });
+    case 1:
+      return S.Array(__S(1216, __c38, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          deletedClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("new_sqlite_classes"))),
+          renamedClasses: S.optional(__S(993, __c31, 1).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(1217, __c38, 1).pipe(T.Body("transferred_classes"))),
+        }),
+      ).annotate({ identifier: "PutScriptMigrationStep" });
+    case 3:
+      return S.Array(__S(1218, __c38, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
+          steps: S.optional(__S(1219, __c38, 3)),
+        }),
+      ).annotate({ identifier: "PutScriptMultipleStepMigrations" });
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9083,8 +9667,8 @@ function __c35(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          params: S.optional(S.NullOr(__S(801, __c25, 1))),
-          worker: S.optional(S.NullOr(__S(1122, __c35, 2))),
+          params: S.optional(S.NullOr(__S(929, __c29, 1))),
+          worker: S.optional(S.NullOr(__S(1250, __c39, 2))),
         }),
       ).annotate({ identifier: "BindingKindDispatchNamespaceOutbound" });
     case 4:
@@ -9092,7 +9676,7 @@ function __c35(j: number): any {
         S.Struct({
           name: S.String,
           namespace: S.String,
-          outbound: S.optional(S.NullOr(__S(1123, __c35, 3))),
+          outbound: S.optional(S.NullOr(__S(1251, __c39, 3))),
           type: S.String,
         }),
       ).annotate({ identifier: "BindingKindDispatchNamespace" });
@@ -9130,7 +9714,7 @@ function __c35(j: number): any {
         S.Struct({
           name: S.String,
           namespaceId: S.String.pipe(T.Body("namespace_id")),
-          simple: __S(1127, __c35, 7),
+          simple: __S(1255, __c39, 7),
           type: S.String,
         }),
       ).annotate({ identifier: "BindingKindRatelimit" });
@@ -9147,10 +9731,10 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           allowedDestinationAddresses: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("allowed_destination_addresses")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("allowed_destination_addresses")),
           ),
           allowedSenderAddresses: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("allowed_sender_addresses")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("allowed_sender_addresses")),
           ),
           destinationAddress: S.optional(S.NullOr(S.String).pipe(T.Body("destination_address"))),
           name: S.String,
@@ -9191,50 +9775,50 @@ function __c35(j: number): any {
     case 14:
       return S.Union([
         __S(385, __c12, 1),
-        __S(1120, __c35, 0),
-        __S(1152, __c36, 0),
-        __S(1152, __c36, 0),
-        __S(1153, __c36, 1),
-        __S(1152, __c36, 0),
+        __S(1248, __c39, 0),
+        __S(1280, __c40, 0),
+        __S(1280, __c40, 0),
+        __S(1281, __c40, 1),
+        __S(1280, __c40, 0),
         __S(385, __c12, 1),
         __S(385, __c12, 1),
-        __S(1121, __c35, 1),
-        __S(1154, __c36, 2),
-        __S(1124, __c35, 4),
-        __S(1125, __c35, 5),
-        __S(1155, __c36, 3),
-        __S(1126, __c35, 6),
+        __S(1249, __c39, 1),
+        __S(1282, __c40, 2),
+        __S(1252, __c39, 4),
+        __S(1253, __c39, 5),
+        __S(1283, __c40, 3),
+        __S(1254, __c39, 6),
         __S(385, __c12, 1),
-        __S(1156, __c36, 4),
-        __S(1157, __c36, 5),
+        __S(1284, __c40, 4),
+        __S(1285, __c40, 5),
         __S(385, __c12, 1),
-        __S(1158, __c36, 6),
-        __S(1159, __c36, 7),
-        __S(1160, __c36, 8),
-        __S(1166, __c36, 14),
-        __S(1161, __c36, 9),
-        __S(1128, __c35, 8),
-        __S(1129, __c35, 9),
+        __S(1286, __c40, 6),
+        __S(1287, __c40, 7),
+        __S(1288, __c40, 8),
+        __S(1294, __c40, 14),
+        __S(1289, __c40, 9),
+        __S(1256, __c39, 8),
+        __S(1257, __c39, 9),
         __S(385, __c12, 1),
-        __S(1130, __c35, 10),
-        __S(1131, __c35, 11),
-        __S(1154, __c36, 2),
-        __S(1162, __c36, 10),
+        __S(1258, __c39, 10),
+        __S(1259, __c39, 11),
+        __S(1282, __c40, 2),
+        __S(1290, __c40, 10),
         __S(385, __c12, 1),
-        __S(1163, __c36, 11),
-        __S(1164, __c36, 12),
-        __S(352, __c11, 0),
-        __S(1132, __c35, 12),
-        __S(1154, __c36, 2),
-        __S(1165, __c36, 13),
-        __S(1133, __c35, 13),
+        __S(1291, __c40, 11),
+        __S(1292, __c40, 12),
+        __S(416, __c13, 0),
+        __S(1260, __c39, 12),
+        __S(1282, __c40, 2),
+        __S(1293, __c40, 13),
+        __S(1261, __c39, 13),
         __S(385, __c12, 1),
       ]);
     case 15:
-      return S.Array(__S(1134, __c35, 14));
+      return S.Array(__S(1262, __c39, 14));
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9359,7 +9943,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "PutScriptBindingK2" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9368,13 +9952,13 @@ function __c37(j: number): any {
           message: S.String,
           namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
           referencingScripts: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("referencing_scripts")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("referencing_scripts")),
           ),
           scenario: S.String,
         }),
       ).annotate({ identifier: "ExportsReconciliationInfo" });
     case 1:
-      return S.Array(__S(1184, __c37, 0));
+      return S.Array(__S(1312, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9383,7 +9967,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "ExportsReconciliationRename" });
     case 3:
-      return S.Array(__S(1186, __c37, 2));
+      return S.Array(__S(1314, __c41, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -9392,7 +9976,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "ExportsReconciliationTransferPending" });
     case 5:
-      return S.Array(__S(1188, __c37, 4));
+      return S.Array(__S(1316, __c41, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -9402,7 +9986,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "ExportsReconciliationTransfer" });
     case 7:
-      return S.Array(__S(1190, __c37, 6));
+      return S.Array(__S(1318, __c41, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -9413,24 +9997,24 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "ExportsReconciliationWarning" });
     case 9:
-      return S.Array(__S(1192, __c37, 8));
+      return S.Array(__S(1320, __c41, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          created: __S(544, __c17, 0),
-          deleted: __S(544, __c17, 0),
-          info: __S(1185, __c37, 1),
-          removableEntries: __S(544, __c17, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(1187, __c37, 3),
-          transferPending: __S(1189, __c37, 5).pipe(T.Body("transfer_pending")),
-          transferred: __S(1191, __c37, 7),
-          updated: __S(544, __c17, 0),
-          warnings: __S(1193, __c37, 9),
+          created: __S(576, __c18, 0),
+          deleted: __S(576, __c18, 0),
+          info: __S(1313, __c41, 1),
+          removableEntries: __S(576, __c18, 0).pipe(T.Body("removable_entries")),
+          renamed: __S(1315, __c41, 3),
+          transferPending: __S(1317, __c41, 5).pipe(T.Body("transfer_pending")),
+          transferred: __S(1319, __c41, 7),
+          updated: __S(576, __c18, 0),
+          warnings: __S(1321, __c41, 9),
         }),
       ).annotate({ identifier: "ExportsReconciliationResult" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9441,7 +10025,7 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cache: S.optional(S.NullOr(__S(1216, __c38, 0))),
+          cache: S.optional(S.NullOr(__S(1344, __c42, 0))),
           state: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
@@ -9474,109 +10058,20 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DurableObjectExpectingTransferExport" });
   }
 }
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String),
-          fromScript: S.optional(S.String.pipe(T.Body("from_script"))),
-          to: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PutScriptMigrationTransferredClass" });
-    case 1:
-      return S.Array(__S(1248, __c39, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          deletedClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("deleted_classes"))),
-          newClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("new_sqlite_classes"))),
-          renamedClasses: S.optional(__S(865, __c27, 1).pipe(T.Body("renamed_classes"))),
-          transferredClasses: S.optional(__S(1249, __c39, 1).pipe(T.Body("transferred_classes"))),
-        }),
-      ).annotate({ identifier: "PutScriptMigrationStep" });
-    case 3:
-      return S.Array(__S(1250, __c39, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
-          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
-          steps: S.optional(__S(1251, __c39, 3)),
-        }),
-      ).annotate({ identifier: "PutScriptMultipleStepMigrations" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([
-        __S(1218, __c38, 2),
-        __S(1219, __c38, 3),
-        __S(1219, __c38, 3),
-        __S(1219, __c38, 3),
-        __S(1220, __c38, 4),
-      ]);
-    case 1:
-      return S.Union([__S(1217, __c38, 1), __S(1280, __c40, 0)]);
-    case 2:
-      return S.Record(S.String, __S(1281, __c40, 1));
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.String.pipe(T.Body("class_name")),
-          name: S.optional(S.NullOr(S.String)),
-          images: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.KeyDictionary({}))),
-        }),
-      ).annotate({ identifier: "ContainerItem" });
-    case 1:
-      return S.Array(__S(1312, __c41, 0));
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([__S(544, __c17, 0), S.Boolean]);
-  }
-}
 function __c43(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          etag: S.optional(S.NullOr(S.String)),
-          handlers: S.optional(S.NullOr(__S(544, __c17, 0))),
-          lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
-          namedHandlers: S.optional(S.NullOr(__S(1409, __c44, 1)).pipe(T.Body("named_handlers"))),
-        }),
-      ).annotate({ identifier: "CreateLegacyScriptVersionResponseResourcesScript" });
+      return S.Union([
+        __S(1346, __c42, 2),
+        __S(1347, __c42, 3),
+        __S(1347, __c42, 3),
+        __S(1347, __c42, 3),
+        __S(1348, __c42, 4),
+      ]);
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("compatibility_flags")),
-          ),
-          exports: S.optional(S.NullOr(__S(1282, __c40, 2))),
-          limits: S.optional(S.NullOr(__S(992, __c31, 0))),
-          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          containers: S.optional(S.NullOr(__S(1313, __c41, 1))),
-        }),
-      ).annotate({ identifier: "CreateLegacyScriptVersionResponseResourcesScriptRuntime" });
+      return S.Union([__S(1345, __c42, 1), __S(1376, __c43, 0)]);
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          bindings: S.optional(S.NullOr(__S(1135, __c35, 15))),
-          script: S.optional(S.NullOr(__S(1376, __c43, 0))),
-          scriptRuntime: S.optional(S.NullOr(__S(1377, __c43, 1)).pipe(T.Body("script_runtime"))),
-        }),
-      ).annotate({ identifier: "CreateLegacyScriptVersionResponseResources" });
+      return S.Record(S.String, __S(1377, __c43, 1));
   }
 }
 function __c44(j: number): any {
@@ -9584,15 +10079,70 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          handlers: S.optional(S.NullOr(__S(544, __c17, 0))),
+          className: S.String.pipe(T.Body("class_name")),
           name: S.optional(S.NullOr(S.String)),
+          images: S.optional(S.NullOr(__S(1056, __c33, 0)).pipe(T.KeyDictionary({}))),
         }),
-      ).annotate({ identifier: "CreateLegacyScriptVersionResponseResourcesScriptNamedHandler" });
+      ).annotate({ identifier: "ContainerItem" });
     case 1:
       return S.Array(__S(1408, __c44, 0));
   }
 }
 function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(576, __c18, 0), S.Boolean]);
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          etag: S.optional(S.NullOr(S.String)),
+          handlers: S.optional(S.NullOr(__S(576, __c18, 0))),
+          lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
+          namedHandlers: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("named_handlers"))),
+        }),
+      ).annotate({ identifier: "CreateLegacyScriptVersionResponseResourcesScript" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
+          compatibilityFlags: S.optional(
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("compatibility_flags")),
+          ),
+          exports: S.optional(S.NullOr(__S(1378, __c43, 2))),
+          limits: S.optional(S.NullOr(__S(1088, __c34, 0))),
+          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
+          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
+          containers: S.optional(S.NullOr(__S(1409, __c44, 1))),
+        }),
+      ).annotate({ identifier: "CreateLegacyScriptVersionResponseResourcesScriptRuntime" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bindings: S.optional(S.NullOr(__S(1263, __c39, 15))),
+          script: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          scriptRuntime: S.optional(S.NullOr(__S(1473, __c46, 1)).pipe(T.Body("script_runtime"))),
+        }),
+      ).annotate({ identifier: "CreateLegacyScriptVersionResponseResources" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          handlers: S.optional(S.NullOr(__S(576, __c18, 0))),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateLegacyScriptVersionResponseResourcesScriptNamedHandler" });
+    case 1:
+      return S.Array(__S(1504, __c47, 0));
+  }
+}
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9607,368 +10157,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateLegacyScriptVersionResponseMetadata" });
   }
 }
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workersMessage: S.optional(S.String.pipe(T.Body("workers/message"))),
-          workersTag: S.optional(S.String.pipe(T.Body("workers/tag"))),
-          workersAlias: S.optional(S.String.pipe(T.Body("workers/alias"))),
-        }),
-      ).annotate({ identifier: "PutScriptMetadataAnnotations" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
-          notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(__S(1344, __c42, 0).pipe(T.Body("run_worker_first"))),
-          serveDirectly: S.optional(S.Boolean.pipe(T.Body("serve_directly"))),
-          headers: S.optional(S.String.pipe(T.Body("_headers"))),
-          redirects: S.optional(S.String.pipe(T.Body("_redirects"))),
-        }),
-      ).annotate({ identifier: "PutScriptAssetsConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(__S(1473, __c46, 1)),
-          jwt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PutScriptMetadataAssets" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          instanceName: S.String.pipe(T.Body("instance_name")),
-          name: S.String,
-          namespace: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingAiSearch" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          databaseId: S.String.pipe(T.Body("database_id")),
-          name: S.String,
-          id: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingD1" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          entrypoint: S.optional(S.String),
-          environment: S.optional(S.String),
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PutScriptBindingDispatchNamespaceOutboundWorker" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          params: S.optional(__S(801, __c25, 1)),
-          worker: S.optional(__S(1477, __c46, 5)),
-        }),
-      ).annotate({ identifier: "PutScriptBindingDispatchNamespaceOutbound" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespace: S.String,
-          outbound: S.optional(__S(1478, __c46, 6)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingDispatchNamespace" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          className: S.String.pipe(T.Body("class_name")),
-          dispatchNamespace: S.optional(S.String.pipe(T.Body("dispatch_namespace"))),
-          environment: S.optional(S.String),
-          namespaceId: S.optional(S.String.pipe(T.Body("namespace_id"))),
-          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingDurableObjectNamespace" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          oldName: S.optional(S.String.pipe(T.Body("old_name"))),
-          versionId: S.optional(S.String.pipe(T.Body("version_id"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingInherit" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.Number,
-          period: S.Number,
-          mitigationTimeout: S.optional(S.Number.pipe(T.Body("mitigation_timeout"))),
-        }),
-      ).annotate({ identifier: "PutScriptBindingRatelimitSimple" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespaceId: S.String.pipe(T.Body("namespace_id")),
-          simple: __S(1482, __c46, 10),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingRatelimit" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          bucketName: S.String.pipe(T.Body("bucket_name")),
-          name: S.String,
-          jurisdiction: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingR2Bucket" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          allowedDestinationAddresses: S.optional(
-            __S(544, __c17, 0).pipe(T.Body("allowed_destination_addresses")),
-          ),
-          allowedSenderAddresses: S.optional(
-            __S(544, __c17, 0).pipe(T.Body("allowed_sender_addresses")),
-          ),
-          destinationAddress: S.optional(S.String.pipe(T.Body("destination_address"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingSendEmail" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          service: S.String,
-          entrypoint: S.optional(S.String),
-          environment: S.optional(S.String),
-          props: S.optional(S.Unknown.pipe(T.KeyDictionary({}))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingService" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.Unknown,
-          format: S.String,
-          name: S.String,
-          usages: __S(384, __c12, 0),
-          keyBase64: S.optional(S.String.pipe(T.Body("key_base64"))),
-          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingSecretKey" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          workflowName: S.String.pipe(T.Body("workflow_name")),
-          className: S.String.pipe(T.Body("class_name")),
-          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingWorkflow" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          networkId: S.optional(S.String.pipe(T.Body("network_id"))),
-          tunnelId: S.optional(S.String.pipe(T.Body("tunnel_id"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingVpcNetwork" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          provider: S.String,
-          audience: S.optional(S.String),
-          roleArn: S.optional(S.String.pipe(T.Body("role_arn"))),
-          region: S.optional(S.String),
-          workloadIdentityProvider: S.optional(S.String.pipe(T.Body("workload_identity_provider"))),
-          serviceAccount: S.optional(S.String.pipe(T.Body("service_account"))),
-          scopes: S.optional(__S(544, __c17, 0)),
-          subject: S.optional(S.String),
-          targetUrl: S.optional(S.String.pipe(T.Body("target_url"))),
-          organizationId: S.optional(S.String.pipe(T.Body("organization_id"))),
-          federationRuleId: S.optional(S.String.pipe(T.Body("federation_rule_id"))),
-          serviceAccountId: S.optional(S.String.pipe(T.Body("service_account_id"))),
-          workspaceId: S.optional(S.String.pipe(T.Body("workspace_id"))),
-          identityProviderId: S.optional(S.String.pipe(T.Body("identity_provider_id"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingFederatedCredential" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          audience: S.String,
-          alg: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PutScriptBindingOidcToken" });
-    case 20:
-      return S.Union([
-        __S(385, __c12, 1),
-        __S(1475, __c46, 3),
-        __S(1152, __c36, 0),
-        __S(1153, __c36, 1),
-        __S(385, __c12, 1),
-        __S(385, __c12, 1),
-        __S(1476, __c46, 4),
-        __S(1154, __c36, 2),
-        __S(1479, __c46, 7),
-        __S(1480, __c46, 8),
-        __S(1155, __c36, 3),
-        __S(1481, __c46, 9),
-        __S(385, __c12, 1),
-        __S(1156, __c36, 4),
-        __S(1157, __c36, 5),
-        __S(385, __c12, 1),
-        __S(1158, __c36, 6),
-        __S(1159, __c36, 7),
-        __S(1160, __c36, 8),
-        __S(1161, __c36, 9),
-        __S(1483, __c46, 11),
-        __S(1484, __c46, 12),
-        __S(1159, __c36, 7),
-        __S(1485, __c46, 13),
-        __S(1486, __c46, 14),
-        __S(1154, __c36, 2),
-        __S(1162, __c36, 10),
-        __S(385, __c12, 1),
-        __S(1163, __c36, 11),
-        __S(1164, __c36, 12),
-        __S(1487, __c46, 15),
-        __S(1488, __c46, 16),
-        __S(1154, __c36, 2),
-        __S(1165, __c36, 13),
-        __S(1489, __c46, 17),
-        __S(385, __c12, 1),
-        __S(1152, __c36, 0),
-        __S(385, __c12, 1),
-        __S(1166, __c36, 14),
-        __S(1490, __c46, 18),
-        __S(1491, __c46, 19),
-      ]);
-    case 21:
-      return S.Array(__S(1492, __c46, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          deletedClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("deleted_classes"))),
-          newClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("new_sqlite_classes"))),
-          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
-          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
-          renamedClasses: S.optional(__S(865, __c27, 1).pipe(T.Body("renamed_classes"))),
-          transferredClasses: S.optional(__S(1249, __c39, 1).pipe(T.Body("transferred_classes"))),
-        }),
-      ).annotate({ identifier: "PutScriptSingleStepMigration" });
-    case 23:
-      return S.Union([__S(1494, __c46, 22), __S(1252, __c39, 4)]);
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
-          destinations: S.optional(__S(544, __c17, 0)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          persist: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PutScriptObservabilityLogs" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: S.optional(__S(544, __c17, 0)),
-          enabled: S.optional(S.Boolean),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          persist: S.optional(S.Boolean),
-          propagationPolicy: S.optional(S.String.pipe(T.Body("propagation_policy"))),
-        }),
-      ).annotate({ identifier: "PutScriptObservabilityTraces" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          logs: S.optional(S.NullOr(__S(1496, __c46, 24))),
-          traces: S.optional(S.NullOr(__S(1497, __c46, 25))),
-          issues: S.optional(__S(1216, __c38, 0)),
-          redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-        }),
-      ).annotate({ identifier: "PutScriptMetadataObservability" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          service: S.String,
-          environment: S.optional(S.String),
-          namespace: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PutScriptTailConsumer" });
-    case 28:
-      return S.Array(__S(1499, __c46, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          crossVersionCache: S.optional(S.Boolean.pipe(T.Body("cross_version_cache"))),
-        }),
-      ).annotate({ identifier: "PutScriptMetadataCache" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          cache: S.optional(__S(1501, __c46, 29)),
-          storage: S.optional(S.String),
-          container: S.optional(S.String),
-          state: S.optional(S.String),
-          renamedTo: S.optional(S.String.pipe(T.Body("renamed_to"))),
-          transferredTo: S.optional(S.String.pipe(T.Body("transferred_to"))),
-          transferFrom: S.optional(S.String.pipe(T.Body("transfer_from"))),
-        }),
-      ).annotate({ identifier: "PutScriptMetadataExport" });
-    case 31:
-      return S.Record(S.String, __S(1502, __c46, 30));
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          annotations: S.optional(__S(1472, __c46, 0)),
-          assets: S.optional(__S(1474, __c46, 2)),
-          bindings: S.optional(__S(1493, __c46, 21)),
-          bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
-          compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(544, __c17, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(961, __c30, 1)),
-          keepAssets: S.optional(S.Boolean.pipe(T.Body("keep_assets"))),
-          keepBindings: S.optional(__S(544, __c17, 0).pipe(T.Body("keep_bindings"))),
-          limits: S.optional(__S(928, __c29, 0)),
-          logpush: S.optional(S.Boolean),
-          mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(1495, __c46, 23)),
-          observability: S.optional(__S(1498, __c46, 26)),
-          placement: S.optional(__S(1092, __c34, 4)),
-          tags: S.optional(__S(544, __c17, 0)),
-          tailConsumers: S.optional(S.NullOr(__S(1500, __c46, 28)).pipe(T.Body("tail_consumers"))),
-          usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          cacheOptions: S.optional(__S(1501, __c46, 29).pipe(T.Body("cache_options"))),
-          streamingTailConsumers: S.optional(
-            S.NullOr(__S(1500, __c46, 28)).pipe(T.Body("streaming_tail_consumers")),
-          ),
-          codeUpdateStrategy: S.optional(__S(608, __c19, 0).pipe(T.Body("code_update_strategy"))),
-          exports: S.optional(__S(1503, __c46, 31).pipe(T.KeyDictionary({}))),
-        }),
-      ).annotate({ identifier: "PutScriptMetadata" });
-  }
-}
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9982,7 +10171,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CreateRouteRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9994,7 +10183,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateRouteResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10004,9 +10193,9 @@ function __c50(j: number): any {
           cfPreviewUploadConfigToken: S.String.pipe(T.Header("cf-preview-upload-config-token")),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
           wranglerSessionConfig: S.optional(
-            __S(1634, __c51, 2).pipe(T.Body("wrangler-session-config")),
+            __S(1666, __c52, 2).pipe(T.Body("wrangler-session-config")),
           ),
-          metadata: S.optional(__S(1682, __c52, 18)),
+          metadata: S.optional(__S(1714, __c53, 18)),
         })
           .pipe(
             T.Http({
@@ -10020,7 +10209,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CreateScriptEdgePreviewRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10032,12 +10221,12 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          routes: __S(544, __c17, 0),
+          routes: __S(576, __c18, 0),
           minimalMode: S.optional(S.Boolean.pipe(T.Body("minimal_mode"))),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewWranglerSessionConfigRoutes" });
     case 2:
-      return S.Union([__S(1632, __c51, 0), __S(1633, __c51, 1)]);
+      return S.Union([__S(1664, __c52, 0), __S(1665, __c52, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10182,8 +10371,8 @@ function __c51(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          worker: S.optional(__S(1649, __c51, 17)),
-          params: S.optional(__S(801, __c25, 1)),
+          worker: S.optional(__S(1681, __c52, 17)),
+          params: S.optional(__S(929, __c29, 1)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataBindingDispatchNamespaceOutbound" });
     case 19:
@@ -10192,7 +10381,7 @@ function __c51(j: number): any {
           type: S.String,
           name: S.String,
           namespace: S.String,
-          outbound: S.optional(__S(1650, __c51, 18)),
+          outbound: S.optional(__S(1682, __c52, 18)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataBindingDispatchNamespace" });
     case 20:
@@ -10202,10 +10391,10 @@ function __c51(j: number): any {
           name: S.String,
           destinationAddress: S.optional(S.String.pipe(T.Body("destination_address"))),
           allowedDestinationAddresses: S.optional(
-            __S(544, __c17, 0).pipe(T.Body("allowed_destination_addresses")),
+            __S(576, __c18, 0).pipe(T.Body("allowed_destination_addresses")),
           ),
           allowedSenderAddresses: S.optional(
-            __S(544, __c17, 0).pipe(T.Body("allowed_sender_addresses")),
+            __S(576, __c18, 0).pipe(T.Body("allowed_sender_addresses")),
           ),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataBindingSendEmail" });
@@ -10286,7 +10475,7 @@ function __c51(j: number): any {
           type: S.String,
           name: S.String,
           namespaceId: S.String.pipe(T.Body("namespace_id")),
-          simple: __S(1661, __c51, 29),
+          simple: __S(1693, __c52, 29),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataBindingRatelimit" });
     case 31:
@@ -10299,7 +10488,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataBindingUnsafeHelloWorld" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10328,65 +10517,65 @@ function __c52(j: number): any {
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataBindingVpcNetwork" });
     case 3:
       return S.Union([
-        __S(1635, __c51, 3),
-        __S(1635, __c51, 3),
-        __S(1636, __c51, 4),
-        __S(1637, __c51, 5),
-        __S(1638, __c51, 6),
-        __S(1639, __c51, 7),
-        __S(1640, __c51, 8),
-        __S(1641, __c51, 9),
-        __S(1642, __c51, 10),
-        __S(1643, __c51, 11),
-        __S(1644, __c51, 12),
-        __S(1644, __c51, 12),
-        __S(1645, __c51, 13),
-        __S(1646, __c51, 14),
-        __S(1647, __c51, 15),
-        __S(1648, __c51, 16),
-        __S(1651, __c51, 19),
-        __S(1652, __c51, 20),
-        __S(1653, __c51, 21),
-        __S(1654, __c51, 22),
-        __S(1654, __c51, 22),
-        __S(1654, __c51, 22),
-        __S(1655, __c51, 23),
-        __S(1656, __c51, 24),
-        __S(1657, __c51, 25),
-        __S(1657, __c51, 25),
-        __S(1657, __c51, 25),
-        __S(1657, __c51, 25),
-        __S(1657, __c51, 25),
-        __S(1658, __c51, 26),
-        __S(1659, __c51, 27),
-        __S(1660, __c51, 28),
-        __S(1662, __c51, 30),
-        __S(1659, __c51, 27),
-        __S(1663, __c51, 31),
-        __S(1664, __c52, 0),
-        __S(1665, __c52, 1),
-        __S(1666, __c52, 2),
-        __S(1657, __c51, 25),
+        __S(1667, __c52, 3),
+        __S(1667, __c52, 3),
+        __S(1668, __c52, 4),
+        __S(1669, __c52, 5),
+        __S(1670, __c52, 6),
+        __S(1671, __c52, 7),
+        __S(1672, __c52, 8),
+        __S(1673, __c52, 9),
+        __S(1674, __c52, 10),
+        __S(1675, __c52, 11),
+        __S(1676, __c52, 12),
+        __S(1676, __c52, 12),
+        __S(1677, __c52, 13),
+        __S(1678, __c52, 14),
+        __S(1679, __c52, 15),
+        __S(1680, __c52, 16),
+        __S(1683, __c52, 19),
+        __S(1684, __c52, 20),
+        __S(1685, __c52, 21),
+        __S(1686, __c52, 22),
+        __S(1686, __c52, 22),
+        __S(1686, __c52, 22),
+        __S(1687, __c52, 23),
+        __S(1688, __c52, 24),
+        __S(1689, __c52, 25),
+        __S(1689, __c52, 25),
+        __S(1689, __c52, 25),
+        __S(1689, __c52, 25),
+        __S(1689, __c52, 25),
+        __S(1690, __c52, 26),
+        __S(1691, __c52, 27),
+        __S(1692, __c52, 28),
+        __S(1694, __c52, 30),
+        __S(1691, __c52, 27),
+        __S(1695, __c52, 31),
+        __S(1696, __c53, 0),
+        __S(1697, __c53, 1),
+        __S(1698, __c53, 2),
+        __S(1689, __c52, 25),
       ]);
     case 4:
-      return S.Array(__S(1667, __c52, 3));
+      return S.Array(__S(1699, __c53, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          newClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("new_sqlite_classes"))),
-          renamedClasses: S.optional(__S(865, __c27, 1).pipe(T.Body("renamed_classes"))),
-          deletedClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("new_sqlite_classes"))),
+          renamedClasses: S.optional(__S(993, __c31, 1).pipe(T.Body("renamed_classes"))),
+          deletedClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("deleted_classes"))),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataMigrationStep" });
     case 6:
-      return S.Array(__S(1669, __c52, 5));
+      return S.Array(__S(1701, __c53, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
           newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
-          steps: S.optional(__S(1670, __c52, 6)),
+          steps: S.optional(__S(1702, __c53, 6)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataMigrations" });
     case 8:
@@ -10398,10 +10587,10 @@ function __c52(j: number): any {
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataPlacementSmart" });
     case 9:
       return S.Union([
-        __S(1672, __c52, 8),
-        __S(832, __c26, 0),
-        __S(834, __c26, 2),
-        __S(833, __c26, 1),
+        __S(1704, __c53, 8),
+        __S(960, __c30, 0),
+        __S(962, __c30, 2),
+        __S(961, __c30, 1),
       ]);
     case 10:
       return S.suspend(() =>
@@ -10411,15 +10600,15 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataTailConsumer" });
     case 11:
-      return S.Array(__S(1674, __c52, 10));
+      return S.Array(__S(1706, __c53, 10));
     case 12:
-      return S.Union([S.Boolean, __S(544, __c17, 0)]);
+      return S.Union([S.Boolean, __S(576, __c18, 0)]);
     case 13:
       return S.suspend(() =>
         S.Struct({
           htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
           notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(__S(1676, __c52, 12).pipe(T.Body("run_worker_first"))),
+          runWorkerFirst: S.optional(__S(1708, __c53, 12).pipe(T.Body("run_worker_first"))),
           redirects: S.optional(S.String),
           headers: S.optional(S.String),
         }),
@@ -10428,7 +10617,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           jwt: S.optional(S.String),
-          config: S.optional(__S(1677, __c52, 13)),
+          config: S.optional(__S(1709, __c53, 13)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataAssets" });
     case 15:
@@ -10438,7 +10627,7 @@ function __c52(j: number): any {
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
           invocationLogs: S.optional(S.Boolean.pipe(T.Body("invocation_logs"))),
           persist: S.optional(S.Boolean),
-          destinations: S.optional(__S(544, __c17, 0)),
+          destinations: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataObservabilityLogs" });
     case 16:
@@ -10447,7 +10636,7 @@ function __c52(j: number): any {
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
-          destinations: S.optional(__S(544, __c17, 0)),
+          destinations: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataObservabilityTraces" });
     case 17:
@@ -10455,10 +10644,10 @@ function __c52(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          logs: S.optional(__S(1679, __c52, 15)),
+          logs: S.optional(__S(1711, __c53, 15)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          issues: S.optional(__S(1696, __c53, 0)),
-          traces: S.optional(__S(1680, __c52, 16)),
+          issues: S.optional(__S(1728, __c54, 0)),
+          traces: S.optional(__S(1712, __c53, 16)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataObservability" });
     case 18:
@@ -10467,25 +10656,25 @@ function __c52(j: number): any {
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
           bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(544, __c17, 0).pipe(T.Body("compatibility_flags"))),
+          compatibilityFlags: S.optional(__S(576, __c18, 0).pipe(T.Body("compatibility_flags"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          bindings: S.optional(__S(1668, __c52, 4)),
-          keepBindings: S.optional(__S(544, __c17, 0).pipe(T.Body("keep_bindings"))),
-          migrations: S.optional(__S(1671, __c52, 7)),
+          bindings: S.optional(__S(1700, __c53, 4)),
+          keepBindings: S.optional(__S(576, __c18, 0).pipe(T.Body("keep_bindings"))),
+          migrations: S.optional(__S(1703, __c53, 7)),
           capnpSchema: S.optional(S.String.pipe(T.Body("capnp_schema"))),
           logpush: S.optional(S.Boolean),
-          placement: S.optional(__S(1673, __c52, 9)),
-          tailConsumers: S.optional(__S(1675, __c52, 11).pipe(T.Body("tail_consumers"))),
+          placement: S.optional(__S(1705, __c53, 9)),
+          tailConsumers: S.optional(__S(1707, __c53, 11).pipe(T.Body("tail_consumers"))),
           streamingTailConsumers: S.optional(
-            __S(1675, __c52, 11).pipe(T.Body("streaming_tail_consumers")),
+            __S(1707, __c53, 11).pipe(T.Body("streaming_tail_consumers")),
           ),
-          limits: S.optional(__S(928, __c29, 0)),
-          assets: S.optional(__S(1678, __c52, 14)),
-          observability: S.optional(__S(1681, __c52, 17)),
-          containers: S.optional(__S(961, __c30, 1)),
+          limits: S.optional(__S(1024, __c32, 0)),
+          assets: S.optional(__S(1710, __c53, 14)),
+          observability: S.optional(__S(1713, __c53, 17)),
+          containers: S.optional(__S(897, __c28, 1)),
           annotations: S.optional(S.Unknown),
           keepAssets: S.optional(S.Boolean.pipe(T.Body("keep_assets"))),
-          tags: S.optional(__S(544, __c17, 0)),
+          tags: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadata" });
     case 19:
@@ -10497,7 +10686,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "CreateScriptEdgePreviewResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10507,7 +10696,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CreateScriptEdgePreviewMetadataObservabilityIssues" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10516,10 +10705,10 @@ function __c54(j: number): any {
           serviceName: S.String.pipe(T.Label("service_name")),
           environmentName: S.String.pipe(T.Label("environment_name")),
           cfPreviewUploadConfigToken: S.String.pipe(T.Header("cf-preview-upload-config-token")),
-          metadata: S.optional(__S(1682, __c52, 18)),
+          metadata: S.optional(__S(1714, __c53, 18)),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
           wranglerSessionConfig: S.optional(
-            __S(1634, __c51, 2).pipe(T.Body("wrangler-session-config")),
+            __S(1666, __c52, 2).pipe(T.Body("wrangler-session-config")),
           ),
         })
           .pipe(
@@ -10534,7 +10723,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CreateServiceEdgePreviewRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10552,7 +10741,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CreateSubdomainEdgePreviewSessionRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10563,7 +10752,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "CreateSubdomainEdgePreviewSessionResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10571,24 +10760,24 @@ function __c57(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           workerId: S.String.pipe(T.Label("worker_id")),
           deploy: S.optional(S.Boolean.pipe(T.Query())),
-          annotations: S.optional(__S(1920, __c60, 0)),
-          assets: S.optional(__S(1985, __c62, 1)),
-          bindings: S.optional(__S(1922, __c60, 2)),
-          cacheOptions: S.optional(__S(1856, __c58, 0).pipe(T.Body("cache_options"))),
+          annotations: S.optional(__S(1952, __c61, 0)),
+          assets: S.optional(__S(2017, __c63, 1)),
+          bindings: S.optional(__S(1954, __c61, 2)),
+          cacheOptions: S.optional(__S(1888, __c59, 0).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(544, __c17, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(1313, __c41, 1)),
-          env: S.optional(__S(1889, __c59, 1)),
-          exports: S.optional(__S(1927, __c60, 7)),
+          compatibilityFlags: S.optional(__S(576, __c18, 0).pipe(T.Body("compatibility_flags"))),
+          containers: S.optional(__S(1409, __c44, 1)),
+          env: S.optional(__S(1921, __c60, 1)),
+          exports: S.optional(__S(1959, __c61, 7)),
           exportsReconciliation: S.optional(
-            __S(1194, __c37, 10).pipe(T.Body("exports_reconciliation")),
+            __S(1322, __c41, 10).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(__S(928, __c29, 0)),
+          limits: S.optional(__S(1024, __c32, 0)),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(1929, __c60, 9)),
-          modules: S.optional(__S(2049, __c64, 1)),
-          packageDependencies: S.optional(__S(2051, __c64, 3).pipe(T.Body("package_dependencies"))),
-          placement: S.optional(__S(1092, __c34, 4)),
+          migrations: S.optional(__S(1961, __c61, 9)),
+          modules: S.optional(__S(2081, __c65, 1)),
+          packageDependencies: S.optional(__S(2083, __c65, 3).pipe(T.Body("package_dependencies"))),
+          placement: S.optional(__S(1188, __c37, 4)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
         })
           .pipe(
@@ -10602,7 +10791,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "CreateVersionRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10613,7 +10802,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CacheOptions" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10625,10 +10814,10 @@ function __c59(j: number): any {
         ),
       ).annotate({ identifier: "EnvBindingItem" });
     case 1:
-      return S.Record(S.String, __S(1888, __c59, 0));
+      return S.Record(S.String, __S(1920, __c60, 0));
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10640,47 +10829,47 @@ function __c60(j: number): any {
     case 1:
       return S.Union([
         __S(385, __c12, 1),
-        __S(1120, __c35, 0),
-        __S(1152, __c36, 0),
-        __S(1152, __c36, 0),
-        __S(1153, __c36, 1),
-        __S(1152, __c36, 0),
+        __S(1248, __c39, 0),
+        __S(1280, __c40, 0),
+        __S(1280, __c40, 0),
+        __S(1281, __c40, 1),
+        __S(1280, __c40, 0),
         __S(385, __c12, 1),
         __S(385, __c12, 1),
-        __S(1121, __c35, 1),
-        __S(1154, __c36, 2),
-        __S(1124, __c35, 4),
-        __S(1125, __c35, 5),
-        __S(1155, __c36, 3),
-        __S(1126, __c35, 6),
+        __S(1249, __c39, 1),
+        __S(1282, __c40, 2),
+        __S(1252, __c39, 4),
+        __S(1253, __c39, 5),
+        __S(1283, __c40, 3),
+        __S(1254, __c39, 6),
         __S(385, __c12, 1),
-        __S(1156, __c36, 4),
-        __S(1157, __c36, 5),
+        __S(1284, __c40, 4),
+        __S(1285, __c40, 5),
         __S(385, __c12, 1),
-        __S(1158, __c36, 6),
-        __S(1159, __c36, 7),
-        __S(1160, __c36, 8),
-        __S(1166, __c36, 14),
-        __S(1161, __c36, 9),
-        __S(1128, __c35, 8),
-        __S(1129, __c35, 9),
-        __S(416, __c13, 0),
-        __S(1130, __c35, 10),
-        __S(1131, __c35, 11),
-        __S(1154, __c36, 2),
-        __S(1162, __c36, 10),
+        __S(1286, __c40, 6),
+        __S(1287, __c40, 7),
+        __S(1288, __c40, 8),
+        __S(1294, __c40, 14),
+        __S(1289, __c40, 9),
+        __S(1256, __c39, 8),
+        __S(1257, __c39, 9),
+        __S(448, __c14, 0),
+        __S(1258, __c39, 10),
+        __S(1259, __c39, 11),
+        __S(1282, __c40, 2),
+        __S(1290, __c40, 10),
         __S(385, __c12, 1),
-        __S(1163, __c36, 11),
-        __S(1164, __c36, 12),
-        __S(417, __c13, 1),
-        __S(1132, __c35, 12),
-        __S(1154, __c36, 2),
-        __S(1165, __c36, 13),
-        __S(1133, __c35, 13),
+        __S(1291, __c40, 11),
+        __S(1292, __c40, 12),
+        __S(449, __c14, 1),
+        __S(1260, __c39, 12),
+        __S(1282, __c40, 2),
+        __S(1293, __c40, 13),
+        __S(1261, __c39, 13),
         __S(385, __c12, 1),
       ]);
     case 2:
-      return S.Array(__S(1921, __c60, 1));
+      return S.Array(__S(1953, __c61, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10699,33 +10888,33 @@ function __c60(j: number): any {
       ).annotate({ identifier: "DurableObjectTransferredExport" });
     case 5:
       return S.Union([
-        __S(1218, __c38, 2),
-        __S(1219, __c38, 3),
-        __S(1923, __c60, 3),
-        __S(1924, __c60, 4),
-        __S(1220, __c38, 4),
+        __S(1346, __c42, 2),
+        __S(1347, __c42, 3),
+        __S(1955, __c61, 3),
+        __S(1956, __c61, 4),
+        __S(1348, __c42, 4),
       ]);
     case 6:
-      return S.Union([__S(1217, __c38, 1), __S(1925, __c60, 5)]);
+      return S.Union([__S(1345, __c42, 1), __S(1957, __c61, 5)]);
     case 7:
-      return S.Record(S.String, __S(1926, __c60, 6));
+      return S.Record(S.String, __S(1958, __c61, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
           oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
-          deletedClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("deleted_classes"))),
-          newClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(544, __c17, 0).pipe(T.Body("new_sqlite_classes"))),
-          renamedClasses: S.optional(__S(865, __c27, 1).pipe(T.Body("renamed_classes"))),
-          transferredClasses: S.optional(__S(1249, __c39, 1).pipe(T.Body("transferred_classes"))),
+          deletedClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(576, __c18, 0).pipe(T.Body("new_sqlite_classes"))),
+          renamedClasses: S.optional(__S(993, __c31, 1).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(1217, __c38, 1).pipe(T.Body("transferred_classes"))),
         }),
       ).annotate({ identifier: "SingleStepMigrations" });
     case 9:
-      return S.Union([__S(1928, __c60, 8), __S(1252, __c39, 4)]);
+      return S.Union([__S(1960, __c61, 8), __S(1220, __c38, 4)]);
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10737,7 +10926,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CreateVersionResponseAnnotations" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10745,60 +10934,60 @@ function __c62(j: number): any {
           basePath: S.optional(S.NullOr(S.String).pipe(T.Body("base_path"))),
           htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
           notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(__S(1344, __c42, 0).pipe(T.Body("run_worker_first"))),
+          runWorkerFirst: S.optional(__S(1440, __c45, 0).pipe(T.Body("run_worker_first"))),
         }),
       ).annotate({ identifier: "CreateVersionRequestAssetsConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1984, __c62, 0)),
+          config: S.optional(__S(2016, __c63, 0)),
           jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CreateVersionRequestAssets" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          assets: S.optional(S.NullOr(__S(2053, __c64, 5))),
+          annotations: S.optional(S.NullOr(__S(1984, __c62, 0))),
+          assets: S.optional(S.NullOr(__S(2085, __c65, 5))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(1135, __c35, 15))),
-          cacheOptions: S.optional(S.NullOr(__S(1856, __c58, 0)).pipe(T.Body("cache_options"))),
+          bindings: S.optional(S.NullOr(__S(1263, __c39, 15))),
+          cacheOptions: S.optional(S.NullOr(__S(1888, __c59, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          containers: S.optional(S.NullOr(__S(1313, __c41, 1))),
+          containers: S.optional(S.NullOr(__S(1409, __c44, 1))),
           createdOn: S.String.pipe(T.Body("created_on")),
-          env: S.optional(S.NullOr(__S(1889, __c59, 1))),
-          exports: S.optional(S.NullOr(__S(1282, __c40, 2))),
+          env: S.optional(S.NullOr(__S(1921, __c60, 1))),
+          exports: S.optional(S.NullOr(__S(1378, __c43, 2))),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(1194, __c37, 10)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(1322, __c41, 10)).pipe(T.Body("exports_reconciliation")),
           ),
           id: S.String,
-          limits: S.optional(S.NullOr(__S(992, __c31, 0))),
+          limits: S.optional(S.NullOr(__S(1088, __c34, 0))),
           mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          migrations: S.optional(S.NullOr(__S(2055, __c64, 7))),
-          modules: S.optional(S.NullOr(__S(2049, __c64, 1))),
+          migrations: S.optional(S.NullOr(__S(2087, __c65, 7))),
+          modules: S.optional(S.NullOr(__S(2081, __c65, 1))),
           number: S.Number,
           packageDependencies: S.optional(
-            S.NullOr(__S(2051, __c64, 3)).pipe(T.Body("package_dependencies")),
+            S.NullOr(__S(2083, __c65, 3)).pipe(T.Body("package_dependencies")),
           ),
-          placement: S.optional(S.NullOr(__S(1092, __c34, 4))),
+          placement: S.optional(S.NullOr(__S(1188, __c37, 4))),
           source: S.optional(S.NullOr(S.String)),
           startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
-          urls: __S(544, __c17, 0),
+          urls: __S(576, __c18, 0),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateVersionResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10809,7 +10998,7 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "CreateVersionRequestModule" });
     case 1:
-      return S.Array(__S(2048, __c64, 0));
+      return S.Array(__S(2080, __c65, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10819,7 +11008,7 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "CreateVersionRequestPackageDependency" });
     case 3:
-      return S.Array(__S(2050, __c64, 2));
+      return S.Array(__S(2082, __c65, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -10827,24 +11016,24 @@ function __c64(j: number): any {
           htmlHandling: S.optional(S.NullOr(S.String).pipe(T.Body("html_handling"))),
           notFoundHandling: S.optional(S.NullOr(S.String).pipe(T.Body("not_found_handling"))),
           runWorkerFirst: S.optional(
-            S.NullOr(__S(1344, __c42, 0)).pipe(T.Body("run_worker_first")),
+            S.NullOr(__S(1440, __c45, 0)).pipe(T.Body("run_worker_first")),
           ),
         }),
       ).annotate({ identifier: "CreateVersionResponseAssetsConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(S.NullOr(__S(2052, __c64, 4))),
+          config: S.optional(S.NullOr(__S(2084, __c65, 4))),
           jwt: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CreateVersionResponseAssets" });
     case 6:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "SingleStepMigrationsOutput" });
     case 7:
-      return S.Union([__S(2054, __c64, 6), __S(2054, __c64, 6)]);
+      return S.Union([__S(2086, __c65, 6), __S(2086, __c65, 6)]);
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10852,11 +11041,11 @@ function __c65(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           logpush: S.Boolean,
           name: S.String,
-          observability: __S(2178, __c68, 2),
-          previewsBaseConfig: S.optional(__S(2242, __c70, 2).pipe(T.Body("previews_base_config"))),
-          subdomain: __S(2179, __c68, 3),
-          tags: __S(544, __c17, 0),
-          tailConsumers: __S(801, __c25, 1).pipe(T.Body("tail_consumers")),
+          observability: __S(2210, __c69, 2),
+          previewsBaseConfig: S.optional(__S(2274, __c71, 2).pipe(T.Body("previews_base_config"))),
+          subdomain: __S(2211, __c69, 3),
+          tags: __S(576, __c18, 0),
+          tailConsumers: __S(929, __c29, 1).pipe(T.Body("tail_consumers")),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/workers/workers", code: 200 }),
@@ -10865,7 +11054,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CreateWorkerRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10876,7 +11065,7 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(S.NullOr(__S(544, __c17, 0))),
+          destinations: S.optional(S.NullOr(__S(576, __c18, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.NullOr(S.Boolean)),
@@ -10885,7 +11074,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "WorkersObservabilityTraces2" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10897,12 +11086,12 @@ function __c67(j: number): any {
       ).annotate({ identifier: "WorkersObservabilityAgents" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(__S(544, __c17, 0)),
+          destinations: S.optional(__S(576, __c18, 0)),
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
           invocationLogs: S.optional(S.Boolean.pipe(T.Body("invocation_logs"))),
@@ -10912,7 +11101,7 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(__S(544, __c17, 0)),
+          destinations: S.optional(__S(576, __c18, 0)),
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
@@ -10924,10 +11113,10 @@ function __c68(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(1696, __c53, 0))),
-          logs: S.optional(__S(2176, __c68, 0)),
+          issues: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          logs: S.optional(__S(2208, __c69, 0)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          traces: S.optional(__S(2177, __c68, 1)),
+          traces: S.optional(__S(2209, __c69, 1)),
         }),
       ).annotate({ identifier: "CreateWorkerRequestObservability" });
     case 3:
@@ -10939,7 +11128,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreateWorkerRequestSubdomain" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10949,25 +11138,25 @@ function __c69(j: number): any {
           id: S.String,
           logpush: S.Boolean,
           name: S.String,
-          observability: __S(2243, __c70, 3),
+          observability: __S(2275, __c71, 3),
           previewsBaseConfig: S.optional(
-            S.NullOr(__S(2242, __c70, 2)).pipe(T.Body("previews_base_config")),
+            S.NullOr(__S(2274, __c71, 2)).pipe(T.Body("previews_base_config")),
           ),
-          references: __S(2252, __c70, 12),
-          subdomain: __S(2253, __c70, 13),
-          tags: __S(544, __c17, 0),
-          tailConsumers: __S(801, __c25, 1).pipe(T.Body("tail_consumers")),
+          references: __S(2284, __c71, 12),
+          subdomain: __S(2285, __c71, 13),
+          tags: __S(576, __c18, 0),
+          tailConsumers: __S(929, __c29, 1).pipe(T.Body("tail_consumers")),
           updatedOn: S.String.pipe(T.Body("updated_on")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateWorkerResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(S.NullOr(__S(544, __c17, 0))),
+          destinations: S.optional(S.NullOr(__S(576, __c18, 0))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           invocationLogs: S.optional(S.NullOr(S.Boolean).pipe(T.Body("invocation_logs"))),
@@ -10979,23 +11168,23 @@ function __c70(j: number): any {
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(2112, __c66, 0))),
-          logs: S.optional(S.NullOr(__S(2240, __c70, 0))),
+          issues: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          logs: S.optional(S.NullOr(__S(2272, __c71, 0))),
           redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(2113, __c66, 1))),
-          agents: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          traces: S.optional(S.NullOr(__S(2145, __c67, 1))),
+          agents: S.optional(S.NullOr(__S(2176, __c68, 0))),
         }),
       ).annotate({ identifier: "WorkersObservability2" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(1856, __c58, 0)).pipe(T.Body("cache_options"))),
-          env: S.optional(S.NullOr(__S(1889, __c59, 1))),
-          limits: S.optional(S.NullOr(__S(992, __c31, 0))),
+          cacheOptions: S.optional(S.NullOr(__S(1888, __c59, 0)).pipe(T.Body("cache_options"))),
+          env: S.optional(S.NullOr(__S(1921, __c60, 1))),
+          limits: S.optional(S.NullOr(__S(1088, __c34, 0))),
           logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(2241, __c70, 1))),
-          placement: S.optional(S.NullOr(__S(1092, __c34, 4))),
-          tailConsumers: S.optional(S.NullOr(__S(801, __c25, 1)).pipe(T.Body("tail_consumers"))),
+          observability: S.optional(S.NullOr(__S(2273, __c71, 1))),
+          placement: S.optional(S.NullOr(__S(1188, __c37, 4))),
+          tailConsumers: S.optional(S.NullOr(__S(929, __c29, 1)).pipe(T.Body("tail_consumers"))),
         }),
       ).annotate({ identifier: "PreviewsBaseConfig" });
     case 3:
@@ -11003,10 +11192,10 @@ function __c70(j: number): any {
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(2112, __c66, 0))),
-          logs: S.optional(S.NullOr(__S(2240, __c70, 0))),
+          issues: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          logs: S.optional(S.NullOr(__S(2272, __c71, 0))),
           redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(2113, __c66, 1))),
+          traces: S.optional(S.NullOr(__S(2145, __c67, 1))),
         }),
       ).annotate({ identifier: "CreateWorkerResponseObservability" });
     case 4:
@@ -11019,7 +11208,7 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "CreateWorkerResponseReferencesDispatchNamespaceOutbound" });
     case 5:
-      return S.Array(__S(2244, __c70, 4));
+      return S.Array(__S(2276, __c71, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -11031,7 +11220,7 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "CreateWorkerResponseReferencesDomain" });
     case 7:
-      return S.Array(__S(2246, __c70, 6));
+      return S.Array(__S(2278, __c71, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -11041,7 +11230,7 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "CreateWorkerResponseReferencesQueue" });
     case 9:
-      return S.Array(__S(2248, __c70, 8));
+      return S.Array(__S(2280, __c71, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -11050,17 +11239,17 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "CreateWorkerResponseReferencesWorker" });
     case 11:
-      return S.Array(__S(2250, __c70, 10));
+      return S.Array(__S(2282, __c71, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          dispatchNamespaceOutbounds: __S(2245, __c70, 5).pipe(
+          dispatchNamespaceOutbounds: __S(2277, __c71, 5).pipe(
             T.Body("dispatch_namespace_outbounds"),
           ),
-          domains: __S(2247, __c70, 7),
-          durableObjects: __S(2245, __c70, 5).pipe(T.Body("durable_objects")),
-          queues: __S(2249, __c70, 9),
-          workers: __S(2251, __c70, 11),
+          domains: __S(2279, __c71, 7),
+          durableObjects: __S(2277, __c71, 5).pipe(T.Body("durable_objects")),
+          queues: __S(2281, __c71, 9),
+          workers: __S(2283, __c71, 11),
         }),
       ).annotate({ identifier: "CreateWorkerResponseReferences" });
     case 13:
@@ -11074,7 +11263,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreateWorkerResponseSubdomain" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11086,7 +11275,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateZoneEdgePreviewSessionRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11106,19 +11295,19 @@ function __c72(j: number): any {
       ).annotate({ identifier: "DeleteDeploymentRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(2370, __c74, 2),
-          messages: __S(2370, __c74, 2),
+          errors: __S(2402, __c75, 2),
+          messages: __S(2402, __c75, 2),
           success: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteDomainResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11132,14 +11321,14 @@ function __c74(j: number): any {
           code: S.Number,
           documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
           message: S.String,
-          source: S.optional(S.NullOr(__S(2368, __c74, 0))),
+          source: S.optional(S.NullOr(__S(2400, __c75, 0))),
         }),
       ).annotate({ identifier: "WorkersMessage" });
     case 2:
-      return S.Array(__S(2369, __c74, 1));
+      return S.Array(__S(2401, __c75, 1));
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11158,7 +11347,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "DeleteDomainRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11178,7 +11367,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "DeleteLegacyScriptRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11186,7 +11375,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "DeleteLegacyScriptResponse" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11205,7 +11394,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "DeleteLegacyScriptSubdomainRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11230,7 +11419,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "DeleteRouteResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11251,7 +11440,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "DeleteSecretRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11269,7 +11458,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "DeleteSubdomainRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -11277,7 +11466,7 @@ function __c82(j: number): any {
       });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11297,7 +11486,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "DeleteTailRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11317,7 +11506,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "DeleteVersionRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11337,7 +11526,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "DeleteWorkerRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11346,28 +11535,28 @@ function __c86(j: number): any {
           region: S.optional(S.String),
           hostname: S.optional(S.String),
           host: S.optional(S.String),
-          target: S.optional(__S(1025, __c32, 1)),
+          target: S.optional(__S(1121, __c35, 1)),
         }),
       ).annotate({ identifier: "ScriptAndVersionSettingsItemInputPlacement" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(1920, __c60, 0)),
-          bindings: S.optional(__S(1922, __c60, 2)),
-          cacheOptions: S.optional(__S(1856, __c58, 0).pipe(T.Body("cache_options"))),
+          annotations: S.optional(__S(1952, __c61, 0)),
+          bindings: S.optional(__S(1954, __c61, 2)),
+          cacheOptions: S.optional(__S(1888, __c59, 0).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(544, __c17, 0).pipe(T.Body("compatibility_flags"))),
-          exports: S.optional(__S(1927, __c60, 7)),
+          compatibilityFlags: S.optional(__S(576, __c18, 0).pipe(T.Body("compatibility_flags"))),
+          exports: S.optional(__S(1959, __c61, 7)),
           exportsReconciliation: S.optional(
-            __S(1194, __c37, 10).pipe(T.Body("exports_reconciliation")),
+            __S(1322, __c41, 10).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(__S(992, __c31, 0)),
+          limits: S.optional(__S(1088, __c34, 0)),
           logpush: S.optional(S.Boolean),
-          migrations: S.optional(__S(1929, __c60, 9)),
-          observability: S.optional(__S(2848, __c89, 0)),
-          placement: S.optional(__S(2752, __c86, 0)),
-          tags: S.optional(S.NullOr(__S(544, __c17, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(2786, __c87, 2)).pipe(T.Body("tail_consumers"))),
+          migrations: S.optional(__S(1961, __c61, 9)),
+          observability: S.optional(__S(2880, __c90, 0)),
+          placement: S.optional(__S(2784, __c87, 0)),
+          tags: S.optional(S.NullOr(__S(576, __c18, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(2818, __c88, 2)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
         }),
       ).annotate({ identifier: "ScriptAndVersionSettingsItemInput" });
@@ -11376,7 +11565,7 @@ function __c86(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          settings: S.optional(__S(2753, __c86, 1)),
+          settings: S.optional(__S(2785, __c87, 1)),
         })
           .pipe(
             T.Http({
@@ -11390,12 +11579,12 @@ function __c86(j: number): any {
       ).annotate({ identifier: "EditLegacyScriptAndVersionSettingsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(S.NullOr(__S(544, __c17, 0))),
+          destinations: S.optional(S.NullOr(__S(576, __c18, 0))),
           enabled: S.Boolean,
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
@@ -11411,10 +11600,10 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "TailConsumersScript" });
     case 2:
-      return S.Array(__S(2785, __c87, 1));
+      return S.Array(__S(2817, __c88, 1));
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11423,47 +11612,31 @@ function __c88(j: number): any {
           region: S.optional(S.NullOr(S.String)),
           hostname: S.optional(S.NullOr(S.String)),
           host: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(1025, __c32, 1))),
+          target: S.optional(S.NullOr(__S(1121, __c35, 1))),
         }),
       ).annotate({ identifier: "EditLegacyScriptAndVersionSettingsResponsePlacement" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          bindings: S.optional(S.NullOr(__S(1135, __c35, 15))),
-          cacheOptions: S.optional(S.NullOr(__S(1856, __c58, 0)).pipe(T.Body("cache_options"))),
+          annotations: S.optional(S.NullOr(__S(1984, __c62, 0))),
+          bindings: S.optional(S.NullOr(__S(1263, __c39, 15))),
+          cacheOptions: S.optional(S.NullOr(__S(1888, __c59, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("compatibility_flags")),
           ),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(1194, __c37, 10)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(1322, __c41, 10)).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(S.NullOr(__S(992, __c31, 0))),
+          limits: S.optional(S.NullOr(__S(1088, __c34, 0))),
           logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(2848, __c89, 0))),
-          placement: S.optional(S.NullOr(__S(2816, __c88, 0))),
-          tags: S.optional(S.NullOr(__S(544, __c17, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(2786, __c87, 2)).pipe(T.Body("tail_consumers"))),
+          observability: S.optional(S.NullOr(__S(2880, __c90, 0))),
+          placement: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          tags: S.optional(S.NullOr(__S(576, __c18, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(2818, __c88, 2)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditLegacyScriptAndVersionSettingsResponse" });
-  }
-}
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(2112, __c66, 0))),
-          logs: S.optional(S.NullOr(__S(2784, __c87, 0))),
-          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(2113, __c66, 1))),
-          agents: S.optional(S.NullOr(__S(2144, __c67, 0))),
-        }),
-      ).annotate({ identifier: "WorkersObservability" });
   }
 }
 function __c90(j: number): any {
@@ -11471,13 +11644,29 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          enabled: S.Boolean,
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          issues: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          logs: S.optional(S.NullOr(__S(2816, __c88, 0))),
+          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
+          traces: S.optional(S.NullOr(__S(2145, __c67, 1))),
+          agents: S.optional(S.NullOr(__S(2176, __c68, 0))),
+        }),
+      ).annotate({ identifier: "WorkersObservability" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(1696, __c53, 0))),
-          logs: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          issues: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          logs: S.optional(S.NullOr(__S(2944, __c92, 0))),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(2913, __c91, 1))),
-          agents: S.optional(__S(2144, __c67, 0)),
+          traces: S.optional(S.NullOr(__S(2945, __c92, 1))),
+          agents: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "EditLegacyScriptSettingsRequestObservability" });
     case 1:
@@ -11486,9 +11675,9 @@ function __c90(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
           logpush: S.optional(S.Boolean),
-          observability: S.optional(__S(2880, __c90, 0)),
-          tags: S.optional(S.NullOr(__S(544, __c17, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(2786, __c87, 2)).pipe(T.Body("tail_consumers"))),
+          observability: S.optional(__S(2912, __c91, 0)),
+          tags: S.optional(S.NullOr(__S(576, __c18, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(2818, __c88, 2)).pipe(T.Body("tail_consumers"))),
         })
           .pipe(
             T.Http({
@@ -11501,12 +11690,12 @@ function __c90(j: number): any {
       ).annotate({ identifier: "EditLegacyScriptSettingsRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(__S(544, __c17, 0)),
+          destinations: S.optional(__S(576, __c18, 0)),
           enabled: S.Boolean,
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
@@ -11516,37 +11705,13 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(__S(544, __c17, 0)),
+          destinations: S.optional(__S(576, __c18, 0)),
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
           propagationPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("propagation_policy"))),
         }),
       ).annotate({ identifier: "EditLegacyScriptSettingsRequestObservabilityTraces" });
-  }
-}
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(2112, __c66, 0))),
-          logs: S.optional(S.NullOr(__S(2784, __c87, 0))),
-          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(2113, __c66, 1))),
-        }),
-      ).annotate({ identifier: "EditLegacyScriptSettingsResponseObservability" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(2944, __c92, 0))),
-          tags: S.optional(S.NullOr(__S(544, __c17, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(2786, __c87, 2)).pipe(T.Body("tail_consumers"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditLegacyScriptSettingsResponse" });
   }
 }
 function __c93(j: number): any {
@@ -11556,19 +11721,43 @@ function __c93(j: number): any {
         S.Struct({
           enabled: S.Boolean,
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(1696, __c53, 0))),
-          logs: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          issues: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          logs: S.optional(S.NullOr(__S(2816, __c88, 0))),
+          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
+          traces: S.optional(S.NullOr(__S(2145, __c67, 1))),
+        }),
+      ).annotate({ identifier: "EditLegacyScriptSettingsResponseObservability" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          logpush: S.optional(S.NullOr(S.Boolean)),
+          observability: S.optional(S.NullOr(__S(2976, __c93, 0))),
+          tags: S.optional(S.NullOr(__S(576, __c18, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(2818, __c88, 2)).pipe(T.Body("tail_consumers"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditLegacyScriptSettingsResponse" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          issues: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          logs: S.optional(S.NullOr(__S(2944, __c92, 0))),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(2913, __c91, 1))),
+          traces: S.optional(S.NullOr(__S(2945, __c92, 1))),
         }),
       ).annotate({ identifier: "ScriptSettingsItemObservability" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           logpush: S.optional(S.Boolean),
-          observability: S.optional(__S(2976, __c93, 0)),
-          tags: S.optional(S.NullOr(__S(544, __c17, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(2786, __c87, 2)).pipe(T.Body("tail_consumers"))),
+          observability: S.optional(__S(3008, __c94, 0)),
+          tags: S.optional(S.NullOr(__S(576, __c18, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(2818, __c88, 2)).pipe(T.Body("tail_consumers"))),
         }),
       ).annotate({ identifier: "ScriptSettingsItem" });
     case 2:
@@ -11577,10 +11766,10 @@ function __c93(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           serviceName: S.String.pipe(T.Label("service_name")),
           environmentName: S.String.pipe(T.Label("environment_name")),
-          errors: __S(2370, __c74, 2),
-          messages: __S(2370, __c74, 2),
+          errors: __S(2402, __c75, 2),
+          messages: __S(2402, __c75, 2),
           success: S.Boolean,
-          result: __S(2977, __c93, 1),
+          result: __S(3009, __c94, 1),
         })
           .pipe(
             T.Http({
@@ -11593,7 +11782,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "EditServiceEnvironmentSettingsRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11601,24 +11790,24 @@ function __c94(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           workerId: S.String.pipe(T.Label("worker_id")),
           deploy: S.optional(S.Boolean.pipe(T.Query())),
-          annotations: S.optional(__S(1920, __c60, 0)),
-          assets: S.optional(__S(1985, __c62, 1)),
-          bindings: S.optional(__S(1922, __c60, 2)),
-          cacheOptions: S.optional(__S(1856, __c58, 0).pipe(T.Body("cache_options"))),
+          annotations: S.optional(__S(1952, __c61, 0)),
+          assets: S.optional(__S(2017, __c63, 1)),
+          bindings: S.optional(__S(1954, __c61, 2)),
+          cacheOptions: S.optional(__S(1888, __c59, 0).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(544, __c17, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(1313, __c41, 1)),
-          env: S.optional(__S(1889, __c59, 1)),
-          exports: S.optional(__S(1927, __c60, 7)),
+          compatibilityFlags: S.optional(__S(576, __c18, 0).pipe(T.Body("compatibility_flags"))),
+          containers: S.optional(__S(1409, __c44, 1)),
+          env: S.optional(__S(1921, __c60, 1)),
+          exports: S.optional(__S(1959, __c61, 7)),
           exportsReconciliation: S.optional(
-            __S(1194, __c37, 10).pipe(T.Body("exports_reconciliation")),
+            __S(1322, __c41, 10).pipe(T.Body("exports_reconciliation")),
           ),
-          limits: S.optional(__S(928, __c29, 0)),
+          limits: S.optional(__S(1024, __c32, 0)),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(1929, __c60, 9)),
-          modules: S.optional(__S(2049, __c64, 1)),
-          packageDependencies: S.optional(__S(2051, __c64, 3).pipe(T.Body("package_dependencies"))),
-          placement: S.optional(__S(1092, __c34, 4)),
+          migrations: S.optional(__S(1961, __c61, 9)),
+          modules: S.optional(__S(2081, __c65, 1)),
+          packageDependencies: S.optional(__S(2083, __c65, 3).pipe(T.Body("package_dependencies"))),
+          placement: S.optional(__S(1188, __c37, 4)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
         })
           .pipe(
@@ -11632,7 +11821,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "EditVersionLatestRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11641,11 +11830,11 @@ function __c95(j: number): any {
           workerId: S.String.pipe(T.Label("worker_id")),
           logpush: S.Boolean,
           name: S.String,
-          observability: __S(2178, __c68, 2),
-          previewsBaseConfig: S.optional(__S(2242, __c70, 2).pipe(T.Body("previews_base_config"))),
-          subdomain: __S(2179, __c68, 3),
-          tags: __S(544, __c17, 0),
-          tailConsumers: __S(801, __c25, 1).pipe(T.Body("tail_consumers")),
+          observability: __S(2210, __c69, 2),
+          previewsBaseConfig: S.optional(__S(2274, __c71, 2).pipe(T.Body("previews_base_config"))),
+          subdomain: __S(2211, __c69, 3),
+          tags: __S(576, __c18, 0),
+          tailConsumers: __S(929, __c29, 1).pipe(T.Body("tail_consumers")),
         })
           .pipe(
             T.Http({
@@ -11658,7 +11847,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "EditWorkerRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11676,7 +11865,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "GetAccountSettingsRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11687,7 +11876,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "GetAccountSettingsResponse" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11707,7 +11896,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "GetDeploymentRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11726,7 +11915,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "GetDomainRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11744,7 +11933,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GetDomainResponse" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11763,7 +11952,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "GetLegacyScriptRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11782,7 +11971,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "GetLegacyScriptAndVersionSettingsRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11801,7 +11990,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "GetLegacyScriptContentRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11811,7 +12000,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "GetLegacyScriptContentResponse" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11830,7 +12019,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "GetLegacyScriptSettingsRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11849,7 +12038,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "GetLegacyScriptSubdomainRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11868,7 +12057,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "GetLegacyScriptUsageModelRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11880,12 +12069,12 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          userLimits: S.optional(S.NullOr(__S(3456, __c108, 0)).pipe(T.Body("user_limits"))),
+          userLimits: S.optional(S.NullOr(__S(3488, __c109, 0)).pipe(T.Body("user_limits"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetLegacyScriptUsageModelResponse" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11907,14 +12096,14 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(1440, __c45, 0))),
+          metadata: S.optional(S.NullOr(__S(1536, __c48, 0))),
           number: S.optional(S.NullOr(S.Number)),
-          resources: __S(1378, __c43, 2),
+          resources: __S(1474, __c46, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetLegacyScriptVersionResponse" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11929,7 +12118,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetRouteRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11948,7 +12137,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GetScriptScheduleRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11959,16 +12148,16 @@ function __c112(j: number): any {
         }),
       ).annotate({ identifier: "WorkersSchedule" });
     case 1:
-      return S.Array(__S(3584, __c112, 0));
+      return S.Array(__S(3616, __c113, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          schedules: __S(3585, __c112, 1),
+          schedules: __S(3617, __c113, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetScriptScheduleResponse" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11989,15 +12178,15 @@ function __c113(j: number): any {
       ).annotate({ identifier: "GetSecretRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(448, __c14, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(480, __c15, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSecretResponse" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12017,7 +12206,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetServiceEnvironmentContentRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12037,7 +12226,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetServiceEnvironmentSettingsRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12051,7 +12240,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "GetSubdomainRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12061,7 +12250,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GetSubdomainResponse" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12082,7 +12271,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetVersionRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12102,7 +12291,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetVersionLatestRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12121,7 +12310,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetWorkerRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12145,26 +12334,26 @@ function __c122(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(674, __c21, 2))),
+          annotations: S.optional(S.NullOr(__S(706, __c22, 2))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
           source: S.String,
           strategy: S.String,
-          versions: __S(673, __c21, 1),
+          versions: __S(705, __c22, 1),
         }),
       ).annotate({ identifier: "WorkersDeploymentOutput" });
     case 2:
-      return S.Array(__S(3905, __c122, 1));
+      return S.Array(__S(3937, __c123, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deployments: __S(3906, __c122, 2),
+          deployments: __S(3938, __c123, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDeploymentsResponse" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12196,17 +12385,17 @@ function __c123(j: number): any {
         }),
       ).annotate({ identifier: "WorkersDomain" });
     case 2:
-      return S.Array(__S(3937, __c123, 1));
+      return S.Array(__S(3969, __c124, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(3938, __c123, 2).pipe(T.EnvelopePayload()),
+          result: __S(3970, __c124, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDomainsResponse" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12220,15 +12409,15 @@ function __c124(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(1856, __c58, 0)).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(S.NullOr(__S(1888, __c59, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("compatibility_flags")),
           ),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(1282, __c40, 2))),
-          handlers: S.optional(S.NullOr(__S(544, __c17, 0))),
+          exports: S.optional(S.NullOr(__S(1378, __c43, 2))),
+          handlers: S.optional(S.NullOr(__S(576, __c18, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
           id: S.optional(S.NullOr(S.String)),
@@ -12236,41 +12425,27 @@ function __c124(j: number): any {
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(1409, __c44, 1)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(2848, __c89, 0))),
+          namedHandlers: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(2880, __c90, 0))),
           placement: S.optional(S.NullOr(__S(4040, __c126, 8))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
           tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(544, __c17, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(2786, __c87, 2)).pipe(T.Body("tail_consumers"))),
+          tags: S.optional(S.NullOr(__S(576, __c18, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(2818, __c88, 2)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          routes: S.optional(S.NullOr(__S(4001, __c125, 1))),
+          routes: S.optional(S.NullOr(__S(4065, __c127, 1))),
         }),
       ).annotate({ identifier: "ListLegacyScriptsResponseResultItem" });
     case 2:
-      return S.Array(__S(3969, __c124, 1));
+      return S.Array(__S(4001, __c125, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(3970, __c124, 2).pipe(T.EnvelopePayload()),
+          result: __S(4002, __c125, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLegacyScriptsResponse" });
-  }
-}
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          pattern: S.String,
-          script: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "WorkersRoute" });
-    case 1:
-      return S.Array(__S(4000, __c125, 0));
   }
 }
 function __c126(j: number): any {
@@ -12338,7 +12513,7 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          target: __S(1025, __c32, 1),
+          target: __S(1121, __c35, 1),
           lastAnalyzedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_analyzed_at"))),
           status: S.optional(S.NullOr(S.String)),
         }),
@@ -12353,11 +12528,25 @@ function __c126(j: number): any {
         __S(4037, __c126, 5),
         __S(4038, __c126, 6),
         __S(4039, __c126, 7),
-        __S(1056, __c33, 0),
+        __S(1152, __c36, 0),
       ]);
   }
 }
 function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          pattern: S.String,
+          script: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WorkersRoute" });
+    case 1:
+      return S.Array(__S(4064, __c127, 0));
+  }
+}
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12381,21 +12570,21 @@ function __c127(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(1440, __c45, 0))),
+          metadata: S.optional(S.NullOr(__S(1536, __c48, 0))),
           number: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "VersionItemShort" });
     case 2:
-      return S.Array(__S(4065, __c127, 1));
+      return S.Array(__S(4097, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(S.NullOr(__S(4066, __c127, 2))),
+          items: S.optional(S.NullOr(__S(4098, __c128, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLegacyScriptVersionsResponse" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12418,25 +12607,25 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "PlacementRegion" });
     case 2:
-      return S.Array(__S(4097, __c128, 1));
+      return S.Array(__S(4129, __c129, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          regions: __S(4098, __c128, 2),
+          regions: __S(4130, __c129, 2),
         }),
       ).annotate({ identifier: "PlacementProvider" });
     case 4:
-      return S.Array(__S(4099, __c128, 3));
+      return S.Array(__S(4131, __c129, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          providers: __S(4100, __c128, 4),
+          providers: __S(4132, __c129, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPlacementRegionsResponse" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12449,13 +12638,13 @@ function __c129(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(4001, __c125, 1).pipe(T.EnvelopePayload()),
+          result: __S(4065, __c127, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRoutesResponse" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12473,17 +12662,17 @@ function __c130(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSecretsRequest" });
     case 1:
-      return S.Array(__S(448, __c14, 0));
+      return S.Array(__S(480, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(4161, __c130, 1).pipe(T.EnvelopePayload()),
+          result: __S(4193, __c131, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSecretsResponse" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12502,7 +12691,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "ListTailRequest" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12514,7 +12703,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "ListTailResponse" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12536,52 +12725,52 @@ function __c133(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          assets: S.optional(S.NullOr(__S(2053, __c64, 5))),
+          annotations: S.optional(S.NullOr(__S(1984, __c62, 0))),
+          assets: S.optional(S.NullOr(__S(2085, __c65, 5))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(1135, __c35, 15))),
-          cacheOptions: S.optional(S.NullOr(__S(1856, __c58, 0)).pipe(T.Body("cache_options"))),
+          bindings: S.optional(S.NullOr(__S(1263, __c39, 15))),
+          cacheOptions: S.optional(S.NullOr(__S(1888, __c59, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(576, __c18, 0)).pipe(T.Body("compatibility_flags")),
           ),
-          containers: S.optional(S.NullOr(__S(1313, __c41, 1))),
+          containers: S.optional(S.NullOr(__S(1409, __c44, 1))),
           createdOn: S.String.pipe(T.Body("created_on")),
-          env: S.optional(S.NullOr(__S(1889, __c59, 1))),
-          exports: S.optional(S.NullOr(__S(1282, __c40, 2))),
+          env: S.optional(S.NullOr(__S(1921, __c60, 1))),
+          exports: S.optional(S.NullOr(__S(1378, __c43, 2))),
           exportsReconciliation: S.optional(
-            S.NullOr(__S(1194, __c37, 10)).pipe(T.Body("exports_reconciliation")),
+            S.NullOr(__S(1322, __c41, 10)).pipe(T.Body("exports_reconciliation")),
           ),
           id: S.String,
-          limits: S.optional(S.NullOr(__S(992, __c31, 0))),
+          limits: S.optional(S.NullOr(__S(1088, __c34, 0))),
           mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          migrations: S.optional(S.NullOr(__S(2055, __c64, 7))),
-          modules: S.optional(S.NullOr(__S(2049, __c64, 1))),
+          migrations: S.optional(S.NullOr(__S(2087, __c65, 7))),
+          modules: S.optional(S.NullOr(__S(2081, __c65, 1))),
           number: S.Number,
           packageDependencies: S.optional(
-            S.NullOr(__S(2051, __c64, 3)).pipe(T.Body("package_dependencies")),
+            S.NullOr(__S(2083, __c65, 3)).pipe(T.Body("package_dependencies")),
           ),
-          placement: S.optional(S.NullOr(__S(1092, __c34, 4))),
+          placement: S.optional(S.NullOr(__S(1188, __c37, 4))),
           source: S.optional(S.NullOr(S.String)),
           startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
-          urls: __S(544, __c17, 0),
+          urls: __S(576, __c18, 0),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }),
       ).annotate({ identifier: "WorkersVersionOutput" });
     case 2:
-      return S.Array(__S(4257, __c133, 1));
+      return S.Array(__S(4289, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(4258, __c133, 2).pipe(T.EnvelopePayload()),
+          result: __S(4290, __c134, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListVersionsResponse" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12603,29 +12792,29 @@ function __c134(j: number): any {
           id: S.String,
           logpush: S.Boolean,
           name: S.String,
-          observability: __S(2243, __c70, 3),
+          observability: __S(2275, __c71, 3),
           previewsBaseConfig: S.optional(
-            S.NullOr(__S(2242, __c70, 2)).pipe(T.Body("previews_base_config")),
+            S.NullOr(__S(2274, __c71, 2)).pipe(T.Body("previews_base_config")),
           ),
-          references: __S(2252, __c70, 12),
-          subdomain: __S(2253, __c70, 13),
-          tags: __S(544, __c17, 0),
-          tailConsumers: __S(801, __c25, 1).pipe(T.Body("tail_consumers")),
+          references: __S(2284, __c71, 12),
+          subdomain: __S(2285, __c71, 13),
+          tags: __S(576, __c18, 0),
+          tailConsumers: __S(929, __c29, 1).pipe(T.Body("tail_consumers")),
           updatedOn: S.String.pipe(T.Body("updated_on")),
         }),
       ).annotate({ identifier: "Worker" });
     case 2:
-      return S.Array(__S(4289, __c134, 1));
+      return S.Array(__S(4321, __c135, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(4290, __c134, 2).pipe(T.EnvelopePayload()),
+          result: __S(4322, __c135, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWorkersResponse" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12661,17 +12850,17 @@ function __c135(j: number): any {
         }),
       ).annotate({ identifier: "SearchScriptResponseResultItem" });
     case 2:
-      return S.Array(__S(4321, __c135, 1));
+      return S.Array(__S(4353, __c136, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(4322, __c135, 2).pipe(T.EnvelopePayload()),
+          result: __S(4354, __c136, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchScriptResponse" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -12680,7 +12869,7 @@ function __c136(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          filters: S.optional(__S(4352, __c136, 0)),
+          filters: S.optional(__S(4384, __c137, 0)),
         })
           .pipe(
             T.Http({
@@ -12693,7 +12882,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "StartTailRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12713,7 +12902,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "UpdateAccountSettingsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12729,168 +12918,6 @@ function __c138(j: number): any {
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/workers/domains", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateDomainRequest" });
-  }
-}
-function __c139(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          scriptName: S.String.pipe(T.Label("script_name")),
-          bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
-          files: S.optional(S.Unknown.pipe(T.FormDataFile())),
-          metadata: __S(1504, __c47, 0).pipe(
-            T.KeyDictionary({
-              abrLevel: "abr_level",
-              allowedDestinationAddresses: "allowed_destination_addresses",
-              allowedSenderAddresses: "allowed_sender_addresses",
-              appId: "app_id",
-              authorEmail: "author_email",
-              authorId: "author_id",
-              bodyPart: "body_part",
-              bucketName: "bucket_name",
-              bytesRead: "bytes_read",
-              cacheOptions: "cache_options",
-              capnpSchema: "capnp_schema",
-              certId: "cert_id",
-              certificateId: "certificate_id",
-              className: "class_name",
-              compatibilityDate: "compatibility_date",
-              compatibilityFlags: "compatibility_flags",
-              contentBase64: "content_base64",
-              contentType: "content_type",
-              cpuMs: "cpu_ms",
-              createdOn: "created_on",
-              crossAccountGrant: "cross_account_grant",
-              crossVersionCache: "cross_version_cache",
-              databaseId: "database_id",
-              defaultUsageModel: "default_usage_model",
-              deletedClasses: "deleted_classes",
-              deliveryDelay: "delivery_delay",
-              destinationAddress: "destination_address",
-              destinationConf: "destination_conf",
-              dispatchNamespace: "dispatch_namespace",
-              documentationUrl: "documentation_url",
-              enableTimer: "enable_timer",
-              entryPoint: "entry_point",
-              environmentIsDefault: "environment_is_default",
-              environmentName: "environment_name",
-              errorMessage: "error_message",
-              exchangeUrl: "exchange_url",
-              expiresAt: "expires_at",
-              fromScript: "from_script",
-              greenCompute: "green_compute",
-              hasAssets: "has_assets",
-              hasModules: "has_modules",
-              headSamplingRate: "head_sampling_rate",
-              htmlHandling: "html_handling",
-              indexName: "index_name",
-              instanceName: "instance_name",
-              invocationLogs: "invocation_logs",
-              keepAssets: "keep_assets",
-              keepBindings: "keep_bindings",
-              keyBase64: "key_base64",
-              keyJwk: "key_jwk",
-              lastAnalyzedAt: "last_analyzed_at",
-              lastComplete: "last_complete",
-              lastDeployedFrom: "last_deployed_from",
-              lastError: "last_error",
-              mainModule: "main_module",
-              migrationTag: "migration_tag",
-              minimalMode: "minimal_mode",
-              mitigationTimeout: "mitigation_timeout",
-              modifiedOn: "modified_on",
-              namedHandlers: "named_handlers",
-              namespaceId: "namespace_id",
-              networkId: "network_id",
-              newClasses: "new_classes",
-              newSqliteClasses: "new_sqlite_classes",
-              newTag: "new_tag",
-              notFoundHandling: "not_found_handling",
-              oldName: "old_name",
-              oldTag: "old_tag",
-              perPage: "per_page",
-              placementMode: "placement_mode",
-              placementStatus: "placement_status",
-              previewToken: "preview_token",
-              previewsEnabled: "previews_enabled",
-              propagationPolicy: "propagation_policy",
-              queueName: "queue_name",
-              renamedClasses: "renamed_classes",
-              resultInfo: "result_info",
-              rowsRead: "rows_read",
-              runWorkerFirst: "run_worker_first",
-              scriptName: "script_name",
-              scriptRuntime: "script_runtime",
-              secretName: "secret_name",
-              serveDirectly: "serve_directly",
-              serviceId: "service_id",
-              serviceName: "service_name",
-              startupTimeMs: "startup_time_ms",
-              storeId: "store_id",
-              streamingTailConsumers: "streaming_tail_consumers",
-              tailConsumers: "tail_consumers",
-              tailUrl: "tail_url",
-              totalCount: "total_count",
-              transferredClasses: "transferred_classes",
-              tunnelId: "tunnel_id",
-              usageModel: "usage_model",
-              versionId: "version_id",
-              versionTags: "version_tags",
-              workersDev: "workers_dev",
-              workflowName: "workflow_name",
-              zoneId: "zone_id",
-              zoneName: "zone_name",
-              renamedTo: "renamed_to",
-              transferredTo: "transferred_to",
-              transferFrom: "transfer_from",
-            }),
-          ),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/workers/scripts/{script_name}",
-              code: 200,
-              contentType: "multipart",
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateLegacyScriptRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(1856, __c58, 0)).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(
-            S.NullOr(__S(544, __c17, 0)).pipe(T.Body("compatibility_flags")),
-          ),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(1282, __c40, 2))),
-          handlers: S.optional(S.NullOr(__S(544, __c17, 0))),
-          hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
-          hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
-          id: S.optional(S.NullOr(S.String)),
-          lastDeployedFrom: S.optional(S.NullOr(S.String).pipe(T.Body("last_deployed_from"))),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(1409, __c44, 1)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(2848, __c89, 0))),
-          placement: S.optional(S.NullOr(__S(4040, __c126, 8))),
-          placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
-          placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
-          tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(544, __c17, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(2786, __c87, 2)).pipe(T.Body("tail_consumers"))),
-          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          entryPoint: S.optional(S.NullOr(S.String).pipe(T.Body("entry_point"))),
-          startupTimeMs: S.Number.pipe(T.Body("startup_time_ms")),
-          deploymentId: S.optional(S.NullOr(S.String).pipe(T.Body("deployment_id"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateLegacyScriptResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
