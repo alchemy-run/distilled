@@ -883,7 +883,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          refs: __S(64, __c8, 0).pipe(T.Query()),
+          refs: __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v4/projects/{id}/repository/merge_base", code: 200 }),
         ),
@@ -936,7 +936,7 @@ function __c7(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           path: S.optional(S.String.pipe(T.Query())),
           include_lfs_blobs: S.optional(S.Boolean.pipe(T.Query())),
-          exclude_paths: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          exclude_paths: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v4/projects/{id}/repository/archive", code: 200 }),
         ),

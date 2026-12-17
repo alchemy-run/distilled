@@ -1385,8 +1385,8 @@ function __c3(j: number): any {
           version: S.optional(S.String.pipe(T.Query())),
           description: S.optional(S.String.pipe(T.Query())),
           valid_time_duration_seconds: S.optional(S.Number.pipe(T.Query())),
-          components: S.optional(__S(2, __c1, 0).pipe(T.Query())),
-          architectures: S.optional(__S(2, __c1, 0).pipe(T.Query())),
+          components: S.optional(__S(2, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          architectures: S.optional(__S(2, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1647,8 +1647,8 @@ function __c16(j: number): any {
           version: S.optional(S.String.pipe(T.Query())),
           description: S.optional(S.String.pipe(T.Query())),
           valid_time_duration_seconds: S.optional(S.Number.pipe(T.Query())),
-          components: S.optional(__S(2, __c1, 0).pipe(T.Query())),
-          architectures: S.optional(__S(2, __c1, 0).pipe(T.Query())),
+          components: S.optional(__S(2, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          architectures: S.optional(__S(2, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1749,8 +1749,8 @@ function __c21(j: number): any {
           version: S.optional(S.String.pipe(T.Query())),
           description: S.optional(S.String.pipe(T.Query())),
           valid_time_duration_seconds: S.optional(S.Number.pipe(T.Query())),
-          components: S.optional(__S(2, __c1, 0).pipe(T.Query())),
-          architectures: S.optional(__S(2, __c1, 0).pipe(T.Query())),
+          components: S.optional(__S(2, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          architectures: S.optional(__S(2, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v4/projects/{id}/debian_distributions", code: 200 }),
         ),
@@ -1866,8 +1866,8 @@ function __c27(j: number): any {
           version: S.optional(S.String.pipe(T.Query())),
           description: S.optional(S.String.pipe(T.Query())),
           valid_time_duration_seconds: S.optional(S.Number.pipe(T.Query())),
-          components: S.optional(__S(2, __c1, 0).pipe(T.Query())),
-          architectures: S.optional(__S(2, __c1, 0).pipe(T.Query())),
+          components: S.optional(__S(2, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          architectures: S.optional(__S(2, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v4/groups/{id}/-/debian_distributions", code: 200 }),
         ),

@@ -26,7 +26,6 @@ const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-const COMMA_DELIMITED_TRAIT = "com.microsoft.graph#commaDelimited";
 
 /** Microsoft Graph's provider spec for the shared smithy→SDK compiler. */
 const graphSpec: SdkSpec = {
@@ -49,9 +48,6 @@ const graphSpec: SdkSpec = {
   // unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
-    // `$select` / `$expand` / `$orderby`: one comma-joined value (convert
-    // stamps them from the spec's `explode: false`).
-    [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
   },
 
   // Unions surface as TS type unions over an opaque schema — the protocol

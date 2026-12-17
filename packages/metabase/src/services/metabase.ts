@@ -33291,7 +33291,7 @@ function __c589(j: number): any {
           zoom: S.Number.pipe(T.Label()),
           x: S.Number.pipe(T.Label()),
           y: S.Number.pipe(T.Label()),
-          query: __S(5062, __c158, 6).pipe(T.Query()),
+          query: __S(5062, __c158, 6).pipe(T.Query(), T.QueryParams()),
           latField: __S(21376, __c668, 0).pipe(T.Query()),
           lonField: __S(21376, __c668, 0).pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/api/tiles/{zoom}/{x}/{y}", code: 200 })),

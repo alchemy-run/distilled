@@ -85,8 +85,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(0, __c0, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(0, __c0, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(0, __c0, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(0, __c0, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/privacy", code: 200 })),
       ).annotate({ identifier: "GetPrivacyRequest" });
   }

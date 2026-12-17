@@ -41977,7 +41977,7 @@ function __c180(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collection_id: S.Number.pipe(T.Label()),
-          keys: S.optional(__S(2576, __c161, 0).pipe(T.Query())),
+          keys: S.optional(__S(2576, __c161, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(

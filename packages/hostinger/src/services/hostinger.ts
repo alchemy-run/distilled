@@ -26083,7 +26083,7 @@ function __c200(j: number): any {
           period: S.optional(S.String.pipe(T.Query())),
           from_line: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          levels: S.optional(__S(17920, __c560, 0).pipe(T.Query())),
+          levels: S.optional(__S(17920, __c560, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -27951,7 +27951,7 @@ function __c270(j: number): any {
           max_depth: S.optional(S.Number.pipe(T.Query())),
           max_items: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          file_types: S.optional(__S(17920, __c560, 0).pipe(T.Query())),
+          file_types: S.optional(__S(17920, __c560, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -28254,9 +28254,9 @@ function __c282(j: number): any {
         S.Struct({
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          order_ids: S.optional(__S(9056, __c283, 0).pipe(T.Query())),
-          states: S.optional(__S(17920, __c560, 0).pipe(T.Query())),
-          website_types: S.optional(__S(17920, __c560, 0).pipe(T.Query())),
+          order_ids: S.optional(__S(9056, __c283, 0).pipe(T.Query(), T.CommaDelimited())),
+          states: S.optional(__S(17920, __c560, 0).pipe(T.Query(), T.CommaDelimited())),
+          website_types: S.optional(__S(17920, __c560, 0).pipe(T.Query(), T.CommaDelimited())),
           domain: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/agency-hosting/v1/websites", code: 200 })),
       ).annotate({ identifier: "ListAgencyHostingAgencyPlanWebsitesV1Request" });
@@ -29387,7 +29387,7 @@ function __c324(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
-          types: S.optional(__S(17920, __c560, 0).pipe(T.Query())),
+          types: S.optional(__S(17920, __c560, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -29641,7 +29641,7 @@ function __c331(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
-          types: S.optional(__S(17920, __c560, 0).pipe(T.Query())),
+          types: S.optional(__S(17920, __c560, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -29728,7 +29728,7 @@ function __c334(j: number): any {
           domain: S.String.pipe(T.Label()),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          states: S.optional(__S(17920, __c560, 0).pipe(T.Query())),
+          states: S.optional(__S(17920, __c560, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -30105,9 +30105,9 @@ function __c346(j: number): any {
         S.Struct({
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          order_ids: S.optional(__S(9056, __c283, 0).pipe(T.Query())),
-          types: S.optional(__S(17920, __c560, 0).pipe(T.Query())),
-          website_domains: S.optional(__S(20416, __c638, 0).pipe(T.Query())),
+          order_ids: S.optional(__S(9056, __c283, 0).pipe(T.Query(), T.CommaDelimited())),
+          types: S.optional(__S(17920, __c560, 0).pipe(T.Query(), T.CommaDelimited())),
+          website_domains: S.optional(__S(20416, __c638, 0).pipe(T.Query(), T.CommaDelimited())),
           is_in_effect: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/hosting/v1/service-notices", code: 200 })),
       ).annotate({ identifier: "ListHostingServiceNoticesV1Request" });
@@ -30364,7 +30364,7 @@ function __c354(j: number): any {
           order_id: S.optional(S.Number.pipe(T.Query())),
           is_enabled: S.optional(S.Boolean.pipe(T.Query())),
           domain: S.optional(S.String.pipe(T.Query())),
-          website_types: S.optional(__S(17920, __c560, 0).pipe(T.Query())),
+          website_types: S.optional(__S(17920, __c560, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/hosting/v1/websites", code: 200 })),
       ).annotate({ identifier: "ListHostingWebsitesV1Request" });
     case 1:

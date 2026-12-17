@@ -5903,7 +5903,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/shell/{id}/output", code: 200 })),
@@ -5961,7 +5961,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           targets: __S(1216, __c38, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/plugin/update", code: 200 })),
       ).annotate({ identifier: "UpdatePluginRequest" });
@@ -6006,7 +6006,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ptyID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           title: S.optional(S.String),
           size: S.optional(__S(512, __c16, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/pty/{ptyID}", code: 200 })),
@@ -6046,7 +6046,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/vcs/base", code: 200 })),
       ).annotate({ identifier: "VcsBaseRequest" });
     case 1:
@@ -6071,7 +6071,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           mode: S.String.pipe(T.Query()),
           base: S.optional(S.String.pipe(T.Query())),
           context: S.optional(S.String.pipe(T.Query())),
@@ -6092,7 +6092,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           provider: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/api/vcs/init", code: 200 })),
       ).annotate({ identifier: "VcsInitRequest" });
@@ -6103,7 +6103,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/vcs/status", code: 200 })),
       ).annotate({ identifier: "VcsStatusRequest" });
     case 1:
@@ -6131,7 +6131,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/websearch/provider", code: 200 })),
       ).annotate({ identifier: "WebsearchProvidersRequest" });
     case 1:
@@ -6157,7 +6157,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           query: S.String,
           providerID: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/websearch", code: 200 })),
@@ -6241,7 +6241,7 @@ function __c27(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           code: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -6281,7 +6281,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           methodID: S.String,
           label: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -6321,7 +6321,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           methodID: S.String,
           answer: S.optional(S.NullOr(__S(992, __c31, 0))),
           label: S.optional(S.NullOr(S.String)),
@@ -6450,7 +6450,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           command: S.optional(S.String),
           args: S.optional(__S(1216, __c38, 0)),
           cwd: S.optional(S.String),
@@ -6737,7 +6737,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           command: S.String,
           cwd: S.optional(S.String),
           timeout: S.optional(S.Number),
@@ -6831,7 +6831,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/debug/location", code: 200 })),
       ).annotate({ identifier: "DebugLocationEvictRequest" });
   }
@@ -6852,7 +6852,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           query: S.String.pipe(T.Query()),
           type: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
@@ -6976,7 +6976,7 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/agent/{agentID}", code: 200 })),
       ).annotate({ identifier: "GetAgentRequest" });
     case 1:
@@ -7061,7 +7061,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/config", code: 200 })),
       ).annotate({ identifier: "GetConfigRequest" });
     case 1:
@@ -7078,7 +7078,7 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/integration/{integrationID}", code: 200 })),
       ).annotate({ identifier: "GetIntegrationRequest" });
     case 1:
@@ -7128,7 +7128,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/location", code: 200 })),
       ).annotate({ identifier: "GetLocationRequest" });
     case 1:
@@ -7154,7 +7154,7 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           providerID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/provider/{providerID}", code: 200 })),
       ).annotate({ identifier: "GetProviderRequest" });
     case 1:
@@ -7213,7 +7213,7 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ptyID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/pty/{ptyID}", code: 200 })),
       ).annotate({ identifier: "GetPtyRequest" });
   }
@@ -7341,7 +7341,7 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/shell/{id}", code: 200 })),
       ).annotate({ identifier: "GetShellRequest" });
   }
@@ -7351,7 +7351,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/vcs", code: 200 })),
       ).annotate({ identifier: "GetVcsRequest" });
     case 1:
@@ -7384,7 +7384,7 @@ function __c89(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7408,7 +7408,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           methodID: S.String,
           answer: S.optional(S.NullOr(__S(992, __c31, 0))),
           label: S.optional(S.NullOr(S.String)),
@@ -7428,7 +7428,7 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           key: S.String,
           answer: S.optional(S.NullOr(__S(992, __c31, 0))),
           label: S.optional(S.NullOr(S.String)),
@@ -7449,7 +7449,7 @@ function __c92(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7472,7 +7472,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/agent", code: 200 })),
       ).annotate({ identifier: "ListAgentRequest" });
     case 1:
@@ -7491,7 +7491,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/command", code: 200 })),
       ).annotate({ identifier: "ListCommandRequest" });
     case 1:
@@ -7535,7 +7535,7 @@ function __c96(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7575,7 +7575,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/form", code: 200 })),
       ).annotate({ identifier: "ListFormRequest" });
     case 1:
@@ -7598,7 +7598,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           path: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/fs/list", code: 200 })),
       ).annotate({ identifier: "ListFsRequest" });
@@ -7609,7 +7609,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/integration", code: 200 })),
       ).annotate({ identifier: "ListIntegrationRequest" });
     case 1:
@@ -7628,7 +7628,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/mcp", code: 200 })),
       ).annotate({ identifier: "ListMcpRequest" });
     case 1:
@@ -7656,7 +7656,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           types: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/model", code: 200 })),
       ).annotate({ identifier: "ListModelRequest" });
@@ -7831,7 +7831,7 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/permission/request", code: 200 })),
       ).annotate({ identifier: "ListPermissionRequestRequest" });
     case 1:
@@ -7893,7 +7893,7 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/plugin", code: 200 })),
       ).annotate({ identifier: "ListPluginRequest" });
   }
@@ -7961,7 +7961,7 @@ function __c113(j: number): any {
         S.Struct({
           integrationID: S.String.pipe(T.Label()),
           attemptID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7977,7 +7977,7 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/provider", code: 200 })),
       ).annotate({ identifier: "ListProviderRequest" });
     case 1:
@@ -7996,7 +7996,7 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/pty", code: 200 })),
       ).annotate({ identifier: "ListPtyRequest" });
     case 1:
@@ -8015,7 +8015,7 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/reference", code: 200 })),
       ).annotate({ identifier: "ListReferenceRequest" });
     case 1:
@@ -8159,7 +8159,7 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/shell", code: 200 })),
       ).annotate({ identifier: "ListShellRequest" });
     case 1:
@@ -8178,7 +8178,7 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/skill", code: 200 })),
       ).annotate({ identifier: "ListSkillRequest" });
     case 1:
@@ -8222,7 +8222,7 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           search: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/vcs/branch", code: 200 })),
@@ -8272,7 +8272,7 @@ function __c130(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/mcp/resource", code: 200 })),
       ).annotate({ identifier: "McpResourceCatalogRequest" });
     case 1:
@@ -8320,7 +8320,7 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/model/default", code: 200 })),
       ).annotate({ identifier: "ModelDefaultRequest" });
     case 1:
@@ -8349,7 +8349,7 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           id: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/api/plugin/gui", code: 200 })),
       ).annotate({ identifier: "PluginGuiRequest" });
@@ -8377,7 +8377,7 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ptyID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "POST", uri: "/api/pty/{ptyID}/connect-token", code: 200 })),
       ).annotate({ identifier: "PtyConnectTokenRequest" });
     case 1:
@@ -8401,7 +8401,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/fs/read/*", code: 200 })),
       ).annotate({ identifier: "ReadFsRequest" });
   }
@@ -8455,7 +8455,7 @@ function __c140(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ptyID: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/pty/{ptyID}", code: 200 })),
       ).annotate({ identifier: "RemovePtyRequest" });
   }
@@ -8476,7 +8476,7 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/shell/{id}", code: 200 })),
       ).annotate({ identifier: "RemoveShellRequest" });
   }
@@ -8537,7 +8537,7 @@ function __c146(j: number): any {
         S.Struct({
           rpcID: S.String.pipe(T.Label()),
           method: S.String.pipe(T.Label()),
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           input: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/api/rpc/{rpcID}/{method}", code: 200 })),
       ).annotate({ identifier: "RpcCallRequest" });
@@ -8585,7 +8585,7 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(3104, __c97, 0).pipe(T.Query())),
+          location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           target: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/plugin/check", code: 200 })),
       ).annotate({ identifier: "CheckPluginRequest" });

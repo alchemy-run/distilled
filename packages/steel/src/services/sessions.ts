@@ -4958,7 +4958,7 @@ function __c24(j: number): any {
           createdAfter: S.optional(S.String.pipe(T.Query())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           signal: S.optional(__S(85, __c5, 5).pipe(T.Query())),
-          metadata: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          metadata: S.optional(__S(64, __c4, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/sessions", code: 200 })),
       ).annotate({ identifier: "ListSessionsRequest" });
     case 1:

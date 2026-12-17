@@ -1888,7 +1888,7 @@ function __c11(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           hook_id: S.Number.pipe(T.Label()),
-          status: S.optional(__S(48, __c12, 0).pipe(T.Query())),
+          status: S.optional(__S(48, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
           per_page: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -2044,7 +2044,7 @@ function __c19(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           hook_id: S.Number.pipe(T.Label()),
-          status: S.optional(__S(48, __c12, 0).pipe(T.Query())),
+          status: S.optional(__S(48, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
           per_page: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(

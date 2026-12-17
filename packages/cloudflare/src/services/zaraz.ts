@@ -1889,7 +1889,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          ids: __S(320, __c10, 0).pipe(T.Query()),
+          ids: __S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited()),
         })
           .pipe(
             T.Http({

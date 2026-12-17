@@ -8687,7 +8687,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(3712, __c116, 0).pipe(T.Query())),
+          include: S.optional(__S(3712, __c116, 0).pipe(T.Query(), T.CommaDelimited())),
           teamId: S.optional(S.String.pipe(T.Query())),
           xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
         }).pipe(T.Http({ method: "GET", uri: "/limits", code: 200 })),
@@ -8908,7 +8908,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          include: S.optional(__S(3712, __c116, 0).pipe(T.Query())),
+          include: S.optional(__S(3712, __c116, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/network", code: 200 })),
       ).annotate({ identifier: "GetNetworkPolicyRequest" });
   }
@@ -9437,7 +9437,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(3712, __c116, 0).pipe(T.Query())),
+          include: S.optional(__S(3712, __c116, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
   }
@@ -10565,7 +10565,7 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          include: S.optional(__S(3712, __c116, 0).pipe(T.Query())),
+          include: S.optional(__S(3712, __c116, 0).pipe(T.Query(), T.CommaDelimited())),
           mode: S.optional(S.String),
           allow: S.optional(__S(3808, __c119, 0)),
           inbound: S.optional(S.String),
@@ -10911,7 +10911,7 @@ function __c91(j: number): any {
         S.Struct({
           environmentId: S.String.pipe(T.Label()),
           org: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(3712, __c116, 0).pipe(T.Query())),
+          include: S.optional(__S(3712, __c116, 0).pipe(T.Query(), T.CommaDelimited())),
           name: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
           safeForThirdParties: S.optional(S.Boolean),
@@ -11532,7 +11532,7 @@ function __c115(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          include: S.optional(__S(3712, __c116, 0).pipe(T.Query())),
+          include: S.optional(__S(3712, __c116, 0).pipe(T.Query(), T.CommaDelimited())),
           key: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/sshkey", code: 200 })),
       ).annotate({ identifier: "ConfigureSshKeyRequest" });

@@ -1827,7 +1827,7 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(97, __c24, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(97, __c24, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/dedicated/nasha", code: 200 })),
       ).annotate({ identifier: "ListDedicatedNashaRequest" });
   }

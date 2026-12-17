@@ -50153,7 +50153,7 @@ function __c233(j: number): any {
         S.Struct({
           source: S.String.pipe(T.Query()),
           factTableId: S.optional(S.String.pipe(T.Query())),
-          metricIds: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          metricIds: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/product-analytics/columns", code: 200 })),
       ).annotate({ identifier: "GetProductAnalyticsColumnsRequest" });
     case 1:
@@ -51873,9 +51873,9 @@ function __c308(j: number): any {
           status: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
           owner: S.optional(S.String.pipe(T.Query())),
-          result: S.optional(__S(16736, __c523, 0).pipe(T.Query())),
+          result: S.optional(__S(16736, __c523, 0).pipe(T.Query(), T.CommaDelimited())),
           tag: S.optional(S.String.pipe(T.Query())),
-          implementationType: S.optional(__S(16736, __c523, 0).pipe(T.Query())),
+          implementationType: S.optional(__S(16736, __c523, 0).pipe(T.Query(), T.CommaDelimited())),
           metricId: S.optional(S.String.pipe(T.Query())),
           bandits: S.optional(S.Boolean.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
@@ -52956,11 +52956,11 @@ function __c354(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          project: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          tag: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          feature: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          customFields: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          environment: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          project: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          tag: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          feature: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          customFields: S.optional(__S(4672, __c146, 0).pipe(T.Query(), T.DeepObject())),
           reason: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/v1/ramp-schedules/actions/pause", code: 200 })),
       ).annotate({ identifier: "PauseMatchingRampSchedulesRequest" });
@@ -55913,11 +55913,11 @@ function __c466(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          project: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          tag: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          feature: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          customFields: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          environment: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          project: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          tag: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          feature: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          customFields: S.optional(__S(4672, __c146, 0).pipe(T.Query(), T.DeepObject())),
           reason: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/v1/ramp-schedules/actions/rollback", code: 200 })),
       ).annotate({ identifier: "RollbackMatchingRampSchedulesRequest" });

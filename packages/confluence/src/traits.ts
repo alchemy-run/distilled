@@ -11,6 +11,7 @@ export {
   Header,
   IdempotencyToken,
   Query,
+  DeepObject,
   Label,
   Http,
   ResponseCode,

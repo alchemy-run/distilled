@@ -1453,7 +1453,7 @@ function __c10(j: number): any {
           id: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          type: S.optional(__S(200, __c25, 0).pipe(T.Query())),
+          type: S.optional(__S(200, __c25, 0).pipe(T.Query(), T.CommaDelimited())),
           updated_at: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/hog_functions/", code: 200 }),

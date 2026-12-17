@@ -33366,7 +33366,7 @@ function __c42(j: number): any {
           field_id: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_dynamic_values_: S.optional(
-            __S(30304, __c947, 0).pipe(T.Query("filter[dynamic_values]")),
+            __S(30304, __c947, 0).pipe(T.Query("filter[dynamic_values]"), T.DeepObject()),
           ),
           requester_id: S.optional(S.Number.pipe(T.Query())),
           assignee_id: S.optional(S.Number.pipe(T.Query())),
@@ -34362,7 +34362,7 @@ function __c78(j: number): any {
           field_id: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_dynamic_values_: S.optional(
-            __S(30304, __c947, 0).pipe(T.Query("filter[dynamic_values]")),
+            __S(30304, __c947, 0).pipe(T.Query("filter[dynamic_values]"), T.DeepObject()),
           ),
           requester_id: S.optional(S.Number.pipe(T.Query())),
           assignee_id: S.optional(S.Number.pipe(T.Query())),
@@ -35606,7 +35606,7 @@ function __c142(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           external_id: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query())),
+          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -38368,7 +38368,7 @@ function __c294(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           external_id: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query())),
+          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -39224,7 +39224,7 @@ function __c342(j: number): any {
           ids: S.optional(S.String.pipe(T.Query())),
           brand_ids: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -42067,7 +42067,7 @@ function __c489(j: number): any {
           sort_by: S.optional(S.String.pipe(T.Query())),
           sort_order: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           per_page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/audit_logs", code: 200 })),
       ).annotate({ identifier: "ListAuditLogsRequest" });
@@ -42132,7 +42132,7 @@ function __c493(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
           include_boundary_indicators: S.optional(S.Boolean.pipe(T.Query())),
           include_item_cursors: S.optional(S.Boolean.pipe(T.Query())),
@@ -42271,7 +42271,7 @@ function __c501(j: number): any {
         S.Struct({
           brand_id: S.Number.pipe(T.Label()),
           migration_id: S.String.pipe(T.Label()),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -42421,7 +42421,7 @@ function __c506(j: number): any {
         S.Struct({
           brand_id: S.Number.pipe(T.Label()),
           migration_id: S.String.pipe(T.Label()),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -42520,7 +42520,7 @@ function __c512(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ticket_id: S.Number.pipe(T.Label()),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v2/tickets/{ticket_id}/conversation_log", code: 200 }),
@@ -42848,7 +42848,7 @@ function __c529(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          filter: __S(16928, __c529, 0).pipe(T.Query()),
+          filter: __S(16928, __c529, 0).pipe(T.Query(), T.DeepObject()),
           per_page: S.optional(S.Number.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/email_notifications", code: 200 })),
@@ -42866,9 +42866,9 @@ function __c530(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(__S(16960, __c530, 0).pipe(T.Query())),
+          filter: S.optional(__S(16960, __c530, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/email_notification_templates", code: 200 })),
       ).annotate({ identifier: "ListEmailNotificationTemplatesRequest" });
   }
@@ -42915,7 +42915,7 @@ function __c534(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/oauth/global_clients", code: 200 })),
       ).annotate({ identifier: "ListGlobalOAuthClientsRequest" });
@@ -43006,7 +43006,7 @@ function __c540(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           filter_ids_: S.optional(S.String.pipe(T.Query("filter[ids]"))),
           filter_external_ids_: S.optional(S.String.pipe(T.Query("filter[external_ids]"))),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/it_asset_management/assets", code: 200 })),
@@ -43066,7 +43066,7 @@ function __c544(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/it_asset_management/fields", code: 200 })),
       ).annotate({ identifier: "ListItamFieldsRequest" });
     case 1:
@@ -43084,7 +43084,7 @@ function __c545(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/it_asset_management/locations", code: 200 })),
       ).annotate({ identifier: "ListItamLocationsRequest" });
     case 1:
@@ -43122,7 +43122,7 @@ function __c547(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/job_statuses", code: 200 })),
       ).annotate({ identifier: "ListJobStatusesRequest" });
   }
@@ -43368,7 +43368,7 @@ function __c562(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/oauth/clients", code: 200 })),
       ).annotate({ identifier: "ListOAuthClientsRequest" });
@@ -43382,7 +43382,7 @@ function __c563(j: number): any {
           client_id: S.optional(S.Number.pipe(T.Query())),
           global_client_id: S.optional(S.Number.pipe(T.Query())),
           all: S.optional(S.Boolean.pipe(T.Query())),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/oauth/tokens", code: 200 })),
       ).annotate({ identifier: "ListOAuthTokensRequest" });
@@ -43517,7 +43517,7 @@ function __c568(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           resolve_dc: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/organization_fields", code: 200 })),
       ).annotate({ identifier: "ListOrganizationFieldsRequest" });
@@ -44084,7 +44084,7 @@ function __c597(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/sessions", code: 200 })),
       ).annotate({ identifier: "ListSessionsRequest" });
@@ -44415,7 +44415,7 @@ function __c617(j: number): any {
           per_page: S.optional(S.Number.pipe(T.Query())),
           sort_order: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/tickets/{ticket_id}/comments", code: 200 })),
       ).annotate({ identifier: "ListTicketCommentsRequest" });
   }
@@ -44488,7 +44488,7 @@ function __c622(j: number): any {
           active_forms_count: S.optional(S.Boolean.pipe(T.Query())),
           only_system_fields: S.optional(S.Boolean.pipe(T.Query())),
           include_anonymous_availability: S.optional(S.Boolean.pipe(T.Query())),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
           include_boundary_indicators: S.optional(S.Boolean.pipe(T.Query())),
           include_item_cursors: S.optional(S.Boolean.pipe(T.Query())),
@@ -44545,7 +44545,7 @@ function __c625(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ticket_form_id: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(__S(20000, __c625, 0).pipe(T.Query())),
+          filter: S.optional(__S(20000, __c625, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/ticket_form_statuses", code: 200 })),
       ).annotate({ identifier: "ListTicketFormStatusesRequest" });
   }
@@ -44716,7 +44716,7 @@ function __c635(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/ticket_metrics", code: 200 })),
       ).annotate({ identifier: "ListTicketMetricsRequest" });
@@ -44964,7 +44964,7 @@ function __c649(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
           include: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/trigger_categories", code: 200 })),
@@ -45206,7 +45206,7 @@ function __c658(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           resolve_dc: S.optional(S.Boolean.pipe(T.Query())),
           include_permissions: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/user_fields", code: 200 })),
@@ -45268,7 +45268,7 @@ function __c662(j: number): any {
         S.Struct({
           user_id: S.Number.pipe(T.Label()),
           type: S.optional(__S(26368, __c824, 0).pipe(T.Query())),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query())),
+          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
           sort: S.optional(S.String.pipe(T.Query())),
           include_boundary_indicators: S.optional(S.Boolean.pipe(T.Query())),
           include_item_cursors: S.optional(S.Boolean.pipe(T.Query())),
@@ -46888,7 +46888,7 @@ function __c756(j: number): any {
           field_id: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_dynamic_values_: S.optional(
-            __S(24192, __c756, 0).pipe(T.Query("filter[dynamic_values]")),
+            __S(24192, __c756, 0).pipe(T.Query("filter[dynamic_values]"), T.DeepObject()),
           ),
           requester_id: S.optional(S.Number.pipe(T.Query())),
           assignee_id: S.optional(S.Number.pipe(T.Query())),
@@ -48468,7 +48468,7 @@ function __c821(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           external_id: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query())),
+          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query(), T.QueryParams())),
           custom_object_record: S.optional(__S(27008, __c844, 0)),
         }).pipe(
           T.Http({
@@ -48705,7 +48705,7 @@ function __c831(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           external_id: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query())),
+          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query(), T.QueryParams())),
           custom_object_record: S.optional(__S(27008, __c844, 0)),
         }).pipe(
           T.Http({
@@ -50384,7 +50384,7 @@ function __c900(j: number): any {
           custom_object_key: S.String.pipe(T.Label()),
           external_id: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query())),
+          unique_field_value: S.optional(__S(30304, __c947, 0).pipe(T.Query(), T.QueryParams())),
           custom_object_record: S.optional(__S(27008, __c844, 0)),
         }).pipe(
           T.Http({
@@ -51194,7 +51194,7 @@ function __c946(j: number): any {
           field_id: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_dynamic_values_: S.optional(
-            __S(30304, __c947, 0).pipe(T.Query("filter[dynamic_values]")),
+            __S(30304, __c947, 0).pipe(T.Query("filter[dynamic_values]"), T.DeepObject()),
           ),
           requester_id: S.optional(S.Number.pipe(T.Query())),
           assignee_id: S.optional(S.Number.pipe(T.Query())),

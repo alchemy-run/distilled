@@ -18668,7 +18668,7 @@ function __c165(j: number): any {
           realtime: S.optional(S.Boolean.pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
           selectors: S.optional(S.String.pipe(T.Query())),
-          aggregate: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+          aggregate: S.optional(__S(3968, __c124, 0).pipe(T.Query(), T.CommaDelimited())),
           currency: S.optional(S.String.pipe(T.Query())),
           resolution: S.optional(S.String.pipe(T.Query())),
           start_date: S.optional(S.String.pipe(T.Query())),

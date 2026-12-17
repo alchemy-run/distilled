@@ -1752,7 +1752,7 @@ function __c10(j: number): any {
           exclude: S.optional(S.String.pipe(T.Query())),
           label: S.optional(__S(832, __c26, 0).pipe(T.Query())),
           labelMatch: S.optional(S.String.pipe(T.Query())),
-          labelIds: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          labelIds: S.optional(__S(832, __c26, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/datasets", code: 200 })),
       ).annotate({ identifier: "GetDatasetsRequest" });
     case 1:
@@ -1814,7 +1814,7 @@ function __c12(j: number): any {
           exclude: S.optional(S.String.pipe(T.Query())),
           label: S.optional(__S(832, __c26, 0).pipe(T.Query())),
           labelMatch: S.optional(S.String.pipe(T.Query())),
-          labelIds: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          labelIds: S.optional(__S(832, __c26, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/monitors", code: 200 })),
       ).annotate({ identifier: "GetMonitorsRequest" });
     case 1:

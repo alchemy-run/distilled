@@ -18902,7 +18902,7 @@ function __c30(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/events/", code: 200 })),
       ).annotate({ identifier: "EventsListRequest" });
     case 1:
@@ -19443,7 +19443,7 @@ function __c57(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/meters/", code: 200 })),
       ).annotate({ identifier: "MetersListRequest" });
     case 1:
@@ -19470,7 +19470,7 @@ function __c58(j: number): any {
           customer_id: S.optional(S.Unknown.pipe(T.Query())),
           external_customer_id: S.optional(S.Unknown.pipe(T.Query())),
           customer_aggregation_function: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/meters/{id}/quantities", code: 200 })),
       ).annotate({ identifier: "MetersQuantitiesRequest" });
     case 1:
@@ -20178,7 +20178,7 @@ function __c81(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/orders/", code: 200 })),
       ).annotate({ identifier: "OrdersListRequest" });
     case 1:
@@ -20699,7 +20699,7 @@ function __c106(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/benefits/", code: 200 })),
       ).annotate({ identifier: "BenefitsListRequest" });
     case 1:
@@ -20742,7 +20742,7 @@ function __c109(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/products/", code: 200 })),
       ).annotate({ identifier: "ProductsListRequest" });
     case 1:
@@ -20999,7 +20999,7 @@ function __c118(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/", code: 200 })),
       ).annotate({ identifier: "SubscriptionsListRequest" });
     case 1:
@@ -23693,7 +23693,7 @@ function __c252(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customers/", code: 200 })),
       ).annotate({ identifier: "CustomersListRequest" });
     case 1:

@@ -1776,8 +1776,8 @@ function __c17(j: number): any {
           sort: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          iids: S.optional(__S(288, __c18, 0).pipe(T.Query())),
-          ids: S.optional(__S(288, __c18, 0).pipe(T.Query())),
+          iids: S.optional(__S(288, __c18, 0).pipe(T.Query(), T.CommaDelimited())),
+          ids: S.optional(__S(288, __c18, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects/{id}/pipelines", code: 200 })),
       ).annotate({ identifier: "GetProjectPipelinesRequest" });
     case 1:

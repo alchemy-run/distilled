@@ -408,7 +408,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          databaseId: S.optional(__S(32, __c2, 0).pipe(T.Query("database_id"))),
+          databaseId: S.optional(__S(32, __c2, 0).pipe(T.Query("database_id"), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         })

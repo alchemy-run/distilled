@@ -11392,7 +11392,7 @@ function __c17(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
-          widget_type: S.optional(__S(272, __c17, 0).pipe(T.Query())),
+          widget_type: S.optional(__S(272, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",

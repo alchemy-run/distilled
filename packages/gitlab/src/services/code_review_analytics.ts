@@ -165,12 +165,14 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.Number.pipe(T.Query()),
-          label_name: S.optional(__S(0, __c0, 0).pipe(T.Query())),
+          label_name: S.optional(__S(0, __c0, 0).pipe(T.Query(), T.CommaDelimited())),
           milestone_title: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
           not: S.optional(S.Unknown.pipe(T.Query())),
-          not_label_name_: S.optional(__S(0, __c0, 0).pipe(T.Query("not[label_name]"))),
+          not_label_name_: S.optional(
+            __S(0, __c0, 0).pipe(T.Query("not[label_name]"), T.CommaDelimited()),
+          ),
           not_milestone_title_: S.optional(S.String.pipe(T.Query("not[milestone_title]"))),
         }).pipe(T.Http({ method: "GET", uri: "/api/v4/analytics/code_review", code: 200 })),
       ).annotate({ identifier: "GetAnalyticsCodeReviewRequest" });

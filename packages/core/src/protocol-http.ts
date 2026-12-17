@@ -26,6 +26,7 @@ import { restoreStack, suppressStack } from "./telemetry.ts";
 import {
   bodySymbol,
   commaDelimitedSymbol,
+  deepObjectSymbol,
   deepQuerySymbol,
   formDataFileSymbol,
   getErrorMatchers,
@@ -35,6 +36,7 @@ import {
   keyDictionarySymbol,
   labelSymbol,
   labelEncodingSymbol,
+  queryParamsSymbol,
   querySymbol,
   stringEncodedSymbol,
   unionCasesSymbol,
@@ -567,7 +569,8 @@ export interface BuildRequestOptions {
    *   (`expand[0]=a&expand[1]=b`), the same rule as form-urlencoded bodies.
    *   Stripe needs this: its v2 API refuses `key[]` and repeated keys.
    *
-   * `T.CommaDelimited` and `T.DeepQuery` members keep their own spelling.
+   * `T.CommaDelimited`, `T.DeepObject`, `T.QueryParams` and `T.DeepQuery`
+   * members keep their own spelling.
    */
   readonly queryStyle?: "dotted" | "brackets";
 }
@@ -635,6 +638,10 @@ interface MemberPlan {
   readonly stringEncoded: boolean;
   /** A list query member sent as one comma-separated parameter. */
   readonly commaDelimited: boolean;
+  /** An object query member sent in bracket notation (`k[a]=1`). */
+  readonly deepObject: boolean;
+  /** An object query member whose entries are sent as their own parameters. */
+  readonly queryParams: boolean;
   /** `mapKeys(type, value, "encode", rootDict)` returns the value unchanged. */
   readonly verbatim: boolean;
   /** A binary raw body (see {@link binaryBodySymbol}). */
@@ -703,6 +710,8 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
       optional: prop.type.context?.isOptional === true,
       stringEncoded: hasPropAnn(prop, stringEncodedSymbol),
       commaDelimited: hasPropAnn(prop, commaDelimitedSymbol),
+      deepObject: hasPropAnn(prop, deepObjectSymbol),
+      queryParams: hasPropAnn(prop, queryParamsSymbol),
       verbatim: rootDict === undefined && mapsVerbatim(prop.type, "encode"),
       binary: hasPropAnn(prop, binaryBodySymbol),
     });
@@ -1024,6 +1033,20 @@ const requestOrThrow = (
       case "query":
         if (m.commaDelimited && Array.isArray(value)) {
           (query ??= new URLSearchParams()).append(m.name, value.map(String).join(","));
+        } else if ((m.deepObject || m.queryParams) && value !== null && typeof value === "object") {
+          // OpenAPI `deepObject` / exploded `form` object. The nested keys
+          // are wire names, so map them through the schema first.
+          const mapped = (
+            m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict)
+          ) as Record<string, unknown>;
+          query ??= new URLSearchParams();
+          if (m.deepObject) {
+            for (const [k, v] of flattenToFormPairs({ [m.name]: mapped })) query.append(k, v);
+          } else {
+            for (const [k, v] of Object.entries(mapped)) {
+              if (v !== undefined && v !== null) appendQuery(query, k, v);
+            }
+          }
         } else if (queryStyle === "brackets") {
           query ??= new URLSearchParams();
           for (const [k, v] of flattenToFormPairs({ [m.name]: value })) query.append(k, v);

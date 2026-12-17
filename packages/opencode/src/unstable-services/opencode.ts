@@ -4849,7 +4849,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
           path: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/api/experimental/fs/watch", code: 200 })),
       ).annotate({ identifier: "WatchExperimentalFsRequest" });
@@ -4860,7 +4860,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
           title: S.String,
           files: __S(352, __c11, 0),
           entry: S.optional(S.String),
@@ -5072,7 +5072,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           artifactID: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/api/experimental/artifacts/{artifactID}", code: 200 }),
         ),
@@ -5101,7 +5101,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           server: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/experimental/mcp/{server}/disconnect", code: 200 }),
         ),
@@ -5113,7 +5113,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/artifacts/providers", code: 200 })),
       ).annotate({ identifier: "ExperimentalArtifactsProvidersRequest" });
     case 1:
@@ -5150,7 +5150,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           artifactID: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5199,7 +5199,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
           path: S.String,
         }).pipe(T.Http({ method: "DELETE", uri: "/api/experimental/fs/watch", code: 200 })),
       ).annotate({ identifier: "ExperimentalFsUnwatchRequest" });
@@ -5210,7 +5210,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
           path: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "POST", uri: "/api/experimental/fs/write", code: 200 })),
       ).annotate({ identifier: "ExperimentalFsWriteRequest" });
@@ -5588,7 +5588,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           server: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
           sessionID: S.Unknown,
           name: S.Unknown,
           arguments: S.optional(S.NullOr(S.Unknown)),
@@ -5626,7 +5626,7 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           server: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
           sessionID: S.Unknown,
           uri: S.String,
         }).pipe(
@@ -5657,7 +5657,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
           name: S.String.pipe(T.Query()),
           ticket: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/client-mcp", code: 200 })),
@@ -5669,7 +5669,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
           name: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "POST", uri: "/api/experimental/client-mcp/token", code: 200 })),
       ).annotate({ identifier: "ExperimentalMcpClientTokenRequest" });
@@ -6232,7 +6232,7 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           skillID: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/experimental/skill/{skillID}/file/*", code: 200 }),
         ),
@@ -6244,7 +6244,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
           url: S.String,
         }).pipe(
           T.Http({ method: "POST", uri: "/api/experimental/integration/wellknown", code: 200 }),
@@ -6311,7 +6311,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/usage/limits", code: 200 })),
       ).annotate({ identifier: "ExperimentalUsageLimitsRequest" });
     case 1:
@@ -6554,7 +6554,7 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           artifactID: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/experimental/artifacts/{artifactID}", code: 200 }),
         ),
@@ -6606,7 +6606,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/flag", code: 200 })),
       ).annotate({ identifier: "GetExperimentalFlagRequest" });
     case 1:
@@ -6778,7 +6778,7 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
           sessionID: S.optional(S.String.pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/experimental/artifacts", code: 200 })),
@@ -6941,7 +6941,7 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           server: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
           config: S.Unknown,
         }).pipe(T.Http({ method: "PUT", uri: "/api/experimental/mcp/{server}", code: 200 })),
       ).annotate({ identifier: "AddExperimentalMcpRequest" });
@@ -7155,7 +7155,7 @@ function __c111(j: number): any {
       return S.suspend(() =>
         S.Struct({
           server: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/experimental/mcp/{server}", code: 200 })),
       ).annotate({ identifier: "RemoveExperimentalMcpRequest" });
   }
@@ -7333,7 +7333,7 @@ function __c124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           server: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/experimental/mcp/{server}/connect", code: 200 }),
         ),
@@ -7454,7 +7454,7 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           artifactID: S.String.pipe(T.Label()),
-          location: S.optional(__S(2336, __c73, 0).pipe(T.Query())),
+          location: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
           title: S.optional(S.String),
           files: __S(352, __c11, 0),
           entry: S.optional(S.String),

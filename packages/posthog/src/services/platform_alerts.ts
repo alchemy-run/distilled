@@ -2613,7 +2613,7 @@ function __c1(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2638,7 +2638,7 @@ function __c2(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2675,7 +2675,7 @@ function __c3(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           destination_ids: __S(208, __c13, 0),
         }).pipe(
           T.Http({
@@ -2702,7 +2702,7 @@ function __c5(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2720,7 +2720,7 @@ function __c6(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2738,7 +2738,7 @@ function __c7(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -2757,7 +2757,7 @@ function __c8(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -2920,7 +2920,7 @@ function __c15(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           type: S.String,
           slack_workspace_id: S.optional(S.Number),
           slack_channel_id: S.optional(S.String),
@@ -2967,7 +2967,7 @@ function __c17(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           snooze_until: S.NullOr(S.String),
         }).pipe(
           T.Http({
@@ -2986,7 +2986,7 @@ function __c18(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           grouping_key: S.String,
           snooze_until: S.NullOr(S.String),
         }).pipe(
@@ -3006,7 +3006,7 @@ function __c19(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",

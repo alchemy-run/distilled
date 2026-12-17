@@ -20071,7 +20071,7 @@ function __c118(j: number): any {
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          registration_types: S.optional(__S(8896, __c278, 0).pipe(T.Query())),
+          registration_types: S.optional(__S(8896, __c278, 0).pipe(T.Query(), T.CommaDelimited())),
           organization_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/connect/applications", code: 200 })),
       ).annotate({ identifier: "ListApplicationsControllerRequest" });
@@ -20820,7 +20820,7 @@ function __c154(j: number): any {
         S.Struct({
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          events: __S(11328, __c354, 0).pipe(T.Query()),
+          events: __S(11328, __c354, 0).pipe(T.Query(), T.CommaDelimited()),
           range_start: S.optional(S.String.pipe(T.Query())),
           range_end: S.optional(S.String.pipe(T.Query())),
           organization_id: S.optional(S.String.pipe(T.Query())),
@@ -21574,7 +21574,7 @@ function __c172(j: number): any {
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          domains: S.optional(__S(11328, __c354, 0).pipe(T.Query())),
+          domains: S.optional(__S(11328, __c354, 0).pipe(T.Query(), T.CommaDelimited())),
           search: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organizations", code: 200 })),
       ).annotate({ identifier: "ListOrganizationsControllerRequest" });
@@ -21914,7 +21914,7 @@ function __c187(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           organization_id: S.optional(S.String.pipe(T.Query())),
-          statuses: S.optional(__S(8896, __c278, 0).pipe(T.Query())),
+          statuses: S.optional(__S(8896, __c278, 0).pipe(T.Query(), T.CommaDelimited())),
           user_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/user_management/organization_memberships", code: 200 }),
@@ -22038,8 +22038,8 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          provider_scopes: S.optional(__S(11328, __c354, 0).pipe(T.Query())),
-          provider_query_params: S.optional(__S(1760, __c55, 0).pipe(T.Query())),
+          provider_scopes: S.optional(__S(11328, __c354, 0).pipe(T.Query(), T.CommaDelimited())),
+          provider_query_params: S.optional(__S(1760, __c55, 0).pipe(T.Query(), T.QueryParams())),
           client_id: S.String.pipe(T.Query()),
           domain: S.optional(S.String.pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
@@ -22276,8 +22276,8 @@ function __c204(j: number): any {
           code_challenge: S.optional(S.String.pipe(T.Query())),
           domain_hint: S.optional(S.String.pipe(T.Query())),
           connection_id: S.optional(S.String.pipe(T.Query())),
-          provider_query_params: S.optional(__S(1760, __c55, 0).pipe(T.Query())),
-          provider_scopes: S.optional(__S(11328, __c354, 0).pipe(T.Query())),
+          provider_query_params: S.optional(__S(1760, __c55, 0).pipe(T.Query(), T.QueryParams())),
+          provider_scopes: S.optional(__S(11328, __c354, 0).pipe(T.Query(), T.CommaDelimited())),
           invitation_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           max_age: S.optional(S.Number.pipe(T.Query())),
           screen_hint: S.optional(S.String.pipe(T.Query())),

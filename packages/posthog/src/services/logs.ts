@@ -5364,7 +5364,7 @@ function __c35(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           attribute_type: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(1344, __c84, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(1344, __c84, 0).pipe(T.Query(), T.QueryParams())),
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           filterGroup: S.optional(__S(65, __c4, 1).pipe(T.Query())),
@@ -5476,7 +5476,7 @@ function __c41(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           attribute_type: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(1344, __c84, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(1344, __c84, 0).pipe(T.Query(), T.QueryParams())),
           filterGroup: S.optional(__S(65, __c4, 1).pipe(T.Query())),
           key: S.String.pipe(T.Query()),
           serviceNames: S.optional(__S(800, __c50, 0).pipe(T.Query())),

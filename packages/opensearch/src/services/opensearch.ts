@@ -77393,7 +77393,7 @@ function __c879(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.String.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           human: S.optional(S.Boolean.pipe(T.Query())),
@@ -78143,7 +78143,7 @@ function __c907(j: number): any {
       return S.suspend(() =>
         S.Struct({
           node: S.optional(S.String.pipe(T.Query())),
-          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.String.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           human: S.optional(S.Boolean.pipe(T.Query())),
