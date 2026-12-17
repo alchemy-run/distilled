@@ -1,0 +1,15 @@
+{
+  "description": "Add Device.oauthClientId, which getDevice and listTailnetDevices return for a device registered with an auth key created under an OAuth client and the spec leaves out (live, 2026-10-03).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#Device/members/oauthClientId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "ID of the OAuth client whose auth key registered the device. Absent for a device registered otherwise."
+        }
+      }
+    }
+  ]
+}

@@ -911,6 +911,8 @@ export interface Device {
   isEphemeral?: boolean | undefined;
   /** distro provides details of the operating system distribution, if available. */
   distro?: DeviceDistro | undefined;
+  /** ID of the OAuth client whose auth key registered the device. Absent for a device registered otherwise. */
+  oauthClientId?: string | undefined;
 }
 export interface GetDeviceInviteRequest {
   /** ID of the device invite. */
@@ -1473,7 +1475,8 @@ export type ConfigurationAuditLogTargetType =
   | "ADMIN_CONSOLE"
   | "WEB_INTERFACE"
   | "WEBHOOK_ENDPOINT"
-  | "FAILED_REQUEST";
+  | "FAILED_REQUEST"
+  | "OAUTH_ACCESS_TOKEN";
 /** The property name on this target which was updated by the event. When empty, the event didn't update any fields on this target. */
 export type ConfigurationAuditLogTargetProperty =
   | "ACL"
@@ -1609,10 +1612,10 @@ export type ListConfigurationAuditLogsResponseLogsList = Array<ConfigurationAudi
 export interface ListConfigurationAuditLogsResponse {
   /** Version of audit logs response. */
   version?: string | undefined;
-  /** The tailnet on which the logged configuration changes were made. */
-  tailnet?: string | undefined;
   /** Matching log entries, ordered chronologically. */
   logs?: ListConfigurationAuditLogsResponseLogsList | undefined;
+  /** The tailnet on which the logged configuration changes were made. */
+  tailnetId?: string | undefined;
 }
 export interface ListDeviceInvitesRequest {
   /** ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used. */
@@ -1760,8 +1763,6 @@ export interface ListTailnetDevicesRequest {
   tailnet: string;
   /** Optionally controls whether the response returns **all** fields or only a predefined subset of fields. Currently, there are two supported options: - **`all`:** return all fields in the response - **`default`:** return the following fields - `addresses` - `id` - `nodeId` - `user` - `name` - `hostname` - `clientVersion` - `updateAvailable` - `os` - `created` - `connectedToControl` - `lastSeen` - `keyExpiryDisabled` - `expires` - `authorized` - `isExternal` - `machineKey` - `nodeKey` - `blocksIncomingConnections` - `tailnetLockKey` - `tailnetLockError` - `tags` - `isEphemeral` If the `fields` parameter is not supplied, then the default (limited fields) option is used. */
   fields?: ListTailnetDevicesRequestFields | (string & {}) | undefined;
-  /** This endpoint supports server-side filtering of devices by specifying one or more filters in the form `<field>=<value>`. Fields must be a top-level device property - e.g. `isEphemeral`, `tags`, `hostname`, etc. Values are matched as _exact_ matches. Properties with simple types (strings, numbers, dates, etc) and lists are supported. Properties that are complex objects (e.g. `clientConnectivity`) are not supported. When multiple parameters are provided, the server performs a logical `AND` across all filter parameters before returning results. For example, `isEphemeral=true&tags=tag:prod&tags=tag:subnetrouter` would return devices where `isEphemeral` is `true` and `tags` contains both `tag:prod` and `tag:subnetrouter`. */
-  _field___value__filters?: string | undefined;
 }
 export type ListTailnetDevicesResponseDevicesList = Array<Device>;
 export interface ListTailnetDevicesResponse {
@@ -1823,11 +1824,14 @@ export interface PreviewRuleMatchesRequest {
   type: PreviewRuleMatchesRequestType | (string & {});
   /** - If `type` is `user`, provide the email of a valid user with registered machines. - If `type` is `ipport`, provide an IP address + port: `10.0.0.1:80`. The supplied policy file is queried with this parameter to determine which rules match. */
   previewFor: string;
+  /** The policy file to preview, as HuJSON text. */
+  body: string;
 }
 /** Source entities affected by the rule. */
 export type PreviewRuleMatchesResponseMatchesItemUsersList = Array<string>;
 /** Destinations that can be accessed. */
 export type PreviewRuleMatchesResponseMatchesItemPortsList = Array<string>;
+export type PreviewRuleMatchesResponseMatchesItemPosturesList = Array<string>;
 export interface PreviewRuleMatchesResponseMatchesItem {
   /** Source entities affected by the rule. */
   users: PreviewRuleMatchesResponseMatchesItemUsersList;
@@ -1835,14 +1839,22 @@ export interface PreviewRuleMatchesResponseMatchesItem {
   ports: PreviewRuleMatchesResponseMatchesItemPortsList;
   /** The rule's location in the policy file. */
   lineNumber: number;
+  /** The rule's device posture conditions, or null when it has none. */
+  postures?: PreviewRuleMatchesResponseMatchesItemPosturesList | null | undefined;
 }
 export type PreviewRuleMatchesResponseMatchesList = Array<PreviewRuleMatchesResponseMatchesItem>;
+export type PreviewRuleMatchesResponsePosturesValueList = Array<string>;
+export type PreviewRuleMatchesResponsePosturesMap = {
+  [key: string]: PreviewRuleMatchesResponsePosturesValueList | undefined;
+};
 export interface PreviewRuleMatchesResponse {
   matches: PreviewRuleMatchesResponseMatchesList;
   /** Echoes the `type` provided in the request. */
   type: string;
   /** Echoes the `previewFor` provided in the request. */
   previewFor: string;
+  /** Map of posture names declared in the policy file to their condition expressions. Omitted when the policy defines no postures. */
+  postures?: PreviewRuleMatchesResponsePosturesMap | undefined;
 }
 export type ResendContactVerificationEmailRequestContactType = "account" | "support" | "security";
 export interface ResendContactVerificationEmailRequest {
@@ -2223,6 +2235,7 @@ export interface UpdateTailnetSettingsRequest {
   /** Whether provisioning of [HTTPS certificates](/docs/how-to/set-up-https-certificates) is enabled for this tailnet. */
   httpsEnabled?: boolean | null | undefined;
 }
+export type UpdateTailnetSettingsResponse = TailnetSettings | null;
 /** The role of the user. Learn more about [user roles](/docs/reference/user-roles). A pending user cannot be made the owner until they are approved. */
 export type UpdateUserRoleRequestRole =
   | "owner"
@@ -2249,7 +2262,15 @@ export interface ValidateAndTestPolicyFileRequest {
   tailnet: string;
   body: string;
 }
-export type ValidateAndTestPolicyFileResponseDataList = Array<unknown>;
+export type ValidateAndTestPolicyFileResponseDataItemErrors = Array<string>;
+export interface ValidateAndTestPolicyFileResponseDataItem {
+  /** The user or address the failing test ran as. */
+  user?: string | undefined;
+  /** Why the test failed. */
+  errors?: ValidateAndTestPolicyFileResponseDataItemErrors | undefined;
+}
+export type ValidateAndTestPolicyFileResponseDataList =
+  Array<ValidateAndTestPolicyFileResponseDataItem>;
 export interface ValidateAndTestPolicyFileResponse {
   message?: string | undefined;
   data?: ValidateAndTestPolicyFileResponseDataList | undefined;
@@ -2260,7 +2281,7 @@ export interface ValidateAwsExternalIdRequest {
   /** The AWS external ID to validate. */
   id: string;
   /** ARN of the AWS IAM role to validate with this external ID. */
-  roleArn?: string | undefined;
+  roleArn: string;
 }
 export interface ValidateAwsExternalIdResponse {}
 export interface Error {
@@ -3400,7 +3421,7 @@ export const previewRuleMatches: API.OperationMethod<
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(656, __c82, 0) as any as S.Schema<PreviewRuleMatchesRequest>,
-  output: __S(659, __c82, 3) as any as S.Schema<PreviewRuleMatchesResponse>,
+  output: __S(660, __c82, 4) as any as S.Schema<PreviewRuleMatchesResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3935,12 +3956,12 @@ export type UpdateTailnetSettingsError =
 /** Update tailnet settings Update the settings for a specific tailnet. OAuth Scope: `feature_settings` - required to update all settings except those governed by the below scopes. OAuth Scope: `logs:network` - required to update the `networkFlowLoggingOn` setting. OAuth Scope: `networking_settings` - required to update the `httpsEnabled` setting. OAuth Scope: `policy_file` - required to update the `aclsExternallyManagedOn` & `aclsExternalLink` settings. */
 export const updateTailnetSettings: API.OperationMethod<
   UpdateTailnetSettingsRequest,
-  TailnetSettings,
+  UpdateTailnetSettingsResponse,
   UpdateTailnetSettingsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(888, __c111, 0) as any as S.Schema<UpdateTailnetSettingsRequest>,
-  output: __S(488, __c61, 0) as any as S.Schema<TailnetSettings>,
+  output: __S(889, __c111, 1) as any as S.Schema<UpdateTailnetSettingsResponse>,
   errors: [BadRequest, NotFound, FeatureNotAvailable, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3998,8 +4019,8 @@ export const validateAndTestPolicyFile: API.OperationMethod<
   ValidateAndTestPolicyFileError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(913, __c114, 1) as any as S.Schema<ValidateAndTestPolicyFileRequest>,
-  output: __S(914, __c114, 2) as any as S.Schema<ValidateAndTestPolicyFileResponse>,
+  input: __S(912, __c114, 0) as any as S.Schema<ValidateAndTestPolicyFileRequest>,
+  output: __S(915, __c114, 3) as any as S.Schema<ValidateAndTestPolicyFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -4722,6 +4743,7 @@ function __c38(j: number): any {
           postureStatus: S.optional(__S(309, __c38, 5)),
           isEphemeral: S.optional(S.Boolean),
           distro: S.optional(__S(310, __c38, 6)),
+          oauthClientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Device" });
   }
@@ -5183,8 +5205,8 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          tailnet: S.optional(S.String),
           logs: S.optional(__S(532, __c66, 4)),
+          tailnetId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConfigurationAuditLogsResponse" });
   }
@@ -5379,7 +5401,6 @@ function __c77(j: number): any {
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
           fields: S.optional(S.String.pipe(T.Query())),
-          _field___value__filters: S.optional(S.String.pipe(T.Query("<field>=<value> filters"))),
         }).pipe(T.Http({ method: "GET", uri: "/tailnet/{tailnet}/devices", code: 200 })),
       ).annotate({ identifier: "ListTailnetDevicesRequest" });
     case 1:
@@ -5467,7 +5488,15 @@ function __c82(j: number): any {
           tailnet: S.String.pipe(T.Label()),
           type: S.String.pipe(T.Query()),
           previewFor: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "POST", uri: "/tailnet/{tailnet}/acl/preview", code: 200 })),
+          body: S.String.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/tailnet/{tailnet}/acl/preview",
+            code: 200,
+            bodyMediaType: "application/hujson",
+          }),
+        ),
       ).annotate({ identifier: "PreviewRuleMatchesRequest" });
     case 1:
       return S.suspend(() =>
@@ -5475,16 +5504,20 @@ function __c82(j: number): any {
           users: __S(80, __c10, 0),
           ports: __S(80, __c10, 0),
           lineNumber: S.Number,
+          postures: S.optional(S.NullOr(__S(80, __c10, 0))),
         }),
       ).annotate({ identifier: "PreviewRuleMatchesResponseMatchesItem" });
     case 2:
       return S.Array(__S(657, __c82, 1));
     case 3:
+      return S.Record(S.String, __S(80, __c10, 0));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           matches: __S(658, __c82, 2),
           type: S.String,
           previewFor: S.String,
+          postures: S.optional(__S(659, __c82, 3)),
         }),
       ).annotate({ identifier: "PreviewRuleMatchesResponse" });
   }
@@ -5901,6 +5934,10 @@ function __c111(j: number): any {
           httpsEnabled: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "PATCH", uri: "/tailnet/{tailnet}/settings", code: 200 })),
       ).annotate({ identifier: "UpdateTailnetSettingsRequest" });
+    case 1:
+      return S.suspend(() => S.NullOr(__S(488, __c61, 0)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "UpdateTailnetSettingsResponse",
+      });
   }
 }
 function __c112(j: number): any {
@@ -5928,8 +5965,6 @@ function __c113(j: number): any {
 function __c114(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
@@ -5943,11 +5978,20 @@ function __c114(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ValidateAndTestPolicyFileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          user: S.optional(S.String),
+          errors: S.optional(__S(80, __c10, 0)),
+        }),
+      ).annotate({ identifier: "ValidateAndTestPolicyFileResponseDataItem" });
     case 2:
+      return S.Array(__S(913, __c114, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          data: S.optional(__S(912, __c114, 0)),
+          data: S.optional(__S(914, __c114, 2)),
         }),
       ).annotate({ identifier: "ValidateAndTestPolicyFileResponse" });
   }
@@ -5959,7 +6003,7 @@ function __c115(j: number): any {
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          roleArn: S.optional(S.String),
+          roleArn: S.String,
         }).pipe(
           T.Http({
             method: "POST",
