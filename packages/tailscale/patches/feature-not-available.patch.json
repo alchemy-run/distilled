@@ -1,5 +1,5 @@
 {
-  "description": "Type the billing-plan refusal as FeatureNotAvailable instead of a generic Forbidden or BadRequest. Free-plan tailnets get 403 or 400 with 'feature not available on current billing plan' or 'current plan does not allow' from these operations (live, 2026-10-03 and 2026-10-08).",
+  "description": "Type billing-plan refusals on log streaming, network flow logs, custom device posture attributes, tailnet settings, and user invites as FeatureNotAvailable instead of generic Forbidden or BadRequest: 403/400 'feature not available on current billing plan' or 'current plan does not allow' (live, 2026-10-03, 2026-10-08, and 2026-12-13).",
   "patches": [
     {
       "op": "add",
@@ -96,6 +96,20 @@
     {
       "op": "add",
       "path": "/shapes/com.tailscale.api#CreateUserInvites/errors/-",
+      "value": {
+        "target": "com.tailscale.api#FeatureNotAvailable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ListNetworkFlowLogs/errors/-",
+      "value": {
+        "target": "com.tailscale.api#FeatureNotAvailable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#BatchUpdateCustomDevicePostureAttributes/errors/-",
       "value": {
         "target": "com.tailscale.api#FeatureNotAvailable"
       }
