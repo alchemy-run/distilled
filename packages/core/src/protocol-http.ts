@@ -1034,8 +1034,6 @@ const requestOrThrow = (
         if (m.commaDelimited && Array.isArray(value)) {
           (query ??= new URLSearchParams()).append(m.name, value.map(String).join(","));
         } else if ((m.deepObject || m.queryParams) && value !== null && typeof value === "object") {
-          // OpenAPI `deepObject` / exploded `form` object. The nested keys
-          // are wire names, so map them through the schema first.
           const mapped = (
             m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict)
           ) as Record<string, unknown>;
