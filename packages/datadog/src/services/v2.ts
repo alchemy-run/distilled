@@ -14897,7 +14897,7 @@ export interface MonitorNotificationRuleBundleConfig {
   /** Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change. If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/). */
   enabled?: boolean | undefined;
 }
-/** A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`. */
+/** A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients` or `dynamic_recipients`. */
 export type MonitorNotificationRuleRecipients = Array<string>;
 /** A conditional recipient rule composed of a `scope` (the matching condition) and `recipients` (who to notify when it matches). */
 export interface MonitorNotificationRuleCondition {
@@ -14908,12 +14908,34 @@ export interface MonitorNotificationRuleCondition {
 /** Conditions of the notification rule. */
 export type MonitorNotificationRuleConditionalRecipientsConditionsList =
   Array<MonitorNotificationRuleCondition>;
-/** Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`. */
+/** Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamic_recipients`. */
 export interface MonitorNotificationRuleConditionalRecipients {
   /** Conditions of the notification rule. */
   conditions: MonitorNotificationRuleConditionalRecipientsConditionsList;
   /** If none of the `conditions` applied, `fallback_recipients` will get notified. */
   fallback_recipients?: MonitorNotificationRuleRecipients | undefined;
+}
+/** A notification channel type that dynamic recipients can route to. */
+export type MonitorNotificationRuleDynamicRecipientsChannelType =
+  | "slack"
+  | "email"
+  | "microsoft-teams"
+  | "pagerduty"
+  | "servicenow"
+  | "oncall";
+/** The notification channel types to route to. When omitted, notifications are routed to all channel types, including channel types set up later, and the response lists every channel type. Each channel type added to a rule must already be set up for the organization. */
+export type MonitorNotificationRuleDynamicRecipientsChannelTypesList = Array<
+  MonitorNotificationRuleDynamicRecipientsChannelType | (string & {})
+>;
+/** How owners are resolved: `team` routes to the teams in the alert's `team` tag, and `service` routes to the owners of the service in the alert's `service` tag. */
+export type MonitorNotificationRuleDynamicRecipientsType = "team" | "service";
+/** Use dynamic recipients to route notifications to the owners of the team or service tagged on the monitor alert, instead of a fixed list of recipients. Cannot be used with `recipients` or `conditional_recipients`, or with an enabled `bundle_config`. */
+export interface MonitorNotificationRuleDynamicRecipients {
+  /** The notification channel types to route to. When omitted, notifications are routed to all channel types, including channel types set up later, and the response lists every channel type. Each channel type added to a rule must already be set up for the organization. */
+  channel_types?: MonitorNotificationRuleDynamicRecipientsChannelTypesList | undefined;
+  /** Recipients to notify when no owner can be resolved from the alert. Uses the same format as the monitor `message` field. Must not start with an '@'. */
+  fallback_recipients: MonitorNotificationRuleRecipients;
+  type: MonitorNotificationRuleDynamicRecipientsType | (string & {});
 }
 /** A list of tag key:value pairs (e.g. `team:product`). All tags must match (AND semantics). */
 export type MonitorNotificationRuleFilterTagsTagsList = Array<string>;
@@ -14940,6 +14962,7 @@ export interface MonitorNotificationRuleOptions {
 export interface MonitorNotificationRuleAttributes {
   bundle_config?: MonitorNotificationRuleBundleConfig | undefined;
   conditional_recipients?: MonitorNotificationRuleConditionalRecipients | undefined;
+  dynamic_recipients?: MonitorNotificationRuleDynamicRecipients | undefined;
   filter?: MonitorNotificationRuleFilter | undefined;
   name: string;
   recipients?: MonitorNotificationRuleRecipients | undefined;
@@ -14961,6 +14984,7 @@ export interface MonitorNotificationRuleResponseAttributes {
   conditional_recipients?: MonitorNotificationRuleConditionalRecipients | undefined;
   /** Creation time of the monitor notification rule. */
   created?: string | undefined;
+  dynamic_recipients?: MonitorNotificationRuleDynamicRecipients | undefined;
   filter?: MonitorNotificationRuleFilter | undefined;
   /** Time the monitor notification rule was last modified. */
   modified?: string | undefined;
@@ -17545,6 +17569,40 @@ export interface ObservabilityPipelineDatabricksZerobusDestination {
   /** Name of the environment variable or the secret identifier that references your Databricks workspace URL, which is used to communicate with the Unity Catalog API. */
   unity_catalog_endpoint_key?: string | undefined;
 }
+/** The compression algorithm used for the Xsiam destination. */
+export type ObservabilityPipelineXsiamDestinationCompressionAlgorithm = "gzip" | "zlib";
+/** Compression configuration for log events. Supports `gzip` and `zlib`. */
+export interface ObservabilityPipelineXsiamDestinationCompression {
+  algorithm: ObservabilityPipelineXsiamDestinationCompressionAlgorithm | (string & {});
+  /** Compression level (1-9). */
+  level?: number | undefined;
+}
+/** Encoding format for log events. */
+export type ObservabilityPipelineXsiamDestinationEncoding = "json" | "raw_message";
+/** A list of component IDs whose output is used as the `input` for this component. */
+export type ObservabilityPipelineXsiamDestinationInputsList = Array<string>;
+/** The destination type. The value should always be `xsiam`. */
+export type ObservabilityPipelineXsiamDestinationType = "xsiam";
+/** The `xsiam` destination sends logs to Palo Alto Cortex XSIAM through its HTTP collector. **Supported pipeline types:** logs */
+export interface ObservabilityPipelineXsiamDestination {
+  buffer?: ObservabilityPipelineBufferOptions | undefined;
+  compression?: ObservabilityPipelineXsiamDestinationCompression | undefined;
+  /** XSIAM source identifier used when the event field set in `source_identifier_field` is absent. Use it when the incoming logs belong to one known source type. */
+  default_source_identifier?: string | undefined;
+  encoding: ObservabilityPipelineXsiamDestinationEncoding | (string & {});
+  /** Name of the environment variable or secret that holds the XSIAM HTTP collector endpoint URL. */
+  endpoint_url_key?: string | undefined;
+  /** The unique identifier for this component. */
+  id: string;
+  /** A list of component IDs whose output is used as the `input` for this component. */
+  inputs: ObservabilityPipelineXsiamDestinationInputsList;
+  /** The name of the event field that holds the XSIAM source identifier. Its value is sent in the `Source-Identifier` HTTP header of each request. */
+  source_identifier_field: string;
+  tls?: ObservabilityPipelineTls | undefined;
+  /** Name of the environment variable or secret that holds the XSIAM authentication token. */
+  token_key?: string | undefined;
+  type: ObservabilityPipelineXsiamDestinationType;
+}
 /** A list of component IDs whose output is used as the input for this component. */
 export type ObservabilityPipelineDatadogMetricsDestinationInputsList = Array<string>;
 /** The destination type. The value should always be `datadog_metrics`. */
@@ -17682,6 +17740,7 @@ export type ObservabilityPipelineConfigDestinationItem =
   | ObservabilityPipelineSumoLogicDestination
   | ObservabilityPipelineSyslogNgDestination
   | ObservabilityPipelineDatabricksZerobusDestination
+  | ObservabilityPipelineXsiamDestination
   | ObservabilityPipelineDatadogMetricsDestination
   | ObservabilityPipelinePrometheusRemoteWriteDestination
   | ObservabilityPipelineSplunkHecMetricsDestination
@@ -31261,7 +31320,7 @@ export type GetIssueRequestFilterSamplesBiasesList = Array<IssueSampleBias | (st
 export interface GetIssueRequest {
   /** The identifier of the issue. */
   issue_id: string;
-  /** Comma-separated list of relationship objects that should be included in the response. Possible values are `assignee`, `bits_investigation`, `case`, `lifecycle`, `pull_requests`, `samples`, `team_owners`, and `watches`. Values must not contain spaces. `case` and `assignee` return nothing, without an error, if the caller lacks the `cases_read` permission. */
+  /** Comma-separated list of relationship objects that should be included in the response. Possible values are `assignee`, `bits_investigation`, `case`, `lifecycle`, `pull_requests`, `samples`, `team_owners`, and `watches`. Values must not contain spaces. `case` and `assignee` return nothing, without an error, if the caller lacks the `cases_read` permission. `case` doesn't include the case's comments: read them with the Case Management `ListCaseTimeline` endpoint, using the case ID. */
   include?: GetIssueRequestIncludeList | undefined;
   /** Comma-separated list of biases used to pick the samples returned with `include=samples`. Requires `include=samples`. Defaults to all biases. */
   filter_samples_biases_?: GetIssueRequestFilterSamplesBiasesList | undefined;
@@ -33131,6 +33190,74 @@ export interface GetOnCallTeamRoutingRulesRequest {
   /** Comma-separated list of included relationships to be returned. Allowed values: `rules`, `rules.policy`. */
   include?: string | undefined;
 }
+/** Tags to add to the Page. */
+export type RoutingRuleAddTagsTransformationTagsList = Array<string>;
+/** Indicates that the transformation adds tags to a Page. */
+export type RoutingRuleAddTagsTransformationType = "add_tags";
+/** Adds tags to a Page. A maximum of 25 tags can be added across all add_tags transformations in one rule. */
+export interface RoutingRuleAddTagsTransformation {
+  /** Tags to add to the Page. */
+  tags: RoutingRuleAddTagsTransformationTagsList;
+  type: RoutingRuleAddTagsTransformationType;
+}
+/** The Page text field to transform. */
+export type RoutingRuleTransformationField = "title" | "description";
+/** Indicates that the transformation lowercases a Page text field. */
+export type RoutingRuleLowercaseTransformationType = "lowercase";
+/** Converts a Page title or description to lowercase. */
+export interface RoutingRuleLowercaseTransformation {
+  field: RoutingRuleTransformationField | (string & {});
+  type: RoutingRuleLowercaseTransformationType;
+}
+/** Indicates that the transformation uppercases a Page text field. */
+export type RoutingRuleUppercaseTransformationType = "uppercase";
+/** Converts a Page title or description to uppercase. */
+export interface RoutingRuleUppercaseTransformation {
+  field: RoutingRuleTransformationField | (string & {});
+  type: RoutingRuleUppercaseTransformationType;
+}
+/** Indicates that the transformation prepends text to a Page field. */
+export type RoutingRulePrependTransformationType = "prepend";
+/** Prepends text to a Page title or description. */
+export interface RoutingRulePrependTransformation {
+  field: RoutingRuleTransformationField | (string & {});
+  /** The non-empty text to prepend, up to 250 characters. */
+  string: string;
+  type: RoutingRulePrependTransformationType;
+}
+/** Indicates that the transformation replaces a Page text field. */
+export type RoutingRuleReplaceTransformationType = "replace";
+/** Replaces a Page title or description with the specified text. */
+export interface RoutingRuleReplaceTransformation {
+  field: RoutingRuleTransformationField | (string & {});
+  /** The non-empty replacement text, up to 250 characters. */
+  string: string;
+  type: RoutingRuleReplaceTransformationType;
+}
+/** Indicates that the transformation appends text to a Page field. */
+export type RoutingRuleAppendTransformationType = "append";
+/** Appends text to a Page title or description. */
+export interface RoutingRuleAppendTransformation {
+  field: RoutingRuleTransformationField | (string & {});
+  /** The non-empty text to append, up to 250 characters. */
+  string: string;
+  type: RoutingRuleAppendTransformationType;
+}
+/** Defines a transformation applied to a Page by a routing rule. */
+export type RoutingRuleTransformation =
+  | RoutingRuleAddTagsTransformation
+  | RoutingRuleLowercaseTransformation
+  | RoutingRuleUppercaseTransformation
+  | RoutingRulePrependTransformation
+  | RoutingRuleReplaceTransformation
+  | RoutingRuleAppendTransformation;
+/** Transformations to apply to every Page routed to this team. These transformations are part of the entry-point rule and are limited to five per rule. */
+export type TeamRoutingRulesDataAttributesTransformationsList = Array<RoutingRuleTransformation>;
+/** Attributes for the team routing-rules entry-point rule. */
+export interface TeamRoutingRulesDataAttributes {
+  /** Transformations to apply to every Page routed to this team. These transformations are part of the entry-point rule and are limited to five per rule. */
+  transformations?: TeamRoutingRulesDataAttributesTransformationsList | undefined;
+}
 /** Defines a relationship item to link a routing rule by its ID and type. */
 export interface TeamRoutingRulesDataRelationshipsRulesDataItems {
   /** Specifies the unique identifier for the related routing rule. */
@@ -33151,8 +33278,9 @@ export interface TeamRoutingRulesDataRelationships {
 }
 /** Team routing rules resource type. */
 export type TeamRoutingRulesDataType = "team_routing_rules";
-/** Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type. */
+/** Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type. */
 export interface TeamRoutingRulesData {
+  attributes?: TeamRoutingRulesDataAttributes | undefined;
   /** Specifies the unique identifier of this team routing rules record. */
   id?: string | undefined;
   relationships?: TeamRoutingRulesDataRelationships | undefined;
@@ -33249,6 +33377,8 @@ export interface TimeRestrictions {
   /** Specifies the time zone applicable to the restrictions. */
   time_zone: string;
 }
+/** Transformations to apply when this routing rule matches. A rule can include up to five transformations. */
+export type RoutingRuleAttributesTransformationsList = Array<RoutingRuleTransformation>;
 /** Defines the configurable attributes of a routing rule, such as actions, query, time restriction, and urgency. */
 export interface RoutingRuleAttributes {
   /** Specifies the list of actions to perform when the routing rule matches. */
@@ -33256,6 +33386,8 @@ export interface RoutingRuleAttributes {
   /** Defines the query or condition that triggers this routing rule. */
   query?: string | undefined;
   time_restriction?: TimeRestrictions | null | undefined;
+  /** Transformations to apply when this routing rule matches. A rule can include up to five transformations. */
+  transformations?: RoutingRuleAttributesTransformationsList | undefined;
   urgency?: Urgency | undefined;
 }
 /** Indicates that the resource is of type `policies`. */
@@ -49330,6 +49462,8 @@ export interface SetDefaultSubjectTypeRequest {
 export interface SetDefaultSubjectTypeResponse {}
 /** Specifies the list of actions to perform when the routing rule is matched. */
 export type TeamRoutingRulesRequestRuleActionsList = Array<RoutingRuleAction>;
+/** Transformations to apply when this routing rule matches. A rule can include up to five transformations. */
+export type TeamRoutingRulesRequestRuleTransformationsList = Array<RoutingRuleTransformation>;
 /** Defines an individual routing rule item that contains the rule data for the request. */
 export interface TeamRoutingRulesRequestRule {
   /** Specifies the list of actions to perform when the routing rule is matched. */
@@ -49341,14 +49475,21 @@ export interface TeamRoutingRulesRequestRule {
   /** Defines the query or condition that triggers this routing rule. */
   query?: string | undefined;
   time_restriction?: TimeRestrictions | undefined;
+  /** Transformations to apply when this routing rule matches. A rule can include up to five transformations. */
+  transformations?: TeamRoutingRulesRequestRuleTransformationsList | undefined;
   urgency?: Urgency | (string & {}) | undefined;
 }
 /** A list of routing rule items that define how incoming Pages should be handled. */
 export type TeamRoutingRulesRequestDataAttributesRulesList = Array<TeamRoutingRulesRequestRule>;
+/** Transformations to apply to every Page routed to this team. These transformations are part of the entry-point rule, which runs before the configured routing rules, and are limited to five per rule. */
+export type TeamRoutingRulesRequestDataAttributesTransformationsList =
+  Array<RoutingRuleTransformation>;
 /** Represents the attributes of a request to update or create team routing rules. */
 export interface TeamRoutingRulesRequestDataAttributes {
   /** A list of routing rule items that define how incoming Pages should be handled. */
   rules?: TeamRoutingRulesRequestDataAttributesRulesList | undefined;
+  /** Transformations to apply to every Page routed to this team. These transformations are part of the entry-point rule, which runs before the configured routing rules, and are limited to five per rule. */
+  transformations?: TeamRoutingRulesRequestDataAttributesTransformationsList | undefined;
 }
 /** Team routing rules resource type. */
 export type TeamRoutingRulesRequestDataType = "team_routing_rules";
@@ -66038,7 +66179,7 @@ export const getOnCallTeamRoutingRules: API.OperationMethod<
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(35488, __c1109, 0) as any as S.Schema<GetOnCallTeamRoutingRulesRequest>,
-  output: __S(35528, __c1110, 8) as any as S.Schema<TeamRoutingRules>,
+  output: __S(35530, __c1110, 10) as any as S.Schema<TeamRoutingRules>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -73669,7 +73810,7 @@ export const setOnCallTeamRoutingRules: API.OperationMethod<
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56612, __c1769, 4) as any as S.Schema<SetOnCallTeamRoutingRulesRequest>,
-  output: __S(35528, __c1110, 8) as any as S.Schema<TeamRoutingRules>,
+  output: __S(35530, __c1110, 10) as any as S.Schema<TeamRoutingRules>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -88731,10 +88872,11 @@ function __c399(j: number): any {
         S.Struct({
           bundle_config: S.optional(__S(12832, __c401, 0)),
           conditional_recipients: S.optional(__S(12835, __c401, 3)),
+          dynamic_recipients: S.optional(__S(12836, __c401, 4)),
           filter: S.optional(S.Unknown),
           name: S.String,
           recipients: S.optional(__S(0, __c0, 0)),
-          rule_options: S.optional(__S(12836, __c401, 4)),
+          rule_options: S.optional(__S(12837, __c401, 5)),
         }),
       ).annotate({ identifier: "MonitorNotificationRuleAttributes" });
   }
@@ -88744,7 +88886,7 @@ function __c400(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(12839, __c401, 7)),
+          data: S.optional(__S(12840, __c401, 8)),
           included: S.optional(__S(8864, __c277, 0)),
         }),
       ).annotate({ identifier: "MonitorNotificationRuleResponse" });
@@ -88778,37 +88920,46 @@ function __c401(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          channel_types: S.optional(__S(4416, __c138, 0)),
+          fallback_recipients: __S(0, __c0, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "MonitorNotificationRuleDynamicRecipients" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           is_threaded: S.Boolean,
         }),
       ).annotate({ identifier: "MonitorNotificationRuleOptions" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             bundle_config: S.optional(__S(12832, __c401, 0)),
             conditional_recipients: S.optional(__S(12835, __c401, 3)),
             created: S.optional(S.String),
+            dynamic_recipients: S.optional(__S(12836, __c401, 4)),
             filter: S.optional(S.Unknown),
             modified: S.optional(S.String),
             name: S.optional(S.String),
             recipients: S.optional(__S(0, __c0, 0)),
-            rule_options: S.optional(__S(12836, __c401, 4)),
+            rule_options: S.optional(__S(12837, __c401, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "MonitorNotificationRuleResponseAttributes" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           created_by: S.optional(__S(3968, __c124, 0)),
         }),
       ).annotate({ identifier: "MonitorNotificationRuleRelationships" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(12837, __c401, 5)),
+          attributes: S.optional(__S(12838, __c401, 6)),
           id: S.optional(S.String),
-          relationships: S.optional(__S(12838, __c401, 6)),
+          relationships: S.optional(__S(12839, __c401, 7)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "MonitorNotificationRuleData" });
@@ -105308,7 +105459,7 @@ function __c1096(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/monitor/notification_rule", code: 200 })),
       ).annotate({ identifier: "GetMonitorNotificationRulesRequest" });
     case 1:
-      return S.Array(__S(12839, __c401, 7));
+      return S.Array(__S(12840, __c401, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -105580,59 +105731,69 @@ function __c1109(j: number): any {
 function __c1110(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          transformations: S.optional(__S(35520, __c1110, 0)),
+        }),
+      ).annotate({ identifier: "TeamRoutingRulesDataAttributes" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           rules: S.optional(__S(23104, __c722, 0)),
         }),
       ).annotate({ identifier: "TeamRoutingRulesDataRelationships" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
+          attributes: S.optional(__S(35521, __c1110, 1)),
           id: S.optional(S.String),
-          relationships: S.optional(__S(35520, __c1110, 0)),
+          relationships: S.optional(__S(35522, __c1110, 2)),
           type: S.String,
         }),
       ).annotate({ identifier: "TeamRoutingRulesData" });
-    case 2:
+    case 4:
       return S.Array(S.Unknown);
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           restrictions: __S(13537, __c423, 1),
           time_zone: S.String,
         }),
       ).annotate({ identifier: "TimeRestrictions" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(35522, __c1110, 2)),
+          actions: S.optional(__S(35524, __c1110, 4)),
           query: S.optional(S.String),
-          time_restriction: S.optional(S.NullOr(__S(35523, __c1110, 3))),
+          time_restriction: S.optional(S.NullOr(__S(35525, __c1110, 5))),
+          transformations: S.optional(__S(35520, __c1110, 0)),
           urgency: S.optional(S.String),
         }),
       ).annotate({ identifier: "RoutingRuleAttributes" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           policy: S.optional(__S(35264, __c1102, 0)),
         }),
       ).annotate({ identifier: "RoutingRuleRelationships" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: S.optional(__S(35524, __c1110, 4)),
-          id: S.optional(S.String),
-          relationships: S.optional(__S(35525, __c1110, 5)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "RoutingRule" });
-    case 7:
-      return S.Array(__S(35526, __c1110, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(35521, __c1110, 1)),
-          included: S.optional(__S(35527, __c1110, 7)),
+          attributes: S.optional(__S(35526, __c1110, 6)),
+          id: S.optional(S.String),
+          relationships: S.optional(__S(35527, __c1110, 7)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RoutingRule" });
+    case 9:
+      return S.Array(__S(35528, __c1110, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(35523, __c1110, 3)),
+          included: S.optional(__S(35529, __c1110, 9)),
         }),
       ).annotate({ identifier: "TeamRoutingRules" });
   }
@@ -124052,11 +124213,12 @@ function __c1769(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(35522, __c1110, 2)),
+          actions: S.optional(__S(35524, __c1110, 4)),
           id: S.optional(S.String),
           policy_id: S.optional(S.String),
           query: S.optional(S.String),
-          time_restriction: S.optional(__S(35523, __c1110, 3)),
+          time_restriction: S.optional(__S(35525, __c1110, 5)),
+          transformations: S.optional(__S(35520, __c1110, 0)),
           urgency: S.optional(S.String),
         }),
       ).annotate({ identifier: "TeamRoutingRulesRequestRule" });
@@ -124066,6 +124228,7 @@ function __c1769(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rules: S.optional(__S(56609, __c1769, 1)),
+          transformations: S.optional(__S(35520, __c1110, 0)),
         }),
       ).annotate({ identifier: "TeamRoutingRulesRequestDataAttributes" });
     case 3:
