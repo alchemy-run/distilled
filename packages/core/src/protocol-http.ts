@@ -152,13 +152,14 @@ const renameTable = (
           ]),
         ));
 
-/** The TS name of the first entry whose wire name is `wire` (not a list of spellings). */
+/** The TS name of the first entry that lists `wire` as one of its spellings. */
 const tsNameOf = (dict: KeyDictionaryEntries, wire: string): string | undefined => {
   const tables = tablesOf(dict);
   if (tables.first === undefined) {
     tables.first = new Map();
     for (const [ts, w] of Object.entries(dict))
-      if (typeof w === "string" && !tables.first.has(w)) tables.first.set(w, ts);
+      for (const spelling of typeof w === "string" ? [w] : w)
+        if (!tables.first.has(spelling)) tables.first.set(spelling, ts);
   }
   return tables.first.get(wire);
 };
