@@ -579,10 +579,10 @@ export interface ListVpcSubnetsRequest {
   /** Which 'page' of paginated results to return. */
   page?: number | undefined;
 }
-export type ListVpcSubnetsResponseVpcSubnetList = Array<VpcSubnet>;
+export type ListVpcSubnetsResponseVpcSubnetsList = Array<VpcSubnet>;
 export type ListVpcSubnetsResponseMeta = ListVpcRoutesResponseMeta;
 export interface ListVpcSubnetsResponse {
-  vpc_subnet: ListVpcSubnetsResponseVpcSubnetList;
+  vpc_subnets: ListVpcSubnetsResponseVpcSubnetsList;
   links?: PageLinks | undefined;
   meta: ListVpcRoutesResponseMeta;
 }
@@ -972,7 +972,7 @@ export const listVpcSubnets: API.PaginatedOperationMethod<
       mode: "page",
       inputToken: "page",
       outputToken: "links.pages.next",
-      items: "vpc_subnet",
+      items: "vpc_subnets",
       pageSize: "per_page",
     } as const,
   }),
@@ -1415,7 +1415,7 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vpc_subnet: __S(129, __c16, 1),
+          vpc_subnets: __S(129, __c16, 1),
           links: S.optional(__S(97, __c12, 1)),
           meta: __S(98, __c12, 2),
         }),

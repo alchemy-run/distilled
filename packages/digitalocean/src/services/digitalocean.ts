@@ -3144,7 +3144,7 @@ export interface Connection {
   reusable_by_team?: boolean | undefined;
   /** Saved connection ID this actor reuses, or empty for an independently authorized account. */
   source_connection_id?: string | undefined;
-  /** True for your oldest active connection for this provider and `user_id` (used when no specific connection is selected). Never true for team-shared connections. */
+  /** True for your default connection for this provider and `user_id`, which `single` endpoint versions use when a call names no connection. Your first active connection becomes the default until you set another with `update_mask` `is_default`. Deleting the default does not promote another connection. Never true for team-shared connections. */
   is_default?: boolean | undefined;
   /** Editable label, when set. Not a verified upstream account identity. */
   name?: string | undefined;
@@ -5320,10 +5320,12 @@ export interface CreateDropletResponse {
   droplets?: CreateDropletResponseDropletsList | undefined;
   links?: CreateDropletResponseLinks | undefined;
 }
-/** Account selection mode: `single` (default) or `multiple`. Requires `actor_id` and multiple connections enabled on your account. */
-export type EndpointVersionSpecInputConnectionSelection = "single" | "multiple";
-/** Extra connection IDs in your team (owned by you or shared with your team) added alongside the actor's own connections. Requires `actor_id` and multiple connections enabled. */
+/** Account selection mode. `single` (default when omitted) runs a call that names no connection on the actor's default connection for the provider. `multiple` requires the call to name a connection when the version can use several for the provider. `selected` limits the version to `selected_connection_ids`. Setting a mode requires `actor_id` and multiple connections enabled on your account. When the endpoint's current version uses `selected`, the request must set this field. */
+export type EndpointVersionSpecInputConnectionSelection = "single" | "multiple" | "selected";
+/** Extra connection IDs in your team (owned by you or shared with your team) added alongside the actor's own connections. Requires `actor_id` and multiple connections enabled. Cannot be combined with `selected` mode. */
 export type EndpointVersionSpecInputAdditionalConnectionIdsList = Array<string>;
+/** Complete list of connection IDs a `selected` version can use, across all providers. Include the actor's own connections. Each ID must be a connection in your team that you hold or that is shared with your team. With one ID for a provider, calls for that provider run on it. With several, every call for that provider must name one with `connection_id`. An empty list blocks tools that need a connection. Allowed only with `selected` mode. */
+export type EndpointVersionSpecInputSelectedConnectionIdsList = Array<string>;
 /** Action for calls no rule matches. Omission means ask; responses then return SESSION_POLICY_ACTION_UNSPECIFIED. */
 export type EndpointPolicyInputDefaultAction =
   | "allow"
@@ -5341,7 +5343,7 @@ export interface EndpointPolicyInputRulesItem {
   match?: EndpointPolicyInputRulesItemMatchMap | undefined;
   /** Action when the rule matches. */
   action: EndpointPolicyInputRulesItemAction | (string & {});
-  /** Optional, endpoint versions only. Narrows the rule to calls through this connection (must belong to the endpoint actor or `additional_connection_ids`). `tool` may be `*` for all tools on that connection's provider. Requires multiple connections enabled. */
+  /** Optional, endpoint versions only. Narrows the rule to calls through this connection (must belong to the endpoint actor or `additional_connection_ids`, or be listed in `selected_connection_ids` on a `selected` version). `tool` may be `*` for all tools on that connection's provider. Requires multiple connections enabled. */
   connectionId?: string | undefined;
 }
 /** Rules for selected tools or toolbelts. */
@@ -5387,10 +5389,12 @@ export interface EndpointInsights {
 export interface EndpointVersionSpecInput {
   /** Actor whose provider connections are used. Omitted or empty means no actor. */
   actor_id?: string | undefined;
-  /** Account selection mode: `single` (default) or `multiple`. Requires `actor_id` and multiple connections enabled on your account. */
+  /** Account selection mode. `single` (default when omitted) runs a call that names no connection on the actor's default connection for the provider. `multiple` requires the call to name a connection when the version can use several for the provider. `selected` limits the version to `selected_connection_ids`. Setting a mode requires `actor_id` and multiple connections enabled on your account. When the endpoint's current version uses `selected`, the request must set this field. */
   connection_selection?: EndpointVersionSpecInputConnectionSelection | (string & {}) | undefined;
-  /** Extra connection IDs in your team (owned by you or shared with your team) added alongside the actor's own connections. Requires `actor_id` and multiple connections enabled. */
+  /** Extra connection IDs in your team (owned by you or shared with your team) added alongside the actor's own connections. Requires `actor_id` and multiple connections enabled. Cannot be combined with `selected` mode. */
   additional_connection_ids?: EndpointVersionSpecInputAdditionalConnectionIdsList | undefined;
+  /** Complete list of connection IDs a `selected` version can use, across all providers. Include the actor's own connections. Each ID must be a connection in your team that you hold or that is shared with your team. With one ID for a provider, calls for that provider run on it. With several, every call for that provider must name one with `connection_id`. An empty list blocks tools that need a connection. Allowed only with `selected` mode. */
+  selected_connection_ids?: EndpointVersionSpecInputSelectedConnectionIdsList | undefined;
   policy?: EndpointPolicyInput | null | undefined;
   /** Omitted enables every tool; an explicit empty array enables no tools. Direct tools use provider-qualified slugs, optionally pinned as tool@version. Toolbelts must be pinned as toolbelt:name@version. Floating pins are rejected. */
   tools?: EndpointVersionSpecInputToolsList | undefined;
@@ -5404,13 +5408,16 @@ export interface CreateEndpointRequest {
   version: EndpointVersionSpecInput;
   insights?: EndpointInsights | null | undefined;
 }
-/** Account selection mode for this version (`single` or `multiple`). */
+/** Account selection mode for this version (`single`, `multiple`, or `selected`). */
 export type EndpointVersionConnectionSelection =
   | "connectionSelectionUnspecified"
   | "single"
-  | "multiple";
+  | "multiple"
+  | "selected";
 /** Extra connection IDs explicitly added alongside the actor's own connections. */
 export type EndpointVersionAdditionalConnectionIdsList = Array<string>;
+/** Complete list of connection IDs a `selected` version can use, including the actor's own. */
+export type EndpointVersionSelectedConnectionIdsList = Array<string>;
 /** Action for calls no rule matches. Omission means ask; responses then return SESSION_POLICY_ACTION_UNSPECIFIED. */
 export type EndpointPolicyDefaultAction =
   | "allow"
@@ -5428,7 +5435,7 @@ export interface EndpointPolicyRulesItem {
   match?: EndpointPolicyRulesItemMatchMap | undefined;
   /** Action when the rule matches. */
   action: EndpointPolicyRulesItemAction;
-  /** Optional, endpoint versions only. Narrows the rule to calls through this connection (must belong to the endpoint actor or `additional_connection_ids`). `tool` may be `*` for all tools on that connection's provider. Requires multiple connections enabled. */
+  /** Optional, endpoint versions only. Narrows the rule to calls through this connection (must belong to the endpoint actor or `additional_connection_ids`, or be listed in `selected_connection_ids` on a `selected` version). `tool` may be `*` for all tools on that connection's provider. Requires multiple connections enabled. */
   connectionId?: string | undefined;
   /** Output only. Provider slug (or MCP `serverRef`) of `connectionId` when `tool` is `*`. */
   connectionProvider?: string | undefined;
@@ -5486,10 +5493,12 @@ export interface EndpointVersion {
   name: string;
   /** Actor binding shared by every version of the endpoint; empty means no actor. */
   actor_id: string;
-  /** Account selection mode for this version (`single` or `multiple`). */
+  /** Account selection mode for this version (`single`, `multiple`, or `selected`). */
   connection_selection?: EndpointVersionConnectionSelection | undefined;
   /** Extra connection IDs explicitly added alongside the actor's own connections. */
   additional_connection_ids?: EndpointVersionAdditionalConnectionIdsList | undefined;
+  /** Complete list of connection IDs a `selected` version can use, including the actor's own. */
+  selected_connection_ids?: EndpointVersionSelectedConnectionIdsList | undefined;
   /** Output-only contract version for multi-account selection (0 when unused). */
   connection_access_contract_version?: number | undefined;
   policy: EndpointPolicy | null;
@@ -5535,10 +5544,12 @@ export interface EndpointPublishResponse {
   /** Pinned MCP URL, valid for this version's lifetime. Its final segment is the backing session UUID, not the public composite version ID. VPC-bound versions may use a regional host. Existing /mcp/session/ URLs keep working. */
   version_mcp_url: string;
 }
-/** Account selection mode: `single` (default) or `multiple`. Requires `actor_id` and multiple connections enabled on your account. */
-export type CreateEndpointVersionRequestConnectionSelection = "single" | "multiple";
-/** Extra connection IDs in your team (owned by you or shared with your team) added alongside the actor's own connections. Requires `actor_id` and multiple connections enabled. */
+/** Account selection mode. `single` (default when omitted) runs a call that names no connection on the actor's default connection for the provider. `multiple` requires the call to name a connection when the version can use several for the provider. `selected` limits the version to `selected_connection_ids`. Setting a mode requires `actor_id` and multiple connections enabled on your account. When the endpoint's current version uses `selected`, the request must set this field. */
+export type CreateEndpointVersionRequestConnectionSelection = "single" | "multiple" | "selected";
+/** Extra connection IDs in your team (owned by you or shared with your team) added alongside the actor's own connections. Requires `actor_id` and multiple connections enabled. Cannot be combined with `selected` mode. */
 export type CreateEndpointVersionRequestAdditionalConnectionIdsList = Array<string>;
+/** Complete list of connection IDs a `selected` version can use, across all providers. Include the actor's own connections. Each ID must be a connection in your team that you hold or that is shared with your team. With one ID for a provider, calls for that provider run on it. With several, every call for that provider must name one with `connection_id`. An empty list blocks tools that need a connection. Allowed only with `selected` mode. */
+export type CreateEndpointVersionRequestSelectedConnectionIdsList = Array<string>;
 /** Omitted enables every tool; an explicit empty array enables no tools. Direct tools use provider-qualified slugs, optionally pinned as tool@version. Toolbelts must be pinned as toolbelt:name@version. Floating pins are rejected. */
 export type CreateEndpointVersionRequestToolsList = Array<string>;
 export interface CreateEndpointVersionRequest {
@@ -5546,13 +5557,15 @@ export interface CreateEndpointVersionRequest {
   endpoint_id: string;
   /** Actor whose provider connections are used. Omitted or empty means no actor. */
   actor_id?: string | undefined;
-  /** Account selection mode: `single` (default) or `multiple`. Requires `actor_id` and multiple connections enabled on your account. */
+  /** Account selection mode. `single` (default when omitted) runs a call that names no connection on the actor's default connection for the provider. `multiple` requires the call to name a connection when the version can use several for the provider. `selected` limits the version to `selected_connection_ids`. Setting a mode requires `actor_id` and multiple connections enabled on your account. When the endpoint's current version uses `selected`, the request must set this field. */
   connection_selection?:
     | CreateEndpointVersionRequestConnectionSelection
     | (string & {})
     | undefined;
-  /** Extra connection IDs in your team (owned by you or shared with your team) added alongside the actor's own connections. Requires `actor_id` and multiple connections enabled. */
+  /** Extra connection IDs in your team (owned by you or shared with your team) added alongside the actor's own connections. Requires `actor_id` and multiple connections enabled. Cannot be combined with `selected` mode. */
   additional_connection_ids?: CreateEndpointVersionRequestAdditionalConnectionIdsList | undefined;
+  /** Complete list of connection IDs a `selected` version can use, across all providers. Include the actor's own connections. Each ID must be a connection in your team that you hold or that is shared with your team. With one ID for a provider, calls for that provider run on it. With several, every call for that provider must name one with `connection_id`. An empty list blocks tools that need a connection. Allowed only with `selected` mode. */
+  selected_connection_ids?: CreateEndpointVersionRequestSelectedConnectionIdsList | undefined;
   policy?: EndpointPolicyInput | null | undefined;
   /** Omitted enables every tool; an explicit empty array enables no tools. Direct tools use provider-qualified slugs, optionally pinned as tool@version. Toolbelts must be pinned as toolbelt:name@version. Floating pins are rejected. */
   tools?: CreateEndpointVersionRequestToolsList | undefined;
@@ -11240,7 +11253,7 @@ export interface CreateVpcnatgatewayRequestVpcsItem {
   vpc_uuid: string;
   /** The unique identifier of the VPC subnet to which the NAT gateway is attached. */
   subnet_uuid?: string | undefined;
-  /** The classification of the NAT gateway as the default egress route for the VPC traffic. */
+  /** Whether to make the VPC NAT gateway the default gateway for the VPC. When `true`, the VPC's default route (`0.0.0.0/0`) is set to send traffic through this NAT gateway, replacing a default route to another NAT gateway. */
   default_gateway?: boolean | undefined;
 }
 /** An array of VPCs associated with the VPC NAT gateway. */
@@ -12400,6 +12413,8 @@ export interface SearchQuery {
   use_case: string;
   /** Known workflow inputs as one string of comma-separated `key:value` pairs, such as identifiers or settings. Used as context, not for keyword matching. */
   known_fields?: string | undefined;
+  /** Limits the query to tools that run on this connection, which the endpoint version must be able to use. Excludes tools that need no connection. Endpoints only. */
+  connection_id?: string | undefined;
 }
 /** Independent search queries. Split separate actions into separate queries. Each query is searched on its own and gets its own result group. */
 export type GatewayToolsListSearchRequestQueriesList = Array<SearchQuery>;
@@ -12431,6 +12446,34 @@ export interface CacheAdvertisement {
 }
 /** The JSON Schema for the tool's `arguments`. */
 export type SearchToolsResultInputSchemaMap = { [key: string]: unknown | undefined };
+/** `digitalocean_oauth`, `private_oauth`, `team_api_key`, or `none`. Absent on a query that sets `connection_id`. */
+export type SearchConnectionCredentialKind =
+  | "digitalocean_oauth"
+  | "private_oauth"
+  | "team_api_key"
+  | "none";
+/** Account or workspace details the provider returned when the account was connected, such as an account email or workspace name, to help the agent choose between accounts. Fields depend on the provider. Credentials are removed. Absent when the provider returned none. */
+export type SearchConnectionProviderDataMap = { [key: string]: unknown | undefined };
+/** A connection a tool call can run on. */
+export interface SearchConnection {
+  /** Pass as `connection_id` on the call to run it on this connection. */
+  connection_id?: string | undefined;
+  /** The connection's label. Names can repeat. */
+  name?: string | undefined;
+  /** The actor that holds the connection, which can differ from the endpoint's actor. */
+  actor_id?: string | undefined;
+  status?: string | undefined;
+  /** True for the connection a call that names no connection runs on. No connection is marked when the call must name one. */
+  default?: boolean | undefined;
+  /** `digitalocean_oauth`, `private_oauth`, `team_api_key`, or `none`. Absent on a query that sets `connection_id`. */
+  credential_kind?: SearchConnectionCredentialKind | undefined;
+  /** True when the connection is shared with your team. Absent on a query that sets `connection_id`. */
+  reusable_by_team?: boolean | undefined;
+  /** Account or workspace details the provider returned when the account was connected, such as an account email or workspace name, to help the agent choose between accounts. Fields depend on the provider. Credentials are removed. Absent when the provider returned none. */
+  provider_data?: SearchConnectionProviderDataMap | undefined;
+}
+/** For a tool that needs a connection, the connections a call can run on. Present on endpoint versions that use `multiple` or `selected` mode or list `additional_connection_ids`, and on a query that sets `connection_id`. Empty before the actor connects an account. Omits connections the policy denies for the tool. Absent for tools that need no connection or when the lookup fails. */
+export type SearchToolsResultConnectionsList = Array<SearchConnection>;
 /** A tool that matched a query. */
 export interface SearchToolsResult {
   cache?: CacheAdvertisement | undefined;
@@ -12443,6 +12486,8 @@ export interface SearchToolsResult {
   inputSchema?: SearchToolsResultInputSchemaMap | undefined;
   /** The relevance score. Higher is more relevant. */
   score?: number | undefined;
+  /** For a tool that needs a connection, the connections a call can run on. Present on endpoint versions that use `multiple` or `selected` mode or list `additional_connection_ids`, and on a query that sets `connection_id`. Empty before the actor connects an account. Omits connections the policy denies for the tool. Absent for tools that need no connection or when the lookup fails. */
+  connections?: SearchToolsResultConnectionsList | undefined;
 }
 export type SearchToolsGroupResultsList = Array<SearchToolsResult>;
 /** The results for one query, in request order. */
@@ -12507,7 +12552,7 @@ export interface CacheStatus {
   /** Age of the cached result in seconds. Present only on a hit. */
   age_seconds?: number | undefined;
 }
-/** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. */
+/** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. - `connections`: when a call must name a connection and did not, the connections the policy permits, each with `connection_id`, `name`, `actor_id`, and `status`. Repeat the call with one as `connection_id`. */
 export interface GatewayToolsListSearchResponseMeta {
   cache?: CacheStatus | undefined;
   [key: string]: unknown;
@@ -12519,7 +12564,7 @@ export interface GatewayToolsListSearchResponse {
   error?: ErrorEnvelope | undefined;
   /** A unique identifier for this call. Include it when contacting support. */
   call_id: string;
-  /** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. */
+  /** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. - `connections`: when a call must name a connection and did not, the connections the policy permits, each with `connection_id`, `name`, `actor_id`, and `status`. Repeat the call with one as `connection_id`. */
   _meta?: GatewayToolsListSearchResponseMeta | undefined;
 }
 /** A single file's metadata in the request. */
@@ -16357,6 +16402,8 @@ export interface ClusterRead {
   max_pods_per_node?: ClusterReadMaxPodsPerNode | undefined;
   /** A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false. */
   gpu_operator_ready?: boolean | undefined;
+  /** A boolean value indicating whether the managed Gateway API is disabled for the cluster. Set to `true` to opt out of the managed Gateway API. Once a cluster has opted out, DOKS stops reconciling the Gateway API CRDs, and you become responsible for installing, upgrading, and maintaining them. While you run your own versions of the Gateway API CRDs, using Gateway API with the `cilium` GatewayClass is not supported. This cannot be set back to `false`; attempting to do so returns a `422` error. When omitted, the current value is left unchanged. */
+  disable_managed_gateway_api?: boolean | undefined;
   /** An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster. */
   status: ClusterReadStatus;
   /** A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created. */
@@ -18117,6 +18164,8 @@ export interface VpcNatGatewayGetVpcsItem {
   subnet_uuid?: string | undefined;
   /** The gateway IP address of the VPC NAT gateway. */
   gateway_ip?: string | undefined;
+  /** Whether the VPC NAT gateway is the default gateway for the VPC. When `true`, the VPC's default route (`0.0.0.0/0`) sends traffic through this NAT gateway. */
+  default_gateway?: boolean | undefined;
 }
 /** An array of VPCs associated with the VPC NAT gateway. */
 export type VpcNatGatewayGetVpcsList = Array<VpcNatGatewayGetVpcsItem>;
@@ -24434,7 +24483,7 @@ export type PatchConnectionRequestUpdateMaskCase2PathsList = Array<string>;
 export interface PatchConnectionRequestUpdateMaskCase2 {
   paths?: PatchConnectionRequestUpdateMaskCase2PathsList | undefined;
 }
-/** Fields to update: `connection_parameters`, `network`, `deletion_protected`, `name`, or `api_key` (comma-separated string, array of strings, or `{"paths": [...]}`). Omitted defaults to `connection_parameters`. Pass `"status"` alone with no other fields to check credential health. */
+/** Fields to update: `connection_parameters`, `network`, `deletion_protected`, `name`, `api_key`, or `is_default` (comma-separated string, array of strings, or `{"paths": [...]}`). Omitted defaults to `connection_parameters`. Pass `"status"` alone with no other fields to check credential health. Pass `is_default` alone. */
 export type PatchConnectionRequestUpdateMask =
   | string
   | PatchConnectionRequestUpdateMaskCase1List
@@ -24467,10 +24516,12 @@ export interface ConnectionNetworkInput {
 export interface PatchConnectionRequest {
   /** Connection ID. */
   id: string;
-  /** Fields to update: `connection_parameters`, `network`, `deletion_protected`, `name`, or `api_key` (comma-separated string, array of strings, or `{"paths": [...]}`). Omitted defaults to `connection_parameters`. Pass `"status"` alone with no other fields to check credential health. */
+  /** Fields to update: `connection_parameters`, `network`, `deletion_protected`, `name`, `api_key`, or `is_default` (comma-separated string, array of strings, or `{"paths": [...]}`). Omitted defaults to `connection_parameters`. Pass `"status"` alone with no other fields to check credential health. Pass `is_default` alone. */
   update_mask?: PatchConnectionRequestUpdateMask | undefined;
   /** Replacement label. Requires `name` in `update_mask` and multiple connections enabled for your account (400 otherwise). */
   name?: string | undefined;
+  /** Set to `true` with `is_default` as the only `update_mask` path to make this active connection your default for its provider and `user_id`. The new default applies to every `single` endpoint version for that actor. Clearing the default is not supported. Requires a connection you own and multiple connections enabled for your account. Team-shared connections cannot be the default. */
+  is_default?: boolean | undefined;
   /** Replaces all existing connection parameters and validates them against the provider. */
   connection_parameters?: unknown | undefined;
   /** Replacement private network. Omit with `network` in `update_mask` to remove the network. */
@@ -25495,7 +25546,7 @@ export interface RunGatewayCodeRequest {
   xEndpointId?: string | undefined;
   /** The actor you expect the session or endpoint to be bound to. It does not select an actor or connections; those come from the session's or endpoint's `actor_id`. When sent, it must equal that binding. A different value, including any value for a target with no actor, returns 403 with the message "The session is not bound to the request's actor." */
   xActorId?: string | undefined;
-  /** Python source to run. The sandbox provides `invoke_digitalocean_tool(name: str, arguments: dict) -> dict`, which calls a catalog tool under the session's policy and returns a tool result. */
+  /** Python source to run. The sandbox provides `invoke_digitalocean_tool(name: str, arguments: dict, *, connection_id: str | None = None) -> dict`, which calls a catalog tool under the session's policy and returns a tool result. Pass `connection_id` to run the call on a specific connection. */
   code: string;
 }
 export type RunGatewayCodeResponseStatus = "succeeded" | "failed";
@@ -25508,7 +25559,7 @@ export interface RunGatewayCodeResponseOutput {
   exit_code?: number | undefined;
   [key: string]: unknown;
 }
-/** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. */
+/** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. - `connections`: when a call must name a connection and did not, the connections the policy permits, each with `connection_id`, `name`, `actor_id`, and `status`. Repeat the call with one as `connection_id`. */
 export type RunGatewayCodeResponseMeta = GatewayToolsListSearchResponseMeta;
 export interface RunGatewayCodeResponse {
   status: RunGatewayCodeResponseStatus;
@@ -25517,7 +25568,7 @@ export interface RunGatewayCodeResponse {
   error?: ErrorEnvelope | undefined;
   /** A unique identifier for this call. Include it when contacting support. */
   call_id: string;
-  /** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. */
+  /** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. - `connections`: when a call must name a connection and did not, the connections the policy permits, each with `connection_id`, `name`, `actor_id`, and `status`. Repeat the call with one as `connection_id`. */
   _meta?: GatewayToolsListSearchResponseMeta | undefined;
 }
 /** auto uses a sufficiently recent cached result or calls the provider and can store a successful result. bypass skips lookup and storage without clearing or refreshing existing entries. */
@@ -25539,6 +25590,8 @@ export interface ToolCall {
   version?: string | undefined;
   /** The tool's arguments, matching its `inputSchema`. */
   arguments?: ToolCallArgumentsMap | undefined;
+  /** Runs the call on this connection, or fails if the endpoint version cannot use it. Omit or send `null` to use the version's selection for the provider. Required when the version can use several connections for the tool's provider in `multiple` or `selected` mode. Invalid for tools that need no connection. Endpoints only. */
+  connection_id?: string | undefined;
 }
 /** The tool calls to run in parallel. */
 export type RunGatewayToolRequestToolsList = Array<ToolCall>;
@@ -25557,7 +25610,7 @@ export interface RunGatewayToolRequest {
 export type ToolResultStatus = "succeeded" | "failed";
 /** The tool's JSON output. Present when `status` is `succeeded`. Its shape is the tool's output schema, or the output view bound to the tool in the session. */
 export type ToolResultOutputMap = { [key: string]: unknown | undefined };
-/** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. */
+/** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. - `connections`: when a call must name a connection and did not, the connections the policy permits, each with `connection_id`, `name`, `actor_id`, and `status`. Repeat the call with one as `connection_id`. */
 export type ToolResultMeta = GatewayToolsListSearchResponseMeta;
 /** The result of one tool call. Check `status` before reading `output`. A call that needs approval, authorization, or connection setup fails with a `_meta.status` that names the step to complete. */
 export interface ToolResult {
@@ -25567,7 +25620,7 @@ export interface ToolResult {
   error?: ErrorEnvelope | undefined;
   /** A unique identifier for this call. Include it when contacting support. */
   call_id: string;
-  /** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. */
+  /** Additional result metadata. Keys include: - `status`: `requires_approval`, `requires_authorization`, or `requires_connection_configuration` when the call stopped before running. - `approval_id`, `tool_name`, `expires_at`, and `decide`: present with `requires_approval`. `decide` gives the `method`, `path`, and `body` of the approval request to send. Approve the call, then repeat it with the same arguments before `expires_at`. - `retry`: `{"attempt_count": N, "exhausted": bool}` when the gateway retried the call. - `output_view`: the output view applied to the result. - `cache`: whether the result came from cache, with its age on a hit. - `connections`: when a call must name a connection and did not, the connections the policy permits, each with `connection_id`, `name`, `actor_id`, and `status`. Repeat the call with one as `connection_id`. */
   _meta?: GatewayToolsListSearchResponseMeta | undefined;
 }
 export interface InvokeToolsItem {
@@ -27057,6 +27110,8 @@ export interface UpdateKubernetesClusterRequest {
   ha?: boolean | undefined;
   /** A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted, the current value is left unchanged. */
   gpu_operator_ready?: boolean | undefined;
+  /** A boolean value indicating whether the managed Gateway API is disabled for the cluster. Set to `true` to opt out of the managed Gateway API. Once a cluster has opted out, DOKS stops reconciling the Gateway API CRDs, and you become responsible for installing, upgrading, and maintaining them. While you run your own versions of the Gateway API CRDs, using Gateway API with the `cilium` GatewayClass is not supported. This cannot be set back to `false`. When omitted, the current value is left unchanged. */
+  disable_managed_gateway_api?: boolean | undefined;
   control_plane_firewall?: ControlPlaneFirewall | null | undefined;
   cluster_autoscaler_configuration?: ClusterAutoscalerConfiguration | null | undefined;
   sso?: Sso | null | undefined;
@@ -27653,10 +27708,10 @@ export interface UpdateVpcnatgatewayRequestVpcsItem {
   vpc_uuid?: string | undefined;
   /** The unique identifier of the VPC subnet to which the NAT gateway is attached. */
   subnet_uuid?: string | undefined;
-  /** The classification of the NAT gateway as the default egress route for the VPC traffic. */
+  /** Whether to make the VPC NAT gateway the default gateway for the VPC. When `true`, the VPC's default route (`0.0.0.0/0`) is set to send traffic through this NAT gateway, replacing a default route to another NAT gateway. When `false` or omitted, the default route is removed if it points to this NAT gateway. */
   default_gateway?: boolean | undefined;
 }
-/** An array of VPCs associated with the VPC NAT gateway. */
+/** An array of VPCs associated with the VPC NAT gateway. An update applies the default route setting to every VPC attached to the NAT gateway, not only the VPCs in this array. Any attached VPC that isn't sent with `default_gateway: true` loses its default route if that route points to this NAT gateway. This includes updates that omit `vpcs`, such as a rename. To keep this NAT gateway as a VPC's default gateway, include the VPC with `default_gateway: true` in every update. */
 export type UpdateVpcnatgatewayRequestVpcsList = Array<UpdateVpcnatgatewayRequestVpcsItem>;
 export interface UpdateVpcnatgatewayRequest {
   /** The unique identifier of the VPC NAT gateway. */
@@ -27665,7 +27720,7 @@ export interface UpdateVpcnatgatewayRequest {
   name: string;
   /** The size of the VPC NAT gateway. */
   size: number;
-  /** An array of VPCs associated with the VPC NAT gateway. */
+  /** An array of VPCs associated with the VPC NAT gateway. An update applies the default route setting to every VPC attached to the NAT gateway, not only the VPCs in this array. Any attached VPC that isn't sent with `default_gateway: true` loses its default route if that route points to this NAT gateway. This includes updates that omit `vpcs`, such as a rename. To keep this NAT gateway as a VPC's default gateway, include the VPC with `default_gateway: true` in every update. */
   vpcs?: UpdateVpcnatgatewayRequestVpcsList | undefined;
   /** The UDP timeout in seconds for the VPC NAT gateway. */
   udp_timeout_seconds?: number | undefined;
@@ -27675,14 +27730,14 @@ export interface UpdateVpcnatgatewayRequest {
   tcp_timeout_seconds?: number | undefined;
 }
 export type VpcNatGatewayUpdateVpcsItem = UpdateVpcnatgatewayRequestVpcsItem;
-/** An array of VPCs associated with the VPC NAT gateway. */
+/** An array of VPCs associated with the VPC NAT gateway. An update applies the default route setting to every VPC attached to the NAT gateway, not only the VPCs in this array. Any attached VPC that isn't sent with `default_gateway: true` loses its default route if that route points to this NAT gateway. This includes updates that omit `vpcs`, such as a rename. To keep this NAT gateway as a VPC's default gateway, include the VPC with `default_gateway: true` in every update. */
 export type VpcNatGatewayUpdateVpcsList = Array<UpdateVpcnatgatewayRequestVpcsItem>;
 export interface VpcNatGatewayUpdate {
   /** The human-readable name of the VPC NAT gateway. */
   name: string;
   /** The size of the VPC NAT gateway. */
   size: number;
-  /** An array of VPCs associated with the VPC NAT gateway. */
+  /** An array of VPCs associated with the VPC NAT gateway. An update applies the default route setting to every VPC attached to the NAT gateway, not only the VPCs in this array. Any attached VPC that isn't sent with `default_gateway: true` loses its default route if that route points to this NAT gateway. This includes updates that omit `vpcs`, such as a rename. To keep this NAT gateway as a VPC's default gateway, include the VPC with `default_gateway: true` in every update. */
   vpcs?: VpcNatGatewayUpdateVpcsList | undefined;
   /** The UDP timeout in seconds for the VPC NAT gateway. */
   udp_timeout_seconds?: number | undefined;
@@ -32985,7 +33040,7 @@ export const gatewayToolsListSearch: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10658, __c333, 2) as any as S.Schema<GatewayToolsListSearchRequest>,
-  output: __S(10665, __c333, 9) as any as S.Schema<GatewayToolsListSearchResponse>,
+  output: __S(10667, __c333, 11) as any as S.Schema<GatewayToolsListSearchResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -53124,6 +53179,7 @@ function __c333(j: number): any {
         S.Struct({
           use_case: S.String,
           known_fields: S.optional(S.String),
+          connection_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchQuery" });
     case 1:
@@ -53149,6 +53205,21 @@ function __c333(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          connection_id: S.optional(S.String),
+          name: S.optional(S.String),
+          actor_id: S.optional(S.String),
+          status: S.optional(S.String),
+          default: S.optional(S.Boolean),
+          credential_kind: S.optional(S.String),
+          reusable_by_team: S.optional(S.Boolean),
+          provider_data: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "SearchConnection" });
+    case 5:
+      return S.Array(__S(10660, __c333, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           cache: S.optional(__S(10659, __c333, 3)),
           name: S.optional(S.String),
           version: S.optional(S.String),
@@ -53156,35 +53227,36 @@ function __c333(j: number): any {
           description: S.optional(S.String),
           inputSchema: S.optional(__S(64, __c2, 0)),
           score: S.optional(S.Number),
+          connections: S.optional(__S(10661, __c333, 5)),
         }),
       ).annotate({ identifier: "SearchToolsResult" });
-    case 5:
-      return S.Array(__S(10660, __c333, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          index: S.optional(S.Number),
-          use_case: S.optional(S.String),
-          results: S.optional(__S(10661, __c333, 5)),
-          guidance: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchToolsGroup" });
     case 7:
       return S.Array(__S(10662, __c333, 6));
     case 8:
       return S.suspend(() =>
+        S.Struct({
+          index: S.optional(S.Number),
+          use_case: S.optional(S.String),
+          results: S.optional(__S(10663, __c333, 7)),
+          guidance: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchToolsGroup" });
+    case 9:
+      return S.Array(__S(10664, __c333, 8));
+    case 10:
+      return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            results: S.optional(__S(10663, __c333, 7)),
+            results: S.optional(__S(10665, __c333, 9)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "GatewayToolsListSearchResponseOutput" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          output: S.optional(__S(10664, __c333, 8)),
+          output: S.optional(__S(10666, __c333, 10)),
           error: S.optional(__S(97, __c3, 1)),
           call_id: S.String,
           _meta: S.optional(__S(10689, __c334, 1)),
@@ -58252,6 +58324,7 @@ function __c562(j: number): any {
           isolated_workers: S.optional(S.Boolean),
           max_pods_per_node: S.optional(S.Number),
           gpu_operator_ready: S.optional(S.Boolean),
+          disable_managed_gateway_api: S.optional(S.Boolean),
           status: __S(1444, __c45, 4),
           created_at: S.String,
           updated_at: S.optional(S.String),
@@ -61666,6 +61739,7 @@ function __c742(j: number): any {
           vpc_uuid: S.optional(S.String),
           subnet_uuid: S.optional(S.String),
           gateway_ip: S.optional(S.String),
+          default_gateway: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VpcNatGatewayGetVpcsItem" });
     case 1:
@@ -67156,6 +67230,7 @@ function __c977(j: number): any {
           actor_id: S.optional(S.String),
           connection_selection: S.optional(S.String),
           additional_connection_ids: S.optional(__S(160, __c5, 0)),
+          selected_connection_ids: S.optional(__S(160, __c5, 0)),
           policy: S.optional(S.NullOr(__S(31298, __c978, 2))),
           tools: S.optional(__S(160, __c5, 0)),
           config: S.optional(__S(31360, __c980, 0)),
@@ -67281,6 +67356,7 @@ function __c980(j: number): any {
           actor_id: S.String,
           connection_selection: S.optional(S.String),
           additional_connection_ids: S.optional(__S(160, __c5, 0)),
+          selected_connection_ids: S.optional(__S(160, __c5, 0)),
           connection_access_contract_version: S.optional(S.Number),
           policy: S.NullOr(__S(31363, __c980, 3)),
           tools: S.optional(__S(31366, __c980, 6)),
@@ -67601,6 +67677,7 @@ function __c993(j: number): any {
           actor_id: S.optional(S.String),
           connection_selection: S.optional(S.String),
           additional_connection_ids: S.optional(__S(160, __c5, 0)),
+          selected_connection_ids: S.optional(__S(160, __c5, 0)),
           policy: S.optional(S.NullOr(__S(31298, __c978, 2))),
           tools: S.optional(__S(160, __c5, 0)),
           config: S.optional(__S(31360, __c980, 0)),
@@ -70179,6 +70256,7 @@ function __c1105(j: number): any {
           id: S.String.pipe(T.Label()),
           update_mask: S.optional(S.Unknown),
           name: S.optional(S.String),
+          is_default: S.optional(S.Boolean),
           connection_parameters: S.optional(S.Unknown),
           network: S.optional(S.NullOr(__S(26145, __c817, 1))),
           deletion_protected: S.optional(S.Boolean),
@@ -71231,6 +71309,7 @@ function __c1167(j: number): any {
           tool: S.String,
           version: S.optional(S.String),
           arguments: S.optional(__S(64, __c2, 0)),
+          connection_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ToolCall" });
     case 2:
@@ -73298,6 +73377,7 @@ function __c1275(j: number): any {
           surge_upgrade: S.optional(S.Boolean),
           ha: S.optional(S.Boolean),
           gpu_operator_ready: S.optional(S.Boolean),
+          disable_managed_gateway_api: S.optional(S.Boolean),
           control_plane_firewall: S.optional(S.NullOr(__S(1440, __c45, 0))),
           cluster_autoscaler_configuration: S.optional(S.NullOr(__S(1441, __c45, 1))),
           sso: S.optional(S.NullOr(__S(1442, __c45, 2))),
