@@ -63,7 +63,6 @@ describe.each(CASES.map((c) => [caseId(c), c] as const))("%s", (_, c) => {
 });
 
 describe("the cloudflare:sockets import reaches the runtime", () => {
-  // One line per transport: HTTP/1.1, then HTTP/2.
   const reached = [
     "cloudflare:sockets connect: stub socket opened",
     "cloudflare:sockets HTTP/2 connect: stub socket opened",

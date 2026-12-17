@@ -47,11 +47,11 @@ module failed to load`.
 | webpack node | production, CommonJS | yes |
 | webpack browser | production, `target: "web"` | no: chunks load with `<script>` tags |
 
-`fixtures/grpc-sockets.mjs` runs the gRPC transports for Workers (HTTP/1.1 and
-HTTP/2). A Node module hook (`fixtures/sockets-hooks.mjs`) resolves
-`cloudflare:sockets` to a stub, so the check proves the bundled `import()`
-reaches the runtime. webpack replaces `import(variable)` with an empty context
-that always rejects, so the transports mark that import `webpackIgnore`.
+`fixtures/grpc-sockets.mjs` runs the gRPC transport for Workers. A Node module
+hook (`fixtures/sockets-hooks.mjs`) resolves `cloudflare:sockets` to a stub, so
+the check proves the bundled `import()` reaches the runtime. webpack replaces
+`import(variable)` with an empty context that always rejects, so the import
+carries `/* webpackIgnore: true */`.
 
 ## Results (2026-11-08, one laptop run, 3 runs)
 
