@@ -662,7 +662,7 @@ export interface GetAgentInsightsResponse {
   status: GetAgentInsightsResponseStatus;
   pause_reason: GetAgentInsightsResponsePauseReason | null;
   created_by: GetAgentInsightsResponseCreatedBy | null;
-  /** Premium AI credits consumed by this agent within the window. Values of 1 or more are whole credits, and values below 1 have at most two significant figures. Both round down. */
+  /** Premium AI credits used by this agent. Without a window, this is the current billing period's usage, or the last 30 days if the workspace has no billing period. With a window, it's the total usage of each Custom Agent session last active in the window, matching the agent's Insights tab. Values of 1 or more are whole credits, and values below 1 have at most two significant figures. Both round down. */
   total_credits_used: number;
   /** Enforced per-agent credit limit; null when none is configured, and "hidden" when the caller lacks full access to the agent. */
   credit_limit: GetAgentInsightsResponseCreditLimit | null;
