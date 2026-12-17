@@ -2832,6 +2832,12 @@ export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsSamlConfigLis
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsScheduleList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsSchedulePayloadList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsSchedulePayloadPreviewList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsSchedulePreviewList =
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -3900,6 +3906,14 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemPermissions {
   samlConfig?: GetMicrofrontendsInGroupResponseProjectsItemPermissionsSamlConfigList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedule?: GetMicrofrontendsInGroupResponseProjectsItemPermissionsScheduleList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayload?:
+    | GetMicrofrontendsInGroupResponseProjectsItemPermissionsSchedulePayloadList
+    | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayloadPreview?:
+    | GetMicrofrontendsInGroupResponseProjectsItemPermissionsSchedulePayloadPreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedulePreview?:
     | GetMicrofrontendsInGroupResponseProjectsItemPermissionsSchedulePreviewList
@@ -6257,6 +6271,8 @@ function __c6(j: number): any {
           repository: S.optional(__S(192, __c6, 0)),
           samlConfig: S.optional(__S(192, __c6, 0)),
           schedule: S.optional(__S(192, __c6, 0)),
+          schedulePayload: S.optional(__S(192, __c6, 0)),
+          schedulePayloadPreview: S.optional(__S(192, __c6, 0)),
           schedulePreview: S.optional(__S(192, __c6, 0)),
           seawallConfig: S.optional(__S(192, __c6, 0)),
           secret: S.optional(__S(192, __c6, 0)),

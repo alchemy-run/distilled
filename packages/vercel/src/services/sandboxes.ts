@@ -2380,7 +2380,7 @@ export type ListNamedSandboxesRequestTagsCase1List = Array<string>;
 /** Filter sandboxes by tag. Format: "key:value". Only one tag filter is supported at a time. */
 export type ListNamedSandboxesRequestTags = string | ListNamedSandboxesRequestTagsCase1List;
 export interface ListNamedSandboxesRequest {
-  /** The unique identifier or name of the project to list named sandboxes for. */
+  /** The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project. */
   project?: string | undefined;
   /** Maximum number of named sandboxes to return in the response. Used for pagination. */
   limit?: number | undefined;
