@@ -374,6 +374,23 @@ export class ScriptStartupCpuLimitExceeded
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class ScriptStartupError
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScriptStartupError>()("ScriptStartupError", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10021 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class SecretNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<SecretNotFound>()("SecretNotFound", {
@@ -3636,6 +3653,7 @@ export type UpdateDispatchNamespaceScriptError =
   | DurableObjectExportsOrphaned
   | DurableObjectRenamedToOccupied
   | ScriptStartupCpuLimitExceeded
+  | ScriptStartupError
   | CloudflareOpError;
 /** Upload Workers for Platforms Script Upload Worker code and configuration to a Workers for Platforms dispatch namespace. For ES module and other module-based Workers, use `multipart/form-data` with a JSON `metadata` part whose `main_module` field names the entrypoint file. Upload each module as a separate file part; JavaScript ES module parts use the `application/javascript+module` content type. Raw `application/javascript` and `text/javascript` request bodies accept only legacy service-worker syntax using `addEventListener`. They do not accept ES module syntax such as `export default`. To upload a module Worker, use the multipart request format instead. Learn more about multipart metadata in the [documentation](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/). */
 export const updateDispatchNamespaceScript: API.OperationMethod<
@@ -3664,6 +3682,7 @@ export const updateDispatchNamespaceScript: API.OperationMethod<
     DurableObjectExportsOrphaned,
     DurableObjectRenamedToOccupied,
     ScriptStartupCpuLimitExceeded,
+    ScriptStartupError,
   ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
