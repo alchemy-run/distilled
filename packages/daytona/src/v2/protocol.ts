@@ -34,8 +34,8 @@ import {
   getAnn,
   getProps,
   getPropAnn,
+  checkLabel,
   InvalidInput,
-  invalidLabel,
   resolveNode,
 } from "@distilled.cloud/core/protocol-http";
 import {
@@ -138,9 +138,8 @@ export const withCallSandbox = (
       }),
     );
   }
-  const refused = invalidLabel(SANDBOX_MEMBER, sandboxId);
-  if (refused !== undefined) return Effect.fail(refused);
-  return resolve.pipe(
+  return checkLabel(SANDBOX_MEMBER, sandboxId).pipe(
+    Effect.andThen(resolve),
     Effect.provideService(CallSandbox, sandboxId),
     Effect.map((creds) => ({ ...creds, sandboxId }) as Checked<Config>),
   );

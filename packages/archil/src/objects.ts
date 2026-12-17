@@ -155,26 +155,25 @@ const namesNothing = (member: string, value: string) =>
 
 /**
  * The bucket path segment, `<disk>` or `<disk>.<branch>`, each part
- * percent-encoded, or the {@link InvalidInput} of a part core's
+ * percent-encoded. Fails with the {@link InvalidInput} of a part core's
  * `encodeLabel` refuses (`""`, `.`, `..`).
  */
-const encodeBucket = (ref: DiskRef): string | InvalidInput => {
-  const disk = encodeLabel("disk", ref.disk);
-  if (disk instanceof InvalidInput || !ref.branch) return disk;
-  const branch = encodeLabel("branch", ref.branch);
-  return branch instanceof InvalidInput ? branch : `${disk}.${branch}`;
-};
+const encodeBucket = Effect.fnUntraced(function* (ref: DiskRef) {
+  const disk = yield* encodeLabel("disk", ref.disk);
+  if (!ref.branch) return disk;
+  return `${disk}.${yield* encodeLabel("branch", ref.branch)}`;
+});
 
 /**
- * The key as URL path segments, each percent-encoded, or the
+ * The key as URL path segments, each percent-encoded. Fails with the
  * {@link InvalidInput} of a key that core's `encodeLabel` refuses (a `.` or
  * `..` segment, a lone UTF-16 surrogate) or that names no object (`""`,
  * `/`), which would address the disk itself.
  */
-const encodeKey = (member: string, key: string): string | InvalidInput => {
-  const encoded = encodeLabel(member, key, true);
-  return encoded === "" ? namesNothing(member, key) : encoded;
-};
+const encodeKey = Effect.fnUntraced(function* (member: string, key: string) {
+  const encoded = yield* encodeLabel(member, key, true);
+  return encoded === "" ? yield* namesNothing(member, key) : encoded;
+});
 
 const xmlText = (xml: string, tag: string) => {
   // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `tag` is a tag name this file writes out ("Code", "Key", ...), never a caller's or the provider's value
@@ -231,14 +230,12 @@ const toError = (options: RequestOptions, status: number, text: string): Objects
   return new ObjectsError({ operation: options.operation, status, code, message });
 };
 
-const objectUrl = (
+const objectUrl = Effect.fnUntraced(function* (
   base: string,
   options: Pick<RequestOptions, "ref" | "key" | "query">,
-): string | InvalidInput => {
-  const bucket = encodeBucket(options.ref);
-  if (bucket instanceof InvalidInput) return bucket;
-  const key = options.key !== undefined ? encodeKey("key", options.key) : undefined;
-  if (key instanceof InvalidInput) return key;
+) {
+  const bucket = yield* encodeBucket(options.ref);
+  const key = options.key !== undefined ? yield* encodeKey("key", options.key) : undefined;
   const path = key !== undefined ? `/${bucket}/${key}` : `/${bucket}`;
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(options.query ?? {})) {
@@ -247,13 +244,12 @@ const objectUrl = (
   const qs = params.toString();
   // `?delete` / `?uploads` are valueless S3 subresources.
   return `${base}${path}${qs ? `?${qs.replace(/=(&|$)/g, "$1")}` : ""}`;
-};
+});
 
 const request = Effect.fn(function* (options: RequestOptions) {
   const auth = yield* Effect.flatMap(ObjectCredentials, (resolve) => resolve);
   const client = yield* HttpClient.HttpClient;
-  const url = objectUrl(auth.baseUrl, options);
-  if (url instanceof InvalidInput) return yield* url;
+  const url = yield* objectUrl(auth.baseUrl, options);
   let req = HttpClientRequest.make(options.method)(url);
   for (const [k, v] of Object.entries(options.headers ?? {})) {
     if (v !== undefined) req = HttpClientRequest.setHeader(req, k, v);
@@ -298,8 +294,7 @@ export const presignGetObject = Effect.fn(function* (
       message: "Presigned object URLs need a disk's S3 user keys, not an API key.",
     });
   }
-  const url = objectUrl(auth.baseUrl, { ref, key });
-  if (url instanceof InvalidInput) return yield* url;
+  const url = yield* objectUrl(auth.baseUrl, { ref, key });
   return yield* AwsClient.presign(url, {
     service: "s3",
     region: SIGNING_REGION,
@@ -424,10 +419,8 @@ export const deleteObject = Effect.fn(function* (ref: DiskRef, key: string) {
 
 /** Copy an object within the same disk. */
 export const copyObject = Effect.fn(function* (ref: DiskRef, sourceKey: string, key: string) {
-  const bucket = encodeBucket(ref);
-  if (bucket instanceof InvalidInput) return yield* bucket;
-  const source = encodeKey("sourceKey", sourceKey);
-  if (source instanceof InvalidInput) return yield* source;
+  const bucket = yield* encodeBucket(ref);
+  const source = yield* encodeKey("sourceKey", sourceKey);
   const response = yield* request({
     operation: "CopyObject",
     method: "PUT",

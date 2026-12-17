@@ -42,8 +42,8 @@ import {
   getAnn,
   getProps,
   hasPropAnn,
+  checkLabel,
   InvalidInput,
-  invalidLabel,
   matchTypedError,
   nameOf,
   responseErrorFields,
@@ -183,8 +183,7 @@ export const authHeaders = Effect.gen(function* () {
  * encoding that `%` again (`%252F`) addresses another resource.
  */
 const encodeReservedLabel = Effect.fnUntraced(function* (member: string, value: unknown) {
-  const refused = invalidLabel(member, value, true);
-  if (refused) return yield* refused;
+  yield* checkLabel(member, value, true);
   const segments = String(value).replace(/^\/+/, "").split("/");
   // A URL parser reads `%2e` as `.`, so an escaped dot segment moves up a level too.
   if (segments.some((s) => /^(\.|%2e){1,2}$/i.test(s))) {
@@ -256,10 +255,9 @@ export const build = (
         // RFC 6570 reserved expansion keeps `/` and `%XX` escapes
         // (`encodeReservedLabel`). Plain `{name}` is fully encoded.
         const greedy = uri.includes(`{+${token}}`);
-        const label = greedy
-          ? yield* encodeReservedLabel(String(prop.name), value)
+        const label = yield* greedy
+          ? encodeReservedLabel(String(prop.name), value)
           : encodeLabel(String(prop.name), value);
-        if (typeof label !== "string") return yield* Effect.fail(label);
         uri = uri.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
         // The upload path carries the same tokens.
         mediaUri = mediaUri?.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
