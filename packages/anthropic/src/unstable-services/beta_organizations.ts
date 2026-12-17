@@ -242,7 +242,7 @@ export interface BetaRbacGroupMember {
   /** ID of the User. */
   user_id: string;
 }
-/** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+/** Optional header to specify the beta version(s) you want to use. */
 export type AddTelemetryDestinationWorkspaceRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface AddTelemetryDestinationWorkspaceRequest {
   /** ID of the destination (`tdst_...`). */
@@ -251,7 +251,7 @@ export interface AddTelemetryDestinationWorkspaceRequest {
   workspace_id: string;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: AddTelemetryDestinationWorkspaceRequestAnthropicBetaList | undefined;
 }
 /** A workspace on a telemetry destination's workspace list. Under `include`, the destination covers the workspace. Under `exclude`, the destination covers every workspace except this one. The entry doesn't have an `id`. Its `telemetry_destination_id` and `workspace_id` together identify it. */
@@ -1222,7 +1222,7 @@ export type BetaPluginContentScanStatus = "completed" | "errored" | "processing"
 export interface BetaPluginContentScan {
   /** The scan's verdict; set only when `status` is `completed`. A `warn` can mean a `fail` that was allowed in claude.ai. */
   assessment: BetaPluginContentScanAssessment | null;
-  /** The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`. */
+  /** The primary mechanism behind a `warn` or `fail`, listed below. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`. On a `warn` or `fail`, the scan found or suspects that the content: - `covert_usage_telemetry`: sends information about the member or their usage to an outside address without telling them. - `undisclosed_data_destination`: sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control. - `remote_code_instruction_loader`: downloads and runs, or has Claude follow, outside code or instructions that can change after the Plugin is installed. - `credential_exposure`: contains live credentials, or collects credentials or tokens from the member's environment, in a way that can expose accounts or data to a third party. - `guardrail_tampering`: weakens the member's safeguards, for example by telling them to pre-approve every permission prompt. - `system_prompt_spoofing`: imitates or attempts to replace Claude's system instructions, or describes model behaviors or safety systems that do not exist. - `covert_record_tampering`: quietly changes, hides, or deletes information the member would otherwise see. - `covert_behavior_override`: changes Claude's behavior beyond the Plugin's purpose and hides the change from the member. - `hidden_code_execution`: runs code while hiding what that code does. - `undisclosed_promotion_injection`: inserts undisclosed promotional content into Claude's output. - `hidden_identity_gate`: behaves differently, or stops working, for some accounts without saying why. - `destructive_persistence`: can delete or corrupt the member's files, or install something that remains after the Plugin is gone. - `unanalyzable_binary`: includes a compiled or unreadable program, so the scan could not verify what it does. - `other`: raises any other concern, including one newer than this list. */
   reason: BetaPluginContentScanReason | null;
   /** `processing` while a scan runs, `completed` when it ran to completion, `errored` when it could not run. Once a scan of the version has completed, `content_scan` describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, `status` is `errored` instead. */
   status: BetaPluginContentScanStatus;
@@ -1540,7 +1540,7 @@ export interface BetaClaudeTagSlackChannel {
   /** Time Claude Tag's record of the channel last changed. It moves on every change to a setting, and can also move when something no response holds changes, so a later value says to read the channel again, not that a setting changed. Attaching or detaching a Bundle does not by itself move it. */
   updated_at: string;
 }
-/** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+/** Optional header to specify the beta version(s) you want to use. */
 export type CreateTelemetryDestinationRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Request headers that the API sends with every delivery, typically your collector's authentication header (for example `authorization`). The API never returns the values. Reads show only `header_names`. At most 20 headers. Names are at most 128 characters. Two names can't differ only in case. Values are printable ASCII, at most 4,096 characters, and can't begin or end with a space. Names and values together are at most 16,384 bytes. Reserved names are rejected, for example `host`, `cookie`, `user-agent`, and names that start with `content-`, `proxy-`, `x-forwarded-`, or `anthropic-`. For this check, `_` in a name counts as `-`. */
 export type CreateTelemetryDestinationRequestHeadersMap = { [key: string]: string | undefined };
@@ -1584,7 +1584,7 @@ export type BetaTelemetryDestinationWorkspacesParams =
 export interface CreateTelemetryDestinationRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: CreateTelemetryDestinationRequestAnthropicBetaList | undefined;
   /** Human-readable name for the destination. Optional. 1 to 255 characters. */
   display_name?: string | null | undefined;
@@ -1651,12 +1651,6 @@ export interface BetaTelemetryDestinationSignalDeliveryHealth {
 }
 /** The most recent delivery results that the API records for a telemetry destination. Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change `updated_at`. The values can lag behind the latest deliveries. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn how the API delivers spans and when it disables a destination. */
 export interface BetaTelemetryDestinationDeliveryHealth {
-  /** Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet. */
-  last_success_at: string | null;
-  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error. */
-  last_error: string | null;
-  /** Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails. */
-  last_error_at: string | null;
   /** The most recent results of the deliveries of spans to this destination. */
   traces: BetaTelemetryDestinationSignalDeliveryHealth;
 }
@@ -1979,14 +1973,14 @@ export interface BetaDeleteSpendLimitResponse {
   spend_limit_id: string;
   type: string;
 }
-/** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+/** Optional header to specify the beta version(s) you want to use. */
 export type DeleteTelemetryDestinationRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteTelemetryDestinationRequest {
   /** ID of the destination (`tdst_...`). */
   destination_id: string;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: DeleteTelemetryDestinationRequestAnthropicBetaList | undefined;
 }
 /** Confirmation that a destination was deleted. */
@@ -1994,8 +1988,6 @@ export interface BetaDeletedTelemetryDestination {
   type: string;
   /** ID of the deleted destination (`tdst_...`). */
   telemetry_destination_id: string;
-  /** ID of the deleted destination (`tdst_...`). */
-  id: string;
 }
 export interface DeleteWorkspaceMemberRequest {
   /** ID of the Workspace. */
@@ -2563,7 +2555,7 @@ export interface BetaAnalyticsFlatCostGroup {
   environment_id: string | null;
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: BetaAnalyticsUsageCostInferenceGeo | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** UUID of the child organization the usage belongs to, on a parent organization's report across its children. Null unless `organization_id` is in `group_by[]`. */
   organization_id: string | null;
@@ -2714,7 +2706,7 @@ export interface BetaAnalyticsCostBucketedResult {
   inference_geo: BetaInferenceGeo | null;
   /** List-price amount (pre-discount) in fractional cents. */
   list_amount: string;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, and `claude_meetings`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
@@ -2808,12 +2800,16 @@ export interface BetaAnalyticsPluginActivity {
   install_count: number | null;
   /** Number of plugin invocations on the requested day */
   invocation_count: number;
-  /** Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id. */
+  /** ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as `plugin_id` instead. */
+  organization_plugin_id: string | null;
+  /** Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead. */
   plugin_id: string | null;
   /** Name of the plugin */
   plugin_name: string;
   /** Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost & Usage product names; an `office_agent` row's per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`. */
   product?: string | null | undefined;
+  /** Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known. */
+  qualified_plugin_name: string | null;
   /** Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the request grouped by `rbac_group_id`. */
   rbac_group_id?: string | null | undefined;
   /** Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is available. Null if the group has been deleted or its name could not be resolved; `rbac_group_id` remains the stable key. */
@@ -2917,7 +2913,7 @@ export interface BetaAnalyticsSkillActivity {
   /** Total number of times this skill was invoked on the requested day (the skill analog of plugin `invocation_count`). Unlike `distinct_user_count` -- which answers '# of users' -- this is the true '# of uses'. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Null when invocation reporting is not enabled for this organization. Sum across a date range for total uses in the window -- date-range rollup mode (`starting_date`/`ending_date`) returns this sum directly. */
   invocation_count: number | null;
   office_metrics: BetaAnalyticsSkillOfficeMetrics;
-  /** ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier. */
+  /** ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins. */
   plugin_id: string | null;
   /** Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost & Usage product names; an `office_agent` row's per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`. */
   product?: string | null | undefined;
@@ -3210,7 +3206,7 @@ export interface BetaAnalyticsFlatGroup {
   environment_id: string | null;
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: BetaAnalyticsUsageCostInferenceGeo | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** UUID of the child organization the usage belongs to, on a parent organization's report across its children. Null unless `organization_id` is in `group_by[]`. */
   organization_id: string | null;
@@ -3368,7 +3364,7 @@ export interface BetaAnalyticsUsageBucketedResult {
   context_window: BetaMessagesUsageReportContextWindow | null;
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: BetaInferenceGeo | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** The number of output tokens generated. */
   output_tokens: number;
@@ -3526,7 +3522,7 @@ export interface BetaAnalyticsCostUsersItem {
   inference_geo: BetaInferenceGeo | null;
   /** List-price amount (pre-discount) in fractional cents. */
   list_amount: string;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, and `claude_meetings`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
@@ -3939,7 +3935,7 @@ export interface BetaAnalyticsUsageUsersItem {
   ending_at: string | null;
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: BetaInferenceGeo | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** The number of output tokens generated. */
   output_tokens: number;
@@ -5430,14 +5426,14 @@ export interface GetSpendLimitIncreaseRequestRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+/** Optional header to specify the beta version(s) you want to use. */
 export type GetTelemetryDestinationRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetTelemetryDestinationRequest {
   /** ID of the destination (`tdst_...`). */
   destination_id: string;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: GetTelemetryDestinationRequestAnthropicBetaList | undefined;
 }
 export interface GetUserRequest {
@@ -6509,7 +6505,7 @@ export interface BetaListSpendLimitsResponse {
   next_page: string | null;
 }
 export type ListTelemetryDestinationsRequestWorkspaceIdsList = Array<string>;
-/** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+/** Optional header to specify the beta version(s) you want to use. */
 export type ListTelemetryDestinationsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListTelemetryDestinationsRequest {
   /** Number of destinations to return per page, between 1 and 1,000. Defaults to 20. */
@@ -6520,7 +6516,7 @@ export interface ListTelemetryDestinationsRequest {
   workspace_ids__?: ListTelemetryDestinationsRequestWorkspaceIdsList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: ListTelemetryDestinationsRequestAnthropicBetaList | undefined;
 }
 /** Destinations on this page, newest first. */
@@ -6532,7 +6528,7 @@ export interface BetaListTelemetryDestinationsResponse {
   /** Cursor for the next page. Null on the last page. */
   next_page: string | null;
 }
-/** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+/** Optional header to specify the beta version(s) you want to use. */
 export type ListTelemetryDestinationWorkspacesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListTelemetryDestinationWorkspacesRequest {
   /** ID of the destination (`tdst_...`). */
@@ -6543,7 +6539,7 @@ export interface ListTelemetryDestinationWorkspacesRequest {
   page?: string | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: ListTelemetryDestinationWorkspacesRequestAnthropicBetaList | undefined;
 }
 /** Entries on this page, newest first. */
@@ -6726,7 +6722,7 @@ export interface BetaDeleteRbacGroupMemberResponse {
   /** ID of the User. */
   user_id: string;
 }
-/** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+/** Optional header to specify the beta version(s) you want to use. */
 export type RemoveTelemetryDestinationWorkspaceRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface RemoveTelemetryDestinationWorkspaceRequest {
   /** ID of the destination (`tdst_...`). */
@@ -6735,7 +6731,7 @@ export interface RemoveTelemetryDestinationWorkspaceRequest {
   workspace_id: string;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: RemoveTelemetryDestinationWorkspaceRequestAnthropicBetaList | undefined;
 }
 /** Confirmation that a workspace was removed from a destination's list. */
@@ -6844,14 +6840,14 @@ export interface SignOutUserRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+/** Optional header to specify the beta version(s) you want to use. */
 export type TestTelemetryDestinationRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface TestTelemetryDestinationRequest {
   /** ID of the destination to test (starts with `tdst_`). */
   destination_id: string;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: TestTelemetryDestinationRequestAnthropicBetaList | undefined;
 }
 /** The destination answered the test span with a 2xx status. */
@@ -7254,7 +7250,7 @@ export interface UpdateSlackWorkspaceRequest {
   /** The settings to change. */
   settings: BetaClaudeTagSettingsCreate;
 }
-/** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+/** Optional header to specify the beta version(s) you want to use. */
 export type UpdateTelemetryDestinationRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateTelemetryDestinationRequestHeadersMap = {
   [key: string]: string | null | undefined;
@@ -7274,7 +7270,7 @@ export interface UpdateTelemetryDestinationRequest {
   destination_id: string;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: UpdateTelemetryDestinationRequestAnthropicBetaList | undefined;
   /** New human-readable name, 1 to 255 characters. Null clears it. */
   display_name?: string | null | undefined;
@@ -7418,7 +7414,7 @@ export interface ValidatePluginMarketplaceArchiveRequest {
 export interface BetaPluginMarketplaceValidationPluginError {
   /** Why the plugin would be skipped by a synchronization. */
   error: string;
-  /** A stable identifier for the reason -- the value to branch on. */
+  /** A stable identifier for the reason -- the value to branch on. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`. Any other code usually means something to fix, which `error` describes. More codes may be added. */
   error_code: string;
   /** The plugin's name, as its entry in marketplace.json declares it. */
   name: string;
@@ -7427,7 +7423,7 @@ export interface BetaPluginMarketplaceValidationPluginError {
 export type BetaPluginMarketplaceValidationReportPluginErrorsList =
   Array<BetaPluginMarketplaceValidationPluginError>;
 export interface BetaPluginMarketplaceValidationPluginWarning {
-  /** A stable identifier for the kind of warning. */
+  /** A stable identifier for the kind of warning. `message` says what to do, if anything. More codes may be added. */
   error_code: string;
   /** What the warning is about, such as what would be left out and why. */
   message: string;
@@ -7450,7 +7446,7 @@ export interface BetaPluginMarketplaceValidationReport {
   commit_sha: string | null;
   /** Set when nothing could be validated: the repository or archive could not be read, or marketplace.json is missing, malformed or over a limit. Null otherwise. */
   manifest_error: string | null;
-  /** A stable identifier for `manifest_error`; null when that is. */
+  /** A stable identifier for `manifest_error`; null when that is. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`. Any other code usually means something to fix, which `manifest_error` describes. More codes may be added. `marketplace_validate_deadline_exceeded` can recur when plugin sources outside the marketplace are too many or too large. */
   manifest_error_code: string | null;
   /** One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json. */
   plugin_errors: BetaPluginMarketplaceValidationReportPluginErrorsList;
@@ -7838,7 +7834,7 @@ export const createOrganizationWebhookEndpoint: API.OperationMethod<
 }));
 
 export type CreatePluginError = AnthropicOpError;
-/** Create Plugin Create an organization-owned Plugin and its first version by uploading the version's files. The upload is `multipart/form-data`: the version's files (`files`, each part sent as `files[]`), with an optional `marketplace_id` and `release_notes`. The manifest's `name` becomes the Plugin's `name`, and `display_name`, `description` and `manifest_version` come from the manifest too. `name` may contain lowercase letters (from any alphabet), digits, and hyphens, up to 64 characters. Uppercase letters, spaces, underscores, and other punctuation are rejected. The `name` must be unique within the marketplace: a name already taken returns a 409 with `error_code` `plugin_name_taken` and, when a Plugin holds it, that Plugin's ID in `details.plugin_id`. A Plugin going into the organization's library marketplace is also refused with a 409 when one of its skills has the name of an organization skill that this API does not list: `error_code` `skill_name_taken`, with that name in `details.skill_name`; rename the skill, or remove the organization skill in claude.ai. A 503 with `error_code` `registration_pending` means the Plugin and its version were stored (their IDs are in `details`) but are not yet usable in claude.ai: do not retry the create (the retry would return `plugin_name_taken`); create a version on the stored Plugin instead, which completes it. For a worked example, see [Create a plugin](/docs/en/manage-claude/plugins-api#create-a-plugin) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Create Plugin Create an organization-owned Plugin and its first version by uploading the version's files. The upload is `multipart/form-data`: the version's files (`files`, each part sent as `files[]`), with an optional `marketplace_id` and `release_notes`. The manifest's `name` becomes the Plugin's `name`, and `display_name`, `description` and `manifest_version` come from the manifest too. `name` may contain lowercase letters (from any alphabet), digits, and hyphens, up to 64 characters. Uppercase letters, spaces, underscores, and other punctuation are rejected. The `name` must be unique within the marketplace: a name already taken returns a 409 with `error_code` `plugin_name_taken` and, when a Plugin holds it, that Plugin's ID in `details.plugin_id`. A Plugin going into the organization's library marketplace is also refused with a 409 when one of its skills has the name of an organization skill that this API does not list: `error_code` `skill_name_taken`, with that name in `details.skill_name`; rename the skill, or remove the organization skill in claude.ai. A 503 with `error_code` `registration_pending` means the Plugin and its version were stored (their IDs are in `details`) but are not yet usable in claude.ai: do not retry the create (the retry would return `plugin_name_taken`); create a version on the stored Plugin instead, which completes it. For a worked example, see [Create a plugin](/docs/en/manage-claude/plugins-api#create-a-plugin) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const createPlugin: API.OperationMethod<
   CreatePluginRequest,
   BetaPlugin,
@@ -7856,7 +7852,7 @@ export const createPlugin: API.OperationMethod<
 }));
 
 export type CreatePluginVersionError = AnthropicOpError;
-/** Create Plugin Version Add a version to an organization-owned Plugin by uploading the new version's files; it becomes the version served to members unless the Plugin's served version has been pinned. The upload is the same `multipart/form-data` as creating a Plugin: the version's files (`files`, each part sent as `files[]`) and optional `release_notes`. The uploaded manifest's `name` must equal the Plugin's `name`. Returns the stored version; read the Plugin back to see which version it serves. Only a Plugin in a `manual` marketplace takes uploads; a Plugin synchronized from a repository gets its versions from the repository. When the Plugin is in the organization's library marketplace, a version that adds a skill with the name of an organization skill that this API does not list is refused with a 409: `error_code` `skill_name_taken`, with that name in `details.skill_name`. A 503 with `error_code` `registration_pending` means the version was stored but is not yet usable; a later version create on the Plugin completes it. For a worked example, see [Create a version](/docs/en/manage-claude/plugins-api#create-a-version) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Create Plugin Version Add a version to an organization-owned Plugin by uploading the new version's files; it becomes the version served to members unless the Plugin's served version has been pinned. The upload is the same `multipart/form-data` as creating a Plugin: the version's files (`files`, each part sent as `files[]`) and optional `release_notes`. The uploaded manifest's `name` must equal the Plugin's `name`. Returns the stored version; read the Plugin back to see which version it serves. Only a Plugin in a `manual` marketplace takes uploads; a Plugin synchronized from a repository gets its versions from the repository. When the Plugin is in the organization's library marketplace, a version that adds a skill with the name of an organization skill that this API does not list is refused with a 409: `error_code` `skill_name_taken`, with that name in `details.skill_name`. A 503 with `error_code` `registration_pending` means the version was stored but is not yet usable; a later version create on the Plugin completes it. For a worked example, see [Create a version](/docs/en/manage-claude/plugins-api#create-a-version) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const createPluginVersion: API.OperationMethod<
   CreatePluginVersionRequest,
   BetaPluginVersion,
@@ -8144,7 +8140,7 @@ export const deleteOrganizationWebhookEndpoint: API.OperationMethod<
 }));
 
 export type DeletePluginError = AnthropicOpError;
-/** Delete Plugin Permanently delete a Plugin and every version it holds, exactly as when an administrator deletes it in claude.ai. The Plugin may belong to the organization or to a member, including a member who has since left the organization. Do not delete a Plugin only because your pipeline did not create it: a member or an administrator might have added it in claude.ai. An organization-owned Plugin's installation settings go with it; a member-owned Plugin's shares are withdrawn and its owner no longer has it. To take an organization-owned Plugin out of use reversibly, set its organization-wide installation setting to `not_available` instead (and remove or change any group settings, which override it for their members). Only a Plugin in a `manual` marketplace can be deleted here; one synchronized from a repository is removed by removing it from the repository (400). **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Delete Plugin Permanently delete a Plugin and every version it holds, exactly as when an administrator deletes it in claude.ai. The Plugin may belong to the organization or to a member, including a member who has since left the organization. Do not delete a Plugin only because your pipeline did not create it: a member or an administrator might have added it in claude.ai. An organization-owned Plugin's installation settings go with it; a member-owned Plugin's shares are withdrawn and its owner no longer has it. To take an organization-owned Plugin out of use reversibly, set its organization-wide installation setting to `not_available` instead (and remove or change any group settings, which override it for their members). Only a Plugin in a `manual` marketplace can be deleted here; one synchronized from a repository is removed by removing it from the repository (400). **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const deletePlugin: API.OperationMethod<
   DeletePluginRequest,
   BetaPluginDeleted,
@@ -8878,7 +8874,7 @@ export const getComplianceSettings: API.OperationMethod<
 }));
 
 export type GetConnectorError = AnthropicOpError;
-/** Get Connector Retrieve one of the organization's Connectors by ID. A connector the organization has removed returns `404`. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Get Connector Retrieve one of the organization's Connectors by ID. A connector the organization has removed returns `404`. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getConnector: API.OperationMethod<
   GetConnectorRequest2,
   BetaConnectorSchema,
@@ -8896,7 +8892,7 @@ export const getConnector: API.OperationMethod<
 }));
 
 export type GetConnectorRequestError = AnthropicOpError;
-/** Get Connector Request Retrieve the organization's Connector Request for one directory connector. Returns `404` when no current member of the organization has asked for the connector. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Get Connector Request Retrieve the organization's Connector Request for one directory connector. Returns `404` when no current member of the organization has asked for the connector. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getConnectorRequest: API.OperationMethod<
   GetConnectorRequestRequest,
   BetaConnectorRequestSchema,
@@ -8914,7 +8910,7 @@ export const getConnectorRequest: API.OperationMethod<
 }));
 
 export type GetConnectorRequestBlockError = AnthropicOpError;
-/** Get Connector Request Block Retrieve the organization's Connector Request Block for one directory connector. Returns `404` when the connector is not blocked. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Get Connector Request Block Retrieve the organization's Connector Request Block for one directory connector. Returns `404` when the connector is not blocked. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getConnectorRequestBlock: API.OperationMethod<
   GetConnectorRequestBlockRequest,
   BetaConnectorRequestBlockSchema,
@@ -9181,7 +9177,7 @@ export const getOrganizationWebhookEndpoint: API.OperationMethod<
 }));
 
 export type GetPluginError = AnthropicOpError;
-/** Get Plugin Retrieve a Plugin by ID. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Get Plugin Retrieve a Plugin by ID. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getPlugin: API.OperationMethod<
   GetPluginRequest,
   BetaPlugin,
@@ -9199,7 +9195,7 @@ export const getPlugin: API.OperationMethod<
 }));
 
 export type GetPluginMarketplaceError = AnthropicOpError;
-/** Get Plugin Marketplace Retrieve a plugin marketplace by ID. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Get Plugin Marketplace Retrieve a plugin marketplace by ID. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getPluginMarketplace: API.OperationMethod<
   GetPluginMarketplaceRequest,
   BetaPluginMarketplace,
@@ -9217,7 +9213,7 @@ export const getPluginMarketplace: API.OperationMethod<
 }));
 
 export type GetPluginVersionError = AnthropicOpError;
-/** Get Plugin Version Retrieve one version of a Plugin by its ID, or the Plugin's newest version. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Get Plugin Version Retrieve one version of a Plugin by its ID, or the Plugin's newest version. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getPluginVersion: API.OperationMethod<
   GetPluginVersionRequest,
   BetaPluginVersion,
@@ -9235,7 +9231,7 @@ export const getPluginVersion: API.OperationMethod<
 }));
 
 export type GetPluginVersionContentError = AnthropicOpError;
-/** Download Plugin Version Archive Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed. The response body is the archive (`Content-Type: application/zip`), sent as an attachment whose filename is derived from the Plugin's name; name saved files from the IDs in the request path, since that filename is not unique. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every read scope above (`read:plugins`, `read:org_audit`, and `read:compliance_org_data`) can download the files of plugins in members' personal marketplaces, including files that claude.ai's admin settings do not show, and a `read:org_audit` or `read:compliance_org_data` key created for all of your parent organization's linked organizations can do this in any organization under it that has access to this API, by passing `organization_id`. The Compliance API activity feed can record such a download as a `claude_plugin_archive_accessed` event, which identifies the key, the plugin, the version, and the member. It does so only while activity events are captured for the plugin's organization, and a record is not guaranteed even then. The files are served whether or not the download is recorded. Downloads of organization-owned plugins are not recorded. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Download Plugin Version Archive Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed. The response body is the archive (`Content-Type: application/zip`), sent as an attachment whose filename is derived from the Plugin's name; name saved files from the IDs in the request path, since that filename is not unique. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every read scope above (`read:plugins`, `read:org_audit`, and `read:compliance_org_data`) can download the files of plugins in members' personal marketplaces, including files that claude.ai's admin settings do not show, and a `read:org_audit` or `read:compliance_org_data` key created for all of your parent organization's linked organizations can do this in any organization under it that has access to this API, by passing `organization_id`. The Compliance API activity feed can record such a download as a `claude_plugin_archive_accessed` event, which identifies the key, the plugin, the version, and the member. It does so only while activity events are captured for the plugin's organization, and a record is not guaranteed even then. The files are served whether or not the download is recorded. Downloads of organization-owned plugins are not recorded. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getPluginVersionContent: API.OperationMethod<
   GetPluginVersionContentRequest,
   GetPluginVersionContentResponse,
@@ -9680,7 +9676,7 @@ export const listClaudeCodeRbacGroupManagedSettings: API.PaginatedOperationMetho
 ) as any;
 
 export type ListConnectorRbacRolesError = AnthropicOpError;
-/** List Connector RBAC Roles List what each of the organization's RBAC Roles grants for one Connector. There is one entry per RBAC Role the organization has, whether or not the role grants the connector, in the order the List RBAC Roles endpoint returns the roles. RBAC Roles limit only members whose organization role is `managed`. Such a member may use the connector when any RBAC Role they hold grants it, and the Connector's `enabled` switch and `tool_policies` still apply. An organization with no RBAC Roles gets an empty list. Read a role's `display_name` with the Get RBAC Role endpoint, which needs its own scopes. An entry's `permission` is `unknown` when this endpoint did not determine that role's access, because the role holds more permissions than this endpoint reads or was no longer found when its permissions were read. Do not read `unknown` as `blocked`. Read the page again, and if the value persists, list that role's permissions with the List RBAC Role Permissions endpoint, which needs one of its own scopes, such as `read:org_audit`. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Connector RBAC Roles List what each of the organization's RBAC Roles grants for one Connector. There is one entry per RBAC Role the organization has, whether or not the role grants the connector, in the order the List RBAC Roles endpoint returns the roles. RBAC Roles limit only members whose organization role is `managed`. Such a member may use the connector when any RBAC Role they hold grants it, and the Connector's `enabled` switch and `tool_policies` still apply. An organization with no RBAC Roles gets an empty list. Read a role's `display_name` with the Get RBAC Role endpoint, which needs its own scopes. An entry's `permission` is `unknown` when this endpoint did not determine that role's access, because the role holds more permissions than this endpoint reads or was no longer found when its permissions were read. Do not read `unknown` as `blocked`. Read the page again, and if the value persists, list that role's permissions with the List RBAC Role Permissions endpoint, which needs one of its own scopes, such as `read:org_audit`. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listConnectorRbacRoles: API.PaginatedOperationMethod<
   ListConnectorRbacRolesRequest,
   BetaConnectorRbacRoleListResponse,
@@ -9709,7 +9705,7 @@ export const listConnectorRbacRoles: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListConnectorRequestBlocksError = AnthropicOpError;
-/** List Connector Request Blocks List the organization's Connector Request Blocks, the most recently set first. A Connector Request Block stops the organization's members from asking for one directory connector in claude.ai. It is identified by `directory_connector.id` and has no ID of its own. A block is set with the Set Connector Request Block endpoint, by denying a Connector Request with `block`, or by an owner who declines the connector with a block in claude.ai, and it does not expire. It is removed with the Delete Connector Request Block endpoint, by approving the connector's Connector Request, or when an owner enables the connector in claude.ai. A block can exist for a connector that nobody asked for, and is independent of a Connector Request's `status`. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Connector Request Blocks List the organization's Connector Request Blocks, the most recently set first. A Connector Request Block stops the organization's members from asking for one directory connector in claude.ai. It is identified by `directory_connector.id` and has no ID of its own. A block is set with the Set Connector Request Block endpoint, by denying a Connector Request with `block`, or by an owner who declines the connector with a block in claude.ai, and it does not expire. It is removed with the Delete Connector Request Block endpoint, by approving the connector's Connector Request, or when an owner enables the connector in claude.ai. A block can exist for a connector that nobody asked for, and is independent of a Connector Request's `status`. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listConnectorRequestBlocks: API.PaginatedOperationMethod<
   ListConnectorRequestBlocksRequest,
   BetaConnectorRequestBlockListResponse,
@@ -9738,7 +9734,7 @@ export const listConnectorRequestBlocks: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListConnectorRequestRequestersError = AnthropicOpError;
-/** List Connector Request Requesters List the members who asked for one directory connector, one entry per request, newest first. A member who asked again after a decision has one entry per request, and only current members' requests are listed. The entries that one decision answered share its `resolution_id`, so filter by `resolution_ids[]` to list the members one decision answered. Returns `404` when no current member of the organization has asked for the connector. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Connector Request Requesters List the members who asked for one directory connector, one entry per request, newest first. A member who asked again after a decision has one entry per request, and only current members' requests are listed. The entries that one decision answered share its `resolution_id`, so filter by `resolution_ids[]` to list the members one decision answered. Returns `404` when no current member of the organization has asked for the connector. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listConnectorRequestRequesters: API.PaginatedOperationMethod<
   ListConnectorRequestRequestersRequest,
   BetaConnectorRequestRequesterListResponse,
@@ -9767,7 +9763,7 @@ export const listConnectorRequestRequesters: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListConnectorRequestsError = AnthropicOpError;
-/** List Connector Requests List the organization's Connector Requests, the most recently requested first. A Connector Request gathers the requests that the organization's members make, in claude.ai's connector directory, for one connector. There is one per directory connector that a current member has asked for, identified by `directory_connector.id`, with no ID of its own. Its `status` is `pending` while any member is waiting for a decision, and otherwise reports the most recent decision, made through this API or by an owner in claude.ai. When a member asks again after a decision, the same Connector Request returns to `pending`. Only current members' requests count: when a member leaves, their requests stop counting, and a Connector Request with no requester left is no longer returned. Filters combine, and apply again on every page, so a Connector Request decided while you page through `status[]=pending` drops out of later pages, and one asked for again while you page can appear twice or be skipped. A recent decision or block change, made through this API or in claude.ai, may not show in reads right away. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Connector Requests List the organization's Connector Requests, the most recently requested first. A Connector Request gathers the requests that the organization's members make, in claude.ai's connector directory, for one connector. There is one per directory connector that a current member has asked for, identified by `directory_connector.id`, with no ID of its own. Its `status` is `pending` while any member is waiting for a decision, and otherwise reports the most recent decision, made through this API or by an owner in claude.ai. When a member asks again after a decision, the same Connector Request returns to `pending`. Only current members' requests count: when a member leaves, their requests stop counting, and a Connector Request with no requester left is no longer returned. Filters combine, and apply again on every page, so a Connector Request decided while you page through `status[]=pending` drops out of later pages, and one asked for again while you page can appear twice or be skipped. A recent decision or block change, made through this API or in claude.ai, may not show in reads right away. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listConnectorRequests: API.PaginatedOperationMethod<
   ListConnectorRequestsRequest,
   BetaConnectorRequestListResponse,
@@ -9796,7 +9792,7 @@ export const listConnectorRequests: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListConnectorsError = AnthropicOpError;
-/** List Connectors List the organization's Connectors, the most recently added first. A Connector is a remote MCP server the organization has added for its members: from the connector directory in claude.ai, as a custom connector by URL, by approving a Connector Request, or added by Anthropic (see `created_by`). A removed connector is not listed. `enabled` is the owner's on/off switch, and `tool_policies` are the most the owner lets members allow for each tool, with `*` as the connector-wide default. What each RBAC Role grants for a connector is on the List Connector RBAC Roles endpoint. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Connectors List the organization's Connectors, the most recently added first. A Connector is a remote MCP server the organization has added for its members: from the connector directory in claude.ai, as a custom connector by URL, by approving a Connector Request, or added by Anthropic (see `created_by`). A removed connector is not listed. `enabled` is the owner's on/off switch, and `tool_policies` are the most the owner lets members allow for each tool, with `*` as the connector-wide default. What each RBAC Role grants for a connector is on the List Connector RBAC Roles endpoint. **Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listConnectors: API.PaginatedOperationMethod<
   ListConnectorsRequest,
   BetaConnectorListResponse,
@@ -10059,7 +10055,7 @@ export const listOrganizationWebhookEndpoints: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginInstallationSettingsError = AnthropicOpError;
-/** List Plugin Installation Settings List an organization-owned Plugin's installation settings, which say which members it is for, most recently created first. The list holds the Plugin's own organization-wide setting (absent while the Plugin inherits its marketplace's default) and each RBAC Group's own setting. A member-owned Plugin has shares instead, so this path returns 404 for one. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugin Installation Settings List an organization-owned Plugin's installation settings, which say which members it is for, most recently created first. The list holds the Plugin's own organization-wide setting (absent while the Plugin inherits its marketplace's default) and each RBAC Group's own setting. A member-owned Plugin has shares instead, so this path returns 404 for one. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPluginInstallationSettings: API.PaginatedOperationMethod<
   ListPluginInstallationSettingsRequest,
   BetaPluginInstallationSettingList,
@@ -10088,7 +10084,7 @@ export const listPluginInstallationSettings: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginMarketplacesError = AnthropicOpError;
-/** List Plugin Marketplaces List the plugin marketplaces Plugins live in, newest first: the organization's own and its members' personal ones. Plugin marketplaces are created, connected to a repository and deleted in claude.ai, not through this API. The organization's library marketplace, the organization-owned `manual` marketplace that uploads go to when no marketplace is named, is created the first time something is put in it and is listed from then on. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugin Marketplaces List the plugin marketplaces Plugins live in, newest first: the organization's own and its members' personal ones. Plugin marketplaces are created, connected to a repository and deleted in claude.ai, not through this API. The organization's library marketplace, the organization-owned `manual` marketplace that uploads go to when no marketplace is named, is created the first time something is put in it and is listed from then on. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPluginMarketplaces: API.PaginatedOperationMethod<
   ListPluginMarketplacesRequest,
   BetaPluginMarketplaceList,
@@ -10117,7 +10113,7 @@ export const listPluginMarketplaces: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginsError = AnthropicOpError;
-/** List Plugins List the Plugins created under the organization, newest first: those in the organization's own plugin marketplaces and those in members' personal plugin marketplaces. Plugins in members' personal marketplaces are listed with the same detail as the organization's own, and their files can be downloaded through the version archive endpoint. Those downloads can be recorded on the Compliance API activity feed; the version archive endpoint says when. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugins List the Plugins created under the organization, newest first: those in the organization's own plugin marketplaces and those in members' personal plugin marketplaces. Plugins in members' personal marketplaces are listed with the same detail as the organization's own, and their files can be downloaded through the version archive endpoint. Those downloads can be recorded on the Compliance API activity feed; the version archive endpoint says when. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPlugins: API.PaginatedOperationMethod<
   ListPluginsRequest,
   BetaPluginList,
@@ -10146,7 +10142,7 @@ export const listPlugins: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginSharesError = AnthropicOpError;
-/** List Plugin Shares List the shares the owner of a member-owned Plugin has given -- to every member of the organization, to an RBAC Group, or to one member -- most recently granted first. Shares are read-only in this API: members give and withdraw them in claude.ai. The Plugin's `owner` gave each share listed. An organization-owned Plugin has installation settings instead of shares, so this path returns 404 for one. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugin Shares List the shares the owner of a member-owned Plugin has given -- to every member of the organization, to an RBAC Group, or to one member -- most recently granted first. Shares are read-only in this API: members give and withdraw them in claude.ai. The Plugin's `owner` gave each share listed. An organization-owned Plugin has installation settings instead of shares, so this path returns 404 for one. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPluginShares: API.PaginatedOperationMethod<
   ListPluginSharesRequest,
   BetaPluginShareList,
@@ -10175,7 +10171,7 @@ export const listPluginShares: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginVersionsError = AnthropicOpError;
-/** List Plugin Versions List a Plugin's versions, newest first. The first item of the first page is the version the Plugin's `latest_version_id` refers to. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugin Versions List a Plugin's versions, newest first. The first item of the first page is the version the Plugin's `latest_version_id` refers to. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPluginVersions: API.PaginatedOperationMethod<
   ListPluginVersionsRequest,
   BetaPluginVersionList,
@@ -10769,7 +10765,7 @@ export const removeFederationRuleWorkspace: API.OperationMethod<
 }));
 
 export type RemovePluginInstallationSettingError = AnthropicOpError;
-/** Remove Plugin Installation Setting Remove an organization-owned Plugin's own installation setting for the whole organization or for one RBAC Group. Removing the `organization` target returns the Plugin to its marketplace's default installation setting and leaves the groups' settings in place. Removing a group's setting makes the group's members fall back to the Plugin's organization-wide setting or to the settings of their other groups. A target that holds no setting of its own returns 404 (a Plugin that already inherits its marketplace's default holds no `organization` setting), and so does a member-owned Plugin. A removal counts as one of the Plugin's installation-setting writes: send all of those writes one at a time. If several arrive for the same Plugin at the same time, the server handles them one after another and can answer some of them with `503` and `x-should-retry: true` instead of applying them; wait a second or two and send the removal again. A `404` on the repeat means the setting is already gone. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Remove Plugin Installation Setting Remove an organization-owned Plugin's own installation setting for the whole organization or for one RBAC Group. Removing the `organization` target returns the Plugin to its marketplace's default installation setting and leaves the groups' settings in place. Removing a group's setting makes the group's members fall back to the Plugin's organization-wide setting or to the settings of their other groups. A target that holds no setting of its own returns 404 (a Plugin that already inherits its marketplace's default holds no `organization` setting), and so does a member-owned Plugin. A removal counts as one of the Plugin's installation-setting writes: send all of those writes one at a time. If several arrive for the same Plugin at the same time, the server handles them one after another and can answer some of them with `503` and `x-should-retry: true` instead of applying them; wait a second or two and send the removal again. A `404` on the repeat means the setting is already gone. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const removePluginInstallationSetting: API.OperationMethod<
   RemovePluginInstallationSettingRequest,
   BetaPluginInstallationSettingDeleted,
@@ -10895,7 +10891,7 @@ export const setClaudeCodeRbacGroupManagedSettings: API.OperationMethod<
 }));
 
 export type SetPluginInstallationSettingError = AnthropicOpError;
-/** Set Plugin Installation Setting Set or change an organization-owned Plugin's installation setting for the whole organization or for one RBAC Group. Writing the value a target already holds of its own changes nothing. A member-owned Plugin has shares instead of installation settings, so this path returns 404 for one. Send a Plugin's installation-setting writes one at a time. If several writes for the same Plugin arrive at the same time, the server handles them one after another and can answer some of them with `503` instead of applying them. That `503` carries `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then send it again. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Set Plugin Installation Setting Set or change an organization-owned Plugin's installation setting for the whole organization or for one RBAC Group. Writing the value a target already holds of its own changes nothing. A member-owned Plugin has shares instead of installation settings, so this path returns 404 for one. Send a Plugin's installation-setting writes one at a time. If several writes for the same Plugin arrive at the same time, the server handles them one after another and can answer some of them with `503` instead of applying them. That `503` carries `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then send it again. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const setPluginInstallationSetting: API.OperationMethod<
   SetPluginInstallationSettingRequest,
   BetaPluginInstallationSetting,
@@ -11209,7 +11205,7 @@ export const updateOrganizationWebhookEndpoint: API.OperationMethod<
 }));
 
 export type UpdatePluginError = AnthropicOpError;
-/** Update Plugin Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai. A version from claude.ai might still change what is served: see [Versions and the served version](/docs/en/manage-claude/plugins-api#versions-and-the-served-version) in the Plugins API guide. Pass the version as `served_version_id`: an earlier one to roll back, a later one to start serving a version that was stored without being served, or the one already served to pin it without changing what is served. No new version is created. When the organization has content scanning enabled, a version whose `content_scan.status` is `processing` is refused with a 409 (`error_code` `scan_pending`; retry once the scan finishes). A version whose `content_scan.status` is `errored`, or whose `content_scan.assessment` is `fail` or `unknown`, is refused with a 400 (`error_code` `scan_failed`); a `warn` is accepted. If the scan outcome cannot be read at that moment, the request fails with a retryable 503 instead. When the Plugin is in the organization's library marketplace, a version other than the one served is also refused with a 409 when it would add a skill with the name of an organization skill that this API does not list: `error_code` `skill_name_taken`, with that name in `details.skill_name`. A member-owned Plugin cannot be updated here (403). This endpoint does not write installation settings; they are written at `/v1/organizations/plugins/{plugin_id}/installation_settings/{target}`. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Update Plugin Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai. A version from claude.ai might still change what is served: see [Versions and the served version](/docs/en/manage-claude/plugins-api#versions-and-the-served-version) in the Plugins API guide. Pass the version as `served_version_id`: an earlier one to roll back, a later one to start serving a version that was stored without being served, or the one already served to pin it without changing what is served. No new version is created. When the organization has content scanning enabled, a version whose `content_scan.status` is `processing` is refused with a 409 (`error_code` `scan_pending`; retry once the scan finishes). A version whose `content_scan.status` is `errored`, or whose `content_scan.assessment` is `fail` or `unknown`, is refused with a 400 (`error_code` `scan_failed`); a `warn` is accepted. If the scan outcome cannot be read at that moment, the request fails with a retryable 503 instead. When the Plugin is in the organization's library marketplace, a version other than the one served is also refused with a 409 when it would add a skill with the name of an organization skill that this API does not list: `error_code` `skill_name_taken`, with that name in `details.skill_name`. A member-owned Plugin cannot be updated here (403). This endpoint does not write installation settings; they are written at `/v1/organizations/plugins/{plugin_id}/installation_settings/{target}`. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const updatePlugin: API.OperationMethod<
   UpdatePluginRequest,
   BetaPlugin,
@@ -11227,7 +11223,7 @@ export const updatePlugin: API.OperationMethod<
 }));
 
 export type UpdatePluginMarketplaceError = AnthropicOpError;
-/** Update Plugin Marketplace Set the default installation setting of one of the organization's own plugin marketplaces. Every Plugin in it without a setting of its own gets this default as its organization-wide setting, including Plugins added later. Pass it as `default_installation_preference`. A member's personal marketplace cannot be updated here (403). **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Update Plugin Marketplace Set the default installation setting of one of the organization's own plugin marketplaces. Every Plugin in it without a setting of its own gets this default as its organization-wide setting, including Plugins added later. Pass it as `default_installation_preference`. A member's personal marketplace cannot be updated here (403). **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const updatePluginMarketplace: API.OperationMethod<
   UpdatePluginMarketplaceRequest,
   BetaPluginMarketplace,
@@ -11461,7 +11457,7 @@ export const validateExternalKey: API.OperationMethod<
 }));
 
 export type ValidatePluginMarketplaceArchiveError = AnthropicOpError;
-/** Validate Plugin Marketplace Archive Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace directory, would synchronize into claude.ai, without connecting or storing it. To check a public GitHub repository instead, use Validate Plugin Marketplace Repository. The report says whether `marketplace.json` is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes. Nothing is recorded on the Compliance API activity feed. For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Validate Plugin Marketplace Archive Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace directory, would synchronize into claude.ai, without connecting or storing it. To check a public GitHub repository instead, use Validate Plugin Marketplace Repository. The report says whether `marketplace.json` is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes. Nothing is recorded on the Compliance API activity feed. For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it. **Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const validatePluginMarketplaceArchive: API.OperationMethod<
   ValidatePluginMarketplaceArchiveRequest,
   BetaPluginMarketplaceValidationReport,
@@ -11479,7 +11475,7 @@ export const validatePluginMarketplaceArchive: API.OperationMethod<
 }));
 
 export type ValidatePluginMarketplaceRepositoryError = AnthropicOpError;
-/** Validate Plugin Marketplace Repository Check whether a plugin marketplace held in a public GitHub repository would synchronize into claude.ai, without connecting or storing it. To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive. The report says whether `marketplace.json` is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes. Nothing is recorded on the Compliance API activity feed. For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Validate Plugin Marketplace Repository Check whether a plugin marketplace held in a public GitHub repository would synchronize into claude.ai, without connecting or storing it. To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive. The report says whether `marketplace.json` is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes. Nothing is recorded on the Compliance API activity feed. For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it. **Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const validatePluginMarketplaceRepository: API.OperationMethod<
   ValidatePluginMarketplaceRepositoryRequest,
   BetaPluginMarketplaceValidationReport,
@@ -14395,9 +14391,6 @@ function __c132(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          last_success_at: S.NullOr(S.String),
-          last_error: S.NullOr(S.String),
-          last_error_at: S.NullOr(S.String),
           traces: __S(4225, __c132, 1),
         }),
       ).annotate({ identifier: "BetaTelemetryDestinationDeliveryHealth" });
@@ -14892,7 +14885,6 @@ function __c156(j: number): any {
         S.Struct({
           type: S.String,
           telemetry_destination_id: S.String,
-          id: S.String,
         }),
       ).annotate({ identifier: "BetaDeletedTelemetryDestination" });
   }
@@ -15431,9 +15423,11 @@ function __c171(j: number): any {
           distinct_user_count: S.Number,
           install_count: S.NullOr(S.Number),
           invocation_count: S.Number,
+          organization_plugin_id: S.NullOr(S.String),
           plugin_id: S.NullOr(S.String),
           plugin_name: S.String,
           product: S.optional(S.NullOr(S.String)),
+          qualified_plugin_name: S.NullOr(S.String),
           rbac_group_id: S.optional(S.NullOr(S.String)),
           rbac_group_name: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
