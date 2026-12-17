@@ -36,8 +36,7 @@ export const SERVER_STREAMING_TRAIT = "com.distilled.grpc#serverStreaming";
  * `{ "input": { "<member>": <value>, … }, "items": "<frame shape id>" }`.
  * The plain call keeps the operation's output; `.stream()` sets `input`
  * over the caller's and emits each frame as `items`. Generated as
- * `API.makeStreaming` with `streamInput` and `items` in its config, typed
- * `API.StreamableOperationMethod`.
+ * `API.makeStreamable` with `streamInput` and `items` in its config.
  */
 export const STREAM_WHEN_TRAIT = "com.distilled.openapi#streamWhen";
 

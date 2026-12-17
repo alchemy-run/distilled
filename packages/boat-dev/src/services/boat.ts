@@ -6577,7 +6577,7 @@ export const executeSandboxCommand: API.StreamableOperationMethod<
   ExecuteSandboxCommandError,
   BoatOpContext,
   CommandStreamFrame
-> = /*@__PURE__*/ API.makeStreaming(() => ({
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(5824, __c182, 0) as any as S.Schema<ExecuteSandboxCommandRequest>,
   output: __S(5825, __c182, 1) as any as S.Schema<ExecuteSandboxCommandResponse>,
   errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],

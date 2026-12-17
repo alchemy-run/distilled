@@ -892,7 +892,7 @@ const OPERATION_FACTORY = {
   plain: "API.make",
   paginated: "API.makePaginated",
   stream: "API.makeStreaming",
-  streamable: "API.makeStreaming",
+  streamable: "API.makeStreamable",
 } as const;
 
 /** Compile one Smithy model into a service module. */
@@ -1756,7 +1756,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       const streamWhen = paginated ? undefined : streamWhenOf(ctx.op);
       // `stream`: every response is a stream, so the call returns it.
       // `streamable`: a normal call; `.stream()` sends the input that asks
-      // for a stream (`streamWhen`). Both are made with `API.makeStreaming`.
+      // for a stream (`streamWhen`).
       const kind: "plain" | "paginated" | "stream" | "streamable" = paginated
         ? "paginated"
         : streamWhen !== undefined

@@ -480,7 +480,7 @@ export const createResponse: API.StreamableOperationMethod<
   CreateResponseError,
   Agent37AgentOpContext,
   AgentStreamEvent
-> = /*@__PURE__*/ API.makeStreaming(() => ({
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(417, __c13, 1) as any as S.Schema<CreateResponseRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<AgentResponse>,
   errors: [],

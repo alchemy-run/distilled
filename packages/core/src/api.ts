@@ -1052,21 +1052,9 @@ const streamOf = (state: OperationState, input: unknown): Stream.Stream<any, any
     (cause) => Stream.fromEffect(failed(state, cause)),
   );
 
-/**
- * The call of an operation {@link makeStreaming} makes: its stream, or a
- * normal call for an operation that streams only when its input asks
- * (`streamInput` in its config).
- */
-const streamingCall = (
-  state: OperationState,
-  input: unknown,
-  entry: Function,
-): Stream.Stream<any, any, any> | Effect.Effect<any, any, any> => {
-  const prepared = prepareOr(state);
-  return prepared instanceof SdkError || prepared.cfg.streamInput === undefined
-    ? streamOf(state, input)
-    : callOperation(state, input, entry);
-};
+/** The call of an operation {@link makeStreaming} makes: its stream. */
+const streamCall = (state: OperationState, input: unknown): Stream.Stream<any, any, any> =>
+  streamOf(state, input);
 
 const StreamingOperationProto: object = /*@__PURE__*/ Object.create(OperationProto, {
   stream: {
@@ -1107,11 +1095,6 @@ const StreamingOperationProto: object = /*@__PURE__*/ Object.create(OperationPro
  * `{ items }`: calling it returns the stream, which emits each message as
  * the protocol receives it (see {@link Protocol.stream}). `.stream(input)`
  * is the same stream.
- *
- * An operation that streams only when its input asks keeps its own output
- * ({@link StreamableOperationMethod}): its config sets `items` (one frame)
- * and `streamInput` (what `.stream()` sends), and the plain call is a
- * normal call.
  */
 export function makeStreaming<
   I extends S.Top,
@@ -1128,7 +1111,32 @@ export function makeStreaming<
   MadeError<E, SE, PE>,
   PR | HttpClient.HttpClient
 > {
-  return makeOperation({ configFn }, StreamingOperationProto, streamingCall);
+  return makeOperation({ configFn }, StreamingOperationProto, streamCall);
+}
+
+/**
+ * Like {@link make}, for an operation that streams only when its input asks
+ * (a `stream: true` request member): the plain call is a normal call with
+ * its own output, and `.stream(input)` sends `streamInput` over the input
+ * and emits each frame, decoded against `items`.
+ */
+export function makeStreamable<
+  I extends S.Top,
+  O extends S.Top,
+  PE,
+  PR,
+  const E extends readonly ApiErrorClass[] = readonly [],
+  const SE extends readonly ApiErrorClass[] = readonly [],
+>(
+  configFn: () => OperationConfig<I, O, PE, PR, E, SE>,
+): StreamableOperationMethod<
+  S.Schema.Type<I>,
+  S.Schema.Type<O>,
+  MadeError<E, SE, PE>,
+  PR | HttpClient.HttpClient,
+  unknown
+> {
+  return makeOperation({ configFn }, StreamingOperationProto);
 }
 
 //#endregion
@@ -1348,8 +1356,8 @@ export const call = (op: unknown, input: unknown): Effect.Effect<any, any, any> 
   callOperation(stateOf(op), input, op as Function);
 
 /** The call path of a server-streaming data operation (see {@link makeStreaming}). */
-export const callStreaming = (op: unknown, input: unknown): unknown =>
-  streamingCall(stateOf(op), input, op as Function);
+export const callStreaming = (op: unknown, input: unknown): Stream.Stream<any, any, any> =>
+  streamCall(stateOf(op), input);
 
 /**
  * Generated error classes described by data:
