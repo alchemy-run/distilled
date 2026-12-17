@@ -57,7 +57,9 @@ export class Conflict
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
           /*@__PURE__*/ S.suspend(() => __S(49, __c3, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
           /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
           S.String,
         ]),
@@ -69,7 +71,13 @@ export class Conflict
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error404Body | Error409Body | Error409Body2 | string;
+  declare readonly body?:
+    | Error404Body
+    | Error409Body4
+    | Error409Body
+    | Error409Body2
+    | Error409Body5
+    | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -1272,7 +1280,7 @@ export type GetBuildsRequestState = "pending" | "running" | "succeeded" | "faile
 export interface GetBuildsRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   projectId?: string | undefined;
   branchId?: string | undefined;
@@ -1440,7 +1448,7 @@ export type GetEnvironmentVariablesRequestClass = "production" | "preview";
 export interface GetEnvironmentVariablesRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   projectId?: string | undefined;
   class?: GetEnvironmentVariablesRequestClass | (string & {}) | undefined;
@@ -1587,7 +1595,7 @@ export interface GetProjectBranchesRequest {
   projectId: string;
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   gitName?: string | undefined;
   gitNameContains?: string | undefined;
@@ -1850,7 +1858,7 @@ export interface GetProjectVariableGroupVariablesRequest {
   groupName: string;
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
 }
 export type GetProjectVariableGroupVariablesResponseDataItem =
@@ -1889,7 +1897,7 @@ export interface GetScmInstallationRepositoriesResponse {
 export interface GetScmInstallationsRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   workspaceId: string;
   repository?: string | undefined;
@@ -1930,7 +1938,7 @@ export interface GetServiceDeploymentsRequest {
   serviceId: string;
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
 }
 export interface GetServiceDeploymentsResponseDataItem {
@@ -1994,7 +2002,7 @@ export interface GetServiceDomainsResponse {
 export interface GetServicesRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   projectId?: string | undefined;
   /** Declared identity of the resource, unique within its branch. Set by the tool that declares the resource. */
@@ -2162,7 +2170,7 @@ export interface GetServiceVariablesResponse {
 export interface GetSourceRepositoriesRequest {
   /** Cursor for pagination */
   cursor?: string | undefined;
-  /** Limit for pagination */
+  /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
   projectId: string;
 }
@@ -2838,6 +2846,23 @@ export interface Error404BodyError {
 export interface Error404Body {
   error: Error404BodyError;
 }
+export type Error409BodyErrorCode3 =
+  | "name-taken"
+  | "rule-taken"
+  | "quota-exceeded"
+  | "client-error";
+/** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+export type Error409BodyErrorVerification3 = CreateDomainOwnershipVerifyResponseDataVerification;
+export interface Error409BodyError4 {
+  code: Error409BodyErrorCode3;
+  message: string;
+  hint?: string | undefined;
+  /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+  verification?: CreateDomainOwnershipVerifyResponseDataVerification | undefined;
+}
+export interface Error409Body4 {
+  error: Error409BodyError4;
+}
 /** Which attribute of the existing app clashed. */
 export type Error409BodyErrorConflict = "name" | "logicalId";
 export interface Error409BodyError {
@@ -2866,6 +2891,19 @@ export interface Error409BodyError2 {
 }
 export interface Error409Body2 {
   error: Error409BodyError2;
+}
+export type Error409BodyErrorCode4 = "name-taken" | "rule-taken" | "client-error";
+/** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+export type Error409BodyErrorVerification4 = CreateDomainOwnershipVerifyResponseDataVerification;
+export interface Error409BodyError5 {
+  code: Error409BodyErrorCode4;
+  message: string;
+  hint?: string | undefined;
+  /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
+  verification?: CreateDomainOwnershipVerifyResponseDataVerification | undefined;
+}
+export interface Error409Body5 {
+  error: Error409BodyError5;
 }
 export type Error422BodyErrorCode =
   | "validation-error"
@@ -3572,7 +3610,7 @@ export type DeleteProjectVariableGroupError =
   | NotFound
   | UnprocessableEntity
   | PrismaOpError;
-/** Delete a variable group U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Deletes a custom group and all its variables. The branches it matched receive the `preview` group's variables from their next deployment. Built-in groups cannot be deleted. An agent credential always needs a single-use human approval for this. */
+/** Delete a variable group U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Deletes a custom group and all its variables. From their next deployment, the branches it matched receive the variables of the custom group that matches them now, or of the `preview` group when no custom group matches. Built-in groups cannot be deleted. An agent credential always needs a single-use human approval for this. */
 export const deleteProjectVariableGroup: API.OperationMethod<
   DeleteProjectVariableGroupRequest,
   DeleteProjectVariableGroupResponse,
@@ -3737,7 +3775,7 @@ export const getBuildLogs: API.OperationMethod<
   span: "GetBuildLogs",
 }));
 
-export type GetBuildsError = BadRequest | NotFound | PrismaOpError;
+export type GetBuildsError = BadRequest | NotFound | UnprocessableEntity | PrismaOpError;
 /** List builds U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Lists the builds of the caller's workspace, newest first, filtered by project, branch, or state. `cursor` is opaque: pass back the `nextCursor` the previous page returned. */
 export const getBuilds: API.OperationMethod<
   GetBuildsRequest,
@@ -3747,7 +3785,7 @@ export const getBuilds: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1104, __c69, 0) as any as S.Schema<GetBuildsRequest>,
   output: __S(1106, __c69, 2) as any as S.Schema<GetBuildsResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -4225,7 +4263,7 @@ export const getScmInstallationRepositories: API.OperationMethod<
   span: "GetScmInstallationRepositories",
 }));
 
-export type GetScmInstallationsError = BadRequest | PrismaOpError;
+export type GetScmInstallationsError = BadRequest | UnprocessableEntity | PrismaOpError;
 /** List SCM installations for a workspace U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Lists active SCM installations connected to the given workspace. */
 export const getScmInstallations: API.OperationMethod<
   GetScmInstallationsRequest,
@@ -4235,7 +4273,7 @@ export const getScmInstallations: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c98, 0) as any as S.Schema<GetScmInstallationsRequest>,
   output: __S(1571, __c98, 3) as any as S.Schema<GetScmInstallationsResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -4261,7 +4299,12 @@ export const getService: API.OperationMethod<
   span: "GetService",
 }));
 
-export type GetServiceDeploymentsError = BadRequest | Forbidden | NotFound | PrismaOpError;
+export type GetServiceDeploymentsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PrismaOpError;
 /** List deployments U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Returns all deployments belonging to a service, ordered by creation time (newest first). Supports cursor-based pagination. */
 export const getServiceDeployments: API.OperationMethod<
   GetServiceDeploymentsRequest,
@@ -4271,7 +4314,7 @@ export const getServiceDeployments: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c100, 0) as any as S.Schema<GetServiceDeploymentsRequest>,
   output: __S(1603, __c100, 3) as any as S.Schema<GetServiceDeploymentsResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -4356,7 +4399,11 @@ export const getServiceVariables: API.OperationMethod<
   span: "GetServiceVariables",
 }));
 
-export type GetSourceRepositoriesError = BadRequest | NotFound | PrismaOpError;
+export type GetSourceRepositoriesError =
+  | BadRequest
+  | NotFound
+  | UnprocessableEntity
+  | PrismaOpError;
 /** List source repositories U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Returns source repositories linked to a project. Requires projectId query parameter. */
 export const getSourceRepositories: API.OperationMethod<
   GetSourceRepositoriesRequest,
@@ -4366,7 +4413,7 @@ export const getSourceRepositories: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1680, __c105, 0) as any as S.Schema<GetSourceRepositoriesRequest>,
   output: __S(1682, __c105, 2) as any as S.Schema<GetSourceRepositoriesResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -4819,13 +4866,13 @@ function __c4(j: number): any {
           hint: S.optional(S.String),
           verification: S.optional(__S(16, __c1, 0)),
         }),
-      ).annotate({ identifier: "Error409BodyError2" });
+      ).annotate({ identifier: "Error409BodyError4" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           error: __S(64, __c4, 0),
         }),
-      ).annotate({ identifier: "Error409Body2" });
+      ).annotate({ identifier: "Error409Body4" });
   }
 }
 function __c5(j: number): any {
