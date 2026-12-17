@@ -10,10 +10,10 @@
  */
 
 import { fromBase64, toBase64 } from "@distilled.cloud/core/base64";
-import { InvalidInput } from "@distilled.cloud/core/protocol-http";
 import type { SdkError } from "@distilled.cloud/core/sdk-error";
 import type { Operation } from "@distilled.cloud/s3/client/operation";
 import {
+  serializeError,
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
@@ -32,7 +32,11 @@ import {
 } from "@distilled.cloud/s3/util/error";
 import { headerReader, notBase64 } from "@distilled.cloud/s3/util/headers";
 import { extractStaticQueryParams } from "@distilled.cloud/s3/util/query-params";
-import { applyHttpTrait, bindInputToRequest } from "@distilled.cloud/s3/util/serialize-input";
+import {
+  applyHttpTrait,
+  bindInputToRequest,
+  checkLabels,
+} from "@distilled.cloud/s3/util/serialize-input";
 import {
   convertStreamingInput,
   isEffectStream,
@@ -187,8 +191,25 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
 
   /* oxlint-disable distilled/no-unguarded-throwing-builtin -- serialize runs under the plain try of the request builder's callers (encodeWith, serializeEffect): what throws here fails the call with InvalidInput */
   const serialize = (input: unknown): Serialized => {
-    const encoded = encodeInput(input);
+    const encoded = encodeInput(input) as Record<string, unknown>;
+    const checked = checkLabels(inputAst, encoded);
+    return checked === undefined
+      ? build(encoded)
+      : Effect.flatMap(checked, () =>
+          Effect.flatten(
+            Effect.try({
+              try: () => {
+                const built = build(encoded);
+                return Effect.isEffect(built) ? built : Effect.succeed(built);
+              },
+              catch: (e) => serializeError(undefined, e),
+            }),
+          ),
+        );
+  };
 
+  /** The request for `encoded`, whose labels were checked. Throws what the body serializer throws. */
+  const build = (encoded: Record<string, unknown>): Serialized => {
     // Start without Content-Type - we'll set it based on the body type
     // unless user explicitly provides one via httpHeader binding
     let request: Request = {
@@ -199,9 +220,11 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
     };
 
     applyHttpTrait(inputAst, request);
-    const bound = bindInputToRequest(inputAst, encoded as Record<string, unknown>, request);
-    if (bound instanceof InvalidInput) return bound;
-    const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bound;
+    const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bindInputToRequest(
+      inputAst,
+      encoded,
+      request,
+    );
     extractStaticQueryParams(request);
 
     // Track if user set Content-Type explicitly via httpHeader binding

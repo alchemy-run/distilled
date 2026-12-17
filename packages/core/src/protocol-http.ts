@@ -771,7 +771,7 @@ export const unsendable = (cause: unknown): InvalidInput =>
  * lone UTF-16 surrogate, `"\ud800"`): `encodeURIComponent` throws `URIError`
  * on it, and no encoding keeps the name as written.
  */
-export const invalidLabel = (
+const invalidLabel = (
   member: string,
   value: unknown,
   greedy?: boolean,

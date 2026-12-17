@@ -43,11 +43,7 @@ export const makeRequestBuilder = (
   if (!middleware.length) {
     return (input) => {
       const request = serialize(input);
-      return request instanceof InvalidInput
-        ? Effect.fail(request)
-        : Effect.isEffect(request)
-          ? Effect.map(request, withUserAgent)
-          : withUserAgent(request);
+      return Effect.isEffect(request) ? Effect.map(request, withUserAgent) : withUserAgent(request);
     };
   }
 

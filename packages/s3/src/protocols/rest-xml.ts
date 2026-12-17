@@ -5,16 +5,17 @@
  */
 
 import { fromBase64, toBase64 } from "@distilled.cloud/core/base64";
-import { InvalidInput } from "@distilled.cloud/core/protocol-http";
 import * as Effect from "effect/Effect";
 import type * as S from "effect/Schema";
 import type * as AST from "effect/SchemaAST";
 import type { Operation } from "../client/operation.ts";
 import {
   ErrorDocument,
+  serializeError,
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
+  type Serialized,
   type TextResponse,
 } from "../client/protocol.ts";
 import type { Request } from "../client/request.ts";
@@ -62,7 +63,7 @@ import { errorBody, inputEncoderSync } from "../util/codec.ts";
 import { sanitizeErrorCode } from "../util/error.ts";
 import { headerReader, notBase64 } from "../util/headers.ts";
 import { extractStaticQueryParams } from "../util/query-params.ts";
-import { applyHttpTrait, bindInputToRequest } from "../util/serialize-input.ts";
+import { applyHttpTrait, bindInputToRequest, checkLabels } from "../util/serialize-input.ts";
 import {
   convertStreamingInput,
   readableToEffectStream,
@@ -188,10 +189,19 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
     }
   }
 
-  const serialize = (input: unknown): Request | InvalidInput => {
+  const serialize = (input: unknown): Serialized => {
     // Encode the input via schema - handles all transformations
-    const encoded = encodeInput(input);
+    const encoded = encodeInput(input) as Record<string, unknown>;
+    const checked = checkLabels(inputAst, encoded);
+    return checked === undefined
+      ? build(encoded)
+      : Effect.flatMap(checked, () =>
+          Effect.try({ try: () => build(encoded), catch: (e) => serializeError(undefined, e) }),
+        );
+  };
 
+  /** The request for `encoded`, whose labels were checked. Throws what the body serializer throws. */
+  const build = (encoded: Record<string, unknown>): Request => {
     const request: Request = {
       method: "POST",
       path: "/",
@@ -200,9 +210,11 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
     };
 
     applyHttpTrait(inputAst, request);
-    const bound = bindInputToRequest(inputAst, encoded as Record<string, unknown>, request);
-    if (bound instanceof InvalidInput) return bound;
-    const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bound;
+    const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bindInputToRequest(
+      inputAst,
+      encoded,
+      request,
+    );
     extractStaticQueryParams(request);
 
     // Serialize body
