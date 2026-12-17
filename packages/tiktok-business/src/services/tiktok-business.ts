@@ -9352,12 +9352,12 @@ function __c16(j: number): any {
           enable_total_metrics: S.optional(S.Boolean.pipe(T.Query())),
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(512, __c16, 0).pipe(T.Query())),
+          filtering: S.optional(__S(512, __c16, 0).pipe(T.Query(), T.QueryParams())),
           sort_field: S.optional(S.String.pipe(T.Query())),
           sort_type: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
-          context_info: S.optional(__S(513, __c16, 1).pipe(T.Query())),
+          context_info: S.optional(__S(513, __c16, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/gmv_max/report/get/", code: 200 })),
       ).annotate({ identifier: "GetGmvMaxReportRequest" });
   }
@@ -9513,7 +9513,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(768, __c24, 0).pipe(T.Query())),
+          filtering: S.optional(__S(768, __c24, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query())),
@@ -9542,7 +9542,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(800, __c25, 0).pipe(T.Query())),
+          filtering: S.optional(__S(800, __c25, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query())),
@@ -9580,7 +9580,7 @@ function __c27(j: number): any {
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          filtering: S.optional(__S(864, __c27, 0).pipe(T.Query())),
+          filtering: S.optional(__S(864, __c27, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/smart_plus/campaign/get/", code: 200 })),
@@ -9645,7 +9645,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(992, __c31, 0).pipe(T.Query())),
+          filtering: S.optional(__S(992, __c31, 0).pipe(T.Query(), T.QueryParams())),
           keyword_query: S.optional(__S(994, __c31, 2).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/tool/interest_keyword/get/", code: 200 })),
       ).annotate({ identifier: "GetToolInterestKeywordRequest" });
@@ -9760,7 +9760,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bc_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6848, __c214, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6848, __c214, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset_group/list/", code: 200 })),
@@ -9780,7 +9780,7 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          page_info: S.optional(__S(1280, __c40, 0).pipe(T.Query())),
+          page_info: S.optional(__S(1280, __c40, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/blockedword/list/", code: 200 })),
       ).annotate({ identifier: "ListBlockedwordRequest" });
   }
@@ -9932,7 +9932,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(1472, __c46, 0).pipe(T.Query())),
+          filtering: S.optional(__S(1472, __c46, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/creative/portfolio/list/", code: 200 })),
@@ -10062,7 +10062,7 @@ function __c55(j: number): any {
           code: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(1760, __c55, 0).pipe(T.Query())),
+          filtering: S.optional(__S(1760, __c55, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/pixel/list/", code: 200 })),
@@ -10155,7 +10155,7 @@ function __c61(j: number): any {
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
           pixel_ids: __S(64, __c2, 0).pipe(T.Query()),
-          date_range: __S(1952, __c61, 0).pipe(T.Query()),
+          date_range: __S(1952, __c61, 0).pipe(T.Query(), T.QueryParams()),
         }).pipe(T.Http({ method: "GET", uri: "/pixel/event/stats/", code: 200 })),
       ).annotate({ identifier: "PixelEventStatsRequest" });
   }
@@ -10287,9 +10287,9 @@ function __c70(j: number): any {
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
           smart_plus_ad_ids: __S(64, __c2, 0).pipe(T.Query()),
-          extra_info_setting: S.optional(__S(2272, __c71, 0).pipe(T.Query())),
+          extra_info_setting: S.optional(__S(2272, __c71, 0).pipe(T.Query(), T.QueryParams())),
           lang: S.optional(S.String.pipe(T.Query())),
-          context_info: S.optional(__S(2273, __c71, 1).pipe(T.Query())),
+          context_info: S.optional(__S(2273, __c71, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/smart_plus/ad/review_info/", code: 200 })),
       ).annotate({ identifier: "SmartPlusAdReviewInfoRequest" });
   }
@@ -10341,7 +10341,7 @@ function __c73(j: number): any {
           metrics: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
+          filtering: S.optional(__S(2368, __c74, 0).pipe(T.Query(), T.QueryParams())),
           sort_field: S.optional(S.String.pipe(T.Query())),
           sort_type: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -10380,7 +10380,7 @@ function __c75(j: number): any {
           start_date: S.optional(S.String.pipe(T.Query())),
           end_date: S.optional(S.String.pipe(T.Query())),
           query_lifetime: S.optional(S.Boolean.pipe(T.Query())),
-          filtering: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
+          filtering: S.optional(__S(2368, __c74, 0).pipe(T.Query(), T.QueryParams())),
           sort_field: S.optional(S.String.pipe(T.Query())),
           sort_type: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -10396,9 +10396,9 @@ function __c76(j: number): any {
         S.Struct({
           advertiser_id: S.String.pipe(T.Query()),
           ad_material_ids: __S(64, __c2, 0).pipe(T.Query()),
-          extra_info_setting: S.optional(__S(2272, __c71, 0).pipe(T.Query())),
+          extra_info_setting: S.optional(__S(2272, __c71, 0).pipe(T.Query(), T.QueryParams())),
           lang: S.optional(S.String.pipe(T.Query())),
-          context_info: S.optional(__S(2273, __c71, 1).pipe(T.Query())),
+          context_info: S.optional(__S(2273, __c71, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/smart_plus/material/review_info/", code: 200 })),
       ).annotate({ identifier: "SmartPlusMaterialReviewInfoRequest" });
   }
@@ -13105,7 +13105,7 @@ function __c209(j: number): any {
         S.Struct({
           bc_id: S.optional(S.String.pipe(T.Query())),
           scene: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6688, __c209, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/get/", code: 200 })),
@@ -13132,7 +13132,7 @@ function __c210(j: number): any {
           bc_id: S.optional(S.String.pipe(T.Query())),
           child_bc_id: S.optional(S.String.pipe(T.Query())),
           transaction_level: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6720, __c210, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/account/transaction/get/", code: 200 })),
@@ -13155,7 +13155,7 @@ function __c211(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           asset_type: S.String.pipe(T.Query()),
           child_bc_id: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(6752, __c211, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6752, __c211, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset/get/", code: 200 })),
@@ -13179,7 +13179,7 @@ function __c212(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           child_bc_id: S.optional(S.String.pipe(T.Query())),
           asset_type: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6784, __c212, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6784, __c212, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset/admin/get/", code: 200 })),
@@ -13194,7 +13194,7 @@ function __c213(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           asset_group_id: S.String.pipe(T.Query()),
           query_entity: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6848, __c214, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6848, __c214, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset_group/get/", code: 200 })),
@@ -13219,7 +13219,7 @@ function __c215(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           asset_type: S.String.pipe(T.Query()),
           asset_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6912, __c216, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6912, __c216, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset/member/get/", code: 200 })),
@@ -13244,7 +13244,7 @@ function __c217(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           asset_type: S.String.pipe(T.Query()),
           asset_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6912, __c216, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6912, __c216, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/asset/partner/get/", code: 200 })),
@@ -13279,7 +13279,7 @@ function __c219(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bc_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(7008, __c219, 0).pipe(T.Query())),
+          filtering: S.optional(__S(7008, __c219, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/billing_group/get/", code: 200 })),
@@ -13324,7 +13324,7 @@ function __c222(j: number): any {
         S.Struct({
           bc_id: S.String.pipe(T.Query()),
           child_bc_id: S.optional(S.String.pipe(T.Query())),
-          filtering: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          filtering: S.optional(__S(7104, __c222, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/member/get/", code: 200 })),
@@ -13345,7 +13345,7 @@ function __c223(j: number): any {
           bc_id: S.String.pipe(T.Query()),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
-          filtering: S.optional(__S(7136, __c223, 0).pipe(T.Query())),
+          filtering: S.optional(__S(7136, __c223, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/partner/get/", code: 200 })),
       ).annotate({ identifier: "GetBcPartnerRequest" });
   }
@@ -13359,7 +13359,7 @@ function __c224(j: number): any {
           partner_id: S.String.pipe(T.Query()),
           asset_type: S.String.pipe(T.Query()),
           share_type: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(6912, __c216, 0).pipe(T.Query())),
+          filtering: S.optional(__S(6912, __c216, 0).pipe(T.Query(), T.QueryParams())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/bc/partner/asset/get/", code: 200 })),
@@ -13391,7 +13391,7 @@ function __c226(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bc_id: S.String.pipe(T.Query()),
-          filtering: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          filtering: S.optional(__S(7232, __c226, 0).pipe(T.Query(), T.QueryParams())),
           start_date: S.optional(S.String.pipe(T.Query())),
           end_date: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),

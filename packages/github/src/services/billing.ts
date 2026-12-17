@@ -193,7 +193,7 @@ export interface Budget {
   prevent_further_usage: boolean;
   /** The scope of the budget */
   budget_scope: BudgetBudgetScope;
-  /** For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name. */
+  /** The name of the entity for the budget (enterprise does not require a name). */
   budget_entity_name?: string | undefined;
   /** The user login when the budget is scoped to a single user (`user` scope). */
   user?: string | undefined;
@@ -267,7 +267,7 @@ export interface GetBudget {
   id: string;
   /** The type of scope for the budget */
   budget_scope: GetBudgetBudgetScope;
-  /** For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. */
+  /** The name of the entity to apply the budget to */
   budget_entity_name: string;
   /** The user login when the budget is scoped to a single user (`user` scope). */
   user?: string | undefined;

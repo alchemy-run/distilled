@@ -129,12 +129,6 @@ const envelopeOf = (text: string) =>
 
 const isOk = (status: number) => status >= 200 && status < 300;
 
-/** A path label, encoded, or the `InvalidInput` that refuses it. */
-const label = (member: string, value: string): Effect.Effect<string, InvalidInput> => {
-  const encoded = encodeLabel(member, value);
-  return encoded instanceof InvalidInput ? Effect.fail(encoded) : Effect.succeed(encoded);
-};
-
 /** `params` without the unset members, as URL query parameters. */
 const queryOf = (params: Record<string, string | undefined>): Record<string, string> =>
   Object.fromEntries(
@@ -458,7 +452,7 @@ export const streamProcessLogs = (
 > =>
   Stream.unwrap(
     Effect.gen(function* () {
-      const id = yield* label("id", request.id);
+      const id = yield* encodeLabel("id", request.id);
       const body = yield* openEventStream(
         `/processes/${id}/logs`,
         { follow: "true", cursor: request.cursor, encoding: request.encoding },
@@ -672,7 +666,7 @@ export const attachPty = (
   Credentials | HttpClient.HttpClient | Socket.WebSocketConstructor | Scope.Scope
 > =>
   Effect.gen(function* () {
-    const id = yield* label("id", request.id);
+    const id = yield* encodeLabel("id", request.id);
     const services = yield* Effect.context<Credentials | HttpClient.HttpClient>();
     const creds = yield* credentialsFor(request.sandboxId);
     const root = yield* toolboxRoot(creds);

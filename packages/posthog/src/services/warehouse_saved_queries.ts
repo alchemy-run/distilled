@@ -218,7 +218,7 @@ export interface CreateWarehouseSavedQueriesRevertMaterializationRequest {
   project_id: string;
   /** A UUID string identifying this data warehouse saved query. */
   id: string;
-  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. */
+  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. A new or renamed view is stored under the `models.` root, so `revenue` is saved as `models.revenue`. Queries can still use the name without the root when no table holds it. */
   name?: string | undefined;
   /** HogQL query definition as a JSON object with a "query" key containing the SQL string and a "kind" key (always "HogQLQuery"). Format the SQL string multi-line with indentation and inline `--` comments for non-obvious logic -- the SQL editor renders it verbatim, so avoid minified single-line SQL. Example: {"kind": "HogQLQuery", "query": "SELECT\n event,\n count() AS cnt\nFROM events\nGROUP BY event\nLIMIT 100"} */
   query?: CreateWarehouseSavedQueriesRevertMaterializationRequestQuery | undefined;
@@ -421,7 +421,7 @@ export interface ViewEngine {
 export interface DataWarehouseSavedQueryOutput {
   id?: string | undefined;
   deleted?: boolean | null | undefined;
-  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. */
+  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. A new or renamed view is stored under the `models.` root, so `revenue` is saved as `models.revenue`. Queries can still use the name without the root when no table holds it. */
   name?: string | undefined;
   /** The view's tags, lowercased and sorted. Set them with the bulk_update_tags action. */
   tags: DataWarehouseSavedQueryOutputTagsList;
@@ -514,7 +514,7 @@ export interface CreateWarehouseSavedQueryRequestQuery {
 export interface CreateWarehouseSavedQueryRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. */
+  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. A new or renamed view is stored under the `models.` root, so `revenue` is saved as `models.revenue`. Queries can still use the name without the root when no table holds it. */
   name?: string | undefined;
   /** HogQL query definition as a JSON object with a "query" key containing the SQL string and a "kind" key (always "HogQLQuery"). Format the SQL string multi-line with indentation and inline `--` comments for non-obvious logic -- the SQL editor renders it verbatim, so avoid minified single-line SQL. Example: {"kind": "HogQLQuery", "query": "SELECT\n event,\n count() AS cnt\nFROM events\nGROUP BY event\nLIMIT 100"} */
   query?: CreateWarehouseSavedQueryRequestQuery | undefined;
@@ -638,7 +638,7 @@ export interface UpdateWarehouseSavedQueriesPartialRequest {
   project_id: string;
   /** A UUID string identifying this data warehouse saved query. */
   id: string;
-  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. */
+  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. A new or renamed view is stored under the `models.` root, so `revenue` is saved as `models.revenue`. Queries can still use the name without the root when no table holds it. */
   name?: string | undefined;
   /** HogQL query definition as a JSON object with a "query" key containing the SQL string and a "kind" key (always "HogQLQuery"). Format the SQL string multi-line with indentation and inline `--` comments for non-obvious logic -- the SQL editor renders it verbatim, so avoid minified single-line SQL. Example: {"kind": "HogQLQuery", "query": "SELECT\n event,\n count() AS cnt\nFROM events\nGROUP BY event\nLIMIT 100"} */
   query?: UpdateWarehouseSavedQueriesPartialRequestQuery | undefined;
@@ -670,7 +670,7 @@ export interface UpdateWarehouseSavedQueryRequest {
   project_id: string;
   /** A UUID string identifying this data warehouse saved query. */
   id: string;
-  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. */
+  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. A new or renamed view is stored under the `models.` root, so `revenue` is saved as `models.revenue`. Queries can still use the name without the root when no table holds it. */
   name?: string | undefined;
   /** HogQL query definition as a JSON object with a "query" key containing the SQL string and a "kind" key (always "HogQLQuery"). Format the SQL string multi-line with indentation and inline `--` comments for non-obvious logic -- the SQL editor renders it verbatim, so avoid minified single-line SQL. Example: {"kind": "HogQLQuery", "query": "SELECT\n event,\n count() AS cnt\nFROM events\nGROUP BY event\nLIMIT 100"} */
   query?: UpdateWarehouseSavedQueryRequestQuery | undefined;
@@ -742,7 +742,7 @@ export interface WarehouseSavedQueriesCancelCreateRequest {
   project_id: string;
   /** A UUID string identifying this data warehouse saved query. */
   id: string;
-  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. */
+  /** Unique name for the view. Used as the table name in HogQL queries and the node name in the data modeling Node. A new or renamed view is stored under the `models.` root, so `revenue` is saved as `models.revenue`. Queries can still use the name without the root when no table holds it. */
   name?: string | undefined;
   /** HogQL query definition as a JSON object with a "query" key containing the SQL string and a "kind" key (always "HogQLQuery"). Format the SQL string multi-line with indentation and inline `--` comments for non-obvious logic -- the SQL editor renders it verbatim, so avoid minified single-line SQL. Example: {"kind": "HogQLQuery", "query": "SELECT\n event,\n count() AS cnt\nFROM events\nGROUP BY event\nLIMIT 100"} */
   query?: WarehouseSavedQueriesCancelCreateRequestQuery | undefined;

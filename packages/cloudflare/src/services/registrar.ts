@@ -1310,7 +1310,7 @@ function __c5(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           q: S.String.pipe(T.Query()),
-          extensions: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          extensions: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
         })
           .pipe(

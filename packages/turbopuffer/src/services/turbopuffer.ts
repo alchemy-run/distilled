@@ -636,6 +636,8 @@ export interface ErrorResponse {
   status: unknown;
   /** The error message. */
   error: string;
+  /** A link to the docs page that explains the error. Only present on some errors. */
+  help_url?: string | undefined;
 }
 /** The error of an asynchronous operation that failed. */
 export interface OperationError {
@@ -1115,6 +1117,7 @@ function __c0(j: number): any {
         S.Struct({
           status: S.Unknown,
           error: S.String,
+          help_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorResponse" });
   }

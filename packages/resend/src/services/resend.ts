@@ -2315,7 +2315,7 @@ export interface GetAutomationRequest {
   /** The ID of the automation. */
   automation_id: string;
 }
-/** The current status of the automation. */
+/** The current status of the automation. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
 export type AutomationStatus = "enabled" | "disabled" | "draining";
 /** The type of automation step. */
 export type AutomationStepResponseType =
@@ -2347,7 +2347,7 @@ export interface Automation {
   id: string;
   /** The name of the automation. */
   name: string;
-  /** The current status of the automation. */
+  /** The current status of the automation. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
   status: AutomationStatus;
   /** The date and time the automation was created. */
   created_at: string;
@@ -3472,7 +3472,7 @@ export interface ListAutomationRunsResponse {
 }
 export type ListAutomationsRequestStatus = "enabled" | "disabled" | "draining";
 export interface ListAutomationsRequest {
-  /** Filter automations by status. */
+  /** Filter automations by status. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
   status?: ListAutomationsRequestStatus | (string & {}) | undefined;
   /** Number of items to return. */
   limit?: number | undefined;
@@ -3481,14 +3481,14 @@ export interface ListAutomationsRequest {
   /** Return items before this cursor. */
   before?: string | undefined;
 }
-/** The current status of the automation. */
+/** The current status of the automation. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
 export type AutomationListItemStatus = "enabled" | "disabled" | "draining";
 export interface AutomationListItem {
   /** The ID of the automation. */
   id: string;
   /** The name of the automation. */
   name: string;
-  /** The current status of the automation. */
+  /** The current status of the automation. - `enabled`: the automation is on, and new runs start when its trigger event is received. - `disabled`: the automation is off, and no runs start or are in progress. - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends. */
   status: AutomationListItemStatus;
   /** The date and time the automation was created. */
   created_at: string;
@@ -8425,11 +8425,11 @@ function __c6(j: number): any {
           end_date: S.optional(S.String.pipe(T.Query())),
           timezone: S.optional(S.String.pipe(T.Query())),
           granularity: S.optional(S.String.pipe(T.Query())),
-          metrics: S.optional(__S(112, __c7, 0).pipe(T.Query())),
-          dimensions: S.optional(__S(112, __c7, 0).pipe(T.Query())),
-          domain_id: S.optional(__S(1520, __c95, 0).pipe(T.Query())),
-          email_id: S.optional(__S(1520, __c95, 0).pipe(T.Query())),
-          broadcast_id: S.optional(__S(1520, __c95, 0).pipe(T.Query())),
+          metrics: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          dimensions: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          domain_id: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
+          email_id: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
+          broadcast_id: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/emails/metrics", code: 200 })),
       ).annotate({ identifier: "GetEmailMetricsRequest" });
     case 1:
@@ -9487,7 +9487,7 @@ function __c42(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
-          to: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          to: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
           start_date: S.optional(S.String.pipe(T.Query())),
           end_date: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/emails/receiving", code: 200 })),
@@ -9755,8 +9755,8 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inbox_id: S.String.pipe(T.Label()),
-          folders: S.optional(__S(112, __c7, 0).pipe(T.Query())),
-          labels: S.optional(__S(1520, __c95, 0).pipe(T.Query())),
+          folders: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          labels: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
           read: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -10210,15 +10210,15 @@ function __c66(j: number): any {
         S.Struct({
           inbox_id: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
-          from: S.optional(__S(1520, __c95, 0).pipe(T.Query())),
-          to: S.optional(__S(1520, __c95, 0).pipe(T.Query())),
-          cc: S.optional(__S(1520, __c95, 0).pipe(T.Query())),
-          bcc: S.optional(__S(1520, __c95, 0).pipe(T.Query())),
+          from: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
+          to: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
+          cc: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
+          bcc: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
           has_attachment: S.optional(S.Boolean.pipe(T.Query())),
           start_date: S.optional(S.String.pipe(T.Query())),
           end_date: S.optional(S.String.pipe(T.Query())),
-          folders: S.optional(__S(112, __c7, 0).pipe(T.Query())),
-          labels: S.optional(__S(1520, __c95, 0).pipe(T.Query())),
+          folders: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          labels: S.optional(__S(1520, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
           read: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),

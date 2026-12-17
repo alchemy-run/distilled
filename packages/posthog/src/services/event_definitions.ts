@@ -340,6 +340,49 @@ export interface GeneratedDefinitions {
   /** TypeScript only: the SDK the module wraps. Clients check it to detect a PostHog that ignores `sdk`. * `posthog-js` - posthog-js * `none` - None */
   sdk?: TypeScriptSDKEnum | undefined;
 }
+export interface GetEventDefinitionsReferenceRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** A UUID string identifying this event definition. */
+  id: string;
+}
+/** * `insight` - Insight * `experiment` - Experiment * `shared_metric` - Shared metric * `action` - Action * `cohort` - Cohort * `workflow` - Workflow * `survey` - Survey */
+export type ResourceReferenceTypeEnum =
+  | "insight"
+  | "experiment"
+  | "shared_metric"
+  | "action"
+  | "cohort"
+  | "workflow"
+  | "survey";
+/** A resource that uses an event. Serializes a `ResourceReference`. */
+export interface EventDefinitionReference {
+  /** The kind of resource: insight, experiment, shared_metric, action, cohort, workflow or survey. * `insight` - Insight * `experiment` - Experiment * `shared_metric` - Shared metric * `action` - Action * `cohort` - Cohort * `workflow` - Workflow * `survey` - Survey */
+  type: ResourceReferenceTypeEnum;
+  /** The resource's ID: an integer, a UUID, or an insight's short ID, depending on the type. */
+  id: string;
+  /** The resource's name. */
+  name: string;
+  /** The relative URL of the resource in the app. */
+  url: string;
+  /** When the resource was created. */
+  created_at: string | null;
+  /** The user who created the resource. */
+  created_by: UserBasic | null;
+}
+/** The resources that use the event. Empty when `restricted` is true. */
+export type EventDefinitionReferencesReferencesList = Array<EventDefinitionReference>;
+/** The resources that use an event. Serializes an `EventReferences`. */
+export interface EventDefinitionReferences {
+  /** The resources that use the event. Empty when `restricted` is true. */
+  references: EventDefinitionReferencesReferencesList;
+  /** Whether more resources use the event than `references` lists, because the list is capped. */
+  truncated: boolean;
+  /** Whether the list is withheld because you can't view every resource that could use the event. `references` is then empty and `truncated` false, so only `used` carries information. */
+  restricted: boolean;
+  /** Whether any resource uses the event, including ones you can't view. */
+  used: boolean;
+}
 export type GetEventDefinitionsTypescriptRequestSdk = "posthog-js" | "none";
 export interface GetEventDefinitionsTypescriptRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -352,6 +395,7 @@ export type ListEventDefinitionsRequestIncludeItem = "query_usage";
 export type ListEventDefinitionsRequestIncludeList = Array<
   ListEventDefinitionsRequestIncludeItem | (string & {})
 >;
+export type ListEventDefinitionsRequestLastSeen = "recent" | "stale";
 export type ListEventDefinitionsRequestNamesList = Array<string>;
 export type ListEventDefinitionsRequestOrderingItem =
   | "-created_at"
@@ -384,15 +428,17 @@ export interface ListEventDefinitionsRequest {
   fuzzy_search?: boolean | undefined;
   /** Extra data to compute for each definition. `query_usage` adds how often queries used the definition in the last 30 days. Pass values as repeated or comma-separated parameters. */
   include?: ListEventDefinitionsRequestIncludeList | undefined;
+  /** `recent` keeps only events last ingested in the last 30 days, and `stale` only events last ingested before that. Both leave out events never seen. Default: no filter. */
+  last_seen?: ListEventDefinitionsRequestLastSeen | (string & {}) | undefined;
   /** Number of results to return per page. */
   limit?: number | undefined;
   /** Return exact matches for these event names. Pass names as repeated or comma-separated values. */
   names?: ListEventDefinitionsRequestNamesList | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
-  /** When true, keep only events last ingested more than 30 days ago. Events never seen are left out. The inverse of `exclude_stale`. */
-  only_stale?: boolean | undefined;
-  /** Sort keys, prefixed with `-` for descending. Default `-last_seen_at::date` then `name`. Projects with more than 100000 event definitions default to `name`, unless the request sets `search`, `exclude_stale`, `verified`, `names`, `tags` or `event_type=event_posthog`. `-query_usage` and `query_usage` sort by query usage in the last 30 days, most or least queried first, and replace every other key. */
+  /** When true, keep only events a team admin has hidden. The inverse of `exclude_hidden` (Enterprise only). */
+  only_hidden?: boolean | undefined;
+  /** Sort keys, prefixed with `-` for descending. Default `-last_seen_at::date` then `name`. Projects with more than 100000 event definitions default to `name`, unless the request sets `search`, `exclude_stale`, `last_seen=recent`, `verified`, `names`, `tags` or `event_type=event_posthog`. `-query_usage` and `query_usage` sort by query usage in the last 30 days, most or least queried first, and replace every other key. */
   ordering?: ListEventDefinitionsRequestOrderingList | undefined;
   /** Case-insensitive match on the event name. Every whitespace-separated term has to match. */
   search?: string | undefined;
@@ -457,8 +503,8 @@ export const createEventDefinition: API.OperationMethod<
   CreateEventDefinitionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<CreateEventDefinitionRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
+  input: __S(36, __c9, 0) as any as S.Schema<CreateEventDefinitionRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<EnterpriseEventDefinition>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -475,8 +521,8 @@ export const eventDefinitionsBulkUpdateHiddenCreate: API.OperationMethod<
   EventDefinitionsBulkUpdateHiddenCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<EventDefinitionsBulkUpdateHiddenCreateRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<EventDefinitionBulkUpdateHiddenResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<EventDefinitionsBulkUpdateHiddenCreateRequest>,
+  output: __S(59, __c14, 3) as any as S.Schema<EventDefinitionBulkUpdateHiddenResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -493,8 +539,8 @@ export const eventDefinitionsBulkUpdateVerifiedCreate: API.OperationMethod<
   EventDefinitionsBulkUpdateVerifiedCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<EventDefinitionsBulkUpdateVerifiedCreateRequest>,
-  output: __S(115, __c14, 3) as any as S.Schema<EventDefinitionBulkUpdateVerifiedResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<EventDefinitionsBulkUpdateVerifiedCreateRequest>,
+  output: __S(67, __c16, 3) as any as S.Schema<EventDefinitionBulkUpdateVerifiedResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -510,8 +556,8 @@ export const eventDefinitionsDestroy: API.OperationMethod<
   EventDefinitionsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<EventDefinitionsDestroyRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<EventDefinitionsDestroyResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<EventDefinitionsDestroyRequest>,
+  output: __S(69, __c17, 1) as any as S.Schema<EventDefinitionsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -528,8 +574,8 @@ export const eventDefinitionsStopIngestingCreate: API.OperationMethod<
   EventDefinitionsStopIngestingCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<EventDefinitionsStopIngestingCreateRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<EventDefinitionRecord>,
+  input: __S(72, __c18, 0) as any as S.Schema<EventDefinitionsStopIngestingCreateRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<EventDefinitionRecord>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -545,8 +591,8 @@ export const getEventDefinition: API.OperationMethod<
   GetEventDefinitionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetEventDefinitionRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
+  input: __S(80, __c20, 0) as any as S.Schema<GetEventDefinitionRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<EnterpriseEventDefinition>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -563,8 +609,8 @@ export const getEventDefinitionsByName: API.OperationMethod<
   GetEventDefinitionsByNameError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<GetEventDefinitionsByNameRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<EventDefinitionRecord>,
+  input: __S(88, __c22, 0) as any as S.Schema<GetEventDefinitionsByNameRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<EventDefinitionRecord>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -581,7 +627,7 @@ export const getEventDefinitionsGolang: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetEventDefinitionsGolangRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<GeneratedGolangDefinitions>,
+  output: __S(4, __c1, 0) as any as S.Schema<GeneratedGolangDefinitions>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -598,8 +644,8 @@ export const getEventDefinitionsPrimaryProperty: API.OperationMethod<
   GetEventDefinitionsPrimaryPropertyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetEventDefinitionsPrimaryPropertyRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<PrimaryPropertiesResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetEventDefinitionsPrimaryPropertyRequest>,
+  output: __S(10, __c2, 2) as any as S.Schema<PrimaryPropertiesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -615,14 +661,32 @@ export const getEventDefinitionsPython: API.OperationMethod<
   GetEventDefinitionsPythonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetEventDefinitionsPythonRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<GeneratedDefinitions>,
+  input: __S(12, __c3, 0) as any as S.Schema<GetEventDefinitionsPythonRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<GeneratedDefinitions>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEventDefinitionsPython",
+}));
+
+export type GetEventDefinitionsReferenceError = PosthogOpError;
+/** The resources that use this event, directly or through an action that matches it: insights, experiments, shared metrics, actions, cohorts, workflows and surveys. Lists 50 at most, and sets `truncated` when more use the event. Leaves out deleted and archived resources. Lists them only when you can view every resource of these types, and an API token needs the read scope of every type. Otherwise sets `restricted` and lists nothing, and `used` says whether any resource uses the event. An insight matches on the events its query used at its last save, so when an action gains a step on this event, insights that use that action appear in the list once they are next saved. */
+export const getEventDefinitionsReference: API.OperationMethod<
+  GetEventDefinitionsReferenceRequest,
+  EventDefinitionReferences,
+  GetEventDefinitionsReferenceError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<GetEventDefinitionsReferenceRequest>,
+  output: __S(19, __c4, 3) as any as S.Schema<EventDefinitionReferences>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEventDefinitionsReference",
 }));
 
 export type GetEventDefinitionsTypescriptError = Forbidden | NotFound | PosthogOpError;
@@ -632,8 +696,8 @@ export const getEventDefinitionsTypescript: API.OperationMethod<
   GetEventDefinitionsTypescriptError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetEventDefinitionsTypescriptRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<GeneratedDefinitions>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetEventDefinitionsTypescriptRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<GeneratedDefinitions>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -643,15 +707,15 @@ export const getEventDefinitionsTypescript: API.OperationMethod<
 }));
 
 export type ListEventDefinitionsError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** List the event definitions of a project. On projects with more than 50000 event definitions, `count` stops at 10000 and `count_is_capped` is true, unless the request sets `search`, `exclude_stale`, `verified`, `names`, `tags` or `event_type=event_posthog`. Projects with more than 100000 event definitions also default to ordering by name under the same condition. */
+/** List the event definitions of a project. On projects with more than 50000 event definitions, `count` stops at 10000 and `count_is_capped` is true, unless the request sets `search`, `exclude_stale`, `last_seen=recent`, `verified`, `names`, `tags` or `event_type=event_posthog`. Projects with more than 100000 event definitions also default to ordering by name under the same condition. */
 export const listEventDefinitions: API.OperationMethod<
   ListEventDefinitionsRequest,
   PaginatedEnterpriseEventDefinitionList,
   ListEventDefinitionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ListEventDefinitionsRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<PaginatedEnterpriseEventDefinitionList>,
+  input: __S(24, __c6, 0) as any as S.Schema<ListEventDefinitionsRequest>,
+  output: __S(26, __c6, 2) as any as S.Schema<PaginatedEnterpriseEventDefinitionList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -667,8 +731,8 @@ export const updateEventDefinition: API.OperationMethod<
   UpdateEventDefinitionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<UpdateEventDefinitionRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
+  input: __S(28, __c7, 0) as any as S.Schema<UpdateEventDefinitionRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<EnterpriseEventDefinition>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -684,8 +748,8 @@ export const updateEventDefinitionsPartial: API.OperationMethod<
   UpdateEventDefinitionsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<UpdateEventDefinitionsPartialRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
+  input: __S(32, __c8, 0) as any as S.Schema<UpdateEventDefinitionsPartialRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<EnterpriseEventDefinition>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -732,7 +796,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          names: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          names: S.optional(__S(40, __c10, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -746,7 +810,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          primary_properties: __S(17, __c2, 1),
+          primary_properties: __S(9, __c2, 1),
         }),
       ).annotate({ identifier: "PrimaryPropertiesResponse" });
   }
@@ -773,6 +837,45 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/event_definitions/{id}/references/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetEventDefinitionsReferenceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          name: S.String,
+          url: S.String,
+          created_at: S.NullOr(S.String),
+          created_by: S.NullOr(__S(45, __c11, 1)),
+        }),
+      ).annotate({ identifier: "EventDefinitionReference" });
+    case 2:
+      return S.Array(__S(17, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          references: __S(18, __c4, 2),
+          truncated: S.Boolean,
+          restricted: S.Boolean,
+          used: S.Boolean,
+        }),
+      ).annotate({ identifier: "EventDefinitionReferences" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           sdk: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -784,7 +887,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetEventDefinitionsTypescriptRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -795,12 +898,13 @@ function __c5(j: number): any {
           exclude_stale: S.optional(S.Boolean.pipe(T.Query())),
           excluded_properties: S.optional(S.String.pipe(T.Query())),
           fuzzy_search: S.optional(S.Boolean.pipe(T.Query())),
-          include: S.optional(__S(152, __c19, 0).pipe(T.Query())),
+          include: S.optional(__S(84, __c21, 0).pipe(T.Query())),
+          last_seen: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          names: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          names: S.optional(__S(40, __c10, 0).pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          only_stale: S.optional(S.Boolean.pipe(T.Query())),
-          ordering: S.optional(__S(152, __c19, 0).pipe(T.Query())),
+          only_hidden: S.optional(S.Boolean.pipe(T.Query())),
+          ordering: S.optional(__S(84, __c21, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           tags: S.optional(S.String.pipe(T.Query())),
           verified: S.optional(S.Boolean.pipe(T.Query())),
@@ -813,44 +917,17 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListEventDefinitionsRequest" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(52, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(41, __c5, 1)),
+          results: S.optional(__S(25, __c6, 1)),
           count_is_capped: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PaginatedEnterpriseEventDefinitionList" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          owner: S.optional(S.NullOr(S.Number)),
-          description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(80, __c10, 0)),
-          verified: S.optional(S.Boolean),
-          hidden: S.optional(S.NullOr(S.Boolean)),
-          enforcement_mode: S.optional(S.String),
-          primary_property: S.optional(S.NullOr(S.String)),
-          post_to_slack: S.optional(S.Boolean),
-          default_columns: S.optional(__S(72, __c9, 0)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/projects/{project_id}/event_definitions/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateEventDefinitionRequest" });
   }
 }
 function __c7(j: number): any {
@@ -863,13 +940,40 @@ function __c7(j: number): any {
           name: S.optional(S.String),
           owner: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(80, __c10, 0)),
+          tags: S.optional(__S(48, __c12, 0)),
           verified: S.optional(S.Boolean),
           hidden: S.optional(S.NullOr(S.Boolean)),
           enforcement_mode: S.optional(S.String),
           primary_property: S.optional(S.NullOr(S.String)),
           post_to_slack: S.optional(S.Boolean),
-          default_columns: S.optional(__S(72, __c9, 0)),
+          default_columns: S.optional(__S(40, __c10, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/event_definitions/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateEventDefinitionRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          owner: S.optional(S.NullOr(S.Number)),
+          description: S.optional(S.NullOr(S.String)),
+          tags: S.optional(__S(48, __c12, 0)),
+          verified: S.optional(S.Boolean),
+          hidden: S.optional(S.NullOr(S.Boolean)),
+          enforcement_mode: S.optional(S.String),
+          primary_property: S.optional(S.NullOr(S.String)),
+          post_to_slack: S.optional(S.Boolean),
+          default_columns: S.optional(__S(40, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -880,7 +984,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdateEventDefinitionsPartialRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -889,13 +993,13 @@ function __c8(j: number): any {
           name: S.optional(S.String),
           owner: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(80, __c10, 0)),
+          tags: S.optional(__S(48, __c12, 0)),
           verified: S.optional(S.Boolean),
           hidden: S.optional(S.NullOr(S.Boolean)),
           enforcement_mode: S.optional(S.String),
           primary_property: S.optional(S.NullOr(S.String)),
           post_to_slack: S.optional(S.Boolean),
-          default_columns: S.optional(__S(72, __c9, 0)),
+          default_columns: S.optional(__S(40, __c10, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -906,19 +1010,17 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateEventDefinitionRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.Record(S.String, S.Unknown);
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
@@ -929,47 +1031,53 @@ function __c10(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(81, __c10, 1))),
+          hedgehog_config: S.optional(S.NullOr(__S(44, __c11, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
-    case 3:
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           date: S.String,
           count: S.Number,
         }),
       ).annotate({ identifier: "QueryUsageDay" });
-    case 4:
-      return S.Array(__S(83, __c10, 3));
-    case 5:
+    case 2:
+      return S.Array(__S(49, __c12, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
           previous_total: S.NullOr(S.Number),
-          daily: __S(84, __c10, 4),
+          daily: __S(50, __c12, 2),
         }),
       ).annotate({ identifier: "QueryUsage" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          owner: S.optional(S.NullOr(__S(82, __c10, 2))),
+          owner: S.optional(S.NullOr(__S(45, __c11, 1))),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(80, __c10, 0)),
+          tags: S.optional(__S(48, __c12, 0)),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.String),
-          updated_by: S.optional(S.NullOr(__S(82, __c10, 2))),
+          updated_by: S.optional(S.NullOr(__S(45, __c11, 1))),
           last_seen_at: S.optional(S.NullOr(S.String)),
           last_updated_at: S.optional(S.String),
           verified: S.optional(S.Boolean),
           verified_at: S.optional(S.NullOr(S.String)),
-          verified_by: S.optional(S.NullOr(__S(82, __c10, 2))),
+          verified_by: S.optional(S.NullOr(__S(45, __c11, 1))),
           hidden: S.optional(S.NullOr(S.Boolean)),
           scheduled_deletion_at: S.NullOr(S.String),
           enforcement_mode: S.optional(S.String),
@@ -978,22 +1086,22 @@ function __c11(j: number): any {
           action_id: S.optional(S.Number),
           is_calculating: S.optional(S.Boolean),
           last_calculated_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(82, __c10, 2))),
+          created_by: S.optional(S.NullOr(__S(45, __c11, 1))),
           post_to_slack: S.optional(S.Boolean),
-          default_columns: S.optional(__S(72, __c9, 0)),
-          media_preview_urls: S.optional(__S(72, __c9, 0)),
-          query_usage: S.NullOr(__S(85, __c10, 5)),
+          default_columns: S.optional(__S(40, __c10, 0)),
+          media_preview_urls: S.optional(__S(40, __c10, 0)),
+          query_usage: S.NullOr(__S(51, __c12, 3)),
         }),
       ).annotate({ identifier: "EnterpriseEventDefinition" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(72, __c9, 0),
+          ids: __S(40, __c10, 0),
           hidden: S.Boolean,
         }).pipe(
           T.Http({
@@ -1011,17 +1119,17 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "EventDefinitionBulkUpdateHiddenItem" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(57, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          updated: __S(98, __c12, 2),
-          skipped: __S(105, __c13, 1),
+          updated: __S(58, __c14, 2),
+          skipped: __S(61, __c15, 1),
         }),
       ).annotate({ identifier: "EventDefinitionBulkUpdateHiddenResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1031,16 +1139,16 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "BulkUpdateTagsUUIDError" });
     case 1:
-      return S.Array(__S(104, __c13, 0));
+      return S.Array(__S(60, __c15, 0));
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(72, __c9, 0),
+          ids: __S(40, __c10, 0),
           verified: S.Boolean,
         }).pipe(
           T.Http({
@@ -1058,17 +1166,17 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "EventDefinitionBulkUpdateVerifiedItem" });
     case 2:
-      return S.Array(__S(113, __c14, 1));
+      return S.Array(__S(65, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          updated: __S(114, __c14, 2),
-          skipped: __S(105, __c13, 1),
+          updated: __S(66, __c16, 2),
+          skipped: __S(61, __c15, 1),
         }),
       ).annotate({ identifier: "EventDefinitionBulkUpdateVerifiedResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1089,7 +1197,7 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1106,7 +1214,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "EventDefinitionsStopIngestingCreateRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1116,28 +1224,28 @@ function __c17(j: number): any {
           created_at: S.optional(S.NullOr(S.String)),
           last_seen_at: S.optional(S.NullOr(S.String)),
           last_updated_at: S.optional(S.String),
-          tags: S.optional(__S(80, __c10, 0)),
+          tags: S.optional(__S(48, __c12, 0)),
           enforcement_mode: S.optional(S.String),
           primary_property: S.optional(S.NullOr(S.String)),
           is_action: S.optional(S.Boolean),
           action_id: S.optional(S.Number),
           is_calculating: S.optional(S.Boolean),
           last_calculated_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(82, __c10, 2))),
+          created_by: S.optional(S.NullOr(__S(45, __c11, 1))),
           post_to_slack: S.optional(S.Boolean),
-          query_usage: S.NullOr(__S(85, __c10, 5)),
+          query_usage: S.NullOr(__S(51, __c12, 3)),
         }),
       ).annotate({ identifier: "EventDefinitionRecord" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          include: S.optional(__S(152, __c19, 0).pipe(T.Query())),
+          include: S.optional(__S(84, __c21, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1148,13 +1256,13 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetEventDefinitionRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -288,7 +288,7 @@ export type ListCatalogGroupSkusRequestSkusList = Array<string>;
 export interface ListCatalogGroupSkusRequest {
   /** The `id` of a product group, as returned by the [List Product Groups](#operation/catalog_list_product_groups) endpoint. */
   group_id: string;
-  /** Only return SKUs whose attribute matches. Written as name, operator and value, such as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`. `=` compares text without regard to case; the other operators need a number. Repeat the parameter to combine filters; a SKU must match all of them. Up to 20 filters are allowed. Only attributes listed in the group's `searchable_attributes` can be used. */
+  /** Only return SKUs whose attribute matches. Written as name, operator and value, such as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`. `=` compares text without regard to case; the other operators need a number. Repeat the parameter to combine filters; a SKU must match all of them. Up to 20 filters are allowed. When searching a group, only attributes in the group's `searchable_attributes` can be used. When searching the whole catalog, any attribute that is searchable in at least one group can be used. */
   filter?: ListCatalogGroupSkusRequestFilterList | undefined;
   /** Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned. */
   max_monthly_price?: string | undefined;
@@ -301,7 +301,7 @@ export interface ListCatalogGroupSkusRequest {
 }
 /** Identifies a product group. */
 export interface ProductGroupRef {
-  /** The group's identifier. */
+  /** The group's identifier, as returned by [List Product Groups](#operation/catalog_list_product_groups). Use it as `group_id` when searching SKUs. */
   id: string;
   /** Name of the group. */
   name: string;
@@ -321,7 +321,7 @@ export type CatalogSkuAttributesList = Array<Attribute>;
 export interface CatalogPrice {
   /** Currency of the amounts. */
   currency: string;
-  /** What `rate` is charged per, such as `ITEM_PER_HOUR` or `GIB`. */
+  /** What `rate` is charged per, such as `ITEM_PER_HOUR` or `GIB`. Every unit is listed in the Product Catalog overview. */
   unit: string;
   /** Price per `unit`. */
   rate: string;
@@ -356,8 +356,8 @@ export interface CatalogSku {
 }
 export type ListCatalogGroupSkusResponseSkusList = Array<CatalogSku>;
 export interface ListCatalogGroupSkusResponse {
-  /** The searched group. Left out when searching the whole catalog. */
-  group?: ProductGroupRef | undefined;
+  /** The searched group. */
+  group: ProductGroupRef;
   skus: ListCatalogGroupSkusResponseSkusList;
   /** Number of matching SKUs across all pages. */
   total_count: number;
@@ -392,7 +392,7 @@ export interface ListCatalogProductsRequest {
 export type PricePriceAttributesList = Array<Attribute>;
 /** One way a product is charged. */
 export interface Price {
-  /** What `rate` is charged per, such as `ITEM_PER_HOUR` or `GIB`. */
+  /** What `rate` is charged per, such as `ITEM_PER_HOUR` or `GIB`. Every unit is listed in the Product Catalog overview. */
   unit: string;
   /** Price per `unit`. */
   rate: string;
@@ -453,7 +453,7 @@ export interface ListCatalogProductsResponse {
 export type ListCatalogSkusRequestFilterList = Array<string>;
 export type ListCatalogSkusRequestSkusList = Array<string>;
 export interface ListCatalogSkusRequest {
-  /** Only return SKUs whose attribute matches. Written as name, operator and value, such as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`. `=` compares text without regard to case; the other operators need a number. Repeat the parameter to combine filters; a SKU must match all of them. Up to 20 filters are allowed. Only attributes listed in the group's `searchable_attributes` can be used. */
+  /** Only return SKUs whose attribute matches. Written as name, operator and value, such as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`. `=` compares text without regard to case; the other operators need a number. Repeat the parameter to combine filters; a SKU must match all of them. Up to 20 filters are allowed. When searching a group, only attributes in the group's `searchable_attributes` can be used. When searching the whole catalog, any attribute that is searchable in at least one group can be used. */
   filter?: ListCatalogSkusRequestFilterList | undefined;
   /** Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned. */
   max_monthly_price?: string | undefined;
@@ -466,8 +466,6 @@ export interface ListCatalogSkusRequest {
 }
 export type ListCatalogSkusResponseSkusList = Array<CatalogSku>;
 export interface ListCatalogSkusResponse {
-  /** The searched group. Left out when searching the whole catalog. */
-  group?: ProductGroupRef | undefined;
   skus: ListCatalogSkusResponseSkusList;
   /** Number of matching SKUs across all pages. */
   total_count: number;
@@ -581,10 +579,10 @@ export interface ListVpcSubnetsRequest {
   /** Which 'page' of paginated results to return. */
   page?: number | undefined;
 }
-export type ListVpcSubnetsResponseVpcSubnetList = Array<VpcSubnet>;
+export type ListVpcSubnetsResponseVpcSubnetsList = Array<VpcSubnet>;
 export type ListVpcSubnetsResponseMeta = ListVpcRoutesResponseMeta;
 export interface ListVpcSubnetsResponse {
-  vpc_subnet: ListVpcSubnetsResponseVpcSubnetList;
+  vpc_subnets: ListVpcSubnetsResponseVpcSubnetsList;
   links?: PageLinks | undefined;
   meta: ListVpcRoutesResponseMeta;
 }
@@ -784,7 +782,7 @@ export const listCatalogGroupSkus: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<ListCatalogGroupSkusRequest>,
-  output: __S(55, __c6, 7) as any as S.Schema<ListCatalogGroupSkusResponse>,
+  output: __S(33, __c4, 1) as any as S.Schema<ListCatalogGroupSkusResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -793,7 +791,7 @@ export const listCatalogGroupSkus: API.OperationMethod<
   span: "ListCatalogGroupSkus",
 }));
 
-export type ListCatalogProductGroupsError = DigitalOceanOpError;
+export type ListCatalogProductGroupsError = BadRequest | DigitalOceanOpError;
 /** List Product Groups To list the product groups, send a GET request to `/v2/catalog/product-groups`. Groups form a tree: a group with a `parent_id` belongs to that group. Use a group's `id` to [search its SKUs](#operation/catalog_list_group_skus), and its `searchable_attributes` to see which filters that search accepts. */
 export const listCatalogProductGroups: API.OperationMethod<
   ListCatalogProductGroupsRequest,
@@ -803,7 +801,7 @@ export const listCatalogProductGroups: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ListCatalogProductGroupsRequest>,
   output: __S(59, __c7, 3) as any as S.Schema<ListCatalogProductGroupsResponse>,
-  errors: [],
+  errors: [BadRequest],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
   retry: Retry.Retry,
@@ -812,7 +810,7 @@ export const listCatalogProductGroups: API.OperationMethod<
 }));
 
 export type ListCatalogProductsError = BadRequest | DigitalOceanOpError;
-/** List Products for a SKU To get the current prices for one SKU, send a GET request to `/v2/catalog/products?sku=$SKU`. Only prices in effect now are returned. */
+/** List Products for a SKU To get the current prices for one SKU, send a GET request to `/v2/catalog/products?sku=$SKU`. The response is a list holding at most one product, because exactly one SKU is looked up. Only prices in effect now are returned. */
 export const listCatalogProducts: API.OperationMethod<
   ListCatalogProductsRequest,
   ListCatalogProductsResponse,
@@ -838,7 +836,7 @@ export const listCatalogSkus: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<ListCatalogSkusRequest>,
-  output: __S(55, __c6, 7) as any as S.Schema<ListCatalogSkusResponse>,
+  output: __S(73, __c9, 1) as any as S.Schema<ListCatalogSkusResponse>,
   errors: [BadRequest],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -974,7 +972,7 @@ export const listVpcSubnets: API.PaginatedOperationMethod<
       mode: "page",
       inputToken: "page",
       outputToken: "links.pages.next",
-      items: "vpc_subnet",
+      items: "vpc_subnets",
       pageSize: "per_page",
     } as const,
   }),
@@ -1096,6 +1094,16 @@ function __c4(j: number): any {
           T.Http({ method: "GET", uri: "/v2/catalog/product-groups/{group_id}/skus", code: 200 }),
         ),
       ).annotate({ identifier: "ListCatalogGroupSkusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          group: __S(48, __c6, 0),
+          skus: __S(54, __c6, 6),
+          total_count: S.Number,
+          next_page_token: S.optional(S.String),
+          terms: S.String,
+        }),
+      ).annotate({ identifier: "ListCatalogGroupSkusResponse" });
   }
 }
 function __c5(j: number): any {
@@ -1154,16 +1162,6 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CatalogSku" });
     case 6:
       return S.Array(__S(53, __c6, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          group: S.optional(__S(48, __c6, 0)),
-          skus: __S(54, __c6, 6),
-          total_count: S.Number,
-          next_page_token: S.optional(S.String),
-          terms: S.String,
-        }),
-      ).annotate({ identifier: "ListCatalogGroupSkusResponse" });
   }
 }
 function __c7(j: number): any {
@@ -1262,6 +1260,15 @@ function __c9(j: number): any {
           page_token: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/catalog/skus", code: 200 })),
       ).annotate({ identifier: "ListCatalogSkusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          skus: __S(54, __c6, 6),
+          total_count: S.Number,
+          next_page_token: S.optional(S.String),
+          terms: S.String,
+        }),
+      ).annotate({ identifier: "ListCatalogSkusResponse" });
   }
 }
 function __c10(j: number): any {
@@ -1408,7 +1415,7 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vpc_subnet: __S(129, __c16, 1),
+          vpc_subnets: __S(129, __c16, 1),
           links: S.optional(__S(97, __c12, 1)),
           meta: __S(98, __c12, 2),
         }),

@@ -75,6 +75,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "clowder" },
   { package: "coinbase" },
   { package: "coinflow" },
+  { package: "confluence" },
   { package: "convex" },
   { package: "coolify" },
   { package: "customerio" },
@@ -96,6 +97,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "forgejo" },
   { package: "gcp" },
   { package: "github" },
+  // GitLab's OpenAPI 3 description, from the gitlab-org/gitlab repository.
+  { package: "gitlab" },
   { package: "grafana" },
   { package: "grafana-cloud" },
   { package: "growthbook" },

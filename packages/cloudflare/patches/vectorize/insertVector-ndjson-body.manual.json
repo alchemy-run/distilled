@@ -3,11 +3,6 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.vectorize#InsertVector/traits/smithy.api#http/bodyMediaType",
-      "value": "application/x-ndjson"
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.vectorize#InsertVectorRequest/members/body",
       "value": {
         "target": "smithy.api#Blob",

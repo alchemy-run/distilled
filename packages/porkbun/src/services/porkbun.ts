@@ -1951,7 +1951,7 @@ export interface EmailCreateMailboxResponse {
   passwordGenerated?: boolean | undefined;
   /** Same shape as /email/addForward's dnsChanges: mxRecordsRemoved and spf */
   dnsChanges?: unknown | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
   /** createMailbox only */
   orderId?: number | undefined;
@@ -2017,7 +2017,7 @@ export interface EmailGetMailboxesResponse {
   status?: string | undefined;
   mailboxes?: EmailGetMailboxesResponseMailboxesList | undefined;
   price?: CreateHostingResponseCost | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
 }
 export type EmailRenewMailboxRequestAgreeToTerms = "yes";
@@ -2087,7 +2087,7 @@ export interface EmailSetupMailboxResponse {
   passwordGenerated?: boolean | undefined;
   /** Same shape as /email/addForward's dnsChanges: mxRecordsRemoved and spf */
   dnsChanges?: unknown | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
   /** createMailbox only */
   orderId?: number | undefined;
@@ -2549,7 +2549,7 @@ export interface GetEmailMailboxesResponse {
   status?: string | undefined;
   mailboxes?: GetEmailMailboxesResponseMailboxesList | undefined;
   price?: CreateHostingResponseCost | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
 }
 export interface GetHostingRequest {
@@ -7143,7 +7143,7 @@ export const hostingSetStagingEnvironment: API.OperationMethod<
 }));
 
 export type HostingSetStagingGateError = BadRequest | PorkbunOpError;
-/** Set staging password protection **Applies to:** Cloud for WordPress (not the free preview). `enabled` turns the password page on or off; `password` (4-64 characters) changes it. Turning protection off makes a copy of the live site public (it stays marked not to be indexed). The response includes the current password. Supports `dryRun`. Not available with sandbox keys. **Errors:** `STAGING_NOT_FOUND`, `STAGING_NOT_READY`, `INVALID_INPUT`, `UPSTREAM_UNAVAILABLE`. */
+/** Set staging password protection **Applies to:** Cloud for WordPress (not the free preview). `enabled` turns the password page on or off; `password` (4-64 characters) changes it. While it is on, direct links to uploaded files are blocked too. Turning protection off makes a copy of the live site public (it stays marked not to be indexed). The response includes the current password. Supports `dryRun`. Not available with sandbox keys. **Errors:** `STAGING_NOT_FOUND`, `STAGING_NOT_READY`, `INVALID_INPUT`, `UPSTREAM_UNAVAILABLE`. */
 export const hostingSetStagingGate: API.OperationMethod<
   HostingSetStagingGateRequest,
   HostingSetStagingGateResponse,

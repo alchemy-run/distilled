@@ -760,7 +760,7 @@ function __c2(j: number): any {
         S.Struct({
           deviceId: S.String.pipe(T.Label()),
           osAccountId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(12, __c3, 0).pipe(T.Query())),
+          expand: S.optional(__S(12, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -845,7 +845,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deviceId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(12, __c3, 0).pipe(T.Query())),
+          expand: S.optional(__S(12, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v1/devices/{deviceId}/os-accounts", code: 200 }),
         ),

@@ -8,8 +8,14 @@
     "rootDir": "./src",
     "paths": {
       "@distilled.cloud/core/*": ["../core/src/*"],
-      "@distilled.cloud/aws4signer/AwsClient": ["../aws4signer/src/client.ts"]
+      "@distilled.cloud/s3": ["../s3/src/index.ts"],
+      "@distilled.cloud/s3/Credentials": ["../s3/src/credentials.ts"],
+      "@distilled.cloud/s3/Endpoint": ["../s3/src/endpoint.ts"],
+      "@distilled.cloud/s3/Retry": ["../s3/src/retry.ts"],
+      "@distilled.cloud/s3/Signer": ["../s3/src/signer.ts"],
+      "@distilled.cloud/s3/SigV4": ["../s3/src/sigv4.ts"],
+      "@distilled.cloud/s3/Upload": ["../s3/src/upload.ts"]
     }
   },
-  "references": [{ "path": "../core" }, { "path": "../aws4signer" }]
+  "references": [{ "path": "../core" }, { "path": "../s3" }]
 }

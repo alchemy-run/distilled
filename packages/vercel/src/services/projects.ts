@@ -539,7 +539,7 @@ export interface CreateProjectRequest {
   expiration?: CreateProjectRequestExpiration | undefined;
   /** Specifies whether preview deployments are disabled for this project. */
   previewDeploymentsDisabled?: boolean | null | undefined;
-  /** Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team. */
+  /** Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team. */
   previewDeploymentSuffix?: string | null | undefined;
   /** The build command for this project. When `null` is used this value will be automatically detected */
   buildCommand?: string | null | undefined;
@@ -1267,20 +1267,10 @@ export interface CreateProjectResponseEnvItemInternalContentHint {
   encryptedValue: string;
   type: CreateProjectResponseEnvItemInternalContentHintType;
 }
-export type CreateProjectResponseEnvItemTargetCase0Item =
-  | "development"
-  | "development"
-  | "preview"
-  | "preview"
-  | "production";
+export type CreateProjectResponseEnvItemTargetCase0Item = "development" | "preview" | "production";
 export type CreateProjectResponseEnvItemTargetCase0List =
   Array<CreateProjectResponseEnvItemTargetCase0Item>;
-export type CreateProjectResponseEnvItemTargetCase1 =
-  | "development"
-  | "development"
-  | "preview"
-  | "preview"
-  | "production";
+export type CreateProjectResponseEnvItemTargetCase1 = "development" | "preview" | "production";
 export type CreateProjectResponseEnvItemTarget =
   | CreateProjectResponseEnvItemTargetCase0List
   | CreateProjectResponseEnvItemTargetCase1;
@@ -2441,6 +2431,10 @@ export type CreateProjectResponsePermissionsSamlConfigList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsScheduleList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type CreateProjectResponsePermissionsSchedulePayloadList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type CreateProjectResponsePermissionsSchedulePayloadPreviewList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsSchedulePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsSeawallConfigList = Array<ACLAction>;
@@ -3167,6 +3161,10 @@ export interface CreateProjectResponsePermissions {
   samlConfig?: CreateProjectResponsePermissionsSamlConfigList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedule?: CreateProjectResponsePermissionsScheduleList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayload?: CreateProjectResponsePermissionsSchedulePayloadList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayloadPreview?: CreateProjectResponsePermissionsSchedulePayloadPreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedulePreview?: CreateProjectResponsePermissionsSchedulePreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -4358,15 +4356,15 @@ export interface CreateProjectEnvResponseCreatedCase0InternalContentHint {
   type: CreateProjectEnvResponseCreatedCase0InternalContentHintType;
 }
 export type CreateProjectEnvResponseCreatedCase0TargetCase0Item =
-  | "production"
+  | "development"
   | "preview"
-  | "development";
+  | "production";
 export type CreateProjectEnvResponseCreatedCase0TargetCase0List =
   Array<CreateProjectEnvResponseCreatedCase0TargetCase0Item>;
 export type CreateProjectEnvResponseCreatedCase0TargetCase1 =
-  | "production"
+  | "development"
   | "preview"
-  | "development";
+  | "production";
 export type CreateProjectEnvResponseCreatedCase0Target =
   | CreateProjectEnvResponseCreatedCase0TargetCase0List
   | CreateProjectEnvResponseCreatedCase0TargetCase1;
@@ -4526,11 +4524,16 @@ export interface CreateProjectEnvResponseCreatedCase1ItemInternalContentHint {
   encryptedValue: string;
   type: CreateProjectEnvResponseCreatedCase1ItemInternalContentHintType;
 }
-export type CreateProjectEnvResponseCreatedCase1ItemTargetCase0List = Array<string>;
-export type CreateProjectEnvResponseCreatedCase1ItemTargetCase1 =
-  | "production"
+export type CreateProjectEnvResponseCreatedCase1ItemTargetCase0Item =
+  | "development"
   | "preview"
-  | "development";
+  | "production";
+export type CreateProjectEnvResponseCreatedCase1ItemTargetCase0List =
+  Array<CreateProjectEnvResponseCreatedCase1ItemTargetCase0Item>;
+export type CreateProjectEnvResponseCreatedCase1ItemTargetCase1 =
+  | "development"
+  | "preview"
+  | "production";
 export type CreateProjectEnvResponseCreatedCase1ItemTarget =
   | CreateProjectEnvResponseCreatedCase1ItemTargetCase0List
   | CreateProjectEnvResponseCreatedCase1ItemTargetCase1;
@@ -4583,23 +4586,21 @@ export type CreateProjectEnvResponseCreated =
   | CreateProjectEnvResponseCreatedCase1List;
 export type CreateProjectEnvResponseFailedItemErrorTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type CreateProjectEnvResponseFailedItemErrorTargetCase0List =
   Array<CreateProjectEnvResponseFailedItemErrorTargetCase0Item>;
 export type CreateProjectEnvResponseFailedItemErrorTargetCase1 =
-  | "production"
+  | "development"
   | "preview"
-  | "development";
+  | "production";
 export type CreateProjectEnvResponseFailedItemErrorTarget =
   | CreateProjectEnvResponseFailedItemErrorTargetCase0List
   | CreateProjectEnvResponseFailedItemErrorTargetCase1;
 export type CreateProjectEnvResponseFailedItemErrorValueCase1Item =
-  | "production"
+  | "development"
   | "preview"
-  | "development";
+  | "production";
 export type CreateProjectEnvResponseFailedItemErrorValueCase1List =
   Array<CreateProjectEnvResponseFailedItemErrorValueCase1Item>;
 export type CreateProjectEnvResponseFailedItemErrorValue =
@@ -5349,16 +5350,12 @@ export interface DeleteProjectAvatarResponseEnvItemInternalContentHint {
 }
 export type DeleteProjectAvatarResponseEnvItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type DeleteProjectAvatarResponseEnvItemTargetCase0List =
   Array<DeleteProjectAvatarResponseEnvItemTargetCase0Item>;
 export type DeleteProjectAvatarResponseEnvItemTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type DeleteProjectAvatarResponseEnvItemTarget =
@@ -6513,6 +6510,10 @@ export type DeleteProjectAvatarResponsePermissionsSamlConfigList = Array<ACLActi
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsScheduleList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type DeleteProjectAvatarResponsePermissionsSchedulePayloadList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type DeleteProjectAvatarResponsePermissionsSchedulePayloadPreviewList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsSchedulePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsSeawallConfigList = Array<ACLAction>;
@@ -7301,6 +7302,12 @@ export interface DeleteProjectAvatarResponsePermissions {
   samlConfig?: DeleteProjectAvatarResponsePermissionsSamlConfigList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedule?: DeleteProjectAvatarResponsePermissionsScheduleList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayload?: DeleteProjectAvatarResponsePermissionsSchedulePayloadList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayloadPreview?:
+    | DeleteProjectAvatarResponsePermissionsSchedulePayloadPreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedulePreview?: DeleteProjectAvatarResponsePermissionsSchedulePreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -8515,19 +8522,9 @@ export interface EditProjectEnvResponseInternalContentHint {
   encryptedValue: string;
   type: EditProjectEnvResponseInternalContentHintType;
 }
-export type EditProjectEnvResponseTargetCase0Item =
-  | "development"
-  | "development"
-  | "preview"
-  | "preview"
-  | "production";
+export type EditProjectEnvResponseTargetCase0Item = "development" | "preview" | "production";
 export type EditProjectEnvResponseTargetCase0List = Array<EditProjectEnvResponseTargetCase0Item>;
-export type EditProjectEnvResponseTargetCase1 =
-  | "development"
-  | "development"
-  | "preview"
-  | "preview"
-  | "production";
+export type EditProjectEnvResponseTargetCase1 = "development" | "preview" | "production";
 export type EditProjectEnvResponseTarget =
   | EditProjectEnvResponseTargetCase0List
   | EditProjectEnvResponseTargetCase1;
@@ -8695,16 +8692,12 @@ export type FilterProjectEnvsResponseBodyCase0ItemSecurityIssuesList =
   Array<FilterProjectEnvsResponseBodyCase0ItemSecurityIssuesItem>;
 export type FilterProjectEnvsResponseBodyCase0ItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type FilterProjectEnvsResponseBodyCase0ItemTargetCase0List =
   Array<FilterProjectEnvsResponseBodyCase0ItemTargetCase0Item>;
 export type FilterProjectEnvsResponseBodyCase0ItemTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type FilterProjectEnvsResponseBodyCase0ItemTarget =
@@ -8864,16 +8857,12 @@ export type FilterProjectEnvsResponseBodyCase1EnvsItemSecurityIssuesList =
   Array<FilterProjectEnvsResponseBodyCase1EnvsItemSecurityIssuesItem>;
 export type FilterProjectEnvsResponseBodyCase1EnvsItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type FilterProjectEnvsResponseBodyCase1EnvsItemTargetCase0List =
   Array<FilterProjectEnvsResponseBodyCase1EnvsItemTargetCase0Item>;
 export type FilterProjectEnvsResponseBodyCase1EnvsItemTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type FilterProjectEnvsResponseBodyCase1EnvsItemTarget =
@@ -9049,16 +9038,12 @@ export type FilterProjectEnvsResponseBodyCase2EnvsItemSecurityIssuesList =
   Array<FilterProjectEnvsResponseBodyCase2EnvsItemSecurityIssuesItem>;
 export type FilterProjectEnvsResponseBodyCase2EnvsItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type FilterProjectEnvsResponseBodyCase2EnvsItemTargetCase0List =
   Array<FilterProjectEnvsResponseBodyCase2EnvsItemTargetCase0Item>;
 export type FilterProjectEnvsResponseBodyCase2EnvsItemTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type FilterProjectEnvsResponseBodyCase2EnvsItemTarget =
@@ -9750,15 +9735,10 @@ export interface GetProjectResponseEnvItemInternalContentHint {
   encryptedValue: string;
   type: GetProjectResponseEnvItemInternalContentHintType;
 }
-export type GetProjectResponseEnvItemTargetCase0Item =
-  | "development"
-  | "development"
-  | "preview"
-  | "preview"
-  | "production";
+export type GetProjectResponseEnvItemTargetCase0Item = "development" | "preview" | "production";
 export type GetProjectResponseEnvItemTargetCase0List =
   Array<GetProjectResponseEnvItemTargetCase0Item>;
-export type GetProjectResponseEnvItemTargetCase1 = "production" | "preview" | "development";
+export type GetProjectResponseEnvItemTargetCase1 = "development" | "preview" | "production";
 export type GetProjectResponseEnvItemTarget =
   | GetProjectResponseEnvItemTargetCase0List
   | GetProjectResponseEnvItemTargetCase1;
@@ -10891,6 +10871,10 @@ export type GetProjectResponsePermissionsSamlConfigList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsScheduleList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectResponsePermissionsSchedulePayloadList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectResponsePermissionsSchedulePayloadPreviewList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsSchedulePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsSeawallConfigList = Array<ACLAction>;
@@ -11594,6 +11578,10 @@ export interface GetProjectResponsePermissions {
   samlConfig?: GetProjectResponsePermissionsSamlConfigList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedule?: GetProjectResponsePermissionsScheduleList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayload?: GetProjectResponsePermissionsSchedulePayloadList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayloadPreview?: GetProjectResponsePermissionsSchedulePayloadPreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedulePreview?: GetProjectResponsePermissionsSchedulePreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -12858,13 +12846,11 @@ export type GetProjectEnvResponseBodyCase0ContentHint =
 export type GetProjectEnvResponseBodyCase0CustomEnvironmentIdsList = Array<string>;
 export type GetProjectEnvResponseBodyCase0TargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type GetProjectEnvResponseBodyCase0TargetCase0List =
   Array<GetProjectEnvResponseBodyCase0TargetCase0Item>;
-export type GetProjectEnvResponseBodyCase0TargetCase1 = "production" | "preview" | "development";
+export type GetProjectEnvResponseBodyCase0TargetCase1 = "development" | "preview" | "production";
 export type GetProjectEnvResponseBodyCase0Target =
   | GetProjectEnvResponseBodyCase0TargetCase0List
   | GetProjectEnvResponseBodyCase0TargetCase1;
@@ -13006,12 +12992,12 @@ export type GetProjectEnvResponseBodyCase1ContentHint =
   | GetProjectEnvResponseBodyCase1ContentHintCase16;
 export type GetProjectEnvResponseBodyCase1CustomEnvironmentIdsList = Array<string>;
 export type GetProjectEnvResponseBodyCase1TargetCase0Item =
-  | "production"
+  | "development"
   | "preview"
-  | "development";
+  | "production";
 export type GetProjectEnvResponseBodyCase1TargetCase0List =
   Array<GetProjectEnvResponseBodyCase1TargetCase0Item>;
-export type GetProjectEnvResponseBodyCase1TargetCase1 = "production" | "preview" | "development";
+export type GetProjectEnvResponseBodyCase1TargetCase1 = "development" | "preview" | "production";
 export type GetProjectEnvResponseBodyCase1Target =
   | GetProjectEnvResponseBodyCase1TargetCase0List
   | GetProjectEnvResponseBodyCase1TargetCase1;
@@ -13160,8 +13146,13 @@ export interface GetProjectEnvResponseBodyCase2InternalContentHint {
   encryptedValue: string;
   type: GetProjectEnvResponseBodyCase2InternalContentHintType;
 }
-export type GetProjectEnvResponseBodyCase2TargetCase0List = Array<string>;
-export type GetProjectEnvResponseBodyCase2TargetCase1 = "production" | "preview" | "development";
+export type GetProjectEnvResponseBodyCase2TargetCase0Item =
+  | "development"
+  | "preview"
+  | "production";
+export type GetProjectEnvResponseBodyCase2TargetCase0List =
+  Array<GetProjectEnvResponseBodyCase2TargetCase0Item>;
+export type GetProjectEnvResponseBodyCase2TargetCase1 = "development" | "preview" | "production";
 export type GetProjectEnvResponseBodyCase2Target =
   | GetProjectEnvResponseBodyCase2TargetCase0List
   | GetProjectEnvResponseBodyCase2TargetCase1;
@@ -13228,6 +13219,8 @@ export interface GetProjectsRequest {
   limit?: string | undefined;
   /** Search projects by the name field */
   search?: string | undefined;
+  /** Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project. */
+  ids?: string | undefined;
   /** Filter results by repo. Also used for project count */
   repo?: string | undefined;
   /** Filter results by Repository ID. */
@@ -13582,16 +13575,12 @@ export interface GetProjectsResponseBodyCase0ItemEnvItemInternalContentHint {
 }
 export type GetProjectsResponseBodyCase0ItemEnvItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type GetProjectsResponseBodyCase0ItemEnvItemTargetCase0List =
   Array<GetProjectsResponseBodyCase0ItemEnvItemTargetCase0Item>;
 export type GetProjectsResponseBodyCase0ItemEnvItemTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type GetProjectsResponseBodyCase0ItemEnvItemTarget =
@@ -15325,16 +15314,12 @@ export interface GetProjectsResponseBodyCase1ProjectsItemEnvItemInternalContentH
 }
 export type GetProjectsResponseBodyCase1ProjectsItemEnvItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type GetProjectsResponseBodyCase1ProjectsItemEnvItemTargetCase0List =
   Array<GetProjectsResponseBodyCase1ProjectsItemEnvItemTargetCase0Item>;
 export type GetProjectsResponseBodyCase1ProjectsItemEnvItemTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type GetProjectsResponseBodyCase1ProjectsItemEnvItemTarget =
@@ -17531,16 +17516,12 @@ export interface GetProjectsResponseBodyCase2ProjectsItemEnvItemInternalContentH
 }
 export type GetProjectsResponseBodyCase2ProjectsItemEnvItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type GetProjectsResponseBodyCase2ProjectsItemEnvItemTargetCase0List =
   Array<GetProjectsResponseBodyCase2ProjectsItemEnvItemTargetCase0Item>;
 export type GetProjectsResponseBodyCase2ProjectsItemEnvItemTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type GetProjectsResponseBodyCase2ProjectsItemEnvItemTarget =
@@ -18876,6 +18857,12 @@ export type GetProjectsResponseBodyCase2ProjectsItemPermissionsSamlConfigList = 
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsScheduleList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectsResponseBodyCase2ProjectsItemPermissionsSchedulePayloadList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectsResponseBodyCase2ProjectsItemPermissionsSchedulePayloadPreviewList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsSchedulePreviewList =
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -19871,6 +19858,14 @@ export interface GetProjectsResponseBodyCase2ProjectsItemPermissions {
   samlConfig?: GetProjectsResponseBodyCase2ProjectsItemPermissionsSamlConfigList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedule?: GetProjectsResponseBodyCase2ProjectsItemPermissionsScheduleList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayload?:
+    | GetProjectsResponseBodyCase2ProjectsItemPermissionsSchedulePayloadList
+    | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayloadPreview?:
+    | GetProjectsResponseBodyCase2ProjectsItemPermissionsSchedulePayloadPreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedulePreview?:
     | GetProjectsResponseBodyCase2ProjectsItemPermissionsSchedulePreviewList
@@ -21396,16 +21391,14 @@ export interface RemoveProjectEnvResponseBodyCase0ItemInternalContentHint {
 }
 export type RemoveProjectEnvResponseBodyCase0ItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type RemoveProjectEnvResponseBodyCase0ItemTargetCase0List =
   Array<RemoveProjectEnvResponseBodyCase0ItemTargetCase0Item>;
 export type RemoveProjectEnvResponseBodyCase0ItemTargetCase1 =
-  | "production"
+  | "development"
   | "preview"
-  | "development";
+  | "production";
 export type RemoveProjectEnvResponseBodyCase0ItemTarget =
   | RemoveProjectEnvResponseBodyCase0ItemTargetCase0List
   | RemoveProjectEnvResponseBodyCase0ItemTargetCase1;
@@ -21444,8 +21437,7 @@ export interface RemoveProjectEnvResponseBodyCase0Item {
   /** User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. */
   visibility?: RemoveProjectEnvResponseBodyCase0ItemVisibility | undefined;
 }
-export type RemoveProjectEnvResponseBodyCase0List =
-  Array<RemoveProjectEnvResponseBodyCase0Item | null>;
+export type RemoveProjectEnvResponseBodyCase0List = Array<RemoveProjectEnvResponseBodyCase0Item>;
 export type RemoveProjectEnvResponseBodyCase1ContentHintCase0Type = "redis-url";
 export interface RemoveProjectEnvResponseBodyCase1ContentHintCase0 {
   storeId: string;
@@ -21563,13 +21555,11 @@ export interface RemoveProjectEnvResponseBodyCase1InternalContentHint {
 }
 export type RemoveProjectEnvResponseBodyCase1TargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type RemoveProjectEnvResponseBodyCase1TargetCase0List =
   Array<RemoveProjectEnvResponseBodyCase1TargetCase0Item>;
-export type RemoveProjectEnvResponseBodyCase1TargetCase1 = "production" | "preview" | "development";
+export type RemoveProjectEnvResponseBodyCase1TargetCase1 = "development" | "preview" | "production";
 export type RemoveProjectEnvResponseBodyCase1Target =
   | RemoveProjectEnvResponseBodyCase1TargetCase0List
   | RemoveProjectEnvResponseBodyCase1TargetCase1;
@@ -21600,7 +21590,7 @@ export interface RemoveProjectEnvResponseBodyCase1 {
   legacyValue?: string | undefined;
   /** This is used to identify variables that have been migrated from type secret to sensitive. */
   sunsetSecretId?: string | undefined;
-  system?: boolean | undefined;
+  system: boolean;
   target?: RemoveProjectEnvResponseBodyCase1Target | undefined;
   type: RemoveProjectEnvResponseBodyCase1Type;
   updatedAt?: number | undefined;
@@ -21726,13 +21716,11 @@ export interface RemoveProjectEnvResponseBodyCase2InternalContentHint {
 }
 export type RemoveProjectEnvResponseBodyCase2TargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type RemoveProjectEnvResponseBodyCase2TargetCase0List =
   Array<RemoveProjectEnvResponseBodyCase2TargetCase0Item>;
-export type RemoveProjectEnvResponseBodyCase2TargetCase1 = "production" | "preview" | "development";
+export type RemoveProjectEnvResponseBodyCase2TargetCase1 = "development" | "preview" | "production";
 export type RemoveProjectEnvResponseBodyCase2Target =
   | RemoveProjectEnvResponseBodyCase2TargetCase0List
   | RemoveProjectEnvResponseBodyCase2TargetCase1;
@@ -22504,16 +22492,12 @@ export interface UpdateMicrofrontendsResponseEnvItemInternalContentHint {
 }
 export type UpdateMicrofrontendsResponseEnvItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UpdateMicrofrontendsResponseEnvItemTargetCase0List =
   Array<UpdateMicrofrontendsResponseEnvItemTargetCase0Item>;
 export type UpdateMicrofrontendsResponseEnvItemTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UpdateMicrofrontendsResponseEnvItemTarget =
@@ -23677,6 +23661,10 @@ export type UpdateMicrofrontendsResponsePermissionsSamlConfigList = Array<ACLAct
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsScheduleList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateMicrofrontendsResponsePermissionsSchedulePayloadList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateMicrofrontendsResponsePermissionsSchedulePayloadPreviewList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsSchedulePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsSeawallConfigList = Array<ACLAction>;
@@ -24479,6 +24467,12 @@ export interface UpdateMicrofrontendsResponsePermissions {
   samlConfig?: UpdateMicrofrontendsResponsePermissionsSamlConfigList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedule?: UpdateMicrofrontendsResponsePermissionsScheduleList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayload?: UpdateMicrofrontendsResponsePermissionsSchedulePayloadList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayloadPreview?:
+    | UpdateMicrofrontendsResponsePermissionsSchedulePayloadPreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedulePreview?: UpdateMicrofrontendsResponsePermissionsSchedulePreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -26128,7 +26122,7 @@ export interface UpdateProjectRequest {
   outputDirectory?: string | null | undefined;
   /** Specifies whether preview deployments are disabled for this project. */
   previewDeploymentsDisabled?: boolean | null | undefined;
-  /** Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team. */
+  /** Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team. */
   previewDeploymentSuffix?: string | null | undefined;
   /** Specifies resource override configuration for the project */
   resourceConfig?: UpdateProjectRequestResourceConfig | undefined;
@@ -26832,8 +26826,10 @@ export interface UpdateProjectResponseEnvItemInternalContentHint {
   encryptedValue: string;
   type: UpdateProjectResponseEnvItemInternalContentHintType;
 }
-export type UpdateProjectResponseEnvItemTargetCase0List = Array<string>;
-export type UpdateProjectResponseEnvItemTargetCase1 = "production" | "preview" | "development";
+export type UpdateProjectResponseEnvItemTargetCase0Item = "development" | "preview" | "production";
+export type UpdateProjectResponseEnvItemTargetCase0List =
+  Array<UpdateProjectResponseEnvItemTargetCase0Item>;
+export type UpdateProjectResponseEnvItemTargetCase1 = "development" | "preview" | "production";
 export type UpdateProjectResponseEnvItemTarget =
   | UpdateProjectResponseEnvItemTargetCase0List
   | UpdateProjectResponseEnvItemTargetCase1;
@@ -27959,6 +27955,10 @@ export type UpdateProjectResponsePermissionsSamlConfigList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsScheduleList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateProjectResponsePermissionsSchedulePayloadList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateProjectResponsePermissionsSchedulePayloadPreviewList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsSchedulePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsSeawallConfigList = Array<ACLAction>;
@@ -28685,6 +28685,10 @@ export interface UpdateProjectResponsePermissions {
   samlConfig?: UpdateProjectResponsePermissionsSamlConfigList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedule?: UpdateProjectResponsePermissionsScheduleList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayload?: UpdateProjectResponsePermissionsSchedulePayloadList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayloadPreview?: UpdateProjectResponsePermissionsSchedulePayloadPreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedulePreview?: UpdateProjectResponsePermissionsSchedulePreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -30519,16 +30523,12 @@ export interface UploadProjectAvatarResponseEnvItemInternalContentHint {
 }
 export type UploadProjectAvatarResponseEnvItemTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UploadProjectAvatarResponseEnvItemTargetCase0List =
   Array<UploadProjectAvatarResponseEnvItemTargetCase0Item>;
 export type UploadProjectAvatarResponseEnvItemTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UploadProjectAvatarResponseEnvItemTarget =
@@ -31683,6 +31683,10 @@ export type UploadProjectAvatarResponsePermissionsSamlConfigList = Array<ACLActi
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsScheduleList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UploadProjectAvatarResponsePermissionsSchedulePayloadList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UploadProjectAvatarResponsePermissionsSchedulePayloadPreviewList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsSchedulePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsSeawallConfigList = Array<ACLAction>;
@@ -32471,6 +32475,12 @@ export interface UploadProjectAvatarResponsePermissions {
   samlConfig?: UploadProjectAvatarResponsePermissionsSamlConfigList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedule?: UploadProjectAvatarResponsePermissionsScheduleList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayload?: UploadProjectAvatarResponsePermissionsSchedulePayloadList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  schedulePayloadPreview?:
+    | UploadProjectAvatarResponsePermissionsSchedulePayloadPreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   schedulePreview?: UploadProjectAvatarResponsePermissionsSchedulePreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -35470,6 +35480,7 @@ function __c15(j: number): any {
           gitForkProtection: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(S.String.pipe(T.Query())),
           repoId: S.optional(S.String.pipe(T.Query())),
           repoUrl: S.optional(S.String.pipe(T.Query())),
@@ -38737,6 +38748,8 @@ function __c46(j: number): any {
           repository: S.optional(__S(1376, __c43, 0)),
           samlConfig: S.optional(__S(1376, __c43, 0)),
           schedule: S.optional(__S(1376, __c43, 0)),
+          schedulePayload: S.optional(__S(1376, __c43, 0)),
+          schedulePayloadPreview: S.optional(__S(1376, __c43, 0)),
           schedulePreview: S.optional(__S(1376, __c43, 0)),
           seawallConfig: S.optional(__S(1376, __c43, 0)),
           secret: S.optional(__S(1376, __c43, 0)),

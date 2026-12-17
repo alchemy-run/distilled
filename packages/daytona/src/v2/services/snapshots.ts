@@ -315,58 +315,6 @@ export interface Snapshot {
   /** When the snapshot was last updated. */
   updated_at: string;
 }
-export interface ListSnapshotsRequest {
-  /** Maximum number of items to return, 1-200 (default 100). A value below 1 is treated as 1, and a value above 200 as 200. */
-  limit?: number | undefined;
-  /** Opaque continuation token returned as `next_cursor` by a previous request */
-  cursor?: string | undefined;
-  /** Match this exact snapshot name. */
-  name?: string | undefined;
-  /** Return snapshots captured from this sandbox ID. */
-  sandbox_id?: string | undefined;
-}
-/** Every region where the snapshot is available. */
-export type SnapshotListItemRegionIdsList = Array<string>;
-/** A snapshot with its pagination cursor. */
-export interface SnapshotListItem {
-  /** The disk size in bytes, or null until capture completes. */
-  bytes?: number | null | undefined;
-  /** The sandbox class. */
-  class: SnapshotClass;
-  /** When the snapshot was created. */
-  created_at: string;
-  /** The failure detail, or null when capture has not failed. */
-  error?: string | null | undefined;
-  /** The snapshot ID. */
-  id: string;
-  /** The snapshot kind. A `full` snapshot captures memory and disk. */
-  kind: SnapshotKind;
-  /** The memory size in bytes, or null for snapshots without memory state. */
-  memory_bytes?: number | null | undefined;
-  /** The project-unique snapshot name. */
-  name: string;
-  /** The home region. */
-  region_id: string;
-  /** Every region where the snapshot is available. */
-  region_ids: SnapshotListItemRegionIdsList;
-  /** The ID of the sandbox the snapshot was captured from, or null when that sandbox no longer exists. */
-  sandbox_id?: string | null | undefined;
-  /** The snapshot status. */
-  status: string;
-  /** When the snapshot was last updated. */
-  updated_at: string;
-  /** Opaque continuation token for pagination. */
-  cursor: string;
-}
-/** The snapshots in this page. */
-export type SnapshotPageSnapshotsList = Array<SnapshotListItem>;
-/** A page of snapshots. */
-export interface SnapshotPage {
-  /** Opaque continuation token; `null` on the last page. */
-  next_cursor?: string | null | undefined;
-  /** The snapshots in this page. */
-  snapshots: SnapshotPageSnapshotsList;
-}
 /** The capture status of a snapshot. */
 export type SnapshotStatus = "pending" | "building" | "ready" | "failed";
 export type SearchSnapshotsRequestStatusList = Array<SnapshotStatus | (string & {})>;
@@ -411,6 +359,39 @@ export interface SearchSnapshotsRequest {
   /** Opaque continuation token returned as `next_cursor` by a previous request */
   cursor?: string | undefined;
 }
+/** Every region where the snapshot is available. */
+export type SnapshotListItemRegionIdsList = Array<string>;
+/** A snapshot with its pagination cursor. */
+export interface SnapshotListItem {
+  /** The disk size in bytes, or null until capture completes. */
+  bytes?: number | null | undefined;
+  /** The sandbox class. */
+  class: SnapshotClass;
+  /** When the snapshot was created. */
+  created_at: string;
+  /** The failure detail, or null when capture has not failed. */
+  error?: string | null | undefined;
+  /** The snapshot ID. */
+  id: string;
+  /** The snapshot kind. A `full` snapshot captures memory and disk. */
+  kind: SnapshotKind;
+  /** The memory size in bytes, or null for snapshots without memory state. */
+  memory_bytes?: number | null | undefined;
+  /** The project-unique snapshot name. */
+  name: string;
+  /** The home region. */
+  region_id: string;
+  /** Every region where the snapshot is available. */
+  region_ids: SnapshotListItemRegionIdsList;
+  /** The ID of the sandbox the snapshot was captured from, or null when that sandbox no longer exists. */
+  sandbox_id?: string | null | undefined;
+  /** The snapshot status. */
+  status: string;
+  /** When the snapshot was last updated. */
+  updated_at: string;
+  /** Opaque continuation token for pagination. */
+  cursor: string;
+}
 /** Matching snapshots in this page. */
 export type SnapshotSearchPageSnapshotsList = Array<SnapshotListItem>;
 export type SearchTotalRelation = "eq" | "gte";
@@ -446,6 +427,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
@@ -607,8 +589,8 @@ export const createSandboxSnapshot: API.OperationMethod<
   CreateSandboxSnapshotError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<CreateSandboxSnapshotRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<AsyncOperation>,
+  input: __S(40, __c5, 0) as any as S.Schema<CreateSandboxSnapshotRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<AsyncOperation>,
   errors: [
     NotSupportedForClass,
     SecretsTransitionInProgress,
@@ -639,8 +621,8 @@ export const deleteSnapshot: API.OperationMethod<
   DeleteSnapshotError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<DeleteSnapshotRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<DeleteSnapshotResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<DeleteSnapshotRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<DeleteSnapshotResponse>,
   errors: [SandboxTransitionInProgress, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -662,8 +644,8 @@ export const getSnapshot: API.OperationMethod<
   GetSnapshotError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetSnapshotRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<Snapshot>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetSnapshotRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<Snapshot>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -671,40 +653,6 @@ export const getSnapshot: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetSnapshot",
 }));
-
-export type ListSnapshotsError =
-  | RateLimited
-  | Overloaded
-  | LimitExceeded
-  | DeleteLockTimeout
-  | DaytonaOpError;
-/** List snapshots */
-export const listSnapshots: API.PaginatedOperationMethod<
-  ListSnapshotsRequest,
-  SnapshotPage,
-  ListSnapshotsError,
-  DaytonaOpContext,
-  SnapshotListItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(16, __c4, 0) as any as S.Schema<ListSnapshotsRequest>,
-    output: __S(17, __c4, 1) as any as S.Schema<SnapshotPage>,
-    errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
-    serviceErrors: DaytonaServiceErrors,
-    protocol: DaytonaProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListSnapshots",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "next_cursor",
-      items: "snapshots",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateCursor,
-) as any;
 
 export type SearchSnapshotsError =
   | RateLimited
@@ -723,8 +671,8 @@ export const searchSnapshots: API.PaginatedOperationMethod<
   SnapshotListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(25, __c6, 1) as any as S.Schema<SearchSnapshotsRequest>,
-    output: __S(26, __c6, 2) as any as S.Schema<SnapshotSearchPage>,
+    input: __S(33, __c4, 1) as any as S.Schema<SearchSnapshotsRequest>,
+    output: __S(36, __c4, 4) as any as S.Schema<SnapshotSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -808,7 +756,7 @@ function __c2(j: number): any {
           memory_bytes: S.optional(S.NullOr(S.Number)),
           name: S.String,
           region_id: S.String,
-          region_ids: __S(12, __c3, 0),
+          region_ids: __S(24, __c3, 0),
           sandbox_id: S.optional(S.NullOr(S.String)),
           status: S.String,
           updated_at: S.String,
@@ -825,51 +773,6 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          sandbox_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/snapshots", code: 200 })),
-      ).annotate({ identifier: "ListSnapshotsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          next_cursor: S.optional(S.NullOr(S.String)),
-          snapshots: __S(21, __c5, 1),
-        }),
-      ).annotate({ identifier: "SnapshotPage" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bytes: S.optional(S.NullOr(S.Number)),
-          class: S.String,
-          created_at: S.String,
-          error: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          kind: S.String,
-          memory_bytes: S.optional(S.NullOr(S.Number)),
-          name: S.String,
-          region_id: S.String,
-          region_ids: __S(12, __c3, 0),
-          sandbox_id: S.optional(S.NullOr(S.String)),
-          status: S.String,
-          updated_at: S.String,
-          cursor: S.String,
-        }),
-      ).annotate({ identifier: "SnapshotListItem" });
-    case 1:
-      return S.Array(__S(20, __c5, 0));
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
@@ -877,9 +780,9 @@ function __c6(j: number): any {
           q: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(24, __c6, 0).pipe(T.Query())),
-          class: S.optional(__S(24, __c6, 0).pipe(T.Query())),
-          kind: S.optional(__S(24, __c6, 0).pipe(T.Query())),
+          status: S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          class: S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          kind: S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           region_ids: S.optional(S.String.pipe(T.Query())),
           sandbox_id: S.optional(S.String.pipe(T.Query())),
           created_start_at: S.optional(S.String.pipe(T.Query())),
@@ -895,15 +798,36 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          bytes: S.optional(S.NullOr(S.Number)),
+          class: S.String,
+          created_at: S.String,
+          error: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          kind: S.String,
+          memory_bytes: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          region_id: S.String,
+          region_ids: __S(24, __c3, 0),
+          sandbox_id: S.optional(S.NullOr(S.String)),
+          status: S.String,
+          updated_at: S.String,
+          cursor: S.String,
+        }),
+      ).annotate({ identifier: "SnapshotListItem" });
+    case 3:
+      return S.Array(__S(34, __c4, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           next_cursor: S.optional(S.NullOr(S.String)),
-          snapshots: __S(21, __c5, 1),
+          snapshots: __S(35, __c4, 3),
           total: S.Number,
           total_relation: S.String,
         }),
       ).annotate({ identifier: "SnapshotSearchPage" });
   }
 }
-function __c7(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

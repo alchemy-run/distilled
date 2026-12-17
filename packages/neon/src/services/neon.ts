@@ -1018,7 +1018,7 @@ export interface CreateProjectBranchDatabaseResponse {
   database: Database;
   operations: CreateProjectBranchDatabaseResponseOperationsList;
 }
-/** Properties of the role to create. */
+/** Properties of the role to create. Omitted membership_roles defaults to ["neon_superuser"]. To set attributes, explicitly send membership_roles: []. */
 export interface CreateProjectBranchRoleRequestRole {
   /** The role name. Cannot exceed 63 bytes in length. */
   name: string;
@@ -1030,7 +1030,7 @@ export interface CreateProjectBranchRoleRequest {
   project_id: string;
   /** The branch ID */
   branch_id: string;
-  /** Properties of the role to create. */
+  /** Properties of the role to create. Omitted membership_roles defaults to ["neon_superuser"]. To set attributes, explicitly send membership_roles: []. */
   role: CreateProjectBranchRoleRequestRole;
 }
 export type CreateProjectBranchRoleResponseOperationsList = Array<Operation>;

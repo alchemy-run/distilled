@@ -417,7 +417,7 @@ export interface ExperimentArmResults {
   params?: ExperimentArmResultsParamsMap | null | undefined;
   /** How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count. */
   sample_size?: number | null | undefined;
-  /** Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control. */
+  /** Whether the change is statistically significant. If the control has no conversions, this tests the absolute change in conversion rate. Otherwise, `lift_confidence_interval` must exclude zero. `false` for insufficient data. `null` on the control. */
   statistically_significant?: boolean | null | undefined;
   /** The measure on this arm, in the reading's unit. `null` when unknown. */
   value: number | null;
@@ -1011,8 +1011,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subject: S.optional(__S(144, __c9, 0).pipe(T.Query())),
-          related_resource: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          subject: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.DeepObject())),
+          related_resource: S.optional(__S(64, __c4, 0).pipe(T.Query(), T.DeepObject())),
           flag_key: S.optional(S.String.pipe(T.Query())),
           flag_keys: S.optional(__S(145, __c9, 1).pipe(T.Query())),
           account_id: S.optional(S.String.pipe(T.Query())),
@@ -1100,7 +1100,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
-          related_resource: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          related_resource: S.optional(__S(64, __c4, 0).pipe(T.Query(), T.DeepObject())),
           status: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),

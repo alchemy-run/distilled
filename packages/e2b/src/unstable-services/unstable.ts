@@ -297,7 +297,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           build_id_or_template: S.optional(S.String.pipe(T.Query())),
-          statuses: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          statuses: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/unstable/builds", code: 200 })),
@@ -336,7 +336,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          build_ids: __S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited({})),
+          build_ids: __S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(T.Http({ method: "GET", uri: "/unstable/builds/statuses", code: 200 })),
       ).annotate({ identifier: "ListUnstableBuildStatusesRequest" });
     case 1:

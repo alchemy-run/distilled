@@ -11139,7 +11139,7 @@ export interface TypesMappingDenseVectorProperty {
   index?: boolean | undefined;
   /** An optional section that configures the kNN indexing algorithm. The HNSW algorithm has two internal parameters that influence how the data structure is built. These can be adjusted to improve the accuracy of results, at the expense of slower indexing speed. This parameter can only be specified when `index` is `true`. */
   index_options?: TypesMappingDenseVectorIndexOptions | undefined;
-  /** The vector similarity metric to use in kNN search. Documents are ranked by their vector field's similarity to the query vector. The `_score` of each document will be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds to a higher ranking. Defaults to `l2_norm` when `element_type` is `bit` otherwise defaults to `cosine`. `bit` vectors only support `l2_norm` as their similarity metric. This parameter can only be specified when `index` is `true`. */
+  /** The vector similarity metric to use in kNN search. Documents are ranked by their vector field's similarity to the query vector. The `_score` of each document will be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds to a higher ranking. Defaults to: - `l2_norm` when `element_type` is `bit`. - `dot_product` when `element_type` is `byte` and the index type is `bbq_disk`. - `cosine` otherwise. `bit` vectors only support `l2_norm` as their similarity metric. `byte` vectors with the `bbq_disk` index type do not support `cosine`. This parameter can only be specified when `index` is `true`. */
   similarity?: TypesMappingDenseVectorSimilarity | (string & {}) | undefined;
 }
 /** Metadata about the field. */

@@ -151,6 +151,25 @@ export const ERROR_BODIES_TRAIT = "distilled.errors#bodies";
  */
 export const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 
+/**
+ * How a query member is serialized, from OpenAPI's `style` and `explode`
+ * (or Swagger 2.0's `collectionFormat`). Each maps to the core annotation of
+ * the same name, which the SDK's traits module re-exports:
+ *
+ * - `commaDelimited`: a list as one value, `?state=a,b` (`explode: false`);
+ * - `deepObject`: an object in brackets, `?amount[value]=10`;
+ * - `queryParams`: an object's entries as their own params, `?start=1&end=2`
+ *   (`style: form` with the default `explode: true`).
+ */
+export const COMMA_DELIMITED_TRAIT = "com.distilled.openapi#commaDelimited";
+export const DEEP_OBJECT_TRAIT = "com.distilled.openapi#deepObject";
+export const QUERY_PARAMS_TRAIT = "com.distilled.openapi#queryParams";
+const QUERY_STYLE_PIPES: ReadonlyArray<readonly [string, string]> = [
+  [COMMA_DELIMITED_TRAIT, "T.CommaDelimited()"],
+  [DEEP_OBJECT_TRAIT, "T.DeepObject()"],
+  [QUERY_PARAMS_TRAIT, "T.QueryParams()"],
+];
+
 /** The HTTP statuses an error class stands for: its `httpError`, then its matchers' statuses. */
 const errorStatuses = (
   traits: Record<string, any> | undefined,
@@ -879,6 +898,22 @@ export interface GeneratedService {
   operations: number;
 }
 
+/** The core type of each kind of generated operation. */
+const OPERATION_TYPE = {
+  plain: "OperationMethod",
+  paginated: "PaginatedOperationMethod",
+  stream: "StreamingOperationMethod",
+  streamable: "StreamableOperationMethod",
+} as const;
+
+/** The core function that makes each kind of generated operation. */
+const OPERATION_FACTORY = {
+  plain: "API.make",
+  paginated: "API.makePaginated",
+  stream: "API.makeStreaming",
+  streamable: "API.makeStreamable",
+} as const;
+
 /** Compile one Smithy model into a service module. */
 export const generateService = (model: any, spec: SdkSpec): GeneratedService => {
   // `"true" | "false"` request members become real booleans that travel as
@@ -1178,6 +1213,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         .filter((b) => b.binding === info.binding && b.trait in info.traits)
         .map((b) => b.pipe),
       ...traitTablePipes(info),
+      ...(info.binding === "query"
+        ? QUERY_STYLE_PIPES.filter(([trait]) => trait in info.traits).map(([, pipe]) => pipe)
+        : []),
       ...(STRING_ENCODED_TRAIT in info.traits ? ["T.StringEncoded()"] : []),
       // Core fills a missing token once per call, before the retry.
       ...("smithy.api#idempotencyToken" in info.traits
@@ -1737,14 +1775,23 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       const overrides = decl.overrides?.(ctx);
       const contextType = overrides?.contextType ?? decl.contextType;
       const paginated = ctx.pagination !== undefined;
-      const streaming = !paginated && streamsOutput(ctx.op.def.traits);
-      if (streaming && !spec.streams) {
+      const streamWhen = paginated ? undefined : streamWhenOf(ctx.op);
+      // `stream`: every response is a stream, so the call returns it.
+      // `streamable`: a normal call; `.stream()` sends the input that asks
+      // for a stream (`streamWhen`).
+      const kind: "plain" | "paginated" | "stream" | "streamable" = paginated
+        ? "paginated"
+        : streamWhen !== undefined
+          ? "streamable"
+          : streamsOutput(ctx.op.def.traits)
+            ? "stream"
+            : "plain";
+      if ((kind === "stream" || kind === "streamable") && !spec.streams) {
         throw new Error(
           `${ctx.op.id}: a server-streaming operation needs a protocol that streams; ` +
             "set `streams: true` on the SdkSpec only if its protocol implements `stream`",
         );
       }
-      const streamWhen = streaming ? streamWhenOf(ctx.op) : undefined;
       const streamLines: string[] = [];
       if (streamWhen !== undefined) {
         if (shapes[streamWhen.items] === undefined) {
@@ -1783,7 +1830,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           : "";
       const typeAnnotation =
         overrides?.typeAnnotation ??
-        `API.${paginated ? "PaginatedOperationMethod" : streaming ? "StreamingOperationMethod" : "OperationMethod"}<\n` +
+        `API.${OPERATION_TYPE[kind]}<\n` +
           `  ${ctx.inputName}${callInput},\n` +
           `  ${ctx.outputTsType},\n` +
           `  ${ctx.opName}Error,\n` +
@@ -1813,7 +1860,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         operationConst({
           exportName: ctx.exportName,
           typeAnnotation,
-          factory: paginated ? "API.makePaginated" : streaming ? "API.makeStreaming" : "API.make",
+          factory: OPERATION_FACTORY[kind],
           pure,
           extraArg: paginated ? opProfile.get(ctx.op.id)?.strategy : undefined,
           config,

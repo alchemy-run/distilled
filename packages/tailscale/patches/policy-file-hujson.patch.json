@@ -1,5 +1,5 @@
 {
-  "description": "Carry policy files as raw HuJSON text. getPolicyFile, setPolicyFile and validateAndTestPolicyFile send and return the body verbatim as application/hujson (the spec's empty-object and oneOf JSON schemas drop or re-quote comments), require the request body (an omitted body stores {}, live 2026-10-03), and model the ETag header on getPolicyFile and setPolicyFile so a guarded write can follow a write without a read.",
+  "description": "Carry policy files as raw HuJSON text. getPolicyFile and setPolicyFile send and return the body verbatim as application/hujson, and validateAndTestPolicyFile and previewRuleMatches send the request body as application/hujson and return JSON (the spec's empty-object and oneOf JSON schemas drop or re-quote comments). The request body is required (an omitted body on setPolicyFile stores {}, live 2026-10-03; an omitted body on previewRuleMatches returns 400 'empty body', live 2026-10-03), and the ETag header is modelled on getPolicyFile and setPolicyFile so a guarded write can follow a write without a read.",
   "patches": [
     {
       "op": "add",
@@ -9,6 +9,11 @@
     {
       "op": "add",
       "path": "/shapes/com.tailscale.api#ValidateAndTestPolicyFile/traits/smithy.api#http/bodyMediaType",
+      "value": "application/hujson"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#PreviewRuleMatches/traits/smithy.api#http/bodyMediaType",
       "value": "application/hujson"
     },
     {
@@ -89,6 +94,18 @@
         "traits": {
           "smithy.api#httpHeader": "ETag",
           "smithy.api#documentation": "Entity tag for the stored policy file. Send it back as If-Match on the next setPolicyFile."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#PreviewRuleMatchesRequest/members/body",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The policy file to preview, as HuJSON text."
         }
       }
     }

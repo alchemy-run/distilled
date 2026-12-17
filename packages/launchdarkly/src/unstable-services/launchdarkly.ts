@@ -1462,7 +1462,7 @@ export interface IntegrationConfigurationCollectionRep {
 export interface GetApplicationRequest {
   /** The application key */
   applicationKey: string;
-  /** A comma-separated list of properties that can reveal additional information in the response. Options: `flags`. */
+  /** A comma-separated list of properties that can reveal additional information in the response. Options: `flags`, `views`. */
   expand?: string | undefined;
 }
 export type FlagListingRepLinksMap = { [key: string]: Link | undefined };
@@ -1486,6 +1486,24 @@ export interface ApplicationFlagCollectionRep {
   /** The location and content type of related resources */
   _links?: ApplicationFlagCollectionRepLinksMap | undefined;
 }
+export interface ApplicationViewSummaryRep {
+  /** Key of the view */
+  viewKey: string;
+  /** Name of the view */
+  viewName?: string | undefined;
+  /** Key of the project the view belongs to */
+  projectKey: string;
+  /** Whether observations for the application are automatically linked to the view */
+  autoLinkEnabled?: boolean | undefined;
+}
+/** The views linked to the application */
+export type ApplicationViewCollectionRepItemsList = Array<ApplicationViewSummaryRep>;
+export interface ApplicationViewCollectionRep {
+  /** The views linked to the application */
+  items?: ApplicationViewCollectionRepItemsList | undefined;
+  /** The number of views linked to the application */
+  totalCount?: number | undefined;
+}
 /** The location and content type of related resources */
 export type ApplicationRepLinksMap = { [key: string]: Link | undefined };
 /** To distinguish the kind of application */
@@ -1499,6 +1517,8 @@ export interface ApplicationMaintainerRep {
 export interface ApplicationRep {
   /** Details about the flags that have been evaluated by the application */
   flags?: ApplicationFlagCollectionRep | undefined;
+  /** The views linked to the application */
+  views?: ApplicationViewCollectionRep | undefined;
   /** Details on the allowed and denied actions for this application */
   _access?: Access | undefined;
   /** The location and content type of related resources */
@@ -1529,7 +1549,7 @@ export interface GetApplicationsRequest {
   offset?: number | undefined;
   /** Accepts sorting order and fields. Fields can be comma separated. Possible fields are `creationDate`, `name`. Examples: `sort=name` sort by names ascending, `sort=-name,creationDate` sort by names descending and creationDate ascending. */
   sort?: string | undefined;
-  /** A comma-separated list of properties that can reveal additional information in the response. Options: `flags`. */
+  /** A comma-separated list of properties that can reveal additional information in the response. Options: `flags`, `views`. */
   expand?: string | undefined;
 }
 /** The location and content type of related resources */
@@ -5048,7 +5068,7 @@ export const getApplication: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c80, 0) as any as S.Schema<GetApplicationRequest>,
-  output: __S(2596, __c81, 4) as any as S.Schema<ApplicationRep>,
+  output: __S(2599, __c81, 7) as any as S.Schema<ApplicationRep>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -6131,7 +6151,7 @@ export const getSdkVersionsDetails: API.OperationMethod<
 }));
 
 export type GetServiceConnectionsUsageError = BadRequest | Forbidden | LaunchDarklyOpError;
-/** Get service connections usage Get a time series array showing the number of service connection minutes from your account. The supported granularity varies by aggregation type. The maximum time range is 365 days. */
+/** Get service connections usage Get a time series of your account's usage in service connections (SCs). The API divides connection minutes by 43,800 to calculate SCs. For example, one connection open for an hour contributes approximately 0.00137 SCs (60 / 43,800). The maximum time range is 7 days for hourly data, 62 days for daily data, and 365 days for monthly data. */
 export const getServiceConnectionsUsage: API.OperationMethod<
   GetServiceConnectionsUsageRequest,
   SeriesListRepFloat,
@@ -6734,7 +6754,7 @@ export const triggerFlagImportJob: API.OperationMethod<
 }));
 
 export type UpdateApplicationError = BadRequest | Forbidden | NotFound | LaunchDarklyOpError;
-/** Update application Update an application. You can update the `description` and `kind` fields. Requires a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes to the application. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). */
+/** Update application Update an application. You can update the `description`, `kind`, and `maintainer` fields. The `maintainer` is a member ID or team key. The `name` and `key` fields are immutable. Requires a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes to the application. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). */
 export const updateApplication: API.OperationMethod<
   UpdateApplicationRequest,
   ApplicationRep,
@@ -6742,7 +6762,7 @@ export const updateApplication: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<UpdateApplicationRequest>,
-  output: __S(2596, __c81, 4) as any as S.Schema<ApplicationRep>,
+  output: __S(2599, __c81, 7) as any as S.Schema<ApplicationRep>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -8853,14 +8873,33 @@ function __c81(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          viewKey: S.String,
+          viewName: S.optional(S.String),
+          projectKey: S.String,
+          autoLinkEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ApplicationViewSummaryRep" });
+    case 4:
+      return S.Array(__S(2595, __c81, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          items: S.optional(__S(2596, __c81, 4)),
+          totalCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ApplicationViewCollectionRep" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           member: S.optional(__S(1632, __c51, 0)),
           team: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "ApplicationMaintainerRep" });
-    case 4:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           flags: S.optional(__S(2594, __c81, 2)),
+          views: S.optional(__S(2597, __c81, 5)),
           _access: S.optional(__S(3971, __c124, 3)),
           _links: S.optional(__S(3296, __c103, 0)),
           _version: S.optional(S.Number),
@@ -8869,7 +8908,7 @@ function __c81(j: number): any {
           description: S.optional(S.String),
           key: S.String,
           kind: S.String,
-          _maintainer: S.optional(__S(2595, __c81, 3)),
+          _maintainer: S.optional(__S(2598, __c81, 6)),
           name: S.String,
         }),
       ).annotate({ identifier: "ApplicationRep" });
@@ -8888,7 +8927,7 @@ function __c82(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/applications", code: 200 })),
       ).annotate({ identifier: "GetApplicationsRequest" });
     case 1:
-      return S.Array(__S(2596, __c81, 4));
+      return S.Array(__S(2599, __c81, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9700,7 +9739,7 @@ function __c110(j: number): any {
           flagKey: S.String.pipe(T.Label()),
           environmentKey: S.String.pipe(T.Label()),
           releaseId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(3584, __c112, 0).pipe(T.Query())),
+          expand: S.optional(__S(3584, __c112, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",

@@ -384,7 +384,7 @@ export const lookupDiscoverableContact: API.OperationMethod<
 }));
 
 export type SetActiveError = SlackOpError;
-/** Marked a user as active. Deprecated and non-functional. Required scopes -- bot: `users:write`; user: `users:write` Rate limit tier: 2 See https://docs.slack.dev/reference/methods/users.setActive */
+/** (Deprecated) Marked a user as active. Deprecated and non-functional. Required scopes -- bot: `users:write`; user: `users:write` Rate limit tier: 2 See https://docs.slack.dev/reference/methods/users.setActive */
 export const setActive: API.OperationMethod<
   SetActiveRequest,
   SetActiveResponse,

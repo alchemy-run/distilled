@@ -3671,9 +3671,11 @@ export interface TaskTemplateInfoV2 {
 }
 export type CaseId = string;
 export type CaseReferenceNumber = string;
+export type CaseReferenceId = string;
 export interface CaseEntry {
   CaseId?: string | undefined;
   CaseReferenceNumber?: string | undefined;
+  CaseReferenceId?: string | undefined;
 }
 export type CaseEntries = CaseEntry[];
 export type ContactDetailName = string;
@@ -5750,12 +5752,21 @@ export interface SignInConfig {
 export interface AgentConfig {
   Distributions: Distribution[];
 }
+export interface ChannelsDistribution {
+  Region: string;
+  Enabled: boolean;
+}
+export type ChannelsDistributionList = ChannelsDistribution[];
+export interface ChannelsConfig {
+  Distributions: ChannelsDistribution[];
+}
 export interface GetTrafficDistributionResponse {
   TelephonyConfig?: TelephonyConfig | undefined;
   Id?: string | undefined;
   Arn?: string | undefined;
   SignInConfig?: SignInConfig | undefined;
   AgentConfig?: AgentConfig | undefined;
+  ChannelsConfig?: ChannelsConfig | undefined;
   LastFailoverTime?: Date | undefined;
 }
 export interface ImportPhoneNumberRequest {
@@ -9984,6 +9995,7 @@ export interface UpdateTrafficDistributionRequest {
   TelephonyConfig?: TelephonyConfig | undefined;
   SignInConfig?: SignInConfig | undefined;
   AgentConfig?: AgentConfig | undefined;
+  ChannelsConfig?: ChannelsConfig | undefined;
 }
 export interface UpdateTrafficDistributionResponse {}
 export interface UpdateUserConfigRequest {
@@ -27654,7 +27666,11 @@ function __c57(j: number): any {
       ).annotate({ identifier: "TaskTemplateInfoV2" });
     case 28:
       return S.suspend(() =>
-        S.Struct({ CaseId: S.optional(S.String), CaseReferenceNumber: S.optional(S.String) }),
+        S.Struct({
+          CaseId: S.optional(S.String),
+          CaseReferenceNumber: S.optional(S.String),
+          CaseReferenceId: S.optional(S.String),
+        }),
       ).annotate({ identifier: "CaseEntry" });
     case 29:
       return S.Array(__S(1852, __c57, 28));
@@ -30819,6 +30835,7 @@ function __c153(j: number): any {
           Arn: S.optional(S.String),
           SignInConfig: S.optional(__S(4933, __c154, 5)),
           AgentConfig: S.optional(__S(4930, __c154, 2)),
+          ChannelsConfig: S.optional(__S(4933, __c154, 5)),
           LastFailoverTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "GetTrafficDistributionResponse" });
@@ -39007,6 +39024,7 @@ function __c403(j: number): any {
           TelephonyConfig: S.optional(__S(4930, __c154, 2)),
           SignInConfig: S.optional(__S(4933, __c154, 5)),
           AgentConfig: S.optional(__S(4930, __c154, 2)),
+          ChannelsConfig: S.optional(__S(4933, __c154, 5)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/traffic-distribution/{Id}" }),

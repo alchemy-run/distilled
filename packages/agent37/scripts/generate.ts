@@ -111,7 +111,7 @@ const agent: SdkSpec = {
   ...base,
   // A turn streams as Server-Sent Events: createResponse with `stream: true`
   // and streamResponse (patches/agent/streaming.json) generate as
-  // API.makeStreaming with src/sse.ts's framing in their config.
+  // API.makeStreaming with core/sse's framing (src/traits.ts) in their config.
   streams: true,
   operationDecl: {
     extraConfig: (ctx) => (streamsOutput(ctx.op.def.traits) ? ["framing: T.sse"] : []),

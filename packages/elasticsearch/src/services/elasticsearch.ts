@@ -7498,7 +7498,18 @@ export interface TypesBulkIndexByScrollFailure {
   index: string;
   status: number;
 }
-export type TypesBulkByPaginatedSearchFailure = TypesBulkIndexByScrollFailure | TypesShardFailure;
+/** A search failure of a delete by query, reindex or update by query request. The `index`, `node` and `shard` properties are absent when the failure has no shard information. */
+export interface TypesPaginatedSearchFailure {
+  index?: string | undefined;
+  node?: string | undefined;
+  reason: TypesErrorCause;
+  shard?: number | undefined;
+  /** The HTTP status code of the failure. */
+  status: number;
+}
+export type TypesBulkByPaginatedSearchFailure =
+  | TypesBulkIndexByScrollFailure
+  | TypesPaginatedSearchFailure;
 /** Any failures encountered during the reindex. If non-empty, the reindex ended because of these failures. */
 export type TypesReindexTaskResultFailuresList = Array<TypesBulkByPaginatedSearchFailure>;
 /** The final result of a completed reindex operation, as stored in the task result. This is the serialized form of `BulkByScrollResponse`. */
@@ -13804,7 +13815,7 @@ export interface TypesMappingDenseVectorProperty {
   index?: boolean | undefined;
   /** An optional section that configures the kNN indexing algorithm. The HNSW algorithm has two internal parameters that influence how the data structure is built. These can be adjusted to improve the accuracy of results, at the expense of slower indexing speed. This parameter can only be specified when `index` is `true`. */
   index_options?: TypesMappingDenseVectorIndexOptions | undefined;
-  /** The vector similarity metric to use in kNN search. Documents are ranked by their vector field's similarity to the query vector. The `_score` of each document will be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds to a higher ranking. Defaults to `l2_norm` when `element_type` is `bit` otherwise defaults to `cosine`. `bit` vectors only support `l2_norm` as their similarity metric. This parameter can only be specified when `index` is `true`. */
+  /** The vector similarity metric to use in kNN search. Documents are ranked by their vector field's similarity to the query vector. The `_score` of each document will be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds to a higher ranking. Defaults to: - `l2_norm` when `element_type` is `bit`. - `dot_product` when `element_type` is `byte` and the index type is `bbq_disk`. - `cosine` otherwise. `bit` vectors only support `l2_norm` as their similarity metric. `byte` vectors with the `bbq_disk` index type do not support `cosine`. This parameter can only be specified when `index` is `true`. */
   similarity?: TypesMappingDenseVectorSimilarity | (string & {}) | undefined;
 }
 /** Metadata about the field. */
@@ -17389,8 +17400,11 @@ export interface EnrichGetPolicyRequest {
   master_timeout?: TypesDuration | undefined;
 }
 export interface EnrichTypesPolicy {
+  /** The fields in the source indices that the enrich policy adds to incoming documents. */
   enrich_fields: TypesFields;
+  /** A list of one or more source indices that store enrich data as documents. */
   indices: TypesIndices;
+  /** The field in the source indices that is used to match incoming documents. */
   match_field: string;
   query?: TypesQueryDslQueryContainer | undefined;
   name?: string | undefined;
@@ -17676,6 +17690,8 @@ export interface EsqlTypesEsqlQuerySettings {
   wildcards_match_datasets?: boolean | undefined;
   /** When enabled, a `TS ... | STATS` or `PROMQL` query is not executed. Instead, exemplars considered relevant to the query are returned. It can be a boolean that toggles exemplars with default settings, or a map that enables them with custom settings. */
   exemplars?: EsqlTypesEsqlExemplars | undefined;
+  /** The value of a query parameter that stands for "Any", so that a condition that uses it matches everything. It must not be empty. Refer to the linked documentation for details on where it is applicable. */
+  param_any_value?: string | undefined;
 }
 export interface EsqlAsyncQueryRequest {
   /** If `true`, partial results will be returned if there are shard failures, but the query can continue to execute on other clusters and shards. If `false`, the query will fail if there are any failures. To override the default behavior, you can set the `esql.query.allow_partial_results` cluster setting to `false`. */
@@ -30140,6 +30156,8 @@ export interface MlTypesAnomaly {
   is_interim: boolean;
   /** Identifier for the anomaly detection job. */
   job_id: string;
+  /** An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket. It is not the same as `anomaly_score_explanation.multi_bucket_impact`, which is an integer. This field is not present for population analysis results. */
+  multi_bucket_impact?: number | undefined;
   /** The field used to split the data. In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits. */
   over_field_name?: string | undefined;
   /** The value of `over_field_name`. */
@@ -51063,7 +51081,7 @@ export const mlPutTrainedModelVocabulary: API.OperationMethod<
 }));
 
 export type MlResetJobError = ElasticsearchOpError;
-/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
+/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. The job must be closed. If it is open, the request returns a `409` conflict error. To close it, use the close anomaly detection jobs API. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
 export const mlResetJob: API.OperationMethod<
   MlResetJobRequest,
   TypesAcknowledgedResponseBase,
@@ -60268,6 +60286,7 @@ function __c88(j: number): any {
           wildcards_match_views: S.optional(S.Boolean),
           wildcards_match_datasets: S.optional(S.Boolean),
           exemplars: S.optional(S.Unknown),
+          param_any_value: S.optional(S.String),
         }),
       ).annotate({ identifier: "EsqlTypesEsqlQuerySettings" });
   }
@@ -72424,6 +72443,7 @@ function __c544(j: number): any {
           initial_record_score: S.Number,
           is_interim: S.Boolean,
           job_id: S.String,
+          multi_bucket_impact: S.optional(S.Number),
           over_field_name: S.optional(S.String),
           over_field_value: S.optional(S.String),
           partition_field_name: S.optional(S.String),

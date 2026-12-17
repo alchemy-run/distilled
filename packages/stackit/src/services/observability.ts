@@ -5070,7 +5070,7 @@ function __c50(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          groupName: __S(16, __c1, 0).pipe(T.Query()),
+          groupName: __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5110,7 +5110,7 @@ function __c52(j: number): any {
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
           groupName: S.String.pipe(T.Label()),
-          alertRecord: __S(16, __c1, 0).pipe(T.Query()),
+          alertRecord: __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5268,7 +5268,7 @@ function __c59(j: number): any {
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
           groupName: S.String.pipe(T.Label()),
-          alertName: __S(16, __c1, 0).pipe(T.Query()),
+          alertName: __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5682,7 +5682,7 @@ function __c80(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          jobName: __S(16, __c1, 0).pipe(T.Query()),
+          jobName: __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6540,7 +6540,7 @@ function __c118(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          backupTarget: S.optional(__S(2064, __c129, 0).pipe(T.Query())),
+          backupTarget: S.optional(__S(2064, __c129, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6569,7 +6569,7 @@ function __c119(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          backupTarget: S.optional(__S(2064, __c129, 0).pipe(T.Query())),
+          backupTarget: S.optional(__S(2064, __c129, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6789,7 +6789,7 @@ function __c128(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          backupTarget: S.optional(__S(2064, __c129, 0).pipe(T.Query())),
+          backupTarget: S.optional(__S(2064, __c129, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7070,7 +7070,7 @@ function __c142(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
-          backupTarget: S.optional(__S(2064, __c129, 0).pipe(T.Query())),
+          backupTarget: S.optional(__S(2064, __c129, 0).pipe(T.Query(), T.CommaDelimited())),
           schedule: S.String,
         }).pipe(
           T.Http({

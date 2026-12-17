@@ -28,3 +28,21 @@ export const operationNames: Record<string, string> = {
   // "Retrieve the attributes of service registries"
   "ServiceRegistryResource.services_get": "getServiceRegistries",
 };
+
+/**
+ * Names for the Jira Software operations that Atlassian moved from
+ * `/rest/agile/1.0/...` to `/rest/software/1.0/...`. The spec marks the old
+ * routes deprecated (convert leaves them out) and gives the new ones the old
+ * `operationId` plus a `JSIS` suffix (`getIssuesForBoardJSIS`). Without the
+ * old routes the suffix only adds noise, so each name here drops it.
+ */
+export const softwareOperationNames: Record<string, string> = {
+  getIssuesForBacklogJSIS: "getIssuesForBacklog",
+  getIssuesWithoutEpicForBoardJSIS: "getIssuesWithoutEpicForBoard",
+  getBoardIssuesForEpicJSIS: "getBoardIssuesForEpic",
+  getIssuesForBoardJSIS: "getIssuesForBoard",
+  getBoardIssuesForSprintJSIS: "getBoardIssuesForSprint",
+  getIssuesWithoutEpicJSIS: "getIssuesWithoutEpic",
+  getIssuesForEpicJSIS: "getIssuesForEpic",
+  getIssuesForSprintJSIS: "getIssuesForSprint",
+};

@@ -121,10 +121,10 @@ export interface Tag {
   timeValue?: string | undefined;
   /** A string value of the tag. */
   stringValue?: string | undefined;
-  /** A signed 64-bit integer value of the tag. */
-  int64Value?: string | undefined;
   /** Required. Key for the tag. */
   key?: string | undefined;
+  /** A signed 64-bit integer value of the tag. */
+  int64Value?: string | undefined;
   /** A boolean value of the tag. */
   booleanValue?: boolean | undefined;
 }
@@ -211,8 +211,8 @@ function __c0(j: number): any {
         S.Struct({
           timeValue: S.optional(S.String),
           stringValue: S.optional(S.String),
-          int64Value: S.optional(S.String),
           key: S.optional(S.String),
+          int64Value: S.optional(S.String),
           booleanValue: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Tag" });

@@ -24047,7 +24047,7 @@ export const putSegment: API.OperationMethod<
 }));
 
 export type PutSettingError = MetabaseOpError;
-/** PUT /api/setting Update multiple `Settings` values. If called by a non-superuser, only user-local settings can be updated. */
+/** PUT /api/setting Update multiple `Settings` values. Non-admins with Settings access can update `:public`, `:authenticated` and `:settings-manager` settings; other non-admins can update only user-local settings. */
 export const putSetting: API.OperationMethod<
   PutSettingRequest,
   PutSettingResponse,
@@ -24065,7 +24065,7 @@ export const putSetting: API.OperationMethod<
 }));
 
 export type PutSettingByKeyError = MetabaseOpError;
-/** PUT /api/setting/{key} Create/update a `Setting`. If called by a non-admin, only user-local settings can be updated. This endpoint can also be used to delete Settings by passing `nil` for `:value`. */
+/** PUT /api/setting/{key} Create/update a `Setting`. Non-admins with Settings access can update `:public`, `:authenticated` and `:settings-manager` settings; other non-admins can update only user-local settings. This endpoint can also be used to delete Settings by passing `nil` for `:value`. */
 export const putSettingByKey: API.OperationMethod<
   PutSettingByKeyRequest,
   PutSettingByKeyResponse,
@@ -33291,7 +33291,7 @@ function __c589(j: number): any {
           zoom: S.Number.pipe(T.Label()),
           x: S.Number.pipe(T.Label()),
           y: S.Number.pipe(T.Label()),
-          query: __S(5062, __c158, 6).pipe(T.Query()),
+          query: __S(5062, __c158, 6).pipe(T.Query(), T.QueryParams()),
           latField: __S(21376, __c668, 0).pipe(T.Query()),
           lonField: __S(21376, __c668, 0).pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/api/tiles/{zoom}/{x}/{y}", code: 200 })),

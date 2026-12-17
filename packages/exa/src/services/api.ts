@@ -5811,7 +5811,7 @@ function __c48(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(2272, __c71, 0).pipe(T.Query())),
+          metadata: S.optional(__S(2272, __c71, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/monitors", code: 200 })),
       ).annotate({ identifier: "ListMonitorsRequest" });
     case 1:

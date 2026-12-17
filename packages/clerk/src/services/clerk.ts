@@ -13405,7 +13405,7 @@ function __c82(j: number): any {
         S.Struct({
           organization_id: S.optional(S.String.pipe(T.Query())),
           verified: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
-          enrollment_mode: S.optional(__S(8992, __c281, 0).pipe(T.Query())),
+          enrollment_mode: S.optional(__S(8992, __c281, 0).pipe(T.Query(), T.CommaDelimited())),
           query: S.optional(S.String.pipe(T.Query())),
           domains: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
@@ -13862,7 +13862,7 @@ function __c104(j: number): any {
           session_id: S.optional(S.String.pipe(T.Query())),
           impersonator_user_id: S.optional(S.String.pipe(T.Query())),
           ip_address: S.optional(S.String.pipe(T.Query())),
-          payload_filter: S.optional(__S(9632, __c301, 0).pipe(T.Query())),
+          payload_filter: S.optional(__S(9632, __c301, 0).pipe(T.Query(), T.DeepObject())),
           payload_fields: S.optional(S.String.pipe(T.Query())),
           filter_match: S.optional(S.String.pipe(T.Query())),
           event_time_after: S.optional(S.Number.pipe(T.Query())),

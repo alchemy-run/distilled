@@ -24,8 +24,13 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-/** * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
-export type WorkloadProviderKeyEnum = "github_actions" | "gitlab" | "depot_ci" | "custom_oidc";
+/** * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `claude_managed_agents` - Claude Managed Agents * `custom_oidc` - Custom OIDC issuer */
+export type WorkloadProviderKeyEnum =
+  | "github_actions"
+  | "gitlab"
+  | "depot_ci"
+  | "claude_managed_agents"
+  | "custom_oidc";
 /** Claims the token must carry, as claim name to exact value, for example a branch or an environment. Only the provider's condition claims are allowed. An empty value removes the condition. */
 export type CreateWorkloadTrustPolicyRequestConditionsMap = { [key: string]: string | undefined };
 /** The scopes every token minted under this policy carries. Scopes that manage credentials or access are refused. */
@@ -37,9 +42,9 @@ export interface CreateWorkloadTrustPolicyRequest {
   name: string;
   /** The OIDC issuer: a supported provider's issuer, or for a custom_oidc policy the HTTPS URL of your own issuer, which must serve an OpenID Connect discovery document. */
   issuer: string;
-  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `claude_managed_agents` - Claude Managed Agents * `custom_oidc` - Custom OIDC issuer */
   provider?: WorkloadProviderKeyEnum | (string & {}) | undefined;
-  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required except for custom_oidc, where PostHog copies the subject. */
+  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required unless the provider's subject_name_is_subject is true, in which case PostHog copies the subject. */
   subject_name?: string | undefined;
   /** The workload's immutable ID, from the provider's subject claim, for example a repository ID. Matched exactly together with the name, so a deleted and re-created workload with the same name does not match. */
   subject: string;
@@ -109,9 +114,9 @@ export interface WorkloadTrustPolicyOutput {
   name: string;
   /** The OIDC issuer: a supported provider's issuer, or for a custom_oidc policy the HTTPS URL of your own issuer, which must serve an OpenID Connect discovery document. */
   issuer: string;
-  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `claude_managed_agents` - Claude Managed Agents * `custom_oidc` - Custom OIDC issuer */
   provider?: WorkloadProviderKeyEnum | undefined;
-  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required except for custom_oidc, where PostHog copies the subject. */
+  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required unless the provider's subject_name_is_subject is true, in which case PostHog copies the subject. */
   subject_name?: string | undefined;
   /** The workload's immutable ID, from the provider's subject claim, for example a repository ID. Matched exactly together with the name, so a deleted and re-created workload with the same name does not match. */
   subject: string;
@@ -189,8 +194,10 @@ export type WorkloadProviderRequiredPresetsList = Array<string>;
 export type WorkloadProviderDefaultPresetsList = Array<string>;
 /** Condition values a policy must have for resolve_subject to find its subject. Empty when any policy works. */
 export type WorkloadProviderSubjectLookupConditionsMap = { [key: string]: string | undefined };
+/** * `token_exchange` - Token exchange * `authorization_grant` - Workload Authorization Grant */
+export type WorkloadGrantEnum = "token_exchange" | "authorization_grant";
 export interface WorkloadProvider {
-  /** Stable identifier of the provider. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+  /** Stable identifier of the provider. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `claude_managed_agents` - Claude Managed Agents * `custom_oidc` - Custom OIDC issuer */
   key: WorkloadProviderKeyEnum;
   /** Display name of the provider. */
   name: string;
@@ -220,8 +227,12 @@ export interface WorkloadProvider {
   can_resolve_subject: boolean;
   /** Condition values a policy must have for resolve_subject to find its subject. Empty when any policy works. */
   subject_lookup_conditions: WorkloadProviderSubjectLookupConditionsMap;
-  /** The CI config a job needs to get a token for PostHog, empty when the provider has none. */
+  /** What to configure on the provider's side: for a token exchange the CI config a job needs, for an authorization grant the credential request. Empty when the provider has none. */
   setup_snippet: string;
+  /** How the workload gets a token: token_exchange for a CI job running hog, authorization_grant for an agent platform that sends a Workload Authorization Grant to the token endpoint. * `token_exchange` - Token exchange * `authorization_grant` - Workload Authorization Grant */
+  grant: WorkloadGrantEnum;
+  /** Whether the token carries no readable name, so a policy sets only the subject. */
+  subject_name_is_subject: boolean;
   /** Whether a policy can require any claim of the token by name, instead of only condition_claims. */
   free_condition_claims: boolean;
   /** The longest a token may live from iat to exp, or null when the provider sets no limit. */
@@ -234,6 +245,8 @@ export interface WorkloadJobSettings {
   host: string;
   /** The project a job's token works in. */
   project_id: number;
+  /** The aud_tenant an authorization grant names this project with: the project's URL. */
+  aud_tenant: string;
   /** Whether hog reads the host from posthog.json. It does only for PostHog Cloud, so other hosts need HOG_HOST. */
   host_in_posthog_json: boolean;
 }
@@ -289,9 +302,9 @@ export interface UpdateWorkloadTrustPoliciesPartialRequest {
   name?: string | undefined;
   /** The OIDC issuer: a supported provider's issuer, or for a custom_oidc policy the HTTPS URL of your own issuer, which must serve an OpenID Connect discovery document. */
   issuer?: string | undefined;
-  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `claude_managed_agents` - Claude Managed Agents * `custom_oidc` - Custom OIDC issuer */
   provider?: WorkloadProviderKeyEnum | (string & {}) | undefined;
-  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required except for custom_oidc, where PostHog copies the subject. */
+  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required unless the provider's subject_name_is_subject is true, in which case PostHog copies the subject. */
   subject_name?: string | undefined;
   /** The workload's immutable ID, from the provider's subject claim, for example a repository ID. Matched exactly together with the name, so a deleted and re-created workload with the same name does not match. */
   subject?: string | undefined;
@@ -317,9 +330,9 @@ export interface UpdateWorkloadTrustPolicyRequest {
   name: string;
   /** The OIDC issuer: a supported provider's issuer, or for a custom_oidc policy the HTTPS URL of your own issuer, which must serve an OpenID Connect discovery document. */
   issuer: string;
-  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `claude_managed_agents` - Claude Managed Agents * `custom_oidc` - Custom OIDC issuer */
   provider?: WorkloadProviderKeyEnum | (string & {}) | undefined;
-  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required except for custom_oidc, where PostHog copies the subject. */
+  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required unless the provider's subject_name_is_subject is true, in which case PostHog copies the subject. */
   subject_name?: string | undefined;
   /** The workload's immutable ID, from the provider's subject claim, for example a repository ID. Matched exactly together with the name, so a deleted and re-created workload with the same name does not match. */
   subject: string;
@@ -616,6 +629,8 @@ function __c3(j: number): any {
           can_resolve_subject: S.Boolean,
           subject_lookup_conditions: __S(16, __c1, 0),
           setup_snippet: S.String,
+          grant: S.String,
+          subject_name_is_subject: S.Boolean,
           free_condition_claims: S.Boolean,
           max_token_lifetime_seconds: S.NullOr(S.Number),
         }),
@@ -627,6 +642,7 @@ function __c3(j: number): any {
         S.Struct({
           host: S.String,
           project_id: S.Number,
+          aud_tenant: S.String,
           host_in_posthog_json: S.Boolean,
         }),
       ).annotate({ identifier: "WorkloadJobSettings" });

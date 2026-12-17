@@ -1328,7 +1328,7 @@ export interface GenerationWritten {
 export interface PutAssetBlobRequest {
   /** Lowercase hex SHA-256 of the exact bytes of the body. */
   sha256: string;
-  /** The file's bytes, at most 64 MiB. `sha256` must be the SHA-256 of exactly these bytes. */
+  /** The whole request body is the file's bytes: at most 64 MiB. Send it with `Content-Type: application/octet-stream`; `sha256` in the path must be the SHA-256 of exactly these bytes. */
   body: RawBody;
 }
 export interface Stored {
@@ -1387,7 +1387,7 @@ export interface PutR2ObjectRequest {
   bucket: string;
   /** The object key, the rest of the path after `/objects/`. It spans path segments: each `/` in the key is a literal `/` in the URL (`assets/logo.png` is `/objects/assets/logo.png`), and every segment is percent-encoded on its own. A key is 1 to 1024 bytes of UTF-8 with no control character, backslash, empty segment or `.` or `..` segment; a percent-encoded dot, slash or backslash in the path is refused (400 `invalid`, `path: key`). OpenAPI has no way to mark a path parameter as spanning segments (`allowReserved` is formally for query parameters); a generator that does not read it as such needs a rest-of-path label (`{key+}`) for this one parameter. */
   key: string;
-  /** The object's bytes, at most 64 MiB. */
+  /** The whole request body is the object's bytes: at most 64 MiB. Send it with `Content-Type: application/octet-stream` and declare the length (`Content-Length`, or `X-Declared-Length` for a chunked body). */
   body: RawBody;
 }
 export interface PutR2ObjectResponse {
@@ -1405,7 +1405,7 @@ export interface PutSecretRequest {
 export interface PutSourceRequest {
   /** Lowercase hex SHA-256 of the exact bytes of the body. */
   sha256: string;
-  /** The app's generated JavaScript: at most 8 MiB, non-empty, valid UTF-8. `sha256` must be the SHA-256 of exactly these bytes. */
+  /** The whole request body is one module's source text (or the generated JavaScript of a `generated` build): at most 8 MiB, non-empty, valid UTF-8. Send it with `Content-Type: application/octet-stream`; `sha256` in the path must be the SHA-256 of exactly these bytes. */
   body: RawBody;
 }
 export type QueryD1RequestStatementsItemParamsList = Array<unknown | null>;

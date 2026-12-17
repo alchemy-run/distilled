@@ -126,6 +126,12 @@
       "path": "./packages/github/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/gitlab/tsconfig.json"
+    },
+    {
+      "path": "./packages/gitlab/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/hashnode/tsconfig.json"
     },
     {
@@ -297,6 +303,12 @@
     },
     {
       "path": "./packages/adyen/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/confluence/tsconfig.json"
+    },
+    {
+      "path": "./packages/confluence/tsconfig.scripts.json"
     },
     {
       "path": "./packages/convex/tsconfig.json"

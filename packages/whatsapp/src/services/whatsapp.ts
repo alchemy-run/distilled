@@ -8748,7 +8748,7 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Business_ID: S.String.pipe(T.Label()),
-          business_type: S.optional(__S(1936, __c121, 0).pipe(T.Query())),
+          business_type: S.optional(__S(1936, __c121, 0).pipe(T.Query(), T.CommaDelimited())),
           after: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),

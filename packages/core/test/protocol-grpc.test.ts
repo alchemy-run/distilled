@@ -407,8 +407,8 @@ describe("gRPC over a Unix domain socket", () => {
   });
 
   test("a server stream goes over the socket", async () => {
-    const reply = await succeed(count({ text: "n", count: 3 }), overSocket());
-    expect(reply.items.map((item) => item.index)).toEqual([1, 2, 3]);
+    const items = await succeed(Stream.runCollect(count({ text: "n", count: 3 })), overSocket());
+    expect(items.map((item) => item.index)).toEqual([1, 2, 3]);
   });
 
   test("a missing socket is a transport error", async () => {
@@ -450,9 +450,9 @@ describe("gRPC over node:http2", () => {
     expect(error.message).toBe("Thing 'missing' not found");
   });
 
-  test("calling a server-streaming operation collects every message", async () => {
-    const reply = await succeed(count({ text: "n", count: 3 }), overHttp2());
-    expect(reply.items.map((item) => item.index)).toEqual([1, 2, 3]);
+  test("calling a server-streaming operation returns its stream", async () => {
+    const items = await succeed(Stream.runCollect(count({ text: "n", count: 3 })), overHttp2());
+    expect(items.map((item) => item.index)).toEqual([1, 2, 3]);
   });
 
   test(".stream emits each message as it arrives", async () => {
@@ -560,9 +560,9 @@ describe("gRPC-Web over the caller's HttpClient", () => {
   });
 
   test("a stream collects every message, and fails on an error trailer", async () => {
-    const ok = await succeed(webCount({ text: "x", count: 3 }), overWeb());
-    expect(ok.items.map((i) => i.index)).toEqual([1, 2, 3]);
-    const error = await fail(webCount({ text: "boom", count: 2 }), overWeb());
+    const ok = await succeed(Stream.runCollect(webCount({ text: "x", count: 3 })), overWeb());
+    expect(ok.map((i) => i.index)).toEqual([1, 2, 3]);
+    const error = await fail(Stream.runCollect(webCount({ text: "boom", count: 2 })), overWeb());
     expect(error._tag).toBe("PreconditionFailed");
   });
 });

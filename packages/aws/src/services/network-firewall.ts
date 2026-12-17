@@ -238,9 +238,21 @@ export interface ContainerAttribute {
   Value: string;
 }
 export type ContainerAttributes = ContainerAttribute[];
+export type ContainerAttributeNegated = boolean;
+export interface ContainerAttributePredicate {
+  Key: string;
+  Value: string;
+  Negated?: boolean | undefined;
+}
+export type ContainerAttributePredicates = ContainerAttributePredicate[];
+export interface ContainerAttributeFilterGroup {
+  AttributeFilters?: ContainerAttributePredicate[] | undefined;
+}
+export type ContainerAttributeFilterGroups = ContainerAttributeFilterGroup[];
 export interface ContainerMonitoringConfiguration {
   ClusterArn: string;
   AttributeFilters?: ContainerAttribute[] | undefined;
+  AttributeFilterGroups?: ContainerAttributeFilterGroup[] | undefined;
 }
 export type ContainerMonitoringConfigurations = ContainerMonitoringConfiguration[];
 export type TagKey = string;
@@ -4962,7 +4974,7 @@ function __c12(j: number): any {
           ContainerAssociationName: S.String,
           Description: S.optional(S.String),
           Type: S.String,
-          ContainerMonitoringConfigurations: __S(449, __c14, 1),
+          ContainerMonitoringConfigurations: __S(453, __c14, 5),
           Tags: S.optional(__S(417, __c13, 1)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateContainerAssociationRequest" });
@@ -4982,10 +4994,26 @@ function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ClusterArn: S.String, AttributeFilters: S.optional(__S(417, __c13, 1)) }),
-      ).annotate({ identifier: "ContainerMonitoringConfiguration" });
+        S.Struct({ Key: S.String, Value: S.String, Negated: S.optional(S.Boolean) }),
+      ).annotate({ identifier: "ContainerAttributePredicate" });
     case 1:
       return S.Array(__S(448, __c14, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ AttributeFilters: S.optional(__S(449, __c14, 1)) }),
+      ).annotate({ identifier: "ContainerAttributeFilterGroup" });
+    case 3:
+      return S.Array(__S(450, __c14, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterArn: S.String,
+          AttributeFilters: S.optional(__S(417, __c13, 1)),
+          AttributeFilterGroups: S.optional(__S(451, __c14, 3)),
+        }),
+      ).annotate({ identifier: "ContainerMonitoringConfiguration" });
+    case 5:
+      return S.Array(__S(452, __c14, 4));
   }
 }
 function __c15(j: number): any {
@@ -4997,7 +5025,7 @@ function __c15(j: number): any {
           ContainerAssociationArn: S.optional(S.String),
           Description: S.optional(S.String),
           Type: S.optional(S.String),
-          ContainerMonitoringConfigurations: S.optional(__S(449, __c14, 1)),
+          ContainerMonitoringConfigurations: S.optional(__S(453, __c14, 5)),
           Status: S.optional(S.String),
           Tags: S.optional(__S(417, __c13, 1)),
           UpdateToken: S.optional(S.String),
@@ -6060,7 +6088,7 @@ function __c62(j: number): any {
           ContainerAssociationArn: S.optional(S.String),
           Description: S.optional(S.String),
           Type: S.optional(S.String),
-          ContainerMonitoringConfigurations: S.optional(__S(449, __c14, 1)),
+          ContainerMonitoringConfigurations: S.optional(__S(453, __c14, 5)),
           Status: S.optional(S.String),
           ResolvedCidrCount: S.optional(S.Number),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -6964,7 +6992,7 @@ function __c104(j: number): any {
           ContainerAssociationArn: S.optional(S.String),
           Description: S.optional(S.String),
           Type: S.String,
-          ContainerMonitoringConfigurations: __S(449, __c14, 1),
+          ContainerMonitoringConfigurations: __S(453, __c14, 5),
           Tags: S.optional(__S(417, __c13, 1)),
           UpdateToken: S.String,
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),

@@ -11,6 +11,7 @@ export {
   IdempotencyToken,
   StringEncoded,
   Query,
+  CommaDelimited,
   Label,
   Http,
   ResponseCode,

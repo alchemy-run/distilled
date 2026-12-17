@@ -5237,7 +5237,7 @@ function __c69(j: number): any {
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          type: S.optional(__S(552, __c69, 0).pipe(T.Query())),
+          type: S.optional(__S(552, __c69, 0).pipe(T.Query(), T.CommaDelimited())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/accounts/{account_id}/mtls_certificates", code: 200 }),
