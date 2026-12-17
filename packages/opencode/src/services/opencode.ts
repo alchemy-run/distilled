@@ -1206,6 +1206,13 @@ export interface ConfigProviderSettings {
   [key: string]: unknown;
 }
 export type ConfigProviderEncodedHeadersMap = { [key: string]: string | undefined };
+/** How to read the gateway's model list: `openai` reads model IDs, `openrouter` also limits, modalities, tool and reasoning support and prices, `litellm` reads LiteLLM's `/v1/model/info`. */
+export type ConfigProviderDiscoveryFormat = "openai" | "openrouter" | "litellm";
+export interface ConfigProviderEncodedDiscovery {
+  format: ConfigProviderDiscoveryFormat;
+  /** The model list's URL path on the host of `settings.baseURL`, such as `/v1/models`. It isn't appended to the base URL's path. Defaults to the base URL's path plus `/models`, or for `litellm` that path without a trailing `/v1` plus `/v1/model/info`. */
+  path?: string | undefined;
+}
 export type ModelTypeCase0 =
   | "chat"
   | "decision"
@@ -1338,6 +1345,7 @@ export interface ConfigProviderEncoded {
   headers?: ConfigProviderEncodedHeadersMap | undefined;
   body?: unknown | undefined;
   identity?: string | undefined;
+  discovery?: ConfigProviderEncodedDiscovery | undefined;
   models?: ConfigProviderEncodedModelsMap | undefined;
 }
 export type ConfigInfoEncodedProvidersMap = { [key: string]: ConfigProviderEncoded | undefined };
@@ -2412,6 +2420,7 @@ export interface ModelPromotion {
 export interface ModelInfoExperimental {
   speed?: ModelSpeed | undefined;
   promotion?: ModelPromotion | undefined;
+  defaultVariant?: string | undefined;
 }
 export interface ModelInfoTime {
   released: number;
@@ -7761,6 +7770,7 @@ function __c105(j: number): any {
         S.Struct({
           speed: S.optional(__S(3369, __c105, 9)),
           promotion: S.optional(__S(3370, __c105, 10)),
+          defaultVariant: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelInfoExperimental" });
     case 12:
