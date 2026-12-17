@@ -64,18 +64,19 @@ export const layerS3 = (
 > =>
   Layer.unwrap(
     Effect.gen(function* () {
-      // The S3 runtime and the management API load when the layer is built,
-      // so importing `management` costs neither.
-      const [{ Credentials: S3Keys }, { Endpoint }, Management] = yield* loadModule(() =>
-        Promise.all([
-          import("@distilled.cloud/s3/Credentials"),
-          import("@distilled.cloud/s3/Endpoint"),
-          import("./services/management.ts"),
-        ]),
-      ).pipe(Effect.mapError(loadFailure));
+      // The S3 runtime and the two bucket-key operations load when the layer
+      // is built, so importing `management` costs neither.
+      const [{ Credentials: S3Keys }, { Endpoint }, { createBucketKey, deleteBucketKey }] =
+        yield* loadModule(() =>
+          Promise.all([
+            import("@distilled.cloud/s3/Credentials"),
+            import("@distilled.cloud/s3/Endpoint"),
+            import("./layer-s3-operations.ts"),
+          ]),
+        ).pipe(Effect.mapError(loadFailure));
       const context = yield* Effect.context<Credentials | HttpClient.HttpClient>();
       const key = yield* Effect.acquireRelease(
-        Management.createBucketKey({
+        createBucketKey({
           bucketId: options.bucketId,
           name: "distilled-s3",
           role: options.role ?? "read_write",
@@ -93,7 +94,7 @@ export const layerS3 = (
         // A finalizer can't fail, so a key that could not be deleted is
         // logged with its id: it stays valid until someone deletes it.
         (key) =>
-          Management.deleteBucketKey({ bucketId: options.bucketId, keyId: key.id }).pipe(
+          deleteBucketKey({ bucketId: options.bucketId, keyId: key.id }).pipe(
             Effect.provideContext(context),
             Effect.ignore({
               log: "Warn",
