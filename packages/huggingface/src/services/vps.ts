@@ -30,12 +30,6 @@ const TELEMETRY = {
 
 /** OpenSSH public keys allowed to log in as root. When empty, users with write access to the namespace log in with their Hub SSH keys. */
 export type CreateVpsRequestSshPublicKeysList = Array<string>;
-export interface CreateVpsRequestDiskPerformanceCase1 {
-  iops: number;
-  throughputMBps: number;
-}
-/** A disk performance tier, or custom IOPS and throughput */
-export type CreateVpsRequestDiskPerformance = string | CreateVpsRequestDiskPerformanceCase1;
 export interface CreateVpsRequestDiskAutoGrow {
   /** Size the disk never grows past */
   maxSizeGb: number;
@@ -47,8 +41,8 @@ export interface CreateVpsRequestDiskAutoGrow {
 export interface CreateVpsRequestDisk {
   /** Rounded up to a whole GiB */
   sizeGb: number;
-  /** A disk performance tier, or custom IOPS and throughput */
-  performance?: CreateVpsRequestDiskPerformance | undefined;
+  /** A disk performance tier, from `GET /api/vps/disk-performances` */
+  performance?: string | undefined;
   autoGrow?: CreateVpsRequestDiskAutoGrow | undefined;
 }
 /** At most 20 labels of the VPS as key-value pairs, with the same rules as the labels of a job */
@@ -536,9 +530,6 @@ export interface StopVpsResponse {
 /** Replaces all the labels; an empty object clears them */
 export type UpdateVpsRequestLabelsMap = { [key: string]: string | undefined };
 export type UpdateVpsRequestAutoGrow = CreateVpsRequestDiskAutoGrow;
-export type UpdateVpsRequestDiskPerformanceCase1 = CreateVpsRequestDiskPerformanceCase1;
-/** Changes the disk performance live */
-export type UpdateVpsRequestDiskPerformance = string | CreateVpsRequestDiskPerformanceCase1;
 export interface UpdateVpsRequest {
   namespace: string;
   vpsId: string;
@@ -550,7 +541,7 @@ export interface UpdateVpsRequest {
   /** `null` turns auto-grow off */
   autoGrow?: CreateVpsRequestDiskAutoGrow | null | undefined;
   /** Changes the disk performance live */
-  diskPerformance?: UpdateVpsRequestDiskPerformance | undefined;
+  diskPerformance?: string | undefined;
 }
 export type UpdateVpsResponseOwnerType = "user" | "org";
 export interface UpdateVpsResponseOwner {
@@ -842,7 +833,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sizeGb: S.Number,
-          performance: S.optional(S.Unknown),
+          performance: S.optional(S.String),
           autoGrow: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateVpsRequestDisk" });
@@ -996,7 +987,7 @@ function __c6(j: number): any {
           labels: S.optional(__S(17, __c2, 1)),
           keepPublicIp: S.optional(S.Boolean),
           autoGrow: S.optional(S.NullOr(__S(8, __c1, 0))),
-          diskPerformance: S.optional(S.Unknown),
+          diskPerformance: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/vps/{namespace}/{vpsId}", code: 200 })),
       ).annotate({ identifier: "UpdateVpsRequest" });
   }

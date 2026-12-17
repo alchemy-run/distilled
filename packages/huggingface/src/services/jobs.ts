@@ -1098,17 +1098,6 @@ export interface GetScheduledJobResponse {
   initiator?: GetScheduledJobResponseInitiator | undefined;
   jobSpec: GetScheduledJobResponseJobSpec;
 }
-export interface ListJobLabelsRequest {
-  namespace: string;
-}
-export interface ListJobLabelsResponseBodyItem {
-  /** The label, formatted as 'key=value' */
-  label: string;
-  /** The number of jobs with this label */
-  count: number;
-}
-export type ListJobLabelsResponseBodyList = Array<ListJobLabelsResponseBodyItem>;
-export type ListJobLabelsResponse = ListJobLabelsResponseBodyList;
 export type ListJobsRequestLabelCase1List = Array<string>;
 /** Filter jobs by label. Format: 'key=value' (e.g., 'environment=production'). Repeat the parameter to filter by several labels. */
 export type ListJobsRequestLabel = string | ListJobsRequestLabelCase1List;
@@ -2602,7 +2591,7 @@ export const checkNamespaceAccess: API.OperationMethod<
   CheckNamespaceAccessError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<CheckNamespaceAccessRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<CheckNamespaceAccessRequest>,
   output: __S(256, __c16, 0) as any as S.Schema<CheckNamespaceAccessResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
@@ -2620,8 +2609,8 @@ export const countJobs: API.OperationMethod<
   CountJobsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<CountJobsRequest>,
-  output: __S(369, __c23, 1) as any as S.Schema<CountJobsResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<CountJobsRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<CountJobsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2638,8 +2627,8 @@ export const createScheduledJob: API.OperationMethod<
   CreateScheduledJobError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<CreateScheduledJobRequest>,
-  output: __S(404, __c25, 4) as any as S.Schema<CreateScheduledJobResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<CreateScheduledJobRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<CreateScheduledJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2656,8 +2645,8 @@ export const deleteScheduledJob: API.OperationMethod<
   DeleteScheduledJobError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteScheduledJobRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<DeleteScheduledJobResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DeleteScheduledJobRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteScheduledJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2674,8 +2663,8 @@ export const duplicateJob: API.OperationMethod<
   DuplicateJobError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DuplicateJobRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<DuplicateJobResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DuplicateJobRequest>,
+  output: __S(434, __c27, 2) as any as S.Schema<DuplicateJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2692,8 +2681,8 @@ export const getJob: API.OperationMethod<
   GetJobError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetJobRequest>,
-  output: __S(466, __c29, 2) as any as S.Schema<GetJobResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetJobRequest>,
+  output: __S(450, __c28, 2) as any as S.Schema<GetJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2710,8 +2699,8 @@ export const getJobHardware: API.OperationMethod<
   GetJobHardwareError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetJobHardwareRequest>,
-  output: __S(484, __c30, 4) as any as S.Schema<GetJobHardwareResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetJobHardwareRequest>,
+  output: __S(468, __c29, 4) as any as S.Schema<GetJobHardwareResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2729,31 +2718,13 @@ export const getScheduledJob: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<GetScheduledJobRequest>,
-  output: __S(404, __c25, 4) as any as S.Schema<GetScheduledJobResponse>,
+  output: __S(388, __c24, 4) as any as S.Schema<GetScheduledJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetScheduledJob",
-}));
-
-export type ListJobLabelsError = HuggingFaceOpError;
-/** List job labels List the labels used by an entity's jobs with the number of jobs for each, up to 200 labels. Labels of the most recent jobs come first. */
-export const listJobLabels: API.OperationMethod<
-  ListJobLabelsRequest,
-  ListJobLabelsResponse,
-  ListJobLabelsError,
-  HuggingFaceOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListJobLabelsRequest>,
-  output: __S(99, __c6, 3) as any as S.Schema<ListJobLabelsResponse>,
-  errors: [],
-  serviceErrors: HuggingFaceServiceErrors,
-  protocol: HuggingFaceProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListJobLabels",
 }));
 
 export type ListJobsError = HuggingFaceOpError;
@@ -2764,8 +2735,8 @@ export const listJobs: API.OperationMethod<
   ListJobsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListJobsRequest>,
-  output: __S(116, __c7, 4) as any as S.Schema<ListJobsResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<ListJobsRequest>,
+  output: __S(100, __c6, 4) as any as S.Schema<ListJobsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2782,8 +2753,8 @@ export const listScheduledJobs: API.OperationMethod<
   ListScheduledJobsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ListScheduledJobsRequest>,
-  output: __S(130, __c8, 2) as any as S.Schema<ListScheduledJobsResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<ListScheduledJobsRequest>,
+  output: __S(114, __c7, 2) as any as S.Schema<ListScheduledJobsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2800,8 +2771,8 @@ export const resumeScheduledJob: API.OperationMethod<
   ResumeScheduledJobError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ResumeScheduledJobRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<ResumeScheduledJobResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<ResumeScheduledJobRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<ResumeScheduledJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2818,8 +2789,8 @@ export const runJob: API.OperationMethod<
   RunJobError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<RunJobRequest>,
-  output: __S(162, __c10, 2) as any as S.Schema<RunJobResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<RunJobRequest>,
+  output: __S(146, __c9, 2) as any as S.Schema<RunJobResponse>,
   errors: [Conflict],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2836,8 +2807,8 @@ export const startJob: API.OperationMethod<
   StartJobError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<StartJobRequest>,
-  output: __S(178, __c11, 2) as any as S.Schema<StartJobResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<StartJobRequest>,
+  output: __S(162, __c10, 2) as any as S.Schema<StartJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2854,8 +2825,8 @@ export const streamJobEvents: API.OperationMethod<
   StreamJobEventsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<StreamJobEventsRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<StreamJobEventsResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<StreamJobEventsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<StreamJobEventsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2872,8 +2843,8 @@ export const streamJobLogs: API.OperationMethod<
   StreamJobLogsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<StreamJobLogsRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<StreamJobLogsResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<StreamJobLogsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<StreamJobLogsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2890,8 +2861,8 @@ export const streamJobMetrics: API.OperationMethod<
   StreamJobMetricsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<StreamJobMetricsRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<StreamJobMetricsResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<StreamJobMetricsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<StreamJobMetricsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2908,8 +2879,8 @@ export const suspendScheduledJob: API.OperationMethod<
   SuspendScheduledJobError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<SuspendScheduledJobRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<SuspendScheduledJobResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<SuspendScheduledJobRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<SuspendScheduledJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2926,8 +2897,8 @@ export const updateJobExposedPorts: API.OperationMethod<
   UpdateJobExposedPortsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<UpdateJobExposedPortsRequest>,
-  output: __S(290, __c18, 2) as any as S.Schema<UpdateJobExposedPortsResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<UpdateJobExposedPortsRequest>,
+  output: __S(274, __c17, 2) as any as S.Schema<UpdateJobExposedPortsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2944,8 +2915,8 @@ export const updateJobLabels: API.OperationMethod<
   UpdateJobLabelsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<UpdateJobLabelsRequest>,
-  output: __S(306, __c19, 2) as any as S.Schema<UpdateJobLabelsResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<UpdateJobLabelsRequest>,
+  output: __S(290, __c18, 2) as any as S.Schema<UpdateJobLabelsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2962,8 +2933,8 @@ export const updateJobSchedule: API.OperationMethod<
   UpdateJobScheduleError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<UpdateJobScheduleRequest>,
-  output: __S(404, __c25, 4) as any as S.Schema<UpdateJobScheduleResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<UpdateJobScheduleRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<UpdateJobScheduleResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2980,8 +2951,8 @@ export const updateScheduledJobLabels: API.OperationMethod<
   UpdateScheduledJobLabelsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<UpdateScheduledJobLabelsRequest>,
-  output: __S(404, __c25, 4) as any as S.Schema<UpdateScheduledJobLabelsResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<UpdateScheduledJobLabelsRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<UpdateScheduledJobLabelsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -3162,29 +3133,6 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           namespace: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/api/jobs/{namespace}/label-counts", code: 200 })),
-      ).annotate({ identifier: "ListJobLabelsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          label: S.String,
-          count: S.Number,
-        }),
-      ).annotate({ identifier: "ListJobLabelsResponseBodyItem" });
-    case 2:
-      return S.Array(__S(97, __c6, 1));
-    case 3:
-      return S.suspend(() => __S(98, __c6, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListJobLabelsResponse",
-      });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          namespace: S.String.pipe(T.Label()),
           label: S.optional(S.Unknown.pipe(T.Query())),
           stage: S.optional(S.Unknown.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -3228,21 +3176,21 @@ function __c7(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(113, __c7, 1),
+          status: __S(97, __c6, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
         }),
       ).annotate({ identifier: "ListJobsResponseBodyItem" });
     case 3:
-      return S.Array(__S(114, __c7, 2));
+      return S.Array(__S(98, __c6, 2));
     case 4:
-      return S.suspend(() => __S(115, __c7, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(99, __c6, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListJobsResponse",
       });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3252,14 +3200,14 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/scheduled-jobs/{namespace}", code: 200 })),
       ).annotate({ identifier: "ListScheduledJobsRequest" });
     case 1:
-      return S.Array(__S(404, __c25, 4));
+      return S.Array(__S(388, __c24, 4));
     case 2:
-      return S.suspend(() => __S(129, __c8, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(113, __c7, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListScheduledJobsResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3276,7 +3224,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ResumeScheduledJobRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3325,7 +3273,7 @@ function __c10(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(161, __c10, 1),
+          status: __S(145, __c9, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3333,7 +3281,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "RunJobResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3380,7 +3328,7 @@ function __c11(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(177, __c11, 1),
+          status: __S(161, __c10, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3388,7 +3336,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "StartJobResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3399,7 +3347,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "StreamJobEventsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3411,7 +3359,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "StreamJobLogsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3420,6 +3368,23 @@ function __c14(j: number): any {
           jobId: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/api/jobs/{namespace}/{jobId}/metrics", code: 200 })),
       ).annotate({ identifier: "StreamJobMetricsRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String.pipe(T.Label()),
+          jobId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/scheduled-jobs/{namespace}/{jobId}/suspend",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SuspendScheduledJobRequest" });
   }
 }
 function __c15(j: number): any {
@@ -3452,23 +3417,6 @@ function __c16(j: number): any {
   }
 }
 function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          namespace: S.String.pipe(T.Label()),
-          jobId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/scheduled-jobs/{namespace}/{jobId}/suspend",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SuspendScheduledJobRequest" });
-  }
-}
-function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3517,7 +3465,7 @@ function __c18(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(289, __c18, 1),
+          status: __S(273, __c17, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3525,7 +3473,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "UpdateJobExposedPortsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3573,7 +3521,7 @@ function __c19(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(305, __c19, 1),
+          status: __S(289, __c18, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3581,7 +3529,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "UpdateJobLabelsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3599,7 +3547,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "UpdateJobScheduleRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3617,7 +3565,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UpdateScheduledJobLabelsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3630,7 +3578,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CheckNamespaceAccessRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3647,7 +3595,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CountJobsResponse" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3661,7 +3609,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateScheduledJobRequest" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3673,7 +3621,7 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lastJob: S.NullOr(__S(400, __c25, 0)),
+          lastJob: S.NullOr(__S(384, __c24, 0)),
           nextJobRunAt: S.String,
         }),
       ).annotate({ identifier: "CreateScheduledJobResponseStatus" });
@@ -3721,16 +3669,16 @@ function __c25(j: number): any {
           suspend: S.Boolean,
           suspendReason: S.optional(S.String),
           concurrency: S.Boolean,
-          status: __S(401, __c25, 1),
+          status: __S(385, __c24, 1),
           type: S.String,
-          owner: __S(402, __c25, 2),
-          initiator: S.optional(__S(402, __c25, 2)),
-          jobSpec: __S(403, __c25, 3),
+          owner: __S(386, __c24, 2),
+          initiator: S.optional(__S(386, __c24, 2)),
+          jobSpec: __S(387, __c24, 3),
         }),
       ).annotate({ identifier: "CreateScheduledJobResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3743,13 +3691,13 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteScheduledJobRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteScheduledJobResponse" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3798,7 +3746,7 @@ function __c28(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(449, __c28, 1),
+          status: __S(433, __c27, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3806,7 +3754,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DuplicateJobResponse" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3853,7 +3801,7 @@ function __c29(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(465, __c29, 1),
+          status: __S(449, __c28, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3861,7 +3809,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetJobResponse" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3887,7 +3835,7 @@ function __c30(j: number): any {
           cpu: S.String,
           ram: S.String,
           ephemeralStorage: S.String,
-          accelerator: S.NullOr(__S(481, __c30, 1)),
+          accelerator: S.NullOr(__S(465, __c29, 1)),
           unitCostMicroUSD: S.Number,
           unitCostUSD: S.Number,
           unitLabel: S.String,
@@ -3895,9 +3843,9 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "GetJobHardwareResponseBodyItem" });
     case 3:
-      return S.Array(__S(482, __c30, 2));
+      return S.Array(__S(466, __c29, 2));
     case 4:
-      return S.suspend(() => __S(483, __c30, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(467, __c29, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetJobHardwareResponse",
       });
   }
