@@ -2285,6 +2285,7 @@ export interface IssueCollectionFilter {
   readonly canceledAt?: NullableDateComparator | null | undefined;
   readonly slaBreachesAt?: NullableDateComparator | null | undefined;
   readonly archivedAt?: NullableDateComparator | null | undefined;
+  readonly trashed?: BooleanComparator | null | undefined;
   readonly autoClosedAt?: NullableDateComparator | null | undefined;
   readonly autoArchivedAt?: NullableDateComparator | null | undefined;
   readonly addedToCycleAt?: NullableDateComparator | null | undefined;
@@ -2401,6 +2402,7 @@ export interface IssueFilter {
   readonly canceledAt?: NullableDateComparator | null | undefined;
   readonly slaBreachesAt?: NullableDateComparator | null | undefined;
   readonly archivedAt?: NullableDateComparator | null | undefined;
+  readonly trashed?: BooleanComparator | null | undefined;
   readonly autoClosedAt?: NullableDateComparator | null | undefined;
   readonly autoArchivedAt?: NullableDateComparator | null | undefined;
   readonly addedToCycleAt?: NullableDateComparator | null | undefined;
@@ -2581,6 +2583,7 @@ export interface IssueSortInput {
 
 /** Filters issue creation and update events using the issue's values in the event. All supplied conditions must match. IDs must be UUIDs. Exclusions with `neq` or `nin` do not match an unset relationship, such as an unassigned issue. */
 export interface IssueSubscriptionFilter {
+  readonly id?: IDComparator | null | undefined;
   readonly teamId?: IDComparator | null | undefined;
   readonly projectId?: IDComparator | null | undefined;
   readonly assigneeId?: IDComparator | null | undefined;
@@ -3141,6 +3144,7 @@ export interface NullableIssueFilter {
   readonly canceledAt?: NullableDateComparator | null | undefined;
   readonly slaBreachesAt?: NullableDateComparator | null | undefined;
   readonly archivedAt?: NullableDateComparator | null | undefined;
+  readonly trashed?: BooleanComparator | null | undefined;
   readonly autoClosedAt?: NullableDateComparator | null | undefined;
   readonly autoArchivedAt?: NullableDateComparator | null | undefined;
   readonly addedToCycleAt?: NullableDateComparator | null | undefined;
