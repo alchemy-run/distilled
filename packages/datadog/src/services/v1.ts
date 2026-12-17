@@ -8534,12 +8534,12 @@ export interface EditGlobalVariableRequest {
   tags: EditGlobalVariableRequestTagsList;
   value?: SyntheticsGlobalVariableValue | undefined;
 }
-/** An array of Synthetic test IDs you want uptimes for. */
+/** At least one Synthetic test public ID. */
 export type FetchUptimesRequestPublicIdsList = Array<string>;
 export interface FetchUptimesRequest {
   /** Timestamp in seconds (Unix epoch) for the start of uptime. */
   from_ts: number;
-  /** An array of Synthetic test IDs you want uptimes for. */
+  /** At least one Synthetic test public ID. */
   public_ids: FetchUptimesRequestPublicIdsList;
   /** Timestamp in seconds (Unix epoch) for the end of uptime. */
   to_ts: number;
@@ -12408,7 +12408,7 @@ export const createSyntheticsAPITest: API.OperationMethod<
 }));
 
 export type CreateSyntheticsBrowserTestError = BadRequest | Forbidden | DatadogOpError;
-/** Create a browser test Create a Synthetic browser test. Set `status` to `paused` to create the test without enabling scheduled runs. If you omit `status`, it defaults to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint before enabling scheduled runs. */
+/** Create a browser test Create a Synthetic browser test and return its configuration. Each step's `type` determines which fields it accepts in `params`. Set `status` to `paused` to create the test without enabling scheduled runs. If you omit `status`, it defaults to `live`. To verify a paused test, pass the returned `public_id` to the Trigger Synthetic tests endpoint before enabling scheduled runs. */
 export const createSyntheticsBrowserTest: API.OperationMethod<
   CreateSyntheticsBrowserTestRequest,
   SyntheticsBrowserTest,
@@ -12912,7 +12912,7 @@ export const editGlobalVariable: API.OperationMethod<
 }));
 
 export type FetchUptimesError = BadRequest | Forbidden | DatadogOpError;
-/** Fetch uptime for multiple tests Fetch uptime for multiple Synthetic tests by ID. */
+/** Fetch uptime for multiple tests Return uptime for one or more Synthetic test public IDs. The start must be within the last 460 days and earlier than the end. The end cannot fall on a future UTC date. Each request can span up to 365 days. */
 export const fetchUptimes: API.OperationMethod<
   FetchUptimesRequest,
   FetchUptimesResponse,
