@@ -9061,14 +9061,6 @@ export type StoryChapterRangeList = Array<number>;
 export type StoryConfidenceEnum = "high" | "medium" | "low";
 /** The query that shows the fact. The page links to it. */
 export type StoryEvidenceQueryMap = { [key: string]: unknown | undefined };
-/** * `query-trends` - Trends * `query-funnel` - Funnel * `query-retention` - Retention * `query-stickiness` - Stickiness * `query-paths` - Paths * `query-lifecycle` - Lifecycle */
-export type StoryEvidenceQueryToolEnum =
-  | "query-trends"
-  | "query-funnel"
-  | "query-retention"
-  | "query-stickiness"
-  | "query-paths"
-  | "query-lifecycle";
 /** * `line` - Line * `bar` - Bar */
 export type StoryEvidenceChartTypeEnum = "line" | "bar";
 /** The x-axis points. */
@@ -9106,8 +9098,8 @@ export interface StoryEvidence {
   insightShortId?: string | null | undefined;
   /** A link to the GitHub pull request or commit behind the fact. No other links are accepted. */
   url?: string | null | undefined;
-  /** The MCP query tool that can redraw `query`. The page redraws the query only when this is set. * `query-trends` - Trends * `query-funnel` - Funnel * `query-retention` - Retention * `query-stickiness` - Stickiness * `query-paths` - Paths * `query-lifecycle` - Lifecycle */
-  queryTool?: StoryEvidenceQueryToolEnum | (string & {}) | null | undefined;
+  /** Whether the page can redraw `query` as an insight. The page redraws the query only when this is true. */
+  redrawable?: boolean | undefined;
   /** The fact drawn as a chart, from its SQL. */
   chart?: StoryEvidenceChart | null | undefined;
 }
@@ -11738,7 +11730,7 @@ function __c35(j: number): any {
           query: S.optional(S.NullOr(__S(800, __c25, 0))),
           insightShortId: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
-          queryTool: S.optional(S.NullOr(S.String)),
+          redrawable: S.optional(S.Boolean),
           chart: S.optional(S.NullOr(__S(1127, __c35, 7))),
         }),
       ).annotate({ identifier: "StoryEvidence" });

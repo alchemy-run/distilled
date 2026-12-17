@@ -5116,6 +5116,8 @@ export interface AutocompleteCompletionItem {
   detail?: string | null | undefined;
   /** A human-readable string that represents a doc-comment. */
   documentation?: string | null | undefined;
+  /** The text the editor matches the typed word against, when it differs from the label. Set when the label carries a prefix the user may not type, for example a model listed under `models.`. */
+  filterText?: string | null | undefined;
   /** A string or snippet that should be inserted in a document when selecting this completion. */
   insertText?: string | undefined;
   /** The kind of this completion item. Based on the kind an icon is chosen by the editor. */

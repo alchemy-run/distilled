@@ -323,6 +323,8 @@ export interface LLMProviderKeyOutput {
   api_version_display?: string | null | undefined;
   created_at?: string | undefined;
   created_by?: UserBasic | null | undefined;
+  /** Whether you can pin this key to a judge or run it in the playground: you added it, a project admin added it, or you are a project admin. */
+  can_use: boolean;
   last_used_at?: string | null | undefined;
 }
 export interface CreateLlmAnalyticsProviderKeyValidationRequest {
@@ -4283,6 +4285,7 @@ function __c70(j: number): any {
           api_version_display: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
           created_by: S.optional(S.NullOr(__S(960, __c60, 0))),
+          can_use: S.Boolean,
           last_used_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "LLMProviderKeyOutput" });

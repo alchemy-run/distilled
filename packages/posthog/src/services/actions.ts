@@ -344,6 +344,41 @@ export interface GetActionRequest {
   /** A unique integer value identifying this action. */
   id: number;
   format?: GetActionRequestFormat | (string & {}) | undefined;
+  /** Count the insights, experiments, cohorts and destinations that use the action. */
+  include_reference_count?: boolean | undefined;
+}
+export type ActionDetailOutputTagsList = Array<unknown>;
+/** Action steps defining trigger conditions. Each step matches events by name, properties, URL, or element attributes. Multiple steps are OR-ed together. */
+export type ActionDetailOutputStepsList = Array<ActionStepJSON>;
+/** Serializer mixin that handles tags for objects. */
+export interface ActionDetailOutput {
+  id: number;
+  /** Name of the action (must be unique within the project). */
+  name?: string | null | undefined;
+  /** Human-readable description of what this action represents. */
+  description?: string | undefined;
+  tags?: ActionDetailOutputTagsList | undefined;
+  /** Whether to post a notification to Slack when this action is triggered. */
+  post_to_slack?: boolean | undefined;
+  /** Custom Slack message format. Supports templates with event properties. */
+  slack_message_format?: string | undefined;
+  /** Action steps defining trigger conditions. Each step matches events by name, properties, URL, or element attributes. Multiple steps are OR-ed together. */
+  steps?: ActionDetailOutputStepsList | undefined;
+  created_at: string;
+  created_by: UserBasic;
+  deleted?: boolean | undefined;
+  is_calculating: boolean;
+  last_calculated_at?: string | undefined;
+  team_id: number;
+  is_action: boolean;
+  bytecode_error: string | null;
+  /** ISO 8601 timestamp when the action was pinned, or null if not pinned. Set any value to pin, null to unpin. */
+  pinned_at?: string | null | undefined;
+  creation_context: string | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
+  /** How many insights, experiments, cohorts and destinations use the action, including ones the user cannot open. Null unless the request sets `include_reference_count`, the action is not deleted, and the caller can read all four resource types. */
+  reference_count: number | null;
 }
 export type ListActionsRequestFormat = "csv" | "json";
 export interface ListActionsRequest {
@@ -474,8 +509,8 @@ export const createAction: API.OperationMethod<
   CreateActionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<CreateActionRequest>,
-  output: __S(28, __c3, 4) as any as S.Schema<ActionOutput>,
+  input: __S(4, __c1, 0) as any as S.Schema<CreateActionRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<ActionOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -487,12 +522,12 @@ export const createAction: API.OperationMethod<
 export type GetActionError = BadRequest | Forbidden | NotFound | PosthogOpError;
 export const getAction: API.OperationMethod<
   GetActionRequest,
-  ActionOutput,
+  ActionDetailOutput,
   GetActionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetActionRequest>,
-  output: __S(28, __c3, 4) as any as S.Schema<ActionOutput>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetActionRequest>,
+  output: __S(25, __c6, 1) as any as S.Schema<ActionDetailOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -508,8 +543,8 @@ export const listActions: API.OperationMethod<
   ListActionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ListActionsRequest>,
-  output: __S(50, __c6, 2) as any as S.Schema<ActionListResponseOutput>,
+  input: __S(28, __c7, 0) as any as S.Schema<ListActionsRequest>,
+  output: __S(30, __c7, 2) as any as S.Schema<ActionListResponseOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -525,8 +560,8 @@ export const listActionsReferences: API.OperationMethod<
   ListActionsReferencesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListActionsReferencesRequest>,
-  output: __S(59, __c7, 3) as any as S.Schema<ListActionsReferencesResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<ListActionsReferencesRequest>,
+  output: __S(35, __c8, 3) as any as S.Schema<ListActionsReferencesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -542,8 +577,8 @@ export const updateAction: API.OperationMethod<
   UpdateActionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<UpdateActionRequest>,
-  output: __S(28, __c3, 4) as any as S.Schema<ActionOutput>,
+  input: __S(36, __c9, 0) as any as S.Schema<UpdateActionRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<ActionOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -559,8 +594,8 @@ export const updateActionsPartial: API.OperationMethod<
   UpdateActionsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UpdateActionsPartialRequest>,
-  output: __S(28, __c3, 4) as any as S.Schema<ActionOutput>,
+  input: __S(40, __c10, 0) as any as S.Schema<UpdateActionsPartialRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<ActionOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -595,10 +630,10 @@ function __c1(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(24, __c3, 0)),
+          tags: S.optional(__S(12, __c3, 0)),
           post_to_slack: S.optional(S.Boolean),
           slack_message_format: S.optional(S.String),
-          steps: S.optional(__S(33, __c4, 1)),
+          steps: S.optional(__S(21, __c5, 1)),
           deleted: S.optional(S.Boolean),
           last_calculated_at: S.optional(S.String),
           pinned_at: S.optional(S.NullOr(S.String)),
@@ -622,7 +657,7 @@ function __c2(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(16, __c2, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(8, __c2, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
@@ -638,7 +673,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           event: S.optional(S.NullOr(S.String)),
-          properties: S.optional(S.NullOr(__S(25, __c3, 1))),
+          properties: S.optional(S.NullOr(__S(13, __c3, 1))),
           selector: S.optional(S.NullOr(S.String)),
           selector_regex: S.optional(S.NullOr(S.String)),
           selector_warning: S.NullOr(S.String),
@@ -652,19 +687,23 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "ActionStepJSON" });
     case 3:
-      return S.Array(__S(26, __c3, 2));
-    case 4:
+      return S.Array(__S(14, __c3, 2));
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(24, __c3, 0)),
+          tags: S.optional(__S(12, __c3, 0)),
           post_to_slack: S.optional(S.Boolean),
           slack_message_format: S.optional(S.String),
-          steps: S.optional(__S(27, __c3, 3)),
+          steps: S.optional(__S(15, __c3, 3)),
           created_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(17, __c2, 1))),
+          created_by: S.optional(S.NullOr(__S(9, __c2, 1))),
           deleted: S.optional(S.Boolean),
           is_calculating: S.optional(S.Boolean),
           last_calculated_at: S.optional(S.String),
@@ -678,13 +717,13 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ActionOutput" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           event: S.optional(S.NullOr(S.String)),
-          properties: S.optional(S.NullOr(__S(25, __c3, 1))),
+          properties: S.optional(S.NullOr(__S(13, __c3, 1))),
           selector: S.optional(S.NullOr(S.String)),
           tag_name: S.optional(S.NullOr(S.String)),
           text: S.optional(S.NullOr(S.String)),
@@ -696,10 +735,10 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "ActionStepJSONInput" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(20, __c5, 0));
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -707,13 +746,38 @@ function __c5(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.Number.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
+          include_reference_count: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/actions/{id}/", code: 200 }),
         ),
       ).annotate({ identifier: "GetActionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.String),
+          tags: S.optional(__S(12, __c3, 0)),
+          post_to_slack: S.optional(S.Boolean),
+          slack_message_format: S.optional(S.String),
+          steps: S.optional(__S(15, __c3, 3)),
+          created_at: S.String,
+          created_by: __S(9, __c2, 1),
+          deleted: S.optional(S.Boolean),
+          is_calculating: S.Boolean,
+          last_calculated_at: S.optional(S.String),
+          team_id: S.Number,
+          is_action: S.Boolean,
+          bytecode_error: S.NullOr(S.String),
+          pinned_at: S.optional(S.NullOr(S.String)),
+          creation_context: S.NullOr(S.String),
+          user_access_level: S.NullOr(S.String),
+          reference_count: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "ActionDetailOutput" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -729,17 +793,17 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/projects/{project_id}/actions/", code: 200 })),
       ).annotate({ identifier: "ListActionsRequest" });
     case 1:
-      return S.Array(__S(28, __c3, 4));
+      return S.Array(__S(16, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          results: S.optional(__S(49, __c6, 1)),
+          results: S.optional(__S(29, __c7, 1)),
         }),
       ).annotate({ identifier: "ActionListResponseOutput" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -763,39 +827,15 @@ function __c7(j: number): any {
           name: S.optional(S.String),
           url: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.String)),
-          created_by: S.optional(S.NullOr(__S(17, __c2, 1))),
+          created_by: S.optional(S.NullOr(__S(9, __c2, 1))),
         }),
       ).annotate({ identifier: "ActionReference" });
     case 2:
-      return S.Array(__S(57, __c7, 1));
+      return S.Array(__S(33, __c8, 1));
     case 3:
-      return S.suspend(() => __S(58, __c7, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(34, __c8, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListActionsReferencesResponse",
       });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.Number.pipe(T.Label()),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.String),
-          tags: S.optional(__S(24, __c3, 0)),
-          post_to_slack: S.optional(S.Boolean),
-          slack_message_format: S.optional(S.String),
-          steps: S.optional(__S(33, __c4, 1)),
-          deleted: S.optional(S.Boolean),
-          last_calculated_at: S.optional(S.String),
-          pinned_at: S.optional(S.NullOr(S.String)),
-          _create_in_folder: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/api/projects/{project_id}/actions/{id}/", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateActionRequest" });
   }
 }
 function __c9(j: number): any {
@@ -808,10 +848,34 @@ function __c9(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
-          tags: S.optional(__S(24, __c3, 0)),
+          tags: S.optional(__S(12, __c3, 0)),
           post_to_slack: S.optional(S.Boolean),
           slack_message_format: S.optional(S.String),
-          steps: S.optional(__S(33, __c4, 1)),
+          steps: S.optional(__S(21, __c5, 1)),
+          deleted: S.optional(S.Boolean),
+          last_calculated_at: S.optional(S.String),
+          pinned_at: S.optional(S.NullOr(S.String)),
+          _create_in_folder: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/api/projects/{project_id}/actions/{id}/", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateActionRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.String),
+          tags: S.optional(__S(12, __c3, 0)),
+          post_to_slack: S.optional(S.Boolean),
+          slack_message_format: S.optional(S.String),
+          steps: S.optional(__S(21, __c5, 1)),
           deleted: S.optional(S.Boolean),
           last_calculated_at: S.optional(S.String),
           pinned_at: S.optional(S.NullOr(S.String)),

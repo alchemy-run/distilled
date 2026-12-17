@@ -968,6 +968,15 @@ export interface TraceTextPart {
   /** The text of the message, as captured. */
   text: string;
 }
+export type TraceJsonPartValueCase0Map = { [key: string]: unknown | undefined };
+export type TraceJsonPartValueCase1List = Array<unknown>;
+/** The text of the message parsed as JSON, given in place of a text part when the whole text is one JSON object or array and no number in it loses precision in a browser. JSON text inside it is parsed the same way. */
+export type TraceJsonPartValue = TraceJsonPartValueCase0Map | TraceJsonPartValueCase1List;
+export interface TraceJsonPart {
+  kind: string;
+  /** The text of the message parsed as JSON, given in place of a text part when the whole text is one JSON object or array and no number in it loses precision in a browser. JSON text inside it is parsed the same way. */
+  value: TraceJsonPartValue;
+}
 export interface TraceThinkingPart {
   kind: string;
   /** The model's reasoning text. */
@@ -996,6 +1005,7 @@ export interface TraceAttachmentPart {
 }
 export type TraceMessagePartsItem =
   | TraceTextPart
+  | TraceJsonPart
   | TraceThinkingPart
   | TraceToolCallPart
   | TraceAttachmentPart;
