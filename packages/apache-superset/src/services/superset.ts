@@ -25020,7 +25020,7 @@ function __c283(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          q: S.optional(__S(4530, __c283, 2).pipe(T.Query())),
+          q: S.optional(__S(4530, __c283, 2).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/security/roles/search/", code: 200 })),
       ).annotate({ identifier: "ListSecurityRoleSearchRequest" });
     case 4:

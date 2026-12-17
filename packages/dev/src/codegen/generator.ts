@@ -151,6 +151,25 @@ export const ERROR_BODIES_TRAIT = "distilled.errors#bodies";
  */
 export const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 
+/**
+ * How a query member is serialized, from OpenAPI's `style` and `explode`
+ * (or Swagger 2.0's `collectionFormat`). Each maps to the core annotation of
+ * the same name, which the SDK's traits module re-exports:
+ *
+ * - `commaDelimited`: a list as one value, `?state=a,b` (`explode: false`);
+ * - `deepObject`: an object in brackets, `?amount[value]=10`;
+ * - `queryParams`: an object's entries as their own params, `?start=1&end=2`
+ *   (`style: form` with the default `explode: true`).
+ */
+export const COMMA_DELIMITED_TRAIT = "com.distilled.openapi#commaDelimited";
+export const DEEP_OBJECT_TRAIT = "com.distilled.openapi#deepObject";
+export const QUERY_PARAMS_TRAIT = "com.distilled.openapi#queryParams";
+const QUERY_STYLE_PIPES: ReadonlyArray<readonly [string, string]> = [
+  [COMMA_DELIMITED_TRAIT, "T.CommaDelimited()"],
+  [DEEP_OBJECT_TRAIT, "T.DeepObject()"],
+  [QUERY_PARAMS_TRAIT, "T.QueryParams()"],
+];
+
 /** The HTTP statuses an error class stands for: its `httpError`, then its matchers' statuses. */
 const errorStatuses = (
   traits: Record<string, any> | undefined,
@@ -1178,6 +1197,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         .filter((b) => b.binding === info.binding && b.trait in info.traits)
         .map((b) => b.pipe),
       ...traitTablePipes(info),
+      ...(info.binding === "query"
+        ? QUERY_STYLE_PIPES.filter(([trait]) => trait in info.traits).map(([, pipe]) => pipe)
+        : []),
       ...(STRING_ENCODED_TRAIT in info.traits ? ["T.StringEncoded()"] : []),
       // Core fills a missing token once per call, before the retry.
       ...("smithy.api#idempotencyToken" in info.traits

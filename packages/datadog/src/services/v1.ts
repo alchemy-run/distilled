@@ -19345,7 +19345,7 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          monitor_ids: __S(96, __c3, 0).pipe(T.Query()),
+          monitor_ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/monitor/can_delete", code: 200 })),
       ).annotate({ identifier: "CheckCanDeleteMonitorRequest" });
   }

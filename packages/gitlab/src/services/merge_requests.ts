@@ -2669,7 +2669,7 @@ function __c13(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           merge_request_iid: S.Number.pipe(T.Label()),
-          commits: __S(32, __c4, 0).pipe(T.Query()),
+          commits: __S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2691,7 +2691,7 @@ function __c14(j: number): any {
           assignee_id: S.optional(S.Unknown.pipe(T.Query())),
           assignee_username: S.optional(__S(32, __c4, 0).pipe(T.Query())),
           reviewer_username: S.optional(S.String.pipe(T.Query())),
-          labels: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          labels: S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           milestone: S.optional(S.String.pipe(T.Query())),
           my_reaction_emoji: S.optional(S.String.pipe(T.Query())),
           reviewer_id: S.optional(S.Unknown.pipe(T.Query())),
@@ -2723,7 +2723,9 @@ function __c14(j: number): any {
             __S(32, __c4, 0).pipe(T.Query("not[assignee_username]")),
           ),
           not_reviewer_username_: S.optional(S.String.pipe(T.Query("not[reviewer_username]"))),
-          not_labels_: S.optional(__S(32, __c4, 0).pipe(T.Query("not[labels]"))),
+          not_labels_: S.optional(
+            __S(32, __c4, 0).pipe(T.Query("not[labels]"), T.CommaDelimited()),
+          ),
           not_milestone_: S.optional(S.String.pipe(T.Query("not[milestone]"))),
           not_my_reaction_emoji_: S.optional(S.String.pipe(T.Query("not[my_reaction_emoji]"))),
           not_reviewer_id_: S.optional(S.Number.pipe(T.Query("not[reviewer_id]"))),
@@ -2762,7 +2764,7 @@ function __c16(j: number): any {
           assignee_id: S.optional(S.Unknown.pipe(T.Query())),
           assignee_username: S.optional(__S(32, __c4, 0).pipe(T.Query())),
           reviewer_username: S.optional(S.String.pipe(T.Query())),
-          labels: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          labels: S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           milestone: S.optional(S.String.pipe(T.Query())),
           my_reaction_emoji: S.optional(S.String.pipe(T.Query())),
           reviewer_id: S.optional(S.Unknown.pipe(T.Query())),
@@ -2794,7 +2796,9 @@ function __c16(j: number): any {
             __S(32, __c4, 0).pipe(T.Query("not[assignee_username]")),
           ),
           not_reviewer_username_: S.optional(S.String.pipe(T.Query("not[reviewer_username]"))),
-          not_labels_: S.optional(__S(32, __c4, 0).pipe(T.Query("not[labels]"))),
+          not_labels_: S.optional(
+            __S(32, __c4, 0).pipe(T.Query("not[labels]"), T.CommaDelimited()),
+          ),
           not_milestone_: S.optional(S.String.pipe(T.Query("not[milestone]"))),
           not_my_reaction_emoji_: S.optional(S.String.pipe(T.Query("not[my_reaction_emoji]"))),
           not_reviewer_id_: S.optional(S.Number.pipe(T.Query("not[reviewer_id]"))),
@@ -3303,7 +3307,7 @@ function __c36(j: number): any {
           assignee_id: S.optional(S.Unknown.pipe(T.Query())),
           assignee_username: S.optional(__S(32, __c4, 0).pipe(T.Query())),
           reviewer_username: S.optional(S.String.pipe(T.Query())),
-          labels: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          labels: S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           milestone: S.optional(S.String.pipe(T.Query())),
           my_reaction_emoji: S.optional(S.String.pipe(T.Query())),
           reviewer_id: S.optional(S.Unknown.pipe(T.Query())),
@@ -3335,7 +3339,9 @@ function __c36(j: number): any {
             __S(32, __c4, 0).pipe(T.Query("not[assignee_username]")),
           ),
           not_reviewer_username_: S.optional(S.String.pipe(T.Query("not[reviewer_username]"))),
-          not_labels_: S.optional(__S(32, __c4, 0).pipe(T.Query("not[labels]"))),
+          not_labels_: S.optional(
+            __S(32, __c4, 0).pipe(T.Query("not[labels]"), T.CommaDelimited()),
+          ),
           not_milestone_: S.optional(S.String.pipe(T.Query("not[milestone]"))),
           not_my_reaction_emoji_: S.optional(S.String.pipe(T.Query("not[my_reaction_emoji]"))),
           not_reviewer_id_: S.optional(S.Number.pipe(T.Query("not[reviewer_id]"))),
@@ -3349,7 +3355,7 @@ function __c36(j: number): any {
           approved_by_usernames: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          iids: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          iids: S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects/{id}/merge_requests", code: 200 })),
       ).annotate({ identifier: "GetProjectMergeRequestsRequest" });
   }

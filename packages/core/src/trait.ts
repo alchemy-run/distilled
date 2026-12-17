@@ -157,6 +157,26 @@ export const commaDelimitedSymbol = /*@__PURE__*/ Symbol.for(
  */
 export const CommaDelimited = (_trait?: unknown) => makeAnnotation(commaDelimitedSymbol, true);
 
+export const deepObjectSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/deep-object");
+/**
+ * Sends an object-valued `Query` member in bracket notation:
+ * `{ amount: { value: 10 } }` with `Query("amount")` goes out as
+ * `?amount[value]=10` -- OpenAPI's `style: deepObject`. Nested objects add a
+ * bracket per level and null/undefined entries are skipped.
+ */
+export const DeepObject = (_trait?: unknown) => makeAnnotation(deepObjectSymbol, true);
+
+export const queryParamsSymbol = /*@__PURE__*/ Symbol.for(
+  "@distilled.cloud/core/http/query-params",
+);
+/**
+ * Sends each entry of an object-valued `Query` member as its own query
+ * parameter: `{ range: { start: 1, end: 2 } }` goes out as `?start=1&end=2`
+ * -- OpenAPI's default for an object (`style: form, explode: true`), and
+ * Smithy's `@httpQueryParams`. A list entry repeats its key.
+ */
+export const QueryParams = (_trait?: unknown) => makeAnnotation(queryParamsSymbol, true);
+
 export const deepQuerySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/deep-query");
 /**
  * Binds a struct-valued input member to a family of DOTTED query parameters:

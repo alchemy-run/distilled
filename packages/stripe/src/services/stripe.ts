@@ -136231,7 +136231,7 @@ function __c408(j: number): any {
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          relationship: S.optional(__S(13056, __c408, 0).pipe(T.Query())),
+          relationship: S.optional(__S(13056, __c408, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -136557,7 +136557,7 @@ function __c421(j: number): any {
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          scope: __S(2688, __c84, 0).pipe(T.Query()),
+          scope: __S(2688, __c84, 0).pipe(T.Query(), T.DeepObject()),
           starting_after: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -136588,7 +136588,7 @@ function __c422(j: number): any {
         S.Struct({
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           name: S.String.pipe(T.Query()),
-          scope: __S(2688, __c84, 0).pipe(T.Query()),
+          scope: __S(2688, __c84, 0).pipe(T.Query(), T.DeepObject()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -136843,7 +136843,7 @@ function __c430(j: number): any {
           customer: S.optional(S.String.pipe(T.Query())),
           customer_account: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
-          filter: __S(13760, __c430, 0).pipe(T.Query()),
+          filter: __S(13760, __c430, 0).pipe(T.Query(), T.DeepObject()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -137424,7 +137424,7 @@ function __c452(j: number): any {
           created: S.optional(S.Unknown.pipe(T.Query())),
           customer: S.optional(S.String.pipe(T.Query())),
           customer_account: S.optional(S.String.pipe(T.Query())),
-          customer_details: S.optional(__S(14464, __c452, 0).pipe(T.Query())),
+          customer_details: S.optional(__S(14464, __c452, 0).pipe(T.Query(), T.DeepObject())),
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -138396,7 +138396,7 @@ function __c486(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
           object_id: S.optional(S.String.pipe(T.Query())),
           types: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
@@ -139885,12 +139885,12 @@ function __c517(j: number): any {
           invoice: S.String.pipe(T.Query()),
           lines: S.optional(__S(16545, __c517, 1).pipe(T.Query())),
           memo: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(6528, __c204, 0).pipe(T.Query())),
+          metadata: S.optional(__S(6528, __c204, 0).pipe(T.Query(), T.DeepObject())),
           out_of_band_amount: S.optional(S.Number.pipe(T.Query())),
           reason: S.optional(S.String.pipe(T.Query())),
           refund_amount: S.optional(S.Number.pipe(T.Query())),
           refunds: S.optional(__S(30049, __c939, 1).pipe(T.Query())),
-          shipping_cost: S.optional(__S(30016, __c938, 0).pipe(T.Query())),
+          shipping_cost: S.optional(__S(30016, __c938, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -139934,12 +139934,12 @@ function __c518(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           lines: S.optional(__S(16577, __c518, 1).pipe(T.Query())),
           memo: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(6528, __c204, 0).pipe(T.Query())),
+          metadata: S.optional(__S(6528, __c204, 0).pipe(T.Query(), T.DeepObject())),
           out_of_band_amount: S.optional(S.Number.pipe(T.Query())),
           reason: S.optional(S.String.pipe(T.Query())),
           refund_amount: S.optional(S.Number.pipe(T.Query())),
           refunds: S.optional(__S(30049, __c939, 1).pipe(T.Query())),
-          shipping_cost: S.optional(__S(30016, __c938, 0).pipe(T.Query())),
+          shipping_cost: S.optional(__S(30016, __c938, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -142741,7 +142741,7 @@ function __c601(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          account_holder: S.optional(__S(19232, __c601, 0).pipe(T.Query())),
+          account_holder: S.optional(__S(19232, __c601, 0).pipe(T.Query(), T.DeepObject())),
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -142845,7 +142845,7 @@ function __c606(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           transacted_at: S.optional(S.Unknown.pipe(T.Query())),
-          transaction_refresh: S.optional(__S(19392, __c606, 0).pipe(T.Query())),
+          transaction_refresh: S.optional(__S(19392, __c606, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -142900,7 +142900,7 @@ function __c608(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(19456, __c608, 0).pipe(T.Query())),
+          created: S.optional(__S(19456, __c608, 0).pipe(T.Query(), T.DeepObject())),
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -143271,7 +143271,7 @@ function __c620(j: number): any {
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           invoice: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          payment: S.optional(__S(19840, __c620, 0).pipe(T.Query())),
+          payment: S.optional(__S(19840, __c620, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -144982,7 +144982,7 @@ function __c653(j: number): any {
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           lookup_keys: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
-          preferences: S.optional(__S(20896, __c653, 0).pipe(T.Query())),
+          preferences: S.optional(__S(20896, __c653, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -145479,7 +145479,7 @@ function __c666(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adjusted_flow: S.optional(S.String.pipe(T.Query())),
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/money_management/adjustments", code: 200 })),
       ).annotate({ identifier: "GetMoneyManagementAdjustmentsRequest" });
@@ -145638,7 +145638,7 @@ function __c673(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v2/money_management/inbound_transfers", code: 200 }),
@@ -145673,7 +145673,7 @@ function __c675(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
           recipient: S.optional(S.String.pipe(T.Query())),
           status: S.optional(__S(6784, __c212, 0).pipe(T.Query())),
@@ -145837,7 +145837,7 @@ function __c682(j: number): any {
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
-          usage_status: S.optional(__S(21824, __c682, 0).pipe(T.Query())),
+          usage_status: S.optional(__S(21824, __c682, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/money_management/payout_methods", code: 200 })),
       ).annotate({ identifier: "GetMoneyManagementPayoutMethodsRequest" });
     case 2:
@@ -146031,7 +146031,7 @@ function __c686(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/money_management/received_credits", code: 200 })),
       ).annotate({ identifier: "GetMoneyManagementReceivedCreditsRequest" });
@@ -146147,7 +146147,7 @@ function __c691(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           limit: S.optional(S.Number.pipe(T.Query())),
           transaction: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -146212,7 +146212,7 @@ function __c694(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           financial_account: S.optional(S.String.pipe(T.Query())),
           flow: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -146928,7 +146928,7 @@ function __c725(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           lookup_keys: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           product: S.optional(S.String.pipe(T.Query())),
-          recurring: S.optional(__S(23200, __c725, 0).pipe(T.Query())),
+          recurring: S.optional(__S(23200, __c725, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -148431,8 +148431,8 @@ function __c778(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          account_details: __S(24864, __c777, 0).pipe(T.Query()),
-          created: S.optional(__S(15584, __c487, 0).pipe(T.Query())),
+          account_details: __S(24864, __c777, 0).pipe(T.Query(), T.DeepObject()),
+          created: S.optional(__S(15584, __c487, 0).pipe(T.Query(), T.DeepObject())),
           latest_per_type: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           type: __S(6784, __c212, 0).pipe(T.Query()),
@@ -148737,7 +148737,7 @@ function __c787(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          automatic_tax: S.optional(__S(14560, __c455, 0).pipe(T.Query())),
+          automatic_tax: S.optional(__S(14560, __c455, 0).pipe(T.Query(), T.DeepObject())),
           collection_method: S.optional(S.String.pipe(T.Query())),
           created: S.optional(S.Unknown.pipe(T.Query())),
           current_period_end: S.optional(S.Unknown.pipe(T.Query())),
@@ -149028,7 +149028,7 @@ function __c798(j: number): any {
           ending_before: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          owner: S.optional(__S(32448, __c1014, 0).pipe(T.Query())),
+          owner: S.optional(__S(32448, __c1014, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/tax_ids", code: 200, contentType: "form-urlencoded" }),
@@ -149668,7 +149668,7 @@ function __c825(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deployment_details: S.optional(__S(26400, __c825, 0).pipe(T.Query())),
+          deployment_details: S.optional(__S(26400, __c825, 0).pipe(T.Query(), T.DeepObject())),
           device_deploy_group: S.optional(S.String.pipe(T.Query())),
           device_type: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
@@ -150539,7 +150539,7 @@ function __c857(j: number): any {
           expand: S.optional(__S(6496, __c203, 0).pipe(T.Query())),
           financial_account: S.String.pipe(T.Query()),
           limit: S.optional(S.Number.pipe(T.Query())),
-          linked_flows: S.optional(__S(27424, __c857, 0).pipe(T.Query())),
+          linked_flows: S.optional(__S(27424, __c857, 0).pipe(T.Query(), T.DeepObject())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -150778,7 +150778,7 @@ function __c866(j: number): any {
           order_by: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
-          status_transitions: S.optional(__S(27712, __c866, 0).pipe(T.Query())),
+          status_transitions: S.optional(__S(27712, __c866, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",

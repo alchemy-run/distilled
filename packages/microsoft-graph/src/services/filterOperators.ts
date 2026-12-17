@@ -353,8 +353,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filterOperatorSchemaId: S.String.pipe(T.Label()),
-          select: S.optional(__S(24, __c6, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(24, __c6, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(24, __c6, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(24, __c6, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/filterOperators/{filterOperatorSchemaId}", code: 200 }),
         ),
@@ -377,9 +377,9 @@ function __c7(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(24, __c6, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(24, __c6, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(24, __c6, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(24, __c6, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(24, __c6, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(24, __c6, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/filterOperators", code: 200 })),
       ).annotate({ identifier: "ListFilterOperatorSchemaRequest" });

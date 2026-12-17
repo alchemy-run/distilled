@@ -1088,8 +1088,8 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
-          user_ids: S.optional(__S(40, __c5, 0).pipe(T.Query())),
-          skip_users: S.optional(__S(40, __c5, 0).pipe(T.Query())),
+          user_ids: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          skip_users: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           show_seat_info: S.optional(S.Boolean.pipe(T.Query())),
           with_saml_identity: S.optional(S.Boolean.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -1117,7 +1117,7 @@ function __c6(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
-          user_ids: S.optional(__S(40, __c5, 0).pipe(T.Query())),
+          user_ids: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           show_seat_info: S.optional(S.Boolean.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -1190,8 +1190,8 @@ function __c10(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
-          user_ids: S.optional(__S(40, __c5, 0).pipe(T.Query())),
-          skip_users: S.optional(__S(40, __c5, 0).pipe(T.Query())),
+          user_ids: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          skip_users: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           show_seat_info: S.optional(S.Boolean.pipe(T.Query())),
           with_saml_identity: S.optional(S.Boolean.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -1207,7 +1207,7 @@ function __c11(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
-          user_ids: S.optional(__S(40, __c5, 0).pipe(T.Query())),
+          user_ids: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           show_seat_info: S.optional(S.Boolean.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),

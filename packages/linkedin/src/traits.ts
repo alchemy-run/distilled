@@ -12,6 +12,7 @@ export {
   Body,
   Header,
   Query,
+  QueryParams,
   Label,
   Http,
   ResponseCode,

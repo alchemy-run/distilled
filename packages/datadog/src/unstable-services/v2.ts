@@ -56729,7 +56729,9 @@ function __c422(j: number): any {
           filter_from_: S.Number.pipe(T.Query("filter[from]")),
           filter_to_: S.Number.pipe(T.Query("filter[to]")),
           filter_query_: S.optional(S.String.pipe(T.Query("filter[query]"))),
-          filter_source_: S.optional(__S(32320, __c1010, 0).pipe(T.Query("filter[source]"))),
+          filter_source_: S.optional(
+            __S(32320, __c1010, 0).pipe(T.Query("filter[source]"), T.CommaDelimited()),
+          ),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v2/error-tracking/ingestion/summary", code: 200 }),
         ),
@@ -58056,7 +58058,7 @@ function __c465(j: number): any {
       return S.suspend(() =>
         S.Struct({
           incident_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query())),
+          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/incidents/{incident_id}", code: 200 })),
       ).annotate({ identifier: "GetIncidentRequest" });
   }
@@ -60480,7 +60482,7 @@ function __c550(j: number): any {
         S.Struct({
           investigation_id: S.String.pipe(T.Label()),
           fields_investigations_: S.optional(
-            __S(32320, __c1010, 0).pipe(T.Query("fields[investigations]")),
+            __S(32320, __c1010, 0).pipe(T.Query("fields[investigations]"), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({
@@ -61869,7 +61871,7 @@ function __c612(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query())),
+          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query(), T.CommaDelimited())),
           data: __S(19587, __c612, 3),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/incidents/import", code: 200 })),
       ).annotate({ identifier: "ImportIncidentRequest" });
@@ -63805,8 +63807,10 @@ function __c678(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter_id_: S.optional(__S(64, __c2, 0).pipe(T.Query("filter[id]"))),
-          filter_source_: S.optional(__S(32320, __c1010, 0).pipe(T.Query("filter[source]"))),
+          filter_id_: S.optional(__S(64, __c2, 0).pipe(T.Query("filter[id]"), T.CommaDelimited())),
+          filter_source_: S.optional(
+            __S(32320, __c1010, 0).pipe(T.Query("filter[source]"), T.CommaDelimited()),
+          ),
         }).pipe(
           T.Http({
             method: "GET",
@@ -64968,7 +64972,7 @@ function __c719(j: number): any {
       return S.suspend(() =>
         S.Struct({
           incident_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query())),
+          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query(), T.CommaDelimited())),
           page_limit_: S.optional(S.Number.pipe(T.Query("page[limit]"))),
           page_offset_: S.optional(S.Number.pipe(T.Query("page[offset]"))),
         }).pipe(
@@ -65022,7 +65026,7 @@ function __c721(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query())),
+          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query(), T.CommaDelimited())),
           page_size_: S.optional(S.Number.pipe(T.Query("page[size]"))),
           page_offset_: S.optional(S.Number.pipe(T.Query("page[offset]"))),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/incidents", code: 200 })),
@@ -73515,7 +73519,7 @@ function __c1001(j: number): any {
       return S.suspend(() =>
         S.Struct({
           incident_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query())),
+          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query(), T.CommaDelimited())),
           data: __S(32034, __c1001, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/v2/incidents/{incident_id}", code: 200 })),
       ).annotate({ identifier: "UpdateIncidentRequest" });
@@ -73668,7 +73672,7 @@ function __c1006(j: number): any {
         S.Struct({
           incident_id: S.String.pipe(T.Label()),
           impact_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query())),
+          include: S.optional(__S(32320, __c1010, 0).pipe(T.Query(), T.CommaDelimited())),
           data: __S(32193, __c1006, 1),
         }).pipe(
           T.Http({

@@ -9739,7 +9739,7 @@ function __c110(j: number): any {
           flagKey: S.String.pipe(T.Label()),
           environmentKey: S.String.pipe(T.Label()),
           releaseId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(3584, __c112, 0).pipe(T.Query())),
+          expand: S.optional(__S(3584, __c112, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",

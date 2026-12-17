@@ -10945,7 +10945,7 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
-          addresses: __S(48, __c3, 0).pipe(T.Query()),
+          addresses: __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           network: S.optional(S.String.pipe(T.Query())),
           asset: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11364,7 +11364,7 @@ function __c160(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(__S(1392, __c87, 0).pipe(T.Query())),
+          sort: S.optional(__S(1392, __c87, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/end-users", code: 200 })),
       ).annotate({ identifier: "ListEndUsersRequest" });
     case 1:
@@ -11648,7 +11648,7 @@ function __c176(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          owner: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          owner: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/accounts", code: 200 })),
       ).annotate({ identifier: "ListFoundationAccountsRequest" });
@@ -11670,7 +11670,7 @@ function __c177(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           address: S.String.pipe(T.Label()),
-          vaultIds: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          vaultIds: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           projectID: S.optional(S.String.pipe(T.Query())),

@@ -22534,7 +22534,10 @@ function __c13(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           chat_message_request_detail_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("chat_message_request_detail.fields")),
+            __S(128, __c4, 0).pipe(
+              T.Query("chat_message_request_detail.fields"),
+              T.CommaDelimited(),
+            ),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/chat/message_requests/{id}", code: 200 })),
       ).annotate({ identifier: "GetChatMessageRequestRequest" });
@@ -22567,7 +22570,7 @@ function __c14(j: number): any {
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           chat_message_request_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("chat_message_request.fields")),
+            __S(128, __c4, 0).pipe(T.Query("chat_message_request.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/chat/message_requests", code: 200 })),
       ).annotate({ identifier: "GetChatMessageRequestsRequest" });
@@ -22601,9 +22604,13 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/broadcasts/chat/moderators", code: 200 })),
       ).annotate({ identifier: "GetChatModeratorsRequest" });
     case 1:
@@ -22635,10 +22642,12 @@ function __c17(j: number): any {
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           broadcast_chat_mute_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("broadcast_chat_mute.fields")),
+            __S(128, __c4, 0).pipe(T.Query("broadcast_chat_mute.fields"), T.CommaDelimited()),
           ),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/broadcasts/chat/mutes", code: 200 })),
       ).annotate({ identifier: "GetChatMutedUsersRequest" });
     case 1:
@@ -22666,7 +22675,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          chat_settings_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("chat_settings.fields"))),
+          chat_settings_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("chat_settings.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/chat/settings", code: 200 })),
       ).annotate({ identifier: "GetChatSettingsRequest" });
     case 1:
@@ -22711,7 +22722,9 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          community_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("community.fields"))),
+          community_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("community.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/communities/{id}", code: 200 })),
       ).annotate({ identifier: "GetCommunitiesByIdRequest" });
     case 1:
@@ -22747,7 +22760,7 @@ function __c21(j: number): any {
           type: S.String.pipe(T.Query()),
           status: S.optional(S.String.pipe(T.Query())),
           compliance_job_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields")),
+            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/compliance/jobs", code: 200 })),
       ).annotate({ identifier: "GetComplianceJobsRequest" });
@@ -22770,7 +22783,7 @@ function __c22(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           compliance_job_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields")),
+            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/compliance/jobs/{id}", code: 200 })),
       ).annotate({ identifier: "GetComplianceJobsByIdRequest" });
@@ -22782,10 +22795,12 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String.pipe(T.Query())),
-          endpoints: S.optional(__S(128, __c4, 0).pipe(T.Query())),
+          endpoints: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          connection_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("connection.fields"))),
+          connection_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("connection.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/connections", code: 200 })),
       ).annotate({ identifier: "GetConnectionHistoryRequest" });
     case 1:
@@ -22872,12 +22887,20 @@ function __c26(j: number): any {
         S.Struct({
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          event_types: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          dm_event_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("dm_event.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
+          event_types: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          dm_event_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("dm_event.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/dm_events", code: 200 })),
       ).annotate({ identifier: "GetDirectMessagesEventsRequest" });
   }
@@ -22970,12 +22993,20 @@ function __c31(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          event_types: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          dm_event_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("dm_event.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
+          event_types: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          dm_event_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("dm_event.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/dm_conversations/{id}/dm_events", code: 200 })),
       ).annotate({ identifier: "GetDirectMessagesEventsByConversationIdRequest" });
   }
@@ -22986,11 +23017,19 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           event_id: S.String.pipe(T.Label()),
-          dm_event_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("dm_event.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
+          dm_event_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("dm_event.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/dm_events/{event_id}", code: 200 })),
       ).annotate({ identifier: "GetDirectMessagesEventsByIdRequest" });
     case 1:
@@ -23011,12 +23050,20 @@ function __c33(j: number): any {
           participant_id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          event_types: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          dm_event_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("dm_event.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
+          event_types: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          dm_event_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("dm_event.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
         }).pipe(
           T.Http({
             method: "GET",
@@ -23033,9 +23080,13 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          list_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("list.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          list_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("list.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/lists/{id}", code: 200 })),
       ).annotate({ identifier: "GetListsByIdRequest" });
     case 1:
@@ -23073,9 +23124,13 @@ function __c36(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/lists/{id}/followers", code: 200 })),
       ).annotate({ identifier: "GetListsFollowersRequest" });
   }
@@ -23101,9 +23156,13 @@ function __c38(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/lists/{id}/members", code: 200 })),
       ).annotate({ identifier: "GetListsMembersRequest" });
   }
@@ -23116,12 +23175,22 @@ function __c39(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/lists/{id}/tweets", code: 200 })),
       ).annotate({ identifier: "GetListsPostsRequest" });
   }
@@ -23144,12 +23213,12 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          media_keys: __S(96, __c3, 0).pipe(T.Query()),
+          media_keys: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           start_time: S.String.pipe(T.Query()),
           end_time: S.String.pipe(T.Query()),
           granularity: S.optional(S.String.pipe(T.Query())),
           media_analytics_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("media_analytics.fields")),
+            __S(128, __c4, 0).pipe(T.Query("media_analytics.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/media/analytics", code: 200 })),
       ).annotate({ identifier: "GetMediaAnalyticsRequest" });
@@ -23212,7 +23281,9 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           media_key: S.String.pipe(T.Label()),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/media/{media_key}", code: 200 })),
       ).annotate({ identifier: "GetMediaByMediaKeyRequest" });
     case 1:
@@ -23257,8 +23328,10 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          media_keys: __S(96, __c3, 0).pipe(T.Query()),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
+          media_keys: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/media", code: 200 })),
       ).annotate({ identifier: "GetMediaByMediaKeysRequest" });
     case 1:
@@ -23320,7 +23393,9 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          news_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("news.fields"))),
+          news_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("news.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/news/{id}", code: 200 })),
       ).annotate({ identifier: "GetNewsRequest" });
     case 1:
@@ -23441,11 +23516,13 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: __S(96, __c3, 0).pipe(T.Query()),
+          ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           start_time: S.String.pipe(T.Query()),
           end_time: S.String.pipe(T.Query()),
           granularity: S.optional(S.String.pipe(T.Query())),
-          analytics_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("analytics.fields"))),
+          analytics_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("analytics.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/analytics", code: 200 })),
       ).annotate({ identifier: "GetPostsAnalyticsRequest" });
     case 1:
@@ -23527,12 +23604,22 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/{id}", code: 200 })),
       ).annotate({ identifier: "GetPostsByIdRequest" });
   }
@@ -23554,13 +23641,23 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: __S(96, __c3, 0).pipe(T.Query()),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets", code: 200 })),
       ).annotate({ identifier: "GetPostsByIdsRequest" });
     case 1:
@@ -23769,9 +23866,13 @@ function __c61(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/{id}/liking_users", code: 200 })),
       ).annotate({ identifier: "GetPostsLikingUsersRequest" });
   }
@@ -23784,13 +23885,23 @@ function __c62(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          exclude: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          exclude: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/{id}/quote_tweets", code: 200 })),
       ).annotate({ identifier: "GetPostsQuotedPostsRequest" });
   }
@@ -23816,9 +23927,13 @@ function __c64(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/{id}/retweeted_by", code: 200 })),
       ).annotate({ identifier: "GetPostsRepostedByRequest" });
   }
@@ -23831,12 +23946,22 @@ function __c65(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/{id}/retweets", code: 200 })),
       ).annotate({ identifier: "GetPostsRepostsRequest" });
   }
@@ -23896,7 +24021,7 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          ids: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/search/stream/rules", code: 200 })),
@@ -23942,11 +24067,15 @@ function __c71(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           scheduled_call_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("scheduled_call.fields")),
+            __S(128, __c4, 0).pipe(T.Query("scheduled_call.fields"), T.CommaDelimited()),
           ),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          call_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("call.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          call_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("call.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/calls/scheduled/{id}", code: 200 })),
       ).annotate({ identifier: "GetScheduledCallRequest" });
     case 1:
@@ -24088,9 +24217,13 @@ function __c79(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/spaces/{id}/buyers", code: 200 })),
       ).annotate({ identifier: "GetSpacesBuyersRequest" });
   }
@@ -24100,11 +24233,17 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user_ids: __S(96, __c3, 0).pipe(T.Query()),
-          space_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("space.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          topic_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("topic.fields"))),
+          user_ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          space_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("space.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          topic_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("topic.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/spaces/by/creator_ids", code: 200 })),
       ).annotate({ identifier: "GetSpacesByCreatorIdsRequest" });
   }
@@ -24160,10 +24299,16 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          space_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("space.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          topic_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("topic.fields"))),
+          space_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("space.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          topic_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("topic.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/spaces/{id}", code: 200 })),
       ).annotate({ identifier: "GetSpacesByIdRequest" });
     case 1:
@@ -24181,11 +24326,17 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: __S(96, __c3, 0).pipe(T.Query()),
-          space_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("space.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          topic_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("topic.fields"))),
+          ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          space_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("space.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          topic_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("topic.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/spaces", code: 200 })),
       ).annotate({ identifier: "GetSpacesByIdsRequest" });
     case 1:
@@ -24206,12 +24357,22 @@ function __c86(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/spaces/{id}/tweets", code: 200 })),
       ).annotate({ identifier: "GetSpacesPostsRequest" });
   }
@@ -24223,7 +24384,9 @@ function __c87(j: number): any {
         S.Struct({
           woeid: S.Number.pipe(T.Label()),
           max_trends: S.optional(S.Number.pipe(T.Query())),
-          trend_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("trend.fields"))),
+          trend_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("trend.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/trends/by/woeid/{woeid}", code: 200 })),
       ).annotate({ identifier: "GetTrendsByWoeidRequest" });
     case 1:
@@ -24257,7 +24420,7 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           trend_location_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("trend_location.fields")),
+            __S(128, __c4, 0).pipe(T.Query("trend_location.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/trends/locations", code: 200 })),
       ).annotate({ identifier: "GetTrendsLocationsRequest" });
@@ -24289,7 +24452,7 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           personalized_trend_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("personalized_trend.fields")),
+            __S(128, __c4, 0).pipe(T.Query("personalized_trend.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/personalized_trends", code: 200 })),
       ).annotate({ identifier: "GetTrendsPersonalizedTrendsRequest" });
@@ -24346,7 +24509,9 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           days: S.optional(S.Number.pipe(T.Query())),
-          usage_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("usage.fields"))),
+          usage_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("usage.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/usage/tweets", code: 200 })),
       ).annotate({ identifier: "GetUsageRequest" });
     case 1:
@@ -24462,9 +24627,13 @@ function __c95(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/affiliates", code: 200 })),
       ).annotate({ identifier: "GetUsersAffiliatesRequest" });
   }
@@ -24477,9 +24646,13 @@ function __c96(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/blocking", code: 200 })),
       ).annotate({ identifier: "GetUsersBlockingRequest" });
   }
@@ -24517,12 +24690,22 @@ function __c99(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/bookmarks", code: 200 })),
       ).annotate({ identifier: "GetUsersBookmarksRequest" });
   }
@@ -24555,9 +24738,13 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}", code: 200 })),
       ).annotate({ identifier: "GetUsersByIdRequest" });
   }
@@ -24579,10 +24766,14 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: __S(96, __c3, 0).pipe(T.Query()),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users", code: 200 })),
       ).annotate({ identifier: "GetUsersByIdsRequest" });
   }
@@ -24631,9 +24822,13 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/by/username/{username}", code: 200 })),
       ).annotate({ identifier: "GetUsersByUsernameRequest" });
   }
@@ -24643,10 +24838,14 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          usernames: __S(96, __c3, 0).pipe(T.Query()),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          usernames: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/by", code: 200 })),
       ).annotate({ identifier: "GetUsersByUsernamesRequest" });
   }
@@ -24659,9 +24858,13 @@ function __c108(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          list_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("list.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          list_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("list.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/followed_lists", code: 200 })),
       ).annotate({ identifier: "GetUsersFollowedListsRequest" });
   }
@@ -24693,9 +24896,13 @@ function __c111(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/followers", code: 200 })),
       ).annotate({ identifier: "GetUsersFollowersRequest" });
   }
@@ -24708,9 +24915,13 @@ function __c112(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/following", code: 200 })),
       ).annotate({ identifier: "GetUsersFollowingRequest" });
   }
@@ -24723,12 +24934,22 @@ function __c113(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/liked_tweets", code: 200 })),
       ).annotate({ identifier: "GetUsersLikedPostsRequest" });
   }
@@ -24741,9 +24962,13 @@ function __c114(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          list_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("list.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          list_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("list.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/list_memberships", code: 200 })),
       ).annotate({ identifier: "GetUsersListMembershipsRequest" });
   }
@@ -24753,9 +24978,13 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/me", code: 200 })),
       ).annotate({ identifier: "GetUsersMeRequest" });
   }
@@ -24767,9 +24996,13 @@ function __c116(j: number): any {
         S.Struct({
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/me/followers", code: 200 })),
       ).annotate({ identifier: "GetUsersMeFollowersRequest" });
   }
@@ -24781,9 +25014,13 @@ function __c117(j: number): any {
         S.Struct({
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/me/following", code: 200 })),
       ).annotate({ identifier: "GetUsersMeFollowingRequest" });
   }
@@ -24814,12 +25051,22 @@ function __c119(j: number): any {
           end_time: S.optional(S.String.pipe(T.Query())),
           since_id: S.optional(S.String.pipe(T.Query())),
           until_id: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/mentions", code: 200 })),
       ).annotate({ identifier: "GetUsersMentionsRequest" });
   }
@@ -24855,9 +25102,13 @@ function __c121(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/muting", code: 200 })),
       ).annotate({ identifier: "GetUsersMutingRequest" });
   }
@@ -24881,9 +25132,13 @@ function __c123(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          list_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("list.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          list_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("list.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/owned_lists", code: 200 })),
       ).annotate({ identifier: "GetUsersOwnedListsRequest" });
   }
@@ -24894,9 +25149,13 @@ function __c124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          list_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("list.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          list_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("list.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/pinned_lists", code: 200 })),
       ).annotate({ identifier: "GetUsersPinnedListsRequest" });
     case 1:
@@ -24922,13 +25181,23 @@ function __c125(j: number): any {
           end_time: S.optional(S.String.pipe(T.Query())),
           since_id: S.optional(S.String.pipe(T.Query())),
           until_id: S.optional(S.String.pipe(T.Query())),
-          exclude: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          exclude: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/tweets", code: 200 })),
       ).annotate({ identifier: "GetUsersPostsRequest" });
   }
@@ -24939,7 +25208,9 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          public_key_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("public_key.fields"))),
+          public_key_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("public_key.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/public_keys", code: 200 })),
       ).annotate({ identifier: "GetUsersPublicKeyRequest" });
   }
@@ -24973,8 +25244,10 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: __S(96, __c3, 0).pipe(T.Query()),
-          public_key_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("public_key.fields"))),
+          ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          public_key_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("public_key.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/public_keys", code: 200 })),
       ).annotate({ identifier: "GetUsersPublicKeysRequest" });
   }
@@ -24986,12 +25259,22 @@ function __c129(j: number): any {
         S.Struct({
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/reposts_of_me", code: 200 })),
       ).annotate({ identifier: "GetUsersRepostsOfMeRequest" });
   }
@@ -25008,13 +25291,23 @@ function __c130(j: number): any {
           end_time: S.optional(S.String.pipe(T.Query())),
           since_id: S.optional(S.String.pipe(T.Query())),
           until_id: S.optional(S.String.pipe(T.Query())),
-          exclude: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          exclude: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(
           T.Http({
             method: "GET",
@@ -25063,7 +25356,7 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           webhook_config_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("webhook_config.fields")),
+            __S(128, __c4, 0).pipe(T.Query("webhook_config.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/webhooks", code: 200 })),
       ).annotate({ identifier: "GetWebhooksRequest" });
@@ -25302,10 +25595,12 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          ids: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          broadcast_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("broadcast.fields"))),
+          broadcast_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("broadcast.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/broadcasts", code: 200 })),
       ).annotate({ identifier: "ListBroadcastsRequest" });
     case 1:
@@ -25393,11 +25688,15 @@ function __c147(j: number): any {
           end_time: S.optional(S.String.pipe(T.Query())),
           max_results: S.optional(S.Number.pipe(T.Query())),
           scheduled_call_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("scheduled_call.fields")),
+            __S(128, __c4, 0).pipe(T.Query("scheduled_call.fields"), T.CommaDelimited()),
           ),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          call_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("call.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          call_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("call.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/calls/scheduled", code: 200 })),
       ).annotate({ identifier: "ListScheduledCallsRequest" });
     case 1:
@@ -26121,7 +26420,9 @@ function __c184(j: number): any {
           max_results: S.optional(S.Number.pipe(T.Query())),
           next_token: S.optional(S.String.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          community_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("community.fields"))),
+          community_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("community.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/communities/search", code: 200 })),
       ).annotate({ identifier: "SearchCommunitiesRequest" });
     case 1:
@@ -26150,7 +26451,9 @@ function __c185(j: number): any {
           test_mode: S.Boolean.pipe(T.Query()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          note_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("note.fields"))),
+          note_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("note.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/notes/search/notes_written", code: 200 })),
       ).annotate({ identifier: "SearchCommunityNotesWrittenRequest" });
     case 1:
@@ -26258,12 +26561,22 @@ function __c186(j: number): any {
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           post_selection: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(
           T.Http({ method: "GET", uri: "/2/notes/search/posts_eligible_for_notes", code: 200 }),
         ),
@@ -26278,7 +26591,9 @@ function __c187(j: number): any {
           query: S.String.pipe(T.Query()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           max_age_hours: S.optional(S.Number.pipe(T.Query())),
-          news_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("news.fields"))),
+          news_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("news.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/news/search", code: 200 })),
       ).annotate({ identifier: "SearchNewsRequest" });
     case 1:
@@ -26339,12 +26654,22 @@ function __c189(j: number): any {
           next_token: S.optional(S.String.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           sort_order: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/search/all", code: 200 })),
       ).annotate({ identifier: "SearchPostsAllRequest" });
   }
@@ -26363,12 +26688,22 @@ function __c190(j: number): any {
           since_id: S.optional(S.String.pipe(T.Query())),
           until_id: S.optional(S.String.pipe(T.Query())),
           sort_order: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/search/recent", code: 200 })),
       ).annotate({ identifier: "SearchPostsRecentRequest" });
   }
@@ -26381,10 +26716,16 @@ function __c191(j: number): any {
           query: S.String.pipe(T.Query()),
           state: S.optional(S.String.pipe(T.Query())),
           max_results: S.optional(S.Number.pipe(T.Query())),
-          space_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("space.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          topic_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("topic.fields"))),
+          space_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("space.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          topic_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("topic.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/spaces/search", code: 200 })),
       ).annotate({ identifier: "SearchSpacesRequest" });
   }
@@ -26397,9 +26738,13 @@ function __c192(j: number): any {
           query: S.String.pipe(T.Query()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           next_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/search", code: 200 })),
       ).annotate({ identifier: "SearchUsersRequest" });
     case 1:
@@ -26560,12 +26905,18 @@ function __c198(j: number): any {
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
           like_with_tweet_author_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("like_with_tweet_author.fields")),
+            __S(128, __c4, 0).pipe(T.Query("like_with_tweet_author.fields"), T.CommaDelimited()),
           ),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/likes/firehose/stream", code: 200 })),
       ).annotate({ identifier: "StreamLikesFirehoseRequest" });
   }
@@ -26653,12 +27004,18 @@ function __c202(j: number): any {
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
           like_with_tweet_author_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("like_with_tweet_author.fields")),
+            __S(128, __c4, 0).pipe(T.Query("like_with_tweet_author.fields"), T.CommaDelimited()),
           ),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/likes/sample10/stream", code: 200 })),
       ).annotate({ identifier: "StreamLikesSample10Request" });
   }
@@ -26671,12 +27028,22 @@ function __c203(j: number): any {
           backfill_minutes: S.optional(S.Number.pipe(T.Query())),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/search/stream", code: 200 })),
       ).annotate({ identifier: "StreamPostsRequest" });
     case 1:
@@ -26738,12 +27105,22 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backfill_minutes: S.optional(S.Number.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
           partition: S.Number.pipe(T.Query()),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
@@ -26769,12 +27146,22 @@ function __c207(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backfill_minutes: S.optional(S.Number.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
           partition: S.Number.pipe(T.Query()),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
@@ -26788,12 +27175,22 @@ function __c208(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backfill_minutes: S.optional(S.Number.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
           partition: S.Number.pipe(T.Query()),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
@@ -26807,12 +27204,22 @@ function __c209(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backfill_minutes: S.optional(S.Number.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
           partition: S.Number.pipe(T.Query()),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
@@ -26826,12 +27233,22 @@ function __c210(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backfill_minutes: S.optional(S.Number.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
           partition: S.Number.pipe(T.Query()),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
@@ -26845,12 +27262,22 @@ function __c211(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backfill_minutes: S.optional(S.Number.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/sample/stream", code: 200 })),
       ).annotate({ identifier: "StreamPostsSampleRequest" });
   }
@@ -26861,12 +27288,22 @@ function __c212(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backfill_minutes: S.optional(S.Number.pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
-          poll_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("poll.fields"))),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          place_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("place.fields"))),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          media_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("media.fields"), T.CommaDelimited()),
+          ),
+          poll_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("poll.fields"), T.CommaDelimited()),
+          ),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          place_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("place.fields"), T.CommaDelimited()),
+          ),
           partition: S.Number.pipe(T.Query()),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
@@ -27638,7 +28075,7 @@ function __c251(j: number): any {
           id: S.String.pipe(T.Label()),
           token: S.String.pipe(T.Query(), T.SensitiveValue({})),
           compliance_job_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields")),
+            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields"), T.CommaDelimited()),
           ),
           body: RawBody.pipe(T.HttpBody()),
         }).pipe(
@@ -27748,7 +28185,7 @@ function __c257(j: number): any {
       return S.suspend(() =>
         S.Struct({
           compliance_job_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields")),
+            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields"), T.CommaDelimited()),
           ),
           name: S.optional(S.String),
           resumable: S.optional(S.Boolean),
@@ -28641,7 +29078,7 @@ function __c294(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: __S(96, __c3, 0).pipe(T.Query()),
+          ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(T.Http({ method: "DELETE", uri: "/2/activity/subscriptions", code: 200 })),
       ).annotate({ identifier: "DeleteActivitySubscriptionsByIdsRequest" });
     case 1:
@@ -28849,7 +29286,7 @@ function __c306(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           compliance_job_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields")),
+            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "DELETE", uri: "/2/compliance/jobs/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteComplianceJobsByIdRequest" });
@@ -29152,7 +29589,7 @@ function __c328(j: number): any {
           id: S.String.pipe(T.Label()),
           token: S.String.pipe(T.Query(), T.SensitiveValue({})),
           compliance_job_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields")),
+            __S(128, __c4, 0).pipe(T.Query("compliance_job.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/compliance/jobs/{id}/download", code: 200 })),
       ).annotate({ identifier: "DownloadComplianceJobResultsRequest" });
@@ -29589,9 +30026,13 @@ function __c347(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/bots", code: 200 })),
       ).annotate({ identifier: "GetBotsRequest" });
     case 1:
@@ -29618,7 +30059,9 @@ function __c348(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          broadcast_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("broadcast.fields"))),
+          broadcast_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("broadcast.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/broadcasts/{id}", code: 200 })),
       ).annotate({ identifier: "GetBroadcastRequest" });
     case 1:
@@ -29675,10 +30118,12 @@ function __c350(j: number): any {
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           broadcast_chat_message_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("broadcast_chat_message.fields")),
+            __S(128, __c4, 0).pipe(T.Query("broadcast_chat_message.fields"), T.CommaDelimited()),
           ),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/broadcasts/{id}/chat", code: 200 })),
       ).annotate({ identifier: "GetBroadcastChatRequest" });
     case 1:
@@ -29726,9 +30171,13 @@ function __c352(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          call_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("call.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          call_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("call.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/calls/{id}", code: 200 })),
       ).annotate({ identifier: "GetCallRequest" });
     case 1:
@@ -29748,10 +30197,12 @@ function __c353(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           chat_conversation_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("chat_conversation.fields")),
+            __S(128, __c4, 0).pipe(T.Query("chat_conversation.fields"), T.CommaDelimited()),
           ),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/chat/conversations/{id}", code: 200 })),
       ).annotate({ identifier: "GetChatConversationRequest" });
     case 1:
@@ -29825,7 +30276,7 @@ function __c355(j: number): any {
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           chat_message_event_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("chat_message_event.fields")),
+            __S(128, __c4, 0).pipe(T.Query("chat_message_event.fields"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/2/chat/conversations/{id}/events", code: 200 })),
       ).annotate({ identifier: "GetChatConversationEventsRequest" });
@@ -29873,7 +30324,7 @@ function __c356(j: number): any {
           id: S.String.pipe(T.Label()),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           chat_pinned_message_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("chat_pinned_message.fields")),
+            __S(128, __c4, 0).pipe(T.Query("chat_pinned_message.fields"), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({ method: "GET", uri: "/2/chat/conversations/{id}/pinned_messages", code: 200 }),
@@ -29908,15 +30359,17 @@ function __c357(j: number): any {
           type: S.optional(S.String.pipe(T.Query())),
           is_archived: S.optional(S.Boolean.pipe(T.Query())),
           is_muted: S.optional(S.Boolean.pipe(T.Query())),
-          participant_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          participant_ids: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           participant_query: S.optional(S.String.pipe(T.Query())),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
           chat_conversation_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("chat_conversation.fields")),
+            __S(128, __c4, 0).pipe(T.Query("chat_conversation.fields"), T.CommaDelimited()),
           ),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/2/chat/conversations", code: 200 })),
       ).annotate({ identifier: "GetChatConversationsRequest" });
     case 1:
@@ -29948,9 +30401,13 @@ function __c358(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
+          user_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("user.fields"), T.CommaDelimited()),
+          ),
+          expansions: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+          tweet_fields: S.optional(
+            __S(128, __c4, 0).pipe(T.Query("tweet.fields"), T.CommaDelimited()),
+          ),
         }).pipe(
           T.Http({ method: "GET", uri: "/2/chat/conversations/{id}/admin_requests", code: 200 }),
         ),
@@ -29986,7 +30443,7 @@ function __c360(j: number): any {
           id: S.String.pipe(T.Label()),
           token: S.String.pipe(T.Label()),
           chat_group_invite_fields: S.optional(
-            __S(128, __c4, 0).pipe(T.Query("chat_group_invite.fields")),
+            __S(128, __c4, 0).pipe(T.Query("chat_group_invite.fields"), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({ method: "GET", uri: "/2/chat/conversations/{id}/invites/{token}", code: 200 }),

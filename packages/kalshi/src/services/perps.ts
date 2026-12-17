@@ -3395,7 +3395,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tickers: __S(256, __c32, 0).pipe(T.Query()),
+          tickers: __S(256, __c32, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(T.Http({ method: "GET", uri: "/margin/markets/orderbooks", code: 200 })),
       ).annotate({ identifier: "GetMarginMarketOrderbooksRequest" });
     case 1:
@@ -3421,7 +3421,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String.pipe(T.Query())),
-          tickers: S.optional(__S(256, __c32, 0).pipe(T.Query())),
+          tickers: S.optional(__S(256, __c32, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/margin/markets", code: 200 })),
       ).annotate({ identifier: "GetMarginMarketsRequest" });
     case 1:
@@ -3439,7 +3439,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tickers: __S(256, __c32, 0).pipe(T.Query()),
+          tickers: __S(256, __c32, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(T.Http({ method: "GET", uri: "/margin/markets/schedules", code: 200 })),
       ).annotate({ identifier: "GetMarginMarketSchedulesRequest" });
     case 1:

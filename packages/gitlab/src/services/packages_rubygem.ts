@@ -302,7 +302,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          gems: S.optional(__S(12, __c6, 0).pipe(T.Query())),
+          gems: S.optional(__S(12, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",

@@ -14,6 +14,8 @@ export {
   Body,
   Header,
   Query,
+  CommaDelimited,
+  DeepObject,
   Label,
   HttpBody,
   FormDataFile,

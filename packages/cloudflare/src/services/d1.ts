@@ -1133,7 +1133,7 @@ function __c7(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           databaseId: S.String.pipe(T.Label("database_id")),
-          fields: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          fields: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
         })
           .pipe(
             T.Http({
@@ -1232,7 +1232,7 @@ function __c11(j: number): any {
           name: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          fields: S.optional(__S(64, __c8, 0).pipe(T.Query())),
+          fields: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/d1/database", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),

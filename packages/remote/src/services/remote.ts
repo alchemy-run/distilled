@@ -22788,7 +22788,7 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(11200, __c350, 0).pipe(T.Query())),
+          status: S.optional(__S(11200, __c350, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/expenses", code: 200 })),

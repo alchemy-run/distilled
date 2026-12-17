@@ -86792,7 +86792,7 @@ function __c319(j: number): any {
       return S.suspend(() =>
         S.Struct({
           incident_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          include: S.optional(__S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited())),
           data: __S(10209, __c319, 1),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/incidents/{incident_id}/impacts", code: 200 }),
@@ -91946,7 +91946,7 @@ function __c508(j: number): any {
           timeseries_name: S.String.pipe(T.Query()),
           from: S.Number.pipe(T.Query()),
           to: S.Number.pipe(T.Query()),
-          aggregations: __S(4416, __c138, 0).pipe(T.Query()),
+          aggregations: __S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v2/rum/query/timeseries/aggregate", code: 200 }),
         ),
@@ -104296,9 +104296,9 @@ function __c1055(j: number): any {
       return S.suspend(() =>
         S.Struct({
           issue_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          include: S.optional(__S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited())),
           filter_samples_biases_: S.optional(
-            __S(4416, __c138, 0).pipe(T.Query("filter[samples.biases]")),
+            __S(4416, __c138, 0).pipe(T.Query("filter[samples.biases]"), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v2/error-tracking/issues/{issue_id}", code: 200 }),
@@ -106044,7 +106044,7 @@ function __c1124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           token_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          include: S.optional(__S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v2/personal_access_tokens/{token_id}", code: 200 }),
         ),
@@ -107768,7 +107768,7 @@ function __c1194(j: number): any {
         S.Struct({
           service_account_id: S.String.pipe(T.Label()),
           token_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          include: S.optional(__S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -111594,7 +111594,7 @@ function __c1329(j: number): any {
           filter_tags_: S.optional(S.String.pipe(T.Query("filter[tags]"))),
           filter_favorite_: S.optional(S.Boolean.pipe(T.Query("filter[favorite]"))),
           filter_self_service_: S.optional(S.Boolean.pipe(T.Query("filter[self_service]"))),
-          sort: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          sort: S.optional(__S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/app-builder/apps", code: 200 })),
       ).annotate({ identifier: "ListAppsRequest" });
     case 1:
@@ -115637,7 +115637,7 @@ function __c1466(j: number): any {
       return S.suspend(() =>
         S.Struct({
           incident_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          include: S.optional(__S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v2/incidents/{incident_id}/impacts", code: 200 }),
         ),
@@ -117000,7 +117000,9 @@ function __c1506(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter_query_: S.optional(S.String.pipe(T.Query("filter[query]"))),
-          filter_indexes_: S.optional(__S(0, __c0, 0).pipe(T.Query("filter[indexes]"))),
+          filter_indexes_: S.optional(
+            __S(0, __c0, 0).pipe(T.Query("filter[indexes]"), T.CommaDelimited()),
+          ),
           filter_from_: S.optional(S.String.pipe(T.Query("filter[from]"))),
           filter_to_: S.optional(S.String.pipe(T.Query("filter[to]"))),
           filter_storage_tier_: S.optional(S.String.pipe(T.Query("filter[storage_tier]"))),
@@ -117815,7 +117817,7 @@ function __c1541(j: number): any {
           filter: S.optional(S.String.pipe(T.Query())),
           filter_owned_by_: S.optional(__S(0, __c0, 0).pipe(T.Query("filter[owned_by]"))),
           filter_leaked_: S.optional(S.Boolean.pipe(T.Query("filter[leaked]"))),
-          include: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          include: S.optional(__S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/personal_access_tokens", code: 200 })),
       ).annotate({ identifier: "ListPersonalAccessTokensRequest" });
   }
@@ -119234,7 +119236,7 @@ function __c1591(j: number): any {
           sort: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           filter_leaked_: S.optional(S.Boolean.pipe(T.Query("filter[leaked]"))),
-          include: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          include: S.optional(__S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -120411,13 +120413,17 @@ function __c1636(j: number): any {
         S.Struct({
           page_size_: S.optional(S.Number.pipe(T.Query("page[size]"))),
           page_number_: S.optional(S.Number.pipe(T.Query("page[number]"))),
-          filter_sources_: S.optional(__S(0, __c0, 0).pipe(T.Query("filter[sources]"))),
-          filter_team_ids_: S.optional(__S(0, __c0, 0).pipe(T.Query("filter[team_ids]"))),
+          filter_sources_: S.optional(
+            __S(0, __c0, 0).pipe(T.Query("filter[sources]"), T.CommaDelimited()),
+          ),
+          filter_team_ids_: S.optional(
+            __S(0, __c0, 0).pipe(T.Query("filter[team_ids]"), T.CommaDelimited()),
+          ),
           filter_connected_team_ids_: S.optional(
-            __S(0, __c0, 0).pipe(T.Query("filter[connected_team_ids]")),
+            __S(0, __c0, 0).pipe(T.Query("filter[connected_team_ids]"), T.CommaDelimited()),
           ),
           filter_connection_ids_: S.optional(
-            __S(0, __c0, 0).pipe(T.Query("filter[connection_ids]")),
+            __S(0, __c0, 0).pipe(T.Query("filter[connection_ids]"), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/team/connections", code: 200 })),
       ).annotate({ identifier: "ListTeamConnectionsRequest" });
@@ -120580,7 +120586,9 @@ function __c1643(j: number): any {
           include: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
           filter_keyword_: S.optional(S.String.pipe(T.Query("filter[keyword]"))),
           filter_me_: S.optional(S.Boolean.pipe(T.Query("filter[me]"))),
-          fields_team_: S.optional(__S(4416, __c138, 0).pipe(T.Query("fields[team]"))),
+          fields_team_: S.optional(
+            __S(4416, __c138, 0).pipe(T.Query("fields[team]"), T.CommaDelimited()),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/team", code: 200 })),
       ).annotate({ identifier: "ListTeamsRequest" });
     case 1:
@@ -123649,7 +123657,7 @@ function __c1752(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          include: S.optional(__S(4416, __c138, 0).pipe(T.Query())),
+          include: S.optional(__S(4416, __c138, 0).pipe(T.Query(), T.CommaDelimited())),
           data: __S(56065, __c1752, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/error-tracking/issues/search", code: 200 })),
       ).annotate({ identifier: "SearchIssuesRequest" });

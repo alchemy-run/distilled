@@ -1055,7 +1055,7 @@ function __c7(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           state: S.optional(S.String.pipe(T.Query())),
-          iids: S.optional(__S(184, __c23, 0).pipe(T.Query())),
+          iids: S.optional(__S(184, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           title: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           search_title: S.optional(S.String.pipe(T.Query())),
@@ -1460,7 +1460,7 @@ function __c22(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           state: S.optional(S.String.pipe(T.Query())),
-          iids: S.optional(__S(184, __c23, 0).pipe(T.Query())),
+          iids: S.optional(__S(184, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           title: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           search_title: S.optional(S.String.pipe(T.Query())),

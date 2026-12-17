@@ -437,7 +437,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          package_manager: S.optional(__S(112, __c7, 0).pipe(T.Query())),
+          package_manager: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects/{id}/dependencies", code: 200 })),

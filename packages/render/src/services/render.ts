@@ -13326,7 +13326,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/blueprints", code: 200 })),
@@ -13461,8 +13461,8 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           projectId: S.optional(S.String.pipe(T.Query())),
           includePreviews: S.optional(S.Boolean.pipe(T.Query())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
@@ -13496,7 +13496,7 @@ function __c88(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           domainType: S.optional(S.String.pipe(T.Query())),
           verificationStatus: S.optional(S.String.pipe(T.Query())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
@@ -13572,9 +13572,9 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           diskId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
@@ -13604,13 +13604,13 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/env-groups", code: 200 })),
@@ -13647,14 +13647,14 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          projectId: __S(16, __c2, 0).pipe(T.Query()),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          projectId: __S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/environments", code: 200 })),
@@ -13722,7 +13722,7 @@ function __c95(j: number): any {
           flowSlug: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           flowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           status: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           workflowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/flow-runs", code: 200 })),
@@ -13807,7 +13807,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           flowSlug: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           workflowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
@@ -13836,9 +13836,9 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Label()),
-          path: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          value: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          path: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          value: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/services/{serviceId}/headers", code: 200 })),
@@ -13910,7 +13910,7 @@ function __c103(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
+          status: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           startedBefore: S.optional(S.String.pipe(T.Query())),
@@ -13939,14 +13939,14 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          region: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          region: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/key-value", code: 200 })),
@@ -14087,8 +14087,8 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          resourceId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           state: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/maintenance", code: 200 })),
       ).annotate({ identifier: "ListMaintenanceRequest" });
@@ -14105,7 +14105,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           serviceId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -14273,15 +14273,15 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          region: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
-          suspended: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          region: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
+          suspended: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           includeReplicas: S.optional(S.Boolean.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -14544,12 +14544,12 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
@@ -14574,14 +14574,14 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          username: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          type: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          username: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          type: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/registrycredentials", code: 200 })),
@@ -14599,7 +14599,7 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           logStreamId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           resourceId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           setting: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
@@ -14621,9 +14621,9 @@ function __c128(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceId: S.String.pipe(T.Label()),
-          type: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
-          source: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          destination: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          type: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
+          source: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          destination: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/services/{serviceId}/routes", code: 200 })),
@@ -14652,7 +14652,7 @@ function __c129(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
+          status: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/sandbox-groups/{sandboxGroupId}/builds", code: 200 }),
         ),
@@ -14682,7 +14682,7 @@ function __c130(j: number): any {
           name: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
+          status: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes", code: 200 })),
       ).annotate({ identifier: "ListSandboxesRequest" });
     case 1:
@@ -14932,7 +14932,7 @@ function __c143(j: number): any {
           name: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
+          status: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/sandbox-groups/{sandboxGroupId}/snapshots", code: 200 }),
         ),
@@ -15000,17 +15000,17 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          type: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          env: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
-          region: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
-          suspended: S.optional(__S(1840, __c230, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          type: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          env: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
+          region: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
+          suspended: S.optional(__S(1840, __c230, 0).pipe(T.Query(), T.CommaDelimited())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           updatedBefore: S.optional(S.String.pipe(T.Query())),
           updatedAfter: S.optional(S.String.pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           includePreviews: S.optional(S.Boolean.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -15064,7 +15064,7 @@ function __c149(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           taskSlug: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           rootTaskRunId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           workflowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           project: S.optional(S.String.pipe(T.Query())),
@@ -15120,7 +15120,7 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           taskSlug: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           workflowId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
@@ -15230,7 +15230,7 @@ function __c154(j: number): any {
         S.Struct({
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
@@ -15253,10 +15253,10 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          workflowID: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          name: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          workflowID: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          environmentId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/workflows", code: 200 })),
@@ -15281,9 +15281,9 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          workflowID: S.optional(__S(16, __c2, 0).pipe(T.Query())),
-          workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          ownerId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          workflowID: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          workflowVersionId: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/workflowversions", code: 200 })),

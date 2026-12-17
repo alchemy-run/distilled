@@ -1544,9 +1544,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          report_type: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+          report_type: S.optional(__S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           scope: S.optional(S.String.pipe(T.Query())),
-          severity: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+          severity: S.optional(__S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           pipeline_id: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),

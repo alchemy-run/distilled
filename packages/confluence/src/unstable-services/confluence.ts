@@ -1932,7 +1932,7 @@ function __c27(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(__S(432, __c27, 0).pipe(T.Query())),
+          filter: S.optional(__S(432, __c27, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/databases/{id}/entries", code: 200 })),
       ).annotate({ identifier: "GetDatabaseEntriesRequest" });
     case 2:

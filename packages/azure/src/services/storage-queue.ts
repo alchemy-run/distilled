@@ -1544,7 +1544,7 @@ function __c8(j: number): any {
           prefix: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           xMsClientRequestId: S.optional(S.String.pipe(T.Header("x-ms-client-request-id"))),
         }).pipe(

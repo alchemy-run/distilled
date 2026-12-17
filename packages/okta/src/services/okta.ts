@@ -36965,7 +36965,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           emailDomainId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/api/v1/email-domains/{emailDomainId}", code: 200 }),
         ),
@@ -38395,7 +38395,7 @@ function __c211(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brandId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v1/brands/{brandId}/well-known-uris", code: 200 }),
         ),
@@ -39135,7 +39135,7 @@ function __c250(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brandId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/brands/{brandId}", code: 200 })),
       ).annotate({ identifier: "GetBrandRequest" });
   }
@@ -40165,7 +40165,7 @@ function __c290(j: number): any {
       return S.suspend(() =>
         S.Struct({
           emailDomainId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/email-domains/{emailDomainId}", code: 200 })),
       ).annotate({ identifier: "GetEmailDomainRequest" });
   }
@@ -40247,7 +40247,7 @@ function __c295(j: number): any {
         S.Struct({
           brandId: S.String.pipe(T.Label()),
           templateName: S.String.pipe(T.Label()),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -40293,7 +40293,7 @@ function __c297(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brandId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/brands/{brandId}/pages/error", code: 200 })),
       ).annotate({ identifier: "GetErrorPageRequest" });
   }
@@ -42174,7 +42174,7 @@ function __c407(j: number): any {
         S.Struct({
           brandId: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -42305,7 +42305,7 @@ function __c414(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brandId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v1/brands/{brandId}/pages/sign-in", code: 200 }),
         ),
@@ -43760,7 +43760,7 @@ function __c494(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
@@ -44118,7 +44118,7 @@ function __c512(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/email-domains", code: 200 })),
       ).annotate({ identifier: "ListEmailDomainsRequest" });
     case 1:
@@ -44172,7 +44172,7 @@ function __c515(j: number): any {
           brandId: S.String.pipe(T.Label()),
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v1/brands/{brandId}/templates/email", code: 200 }),
         ),
@@ -46949,7 +46949,7 @@ function __c663(j: number): any {
       return S.suspend(() =>
         S.Struct({
           emailDomainId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
           displayName: S.String,
           userName: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/email-domains/{emailDomainId}", code: 200 })),
@@ -50951,7 +50951,7 @@ function __c893(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query())),
+          expand: S.optional(__S(18528, __c579, 0).pipe(T.Query(), T.CommaDelimited())),
           displayName: S.String,
           userName: S.String,
           brandId: S.String,

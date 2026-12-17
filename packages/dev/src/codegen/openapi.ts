@@ -47,7 +47,13 @@
  */
 
 import { unionizeDiscriminators } from "./discriminators.ts";
-import { ERROR_BODIES_TRAIT, RAW_RESPONSE_TRAIT } from "./generator.ts";
+import {
+  COMMA_DELIMITED_TRAIT,
+  DEEP_OBJECT_TRAIT,
+  ERROR_BODIES_TRAIT,
+  QUERY_PARAMS_TRAIT,
+  RAW_RESPONSE_TRAIT,
+} from "./generator.ts";
 import { ADDITIONAL_PROPERTIES_TRAIT } from "./members.ts";
 import {
   isMechanicalOperationId,
@@ -68,7 +74,7 @@ import { UNSTABLE_TRAIT } from "./stability.ts";
 /** Member-level nullability (`S.NullOr` + `| null` via `SdkSpec.nullableTrait`). */
 export const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 /** Defined next to the generator, which emits binary bodies from it. */
-export { RAW_RESPONSE_TRAIT };
+export { COMMA_DELIMITED_TRAIT, DEEP_OBJECT_TRAIT, QUERY_PARAMS_TRAIT, RAW_RESPONSE_TRAIT };
 /**
  * Wire-matching rules for a generated error class (see
  * `SdkSpec.errorMatchersTrait` + `applyErrorMatchers`). The converter stamps
@@ -1592,6 +1598,11 @@ interface Param {
   name: string;
   required: boolean;
   description?: string;
+  /** OpenAPI 3 `style` / `explode`, as written (defaults applied by {@link queryStyleTrait}). */
+  style?: string;
+  explode?: boolean;
+  /** Swagger 2.0 `collectionFormat`, as written. */
+  collectionFormat?: string;
   schema: any;
 }
 
@@ -1621,8 +1632,39 @@ const normalizeParam = (ctx: Ctx, raw: any): Param | undefined => {
     name: p.name,
     required: p.required === true || p.in === "path",
     description: typeof p.description === "string" ? p.description : undefined,
+    ...(typeof p.style === "string" ? { style: p.style } : {}),
+    ...(typeof p.explode === "boolean" ? { explode: p.explode } : {}),
+    ...(typeof p.collectionFormat === "string" ? { collectionFormat: p.collectionFormat } : {}),
     schema,
   };
+};
+
+/**
+ * The serialization trait a query parameter needs beyond core's default (an
+ * object's keys dotted, a list's key repeated), from the shape it converted
+ * to:
+ *
+ * - a list with `style: form, explode: false`, or Swagger 2.0
+ *   `collectionFormat: csv`, is one comma-separated value. An absent
+ *   `collectionFormat` stays repeated: Azure Translator documents
+ *   `to=de&to=fr` for its unmarked arrays;
+ * - an object with `style: deepObject` goes in brackets;
+ * - an object with `style: form` and `explode` (the 3.x default for a query
+ *   parameter) sends its entries as their own parameters.
+ */
+const queryStyleTrait = (ctx: Ctx, p: Param, target: string): string | undefined => {
+  const type = ctx.shapes[target]?.type;
+  const list = type === "list";
+  const object = type === "structure" || type === "map";
+  if (ctx.version === "2.0") {
+    return list && p.collectionFormat === "csv" ? COMMA_DELIMITED_TRAIT : undefined;
+  }
+  const style = p.style ?? "form";
+  const explode = p.explode ?? style === "form";
+  if (list && style === "form" && !explode) return COMMA_DELIMITED_TRAIT;
+  if (object && style === "deepObject") return DEEP_OBJECT_TRAIT;
+  if (object && style === "form" && explode) return QUERY_PARAMS_TRAIT;
+  return undefined;
 };
 
 /**
@@ -2225,6 +2267,8 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           ...(p.required ? { "smithy.api#required": {} } : {}),
           ...(p.description ? { "smithy.api#documentation": p.description } : {}),
         };
+        const style = queryStyleTrait(ctx, p, conv.target);
+        if (style !== undefined) traits[style] = {};
         markIfSensitive(ctx, traits, {
           name: p.name,
           def: p.schema,

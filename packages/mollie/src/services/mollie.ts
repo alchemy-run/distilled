@@ -15626,7 +15626,7 @@ function __c35(j: number): any {
         S.Struct({
           sequenceType: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
-          amount: S.optional(__S(2864, __c179, 0).pipe(T.Query())),
+          amount: S.optional(__S(2864, __c179, 0).pipe(T.Query(), T.DeepObject())),
           resource: S.optional(S.String.pipe(T.Query())),
           billingCountry: S.optional(S.String.pipe(T.Query())),
           includeWallets: S.optional(S.String.pipe(T.Query())),
@@ -21493,7 +21493,7 @@ function __c252(j: number): any {
       return S.suspend(() =>
         S.Struct({
           locale: S.optional(S.String.pipe(T.Query())),
-          amount: S.optional(__S(2864, __c179, 0).pipe(T.Query())),
+          amount: S.optional(__S(2864, __c179, 0).pipe(T.Query(), T.DeepObject())),
           include: S.optional(S.String.pipe(T.Query())),
           sequenceType: S.optional(S.String.pipe(T.Query())),
           profileId: S.optional(S.String.pipe(T.Query())),

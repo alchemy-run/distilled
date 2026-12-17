@@ -1861,7 +1861,7 @@ function __c22(j: number): any {
           id: S.Number.pipe(T.Label()),
           accept_compressed: S.optional(S.Boolean.pipe(T.Query())),
           checkpoint_ns: S.optional(S.String.pipe(T.Query())),
-          channels: S.optional(__S(576, __c36, 0).pipe(T.Query())),
+          channels: S.optional(__S(576, __c36, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
