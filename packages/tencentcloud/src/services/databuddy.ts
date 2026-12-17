@@ -2952,6 +2952,9 @@ export interface TagItem {
   SourceType?: number | undefined;
   SecurityTypes?: StringList | undefined;
   MaskPolicy?: TagMaskPolicyBrief | undefined;
+  IsDeleted?: boolean | undefined;
+  DeletedBy?: string | undefined;
+  DeletedTime?: string | undefined;
 }
 export type TagItemList = Array<TagItem>;
 export interface ListTagsRsp {
@@ -12391,6 +12394,9 @@ function __c199(j: number): any {
           SourceType: S.optional(S.Number),
           SecurityTypes: S.optional(__S(32, __c1, 0)),
           MaskPolicy: S.optional(__S(6371, __c199, 3)),
+          IsDeleted: S.optional(S.Boolean),
+          DeletedBy: S.optional(S.String),
+          DeletedTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TagItem" });
     case 5:
