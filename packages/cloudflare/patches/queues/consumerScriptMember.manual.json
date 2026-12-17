@@ -1,0 +1,15 @@
+{
+  "description": "getConsumer and listConsumers name a worker consumer's script as `script` on the wire, while createConsumer and replaceConsumer echo `script_name` (live: GET /accounts/{id}/queues/{queue_id}/consumers/{consumer_id} returns {\"consumer_id\":…,\"script\":\"my-worker\",\"type\":\"worker\",…}). openapi.json types every response with MqWorkerConsumerResponse (`script_name` only), and the generated struct names its wire key explicitly, so the key dictionary's `script` spelling never applies and `scriptName` decodes as undefined. Declare `script` too, so a consumer read carries its script under one of the two members.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.queues#MqWorkerConsumerResponse/members/script",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Name of the consumer's Worker, as getConsumer and listConsumers return it. createConsumer and replaceConsumer return it as `scriptName` instead."
+        }
+      }
+    }
+  ]
+}

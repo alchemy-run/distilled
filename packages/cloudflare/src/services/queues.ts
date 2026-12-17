@@ -528,6 +528,8 @@ export interface WorkerConsumerResponse {
   scriptName?: string | null | undefined;
   settings?: WorkerConsumerResponseSettings | null | undefined;
   type?: WorkerConsumerResponseType | null | undefined;
+  /** Name of the consumer's Worker, as getConsumer and listConsumers return it. createConsumer and replaceConsumer return it as `scriptName` instead. */
+  script?: string | null | undefined;
 }
 export interface HttpConsumerResponseSettings {
   /** The maximum number of messages to include in a batch. */
@@ -2076,6 +2078,7 @@ function __c11(j: number): any {
           scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
           settings: S.optional(S.NullOr(__S(176, __c11, 0))),
           type: S.optional(S.NullOr(S.String)),
+          script: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WorkerConsumerResponse" });
     case 2:
