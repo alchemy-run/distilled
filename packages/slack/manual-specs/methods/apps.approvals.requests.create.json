@@ -1,0 +1,56 @@
+{
+  "desc": "Asks the admins of a team to approve installing an app.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go",
+  "operation_id": "createApprovalRequest",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": ["app"],
+    "properties": {
+      "app": {
+        "type": "string",
+        "desc": "The app to request approval for."
+      },
+      "bot_scopes": {
+        "type": "string",
+        "desc": "Comma-separated bot scopes the install will ask for."
+      },
+      "reason": {
+        "type": "string",
+        "desc": "Why the app is needed, shown to the admin."
+      },
+      "domains": {
+        "type": "array",
+        "desc": "Domains a Slack-hosted app may call.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "team_id": {
+        "type": "string",
+        "desc": "The workspace to request approval on. Omit it for the org."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "request_id": {
+        "type": "string",
+        "desc": "The request that was created."
+      }
+    }
+  },
+  "errors": {
+    "app_not_found": {
+      "desc": "The specified app was not found."
+    },
+    "invalid_app_id": {
+      "desc": "The app ID passed in was invalid."
+    },
+    "no_permission": {
+      "desc": "The token's user may not manage this app."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "desc": "Makes a user a collaborator on an app.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/collaborators.go",
+  "operation_id": "addAppCollaborator",
+  "args": {
+    "type": "object",
+    "required": ["app_id"],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "desc": "The app."
+      },
+      "user_id": {
+        "type": "string",
+        "desc": "The collaborator, by user ID. Give this or `user_email`."
+      },
+      "user_email": {
+        "type": "string",
+        "desc": "The collaborator, by email."
+      },
+      "permission_type": {
+        "type": "string",
+        "desc": "`owner` or `reader`."
+      }
+    }
+  },
+  "output": null,
+  "errors": {
+    "app_not_found": {
+      "desc": "The specified app was not found."
+    },
+    "invalid_app_id": {
+      "desc": "The app ID passed in was invalid."
+    },
+    "no_permission": {
+      "desc": "The token's user may not manage this app."
+    },
+    "user_already_owner": {
+      "desc": "The user is already a collaborator."
+    },
+    "cannot_add_owner": {
+      "desc": "The user can't be added."
+    },
+    "cannot_remove_owner": {
+      "desc": "The user can't be removed."
+    }
+  }
+}

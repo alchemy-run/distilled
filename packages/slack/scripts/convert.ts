@@ -51,6 +51,10 @@ import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
 const rootDir = path.resolve(import.meta.dirname, "..");
 const specsDir = resolveSpecPath(rootDir, "specs/spec-mirror-slack/specs");
 const methodsDir = path.join(specsDir, "methods");
+// Methods Slack serves but does not document, hand-authored in the docs'
+// own page format (see "Undocumented methods" below).
+const manualDir = path.join(rootDir, "manual-specs");
+const manualMethodsDir = path.join(manualDir, "methods");
 const outDir = path.join(rootDir, ".generated-specs");
 
 // ============================================================================
@@ -179,6 +183,9 @@ const toOpenApiSchema = (node: DocsSchema | undefined): Record<string, any> => {
   for (const k of KEPT_KEYWORDS) {
     if (node[k] !== undefined) out[k] = node[k];
   }
+  // Manual pages mark the tokens a method returns, which no name pattern
+  // catches (`api_access_tokens.bot`).
+  if (node.sensitive === true) out["x-sensitive"] = true;
   return out;
 };
 
@@ -247,6 +254,21 @@ interface MethodPage {
     readonly properties?: Record<string, DocsSchema>;
   } | null;
   readonly errors?: Record<string, { readonly desc?: string }>;
+  /**
+   * Manual pages only: where the method's shape was read from, in place of
+   * the docs.slack.dev reference link.
+   */
+  readonly source?: string;
+  /**
+   * Manual pages only: the operation's name, where the one derived from the
+   * method name reads badly (`apps.developerInstall` → `installDeveloper`).
+   */
+  readonly operation_id?: string;
+  /** Manual pages only: request headers the method reads, as inputs. */
+  readonly headers?: {
+    readonly required?: readonly string[];
+    readonly properties?: Record<string, DocsSchema>;
+  };
 }
 
 /** `lists` → `Lists` — model/service naming. */
@@ -282,7 +304,11 @@ const buildDescription = (name: string, page: MethodPage): string => {
         errors.map(([slug, e]) => `  - \`${slug}\`${e?.desc ? ` — ${e.desc}` : ""}`).join("\n"),
     );
   }
-  parts.push(`See https://docs.slack.dev/reference/methods/${name}`);
+  parts.push(
+    page.source
+      ? `Undocumented by Slack: this is the method the Slack CLI calls. See ${page.source}`
+      : `See https://docs.slack.dev/reference/methods/${name}`,
+  );
   return parts.filter((p) => p.length > 0).join("\n\n");
 };
 
@@ -300,7 +326,8 @@ const buildOperation = (
   const segments = name.split(".");
   const action = segments.at(-1)!;
   const object = segments.length > 2 ? segments.slice(1, -1) : [segments[0]!];
-  const operationId = /[A-Z]/.test(action) ? action : [...object, action].join("_");
+  const operationId =
+    page.operation_id ?? (/[A-Z]/.test(action) ? action : [...object, action].join("_"));
 
   const argEntries = Object.entries(page.args?.properties ?? {})
     .filter(
@@ -344,20 +371,39 @@ const buildOperation = (
     },
   };
 
+  const headerParameters = Object.entries(page.headers?.properties ?? {}).map(
+    ([headerName, schema]) => {
+      const converted = toOpenApiSchema(schema);
+      const description = converted.description;
+      delete converted.description;
+      return {
+        name: headerName,
+        in: "header",
+        required: (page.headers?.required ?? []).includes(headerName),
+        ...(description ? { description } : {}),
+        schema: converted,
+      };
+    },
+  );
+  if (headerParameters.length > 0) operation.parameters = headerParameters;
+
   if (httpMethod === "get") {
     if (argEntries.length > 0) {
-      operation.parameters = argEntries.map(([argName, schema]) => {
-        const converted = toOpenApiSchema(schema);
-        const description = converted.description;
-        delete converted.description;
-        return {
-          name: argName,
-          in: "query",
-          required: requiredArgs.includes(argName),
-          ...(description ? { description } : {}),
-          schema: converted,
-        };
-      });
+      operation.parameters = [
+        ...headerParameters,
+        ...argEntries.map(([argName, schema]) => {
+          const converted = toOpenApiSchema(schema);
+          const description = converted.description;
+          delete converted.description;
+          return {
+            name: argName,
+            in: "query",
+            required: requiredArgs.includes(argName),
+            ...(description ? { description } : {}),
+            schema: converted,
+          };
+        }),
+      ];
     }
   } else if (argEntries.length > 0) {
     // Form-encoding is Slack's universal input encoding; JSON is the opt-in
@@ -557,15 +603,40 @@ if (!fs.existsSync(indexPath)) {
     `${indexPath} not found — run \`pnpm --filter @distilled.cloud/slack run specs:fetch\``,
   );
 }
-const index = JSON.parse(fs.readFileSync(indexPath, "utf-8")) as ReadonlyArray<{
+interface IndexEntry {
   readonly name: string;
   readonly family?: readonly string[];
-}>;
+}
+const docsIndex = JSON.parse(fs.readFileSync(indexPath, "utf-8")) as ReadonlyArray<IndexEntry>;
+
+// Undocumented methods. Slack's own CLI installs apps, logs in and manages
+// developer sandboxes through methods the reference never lists. Their pages
+// are written by hand from the CLI's source (`source` on each page), in the
+// docs' page format, so they convert exactly like a documented method. A
+// method the docs later pick up fails the convert here, so the manual page
+// is deleted rather than silently shadowing the documented one.
+const manualIndexPath = path.join(manualDir, "methods.json");
+const manualIndex = fs.existsSync(manualIndexPath)
+  ? (JSON.parse(fs.readFileSync(manualIndexPath, "utf-8")) as ReadonlyArray<IndexEntry>)
+  : [];
+const documented = new Set(docsIndex.map((entry) => entry.name));
+for (const entry of manualIndex) {
+  if (documented.has(entry.name)) {
+    throw new Error(
+      `manual-specs/methods/${entry.name}.json: Slack now documents this method. Delete the manual page.`,
+    );
+  }
+}
+const manual = new Set(manualIndex.map((entry) => entry.name));
+const index = [...docsIndex, ...manualIndex];
 
 const families = new Map<string, Array<{ name: string; page: MethodPage }>>();
 let missingPages = 0;
 for (const entry of index) {
-  const pagePath = path.join(methodsDir, `${entry.name}.json`);
+  const pagePath = path.join(
+    manual.has(entry.name) ? manualMethodsDir : methodsDir,
+    `${entry.name}.json`,
+  );
   if (!fs.existsSync(pagePath)) {
     console.warn(`   ⚠️  no downloaded page for ${entry.name} — skipping`);
     missingPages++;
@@ -625,6 +696,9 @@ for (const family of [...families.keys()].sort()) {
     // Slack failures are `ok: false` envelopes at HTTP 200 — there is
     // nothing per-status to type; the protocol dispatches the error slug.
     statusToErrorClass: {},
+    // Only manual pages declare header inputs (the CLI login methods read
+    // the `User-Agent`); the docs' pages declare none.
+    headerParams: true,
     // stars.list is marked deprecated upstream but still answers; its doc
     // comment carries the notice instead of the operation disappearing.
     skipDeprecated: false,

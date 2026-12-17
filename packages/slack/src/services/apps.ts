@@ -53,6 +53,45 @@ export class AccessTokenExchangeFailed
     [{ body: { "/error": "access_token_exchange_failed" } }],
   ) {}
 
+/** `app_approval_request_denied` -- An admin denied the request to install this app. */
+export class AppApprovalRequestDenied
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AppApprovalRequestDenied>()("AppApprovalRequestDenied", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "app_approval_request_denied" } }],
+  ) {}
+
+/** `app_approval_request_eligible` -- Installing this app needs an admin's approval, and no request has been made yet. Create one with `apps.approvals.requests.create`. */
+export class AppApprovalRequestEligible
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AppApprovalRequestEligible>()("AppApprovalRequestEligible", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "app_approval_request_eligible" } }],
+  ) {}
+
+/** `app_approval_request_pending` -- A request to approve this app is waiting for an admin. */
+export class AppApprovalRequestPending
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AppApprovalRequestPending>()("AppApprovalRequestPending", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "app_approval_request_pending" } }],
+  ) {}
+
 /** `app_edit_disabled` -- The app cannot be edited. */
 export class AppEditDisabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -105,6 +144,19 @@ export class AppNotHosted
     [{ body: { "/error": "app_not_hosted" } }],
   ) {}
 
+/** `app_not_installed` -- The app is not installed on that team. */
+export class AppNotInstalled
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AppNotInstalled>()("AppNotInstalled", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "app_not_installed" } }],
+  ) {}
+
 /** `app_not_managed` -- The specified app is not currently managed by any manager app. */
 export class AppNotManaged
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -116,6 +168,19 @@ export class AppNotManaged
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "app_not_managed" } }],
+  ) {}
+
+/** `app_not_org_ready` -- The app is not enabled for org-wide installs. */
+export class AppNotOrgReady
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AppNotOrgReady>()("AppNotOrgReady", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "app_not_org_ready" } }],
   ) {}
 
 /** `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only set icons for apps that it originally created via apps.manifest.create. */
@@ -194,6 +259,19 @@ export class ClientIdTokenMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "client_id_token_mismatch" } }],
+  ) {}
+
+/** `cli_update_required` -- The CLI version in the `User-Agent` is older than Slack supports. */
+export class CliUpdateRequired
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<CliUpdateRequired>()("CliUpdateRequired", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "cli_update_required" } }],
   ) {}
 
 /** `datastore_error` -- Datastore error */
@@ -500,6 +578,32 @@ export class InsecureRequest
     [{ body: { "/error": "insecure_request" } }],
   ) {}
 
+/** `installation_denied` -- The install was denied. */
+export class InstallationDenied
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InstallationDenied>()("InstallationDenied", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "installation_denied" } }],
+  ) {}
+
+/** `installation_failed` -- The install failed. */
+export class InstallationFailed
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InstallationFailed>()("InstallationFailed", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "installation_failed" } }],
+  ) {}
+
 /** `invalid_app` -- App ID provided is not valid for team and user. */
 export class InvalidApp
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -550,6 +654,19 @@ export class InvalidArguments
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "invalid_arguments" } }],
+  ) {}
+
+/** `invalid_challenge` -- The challenge does not match the ticket. */
+export class InvalidChallenge
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidChallenge>()("InvalidChallenge", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "invalid_challenge" } }],
   ) {}
 
 /** `invalid_client_id` -- Value passed for `client_id` was invalid. */
@@ -734,6 +851,19 @@ export class MissingArguments
     [{ body: { "/error": "missing_arguments" } }],
   ) {}
 
+/** `missing_challenge` -- No challenge was given. */
+export class MissingChallenge
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MissingChallenge>()("MissingChallenge", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "missing_challenge" } }],
+  ) {}
+
 /** `missing_scope` -- The token provided doesn't have the required scopes. */
 export class MissingScope
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -851,6 +981,19 @@ export class PublishedAppOnly
     [{ body: { "/error": "published_app_only" } }],
   ) {}
 
+/** `request_id_or_app_id_is_required` -- Neither a request nor an app was named. */
+export class RequestIdOrAppIdIsRequired
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RequestIdOrAppIdIsRequired>()("RequestIdOrAppIdIsRequired", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "request_id_or_app_id_is_required" } }],
+  ) {}
+
 /** `restricted_plan_level` -- Feature is not available on this team */
 export class RestrictedPlanLevel
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -864,6 +1007,19 @@ export class RestrictedPlanLevel
     [{ body: { "/error": "restricted_plan_level" } }],
   ) {}
 
+/** `scopes_exceed_app_config` -- The requested scopes are not all in the app's manifest. */
+export class ScopesExceedAppConfig
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScopesExceedAppConfig>()("ScopesExceedAppConfig", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "scopes_exceed_app_config" } }],
+  ) {}
+
 /** `socket_mode_not_enabled` -- Socket mode is not enabled in manifest. */
 export class SocketModeNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -875,6 +1031,19 @@ export class SocketModeNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "socket_mode_not_enabled" } }],
+  ) {}
+
+/** `team_not_on_enterprise` -- The workspace in `team_id` does not belong to the app's Enterprise org. */
+export class TeamNotOnEnterprise
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<TeamNotOnEnterprise>()("TeamNotOnEnterprise", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "team_not_on_enterprise" } }],
   ) {}
 
 /** `team_quota_exceeded` -- Total number of requests exceeded team quota. */
@@ -927,6 +1096,19 @@ export class UnableToOpenFile
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "unable_to_open_file" } }],
+  ) {}
+
+/** `uninstall_required` -- The app must be uninstalled before it can be deleted. */
+export class UninstallRequired
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UninstallRequired>()("UninstallRequired", {
+      message: S.String,
+      needed: /*@__PURE__*/ S.optional(S.String),
+      provided: /*@__PURE__*/ S.optional(S.String),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "uninstall_required" } }],
   ) {}
 
 /** `unknown_method` -- This method does not exist */
@@ -1015,12 +1197,40 @@ export interface BulkPutResponse {
   /** attribute names and values of the items that failed to be processed */
   failed_items?: BulkPutResponseFailedItemsList | undefined;
 }
+export interface CancelApprovalRequestRequest {
+  /** The app whose request to cancel. */
+  app_id: string;
+}
+export interface CancelApprovalRequestResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
 export interface ConnectionsOpenRequest {}
 export interface ConnectionsOpenResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** The URL to connect to. */
   url: string;
+}
+/** Domains a Slack-hosted app may call. */
+export type CreateApprovalRequestRequestDomainsList = Array<string>;
+export interface CreateApprovalRequestRequest {
+  /** The app to request approval for. */
+  app: string;
+  /** Comma-separated bot scopes the install will ask for. */
+  bot_scopes?: string | undefined;
+  /** Why the app is needed, shown to the admin. */
+  reason?: string | undefined;
+  /** Domains a Slack-hosted app may call. */
+  domains?: CreateApprovalRequestRequestDomainsList | undefined;
+  /** The workspace to request approval on. Omit it for the org. */
+  team_id?: string | undefined;
+}
+export interface CreateApprovalRequestResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** The request that was created. */
+  request_id?: string | undefined;
 }
 export interface CreateManifestRequest {
   /** A JSON app manifest encoded as a string. This manifest **must** use a valid [app manifest schema - read our guide to creating one](/app-manifests/configuring-apps-with-app-manifests#fields). */
@@ -1108,6 +1318,14 @@ export interface DatastoreQueryResponse {
   /** Pagination metadata. An empty `next_cursor` means the last page. */
   response_metadata?: DatastoreQueryResponseResponseMetadata | undefined;
 }
+export interface DeleteAppRequest {
+  /** The app to delete. */
+  app_id: string;
+}
+export interface DeleteAppResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
 export interface DeleteAuthExternalRequest {
   /** The id of the app whose tokens you want to delete */
   app_id?: string | undefined;
@@ -1139,6 +1357,40 @@ export interface DeleteManifestResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
 }
+export interface ExchangeAuthTicketRequest {
+  /** Slack answers this method only for its own CLI: send `slack-cli/<version> (os: <os>)` with a version Slack still supports (`v4.16.0` or later). Any other value fails with `internal_error`, and an old version with `cli_update_required`. */
+  userAgent: string;
+  /** The ticket. */
+  ticket: string;
+  /** The code Slack showed the person after they approved the ticket. */
+  challenge: string;
+  /** The CLI version, as in the `User-Agent`. */
+  slack_cli_version?: string | undefined;
+}
+export interface ExchangeAuthTicketResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** Whether the login is complete. */
+  is_ready?: boolean | undefined;
+  /** User token for the developer APIs (`xoxe.xoxp-`). It expires at `exp`. */
+  token?: string | Redacted.Redacted<string> | undefined;
+  /** Refresh token (`xoxe-`) for `tooling.tokens.rotate`. Absent for a service token. */
+  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  /** When `token` expires, in Unix seconds. */
+  exp?: number | undefined;
+  /** The team the person logged in to. */
+  team_id?: string | undefined;
+  /** Its name. */
+  team_name?: string | undefined;
+  /** Its domain. */
+  team_domain?: string | undefined;
+  /** The person who logged in. */
+  user_id?: string | undefined;
+  /** The Enterprise org, when the team belongs to one. */
+  enterprise_id?: string | undefined;
+  /** Whether the login is to an Enterprise org rather than a workspace. */
+  is_enterprise_install?: boolean | undefined;
+}
 export interface ExportManifestRequest {
   /** The ID of the app whose configuration you want to export as a manifest. */
   app_id: string;
@@ -1147,6 +1399,66 @@ export interface ExportManifestResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   manifest: unknown;
+}
+export interface GenerateAuthTicketRequest {
+  /** Slack answers this method only for its own CLI: send `slack-cli/<version> (os: <os>)` with a version Slack still supports (`v4.16.0` or later). Any other value fails with `internal_error`, and an old version with `cli_update_required`. */
+  userAgent: string;
+  /** The CLI version, as in the `User-Agent`. */
+  slack_cli_version?: string | undefined;
+  /** Issue a long-lived service token with no refresh token, for CI. */
+  no_rotation?: boolean | undefined;
+}
+export interface GenerateAuthTicketResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** The ticket to paste after `/slackauthticket`. */
+  ticket: string;
+}
+/** The apps to look up. */
+export type GetAppStatusRequestAppIdsList = Array<string>;
+export interface GetAppStatusRequest {
+  /** The apps to look up. */
+  app_ids: GetAppStatusRequestAppIdsList;
+  /** The team to report on. Defaults to the token's team. */
+  team_id?: string | undefined;
+}
+export interface GetAppStatusResponseAppsItemEnterpriseGrantsItem {
+  /** Workspace ID. */
+  workspace_id?: string | undefined;
+  /** Workspace domain. */
+  workspace_domain?: string | undefined;
+}
+/** Workspaces of the org the app is granted to. */
+export type GetAppStatusResponseAppsItemEnterpriseGrantsList =
+  Array<GetAppStatusResponseAppsItemEnterpriseGrantsItem>;
+export interface GetAppStatusResponseAppsItem {
+  /** The app. */
+  app_id: string;
+  /** Whether the app is installed on the team. */
+  is_installed: boolean;
+  /** Whether Slack hosts the app's code. */
+  is_hosted?: boolean | undefined;
+  /** Workspaces of the org the app is granted to. */
+  enterprise_grants?: GetAppStatusResponseAppsItemEnterpriseGrantsList | undefined;
+}
+/** One entry per app. */
+export type GetAppStatusResponseAppsList = Array<GetAppStatusResponseAppsItem>;
+/** The team reported on. */
+export interface GetAppStatusResponseTeam {
+  /** Team ID. */
+  team_id?: string | undefined;
+  /** Team domain. */
+  team_domain?: string | undefined;
+  /** Whether the team is an Enterprise org. */
+  is_enterprise?: boolean | undefined;
+}
+export interface GetAppStatusResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** One entry per app. */
+  apps: GetAppStatusResponseAppsList;
+  /** The team reported on. */
+  team?: GetAppStatusResponseTeam | undefined;
 }
 export interface GetAuthExternalRequest {
   /** The id of the token you want to get the token for */
@@ -1176,6 +1488,39 @@ export interface GetDatastoreResponse {
   datastore?: string | undefined;
   /** attribute names and values of the item */
   item?: GetDatastoreResponseItemMap | undefined;
+}
+/** Bot scopes to grant. They must be within the scopes the app's manifest declares. */
+export type InstallDeveloperAppRequestBotScopesList = Array<string>;
+/** Domains a Slack-hosted app may call. */
+export type InstallDeveloperAppRequestOutgoingDomainsList = Array<string>;
+export interface InstallDeveloperAppRequest {
+  /** The app to install. */
+  app_id: string;
+  /** Bot scopes to grant. They must be within the scopes the app's manifest declares. */
+  bot_scopes?: InstallDeveloperAppRequestBotScopesList | undefined;
+  /** Domains a Slack-hosted app may call. */
+  outgoing_domains?: InstallDeveloperAppRequestOutgoingDomainsList | undefined;
+  /** For an app created on an Enterprise org: the workspace to grant the app to, or the org's ID for every workspace. Omit it for an app created on a workspace. */
+  team_id?: string | undefined;
+}
+/** The tokens the install issued. */
+export interface InstallDeveloperAppResponseApiAccessTokens {
+  /** Bot token (`xoxb-`). */
+  bot?: string | Redacted.Redacted<string> | undefined;
+  /** App-level token (`xapp-`). */
+  app_level?: string | Redacted.Redacted<string> | undefined;
+  /** User token (`xoxp-`), when the app asks for user scopes. */
+  user?: string | Redacted.Redacted<string> | undefined;
+}
+export interface InstallDeveloperAppResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** The installed app. */
+  app_id?: string | undefined;
+  /** The tokens the install issued. */
+  api_access_tokens?: InstallDeveloperAppResponseApiAccessTokens | undefined;
+  /** The team whose approval is missing, on an `app_approval_request_*` error. */
+  team_id?: string | undefined;
 }
 /** The direction you want the data sorted by (always by timestamp) */
 export type ListActivitiesRequestSortDirection = "asc" | "desc";
@@ -1216,6 +1561,39 @@ export interface ListActivitiesResponse {
   activities: ListActivitiesResponseActivitiesList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
   response_metadata?: DatastoreQueryResponseResponseMetadata | undefined;
+}
+/** More workspaces of the org to search. */
+export type ListApprovalRequestsRequestRequestedTeamsList = Array<string>;
+export interface ListApprovalRequestsRequest {
+  /** The app. */
+  app_id: string;
+  /** More workspaces of the org to search. */
+  requested_teams?: ListApprovalRequestsRequestRequestedTeamsList | undefined;
+}
+export interface ListApprovalRequestsResponseRequestsItem {
+  /** Request ID. */
+  id: string;
+  /** The team that resolves the request. */
+  team_id: string;
+  /** `pending`, `approved`, `denied` or `cancelled`. */
+  status: string;
+  /** Whether the token's user may install the app on this team without anyone else's approval. */
+  can_self_approve?: boolean | undefined;
+  /** When the request was made, in Unix seconds. */
+  date_created?: number | undefined;
+  /** When the request was resolved, in Unix seconds. */
+  date_resolved?: number | undefined;
+  /** Who cancelled it: `user`, `admin` or `system`. */
+  cancelled_by?: string | undefined;
+}
+/** One request per team that has one. */
+export type ListApprovalRequestsResponseRequestsList =
+  Array<ListApprovalRequestsResponseRequestsItem>;
+export interface ListApprovalRequestsResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** One request per team that has one. */
+  requests: ListApprovalRequestsResponseRequestsList;
 }
 export interface ListEventAuthorizationsRequest {
   event_context: string;
@@ -1296,6 +1674,16 @@ export interface UninstallAppResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   uninstalled: boolean;
+}
+export interface UninstallDeveloperAppRequest {
+  /** The app to uninstall. */
+  app_id: string;
+  /** The team to uninstall it from. */
+  team_id?: string | undefined;
+}
+export interface UninstallDeveloperAppResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
 }
 /** attribute names and values to be updated */
 export type UpdateDatastoreRequestItemMap = { [key: string]: unknown | undefined };
@@ -1382,8 +1770,8 @@ export const bulkDelete: API.OperationMethod<
   BulkDeleteError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<BulkDeleteRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<BulkDeleteResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<BulkDeleteRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<BulkDeleteResponse>,
   errors: [
     AccessDenied,
     AppNotHosted,
@@ -1427,8 +1815,8 @@ export const bulkGet: API.OperationMethod<
   BulkGetError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<BulkGetRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<BulkGetResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<BulkGetRequest>,
+  output: __S(153, __c19, 1) as any as S.Schema<BulkGetResponse>,
   errors: [
     AccessDenied,
     AppNotHosted,
@@ -1472,8 +1860,8 @@ export const bulkPut: API.OperationMethod<
   BulkPutError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<BulkPutRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<BulkPutResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<BulkPutRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<BulkPutResponse>,
   errors: [
     AccessDenied,
     AppNotHosted,
@@ -1496,6 +1884,35 @@ export const bulkPut: API.OperationMethod<
   span: "BulkPut",
 }));
 
+export type CancelApprovalRequestError =
+  | AppNotFound
+  | InvalidAppId
+  | NoPermission
+  | RequestIdOrAppIdIsRequired
+  | SlackOpError;
+/** Cancels the token's user's pending request to have an app approved. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. - `request_id_or_app_id_is_required` -- Neither a request nor an app was named. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+export const cancelApprovalRequest: API.OperationMethod<
+  CancelApprovalRequestRequest,
+  CancelApprovalRequestResponse,
+  CancelApprovalRequestError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(184, __c23, 0) as any as S.Schema<CancelApprovalRequestRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<CancelApprovalRequestResponse>,
+  errors: [
+    AppNotFound,
+    InvalidAppId,
+    NoPermission,
+    RequestIdOrAppIdIsRequired,
+    SlackError,
+    SlackRateLimited,
+  ],
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelApprovalRequest",
+}));
+
 export type ConnectionsOpenError = ForbiddenTeam | InsecureRequest | MissingArgs | SlackOpError;
 /** Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive events and interactive payloads over. Rate limit tier: 3 Method-specific errors (each a typed error named after its slug): - `forbidden_team` -- The authenticated team cannot use this API - `insecure_request` -- The method was not called via a `POST` request. - `internal_error` -- An unexpected exception with the service has occurred. - `invalid_auth` -- The provided [app-level token](/authentication/tokens#app) wasn't valid. - `missing_args` -- An [app-level token](/authentication/tokens#app) wasn't provided. See https://docs.slack.dev/reference/methods/apps.connections.open */
 export const connectionsOpen: API.OperationMethod<
@@ -1504,13 +1921,30 @@ export const connectionsOpen: API.OperationMethod<
   ConnectionsOpenError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ConnectionsOpenRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<ConnectionsOpenResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<ConnectionsOpenRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<ConnectionsOpenResponse>,
   errors: [ForbiddenTeam, InsecureRequest, MissingArgs, SlackError, SlackRateLimited],
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConnectionsOpen",
+}));
+
+export type CreateApprovalRequestError = AppNotFound | InvalidAppId | NoPermission | SlackOpError;
+/** Asks the admins of a team to approve installing an app. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+export const createApprovalRequest: API.OperationMethod<
+  CreateApprovalRequestRequest,
+  CreateApprovalRequestResponse,
+  CreateApprovalRequestError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c26, 0) as any as S.Schema<CreateApprovalRequestRequest>,
+  output: __S(209, __c26, 1) as any as S.Schema<CreateApprovalRequestResponse>,
+  errors: [AppNotFound, InvalidAppId, NoPermission, SlackError, SlackRateLimited],
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateApprovalRequest",
 }));
 
 export type CreateManifestError =
@@ -1544,8 +1978,8 @@ export const createManifest: API.OperationMethod<
   CreateManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<CreateManifestRequest>,
-  output: __S(30, __c7, 2) as any as S.Schema<CreateManifestResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<CreateManifestRequest>,
+  output: __S(218, __c27, 2) as any as S.Schema<CreateManifestResponse>,
   errors: [
     DynamicClientRegistrationFailed,
     DynamicClientRegistrationInvalidRedirectUri,
@@ -1597,8 +2031,8 @@ export const datastoreCount: API.OperationMethod<
   DatastoreCountError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<DatastoreCountRequest>,
-  output: __S(33, __c8, 1) as any as S.Schema<DatastoreCountResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DatastoreCountRequest>,
+  output: __S(225, __c28, 1) as any as S.Schema<DatastoreCountResponse>,
   errors: [
     AccessDenied,
     AppNotHosted,
@@ -1640,8 +2074,8 @@ export const datastoreQuery: API.PaginatedOperationMethod<
   DatastoreQueryResponseItemsItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<DatastoreQueryRequest>,
-    output: __S(37, __c9, 1) as any as S.Schema<DatastoreQueryResponse>,
+    input: __S(232, __c29, 0) as any as S.Schema<DatastoreQueryRequest>,
+    output: __S(233, __c29, 1) as any as S.Schema<DatastoreQueryResponse>,
     errors: [
       AccessDenied,
       AppNotHosted,
@@ -1671,6 +2105,35 @@ export const datastoreQuery: API.PaginatedOperationMethod<
   slackPaginate,
 ) as any;
 
+export type DeleteAppError =
+  | AppNotFound
+  | InvalidAppId
+  | NoPermission
+  | UninstallRequired
+  | SlackOpError;
+/** Permanently deletes an app the token's user owns. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. - `uninstall_required` -- The app must be uninstalled before it can be deleted. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+export const deleteApp: API.OperationMethod<
+  DeleteAppRequest,
+  DeleteAppResponse,
+  DeleteAppError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<DeleteAppResponse>,
+  errors: [
+    AppNotFound,
+    InvalidAppId,
+    NoPermission,
+    UninstallRequired,
+    SlackError,
+    SlackRateLimited,
+  ],
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteApp",
+}));
+
 export type DeleteAuthExternalError =
   | AppNotFound
   | InvalidArgs
@@ -1687,8 +2150,8 @@ export const deleteAuthExternal: API.OperationMethod<
   DeleteAuthExternalError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<DeleteAuthExternalRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<DeleteAuthExternalResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<DeleteAuthExternalRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<DeleteAuthExternalResponse>,
   errors: [
     AppNotFound,
     InvalidArgs,
@@ -1724,8 +2187,8 @@ export const deleteDatastore: API.OperationMethod<
   DeleteDatastoreError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<DeleteDatastoreRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<DeleteDatastoreResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<DeleteDatastoreRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<DeleteDatastoreResponse>,
   errors: [
     AccessDenied,
     AppNotHosted,
@@ -1760,8 +2223,8 @@ export const deleteManifest: API.OperationMethod<
   DeleteManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<DeleteManifestRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<DeleteManifestResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<DeleteManifestRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<DeleteManifestResponse>,
   errors: [
     AppNotEligible,
     AppNotFound,
@@ -1776,6 +2239,27 @@ export const deleteManifest: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteManifest",
+}));
+
+export type ExchangeAuthTicketError =
+  | CliUpdateRequired
+  | InvalidChallenge
+  | MissingChallenge
+  | SlackOpError;
+/** Finishes a login started by `apps.hosted.generateAuthTicket`. Until the person has approved the ticket, or when the challenge is wrong, it answers `ok: true` with `is_ready: false` and no token. Takes no token. Method-specific errors (each a typed error named after its slug): - `invalid_challenge` -- The challenge does not match the ticket. - `missing_challenge` -- No challenge was given. - `cli_update_required` -- The CLI version in the `User-Agent` is older than Slack supports. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/auth.go */
+export const exchangeAuthTicket: API.OperationMethod<
+  ExchangeAuthTicketRequest,
+  ExchangeAuthTicketResponse,
+  ExchangeAuthTicketError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(280, __c35, 0) as any as S.Schema<ExchangeAuthTicketRequest>,
+  output: __S(281, __c35, 1) as any as S.Schema<ExchangeAuthTicketResponse>,
+  errors: [CliUpdateRequired, InvalidChallenge, MissingChallenge, SlackError, SlackRateLimited],
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExchangeAuthTicket",
 }));
 
 export type ExportManifestError =
@@ -1794,8 +2278,8 @@ export const exportManifest: API.OperationMethod<
   ExportManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<ExportManifestRequest>,
-  output: __S(61, __c15, 1) as any as S.Schema<ExportManifestResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<ExportManifestRequest>,
+  output: __S(289, __c36, 1) as any as S.Schema<ExportManifestResponse>,
   errors: [
     AppNotEligible,
     AppNotFound,
@@ -1813,6 +2297,40 @@ export const exportManifest: API.OperationMethod<
   span: "ExportManifest",
 }));
 
+export type GenerateAuthTicketError = CliUpdateRequired | SlackOpError;
+/** Starts a login without a browser redirect. It returns a ticket: the person runs `/slackauthticket <ticket>` in any Slack channel, approves, and Slack shows them a challenge code to give to `apps.hosted.exchangeAuthTicket`. Takes no token. Method-specific errors (each a typed error named after its slug): - `cli_update_required` -- The CLI version in the `User-Agent` is older than Slack supports. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/auth.go */
+export const generateAuthTicket: API.OperationMethod<
+  GenerateAuthTicketRequest,
+  GenerateAuthTicketResponse,
+  GenerateAuthTicketError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(296, __c37, 0) as any as S.Schema<GenerateAuthTicketRequest>,
+  output: __S(297, __c37, 1) as any as S.Schema<GenerateAuthTicketResponse>,
+  errors: [CliUpdateRequired, SlackError, SlackRateLimited],
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GenerateAuthTicket",
+}));
+
+export type GetAppStatusError = AppNotFound | InvalidAppId | NoPermission | SlackOpError;
+/** Reports whether each app is installed on a team, and which workspaces of an Enterprise org it is granted to. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+export const getAppStatus: API.OperationMethod<
+  GetAppStatusRequest,
+  GetAppStatusResponse,
+  GetAppStatusError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<GetAppStatusRequest>,
+  output: __S(6, __c0, 6) as any as S.Schema<GetAppStatusResponse>,
+  errors: [AppNotFound, InvalidAppId, NoPermission, SlackError, SlackRateLimited],
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAppStatus",
+}));
+
 export type GetAuthExternalError =
   | AccessTokenExchangeFailed
   | MethodNotSupported
@@ -1826,8 +2344,8 @@ export const getAuthExternal: API.OperationMethod<
   GetAuthExternalError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetAuthExternalRequest>,
-  output: __S(65, __c16, 1) as any as S.Schema<GetAuthExternalResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<GetAuthExternalRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<GetAuthExternalResponse>,
   errors: [
     AccessTokenExchangeFailed,
     MethodNotSupported,
@@ -1861,8 +2379,8 @@ export const getDatastore: API.OperationMethod<
   GetDatastoreError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<GetDatastoreRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<GetDatastoreResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetDatastoreRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<GetDatastoreResponse>,
   errors: [
     AccessDenied,
     AppNotHosted,
@@ -1883,6 +2401,49 @@ export const getDatastore: API.OperationMethod<
   span: "GetDatastore",
 }));
 
+export type InstallDeveloperAppError =
+  | AppApprovalRequestDenied
+  | AppApprovalRequestEligible
+  | AppApprovalRequestPending
+  | AppNotFound
+  | AppNotOrgReady
+  | InstallationDenied
+  | InstallationFailed
+  | InvalidAppId
+  | NoPermission
+  | ScopesExceedAppConfig
+  | TeamNotOnEnterprise
+  | SlackOpError;
+/** Installs an app the token's user owns to their workspace, or reinstalls it after its scopes changed, and returns the app's tokens. It is what `slack install` calls: there is no consent screen. Method-specific errors (each a typed error named after its slug): - `app_approval_request_eligible` -- Installing this app needs an admin's approval, and no request has been made yet. Create one with `apps.approvals.requests.create`. - `app_approval_request_pending` -- A request to approve this app is waiting for an admin. - `app_approval_request_denied` -- An admin denied the request to install this app. - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. - `scopes_exceed_app_config` -- The requested scopes are not all in the app's manifest. - `installation_denied` -- The install was denied. - `installation_failed` -- The install failed. - `app_not_org_ready` -- The app is not enabled for org-wide installs. - `team_not_on_enterprise` -- The workspace in `team_id` does not belong to the app's Enterprise org. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+export const installDeveloperApp: API.OperationMethod<
+  InstallDeveloperAppRequest,
+  InstallDeveloperAppResponse,
+  InstallDeveloperAppError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<InstallDeveloperAppRequest>,
+  output: __S(34, __c4, 2) as any as S.Schema<InstallDeveloperAppResponse>,
+  errors: [
+    AppApprovalRequestDenied,
+    AppApprovalRequestEligible,
+    AppApprovalRequestPending,
+    AppNotFound,
+    AppNotOrgReady,
+    InstallationDenied,
+    InstallationFailed,
+    InvalidAppId,
+    NoPermission,
+    ScopesExceedAppConfig,
+    TeamNotOnEnterprise,
+    SlackError,
+    SlackRateLimited,
+  ],
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "InstallDeveloperApp",
+}));
+
 export type ListActivitiesError =
   | FeatureDisabledForLiteSandbox
   | FreeTeamNotAllowed
@@ -1901,8 +2462,8 @@ export const listActivities: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(76, __c19, 0) as any as S.Schema<ListActivitiesRequest>,
-    output: __S(78, __c19, 2) as any as S.Schema<ListActivitiesResponse>,
+    input: __S(40, __c5, 0) as any as S.Schema<ListActivitiesRequest>,
+    output: __S(42, __c5, 2) as any as S.Schema<ListActivitiesResponse>,
     errors: [
       FeatureDisabledForLiteSandbox,
       FreeTeamNotAllowed,
@@ -1929,6 +2490,23 @@ export const listActivities: API.PaginatedOperationMethod<
   slackPaginate,
 ) as any;
 
+export type ListApprovalRequestsError = AppNotFound | InvalidAppId | NoPermission | SlackOpError;
+/** Lists the most recent approval request the token's user made for an app on each team searched: the token's team, its Enterprise org, and the workspaces in `requested_teams`. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+export const listApprovalRequests: API.OperationMethod<
+  ListApprovalRequestsRequest,
+  ListApprovalRequestsResponse,
+  ListApprovalRequestsError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<ListApprovalRequestsRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<ListApprovalRequestsResponse>,
+  errors: [AppNotFound, InvalidAppId, NoPermission, SlackError, SlackRateLimited],
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListApprovalRequests",
+}));
+
 export type ListEventAuthorizationsError =
   | AuthMismatch
   | InvalidCursor
@@ -1943,8 +2521,8 @@ export const listEventAuthorizations: API.PaginatedOperationMethod<
   ListEventAuthorizationsResponseAuthorizationsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c20, 0) as any as S.Schema<ListEventAuthorizationsRequest>,
-    output: __S(83, __c20, 3) as any as S.Schema<ListEventAuthorizationsResponse>,
+    input: __S(56, __c7, 0) as any as S.Schema<ListEventAuthorizationsRequest>,
+    output: __S(59, __c7, 3) as any as S.Schema<ListEventAuthorizationsResponse>,
     errors: [AuthMismatch, InvalidCursor, InvalidEventContext, SlackError, SlackRateLimited],
     protocol: SlackProtocol,
     retry: Retry.Retry,
@@ -1980,8 +2558,8 @@ export const putDatastore: API.OperationMethod<
   PutDatastoreError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<PutDatastoreRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<PutDatastoreResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<PutDatastoreRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<PutDatastoreResponse>,
   errors: [
     AccessDenied,
     AppNotHosted,
@@ -2022,8 +2600,8 @@ export const setIcon: API.OperationMethod<
   SetIconError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<SetIconRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<SetIconResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<SetIconRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<SetIconResponse>,
   errors: [
     AppEditDisabled,
     AppNotOwnedByManagerApp,
@@ -2062,8 +2640,8 @@ export const setManagedPermissions: API.OperationMethod<
   SetManagedPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<SetManagedPermissionsRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<SetManagedPermissionsResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<SetManagedPermissionsRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<SetManagedPermissionsResponse>,
   errors: [
     AccessDenied,
     AppNotFound,
@@ -2095,8 +2673,8 @@ export const uninstallApp: API.OperationMethod<
   UninstallAppError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<UninstallAppRequest>,
-  output: __S(97, __c24, 1) as any as S.Schema<UninstallAppResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<UninstallAppRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<UninstallAppResponse>,
   errors: [
     BadClientSecret,
     ClientIdTokenMismatch,
@@ -2109,6 +2687,28 @@ export const uninstallApp: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UninstallApp",
+}));
+
+export type UninstallDeveloperAppError =
+  | AppNotFound
+  | AppNotInstalled
+  | InvalidAppId
+  | NoPermission
+  | SlackOpError;
+/** Uninstalls an app the token's user owns from a team and revokes the tokens that install issued. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. - `app_not_installed` -- The app is not installed on that team. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+export const uninstallDeveloperApp: API.OperationMethod<
+  UninstallDeveloperAppRequest,
+  UninstallDeveloperAppResponse,
+  UninstallDeveloperAppError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c12, 0) as any as S.Schema<UninstallDeveloperAppRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<UninstallDeveloperAppResponse>,
+  errors: [AppNotFound, AppNotInstalled, InvalidAppId, NoPermission, SlackError, SlackRateLimited],
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UninstallDeveloperApp",
 }));
 
 export type UpdateDatastoreError =
@@ -2130,8 +2730,8 @@ export const updateDatastore: API.OperationMethod<
   UpdateDatastoreError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<UpdateDatastoreRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<UpdateDatastoreResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<UpdateDatastoreRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<UpdateDatastoreResponse>,
   errors: [
     AccessDenied,
     AppNotHosted,
@@ -2180,8 +2780,8 @@ export const updateManifest: API.OperationMethod<
   UpdateManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<UpdateManifestRequest>,
-  output: __S(105, __c26, 1) as any as S.Schema<UpdateManifestResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<UpdateManifestRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<UpdateManifestResponse>,
   errors: [
     AppEditDisabled,
     AppNotEligible,
@@ -2224,8 +2824,8 @@ export const updateUserConnection: API.OperationMethod<
   UpdateUserConnectionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<UpdateUserConnectionRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<UpdateUserConnectionResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<UpdateUserConnectionRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<UpdateUserConnectionResponse>,
   errors: [AppNotFound, AppNotSubscribed, MissingScope, UserNotFound, SlackError, SlackRateLimited],
   protocol: SlackProtocol,
   retry: Retry.Retry,
@@ -2252,8 +2852,8 @@ export const validateManifest: API.OperationMethod<
   ValidateManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<ValidateManifestRequest>,
-  output: __S(115, __c28, 3) as any as S.Schema<ValidateManifestResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<ValidateManifestRequest>,
+  output: __S(131, __c16, 3) as any as S.Schema<ValidateManifestResponse>,
   errors: [
     AppEditDisabled,
     AppNotEligible,
@@ -2280,244 +2880,49 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datastore: S.String,
-          ids: __S(4, __c1, 0),
-          app_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkDelete", code: 200 })),
-      ).annotate({ identifier: "BulkDeleteRequest" });
+          app_ids: __S(144, __c18, 0),
+          team_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.status", code: 200 })),
+      ).annotate({ identifier: "GetAppStatusRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ok: S.Boolean,
-          failed_items: S.optional(__S(4, __c1, 0)),
+          workspace_id: S.optional(S.String),
+          workspace_domain: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BulkDeleteResponse" });
+      ).annotate({ identifier: "GetAppStatusResponseAppsItemEnterpriseGrantsItem" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          is_installed: S.Boolean,
+          is_hosted: S.optional(S.Boolean),
+          enterprise_grants: S.optional(__S(2, __c0, 2)),
+        }),
+      ).annotate({ identifier: "GetAppStatusResponseAppsItem" });
+    case 4:
+      return S.Array(__S(3, __c0, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          team_id: S.optional(S.String),
+          team_domain: S.optional(S.String),
+          is_enterprise: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GetAppStatusResponseTeam" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          apps: __S(4, __c0, 4),
+          team: S.optional(__S(5, __c0, 5)),
+        }),
+      ).annotate({ identifier: "GetAppStatusResponse" });
   }
 }
 function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          datastore: S.String,
-          ids: __S(4, __c1, 0),
-          app_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkGet", code: 200 })),
-      ).annotate({ identifier: "BulkGetRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          items: S.optional(__S(16, __c4, 0)),
-          failed_items: S.optional(__S(4, __c1, 0)),
-        }),
-      ).annotate({ identifier: "BulkGetResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(12, __c3, 0));
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          datastore: S.String,
-          items: __S(16, __c4, 0),
-          app_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkPut", code: 200 })),
-      ).annotate({ identifier: "BulkPutRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          datastore: S.optional(S.String),
-          failed_items: S.optional(__S(16, __c4, 0)),
-        }),
-      ).annotate({ identifier: "BulkPutResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/apps.connections.open", code: 200 })),
-      ).annotate({ identifier: "ConnectionsOpenRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "ConnectionsOpenResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          manifest: S.String,
-          team_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.manifest.create", code: 200 })),
-      ).annotate({ identifier: "CreateManifestRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          verification_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          signing_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CreateManifestResponseCredentials" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          app_id: S.String,
-          credentials: __S(29, __c7, 1),
-          oauth_authorize_url: S.optional(S.String),
-          team_id: S.optional(S.String),
-          team_domain: S.optional(S.String),
-          app_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CreateManifestResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          datastore: S.String,
-          expression: S.optional(S.String),
-          expression_attributes: S.optional(__S(12, __c3, 0)),
-          expression_values: S.optional(__S(12, __c3, 0)),
-          app_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.count", code: 200 })),
-      ).annotate({ identifier: "DatastoreCountRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          datastore: S.optional(S.String),
-          count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DatastoreCountResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          datastore: S.String,
-          expression: S.optional(S.String),
-          expression_attributes: S.optional(__S(12, __c3, 0)),
-          expression_values: S.optional(__S(12, __c3, 0)),
-          app_id: S.optional(S.String),
-          cursor: S.optional(S.String),
-          limit: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.query", code: 200 })),
-      ).annotate({ identifier: "DatastoreQueryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          datastore: S.optional(S.String),
-          items: __S(16, __c4, 0),
-          response_metadata: S.optional(__S(40, __c10, 0)),
-        }),
-      ).annotate({ identifier: "DatastoreQueryResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          next_cursor: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DatastoreQueryResponseResponseMetadata" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app_id: S.optional(S.String),
-          provider_key: S.optional(S.String),
-          external_token_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.auth.external.delete", code: 200 })),
-      ).annotate({ identifier: "DeleteAuthExternalRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-        }),
-      ).annotate({ identifier: "DeleteAuthExternalResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          datastore: S.String,
-          id: S.String,
-          app_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.delete", code: 200 })),
-      ).annotate({ identifier: "DeleteDatastoreRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/apps.manifest.delete", code: 200 })),
-      ).annotate({ identifier: "DeleteManifestRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/apps.manifest.export", code: 200 })),
-      ).annotate({ identifier: "ExportManifestRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          manifest: S.Unknown,
-        }),
-      ).annotate({ identifier: "ExportManifestResponse" });
-  }
-}
-function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2536,7 +2941,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetAuthExternalResponse" });
   }
 }
-function __c17(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2548,19 +2953,49 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetDatastoreRequest" });
   }
 }
-function __c18(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           datastore: S.optional(S.String),
-          item: S.optional(__S(12, __c3, 0)),
+          item: S.optional(__S(160, __c20, 0)),
         }),
       ).annotate({ identifier: "GetDatastoreResponse" });
   }
 }
-function __c19(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          bot_scopes: S.optional(__S(144, __c18, 0)),
+          outgoing_domains: S.optional(__S(144, __c18, 0)),
+          team_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.developerInstall", code: 200 })),
+      ).annotate({ identifier: "InstallDeveloperAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bot: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          app_level: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "InstallDeveloperAppResponseApiAccessTokens" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          app_id: S.optional(S.String),
+          api_access_tokens: S.optional(__S(33, __c4, 1)),
+          team_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InstallDeveloperAppResponse" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2593,13 +3028,45 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          activities: __S(77, __c19, 1),
-          response_metadata: S.optional(__S(40, __c10, 0)),
+          activities: __S(41, __c5, 1),
+          response_metadata: S.optional(__S(240, __c30, 0)),
         }),
       ).annotate({ identifier: "ListActivitiesResponse" });
   }
 }
-function __c20(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          requested_teams: S.optional(__S(144, __c18, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.approvals.requests.list", code: 200 })),
+      ).annotate({ identifier: "ListApprovalRequestsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          team_id: S.String,
+          status: S.String,
+          can_self_approve: S.optional(S.Boolean),
+          date_created: S.optional(S.Number),
+          date_resolved: S.optional(S.Number),
+          cancelled_by: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListApprovalRequestsResponseRequestsItem" });
+    case 2:
+      return S.Array(__S(49, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          requests: __S(50, __c6, 2),
+        }),
+      ).annotate({ identifier: "ListApprovalRequestsResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2620,31 +3087,31 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "ListEventAuthorizationsResponseAuthorizationsItem" });
     case 2:
-      return S.Array(__S(81, __c20, 1));
+      return S.Array(__S(57, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           cursor_next: S.optional(S.String),
-          authorizations: __S(82, __c20, 2),
-          response_metadata: S.optional(__S(40, __c10, 0)),
+          authorizations: __S(58, __c7, 2),
+          response_metadata: S.optional(__S(240, __c30, 0)),
         }),
       ).annotate({ identifier: "ListEventAuthorizationsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           datastore: S.String,
-          item: __S(12, __c3, 0),
+          item: __S(160, __c20, 0),
           app_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.put", code: 200 })),
       ).annotate({ identifier: "PutDatastoreRequest" });
   }
 }
-function __c22(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2656,7 +3123,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "SetIconRequest" });
   }
 }
-function __c23(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2667,7 +3134,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "SetManagedPermissionsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2692,19 +3159,30 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UninstallAppResponse" });
   }
 }
-function __c25(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          team_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.developerUninstall", code: 200 })),
+      ).annotate({ identifier: "UninstallDeveloperAppRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           datastore: S.String,
-          item: __S(12, __c3, 0),
+          item: __S(160, __c20, 0),
           app_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.update", code: 200 })),
       ).annotate({ identifier: "UpdateDatastoreRequest" });
   }
 }
-function __c26(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2723,7 +3201,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateManifestResponse" });
   }
 }
-function __c27(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2734,7 +3212,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateUserConnectionRequest" });
   }
 }
-function __c28(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2752,15 +3230,360 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "ValidateManifestResponseWarningsItem" });
     case 2:
-      return S.Array(__S(113, __c28, 1));
+      return S.Array(__S(129, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          errors: __S(4, __c1, 0),
-          warnings: S.optional(__S(114, __c28, 2)),
+          errors: __S(144, __c18, 0),
+          warnings: S.optional(__S(130, __c16, 2)),
         }),
       ).annotate({ identifier: "ValidateManifestResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datastore: S.String,
+          ids: __S(144, __c18, 0),
+          app_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkDelete", code: 200 })),
+      ).annotate({ identifier: "BulkDeleteRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          failed_items: S.optional(__S(144, __c18, 0)),
+        }),
+      ).annotate({ identifier: "BulkDeleteResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datastore: S.String,
+          ids: __S(144, __c18, 0),
+          app_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkGet", code: 200 })),
+      ).annotate({ identifier: "BulkGetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          items: S.optional(__S(168, __c21, 0)),
+          failed_items: S.optional(__S(144, __c18, 0)),
+        }),
+      ).annotate({ identifier: "BulkGetResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(160, __c20, 0));
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datastore: S.String,
+          items: __S(168, __c21, 0),
+          app_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkPut", code: 200 })),
+      ).annotate({ identifier: "BulkPutRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          datastore: S.optional(S.String),
+          failed_items: S.optional(__S(168, __c21, 0)),
+        }),
+      ).annotate({ identifier: "BulkPutResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/apps.approvals.requests.cancel", code: 200 })),
+      ).annotate({ identifier: "CancelApprovalRequestRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+        }),
+      ).annotate({ identifier: "CancelApprovalRequestResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/apps.connections.open", code: 200 })),
+      ).annotate({ identifier: "ConnectionsOpenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "ConnectionsOpenResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.String,
+          bot_scopes: S.optional(S.String),
+          reason: S.optional(S.String),
+          domains: S.optional(__S(144, __c18, 0)),
+          team_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.approvals.requests.create", code: 200 })),
+      ).annotate({ identifier: "CreateApprovalRequestRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          request_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateApprovalRequestResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          manifest: S.String,
+          team_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.manifest.create", code: 200 })),
+      ).annotate({ identifier: "CreateManifestRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          verification_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          signing_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CreateManifestResponseCredentials" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          app_id: S.String,
+          credentials: __S(217, __c27, 1),
+          oauth_authorize_url: S.optional(S.String),
+          team_id: S.optional(S.String),
+          team_domain: S.optional(S.String),
+          app_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CreateManifestResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datastore: S.String,
+          expression: S.optional(S.String),
+          expression_attributes: S.optional(__S(160, __c20, 0)),
+          expression_values: S.optional(__S(160, __c20, 0)),
+          app_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.count", code: 200 })),
+      ).annotate({ identifier: "DatastoreCountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          datastore: S.optional(S.String),
+          count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DatastoreCountResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datastore: S.String,
+          expression: S.optional(S.String),
+          expression_attributes: S.optional(__S(160, __c20, 0)),
+          expression_values: S.optional(__S(160, __c20, 0)),
+          app_id: S.optional(S.String),
+          cursor: S.optional(S.String),
+          limit: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.query", code: 200 })),
+      ).annotate({ identifier: "DatastoreQueryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          datastore: S.optional(S.String),
+          items: __S(168, __c21, 0),
+          response_metadata: S.optional(__S(240, __c30, 0)),
+        }),
+      ).annotate({ identifier: "DatastoreQueryResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          next_cursor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DatastoreQueryResponseResponseMetadata" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/apps.delete", code: 200 })),
+      ).annotate({ identifier: "DeleteAppRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.optional(S.String),
+          provider_key: S.optional(S.String),
+          external_token_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.auth.external.delete", code: 200 })),
+      ).annotate({ identifier: "DeleteAuthExternalRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datastore: S.String,
+          id: S.String,
+          app_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.delete", code: 200 })),
+      ).annotate({ identifier: "DeleteDatastoreRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/apps.manifest.delete", code: 200 })),
+      ).annotate({ identifier: "DeleteManifestRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userAgent: S.String.pipe(T.Header("User-Agent")),
+          ticket: S.String,
+          challenge: S.String,
+          slack_cli_version: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/apps.hosted.exchangeAuthTicket",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "ExchangeAuthTicketRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          is_ready: S.optional(S.Boolean),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          exp: S.optional(S.Number),
+          team_id: S.optional(S.String),
+          team_name: S.optional(S.String),
+          team_domain: S.optional(S.String),
+          user_id: S.optional(S.String),
+          enterprise_id: S.optional(S.String),
+          is_enterprise_install: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ExchangeAuthTicketResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/apps.manifest.export", code: 200 })),
+      ).annotate({ identifier: "ExportManifestRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          manifest: S.Unknown,
+        }),
+      ).annotate({ identifier: "ExportManifestResponse" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userAgent: S.String.pipe(T.Header("User-Agent")),
+          slack_cli_version: S.optional(S.String),
+          no_rotation: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/apps.hosted.generateAuthTicket",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "GenerateAuthTicketRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          ticket: S.String,
+        }),
+      ).annotate({ identifier: "GenerateAuthTicketResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

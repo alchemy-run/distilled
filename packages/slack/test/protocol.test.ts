@@ -24,7 +24,15 @@ import {
 import type { SlackOpContext } from "../src/protocol.ts";
 import * as Retry from "../src/retry.ts";
 import { bulkArchive, getFile } from "../src/services/admin.ts";
+import {
+  AppApprovalRequestEligible,
+  CliUpdateRequired,
+  exchangeAuthTicket,
+  generateAuthTicket,
+  installDeveloperApp,
+} from "../src/services/apps.ts";
 import { ChannelNotFound, postMessage } from "../src/services/chat.ts";
+import { createSandbox } from "../src/services/developer.ts";
 import { addRemote } from "../src/services/files.ts";
 import { migrationExchange } from "../src/services/migration.ts";
 import { v2Exchange } from "../src/services/oauth.ts";
@@ -412,5 +420,89 @@ describe("response validation", () => {
     expect(new TextDecoder().decode(result as unknown as Uint8Array)).toBe("not json");
     const error = await failWith(strict(postMessage({ channel: "C1" })), { body: "not json" });
     expect(error).toBeInstanceOf(SlackParseError);
+  });
+});
+
+// Methods Slack serves but does not document, modeled by hand from the Slack
+// CLI's source (manual-specs/).
+describe("undocumented methods", () => {
+  const anonymous = credentials({ token: Redacted.make("") });
+  const cli = "slack-cli/v4.16.0 (os: darwin)";
+
+  test("the login ticket call sends the caller's User-Agent and no token", async () => {
+    const { requests, promise } = run(
+      generateAuthTicket({ userAgent: cli, slack_cli_version: "v4.16.0" }),
+      { body: ok({ ticket: "T1" }) },
+      anonymous,
+    );
+    expect(await promise).toEqual({ ok: true, ticket: "T1" });
+    const request = requests[0]!;
+    expect(request.url).toBe("https://slack.com/api/apps.hosted.generateAuthTicket");
+    expect(request.headers.get("user-agent")).toBe(cli);
+    expect(request.headers.has("authorization")).toBe(false);
+    expect(await request.text()).toBe("slack_cli_version=v4.16.0");
+  });
+
+  test("an outdated CLI version is CliUpdateRequired", async () => {
+    const error = await failWith(
+      generateAuthTicket({ userAgent: "slack-cli/v0.0.1 (os: linux)" }),
+      {
+        body: notOk("cli_update_required"),
+      },
+    );
+    expect(error).toBeInstanceOf(CliUpdateRequired);
+  });
+
+  test("an unapproved ticket answers is_ready: false, an approved one redacts its tokens", async () => {
+    const exchange = exchangeAuthTicket({ userAgent: cli, ticket: "T1", challenge: "abc123" });
+    expect(await succeed(exchange, { body: ok({ is_ready: false }) })).toEqual({
+      ok: true,
+      is_ready: false,
+    });
+    const done = await succeed(exchange, {
+      body: ok({ is_ready: true, token: SECRET, refresh_token: SECRET, team_id: "T1", exp: 1 }),
+    });
+    expect(Redacted.isRedacted(done.token)).toBe(true);
+    expect(Redacted.isRedacted(done.refresh_token)).toBe(true);
+    expect(inspect(done, { depth: 5 })).not.toContain(SECRET);
+  });
+
+  test("a developer install posts JSON and redacts the tokens it returns", async () => {
+    const { requests, promise } = run(
+      installDeveloperApp({ app_id: "A1", bot_scopes: ["chat:write", "channels:read"] }),
+      { body: ok({ app_id: "A1", api_access_tokens: { bot: SECRET, app_level: SECRET } }) },
+    );
+    const installed = await promise;
+    expect(requests[0]!.url).toBe("https://slack.com/api/apps.developerInstall");
+    expect(await requests[0]!.json()).toEqual({
+      app_id: "A1",
+      bot_scopes: ["chat:write", "channels:read"],
+    });
+    expect(Redacted.isRedacted(installed.api_access_tokens?.bot)).toBe(true);
+    expect(Redacted.isRedacted(installed.api_access_tokens?.app_level)).toBe(true);
+    expect(inspect(installed, { depth: 5 })).not.toContain(SECRET);
+  });
+
+  test("an install that needs an admin's approval is AppApprovalRequestEligible", async () => {
+    const error = await failWith(installDeveloperApp({ app_id: "A1" }), {
+      body: notOk("app_approval_request_eligible", { team_id: "E1" }),
+    });
+    expect(error).toBeInstanceOf(AppApprovalRequestEligible);
+  });
+
+  test("creating a sandbox form-posts to enterprise.signup.createDevOrg", async () => {
+    const { requests, promise } = run(
+      createSandbox({ org_name: "alchemy-test", is_password_free: true }),
+      {
+        body: ok({
+          team_id: "E2",
+          user_id: "U2",
+          url: "https://alchemy-test.enterprise.slack.com",
+        }),
+      },
+    );
+    expect((await promise).team_id).toBe("E2");
+    expect(requests[0]!.url).toBe("https://slack.com/api/enterprise.signup.createDevOrg");
+    expect(await requests[0]!.text()).toBe("org_name=alchemy-test&is_password_free=true");
   });
 });

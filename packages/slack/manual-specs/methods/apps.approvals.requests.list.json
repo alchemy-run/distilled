@@ -1,0 +1,80 @@
+{
+  "desc": "Lists the most recent approval request the token's user made for an app on each team searched: the token's team, its Enterprise org, and the workspaces in `requested_teams`.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go",
+  "operation_id": "listApprovalRequests",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": ["app_id"],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "desc": "The app."
+      },
+      "requested_teams": {
+        "type": "array",
+        "desc": "More workspaces of the org to search.",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": ["requests"],
+    "properties": {
+      "requests": {
+        "type": "array",
+        "desc": "One request per team that has one.",
+        "items": {
+          "type": "object",
+          "desc": "",
+          "properties": {
+            "id": {
+              "type": "string",
+              "desc": "Request ID."
+            },
+            "team_id": {
+              "type": "string",
+              "desc": "The team that resolves the request."
+            },
+            "status": {
+              "type": "string",
+              "desc": "`pending`, `approved`, `denied` or `cancelled`."
+            },
+            "can_self_approve": {
+              "type": "boolean",
+              "desc": "Whether the token's user may install the app on this team without anyone else's approval."
+            },
+            "date_created": {
+              "type": "integer",
+              "desc": "When the request was made, in Unix seconds."
+            },
+            "date_resolved": {
+              "type": "integer",
+              "desc": "When the request was resolved, in Unix seconds."
+            },
+            "cancelled_by": {
+              "type": "string",
+              "desc": "Who cancelled it: `user`, `admin` or `system`."
+            }
+          },
+          "required": ["id", "team_id", "status"]
+        }
+      }
+    }
+  },
+  "errors": {
+    "app_not_found": {
+      "desc": "The specified app was not found."
+    },
+    "invalid_app_id": {
+      "desc": "The app ID passed in was invalid."
+    },
+    "no_permission": {
+      "desc": "The token's user may not manage this app."
+    }
+  }
+}
