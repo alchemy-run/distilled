@@ -162,7 +162,12 @@ describe("schemas", () => {
               type: "object",
               properties: { kind: { type: "string" } },
               required: ["kind"],
-              not: { anyOf: [object({ kind: { const: "circle" } }, ["kind"])] },
+              not: {
+                anyOf: [
+                  object({ kind: { const: "circle" } }, ["kind"]),
+                  object({ kind: { const: "square" } }, ["kind"]),
+                ],
+              },
               additionalProperties: true,
             },
           ],

@@ -17,6 +17,10 @@
  * rewritten into what it reads: `const` becomes a one-value `enum`, unions of
  * literals become one enum, object members beside a union go into every arm,
  * and the arms of a definition's union get names of their own.
+ *
+ * An open union's catch-all arm (its discriminator any string, beside
+ * `not: {anyOf: [the other arms' tags]}`) gets {@link JSONRPC_OPEN_TAG_TRAIT}
+ * on that discriminator.
  */
 
 import {
@@ -32,6 +36,11 @@ export const JSONRPC_PROTOCOL_TRAIT = "com.distilled.jsonrpc#jsonRpc2";
 export const JSONRPC_METHOD_TRAIT = "com.distilled.jsonrpc#method";
 export const JSONRPC_NOTIFICATION_TRAIT = "com.distilled.jsonrpc#notification";
 export const JSONRPC_HANDLED_BY_TRAIT = "com.distilled.jsonrpc#handledBy";
+/**
+ * On the discriminator of an open union's catch-all arm: `{known: [...]}`,
+ * the tags of the union's other arms, which the catch-all arm does not take.
+ */
+export const JSONRPC_OPEN_TAG_TRAIT = "com.distilled.jsonrpc#openTag";
 
 /**
  * `finalizeConvert`'s `telemetry` for a JSON-RPC package: `rpc.system.name`
@@ -536,6 +545,177 @@ const nameUnionArms = (definitions: Record<string, unknown>): void => {
   }
 };
 
+const OPEN_TAG_KEY = "x-distilled-open-tag";
+
+/** The one string a `{const}` or one-value `{enum}` schema admits. */
+const tagValue = (s: unknown): string | undefined => {
+  if (!isSchema(s)) return undefined;
+  const own = Object.keys(s).filter((k) => !isAnnotation(k) && k !== "type");
+  if (s.type !== undefined && s.type !== "string") return undefined;
+  if (own.length === 1 && typeof s.const === "string") return s.const;
+  if (own.length === 1 && Array.isArray(s.enum) && s.enum.length === 1) {
+    return typeof s.enum[0] === "string" ? s.enum[0] : undefined;
+  }
+  return undefined;
+};
+
+/** `{properties: {d: {const: tag}}, required: [d]}`: the one tag an object schema requires. */
+const requiredTag = (s: unknown): readonly [string, string] | undefined => {
+  if (!isSchema(s) || !isSchema(s.properties)) return undefined;
+  if (s.type !== undefined && s.type !== "object") return undefined;
+  if (
+    !Object.keys(s).every((k) => ["type", "properties", "required"].includes(k) || isAnnotation(k))
+  )
+    return undefined;
+  const names = Object.keys(s.properties);
+  if (names.length !== 1 || !listOf(s.required).includes(names[0])) return undefined;
+  const tag = tagValue(s.properties[names[0]!]);
+  return tag === undefined ? undefined : [names[0]!, tag];
+};
+
+/**
+ * A catch-all arm: its discriminator `d` is a required, unconstrained
+ * string, and `not` rules out the tags of the union's other arms.
+ */
+const catchAllOf = (
+  s: Schema,
+): { readonly discriminator: string; readonly known: readonly string[] } | undefined => {
+  if (!isSchema(s.not)) return undefined;
+  const not = s.not;
+  const entries =
+    Array.isArray(not.anyOf) && Object.keys(not).every((k) => k === "anyOf" || isAnnotation(k))
+      ? not.anyOf
+      : [not];
+  const tags = entries.map(requiredTag);
+  const discriminator = tags[0]?.[0];
+  if (discriminator === undefined || tags.some((t) => t?.[0] !== discriminator)) return undefined;
+  const prop = isSchema(s.properties) ? s.properties[discriminator] : undefined;
+  if (
+    !isSchema(prop) ||
+    prop.type !== "string" ||
+    !Object.keys(prop).every((k) => k === "type" || isAnnotation(k)) ||
+    !listOf(s.required).includes(discriminator)
+  ) {
+    return undefined;
+  }
+  return { discriminator, known: tags.map((t) => t![1]) };
+};
+
+/**
+ * Mark the discriminator of every catch-all arm with the tags it does not
+ * take ({@link OPEN_TAG_KEY}), so the mark travels with the member through
+ * normalization into every shape that holds it.
+ */
+const markOpenTags = (node: unknown, at: string): unknown => {
+  if (Array.isArray(node)) return node.map((sub, i) => markOpenTags(sub, `${at}[${i}]`));
+  if (!isSchema(node)) return node;
+  const key = unionKeyOf(node);
+  if (key !== undefined) {
+    const arms = listOf(node[key]).filter(isSchema);
+    for (const arm of arms) {
+      const open = catchAllOf(arm);
+      if (open === undefined) continue;
+      for (const sibling of arms) {
+        const tag = isSchema(sibling.properties)
+          ? tagValue(sibling.properties[open.discriminator])
+          : undefined;
+        if (tag !== undefined && !open.known.includes(tag)) {
+          throw new Error(
+            `${at}: the arm tagged ${JSON.stringify(tag)} is missing from the catch-all arm's not`,
+          );
+        }
+      }
+    }
+  }
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(node)) out[k] = markOpenTags(v, `${at}.${k}`);
+  const open = catchAllOf(node);
+  if (open === undefined) return out;
+  const extension = open.known.find((tag) => tag.startsWith("_"));
+  if (extension !== undefined) {
+    throw new Error(
+      `${at}: the open union's tag ${JSON.stringify(extension)} starts with "_", which every unknown tag may also use`,
+    );
+  }
+  const properties = out.properties as Record<string, Schema>;
+  return {
+    ...out,
+    properties: {
+      ...properties,
+      [open.discriminator]: { ...properties[open.discriminator], [OPEN_TAG_KEY]: open.known },
+    },
+  };
+};
+
+/**
+ * The marked members of each definition's structure, through `allOf` (whose
+ * members the converter merges), keyed by definition and member. A mark
+ * anywhere else (a union arm or property schema without a definition of its
+ * own) has no member to carry it, and fails.
+ */
+const openTagMembers = (
+  definitions: Readonly<Record<string, unknown>>,
+): Map<string, Map<string, readonly string[]>> => {
+  const own = new Map<string, Map<string, readonly string[]>>();
+  const extended = new Map<string, string[]>();
+  const misplaced = (node: unknown, at: string): void => {
+    if (Array.isArray(node)) return node.forEach((sub, i) => misplaced(sub, `${at}[${i}]`));
+    if (!isSchema(node)) return;
+    if (OPEN_TAG_KEY in node) {
+      throw new Error(`${at}: an open union's catch-all arm needs a definition of its own`);
+    }
+    for (const [k, v] of Object.entries(node)) misplaced(v, `${at}.${k}`);
+  };
+  const visit = (name: string, s: Schema, at: string): void => {
+    for (const [k, v] of Object.entries(s)) {
+      if (k === "properties" && isSchema(v)) {
+        for (const [member, prop] of Object.entries(v)) {
+          if (!isSchema(prop)) continue;
+          const { [OPEN_TAG_KEY]: known, ...rest } = prop;
+          if (Array.isArray(known)) {
+            const members = own.get(name) ?? new Map<string, readonly string[]>();
+            members.set(member, known);
+            own.set(name, members);
+          }
+          misplaced(rest, `${at}.properties.${member}`);
+        }
+      } else if (k === "allOf" && Array.isArray(v)) {
+        v.forEach((sub, i) => {
+          if (!isSchema(sub)) return;
+          if (typeof sub.$ref === "string") {
+            extended.set(name, [...(extended.get(name) ?? []), definitionOf(sub.$ref)]);
+          } else {
+            visit(name, sub, `${at}.allOf[${i}]`);
+          }
+        });
+      } else {
+        misplaced(v, `${at}.${k}`);
+      }
+    }
+  };
+  for (const [name, def] of Object.entries(definitions)) if (isSchema(def)) visit(name, def, name);
+  const resolved = new Map<string, Map<string, readonly string[]>>();
+  const membersOf = (name: string, seen: ReadonlySet<string>): Map<string, readonly string[]> => {
+    const done = resolved.get(name);
+    if (done !== undefined) return done;
+    const members = new Map<string, readonly string[]>();
+    for (const parent of extended.get(name) ?? []) {
+      if (seen.has(parent)) continue;
+      for (const [member, known] of membersOf(parent, new Set([...seen, parent])))
+        members.set(member, known);
+    }
+    for (const [member, known] of own.get(name) ?? []) members.set(member, known);
+    resolved.set(name, members);
+    return members;
+  };
+  const out = new Map<string, Map<string, readonly string[]>>();
+  for (const name of Object.keys(definitions)) {
+    const members = membersOf(name, new Set([name]));
+    if (members.size > 0) out.set(name, members);
+  }
+  return out;
+};
+
 /** Definitions rewritten for the OpenAPI converter, keyed by name. */
 const normalizeDefinitions = (
   definitions: Readonly<Record<string, unknown>>,
@@ -552,7 +732,7 @@ const normalizeDefinitions = (
     };
   const out: Record<string, unknown> = {};
   for (const [name, def] of Object.entries(definitions))
-    out[name] = normalizeSchema(def, refs(name));
+    out[name] = normalizeSchema(markOpenTags(def, name), refs(name));
   distributeAllOfUnions(out);
   nameUnionArms(out);
   return out;
@@ -614,6 +794,7 @@ export const convertJsonRpcToSmithy = <Peer extends string>(
 ): SmithyModel => {
   validateMethods(o);
   const schemas = normalizeDefinitions(o.definitions);
+  const openTags = openTagMembers(schemas);
   const roots = [
     ...new Set(o.methods.flatMap((m) => [m.params, m.result].filter((d) => d !== undefined))),
   ];
@@ -693,6 +874,31 @@ export const convertJsonRpcToSmithy = <Peer extends string>(
       throw new Error(`${o.namespace}: definition ${def} was not converted`);
     return target;
   };
+
+  for (const [name, members] of openTags) {
+    const id = `${o.namespace}#${name}`;
+    const shape = shapes[id];
+    if (shape === undefined) continue;
+    if (shape.type !== "structure") {
+      throw new Error(`${name}: an open union's catch-all arm did not convert to a structure`);
+    }
+    for (const [discriminator, known] of members) {
+      const entry = Object.entries<any>(shape.members ?? {}).find(
+        ([member, def]) => (def.traits?.["smithy.api#jsonName"] ?? member) === discriminator,
+      );
+      if (entry === undefined) {
+        throw new Error(`${name}: the open union's discriminator ${discriminator} has no member`);
+      }
+      const [member, def] = entry;
+      shapes[id] = {
+        ...shapes[id],
+        members: {
+          ...shapes[id].members,
+          [member]: { ...def, traits: { ...def.traits, [JSONRPC_OPEN_TAG_TRAIT]: { known } } },
+        },
+      };
+    }
+  }
 
   const operations: Array<{ target: string }> = [];
   for (const m of o.methods) {

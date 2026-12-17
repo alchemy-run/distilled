@@ -18,6 +18,7 @@ export * as Errors from "./errors.ts";
 export * as GraphQL from "./graphql.ts";
 export * as GrpcTransport from "./grpc-transport.ts";
 export * as JsonRpc from "./jsonrpc.ts";
+export type { ExtensionTag, OpenTag, UnrecognizedTag } from "./open-tag.ts";
 export * as Pagination from "./pagination.ts";
 export * as ProtocolGrpc from "./protocol-grpc.ts";
 export * as ProtocolHttp from "./protocol-http.ts";
