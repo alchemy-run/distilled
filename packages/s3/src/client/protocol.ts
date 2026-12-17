@@ -1,4 +1,4 @@
-import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { type InvalidInput, unsendable } from "@distilled.cloud/core/protocol-http";
 import { failUnlessLenient } from "@distilled.cloud/core/response-validation";
 import type { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
@@ -24,19 +24,18 @@ export interface DeserializedError {
   data: Record<string, unknown>;
 }
 
-/** What {@link ProtocolHandler.serialize} returns. */
-export type Serialized = Request | Effect.Effect<Request, ParseError | InvalidInput | SdkError>;
+/** What {@link ProtocolHandler.serialize} fails with. */
+export type SerializeError = ParseError | InvalidInput | SdkError;
 
 export interface ProtocolHandler {
   /**
-   * Serialize an input object into a request, and throw the `ParseError` an
-   * input that does not match the schema fails with. A request with path
-   * labels comes back as an effect, which fails with the `InvalidInput` of a
-   * label that would address another resource. A request whose body needs
-   * a lazily loaded module (an input event stream) comes back as an effect
-   * that loads it, and fails with `SdkError` when the module does not load.
+   * Serialize an input object into a request. Fails with the `ParseError`
+   * of an input that does not match the schema, the `InvalidInput` of a
+   * path label that would address another resource or of an input no
+   * request can carry, and `SdkError` when a lazily loaded module (an input
+   * event stream's codec) does not load.
    */
-  readonly serialize: (input: unknown) => Serialized;
+  readonly serialize: (input: unknown) => Effect.Effect<Request, SerializeError>;
 
   /**
    * Deserialize a 2xx response whose body has been read as text, without
@@ -117,40 +116,12 @@ export const loadHandler = (
   "ready" in handler ? handler.ready : Effect.succeed(handler);
 
 /**
- * The typed failure for what a serializer threw: a `ParseError` as is,
- * anything else as an `InvalidInput` of the operation's input.
+ * The typed failure for what a serializer's builder threw, the `catch` of
+ * its `Effect.try`: a `ParseError` as is, anything else as core's
+ * `InvalidInput` of an input no request can carry (`unsendable`).
  */
-export const serializeError = (
-  operation: string | undefined,
-  e: unknown,
-): ParseError | InvalidInput =>
-  e instanceof ParseError
-    ? e
-    : new InvalidInput({
-        member: operation ?? "input",
-        message: e instanceof Error ? e.message : String(e),
-      });
-
-/** {@link serializeError} as a failed effect. */
-export const serializeFailure = (
-  operation: string | undefined,
-  e: unknown,
-): Effect.Effect<never, ParseError | InvalidInput> => Effect.fail(serializeError(operation, e));
-
-/**
- * `serialize` as an effect: a thrown `ParseError` fails as is, anything
- * else thrown fails as `InvalidInput`.
- */
-export const serializeEffect =
-  (serialize: (input: unknown) => Serialized) =>
-  (input: unknown): Effect.Effect<Request, ParseError | InvalidInput | SdkError> => {
-    try {
-      const request = serialize(input);
-      return Effect.isEffect(request) ? request : Effect.succeed(request);
-    } catch (e) {
-      return serializeFailure(undefined, e);
-    }
-  };
+export const serializeError = (e: unknown): ParseError | InvalidInput =>
+  e instanceof ParseError ? e : unsendable(e);
 
 /**
  * A 2xx response through the handler: `deserializeStream` for outputs
@@ -187,6 +158,6 @@ export const deserialize = (
 /** The handler with effect-returning `serializeRequest` / `deserializeResponse`, for tests. */
 export const withEffects = (handler: ProtocolHandler) => ({
   ...handler,
-  serializeRequest: serializeEffect(handler.serialize),
+  serializeRequest: handler.serialize,
   deserializeResponse: (response: Response) => deserialize(handler, response),
 });

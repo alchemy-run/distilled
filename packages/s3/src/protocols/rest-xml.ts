@@ -15,7 +15,6 @@ import {
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
-  type Serialized,
   type TextResponse,
 } from "../client/protocol.ts";
 import type { Request } from "../client/request.ts";
@@ -189,19 +188,22 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
     }
   }
 
-  const serialize = (input: unknown): Serialized => {
-    // Encode the input via schema - handles all transformations
-    const encoded = encodeInput(input) as Record<string, unknown>;
-    const checked = checkLabels(inputAst, encoded);
-    return checked === undefined
-      ? build(encoded)
-      : Effect.flatMap(checked, () =>
-          Effect.try({ try: () => build(encoded), catch: (e) => serializeError(undefined, e) }),
-        );
-  };
+  const serialize = (input: unknown) =>
+    Effect.flatMap(
+      Effect.try({
+        // Encode the input via schema - handles all transformations
+        try: () => encodeInput(input) as Record<string, unknown>,
+        catch: serializeError,
+      }),
+      (encoded) => {
+        const request = Effect.try({ try: () => requestOrThrow(encoded), catch: serializeError });
+        const checked = checkLabels(inputAst, encoded);
+        return checked === undefined ? request : Effect.andThen(checked, request);
+      },
+    );
 
   /** The request for `encoded`, whose labels were checked. Throws what the body serializer throws. */
-  const build = (encoded: Record<string, unknown>): Request => {
+  const requestOrThrow = (encoded: Record<string, unknown>): Request => {
     const request: Request = {
       method: "POST",
       path: "/",

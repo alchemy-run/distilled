@@ -13,6 +13,7 @@
 
 import type { Operation } from "@distilled.cloud/s3/client/operation";
 import {
+  serializeError,
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
@@ -75,7 +76,7 @@ export const ec2QueryProtocol: ProtocolImpl = (operation: Operation): ProtocolHa
   const action = operation.operationName ?? identifier.replace(/(?:Request|Input|Message)$/, "");
   const version = getServiceVersion(inputAst) ?? "";
 
-  const serialize = (input: unknown): Request => {
+  const requestOrThrow = (input: unknown): Request => {
     // Encode the input via schema - handles all transformations
     // (TimestampFormat -> ISO 8601 strings, etc.)
     const encoded = encodeInput(input);
@@ -101,6 +102,8 @@ export const ec2QueryProtocol: ProtocolImpl = (operation: Operation): ProtocolHa
 
     return request;
   };
+  const serialize = (input: unknown) =>
+    Effect.try({ try: () => requestOrThrow(input), catch: serializeError });
 
   const deserializeText = (response: TextResponse): unknown => {
     const result: Record<string, unknown> = {};
@@ -226,7 +229,7 @@ function getQueryKeyName(prop: AST.PropertySignature): string {
   return memberName.charAt(0).toUpperCase() + memberName.slice(1);
 }
 
-/* oxlint-disable distilled/no-unguarded-throwing-builtin -- serializeMembers and serializeValue are private to this file and run only in serialize, under the plain try of the request builder's callers (encodeWith, serializeEffect): a value encodeURIComponent cannot encode fails the call with InvalidInput */
+/* oxlint-disable distilled/no-unguarded-throwing-builtin -- serializeMembers and serializeValue are private to this file and run only in requestOrThrow, inside the Effect.try of serialize: a value encodeURIComponent cannot encode fails the call with InvalidInput */
 /**
  * Serialize object members to query parameters
  */

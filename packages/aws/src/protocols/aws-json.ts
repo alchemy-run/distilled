@@ -19,6 +19,7 @@
 
 import type { Operation } from "@distilled.cloud/s3/client/operation";
 import {
+  serializeError,
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
@@ -104,7 +105,7 @@ function createAwsJsonProtocol(version: "1.0" | "1.1"): ProtocolImpl {
       }
     }
 
-    const serialize = (input: unknown): Request => {
+    const requestOrThrow = (input: unknown): Request => {
       // Encode the input via schema - handles all transformations
       const encoded = encodeInput(input);
 
@@ -119,11 +120,12 @@ function createAwsJsonProtocol(version: "1.0" | "1.1"): ProtocolImpl {
       };
       if (queryCompatible) request.headers["x-amzn-query-mode"] = "true";
 
-      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- serialize runs under the plain try of the request builder's callers (encodeWith, serializeEffect): what throws here fails the call with InvalidInput
       request.body = JSON.stringify(encoded ?? {});
 
       return request;
     };
+    const serialize = (input: unknown) =>
+      Effect.try({ try: () => requestOrThrow(input), catch: serializeError });
 
     const deserializeText = (response: TextResponse): unknown => {
       const bodyText = response.body;

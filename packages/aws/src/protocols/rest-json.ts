@@ -17,7 +17,6 @@ import {
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
-  type Serialized,
   type TextResponse,
 } from "@distilled.cloud/s3/client/protocol";
 import type { Request } from "@distilled.cloud/s3/client/request";
@@ -189,27 +188,27 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
   // members (AWS SDK v3; Smithy RestJsonHttpWithEmptyStructurePayload).
   const payloadIsStructure = payloadMember !== undefined && isStructure(payloadMember.type);
 
-  /* oxlint-disable distilled/no-unguarded-throwing-builtin -- serialize runs under the plain try of the request builder's callers (encodeWith, serializeEffect): what throws here fails the call with InvalidInput */
-  const serialize = (input: unknown): Serialized => {
-    const encoded = encodeInput(input) as Record<string, unknown>;
-    const checked = checkLabels(inputAst, encoded);
-    return checked === undefined
-      ? build(encoded)
-      : Effect.flatMap(checked, () =>
-          Effect.flatten(
-            Effect.try({
-              try: () => {
-                const built = build(encoded);
-                return Effect.isEffect(built) ? built : Effect.succeed(built);
-              },
-              catch: (e) => serializeError(undefined, e),
-            }),
-          ),
+  const serialize = (input: unknown) =>
+    Effect.flatMap(
+      Effect.try({
+        try: () => encodeInput(input) as Record<string, unknown>,
+        catch: serializeError,
+      }),
+      (encoded) => {
+        const request = Effect.flatten(
+          Effect.try({ try: () => requestOrThrow(encoded), catch: serializeError }),
         );
-  };
+        const checked = checkLabels(inputAst, encoded);
+        return checked === undefined ? request : Effect.andThen(checked, request);
+      },
+    );
 
-  /** The request for `encoded`, whose labels were checked. Throws what the body serializer throws. */
-  const build = (encoded: Record<string, unknown>): Serialized => {
+  /**
+   * The request for `encoded`, whose labels were checked, as an effect that
+   * loads an input event stream's codec when the body is one. Throws what
+   * the body serializer throws.
+   */
+  const requestOrThrow = (encoded: Record<string, unknown>): Effect.Effect<Request, SdkError> => {
     // Start without Content-Type - we'll set it based on the body type
     // unless user explicitly provides one via httpHeader binding
     let request: Request = {
@@ -308,9 +307,10 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
     }
 
     const built = request;
-    return eventBody === undefined ? built : Effect.map(eventBody, (body) => ({ ...built, body }));
+    return eventBody === undefined
+      ? Effect.succeed(built)
+      : Effect.map(eventBody, (body) => ({ ...built, body }));
   };
-  /* oxlint-enable distilled/no-unguarded-throwing-builtin */
 
   /**
    * The members bound to the status code and headers, or {@link Unreadable}
