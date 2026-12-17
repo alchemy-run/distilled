@@ -573,7 +573,6 @@ export const datafyOperations = (
           streaming:
             init.callee.property.name === "makeStreaming" ||
             init.callee.property.name === "makeStreamable",
-          // A server-streaming operation's call is its stream.
           callsStream: init.callee.property.name === "makeStreaming",
           config: strip(fn.body),
           strategy,
