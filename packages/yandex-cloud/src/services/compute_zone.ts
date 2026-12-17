@@ -33,7 +33,7 @@ export interface GetZoneRequest {
   /** ID of the availability zone to return information about. The length must be less than or equal to 50. This field is required. */
   zoneId: string;
 }
-export type ZoneStatus = "STATUS_UNSPECIFIED" | "UP" | "DOWN";
+export type ZoneStatus = "STATUS_UNSPECIFIED" | "UP" | "DOWN" | (string & {});
 export interface GetZoneResponse {
   /** ID of the zone. */
   id: string;

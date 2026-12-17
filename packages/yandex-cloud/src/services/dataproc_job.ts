@@ -193,7 +193,8 @@ export type JobStatus =
   | "ERROR"
   | "DONE"
   | "CANCELLED"
-  | "CANCELLING";
+  | "CANCELLING"
+  | (string & {});
 export interface ApplicationAttempt {
   /** ID of YARN application attempt */
   id: string;

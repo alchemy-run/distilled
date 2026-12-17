@@ -1270,11 +1270,11 @@ export interface CancelTestRunResponse {
   id: string;
   status: CancelTestRunResponseStatus;
 }
-export type ChangeRoleRequestNewRoleNameCase0 =
+export type ChangeRoleRequestNewRoleName =
   | "global:admin"
   | "global:member"
-  | "global:chatUser";
-export type ChangeRoleRequestNewRoleName = ChangeRoleRequestNewRoleNameCase0 | string;
+  | "global:chatUser"
+  | (string & {});
 export interface ChangeRoleRequest {
   /** The ID of the user. */
   userId: string;
@@ -2506,11 +2506,11 @@ export interface CreateTestRunResponse {
   status: CreateTestRunResponseStatus;
   createdAt: string;
 }
-export type CreateUserRequestBodyItemRoleCase0 =
+export type CreateUserRequestBodyItemRole =
   | "global:admin"
   | "global:member"
-  | "global:chatUser";
-export type CreateUserRequestBodyItemRole = CreateUserRequestBodyItemRoleCase0 | string;
+  | "global:chatUser"
+  | (string & {});
 export interface CreateUserRequestBodyItem {
   email: string;
   role?: CreateUserRequestBodyItemRole | undefined;
@@ -3153,11 +3153,11 @@ export interface DeletePromotionProviderRequest {
   promotionProviderId: string;
 }
 export interface DeletePromotionProviderResponse {}
-export type DeleteRoleRequestReassignRoleSlugCase0 =
+export type DeleteRoleRequestReassignRoleSlug =
   | "global:admin"
   | "global:member"
-  | "global:chatUser";
-export type DeleteRoleRequestReassignRoleSlug = DeleteRoleRequestReassignRoleSlugCase0 | string;
+  | "global:chatUser"
+  | (string & {});
 export interface DeleteRoleRequest {
   /** The slug of the role. */
   roleSlug: string;
@@ -17045,7 +17045,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String.pipe(T.Label()),
-          newRoleName: S.Unknown,
+          newRoleName: S.String,
         }).pipe(T.Http({ method: "PATCH", uri: "/users/{userId}/role", code: 200 })),
       ).annotate({ identifier: "ChangeRoleRequest" });
   }
@@ -19973,7 +19973,7 @@ function __c166(j: number): any {
       return S.suspend(() =>
         S.Struct({
           email: S.String,
-          role: S.optional(S.Unknown),
+          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateUserRequestBodyItem" });
     case 1:
@@ -20458,7 +20458,7 @@ function __c186(j: number): any {
       return S.suspend(() =>
         S.Struct({
           roleSlug: S.String.pipe(T.Label()),
-          reassignRoleSlug: S.optional(S.Unknown.pipe(T.Query())),
+          reassignRoleSlug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/roles/{roleSlug}", code: 200 })),
       ).annotate({ identifier: "DeleteRoleRequest" });
   }

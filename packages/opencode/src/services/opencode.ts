@@ -887,8 +887,7 @@ export interface ProviderCompactionCase1 {
   type: ProviderCompactionCase1Type;
 }
 export type ProviderCompaction = ProviderCompactionCase0 | ProviderCompactionCase1;
-export type ProviderCacheWarmingCase1IntervalCase0 = "auto";
-export type ProviderCacheWarmingCase1Interval = ProviderCacheWarmingCase1IntervalCase0 | string;
+export type ProviderCacheWarmingCase1Interval = "auto" | (string & {});
 export interface ProviderCacheWarmingCase1 {
   interval?: ProviderCacheWarmingCase1Interval | undefined;
   duration?: string | undefined;
@@ -1151,9 +1150,7 @@ export type ConfigInfoEncodedReferencesValue =
 export type ConfigInfoEncodedReferencesMap = {
   [key: string]: ConfigInfoEncodedReferencesValue | undefined;
 };
-/** Reuse a randomly selected provider until it is rate limited, then switch to another available provider. */
-export type ConfigWebSearchInfoEncodedProviderCase0 = "random";
-export type ConfigWebSearchInfoEncodedProvider = ConfigWebSearchInfoEncodedProviderCase0 | string;
+export type ConfigWebSearchInfoEncodedProvider = "random" | (string & {});
 export interface ConfigWebSearchInfoEncoded {
   provider: ConfigWebSearchInfoEncodedProvider;
 }
@@ -1165,8 +1162,7 @@ export interface ConfigPluginEntryEncoded {
 export type ConfigInfoEncodedPluginsItem = string | ConfigPluginEntryEncoded;
 export type ConfigInfoEncodedPluginsList = Array<ConfigInfoEncodedPluginsItem>;
 export type ConfigWorktree = LocationPublicRef;
-export type ConfigWarmingEncodedIntervalCase0 = "auto";
-export type ConfigWarmingEncodedInterval = ConfigWarmingEncodedIntervalCase0 | string;
+export type ConfigWarmingEncodedInterval = "auto" | (string & {});
 export interface ConfigWarmingEncoded {
   prompt?: string | undefined;
   interval?: ConfigWarmingEncodedInterval | undefined;
@@ -1174,8 +1170,11 @@ export interface ConfigWarmingEncoded {
 }
 export type ConfigInfoEncodedWarming = boolean | ConfigWarmingEncoded;
 export type ConfigProviderEncodedEnvList = Array<string>;
-export type ModelReasoningFieldCase0 = "reasoning" | "reasoning_content" | "reasoning_text";
-export type ModelReasoningField = ModelReasoningFieldCase0 | string;
+export type ModelReasoningField =
+  | "reasoning"
+  | "reasoning_content"
+  | "reasoning_text"
+  | (string & {});
 export type ModelMaxTokensField = "max_completion_tokens" | "max_tokens";
 export type ModelCacheFormat = "anthropic" | "alibaba";
 export type ModelMediaInput = "assets" | "state" | "root";
@@ -1213,7 +1212,7 @@ export interface ConfigProviderEncodedDiscovery {
   /** The model list's URL path on the host of `settings.baseURL`, such as `/v1/models`. It isn't appended to the base URL's path. Defaults to the base URL's path plus `/models`, or for `litellm` that path without a trailing `/v1` plus `/v1/model/info`. */
   path?: string | undefined;
 }
-export type ModelTypeCase0 =
+export type ModelType =
   | "chat"
   | "decision"
   | "image"
@@ -1221,8 +1220,8 @@ export type ModelTypeCase0 =
   | "realtime"
   | "embedding"
   | "transcription"
-  | "speech";
-export type ModelType = ModelTypeCase0 | string;
+  | "speech"
+  | (string & {});
 export interface ModelCompatibility {
   reasoningField?: ModelReasoningField | undefined;
   requireReasoning?: boolean | undefined;
@@ -2593,8 +2592,7 @@ export interface ListReferenceResponse {
   data: ListReferenceResponseDataList;
 }
 export type ListSessionRequestOrder = "asc" | "desc";
-export type ListSessionRequestParentIDCase1 = "null";
-export type ListSessionRequestParentID = string | ListSessionRequestParentIDCase1;
+export type ListSessionRequestParentID = "null" | (string & {});
 export interface ListSessionRequest {
   /** Maximum number of sessions to return. Defaults to the newest 50 sessions. */
   limit?: string | undefined;
@@ -3186,7 +3184,7 @@ export type SubscribeEventRequestTypesCase0 =
   | "mcp.status.changed"
   | "mcp.resources.changed"
   | "experimental.mcp.event";
-export type SubscribeEventRequestTypesCase2ItemCase0 =
+export type SubscribeEventRequestTypesCase2Item =
   | "location.shutdown"
   | "models-dev.refreshed"
   | "credential.updated"
@@ -3291,8 +3289,8 @@ export type SubscribeEventRequestTypesCase2ItemCase0 =
   | "vcs.branch.updated"
   | "mcp.status.changed"
   | "mcp.resources.changed"
-  | "experimental.mcp.event";
-export type SubscribeEventRequestTypesCase2Item = SubscribeEventRequestTypesCase2ItemCase0 | string;
+  | "experimental.mcp.event"
+  | (string & {});
 export type SubscribeEventRequestTypesCase2List = Array<SubscribeEventRequestTypesCase2Item>;
 export type SubscribeEventRequestTypes =
   | SubscribeEventRequestTypesCase0
@@ -3302,7 +3300,2043 @@ export interface SubscribeEventRequest {
   /** Only send events of these types, plus the initial server.connected event. When omitted, all events are sent. */
   types?: SubscribeEventRequestTypes | undefined;
 }
-export interface SubscribeEventResponse {}
+export type LocationShutdownType = "location.shutdown";
+export interface LocationRef {
+  directory: string;
+  workspaceID?: string | undefined;
+}
+export interface LocationShutdown {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: LocationShutdownType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type ModelsDevRefreshedType = "models-dev.refreshed";
+export interface ModelsDevRefreshed {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ModelsDevRefreshedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type CredentialUpdatedType = "credential.updated";
+export interface CredentialUpdatedData {
+  integrationID: string;
+  credentialID: string;
+}
+export interface CredentialUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: CredentialUpdatedType;
+  location?: LocationRef | undefined;
+  data: CredentialUpdatedData;
+}
+export type CredentialSwitchedType = "credential.switched";
+export interface CredentialSwitchedData {
+  integrationID: string;
+  credentialID: string | null;
+}
+export interface CredentialSwitched {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: CredentialSwitchedType;
+  location?: LocationRef | undefined;
+  data: CredentialSwitchedData;
+}
+export type IntegrationUpdatedType = "integration.updated";
+export interface IntegrationUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: IntegrationUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type ProviderUpdatedType = "provider.updated";
+export interface ProviderUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ProviderUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type ModelUpdatedType = "model.updated";
+export interface ModelUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ModelUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type AgentUpdatedType = "agent.updated";
+export interface AgentUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: AgentUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type SessionCreatedType = "session.created";
+export type EventVersionEncodedC77c5abcb68d = 1;
+export interface SessionCreatedDurable {
+  aggregateID: string;
+  seq: number;
+  version: EventVersionEncodedC77c5abcb68d;
+}
+export interface SessionCreatedData {
+  sessionID: string;
+  projectID: string;
+  location: LocationRef;
+  subpath?: string | undefined;
+  parentID?: string | undefined;
+  slug: string;
+  title?: string | undefined;
+  agent?: string | undefined;
+  model?: ModelRef | undefined;
+  metadata?: unknown | undefined;
+  permissions?: PermissionRuleset | undefined;
+  version: string;
+}
+export interface SessionCreated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionCreatedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionCreatedData;
+}
+export type SessionAgentSelectedType = "session.agent.selected";
+export type SessionAgentSelectedDurable = SessionCreatedDurable;
+export interface SessionAgentSelectedData {
+  sessionID: string;
+  agent: string;
+  previous?: string | undefined;
+}
+export interface SessionAgentSelected {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionAgentSelectedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionAgentSelectedData;
+}
+export type SessionModelSelectedType = "session.model.selected";
+export type SessionModelSelectedDurable = SessionCreatedDurable;
+export interface SessionModelSelectedData {
+  sessionID: string;
+  model: ModelRef;
+  previous?: ModelRef | undefined;
+}
+export interface SessionModelSelected {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionModelSelectedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionModelSelectedData;
+}
+export type SessionMovedType = "session.moved";
+export type SessionMovedDurable = SessionCreatedDurable;
+export interface SessionMovedData {
+  sessionID: string;
+  location: LocationRef;
+  projectID: string;
+  subpath?: string | undefined;
+}
+export interface SessionMoved {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionMovedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionMovedData;
+}
+export type SessionRenamedType = "session.renamed";
+export type SessionRenamedDurable = SessionCreatedDurable;
+export interface SessionRenamedData {
+  sessionID: string;
+  title: string;
+}
+export interface SessionRenamed {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionRenamedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionRenamedData;
+}
+export type SessionMetadataUpdatedType = "session.metadata.updated";
+export type SessionMetadataUpdatedDurable = SessionCreatedDurable;
+export interface SessionMetadataUpdatedData {
+  sessionID: string;
+  metadata: unknown;
+}
+export interface SessionMetadataUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionMetadataUpdatedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionMetadataUpdatedData;
+}
+export type SessionPermissionsType = "session.permissions";
+export type SessionPermissionsDurable = SessionCreatedDurable;
+export interface SessionPermissionsData {
+  sessionID: string;
+  permissions: PermissionRuleset;
+}
+export interface SessionPermissions {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionPermissionsType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionPermissionsData;
+}
+export type SessionViewedType = "session.viewed";
+export type SessionViewedDurable = SessionCreatedDurable;
+export interface SessionViewedData {
+  sessionID: string;
+  idle: number;
+}
+export interface SessionViewed {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionViewedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionViewedData;
+}
+export type SessionArchivedType = "session.archived";
+export type SessionArchivedDurable = SessionCreatedDurable;
+export interface SessionArchivedData {
+  sessionID: string;
+}
+export interface SessionArchived {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionArchivedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionArchivedData;
+}
+export type SessionUnarchivedType = "session.unarchived";
+export type SessionUnarchivedDurable = SessionCreatedDurable;
+export type SessionUnarchivedData = SessionArchivedData;
+export interface SessionUnarchived {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionUnarchivedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionArchivedData;
+}
+export type SessionUsageUpdatedType = "session.usage.updated";
+export interface SessionUsageUpdatedData {
+  sessionID: string;
+  cost: number;
+  tokens: TokenUsageInfo;
+}
+export interface SessionUsageUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionUsageUpdatedType;
+  location?: LocationRef | undefined;
+  data: SessionUsageUpdatedData;
+}
+export type SessionDeletedType = "session.deleted";
+export type EventVersionEncodedC3ea984aceae = 2;
+export interface SessionDeletedDurable {
+  aggregateID: string;
+  seq: number;
+  version: EventVersionEncodedC3ea984aceae;
+}
+export type SessionDeletedData = SessionArchivedData;
+export interface SessionDeleted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionDeletedType;
+  durable: SessionDeletedDurable;
+  location?: LocationRef | undefined;
+  data: SessionArchivedData;
+}
+export type SessionForkedType = "session.forked";
+export type SessionForkedDurable = SessionDeletedDurable;
+export interface InstructionEntrySnapshotItem {
+  key: string;
+  /** JSON value attached to the session's instructions */
+  value: unknown;
+  removed: boolean;
+}
+export type InstructionEntrySnapshot = Array<InstructionEntrySnapshotItem>;
+export interface SessionForkedData {
+  sessionID: string;
+  parentID: string;
+  boundary: SessionForkBoundary;
+  instructions?: unknown | undefined;
+  instructionEntries?: InstructionEntrySnapshot | undefined;
+}
+export interface SessionForked {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionForkedType;
+  durable: SessionDeletedDurable;
+  location?: LocationRef | undefined;
+  data: SessionForkedData;
+}
+export type SessionInboxDeliveredType = "session.inbox.delivered";
+export type SessionInboxDeliveredDurable = SessionCreatedDurable;
+export interface SessionInboxDeliveredData {
+  sessionID: string;
+  inboxID: string;
+}
+export interface SessionInboxDelivered {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionInboxDeliveredType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionInboxDeliveredData;
+}
+export type SessionInboxEnqueuedType = "session.inbox.enqueued";
+export type SessionInboxEnqueuedDurable = SessionCreatedDurable;
+export type SessionInboxItemCase0Type = "user";
+export interface SessionInboxItemCase0 {
+  type: SessionInboxItemCase0Type;
+  payload: SessionInboxUserPayload;
+  delivery: SessionInboxDelivery;
+}
+export type SessionInboxItemCase1Type = "synthetic";
+export interface SessionInboxItemCase1 {
+  type: SessionInboxItemCase1Type;
+  payload: SessionInboxSyntheticPayload;
+  delivery: SessionInboxDelivery;
+}
+export type SessionInboxItemCase2Type = "compaction";
+export interface SessionInboxItemCase2 {
+  type: SessionInboxItemCase2Type;
+  payload: unknown;
+  delivery: SessionInboxDelivery;
+}
+export type SessionInboxItemCase3Type = "move";
+export interface SessionInboxMovePayload1 {
+  location: LocationRef;
+  projectID: string;
+  subpath?: string | undefined;
+}
+export interface SessionInboxItemCase3 {
+  type: SessionInboxItemCase3Type;
+  payload: SessionInboxMovePayload1;
+  delivery: SessionInboxDelivery;
+}
+export type SessionInboxItem =
+  | SessionInboxItemCase0
+  | SessionInboxItemCase1
+  | SessionInboxItemCase2
+  | SessionInboxItemCase3;
+export interface SessionInboxEnqueuedData {
+  sessionID: string;
+  inboxID: string;
+  item: SessionInboxItem;
+}
+export interface SessionInboxEnqueued {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionInboxEnqueuedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionInboxEnqueuedData;
+}
+export type SessionInboxCancelledType = "session.inbox.cancelled";
+export type SessionInboxCancelledDurable = SessionCreatedDurable;
+export type SessionInboxCancelledData = SessionInboxDeliveredData;
+export interface SessionInboxCancelled {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionInboxCancelledType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionInboxDeliveredData;
+}
+export type SessionInboxDeliveryChangedType = "session.inbox.delivery.changed";
+export type SessionInboxDeliveryChangedDurable = SessionCreatedDurable;
+export interface SessionInboxDeliveryChangedData {
+  sessionID: string;
+  inboxID: string;
+  delivery: SessionInboxDelivery;
+}
+export interface SessionInboxDeliveryChanged {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionInboxDeliveryChangedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionInboxDeliveryChangedData;
+}
+export type SessionExecutionStartedType = "session.execution.started";
+export type SessionExecutionStartedDurable = SessionCreatedDurable;
+export type SessionExecutionStartedData = SessionArchivedData;
+export interface SessionExecutionStarted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionExecutionStartedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionArchivedData;
+}
+export type SessionExecutionSucceededType = "session.execution.succeeded";
+export type SessionExecutionSucceededDurable = SessionCreatedDurable;
+export type SessionExecutionSucceededData = SessionArchivedData;
+export interface SessionExecutionSucceeded {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionExecutionSucceededType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionArchivedData;
+}
+export type SessionExecutionFailedType = "session.execution.failed";
+export type SessionExecutionFailedDurable = SessionCreatedDurable;
+export interface SessionExecutionFailedData {
+  sessionID: string;
+  error: SessionStructuredError;
+}
+export interface SessionExecutionFailed {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionExecutionFailedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionExecutionFailedData;
+}
+export type SessionExecutionInterruptedType = "session.execution.interrupted";
+export type SessionExecutionInterruptedDurable = SessionCreatedDurable;
+export type SessionExecutionInterruptedDataReason =
+  | "user"
+  | "shutdown"
+  | "superseded"
+  | "inactivity";
+export interface SessionExecutionInterruptedData {
+  sessionID: string;
+  reason: SessionExecutionInterruptedDataReason;
+}
+export interface SessionExecutionInterrupted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionExecutionInterruptedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionExecutionInterruptedData;
+}
+export type SessionInstructionsUpdatedType = "session.instructions.updated";
+export type SessionInstructionsUpdatedDurable = SessionDeletedDurable;
+export type SessionInstructionsUpdatedDataDeltaValue = "removed" | (string & {});
+export type SessionInstructionsUpdatedDataDeltaMap = {
+  [key: string]: SessionInstructionsUpdatedDataDeltaValue | undefined;
+};
+export interface SessionInstructionsUpdatedData {
+  sessionID: string;
+  delta: SessionInstructionsUpdatedDataDeltaMap;
+  text?: string | undefined;
+}
+export interface SessionInstructionsUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionInstructionsUpdatedType;
+  durable: SessionDeletedDurable;
+  location?: LocationRef | undefined;
+  data: SessionInstructionsUpdatedData;
+}
+export type SessionSyntheticType = "session.synthetic";
+export type SessionSyntheticDurable = SessionCreatedDurable;
+export interface SessionSyntheticData {
+  sessionID: string;
+  text: string;
+  description?: string | undefined;
+  metadata?: unknown | undefined;
+}
+export interface SessionSynthetic2 {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionSyntheticType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionSyntheticData;
+}
+export type SessionSkillActivatedType = "session.skill.activated";
+export type SessionSkillActivatedDurable = SessionCreatedDurable;
+export interface SessionSkillActivatedData {
+  sessionID: string;
+  id: string;
+  name: string;
+  text: string;
+}
+export interface SessionSkillActivated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionSkillActivatedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionSkillActivatedData;
+}
+export type SessionShellStartedType = "session.shell.started";
+export type SessionShellStartedDurable = SessionCreatedDurable;
+export interface SessionShellStartedData {
+  sessionID: string;
+  shell: ShellInfo;
+}
+export interface SessionShellStarted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionShellStartedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionShellStartedData;
+}
+export type SessionShellEndedType = "session.shell.ended";
+export type SessionShellEndedDurable = SessionCreatedDurable;
+export type SessionShellEndedDataOutput = SessionMessageShellOutput;
+export interface SessionShellEndedData {
+  sessionID: string;
+  shell: ShellInfo;
+  output: SessionMessageShellOutput;
+}
+export interface SessionShellEnded {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionShellEndedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionShellEndedData;
+}
+export type SessionStepStartedType = "session.step.started";
+export type SessionStepStartedDurable = SessionCreatedDurable;
+export interface SessionStepStartedData {
+  sessionID: string;
+  assistantMessageID: string;
+  agent: string;
+  model: ModelRef;
+  credentialID?: string | undefined;
+  snapshot?: string | undefined;
+  started: number;
+}
+export interface SessionStepStarted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionStepStartedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionStepStartedData;
+}
+export type SessionStepFirstTokenType = "session.step.first-token";
+export type SessionStepFirstTokenDurable = SessionCreatedDurable;
+export interface SessionStepFirstTokenData {
+  sessionID: string;
+  assistantMessageID: string;
+}
+export interface SessionStepFirstToken {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionStepFirstTokenType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionStepFirstTokenData;
+}
+export type SessionStepStreamedType = "session.step.streamed";
+export type SessionStepStreamedDurable = SessionCreatedDurable;
+export type SessionStepStreamedData = SessionStepFirstTokenData;
+export interface SessionStepStreamed {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionStepStreamedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionStepFirstTokenData;
+}
+export type SessionStepEndedType = "session.step.ended";
+export type SessionStepEndedDurable = SessionCreatedDurable;
+export type SessionStepEndedDataFinish =
+  | "stop"
+  | "length"
+  | "tool-calls"
+  | "content-filter"
+  | "error"
+  | "unknown";
+export type SessionStepEndedDataFilesList = Array<string>;
+export interface SessionStepEndedData {
+  sessionID: string;
+  assistantMessageID: string;
+  finish: SessionStepEndedDataFinish;
+  rawFinish?: string | undefined;
+  native?: unknown | undefined;
+  cost: number;
+  tokens: TokenUsageInfo;
+  snapshot?: string | undefined;
+  files?: SessionStepEndedDataFilesList | undefined;
+}
+export interface SessionStepEnded {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionStepEndedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionStepEndedData;
+}
+export type SessionStepFailedType = "session.step.failed";
+export type SessionStepFailedDurable = SessionCreatedDurable;
+export type SessionStepFailedDataFinish = "content-filter";
+export type SessionStepFailedDataFilesList = Array<string>;
+export interface SessionStepFailedData {
+  sessionID: string;
+  assistantMessageID: string;
+  error: SessionStructuredError;
+  finish?: SessionStepFailedDataFinish | undefined;
+  rawFinish?: string | undefined;
+  native?: unknown | undefined;
+  cost?: number | undefined;
+  tokens?: TokenUsageInfo | undefined;
+  snapshot?: string | undefined;
+  files?: SessionStepFailedDataFilesList | undefined;
+}
+export interface SessionStepFailed {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionStepFailedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionStepFailedData;
+}
+export type SessionTextStartedType = "session.text.started";
+export type SessionTextStartedDurable = SessionCreatedDurable;
+export interface SessionTextStartedData {
+  sessionID: string;
+  assistantMessageID: string;
+  ordinal: number;
+}
+export interface SessionTextStarted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionTextStartedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionTextStartedData;
+}
+export type SessionTextDeltaType = "session.text.delta";
+export interface SessionTextDeltaData {
+  sessionID: string;
+  assistantMessageID: string;
+  ordinal: number;
+  delta: string;
+}
+export interface SessionTextDelta {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionTextDeltaType;
+  location?: LocationRef | undefined;
+  data: SessionTextDeltaData;
+}
+export type SessionTextEndedType = "session.text.ended";
+export type SessionTextEndedDurable = SessionCreatedDurable;
+export interface SessionTextEndedData {
+  sessionID: string;
+  assistantMessageID: string;
+  ordinal: number;
+  text: string;
+  native?: unknown | undefined;
+}
+export interface SessionTextEnded {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionTextEndedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionTextEndedData;
+}
+export type SessionReasoningStartedType = "session.reasoning.started";
+export type SessionReasoningStartedDurable = SessionCreatedDurable;
+export interface SessionReasoningStartedData {
+  sessionID: string;
+  assistantMessageID: string;
+  ordinal: number;
+  native?: unknown | undefined;
+}
+export interface SessionReasoningStarted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionReasoningStartedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionReasoningStartedData;
+}
+export type SessionReasoningDeltaType = "session.reasoning.delta";
+export type SessionReasoningDeltaData = SessionTextDeltaData;
+export interface SessionReasoningDelta {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionReasoningDeltaType;
+  location?: LocationRef | undefined;
+  data: SessionTextDeltaData;
+}
+export type SessionReasoningEndedType = "session.reasoning.ended";
+export type SessionReasoningEndedDurable = SessionCreatedDurable;
+export type SessionReasoningEndedData = SessionTextEndedData;
+export interface SessionReasoningEnded {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionReasoningEndedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionTextEndedData;
+}
+export type SessionToolInputStartedType = "session.tool.input.started";
+export type SessionToolInputStartedDurable = SessionCreatedDurable;
+export interface SessionToolInputStartedData {
+  sessionID: string;
+  assistantMessageID: string;
+  id: string;
+  name: string;
+}
+export interface SessionToolInputStarted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionToolInputStartedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionToolInputStartedData;
+}
+export type SessionToolInputDeltaType = "session.tool.input.delta";
+export interface SessionToolInputDeltaData {
+  sessionID: string;
+  assistantMessageID: string;
+  id: string;
+  delta: string;
+}
+export interface SessionToolInputDelta {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionToolInputDeltaType;
+  location?: LocationRef | undefined;
+  data: SessionToolInputDeltaData;
+}
+export type SessionToolInputEndedType = "session.tool.input.ended";
+export type SessionToolInputEndedDurable = SessionCreatedDurable;
+export interface SessionToolInputEndedData {
+  sessionID: string;
+  assistantMessageID: string;
+  id: string;
+  text: string;
+}
+export interface SessionToolInputEnded {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionToolInputEndedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionToolInputEndedData;
+}
+export type SessionToolCalledType = "session.tool.called";
+export type SessionToolCalledDurable = SessionCreatedDurable;
+export interface SessionToolCalledData {
+  sessionID: string;
+  assistantMessageID: string;
+  id: string;
+  input: unknown;
+  executed: boolean;
+  native?: unknown | undefined;
+}
+export interface SessionToolCalled {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionToolCalledType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionToolCalledData;
+}
+export type SessionToolDurableType = "session.tool.durable";
+export type SessionToolDurableDurable = SessionCreatedDurable;
+export interface SessionToolDurableData {
+  sessionID: string;
+  assistantMessageID: string;
+  id: string;
+  data: unknown;
+}
+export interface SessionToolDurable {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionToolDurableType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionToolDurableData;
+}
+export type SessionToolProgressType = "session.tool.progress";
+export interface SessionToolProgressData {
+  sessionID: string;
+  assistantMessageID: string;
+  id: string;
+  metadata: unknown;
+}
+export interface SessionToolProgress {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionToolProgressType;
+  location?: LocationRef | undefined;
+  data: SessionToolProgressData;
+}
+export type SessionToolSuccessType = "session.tool.success";
+export type SessionToolSuccessDurable = SessionDeletedDurable;
+export type SessionToolSuccessDataContentList = Array<ToolContent>;
+export interface SessionToolSuccessData {
+  sessionID: string;
+  assistantMessageID: string;
+  id: string;
+  content: SessionToolSuccessDataContentList;
+  metadata?: unknown | undefined;
+  executed: boolean;
+  native?: unknown | undefined;
+}
+export interface SessionToolSuccess {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionToolSuccessType;
+  durable: SessionDeletedDurable;
+  location?: LocationRef | undefined;
+  data: SessionToolSuccessData;
+}
+export type SessionToolFailedType = "session.tool.failed";
+export type SessionToolFailedDurable = SessionDeletedDurable;
+export type SessionToolFailedDataContentList = Array<ToolContent>;
+export interface SessionToolFailedData {
+  sessionID: string;
+  assistantMessageID: string;
+  id: string;
+  error: SessionStructuredError;
+  content?: SessionToolFailedDataContentList | undefined;
+  metadata?: unknown | undefined;
+  executed: boolean;
+  native?: unknown | undefined;
+}
+export interface SessionToolFailed {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionToolFailedType;
+  durable: SessionDeletedDurable;
+  location?: LocationRef | undefined;
+  data: SessionToolFailedData;
+}
+export type SessionRetryScheduledType = "session.retry.scheduled";
+export type SessionRetryScheduledDurable = SessionCreatedDurable;
+export interface SessionRetryScheduledData {
+  sessionID: string;
+  assistantMessageID: string;
+  attempt: number;
+  at: number;
+  error: SessionStructuredError;
+}
+export interface SessionRetryScheduled {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionRetryScheduledType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionRetryScheduledData;
+}
+export type SessionCompactionStartedType = "session.compaction.started";
+export type SessionCompactionStartedDurable = SessionCreatedDurable;
+export type SessionCompactionStartedDataReason = "auto" | "manual";
+export interface SessionCompactionStartedData {
+  sessionID: string;
+  reason: SessionCompactionStartedDataReason;
+  inputID?: string | undefined;
+}
+export interface SessionCompactionStarted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionCompactionStartedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionCompactionStartedData;
+}
+export type SessionCompactionDeltaType = "session.compaction.delta";
+export interface SessionCompactionDeltaData {
+  sessionID: string;
+  text: string;
+}
+export interface SessionCompactionDelta {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionCompactionDeltaType;
+  location?: LocationRef | undefined;
+  data: SessionCompactionDeltaData;
+}
+export type SessionCompactionEndedType = "session.compaction.ended";
+export type SessionCompactionEndedDurable = SessionCreatedDurable;
+export type SessionCompactionEndedDataReason = "auto" | "manual";
+export interface SessionCompactionEndedData {
+  sessionID: string;
+  reason: SessionCompactionEndedDataReason;
+  model?: ModelRef | undefined;
+  credentialID?: string | undefined;
+  native?: unknown | undefined;
+  text: string;
+  cost?: number | undefined;
+  tokens?: TokenUsageInfo | undefined;
+}
+export interface SessionCompactionEnded {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionCompactionEndedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionCompactionEndedData;
+}
+export type SessionCompactionFailedType = "session.compaction.failed";
+export type SessionCompactionFailedDurable = SessionCreatedDurable;
+export type SessionCompactionFailedDataReason = "auto" | "manual";
+export interface SessionCompactionFailedData {
+  sessionID: string;
+  reason: SessionCompactionFailedDataReason;
+  error: SessionStructuredError;
+  inputID?: string | undefined;
+  cost?: number | undefined;
+  tokens?: TokenUsageInfo | undefined;
+}
+export interface SessionCompactionFailed {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionCompactionFailedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionCompactionFailedData;
+}
+export type SessionRevertStagedType = "session.revert.staged";
+export type SessionRevertStagedDurable = SessionCreatedDurable;
+export interface SessionRevertStagedData {
+  sessionID: string;
+  revert: SessionRevert;
+}
+export interface SessionRevertStaged {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionRevertStagedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionRevertStagedData;
+}
+export type SessionRevertClearedType = "session.revert.cleared";
+export type SessionRevertClearedDurable = SessionCreatedDurable;
+export type SessionRevertClearedData = SessionArchivedData;
+export interface SessionRevertCleared {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionRevertClearedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionArchivedData;
+}
+export type SessionRevertCommittedType = "session.revert.committed";
+export type SessionRevertCommittedDurable = SessionCreatedDurable;
+export interface SessionRevertCommittedData {
+  sessionID: string;
+  to: string;
+}
+export interface SessionRevertCommitted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionRevertCommittedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: SessionRevertCommittedData;
+}
+export type FilesystemChangedType = "filesystem.changed";
+export type FilesystemChangedDataEvent = "add" | "change" | "unlink";
+export interface FilesystemChangedData {
+  file: string;
+  event: FilesystemChangedDataEvent;
+}
+export interface FilesystemChanged {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: FilesystemChangedType;
+  location?: LocationRef | undefined;
+  data: FilesystemChangedData;
+}
+export type ReferenceUpdatedType = "reference.updated";
+export interface ReferenceUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ReferenceUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type PermissionAskedType = "permission.asked";
+export type PermissionAskedDataResourcesList = Array<string>;
+export type PermissionAskedDataSaveList = Array<string>;
+export interface PermissionAskedData {
+  id: string;
+  sessionID: string;
+  action: string;
+  resources: PermissionAskedDataResourcesList;
+  save?: PermissionAskedDataSaveList | undefined;
+  metadata?: unknown | undefined;
+  source?: PermissionSource | undefined;
+  message?: string | undefined;
+}
+export interface PermissionAsked {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PermissionAskedType;
+  location?: LocationRef | undefined;
+  data: PermissionAskedData;
+}
+export type PermissionRepliedType = "permission.replied";
+export interface PermissionRepliedData {
+  sessionID: string;
+  requestID: string;
+  reply: PermissionReply;
+}
+export interface PermissionReplied {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PermissionRepliedType;
+  location?: LocationRef | undefined;
+  data: PermissionRepliedData;
+}
+export type PluginUpdatedType = "plugin.updated";
+export interface PluginUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PluginUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type ProjectUpdatedType = "project.updated";
+export type ProjectUpdatedDataSandboxesList = Array<string>;
+export interface ProjectUpdatedData {
+  id: string;
+  canonical: string;
+  vcs?: string | undefined;
+  name?: string | undefined;
+  icon?: ProjectIcon | undefined;
+  commands?: ProjectCommands | undefined;
+  time: ProjectTime;
+  sandboxes: ProjectUpdatedDataSandboxesList;
+}
+export interface ProjectUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ProjectUpdatedType;
+  location?: LocationRef | undefined;
+  data: ProjectUpdatedData;
+}
+export type WorktreeUpdatedType = "worktree.updated";
+export interface WorktreeUpdatedData {
+  projectID: string;
+}
+export interface WorktreeUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: WorktreeUpdatedType;
+  location?: LocationRef | undefined;
+  data: WorktreeUpdatedData;
+}
+export type WorktreeResolvedType = "worktree.resolved";
+export type WorktreeResolvedDurable = SessionCreatedDurable;
+export type WorktreeResolvedDataAdoptedList = Array<string>;
+export interface WorktreeResolvedData {
+  projectID: string;
+  directory: string;
+  previous: string;
+  adopted?: WorktreeResolvedDataAdoptedList | undefined;
+}
+export interface WorktreeResolved {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: WorktreeResolvedType;
+  durable: SessionCreatedDurable;
+  location?: LocationRef | undefined;
+  data: WorktreeResolvedData;
+}
+export type CommandUpdatedType = "command.updated";
+export interface CommandUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: CommandUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type ConfigUpdatedType = "config.updated";
+export interface ConfigUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ConfigUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type SkillUpdatedType = "skill.updated";
+export interface SkillUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SkillUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type PtyCreatedType = "pty.created";
+export interface PtyCreatedData {
+  info: Pty;
+}
+export interface PtyCreated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PtyCreatedType;
+  location?: LocationRef | undefined;
+  data: PtyCreatedData;
+}
+export type PtyUpdatedType = "pty.updated";
+export type PtyUpdatedData = PtyCreatedData;
+export interface PtyUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PtyUpdatedType;
+  location?: LocationRef | undefined;
+  data: PtyCreatedData;
+}
+export type PtyExitedType = "pty.exited";
+export interface PtyExitedData {
+  id: string;
+  exitCode: number;
+}
+export interface PtyExited {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PtyExitedType;
+  location?: LocationRef | undefined;
+  data: PtyExitedData;
+}
+export type PtyDeletedType = "pty.deleted";
+export interface PtyDeletedData {
+  id: string;
+}
+export interface PtyDeleted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PtyDeletedType;
+  location?: LocationRef | undefined;
+  data: PtyDeletedData;
+}
+export type PersistentPtyAddedType = "persistent-pty.added";
+export type PersistentPtyInfoArgsList = Array<string>;
+export type PersistentPtyInfoStatus = "running" | "exited";
+export interface PersistentPtyInfoSize {
+  cols: number;
+  rows: number;
+}
+export interface PersistentPtyInfoOutput {
+  head: number;
+  tail: number;
+}
+export interface PersistentPtyInfo {
+  id: string;
+  title: string;
+  command: string;
+  args: PersistentPtyInfoArgsList;
+  cwd: string;
+  status: PersistentPtyInfoStatus;
+  pid: number;
+  exitCode?: number | undefined;
+  sessionID: string;
+  userTitle: string | null;
+  foregroundProcess: string | null;
+  size: PersistentPtyInfoSize;
+  output: PersistentPtyInfoOutput;
+}
+export interface PersistentPtyAddedData {
+  sessionID: string;
+  terminal: PersistentPtyInfo;
+}
+export interface PersistentPtyAdded {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PersistentPtyAddedType;
+  location?: LocationRef | undefined;
+  data: PersistentPtyAddedData;
+}
+export type PersistentPtyRemovedType = "persistent-pty.removed";
+export interface PersistentPtyRemovedData {
+  sessionID: string;
+  ptyID: string;
+}
+export interface PersistentPtyRemoved {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PersistentPtyRemovedType;
+  location?: LocationRef | undefined;
+  data: PersistentPtyRemovedData;
+}
+export type PersistentPtyUpdatedType = "persistent-pty.updated";
+export type PersistentPtyUpdatedData = PersistentPtyAddedData;
+export interface PersistentPtyUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: PersistentPtyUpdatedType;
+  location?: LocationRef | undefined;
+  data: PersistentPtyAddedData;
+}
+export type ShellCreatedType = "shell.created";
+export interface ShellCreatedData {
+  info: ShellInfo;
+}
+export interface ShellCreated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ShellCreatedType;
+  location?: LocationRef | undefined;
+  data: ShellCreatedData;
+}
+export type ShellExitedType = "shell.exited";
+export type ShellExitedDataStatus = "running" | "exited" | "timeout" | "killed";
+export interface ShellExitedData {
+  id: string;
+  exit?: number | undefined;
+  status: ShellExitedDataStatus;
+}
+export interface ShellExited {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ShellExitedType;
+  location?: LocationRef | undefined;
+  data: ShellExitedData;
+}
+export type ShellDeletedType = "shell.deleted";
+export type ShellDeletedData = PtyDeletedData;
+export interface ShellDeleted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ShellDeletedType;
+  location?: LocationRef | undefined;
+  data: PtyDeletedData;
+}
+export type ExperimentalJobUpdatedType = "experimental.job.updated";
+export type JobShellKind = "shell";
+export type JobStatus = "running" | "completed" | "error" | "cancelled";
+export type JobTime = ShellInfoTime;
+/** Preview URLs or URIs produced while the job is running */
+export type JobProgressPreviewsList = Array<string>;
+export interface JobProgress {
+  /** Completed units of work (0..1 fraction when total is omitted, or progress/total when total is set) */
+  progress?: number | undefined;
+  /** Total units of work, matching MCP progress notifications when known */
+  total?: number | undefined;
+  /** Human-readable status label for the current step */
+  message?: string | undefined;
+  /** Coarse phase identifier such as rendering, refining, or finalizing */
+  phase?: string | undefined;
+  /** Estimated seconds remaining until completion */
+  etaSeconds?: number | undefined;
+  /** Preview URLs or URIs produced while the job is running */
+  previews?: JobProgressPreviewsList | undefined;
+}
+export interface JobShell {
+  kind: JobShellKind;
+  id: string;
+  sessionID: string;
+  status: JobStatus;
+  title?: string | undefined;
+  time: ShellInfoTime;
+  progress?: JobProgress | undefined;
+  shellID: string;
+  command: string;
+  persistent?: boolean | undefined;
+}
+export type JobSubagentKind = "subagent";
+export interface JobSubagent {
+  kind: JobSubagentKind;
+  id: string;
+  sessionID: string;
+  status: JobStatus;
+  title?: string | undefined;
+  time: ShellInfoTime;
+  progress?: JobProgress | undefined;
+  childSessionID: string;
+  agent: string;
+  description: string;
+}
+export type JobImageKind = "image";
+export interface JobImage {
+  kind: JobImageKind;
+  id: string;
+  sessionID: string;
+  status: JobStatus;
+  title?: string | undefined;
+  time: ShellInfoTime;
+  progress?: JobProgress | undefined;
+  path: string;
+  model: string;
+}
+export type JobVideoKind = "video";
+export interface JobVideo {
+  kind: JobVideoKind;
+  id: string;
+  sessionID: string;
+  status: JobStatus;
+  title?: string | undefined;
+  time: ShellInfoTime;
+  progress?: JobProgress | undefined;
+  path: string;
+}
+export type JobCodeModeKind = "codemode";
+export interface JobCodeMode {
+  kind: JobCodeModeKind;
+  id: string;
+  sessionID: string;
+  status: JobStatus;
+  title?: string | undefined;
+  time: ShellInfoTime;
+  progress?: JobProgress | undefined;
+}
+export type JobInfo = JobShell | JobSubagent | JobImage | JobVideo | JobCodeMode;
+export interface ExperimentalJobUpdatedData {
+  info: JobInfo;
+}
+export interface ExperimentalJobUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ExperimentalJobUpdatedType;
+  location?: LocationRef | undefined;
+  data: ExperimentalJobUpdatedData;
+}
+export type FormCreatedType = "form.created";
+export type FormWhen1Op = "eq" | "neq";
+export type FormWhen1ValueCase2 = "NaN" | "Infinity" | "-Infinity";
+export type FormWhen1Value = string | number | FormWhen1ValueCase2 | boolean;
+export interface FormWhen1 {
+  key: string;
+  op: FormWhen1Op;
+  value: FormWhen1Value;
+}
+export type FormStringField1WhenList = Array<FormWhen1>;
+export type FormStringField1Type = "string";
+export type FormStringField1Format = "email" | "uri" | "date" | "date-time";
+export type FormStringField1OptionsList = Array<FormOption>;
+export interface FormStringField1 {
+  key: string;
+  title?: string | undefined;
+  description?: string | undefined;
+  required?: boolean | undefined;
+  hidden?: boolean | undefined;
+  when?: FormStringField1WhenList | undefined;
+  type: FormStringField1Type;
+  format?: FormStringField1Format | undefined;
+  minLength?: number | undefined;
+  maxLength?: number | undefined;
+  pattern?: string | undefined;
+  placeholder?: string | undefined;
+  default?: string | undefined;
+  options?: FormStringField1OptionsList | undefined;
+  custom?: boolean | undefined;
+}
+export type FormNumberField1WhenList = Array<FormWhen1>;
+export type FormNumberField1Type = "number";
+export type FormNumberField1MinimumCase1 = "NaN" | "Infinity" | "-Infinity";
+export type FormNumberField1Minimum = number | FormNumberField1MinimumCase1;
+export type FormNumberField1MaximumCase1 = "NaN" | "Infinity" | "-Infinity";
+export type FormNumberField1Maximum = number | FormNumberField1MaximumCase1;
+export type FormNumberField1DefaultCase1 = "NaN" | "Infinity" | "-Infinity";
+export type FormNumberField1Default = number | FormNumberField1DefaultCase1;
+export interface FormNumberField1 {
+  key: string;
+  title?: string | undefined;
+  description?: string | undefined;
+  required?: boolean | undefined;
+  hidden?: boolean | undefined;
+  when?: FormNumberField1WhenList | undefined;
+  type: FormNumberField1Type;
+  minimum?: FormNumberField1Minimum | undefined;
+  maximum?: FormNumberField1Maximum | undefined;
+  default?: FormNumberField1Default | undefined;
+}
+export type FormIntegerField1WhenList = Array<FormWhen1>;
+export type FormIntegerField1Type = "integer";
+export type FormIntegerField1MinimumCase1 = "NaN" | "Infinity" | "-Infinity";
+export type FormIntegerField1Minimum = number | FormIntegerField1MinimumCase1;
+export type FormIntegerField1MaximumCase1 = "NaN" | "Infinity" | "-Infinity";
+export type FormIntegerField1Maximum = number | FormIntegerField1MaximumCase1;
+export type FormIntegerField1DefaultCase1 = "NaN" | "Infinity" | "-Infinity";
+export type FormIntegerField1Default = number | FormIntegerField1DefaultCase1;
+export interface FormIntegerField1 {
+  key: string;
+  title?: string | undefined;
+  description?: string | undefined;
+  required?: boolean | undefined;
+  hidden?: boolean | undefined;
+  when?: FormIntegerField1WhenList | undefined;
+  type: FormIntegerField1Type;
+  minimum?: FormIntegerField1Minimum | undefined;
+  maximum?: FormIntegerField1Maximum | undefined;
+  default?: FormIntegerField1Default | undefined;
+}
+export type FormBooleanField1WhenList = Array<FormWhen1>;
+export type FormBooleanField1Type = "boolean";
+export interface FormBooleanField1 {
+  key: string;
+  title?: string | undefined;
+  description?: string | undefined;
+  required?: boolean | undefined;
+  hidden?: boolean | undefined;
+  when?: FormBooleanField1WhenList | undefined;
+  type: FormBooleanField1Type;
+  default?: boolean | undefined;
+}
+export type FormMultiselectField1WhenList = Array<FormWhen1>;
+export type FormMultiselectField1Type = "multiselect";
+export type FormMultiselectField1OptionsList = Array<FormOption>;
+export type FormMultiselectField1DefaultList = Array<string>;
+export interface FormMultiselectField1 {
+  key: string;
+  title?: string | undefined;
+  description?: string | undefined;
+  required?: boolean | undefined;
+  hidden?: boolean | undefined;
+  when?: FormMultiselectField1WhenList | undefined;
+  type: FormMultiselectField1Type;
+  options: FormMultiselectField1OptionsList;
+  minItems?: number | undefined;
+  maxItems?: number | undefined;
+  custom?: boolean | undefined;
+  default?: FormMultiselectField1DefaultList | undefined;
+}
+export type FormField1 =
+  | FormStringField1
+  | FormNumberField1
+  | FormIntegerField1
+  | FormBooleanField1
+  | FormMultiselectField1
+  | FormExternalField;
+export type FormFields1 = Array<FormField1>;
+export interface FormInfo1 {
+  id: string;
+  sessionID: string;
+  title: string;
+  metadata?: unknown | undefined;
+  fields: FormFields1;
+}
+export interface FormCreatedData {
+  form: FormInfo1;
+}
+export interface FormCreated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: FormCreatedType;
+  location?: LocationRef | undefined;
+  data: FormCreatedData;
+}
+export type FormRepliedType = "form.replied";
+export type FormValue1Case2 = "NaN" | "Infinity" | "-Infinity";
+export type FormValue1Case4List = Array<string>;
+export type FormValue1 = string | number | FormValue1Case2 | boolean | FormValue1Case4List;
+export type FormAnswer1 = { [key: string]: FormValue1 | undefined };
+export interface FormRepliedData {
+  id: string;
+  sessionID: string;
+  answer: FormAnswer1;
+}
+export interface FormReplied {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: FormRepliedType;
+  location?: LocationRef | undefined;
+  data: FormRepliedData;
+}
+export type FormCancelledType = "form.cancelled";
+export interface FormCancelledData {
+  id: string;
+  sessionID: string;
+}
+export interface FormCancelled {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: FormCancelledType;
+  location?: LocationRef | undefined;
+  data: FormCancelledData;
+}
+export type WebsearchUpdatedType = "websearch.updated";
+export interface WebsearchUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: WebsearchUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type ExperimentalPushUpdatedType = "experimental.push.updated";
+export interface ExperimentalPushUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ExperimentalPushUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type ArtifactUpdatedType = "artifact.updated";
+export interface ArtifactUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ArtifactUpdatedType;
+  location?: LocationRef | undefined;
+  data: unknown;
+}
+export type SessionAssetAddedType = "session.asset.added";
+/** Where it came from: a user attachment (inline, or sent as a path), a tool's output (a file it returned, or a document the read tool read), an image or video generation, a file a finished reply names, or a file the write tool wrote. */
+export type SessionAssetSource = "user" | "tool" | "generated" | "reply" | "written";
+/** document is a PDF, office, iWork, OpenDocument, EPUB, RTF or ZIP file. Text files, as Markdown, plain text and code, are not assets. */
+export type SessionAssetType = "image" | "video" | "audio" | "document";
+/** Display size in pixels, rotation applied, read from the bytes when stored */
+export interface BlobSize {
+  width: number;
+  height: number;
+}
+export interface SessionAssetTime {
+  /** When the message that shows it was created. */
+  created: number;
+  /** When the index last changed this row. */
+  updated: number;
+}
+export interface SessionAssetInfo {
+  /** Stable for the same message and slot: <messageID>:file:<index>, <messageID>:attachment:<index>, <messageID>:tool:<callID>:<index>, <messageID>:read:<callID>, <messageID>:generated:<index>, <messageID>:text:<part>:<index> (counted from 0 among the reply's text parts and the files each names) or <messageID>:written:<callID>. Nested read and written slots append :<index> for the call within execute. */
+  id: string;
+  sessionID: string;
+  messageID: string;
+  /** The tool call that produced it. */
+  callID?: string | undefined;
+  source: SessionAssetSource;
+  type: SessionAssetType;
+  mime: string;
+  name?: string | undefined;
+  /** The same for every appearance of one file: file:<environmentID>:<path> for a file on disk, sha256:<hex> for bytes with no file behind them. */
+  key: string;
+  blobID?: unknown | undefined;
+  /** The file's absolute path in its environment. When both are set, the file is current and blobID holds the bytes as they were shown. */
+  path?: string | undefined;
+  /** Where path is: local for the server's own disk, or a workspace or paired machine ID. */
+  environmentID?: string | undefined;
+  bytes?: number | undefined;
+  size?: BlobSize | undefined;
+  durationMs?: number | undefined;
+  /** How a reply named the file, as written, so a client can place it under the text that names it. */
+  text?: string | undefined;
+  time: SessionAssetTime;
+}
+export interface SessionAssetAddedData {
+  sessionID: string;
+  asset: SessionAssetInfo;
+}
+export interface SessionAssetAdded {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionAssetAddedType;
+  location?: LocationRef | undefined;
+  data: SessionAssetAddedData;
+}
+export type SessionAssetUpdatedType = "session.asset.updated";
+export type SessionAssetUpdatedData = SessionAssetAddedData;
+export interface SessionAssetUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionAssetUpdatedType;
+  location?: LocationRef | undefined;
+  data: SessionAssetAddedData;
+}
+export type SessionAssetRemovedType = "session.asset.removed";
+export interface SessionAssetRemovedData {
+  sessionID: string;
+  assetID: string;
+}
+export interface SessionAssetRemoved {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionAssetRemovedType;
+  location?: LocationRef | undefined;
+  data: SessionAssetRemovedData;
+}
+export type EnvSecretUpdatedType = "env_secret.updated";
+export type EnvSecretScope = "global" | "project";
+export interface EnvSecretUpdatedData {
+  name: string;
+  scope: EnvSecretScope;
+  projectID?: string | undefined;
+}
+export interface EnvSecretUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: EnvSecretUpdatedType;
+  location?: LocationRef | undefined;
+  data: EnvSecretUpdatedData;
+}
+export type SessionStatusUpdatedType = "session.status";
+export type SessionStatusCase0Type = "idle";
+export interface SessionStatusCase0 {
+  type: SessionStatusCase0Type;
+}
+export type SessionStatusCase1Type = "retry";
+export interface SessionStatusCase1Action {
+  reason: string;
+  provider: string;
+  title: string;
+  message: string;
+  label: string;
+  link?: string | undefined;
+}
+export interface SessionStatusCase1 {
+  type: SessionStatusCase1Type;
+  attempt: number;
+  message: string;
+  action?: SessionStatusCase1Action | undefined;
+  next: number;
+}
+export type SessionStatusCase2Type = "busy";
+export interface SessionStatusCase2 {
+  type: SessionStatusCase2Type;
+}
+export type SessionStatus = SessionStatusCase0 | SessionStatusCase1 | SessionStatusCase2;
+export interface SessionStatusUpdatedData {
+  sessionID: string;
+  status: SessionStatus;
+}
+export interface SessionStatusUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionStatusUpdatedType;
+  location?: LocationRef | undefined;
+  data: SessionStatusUpdatedData;
+}
+export type SessionIdleType = "session.idle";
+export type SessionIdleData = SessionArchivedData;
+export interface SessionIdle {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: SessionIdleType;
+  location?: LocationRef | undefined;
+  data: SessionArchivedData;
+}
+export type TuiPromptAppendType = "tui.prompt.append";
+export interface TuiPromptAppendData {
+  text: string;
+}
+export interface TuiPromptAppend {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: TuiPromptAppendType;
+  location?: LocationRef | undefined;
+  data: TuiPromptAppendData;
+}
+export type TuiCommandExecuteType = "tui.command.execute";
+export type TuiCommandExecuteDataCommand =
+  | "session.list"
+  | "session.new"
+  | "session.interrupt"
+  | "session.background"
+  | "session.compact"
+  | "session.page.up"
+  | "session.page.down"
+  | "session.line.up"
+  | "session.line.down"
+  | "session.half.page.up"
+  | "session.half.page.down"
+  | "session.first"
+  | "session.last"
+  | "prompt.clear"
+  | "prompt.submit"
+  | "agent.cycle"
+  | (string & {});
+export interface TuiCommandExecuteData {
+  command: TuiCommandExecuteDataCommand;
+}
+export interface TuiCommandExecute {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: TuiCommandExecuteType;
+  location?: LocationRef | undefined;
+  data: TuiCommandExecuteData;
+}
+export type TuiToastShowType = "tui.toast.show";
+export type TuiToastShowDataVariant = "info" | "success" | "warning" | "error";
+export interface TuiToastShowData {
+  title?: string | undefined;
+  message: string;
+  variant: TuiToastShowDataVariant;
+  duration?: number | null | undefined;
+}
+export interface TuiToastShow {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: TuiToastShowType;
+  location?: LocationRef | undefined;
+  data: TuiToastShowData;
+}
+export type TuiSessionSelectType = "tui.session.select";
+export interface TuiSessionSelectData {
+  sessionID: unknown;
+}
+export interface TuiSessionSelect {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: TuiSessionSelectType;
+  location?: LocationRef | undefined;
+  data: TuiSessionSelectData;
+}
+export type InstallationUpdatedType = "installation.updated";
+export interface InstallationUpdatedData {
+  version: string;
+}
+export interface InstallationUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: InstallationUpdatedType;
+  location?: LocationRef | undefined;
+  data: InstallationUpdatedData;
+}
+export type InstallationUpdateAvailableType = "installation.update-available";
+export type InstallationUpdateAvailableData = InstallationUpdatedData;
+export interface InstallationUpdateAvailable {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: InstallationUpdateAvailableType;
+  location?: LocationRef | undefined;
+  data: InstallationUpdatedData;
+}
+export type VcsBranchUpdatedType = "vcs.branch.updated";
+export interface VcsBranchUpdatedData {
+  branch?: string | undefined;
+}
+export interface VcsBranchUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: VcsBranchUpdatedType;
+  location?: LocationRef | undefined;
+  data: VcsBranchUpdatedData;
+}
+export type McpStatusChangedType = "mcp.status.changed";
+export interface McpStatusChangedData {
+  server: string;
+}
+export interface McpStatusChanged {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: McpStatusChangedType;
+  location?: LocationRef | undefined;
+  data: McpStatusChangedData;
+}
+export type McpResourcesChangedType = "mcp.resources.changed";
+export type McpResourcesChangedData = McpStatusChangedData;
+export interface McpResourcesChanged {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: McpResourcesChangedType;
+  location?: LocationRef | undefined;
+  data: McpStatusChangedData;
+}
+export type ExperimentalMcpEventType = "experimental.mcp.event";
+export interface ExperimentalMcpEventData {
+  id: string;
+  server: string;
+  name: string;
+  eventId: string;
+  timestamp: string;
+  data: unknown;
+  cursor: string | null;
+  truncated?: boolean | null | undefined;
+}
+export interface ExperimentalMcpEvent {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ExperimentalMcpEventType;
+  location?: LocationRef | undefined;
+  data: ExperimentalMcpEventData;
+}
+export type ExperimentalSpaceResyncType = "experimental.space.resync";
+export interface ExperimentalSpaceResyncData {
+  space: string;
+}
+export interface ExperimentalSpaceResync {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ExperimentalSpaceResyncType;
+  location?: LocationRef | undefined;
+  data: ExperimentalSpaceResyncData;
+}
+export type ExperimentalSpaceUpdatedType = "experimental.space.updated";
+export interface ExperimentalSpaceUpdatedData {
+  space: string;
+  key: string;
+  value: string;
+  revision: number;
+}
+export interface ExperimentalSpaceUpdated {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ExperimentalSpaceUpdatedType;
+  location?: LocationRef | undefined;
+  data: ExperimentalSpaceUpdatedData;
+}
+export type ExperimentalSpaceDeletedType = "experimental.space.deleted";
+export interface ExperimentalSpaceDeletedData {
+  space: string;
+  key: string;
+  revision: number;
+}
+export interface ExperimentalSpaceDeleted {
+  id: string;
+  created: number;
+  metadata?: unknown | undefined;
+  type: ExperimentalSpaceDeletedType;
+  location?: LocationRef | undefined;
+  data: ExperimentalSpaceDeletedData;
+}
+export interface V2EventRpc {
+  id: string;
+  created: number;
+  metadata?: unknown | null | undefined;
+  type: string;
+  location: LocationPublicRef;
+  data: unknown;
+}
+export type V2EventServerConnectedType = "server.connected";
+export interface V2EventServerConnectedData {
+  /** This stream's random ID, which addresses it, e.g. in experimental.space.subscribe. */
+  stream?: string | null | undefined;
+}
+export interface V2EventServerConnected {
+  id: string;
+  metadata?: unknown | null | undefined;
+  location?: LocationPublicRef | null | undefined;
+  type: V2EventServerConnectedType;
+  data: V2EventServerConnectedData;
+}
+export type V2Event =
+  | LocationShutdown
+  | ModelsDevRefreshed
+  | CredentialUpdated
+  | CredentialSwitched
+  | IntegrationUpdated
+  | ProviderUpdated
+  | ModelUpdated
+  | AgentUpdated
+  | SessionCreated
+  | SessionAgentSelected
+  | SessionModelSelected
+  | SessionMoved
+  | SessionRenamed
+  | SessionMetadataUpdated
+  | SessionPermissions
+  | SessionViewed
+  | SessionArchived
+  | SessionUnarchived
+  | SessionUsageUpdated
+  | SessionDeleted
+  | SessionForked
+  | SessionInboxDelivered
+  | SessionInboxEnqueued
+  | SessionInboxCancelled
+  | SessionInboxDeliveryChanged
+  | SessionExecutionStarted
+  | SessionExecutionSucceeded
+  | SessionExecutionFailed
+  | SessionExecutionInterrupted
+  | SessionInstructionsUpdated
+  | SessionSynthetic2
+  | SessionSkillActivated
+  | SessionShellStarted
+  | SessionShellEnded
+  | SessionStepStarted
+  | SessionStepFirstToken
+  | SessionStepStreamed
+  | SessionStepEnded
+  | SessionStepFailed
+  | SessionTextStarted
+  | SessionTextDelta
+  | SessionTextEnded
+  | SessionReasoningStarted
+  | SessionReasoningDelta
+  | SessionReasoningEnded
+  | SessionToolInputStarted
+  | SessionToolInputDelta
+  | SessionToolInputEnded
+  | SessionToolCalled
+  | SessionToolDurable
+  | SessionToolProgress
+  | SessionToolSuccess
+  | SessionToolFailed
+  | SessionRetryScheduled
+  | SessionCompactionStarted
+  | SessionCompactionDelta
+  | SessionCompactionEnded
+  | SessionCompactionFailed
+  | SessionRevertStaged
+  | SessionRevertCleared
+  | SessionRevertCommitted
+  | FilesystemChanged
+  | ReferenceUpdated
+  | PermissionAsked
+  | PermissionReplied
+  | PluginUpdated
+  | ProjectUpdated
+  | WorktreeUpdated
+  | WorktreeResolved
+  | CommandUpdated
+  | ConfigUpdated
+  | SkillUpdated
+  | PtyCreated
+  | PtyUpdated
+  | PtyExited
+  | PtyDeleted
+  | PersistentPtyAdded
+  | PersistentPtyRemoved
+  | PersistentPtyUpdated
+  | ShellCreated
+  | ShellExited
+  | ShellDeleted
+  | ExperimentalJobUpdated
+  | FormCreated
+  | FormReplied
+  | FormCancelled
+  | WebsearchUpdated
+  | ExperimentalPushUpdated
+  | ArtifactUpdated
+  | SessionAssetAdded
+  | SessionAssetUpdated
+  | SessionAssetRemoved
+  | EnvSecretUpdated
+  | SessionStatusUpdated
+  | SessionIdle
+  | TuiPromptAppend
+  | TuiCommandExecute
+  | TuiToastShow
+  | TuiSessionSelect
+  | InstallationUpdated
+  | InstallationUpdateAvailable
+  | VcsBranchUpdated
+  | McpStatusChanged
+  | McpResourcesChanged
+  | ExperimentalMcpEvent
+  | ExperimentalSpaceResync
+  | ExperimentalSpaceUpdated
+  | ExperimentalSpaceDeleted
+  | V2EventRpc
+  | V2EventServerConnected;
+export interface SubscribeEventResponseItemsItem {
+  id?: string | null | undefined;
+  event: string;
+  data: V2Event;
+}
+export type SubscribeEventResponseItemsList = Array<SubscribeEventResponseItemsItem>;
+export interface SubscribeEventResponse {
+  /** Every message of the stream, in order, as the server wrote them. */
+  items: SubscribeEventResponseItemsList;
+}
 export interface UpdateCredentialRequest {
   credentialID: string;
   label: string;
@@ -5496,18 +7530,19 @@ export const shellOutput: API.OperationMethod<
 
 export type SubscribeEventError = BadRequest | OpencodeOpError;
 /** Subscribe to events Subscribe to native events and plugin RPC events across all server locations. Volatile by contract: a slow consumer overflows and fails the stream, and events during disconnection are missed. */
-export const subscribeEvent: API.OperationMethod<
+export const subscribeEvent: API.StreamingOperationMethod<
   SubscribeEventRequest,
   SubscribeEventResponse,
   SubscribeEventError,
   OpencodeOpContext
-> = /*@__PURE__*/ API.make(() => ({
+> = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<SubscribeEventRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<SubscribeEventResponse>,
+  output: __S(323, __c10, 3) as any as S.Schema<SubscribeEventResponse>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
   retry: Retry.Retry,
+  framing: T.sseEvents,
   telemetry: TELEMETRY,
   span: "SubscribeEvent",
 }));
@@ -5925,6 +7960,22 @@ function __c10(j: number): any {
           types: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/event", code: 200 })),
       ).annotate({ identifier: "SubscribeEventRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          event: S.String,
+          data: S.Unknown,
+        }),
+      ).annotate({ identifier: "SubscribeEventResponseItemsItem" });
+    case 2:
+      return S.Array(__S(321, __c10, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(322, __c10, 2),
+        }),
+      ).annotate({ identifier: "SubscribeEventResponse" });
   }
 }
 function __c11(j: number): any {
@@ -7171,7 +9222,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reasoningField: S.optional(S.Unknown),
+          reasoningField: S.optional(S.String),
           requireReasoning: S.optional(S.Boolean),
           maxTokensField: S.optional(S.String),
           requireFinishReason: S.optional(S.Boolean),
@@ -7676,7 +9727,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reasoningField: S.optional(S.Unknown),
+          reasoningField: S.optional(S.String),
           requireReasoning: S.optional(S.Boolean),
           maxTokensField: S.optional(S.String),
           requireFinishReason: S.optional(S.Boolean),
@@ -7805,7 +9856,7 @@ function __c105(j: number): any {
           modelID: S.String,
           providerID: S.String,
           canonical: S.optional(S.String),
-          type: S.optional(S.Unknown),
+          type: S.optional(S.String),
           family: S.optional(S.String),
           name: S.String,
           compatibility: S.optional(__S(3360, __c105, 0)),
@@ -8047,7 +10098,7 @@ function __c117(j: number): any {
           limit: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          parentID: S.optional(S.Unknown.pipe(T.Query())),
+          parentID: S.optional(S.String.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
           directory: S.optional(S.String.pipe(T.Query())),
           project: S.optional(S.String.pipe(T.Query())),

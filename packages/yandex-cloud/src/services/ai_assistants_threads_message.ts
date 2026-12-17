@@ -67,11 +67,13 @@ export type MessageMessageStatus =
   | "MESSAGE_STATUS_UNSPECIFIED"
   | "COMPLETED"
   | "TRUNCATED"
-  | "FILTERED_CONTENT";
+  | "FILTERED_CONTENT"
+  | (string & {});
 export type ExpirationConfigExpirationPolicy =
   | "EXPIRATION_POLICY_UNSPECIFIED"
   | "STATIC"
-  | "SINCE_LAST_ACTIVE";
+  | "SINCE_LAST_ACTIVE"
+  | (string & {});
 export interface ExpirationConfig {
   expirationPolicy: ExpirationConfigExpirationPolicy;
   ttlDays: string;
@@ -123,12 +125,17 @@ export interface VectorSearchIndex {
   chunkingStrategy?: ChunkingStrategy | undefined;
 }
 /** Normalization strategy for relevance scores from different indices */
-export type NormalizationStrategy = "NORMALIZATION_STRATEGY_UNSPECIFIED" | "MIN_MAX" | "L2";
+export type NormalizationStrategy =
+  | "NORMALIZATION_STRATEGY_UNSPECIFIED"
+  | "MIN_MAX"
+  | "L2"
+  | (string & {});
 export type MeanCombinationStrategyMeanEvaluationTechnique =
   | "MEAN_EVALUATION_TECHNIQUE_UNSPECIFIED"
   | "ARITHMETIC"
   | "GEOMETRIC"
-  | "HARMONIC";
+  | "HARMONIC"
+  | (string & {});
 export type DoubleList = Array<number>;
 export interface MeanCombinationStrategy {
   /** Technique for averaging relevance scores from different indices. Default is ARITHMETIC */

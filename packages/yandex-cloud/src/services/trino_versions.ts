@@ -41,7 +41,8 @@ export type VersionStatus =
   | "SUPPORTED"
   | "DEPRECATED"
   | "LEGACY"
-  | "EOL";
+  | "EOL"
+  | (string & {});
 export type StringList = Array<string>;
 /** Common message for describing a Managed Database version. */
 export interface Version {

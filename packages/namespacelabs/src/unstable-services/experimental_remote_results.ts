@@ -283,7 +283,8 @@ export interface Digest {
 export type PackageKind =
   | "PACKAGE_KIND_UNSPECIFIED"
   | "PACKAGE_KIND_ZIP_ZSTD"
-  | "PACKAGE_KIND_ZIP_UNCOMPRESSED";
+  | "PACKAGE_KIND_ZIP_UNCOMPRESSED"
+  | (string & {});
 /** Base contents of a snapshot, always rooted at "/". */
 export interface BaseContents {
   /** The package kind used for the base contents. */
@@ -416,7 +417,7 @@ export interface CommandOutputToUpload {
 /** Base contents of a snapshot to be uploaded. */
 export interface BaseContentsToUpload {
   /** The package kind used for the base contents. */
-  kind?: PackageKind | (string & {}) | undefined;
+  kind?: PackageKind | undefined;
   /** The size of the package in bytes. */
   size?: string | undefined;
   /** Optional content digest. If provided and content with this digest already exists, no upload is required. */

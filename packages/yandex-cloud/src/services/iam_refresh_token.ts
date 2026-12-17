@@ -43,7 +43,8 @@ export type RefreshTokenProtectionLevel =
   | "PROTECTION_LEVEL_UNSPECIFIED"
   | "NO_PROTECTION"
   | "INSECURE_KEY_DPOP"
-  | "SECURE_KEY_DPOP";
+  | "SECURE_KEY_DPOP"
+  | (string & {});
 export interface RefreshToken {
   /** Refresh Token id. */
   id: string;

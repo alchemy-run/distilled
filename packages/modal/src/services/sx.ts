@@ -108,10 +108,11 @@ export type GPUType =
   | "GPU_TYPE_L4"
   | "GPU_TYPE_H100"
   | "GPU_TYPE_L40S"
-  | "GPU_TYPE_H200";
+  | "GPU_TYPE_H200"
+  | (string & {});
 export interface GPUConfig {
   /** Deprecated, at some point */
-  type?: GPUType | (string & {}) | undefined;
+  type?: GPUType | undefined;
   count?: number | undefined;
   gpuType?: string | undefined;
 }
@@ -137,11 +138,12 @@ export type CloudProvider =
   | "CLOUD_PROVIDER_AWS"
   | "CLOUD_PROVIDER_GCP"
   | "CLOUD_PROVIDER_AUTO"
-  | "CLOUD_PROVIDER_OCI";
+  | "CLOUD_PROVIDER_OCI"
+  | (string & {});
 export interface SharedVolumeMount {
   mountPath?: string | undefined;
   sharedVolumeId?: string | undefined;
-  cloudProvider?: CloudProvider | (string & {}) | undefined;
+  cloudProvider?: CloudProvider | undefined;
 }
 export type SharedVolumeMountList = Array<SharedVolumeMount>;
 export interface S3Mount {
@@ -151,23 +153,24 @@ export interface S3Mount {
   readOnly?: boolean | undefined;
 }
 export type S3MountList = Array<S3Mount>;
-export type CloudBucketMountBucketType = "UNSPECIFIED" | "S3" | "R2" | "GCP";
+export type CloudBucketMountBucketType = "UNSPECIFIED" | "S3" | "R2" | "GCP" | (string & {});
 export type CloudBucketMountMetadataTTLType =
   | "METADATA_TTL_TYPE_UNSPECIFIED"
   | "METADATA_TTL_TYPE_MINIMAL"
-  | "METADATA_TTL_TYPE_INDEFINITE";
+  | "METADATA_TTL_TYPE_INDEFINITE"
+  | (string & {});
 export interface CloudBucketMount {
   bucketName?: string | undefined;
   mountPath?: string | undefined;
   credentialsSecretId?: string | undefined;
   readOnly?: boolean | undefined;
-  bucketType?: CloudBucketMountBucketType | (string & {}) | undefined;
+  bucketType?: CloudBucketMountBucketType | undefined;
   requesterPays?: boolean | undefined;
   bucketEndpointUrl?: string | undefined;
   keyPrefix?: string | undefined;
   oidcAuthRoleArn?: string | undefined;
   forcePathStyle?: boolean | undefined;
-  metadataTtlType?: CloudBucketMountMetadataTTLType | (string & {}) | undefined;
+  metadataTtlType?: CloudBucketMountMetadataTTLType | undefined;
   metadataTtlSeconds?: string | undefined;
 }
 export type CloudBucketMountList = Array<CloudBucketMount>;
@@ -179,7 +182,11 @@ export interface VolumeMount {
   subPath?: string | undefined;
 }
 export type VolumeMountList = Array<VolumeMount>;
-export type PTYInfoPTYType = "PTY_TYPE_UNSPECIFIED" | "PTY_TYPE_FUNCTION" | "PTY_TYPE_SHELL";
+export type PTYInfoPTYType =
+  | "PTY_TYPE_UNSPECIFIED"
+  | "PTY_TYPE_FUNCTION"
+  | "PTY_TYPE_SHELL"
+  | (string & {});
 export interface PTYInfo {
   /** Soon deprecated */
   enabled?: boolean | undefined;
@@ -188,7 +195,7 @@ export interface PTYInfo {
   envTerm?: string | undefined;
   envColorterm?: string | undefined;
   envTermProgram?: string | undefined;
-  ptyType?: PTYInfoPTYType | (string & {}) | undefined;
+  ptyType?: PTYInfoPTYType | undefined;
   noTerminateOnIdleStdin?: boolean | undefined;
 }
 /** Scheduling constraints for Functions and Sandboxes. */
@@ -200,19 +207,28 @@ export interface SchedulerPlacement {
   /** Functions only */
   nonpreemptible?: boolean | undefined;
 }
-export type TunnelType = "TUNNEL_TYPE_UNSPECIFIED" | "TUNNEL_TYPE_H2" | "TUNNEL_TYPE_H3";
+export type TunnelType =
+  | "TUNNEL_TYPE_UNSPECIFIED"
+  | "TUNNEL_TYPE_H2"
+  | "TUNNEL_TYPE_H3"
+  | (string & {});
 export interface PortSpec {
   port?: number | undefined;
   unencrypted?: boolean | undefined;
-  tunnelType?: TunnelType | (string & {}) | undefined;
+  tunnelType?: TunnelType | undefined;
 }
 export type PortSpecList = Array<PortSpec>;
 export interface PortSpecs {
   ports?: PortSpecList | undefined;
 }
-export type NetworkAccessNetworkAccessType = "UNSPECIFIED" | "OPEN" | "BLOCKED" | "ALLOWLIST";
+export type NetworkAccessNetworkAccessType =
+  | "UNSPECIFIED"
+  | "OPEN"
+  | "BLOCKED"
+  | "ALLOWLIST"
+  | (string & {});
 export interface NetworkAccess {
-  networkAccessType?: NetworkAccessNetworkAccessType | (string & {}) | undefined;
+  networkAccessType?: NetworkAccessNetworkAccessType | undefined;
   allowedCidrs?: StringList | undefined;
   allowedDomains?: StringList | undefined;
 }
@@ -253,7 +269,8 @@ export type OutboundPolicyTransport =
   | "TRANSPORT_UNSPECIFIED"
   | "TRANSPORT_ANY"
   | "TRANSPORT_TCP"
-  | "TRANSPORT_UDP";
+  | "TRANSPORT_UDP"
+  | (string & {});
 /** An inclusive range of ports. A single port has start == end. */
 export interface OutboundPolicyPortRange {
   start?: number | undefined;
@@ -275,7 +292,7 @@ export interface OutboundPolicyRedirect {
 /** Traffic to these CIDRs. */
 export interface OutboundPolicyIPRoute {
   /** Unspecified means any transport. */
-  transport?: OutboundPolicyTransport | (string & {}) | undefined;
+  transport?: OutboundPolicyTransport | undefined;
   /** Empty means every port. */
   ports?: OutboundPolicyPortRangeList | undefined;
   cidrs?: StringList | undefined;
@@ -284,7 +301,7 @@ export interface OutboundPolicyIPRoute {
 /** Connections that carry TLS from the first byte to these domains. Never decrypted. */
 export interface OutboundPolicyTLSRoute {
   /** Unspecified means TCP. */
-  transport?: OutboundPolicyTransport | (string & {}) | undefined;
+  transport?: OutboundPolicyTransport | undefined;
   /** Empty means port 443. */
   ports?: OutboundPolicyPortRangeList | undefined;
   /** Supports `*.` wildcard prefixes and a bare `*`. */
@@ -303,7 +320,7 @@ export type OutboundPolicyHeaderReplacementList = Array<OutboundPolicyHeaderRepl
 /** HTTPS connections to these domains. Always decrypted, which requires TLS decryption to be allowed. */
 export interface OutboundPolicyHTTPSRoute {
   /** Unspecified means TCP. */
-  transport?: OutboundPolicyTransport | (string & {}) | undefined;
+  transport?: OutboundPolicyTransport | undefined;
   /** Empty means port 443. */
   ports?: OutboundPolicyPortRangeList | undefined;
   /** Supports `*.` wildcard prefixes and a bare `*`. */
@@ -328,7 +345,10 @@ export interface OutboundPolicy {
   routes?: OutboundPolicyRouteList | undefined;
 }
 /** Layout of the `sub` claim in a sandbox's OIDC identity tokens. Customer trust policies match on the layout, so each value's layout is fixed once released. See server/modal_server/oidc/README.md. */
-export type OidcSubjectVersion = "OIDC_SUBJECT_VERSION_LEGACY" | "OIDC_SUBJECT_VERSION_V2";
+export type OidcSubjectVersion =
+  | "OIDC_SUBJECT_VERSION_LEGACY"
+  | "OIDC_SUBJECT_VERSION_V2"
+  | (string & {});
 export type GPUConfigList = Array<GPUConfig>;
 export interface Sandbox {
   entrypointArgs?: StringList | undefined;
@@ -337,7 +357,7 @@ export interface Sandbox {
   secretIds?: StringList | undefined;
   resources?: Resources | undefined;
   /** Deprecated at some point */
-  cloudProvider?: CloudProvider | (string & {}) | undefined;
+  cloudProvider?: CloudProvider | undefined;
   /** The max lifetime of a sandbox in seconds. */
   timeoutSecs?: number | undefined;
   workdir?: string | undefined;
@@ -400,7 +420,7 @@ export interface Sandbox {
   /** Route-based outbound policy. Mutually exclusive with experimental_outbound_policy (superseded, experimental API) and with any network_access other than OPEN. */
   outboundPolicy?: OutboundPolicy | undefined;
   /** Layout of the `sub` claim in the sandbox's OIDC identity tokens. Values other than those of OidcSubjectVersion are rejected. Sidecars added to a sandbox use the value from the sandbox's create request, and the value on a sidecar's own definition is ignored. */
-  oidcSubjectVersion?: OidcSubjectVersion | (string & {}) | undefined;
+  oidcSubjectVersion?: OidcSubjectVersion | undefined;
   /** How long the Sandbox drains before it stops at its timeout or when idle: it refuses new exec commands and lets running ones finish for up to this long. Only persistent Sandboxes accept it for now. */
   drainTimeoutSecs?: number | undefined;
   /** GPUs the Sandbox may run on, in order of preference. When set, `resources.gpu_config` must be one of the entries and every entry must request a GPU. */

@@ -44,7 +44,8 @@ export type VirtualizationClusterState =
   | "UPDATING"
   | "RUNNING"
   | "DELETING"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface Node {
   /** ID of the server. */
@@ -82,7 +83,8 @@ export type BillingStatus =
   | "TRIAL"
   | "NOT_BILLING"
   | "BILLING"
-  | "UNBILLABLE";
+  | "UNBILLABLE"
+  | (string & {});
 export interface GetVirtualizationClusterResponse {
   /** ID of the cluster. */
   virtualizationClusterId: string;

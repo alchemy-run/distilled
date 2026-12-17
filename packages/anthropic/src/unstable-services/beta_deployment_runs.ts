@@ -25,7 +25,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -89,9 +90,8 @@ export type AnthropicBetaCase1 =
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetDeploymentRunRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetDeploymentRunRequest {
@@ -310,7 +310,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({

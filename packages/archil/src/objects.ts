@@ -25,6 +25,10 @@
  *   the same name with those three options, and `appendObject` takes them
  *   too.
  *
+ * Those five calls and {@link deleteObject} also fail with
+ * {@link ObjectConflict} when a mounted client is writing the file (409),
+ * an answer S3 has no error class for.
+ *
  * @example
  * ```ts
  * import * as S3 from "@distilled.cloud/s3";
@@ -45,17 +49,22 @@
  * ```
  */
 
+import * as Category from "@distilled.cloud/core/category";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import * as S from "@distilled.cloud/core/schema-lite-typed";
 import {
   copyObject as s3CopyObject,
   type CopyObjectRequest,
   createMultipartUpload as s3CreateMultipartUpload,
   type CreateMultipartUploadRequest,
+  deleteObject as s3DeleteObject,
+  type DeleteObjectRequest,
   putObject as s3PutObject,
   type PutObjectRequest,
 } from "@distilled.cloud/s3";
 import * as S3Credentials from "@distilled.cloud/s3/Credentials";
 import * as S3Endpoint from "@distilled.cloud/s3/Endpoint";
+import { UnknownAwsError } from "@distilled.cloud/s3/Errors";
 import * as S3Retry from "@distilled.cloud/s3/Retry";
 import * as S3Signer from "@distilled.cloud/s3/Signer";
 import { sign } from "@distilled.cloud/s3/SigV4";
@@ -204,11 +213,39 @@ const withOwner =
         );
   };
 
+/**
+ * The write conflicts with a mounted client: one that holds a write
+ * delegation on the file and is writing it. Archil answers 409 where a
+ * plain S3 write would race the mount.
+ */
+export class ObjectConflict
+  extends /*@__PURE__*/ S.TaggedError<ObjectConflict>()("ObjectConflict", {
+    key: S.String,
+    message: /*@__PURE__*/ S.optional(S.String),
+  }).pipe(Category.withConflictError) {}
+
+/**
+ * Fail with {@link ObjectConflict} on Archil's 409, which reaches the S3
+ * operation as an `UnknownAwsError` because S3 has no class for it.
+ */
+const withConflict =
+  (key: string) =>
+  <A, E, R>(effect: Effect.Effect<A, E, R>): Effect.Effect<A, E | ObjectConflict, R> =>
+    Effect.mapError(effect, (error) =>
+      error instanceof UnknownAwsError && error.status === 409
+        ? new ObjectConflict({ key, message: error.message })
+        : error,
+    );
+
 /** `@distilled.cloud/s3`'s `putObject`, plus the owner and mode of the file. */
 export const putObject = (input: PutObjectRequest & PosixAttributes) => {
   const { mode, uid, gid, ...request } = input;
-  return s3PutObject(request).pipe(withOwner({ mode, uid, gid }));
+  return s3PutObject(request).pipe(withOwner({ mode, uid, gid }), withConflict(input.Key));
 };
+
+/** `@distilled.cloud/s3`'s `deleteObject`, with {@link ObjectConflict}. */
+export const deleteObject = (input: DeleteObjectRequest) =>
+  s3DeleteObject(input).pipe(withConflict(input.Key));
 
 /**
  * `@distilled.cloud/s3`'s `copyObject`, plus the owner and mode of the
@@ -216,7 +253,7 @@ export const putObject = (input: PutObjectRequest & PosixAttributes) => {
  */
 export const copyObject = (input: CopyObjectRequest & PosixAttributes) => {
   const { mode, uid, gid, ...request } = input;
-  return s3CopyObject(request).pipe(withOwner({ mode, uid, gid }));
+  return s3CopyObject(request).pipe(withOwner({ mode, uid, gid }), withConflict(input.Key));
 };
 
 /**
@@ -225,7 +262,10 @@ export const copyObject = (input: CopyObjectRequest & PosixAttributes) => {
  */
 export const createMultipartUpload = (input: CreateMultipartUploadRequest & PosixAttributes) => {
   const { mode, uid, gid, ...request } = input;
-  return s3CreateMultipartUpload(request).pipe(withOwner({ mode, uid, gid }));
+  return s3CreateMultipartUpload(request).pipe(
+    withOwner({ mode, uid, gid }),
+    withConflict(input.Key),
+  );
 };
 
 /**
@@ -235,7 +275,7 @@ export const createMultipartUpload = (input: CreateMultipartUploadRequest & Posi
  */
 export const upload = (input: UploadInput & PosixAttributes, options?: UploadOptions) => {
   const { mode, uid, gid, ...request } = input;
-  return s3Upload(request, options).pipe(withOwner({ mode, uid, gid }));
+  return s3Upload(request, options).pipe(withOwner({ mode, uid, gid }), withConflict(input.Key));
 };
 
 export interface AppendObjectRequest extends PosixAttributes {
@@ -250,7 +290,7 @@ export interface AppendObjectRequest extends PosixAttributes {
 /**
  * Append to an object, creating it when missing: Archil's one addition to
  * the S3 API. It is `putObject` sent to `?append=true`, so it fails with
- * `putObject`'s errors. The owner and mode apply only when the append
+ * `putObject`'s errors and {@link ObjectConflict}. The owner and mode apply only when the append
  * creates the file. An append is never retried, because a retry after a
  * lost answer would append the bytes twice.
  */
@@ -265,5 +305,6 @@ export const appendObject = (input: AppendObjectRequest) => {
       headers: { ...signing.headers, ...headers },
     })),
     S3Retry.none,
+    withConflict(input.Key),
   );
 };

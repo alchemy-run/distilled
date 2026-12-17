@@ -5597,8 +5597,16 @@ export interface MetabaseLibSchemaMetadataDimensionGroup {
   type: MetabaseLibSchemaMetadataDimensionGroupType | (string & {});
 }
 export type MetabaseLibMetricSchemaDimensionLibSource =
-  | MetabaseLibSchemaMetadataColumnSource
-  | string;
+  | "source/card"
+  | "source/native"
+  | "source/previous-stage"
+  | "source/table-defaults"
+  | "source/aggregations"
+  | "source/joins"
+  | "source/expressions"
+  | "source/implicitly-joinable"
+  | "source/pivot-grouping"
+  | (string & {});
 /** Schema for a dimension definition, plus what the metrics module annotates a dimension with before handing it to a client: the column it came from, its group, its field values status and how interesting it looks. */
 export interface MetabaseLibMetricSchemaDimension {
   sources?: MetabaseLibMetricSchemaDimensionSourcesList | null | undefined;

@@ -1348,10 +1348,8 @@ export interface GetProjectDetailsRequest {
   /** The identifier (ID) of a STACKIT Project. */
   projectId: string;
 }
-/** The identifier (ID) of a static area. */
-export type StaticAreaID = "PUBLIC" | "SCHWARZ";
 /** The identifier (ID) of an area. */
-export type AreaId = string | StaticAreaID;
+export type AreaId = "PUBLIC" | "SCHWARZ" | (string & {});
 /** Object that represents a STACKIT project. */
 export interface Project {
   areaId: AreaId;
@@ -7526,7 +7524,7 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          areaId: S.Unknown,
+          areaId: S.String,
           createdAt: S.optional(S.String),
           id: S.String,
           internetAccess: S.optional(S.Boolean),

@@ -45,7 +45,8 @@ export type AsymmetricSignatureAlgorithm =
   | "ECDSA_NIST_P256_SHA_256"
   | "ECDSA_NIST_P384_SHA_384"
   | "ECDSA_NIST_P521_SHA_512"
-  | "ECDSA_SECP256_K1_SHA_256";
+  | "ECDSA_SECP256_K1_SHA_256"
+  | (string & {});
 export interface CreateAsymmetricSignatureKeyRequest {
   /** ID of the folder to create a asymmetric KMS key in. */
   folderId?: string | undefined;
@@ -56,7 +57,7 @@ export interface CreateAsymmetricSignatureKeyRequest {
   /** Custom labels for the asymmetric KMS key as `key:value` pairs. Maximum 64 per key. For example, `"project": "mvp"` or `"source": "dictionary"`. */
   labels?: StringMap | undefined;
   /** Asymmetric signature algorithm. */
-  signatureAlgorithm?: AsymmetricSignatureAlgorithm | (string & {}) | undefined;
+  signatureAlgorithm?: AsymmetricSignatureAlgorithm | undefined;
   /** Flag that inhibits deletion of the symmetric KMS key */
   deletionProtection?: boolean | undefined;
 }
@@ -122,7 +123,8 @@ export type AsymmetricSignatureKeyStatus =
   | "STATUS_UNSPECIFIED"
   | "CREATING"
   | "ACTIVE"
-  | "INACTIVE";
+  | "INACTIVE"
+  | (string & {});
 export interface GetAsymmetricSignatureKeyResponse {
   /** ID of the key. */
   id: string;
@@ -271,10 +273,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -315,7 +321,7 @@ export interface UpdateAsymmetricSignatureKeyRequest {
   /** New description for the asymmetric KMS key. */
   description?: string | undefined;
   /** New status for the asymmetric KMS key. Using the [AsymmetricSignatureKeyService.Update] method you can only set ACTIVE or INACTIVE status. */
-  status?: AsymmetricSignatureKeyStatus | (string & {}) | undefined;
+  status?: AsymmetricSignatureKeyStatus | undefined;
   /** Custom labels for the asymmetric KMS key as `key:value` pairs. Maximum 64 per key. */
   labels?: StringMap | undefined;
   /** Flag that inhibits deletion of the asymmetric KMS key */

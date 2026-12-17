@@ -181,7 +181,8 @@ export type ImageBlueprintState =
   | "STATE_READY"
   | "STATE_NEEDS_BUILDING"
   | "STATE_BUILDING"
-  | "STATE_FAILED";
+  | "STATE_FAILED"
+  | (string & {});
 /** Build state for a specific deployment site. */
 export interface ImageBlueprintStatePerSite {
   /** The build state at this site. */

@@ -39,8 +39,15 @@ export type RegistryKind =
   | "NUGET"
   | "PYPI"
   | "BINARY"
-  | "GO";
-export type RegistryType = "TYPE_UNSPECIFIED" | "LOCAL" | "REMOTE" | "VIRTUAL" | "TRANSITIONAL";
+  | "GO"
+  | (string & {});
+export type RegistryType =
+  | "TYPE_UNSPECIFIED"
+  | "LOCAL"
+  | "REMOTE"
+  | "VIRTUAL"
+  | "TRANSITIONAL"
+  | (string & {});
 export type StringList = Array<string>;
 /** Default filter includes all artifacts ("**") and excludes none. */
 export interface PatternFilter {
@@ -57,9 +64,9 @@ export interface CreateRegistryRequest {
   /** Resource labels as `key:value` pairs. */
   labels?: StringMap | undefined;
   /** Kind of the registry. */
-  kind?: RegistryKind | (string & {}) | undefined;
+  kind?: RegistryKind | undefined;
   /** Type of the registry. */
-  type?: RegistryType | (string & {}) | undefined;
+  type?: RegistryType | undefined;
   /** Description of the registry. 0-1024 characters long. */
   description?: string | undefined;
   /** Property names and values. */
@@ -149,7 +156,12 @@ export interface GetRegistryRequest {
   /** ID of the Registry resource to return. To get the registry ID use a [RegistryService.List] request. */
   registryId: string;
 }
-export type RegistryStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
+export type RegistryStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | (string & {});
 export interface GetRegistryResponse {
   /** Output only. ID of the registry. */
   id: string;
@@ -216,8 +228,14 @@ export interface ListArtifactsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListArtifactsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
-export type ArtifactKind = "KIND_UNSPECIFIED" | "FOLDER" | "PACKAGE" | "ARTIFACT";
-export type ArtifactStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING" | "DELETED";
+export type ArtifactKind = "KIND_UNSPECIFIED" | "FOLDER" | "PACKAGE" | "ARTIFACT" | (string & {});
+export type ArtifactStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "DELETED"
+  | (string & {});
 /** Descriptor of a content blob (config, layer, or manifest). */
 export interface Descriptor {
   /** Digest of the content. */
@@ -309,9 +327,9 @@ export interface ListIpPermissionsRequest {
   /** ID of the Registry to return ip permission list. */
   registryId: string;
 }
-export type IpPermissionAction = "ACTION_UNSPECIFIED" | "PULL" | "PUSH";
+export type IpPermissionAction = "ACTION_UNSPECIFIED" | "PULL" | "PUSH" | (string & {});
 export interface IpPermission {
-  action?: IpPermissionAction | (string & {}) | undefined;
+  action?: IpPermissionAction | undefined;
   ip?: string | undefined;
 }
 export type IpPermissionList = Array<IpPermission>;
@@ -319,9 +337,9 @@ export interface ListIpPermissionsResponse {
   /** List of ip permissions for registry */
   permissions: IpPermissionList;
 }
-export type RegistryKindList = Array<RegistryKind | (string & {})>;
-export type RegistryTypeList = Array<RegistryType | (string & {})>;
-export type RegistryStatusList = Array<RegistryStatus | (string & {})>;
+export type RegistryKindList = Array<RegistryKind>;
+export type RegistryTypeList = Array<RegistryType>;
+export type RegistryStatusList = Array<RegistryStatus>;
 export interface ListRegistriesRequest {
   /** ID of the folder to list registries in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
@@ -424,10 +442,14 @@ export interface SetIpPermissionsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -458,10 +480,14 @@ export interface UpdateAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type IpPermissionDeltaAction = "IP_PERMISSION_DELTA_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type IpPermissionDeltaAction =
+  | "IP_PERMISSION_DELTA_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface IpPermissionDelta {
   /** The action that is being performed on an ip permission. */
-  action?: IpPermissionDeltaAction | (string & {}) | undefined;
+  action?: IpPermissionDeltaAction | undefined;
   /** Ip permission. */
   ipPermission?: IpPermission | undefined;
 }

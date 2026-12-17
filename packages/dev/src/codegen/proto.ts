@@ -22,7 +22,7 @@
  * JSON at the gRPC method path — Connect-JSON / grpc-JSON transcoding shape.
  */
 
-import { DEFAULT_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
+import { DEFAULT_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
 import {
   ERROR_MATCHERS_TRAIT,
   isSensitiveMemberName,
@@ -960,9 +960,9 @@ const emitEnum = (ctx: EmitCtx, en: ProtoEnum): string => {
     if (v.deprecated) traits["smithy.api#deprecated"] = {};
     members[mn] = { target: "smithy.api#Unit", traits };
   }
-  const def: any = { type: "enum", members };
+  const def: any = { type: "enum", members, traits: { [OPEN_ENUM_TRAIT]: {} } };
   const doc = oneLineDoc(en.documentation);
-  if (doc) def.traits = { "smithy.api#documentation": doc };
+  if (doc) def.traits["smithy.api#documentation"] = doc;
   const id = addShape(ctx.bag, shapeNameFor(en.fullName), def);
   ctx.memo.set(en.fullName, id);
   return id;

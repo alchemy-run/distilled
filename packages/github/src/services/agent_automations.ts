@@ -744,17 +744,15 @@ export interface CreateRepoAutomationRequestTriggers {
   /** Runs on the default branch when a security alert of this kind is created in the repository. These are system events without an issue, pull request, or human actor, and cannot be run manually. */
   dependabot_alert?: CreateRepoAutomationRequestTriggersDependabotAlert | undefined;
 }
-export type CreateRepoAutomationRequestReasoningEffortCase1 =
+/** The reasoning effort to use for sessions triggered by this automation. Omit or leave empty to use the model's default. */
+export type CreateRepoAutomationRequestReasoningEffort =
   | "none"
   | "low"
   | "medium"
   | "high"
   | "xhigh"
-  | "max";
-/** The reasoning effort to use for sessions triggered by this automation. Omit or leave empty to use the model's default. */
-export type CreateRepoAutomationRequestReasoningEffort =
-  | string
-  | CreateRepoAutomationRequestReasoningEffortCase1;
+  | "max"
+  | (string & {});
 /** The tools available to the automation. */
 export type CreateRepoAutomationRequestToolsList = Array<string>;
 /** The type of automation, fixed at creation. `personal` keeps it private to its creator and its runs act as that user. `shared` makes it belong to the repository, visible to anyone with read access to the repository and maintainable by anyone with write access to the repository, and its runs act as the Copilot app rather than as a person. `shared` is rejected when repository ownership is not available for the repository. Supported values: `personal`, `shared`. Defaults to `personal`. */
@@ -1525,17 +1523,15 @@ export interface DetachAutomationTagResponse {
   /** Opaque membership version for the next attach or detach. */
   version: string;
 }
-export type EditRepoAutomationRequestReasoningEffortCase1 =
+/** The reasoning effort to use for sessions triggered by this automation. Omit to leave unchanged. Send an empty string to clear the override and use the model's default. */
+export type EditRepoAutomationRequestReasoningEffort =
   | "none"
   | "low"
   | "medium"
   | "high"
   | "xhigh"
-  | "max";
-/** The reasoning effort to use for sessions triggered by this automation. Omit to leave unchanged. Send an empty string to clear the override and use the model's default. */
-export type EditRepoAutomationRequestReasoningEffort =
-  | string
-  | EditRepoAutomationRequestReasoningEffortCase1;
+  | "max"
+  | (string & {});
 export type EditRepoAutomationRequestTriggersIntervalCadenceItem = "hourly" | "daily" | "weekly";
 /** One or more schedules on which the Automation runs. */
 export type EditRepoAutomationRequestTriggersIntervalCadenceList = Array<
@@ -7524,7 +7520,7 @@ function __c3(j: number): any {
           triggers: S.optional(__S(145, __c4, 17)),
           prompt: S.String,
           model: S.optional(S.String),
-          reasoning_effort: S.optional(S.Unknown),
+          reasoning_effort: S.optional(S.String),
           tools: S.optional(__S(32, __c1, 0)),
           enabled: S.optional(S.Boolean),
           type: S.optional(S.String),
@@ -8295,7 +8291,7 @@ function __c24(j: number): any {
           require_actor_write_permission: S.optional(S.Boolean),
           continuous_history: S.optional(S.Boolean),
           model: S.optional(S.String),
-          reasoning_effort: S.optional(S.Unknown),
+          reasoning_effort: S.optional(S.String),
           triggers: S.optional(__S(145, __c4, 17)),
           prompt: S.optional(S.String),
           tools: S.optional(__S(32, __c1, 0)),

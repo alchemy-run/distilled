@@ -13951,14 +13951,12 @@ export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Alg
   | "token_bucket";
 export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0KeysList =
   Array<string>;
-export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0ActionCase0 =
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Action =
   | "log"
   | "challenge"
   | "deny"
-  | "rate_limit";
-export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Action =
-  | PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0ActionCase0
-  | string;
+  | "rate_limit"
+  | (string & {});
 export interface PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0 {
   algo: PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Algo | (string & {});
   window: number;

@@ -74,7 +74,8 @@ export type TransceiverType =
   | "TRANSCEIVER_TYPE_10GBASE_LR"
   | "TRANSCEIVER_TYPE_10GBASE_ER"
   | "TRANSCEIVER_TYPE_100GBASE_LR4"
-  | "TRANSCEIVER_TYPE_100GBASE_ER4";
+  | "TRANSCEIVER_TYPE_100GBASE_ER4"
+  | (string & {});
 /** Config of trunkConnection that is deployed on single port. */
 export interface TrunkConnectionSinglePortDirectJoint {
   /** Type of transceiver that the trunkConnection is deployed on. */
@@ -128,14 +129,16 @@ export type TrunkConnectionCapacity =
   | "CAPACITY_40_GBPS"
   | "CAPACITY_50_GBPS"
   | "CAPACITY_100_GBPS"
-  | "CAPACITY_200_GBPS";
+  | "CAPACITY_200_GBPS"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export type TrunkConnectionStatus =
   | "STATUS_UNSPECIFIED"
   | "CREATING"
   | "UPDATING"
   | "DELETING"
-  | "ACTIVE";
+  | "ACTIVE"
+  | (string & {});
 /** A TrunkConnection resource. */
 export interface TrunkConnection {
   /** ID of the trunkConnection. */
@@ -268,7 +271,8 @@ export type PrivateConnectionStatus =
   | "CREATING"
   | "UPDATING"
   | "DELETING"
-  | "ACTIVE";
+  | "ACTIVE"
+  | (string & {});
 /** A PrivateConnection resource. */
 export interface PrivateConnection {
   /** ID of the privateConnection. */
@@ -325,14 +329,16 @@ export type PublicConnectionCloudServiceType =
   | "CLOUD_SERVICES_ALL_API_ENDPOINT"
   | "CLOUD_SERVICE_YMQ"
   | "CLOUD_SERVICE_SPEECH_SENSE"
-  | "CLOUD_SERVICE_AI_ASSISTANT";
+  | "CLOUD_SERVICE_AI_ASSISTANT"
+  | (string & {});
 export type PublicConnectionCloudServiceTypeList = Array<PublicConnectionCloudServiceType>;
 export type PublicConnectionStatus =
   | "STATUS_UNSPECIFIED"
   | "CREATING"
   | "UPDATING"
   | "DELETING"
-  | "ACTIVE";
+  | "ACTIVE"
+  | (string & {});
 /** A PublicConnection resource. */
 export interface PublicConnection {
   /** ID of the publicConnection. */

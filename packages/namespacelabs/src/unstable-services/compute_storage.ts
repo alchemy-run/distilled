@@ -224,10 +224,10 @@ export interface DestroyCacheVolumeRequest {
 }
 export interface DestroyCacheVolumeResponse {}
 export type StringList = Array<string>;
-export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT";
+export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
   values?: StringList | undefined;
-  op?: StringMatcherOperator | (string & {}) | undefined;
+  op?: StringMatcherOperator | undefined;
 }
 export interface DestroyPersistentVolumesRequest {
   /** Matcher for volume ID. At least one of id or tag must be specified. */
@@ -261,11 +261,13 @@ export type VolumeMetadataState =
   | "STATE_IN_USE"
   | "STATE_AT_REST"
   | "STATE_EXPIRED"
-  | "STATE_ABANDONED";
+  | "STATE_ABANDONED"
+  | (string & {});
 export type VolumeMetadataGenerationReason =
   | "GENERATION_REASON_UNSPECIFIED"
   | "RESERVATION_NOT_MET"
-  | "OTHER";
+  | "OTHER"
+  | (string & {});
 export interface VolumeMetadata {
   /** The timestamp of when the volume was created (in UTC). */
   createdAt?: string | undefined;

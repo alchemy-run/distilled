@@ -40,25 +40,29 @@ export type UserSettingsTransactionIsolation =
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type UserSettingsSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type UserSettingsLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type UserSettingsPoolingMode =
   | "POOLING_MODE_UNSPECIFIED"
   | "SESSION"
   | "TRANSACTION"
-  | "STATEMENT";
+  | "STATEMENT"
+  | (string & {});
 export type PGAuditSettingsPGAuditSettingsLog =
   | "PG_AUDIT_SETTINGS_LOG_UNSPECIFIED"
   | "PG_AUDIT_SETTINGS_LOG_READ"
@@ -67,10 +71,9 @@ export type PGAuditSettingsPGAuditSettingsLog =
   | "PG_AUDIT_SETTINGS_LOG_ROLE"
   | "PG_AUDIT_SETTINGS_LOG_DDL"
   | "PG_AUDIT_SETTINGS_LOG_MISC"
-  | "PG_AUDIT_SETTINGS_LOG_MISC_SET";
-export type PGAuditSettingsPGAuditSettingsLogList = Array<
-  PGAuditSettingsPGAuditSettingsLog | (string & {})
->;
+  | "PG_AUDIT_SETTINGS_LOG_MISC_SET"
+  | (string & {});
+export type PGAuditSettingsPGAuditSettingsLogList = Array<PGAuditSettingsPGAuditSettingsLog>;
 export interface PGAuditSettings {
   /** Defines which user queries will be written to the audit log. Corresponds to the [Pg audit log](https://yandex.cloud/en/docs/managed-postgresql/concepts/settings-list#setting-pg-audit-log) user setting. The possible values are the following: * PG_AUDIT_SETTINGS_LOG_READ: `SELECT` and `COPY` queries are logged if the data source is a relation or query. * PG_AUDIT_SETTINGS_LOG_WRITE: `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, and `COPY` queries are logged if the data target is a relation. * PG_AUDIT_SETTINGS_LOG_FUNCTION: Function invocations and `DO` sections are logged. * PG_AUDIT_SETTINGS_LOG_ROLE: Statements related to role and privilege management, such as `GRANT`, `REVOKE`, or `CREATE/ALTER/DROP ROLE`, are logged. * PG_AUDIT_SETTINGS_LOG_DDL: Any `DDL` statements that do not belong to the `ROLE` class are logged. * PG_AUDIT_SETTINGS_LOG_MISC: Miscellaneous commands, such as `DISCARD`, `FETCH`, `CHECKPOINT`, `VACUUM`, and `SET`, are logged. * PG_AUDIT_SETTINGS_LOG_MISC_SET: Miscellaneous `SET` commands, e.g., `SET ROLE`, are logged. The default value is PG_AUDIT_SETTINGS_LOG_UNSPECIFIED. In this case, the parameter is not configured. */
   log?: PGAuditSettingsPGAuditSettingsLogList | undefined;
@@ -78,19 +81,19 @@ export interface PGAuditSettings {
 /** PostgreSQL and connection pooler user settings. */
 export interface UserSettings {
   /** SQL sets an isolation level for each transaction. This setting defines the default isolation level to be set for all new SQL transactions. For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/transaction-iso.html). */
-  defaultTransactionIsolation?: UserSettingsTransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: UserSettingsTransactionIsolation | undefined;
   /** The maximum time (in milliseconds) for any statement to wait for acquiring a lock on an table, index, row or other database object. If the wait time is longer than the specified amount, then this statement is aborted. Default value: `0` (no control is enforced, a statement waiting time is unlimited). */
   lockTimeout?: string | undefined;
   /** This setting controls logging of the duration of statements. The duration of each completed statement will be logged if the statement ran for at least the specified amount of time (in milliseconds). E.g., if this setting's value is set to `500`, a statement that took 300 milliseconds to complete will not be logged; on the other hand, the one that took 2000 milliseconds to complete, will be logged. Value of `0` forces PostgreSQL to log the duration of all statements. Value of `-1` (default) disables logging of the duration of statements. For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/runtime-config-logging.html). */
   logMinDurationStatement?: string | undefined;
   /** This setting defines whether DBMS will commit transaction in a synchronous way. When synchronization is enabled, cluster waits for the synchronous operations to be completed prior to reporting `success` to the client. These operations guarantee different levels of the data safety and visibility in the cluster. For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT). */
-  synchronousCommit?: UserSettingsSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: UserSettingsSynchronousCommit | undefined;
   /** The maximum storage space size (in kilobytes) that a single process can use to create temporary files. If a transaction exceeds this limit during execution, it will be aborted. A huge query may not fit into a server's RAM, therefore PostgreSQL will use some storage to store and execute such a query. Too big queries can make excessive use of the storage system, effectively making other quieries to run slow. This setting prevents execution of a big queries that can influence other queries by limiting size of temporary files. */
   tempFileLimit?: string | undefined;
   /** This setting specifies which SQL statements should be logged (on the user level). For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/runtime-config-logging.html). */
-  logStatement?: UserSettingsLogStatement | (string & {}) | undefined;
+  logStatement?: UserSettingsLogStatement | undefined;
   /** Mode that the connection pooler is working in with specified user. For more information, see the [Odyssey documentation](https://github.com/yandex/odyssey/blob/master/documentation/configuration.md#pool-string). */
-  poolMode?: UserSettingsPoolingMode | (string & {}) | undefined;
+  poolMode?: UserSettingsPoolingMode | undefined;
   /** User can use [prepared statements](https://www.postgresql.org/docs/current/sql-prepare.html) with transaction pooling. This requires `pool_mode` to be set to TRANSACTION. [Odyssey documentation](https://pg-odyssey.tech/configuration/rules.html#pool_reserve_prepared_statement). */
   preparedStatementsPooling?: boolean | undefined;
   /** The connection pooler setting. It determines the maximum allowed replication lag (in seconds). Pooler will reject connections to the replica with a lag above this threshold. It can be useful to prevent application from reading stale data. Default value: 0 Value of `0` disables this mechanism */
@@ -110,8 +113,13 @@ export type StringList = Array<string>;
 export type UserPasswordEncryption =
   | "USER_PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "USER_PASSWORD_ENCRYPTION_MD5"
-  | "USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256";
-export type AuthMethod = "AUTH_METHOD_UNSPECIFIED" | "AUTH_METHOD_PASSWORD" | "AUTH_METHOD_IAM";
+  | "USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
+export type AuthMethod =
+  | "AUTH_METHOD_UNSPECIFIED"
+  | "AUTH_METHOD_PASSWORD"
+  | "AUTH_METHOD_IAM"
+  | (string & {});
 /** A message representing Connection Manager integration details and settings for a user in a cluster. */
 export interface UserConnectionManager {
   /** ID of the Connection Manager connection corresponding to the user. Ignored if specified in update requests. */
@@ -143,7 +151,7 @@ export interface UserSpec {
   /** Generate password using Connection Manager. */
   generatePassword?: boolean | undefined;
   /** Auth method for user */
-  authMethod?: AuthMethod | (string & {}) | undefined;
+  authMethod?: AuthMethod | undefined;
   /** Connection Manager Connection and settings associated with user */
   userConnectionManager?: UserConnectionManager | undefined;
 }
@@ -369,7 +377,7 @@ export interface UpdateUserRequest {
   /** Generate password using Connection Manager. */
   generatePassword?: boolean | undefined;
   /** User Auth method */
-  authMethod?: AuthMethod | (string & {}) | undefined;
+  authMethod?: AuthMethod | undefined;
 }
 export interface UpdateUserResponse {
   /** ID of the operation. */

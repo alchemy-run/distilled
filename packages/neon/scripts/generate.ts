@@ -26,7 +26,6 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
 /** Neon's provider spec for the shared smithy→SDK compiler. */
 const neonSpec: SdkSpec = {
-  schemaType: "Codec",
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
   prelude: {
@@ -86,8 +85,8 @@ const neonSpec: SdkSpec = {
     name === "TriggerUpdateRequest" ||
     name === "NeonAuthEmailServerConfig" ||
     name === "NeonAuthEmailServerConfigResponse"
-      ? `export const ${name} = S.suspend(() => S.Union([${caseTargets.map(tsRef).join(", ")}])) as S.Codec<${name}>;\n`
-      : `export const ${name} = S.Unknown as any as S.Codec<${name}>;\n`,
+      ? `export const ${name} = S.suspend(() => S.Union([${caseTargets.map(tsRef).join(", ")}])) as S.Schema<${name}>;\n`
+      : `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
   ],
 
   // Cursor mode uses each operation's modeled pagination.cursor or pagination.next.

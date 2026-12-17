@@ -42,7 +42,8 @@ export type VersionStatus =
   | "SUPPORTED"
   | "DEPRECATED"
   | "LEGACY"
-  | "EOL";
+  | "EOL"
+  | (string & {});
 export interface Version {
   /** ID of the version. */
   id: string;

@@ -61,7 +61,8 @@ export type PublicConnectionCloudServiceType =
   | "CLOUD_SERVICES_ALL_API_ENDPOINT"
   | "CLOUD_SERVICE_YMQ"
   | "CLOUD_SERVICE_SPEECH_SENSE"
-  | "CLOUD_SERVICE_AI_ASSISTANT";
+  | "CLOUD_SERVICE_AI_ASSISTANT"
+  | (string & {});
 export type PublicConnectionCloudServiceTypeList = Array<PublicConnectionCloudServiceType>;
 export type StringList = Array<string>;
 export type StringMap = { [key: string]: string | undefined };
@@ -70,7 +71,8 @@ export type PublicConnectionStatus =
   | "CREATING"
   | "UPDATING"
   | "DELETING"
-  | "ACTIVE";
+  | "ACTIVE"
+  | (string & {});
 export interface GetPublicConnectionResponse {
   /** ID of the publicConnection. */
   id: string;

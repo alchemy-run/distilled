@@ -1267,8 +1267,8 @@ export interface FormulaAndFunctionUserJourneyQueryDefinition {
   name: string;
   search: UserJourneySearch;
 }
-/** Standard aggregation types for events-based queries. */
-export type EventsAggregationValue =
+/** The type of aggregation that can be performed on events-based queries. */
+export type EventsAggregation =
   | "avg"
   | "cardinality"
   | "count"
@@ -1279,9 +1279,8 @@ export type EventsAggregationValue =
   | "median"
   | "min"
   | "most_frequent"
-  | "sum";
-/** The type of aggregation that can be performed on events-based queries. */
-export type EventsAggregation = EventsAggregationValue | string;
+  | "sum"
+  | (string & {});
 /** Metric for retention compute. */
 export type RetentionComputeMetric = "__dd.retention" | "__dd.retention_rate";
 /** Compute configuration for retention queries. */

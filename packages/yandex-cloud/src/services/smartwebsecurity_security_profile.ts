@@ -30,9 +30,18 @@ const TELEMETRY = {
 
 export type StringMap = { [key: string]: string | undefined };
 /** Action to perform if none of rules matched. */
-export type SecurityProfileDefaultAction = "DEFAULT_ACTION_UNSPECIFIED" | "ALLOW" | "DENY";
+export type SecurityProfileDefaultAction =
+  | "DEFAULT_ACTION_UNSPECIFIED"
+  | "ALLOW"
+  | "DENY"
+  | (string & {});
 /** Type of action to perform if this rule matched. */
-export type SecurityRuleRuleConditionAction = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY" | "CAPTCHA";
+export type SecurityRuleRuleConditionAction =
+  | "ACTION_UNSPECIFIED"
+  | "ALLOW"
+  | "DENY"
+  | "CAPTCHA"
+  | (string & {});
 export type StringList = Array<string>;
 /** ListsMatcher object. */
 export interface ConditionListsMatcher {
@@ -260,25 +269,25 @@ export interface Condition {
 /** RuleCondition object. */
 export interface SecurityRuleRuleCondition {
   /** Action to perform if this rule matched. */
-  action?: SecurityRuleRuleConditionAction | (string & {}) | undefined;
+  action?: SecurityRuleRuleConditionAction | undefined;
   /** The condition for matching the rule. */
   condition?: Condition | undefined;
 }
 /** Mode of protection. */
-export type SecurityRuleSmartProtectionMode = "MODE_UNSPECIFIED" | "FULL" | "API";
+export type SecurityRuleSmartProtectionMode = "MODE_UNSPECIFIED" | "FULL" | "API" | (string & {});
 /** SmartProtection object. */
 export interface SecurityRuleSmartProtection {
   /** Mode of protection. */
-  mode?: SecurityRuleSmartProtectionMode | (string & {}) | undefined;
+  mode?: SecurityRuleSmartProtectionMode | undefined;
   /** The condition for matching the rule. */
   condition?: Condition | undefined;
 }
 /** Mode of protection. */
-export type SecurityRuleWafMode = "MODE_UNSPECIFIED" | "FULL" | "API";
+export type SecurityRuleWafMode = "MODE_UNSPECIFIED" | "FULL" | "API" | (string & {});
 /** Waf object. */
 export interface SecurityRuleWaf {
   /** Mode of protection. */
-  mode?: SecurityRuleWafMode | (string & {}) | undefined;
+  mode?: SecurityRuleWafMode | undefined;
   /** The condition for matching the rule. */
   condition?: Condition | undefined;
   /** ID of WAF profile to use in this rule. */
@@ -305,12 +314,16 @@ export interface SecurityRule {
 }
 export type SecurityRuleList = Array<SecurityRule>;
 /** Action to perform if maximum size of body exceeded. */
-export type SecurityProfileAnalyzeRequestBodyAction = "ACTION_UNSPECIFIED" | "IGNORE" | "DENY";
+export type SecurityProfileAnalyzeRequestBodyAction =
+  | "ACTION_UNSPECIFIED"
+  | "IGNORE"
+  | "DENY"
+  | (string & {});
 export interface SecurityProfileAnalyzeRequestBody {
   /** Maximum size of body to pass to analyzer. In kilobytes. */
   sizeLimit?: string | undefined;
   /** Action to perform if maximum size of body exceeded. */
-  sizeLimitAction?: SecurityProfileAnalyzeRequestBodyAction | (string & {}) | undefined;
+  sizeLimitAction?: SecurityProfileAnalyzeRequestBodyAction | undefined;
 }
 /** SWS module that processed the request. */
 export type SecurityProfileLogOptionsModule =
@@ -318,24 +331,25 @@ export type SecurityProfileLogOptionsModule =
   | "RULE_CONDITION"
   | "SMART_PROTECTION"
   | "WAF"
-  | "ARL";
-export type SecurityProfileLogOptionsModuleList = Array<
-  SecurityProfileLogOptionsModule | (string & {})
->;
+  | "ARL"
+  | (string & {});
+export type SecurityProfileLogOptionsModuleList = Array<SecurityProfileLogOptionsModule>;
 /** Verdict assigned to the request by SWS. */
-export type SecurityProfileLogOptionsAction = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY" | "CAPTCHA";
-export type SecurityProfileLogOptionsActionList = Array<
-  SecurityProfileLogOptionsAction | (string & {})
->;
+export type SecurityProfileLogOptionsAction =
+  | "ACTION_UNSPECIFIED"
+  | "ALLOW"
+  | "DENY"
+  | "CAPTCHA"
+  | (string & {});
+export type SecurityProfileLogOptionsActionList = Array<SecurityProfileLogOptionsAction>;
 /** Log destination. */
 export type SecurityProfileLogOptionsOutput =
   | "OUTPUT_UNSPECIFIED"
   | "CLOUD_LOGGING"
   | "AUDIT_TRAILS"
-  | "MONIUM";
-export type SecurityProfileLogOptionsOutputList = Array<
-  SecurityProfileLogOptionsOutput | (string & {})
->;
+  | "MONIUM"
+  | (string & {});
+export type SecurityProfileLogOptionsOutputList = Array<SecurityProfileLogOptionsOutput>;
 export interface SecurityProfileLogOptions {
   /** ID of the Cloud Logging log group to write SWS logs to. */
   logGroupId?: string | undefined;
@@ -360,7 +374,7 @@ export interface CreateSecurityProfileRequest {
   /** Optional description of the security profile. */
   description?: string | undefined;
   /** Action to perform if none of rules matched. */
-  defaultAction?: SecurityProfileDefaultAction | (string & {}) | undefined;
+  defaultAction?: SecurityProfileDefaultAction | undefined;
   /** List of security rules. */
   securityRules?: SecurityRuleList | undefined;
   /** Captcha ID to use with this security profile. Set empty to use default. */
@@ -528,7 +542,7 @@ export interface UpdateSecurityProfileRequest {
   /** Optional description of the security profile. */
   description?: string | undefined;
   /** Action to perform if none of rules matched. */
-  defaultAction?: SecurityProfileDefaultAction | (string & {}) | undefined;
+  defaultAction?: SecurityProfileDefaultAction | undefined;
   /** List of security rules. */
   securityRules?: SecurityRuleList | undefined;
   /** Captcha ID to use with this security profile. Set empty to use default. */

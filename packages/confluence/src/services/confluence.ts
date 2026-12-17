@@ -194,16 +194,13 @@ export interface ConvertContentIdsToContentTypesRequest {
   /** The content ids to convert. They may be provided as strings or numbers. */
   contentIds: ConvertContentIdsToContentTypesRequestContentIdsList;
 }
-/** Built in content types */
-export type ContentIdToContentTypeResponseResultsValueCase0 =
+export type ContentIdToContentTypeResponseResultsValue =
   | "page"
   | "blogpost"
   | "attachment"
   | "footer-comment"
-  | "inline-comment";
-export type ContentIdToContentTypeResponseResultsValue =
-  | ContentIdToContentTypeResponseResultsValueCase0
-  | string;
+  | "inline-comment"
+  | (string & {});
 /** JSON object containing all requested content ids as keys and their associated content types as the values. Duplicate content ids in the request will be returned under a single key in the response. For built-in content types, the enumerations are as specified. Custom content ids will be mapped to their associated type. */
 export type ContentIdToContentTypeResponseResultsMap = {
   [key: string]: ContentIdToContentTypeResponseResultsValue | undefined;
@@ -15399,7 +15396,7 @@ function __c295(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/content/convert-ids-to-types", code: 200 })),
       ).annotate({ identifier: "ConvertContentIdsToContentTypesRequest" });
     case 2:
-      return S.Record(S.String, S.Unknown);
+      return S.Record(S.String, S.String);
     case 3:
       return S.suspend(() =>
         S.Struct({

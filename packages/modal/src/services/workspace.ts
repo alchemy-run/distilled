@@ -35,12 +35,14 @@ export type MemberRole =
   | "MEMBER_ROLE_UNSPECIFIED"
   | "MEMBER_ROLE_USER"
   | "MEMBER_ROLE_MANAGER"
-  | "MEMBER_ROLE_OWNER";
+  | "MEMBER_ROLE_OWNER"
+  | (string & {});
 export type IdentityProviderType =
   | "IDENTITY_PROVIDER_TYPE_UNSPECIFIED"
   | "IDENTITY_PROVIDER_TYPE_GITHUB"
   | "IDENTITY_PROVIDER_TYPE_SAML"
-  | "IDENTITY_PROVIDER_TYPE_GOOGLE_OAUTH";
+  | "IDENTITY_PROVIDER_TYPE_GOOGLE_OAUTH"
+  | (string & {});
 export interface WorkspaceMembersListItem {
   memberId: string;
   memberDisplayname: string;
@@ -120,13 +122,11 @@ export type EnvironmentBlockUnauthenticatedResources =
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_UNSPECIFIED"
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_INHERIT"
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_BLOCK"
-  | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_ALLOW";
+  | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_ALLOW"
+  | (string & {});
 export interface WorkspaceSetDefaultEnvironmentSettingsRequest {
   /** Omitted = no-op. INHERIT clears the workspace default so environments with no override have no block. Rejects UNSPECIFIED. */
-  blockUnauthenticatedResources?:
-    | EnvironmentBlockUnauthenticatedResources
-    | (string & {})
-    | undefined;
+  blockUnauthenticatedResources?: EnvironmentBlockUnauthenticatedResources | undefined;
 }
 /** Environment-scoped settings, with workspace-level defaults. Note that we use MergeFrom to combine workspace / environment settings, which will *append* any `repeated` fields! */
 export interface EnvironmentSettings {

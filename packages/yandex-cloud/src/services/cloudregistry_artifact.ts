@@ -69,8 +69,14 @@ export interface GetArtifactRequest {
   /** ID of the artifact resource to return. */
   artifactId: string;
 }
-export type ArtifactKind = "KIND_UNSPECIFIED" | "FOLDER" | "PACKAGE" | "ARTIFACT";
-export type ArtifactStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING" | "DELETED";
+export type ArtifactKind = "KIND_UNSPECIFIED" | "FOLDER" | "PACKAGE" | "ARTIFACT" | (string & {});
+export type ArtifactStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "DELETED"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 /** Descriptor of a content blob (config, layer, or manifest). */
 export interface Descriptor {
@@ -222,12 +228,19 @@ export type RegistryKind =
   | "NUGET"
   | "PYPI"
   | "BINARY"
-  | "GO";
-export type RegistryKindList = Array<RegistryKind | (string & {})>;
-export type RegistryType = "TYPE_UNSPECIFIED" | "LOCAL" | "REMOTE" | "VIRTUAL" | "TRANSITIONAL";
-export type RegistryTypeList = Array<RegistryType | (string & {})>;
-export type ArtifactStatusList = Array<ArtifactStatus | (string & {})>;
-export type ArtifactKindList = Array<ArtifactKind | (string & {})>;
+  | "GO"
+  | (string & {});
+export type RegistryKindList = Array<RegistryKind>;
+export type RegistryType =
+  | "TYPE_UNSPECIFIED"
+  | "LOCAL"
+  | "REMOTE"
+  | "VIRTUAL"
+  | "TRANSITIONAL"
+  | (string & {});
+export type RegistryTypeList = Array<RegistryType>;
+export type ArtifactStatusList = Array<ArtifactStatus>;
+export type ArtifactKindList = Array<ArtifactKind>;
 export type StringList = Array<string>;
 export interface ListArtifactsWithFiltersRequest {
   /** ID of the folder to list artifacts in. [folder_id] is ignored if a [ListArtifactsWithFiltersRequest.registry_id] are specified in the request. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -319,10 +332,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

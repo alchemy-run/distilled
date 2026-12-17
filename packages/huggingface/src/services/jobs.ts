@@ -162,12 +162,12 @@ export type CancelJobResponseStatusStage =
   | "DELETED"
   | "RUNNING"
   | "SCHEDULING";
-export type CancelJobResponseStatusCancelReasonCase0 =
+export type CancelJobResponseStatusCancelReason =
   | "NO_CREDITS"
   | "NO_SUBSCRIPTION"
   | "RESOURCE_GROUP_LIMIT"
-  | "SPEND_LIMIT";
-export type CancelJobResponseStatusCancelReason = CancelJobResponseStatusCancelReasonCase0 | string;
+  | "SPEND_LIMIT"
+  | (string & {});
 /** One reachable URL per port declared in `expose.ports`, in the same order (e.g. `https://<job_id>--8000.hf.jobs`). Absent when the job is not exposed. */
 export type CancelJobResponseStatusExposeUrlsList = Array<string>;
 export interface CancelJobResponseStatus {
@@ -724,14 +724,12 @@ export type DuplicateJobResponseStatusStage =
   | "DELETED"
   | "RUNNING"
   | "SCHEDULING";
-export type DuplicateJobResponseStatusCancelReasonCase0 =
+export type DuplicateJobResponseStatusCancelReason =
   | "NO_CREDITS"
   | "NO_SUBSCRIPTION"
   | "RESOURCE_GROUP_LIMIT"
-  | "SPEND_LIMIT";
-export type DuplicateJobResponseStatusCancelReason =
-  | DuplicateJobResponseStatusCancelReasonCase0
-  | string;
+  | "SPEND_LIMIT"
+  | (string & {});
 /** One reachable URL per port declared in `expose.ports`, in the same order (e.g. `https://<job_id>--8000.hf.jobs`). Absent when the job is not exposed. */
 export type DuplicateJobResponseStatusExposeUrlsList = Array<string>;
 export interface DuplicateJobResponseStatus {
@@ -879,12 +877,12 @@ export type GetJobResponseStatusStage =
   | "DELETED"
   | "RUNNING"
   | "SCHEDULING";
-export type GetJobResponseStatusCancelReasonCase0 =
+export type GetJobResponseStatusCancelReason =
   | "NO_CREDITS"
   | "NO_SUBSCRIPTION"
   | "RESOURCE_GROUP_LIMIT"
-  | "SPEND_LIMIT";
-export type GetJobResponseStatusCancelReason = GetJobResponseStatusCancelReasonCase0 | string;
+  | "SPEND_LIMIT"
+  | (string & {});
 /** One reachable URL per port declared in `expose.ports`, in the same order (e.g. `https://<job_id>--8000.hf.jobs`). Absent when the job is not exposed. */
 export type GetJobResponseStatusExposeUrlsList = Array<string>;
 export interface GetJobResponseStatus {
@@ -1212,14 +1210,12 @@ export type ListJobsResponseBodyItemStatusStage =
   | "DELETED"
   | "RUNNING"
   | "SCHEDULING";
-export type ListJobsResponseBodyItemStatusCancelReasonCase0 =
+export type ListJobsResponseBodyItemStatusCancelReason =
   | "NO_CREDITS"
   | "NO_SUBSCRIPTION"
   | "RESOURCE_GROUP_LIMIT"
-  | "SPEND_LIMIT";
-export type ListJobsResponseBodyItemStatusCancelReason =
-  | ListJobsResponseBodyItemStatusCancelReasonCase0
-  | string;
+  | "SPEND_LIMIT"
+  | (string & {});
 /** One reachable URL per port declared in `expose.ports`, in the same order (e.g. `https://<job_id>--8000.hf.jobs`). Absent when the job is not exposed. */
 export type ListJobsResponseBodyItemStatusExposeUrlsList = Array<string>;
 export interface ListJobsResponseBodyItemStatus {
@@ -1512,12 +1508,12 @@ export type RunJobResponseStatusStage =
   | "DELETED"
   | "RUNNING"
   | "SCHEDULING";
-export type RunJobResponseStatusCancelReasonCase0 =
+export type RunJobResponseStatusCancelReason =
   | "NO_CREDITS"
   | "NO_SUBSCRIPTION"
   | "RESOURCE_GROUP_LIMIT"
-  | "SPEND_LIMIT";
-export type RunJobResponseStatusCancelReason = RunJobResponseStatusCancelReasonCase0 | string;
+  | "SPEND_LIMIT"
+  | (string & {});
 /** One reachable URL per port declared in `expose.ports`, in the same order (e.g. `https://<job_id>--8000.hf.jobs`). Absent when the job is not exposed. */
 export type RunJobResponseStatusExposeUrlsList = Array<string>;
 export interface RunJobResponseStatus {
@@ -1874,12 +1870,12 @@ export type StartJobResponseStatusStage =
   | "DELETED"
   | "RUNNING"
   | "SCHEDULING";
-export type StartJobResponseStatusCancelReasonCase0 =
+export type StartJobResponseStatusCancelReason =
   | "NO_CREDITS"
   | "NO_SUBSCRIPTION"
   | "RESOURCE_GROUP_LIMIT"
-  | "SPEND_LIMIT";
-export type StartJobResponseStatusCancelReason = StartJobResponseStatusCancelReasonCase0 | string;
+  | "SPEND_LIMIT"
+  | (string & {});
 /** One reachable URL per port declared in `expose.ports`, in the same order (e.g. `https://<job_id>--8000.hf.jobs`). Absent when the job is not exposed. */
 export type StartJobResponseStatusExposeUrlsList = Array<string>;
 export interface StartJobResponseStatus {
@@ -2054,14 +2050,12 @@ export type UpdateJobExposedPortsResponseStatusStage =
   | "DELETED"
   | "RUNNING"
   | "SCHEDULING";
-export type UpdateJobExposedPortsResponseStatusCancelReasonCase0 =
+export type UpdateJobExposedPortsResponseStatusCancelReason =
   | "NO_CREDITS"
   | "NO_SUBSCRIPTION"
   | "RESOURCE_GROUP_LIMIT"
-  | "SPEND_LIMIT";
-export type UpdateJobExposedPortsResponseStatusCancelReason =
-  | UpdateJobExposedPortsResponseStatusCancelReasonCase0
-  | string;
+  | "SPEND_LIMIT"
+  | (string & {});
 /** One reachable URL per port declared in `expose.ports`, in the same order (e.g. `https://<job_id>--8000.hf.jobs`). Absent when the job is not exposed. */
 export type UpdateJobExposedPortsResponseStatusExposeUrlsList = Array<string>;
 export interface UpdateJobExposedPortsResponseStatus {
@@ -2213,14 +2207,12 @@ export type UpdateJobLabelsResponseStatusStage =
   | "DELETED"
   | "RUNNING"
   | "SCHEDULING";
-export type UpdateJobLabelsResponseStatusCancelReasonCase0 =
+export type UpdateJobLabelsResponseStatusCancelReason =
   | "NO_CREDITS"
   | "NO_SUBSCRIPTION"
   | "RESOURCE_GROUP_LIMIT"
-  | "SPEND_LIMIT";
-export type UpdateJobLabelsResponseStatusCancelReason =
-  | UpdateJobLabelsResponseStatusCancelReasonCase0
-  | string;
+  | "SPEND_LIMIT"
+  | (string & {});
 /** One reachable URL per port declared in `expose.ports`, in the same order (e.g. `https://<job_id>--8000.hf.jobs`). Absent when the job is not exposed. */
 export type UpdateJobLabelsResponseStatusExposeUrlsList = Array<string>;
 export interface UpdateJobLabelsResponseStatus {
@@ -2556,7 +2548,7 @@ export const cancelJob: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<CancelJobRequest>,
-  output: __S(18, __c1, 2) as any as S.Schema<CancelJobResponse>,
+  output: __S(17, __c1, 1) as any as S.Schema<CancelJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2664,7 +2656,7 @@ export const duplicateJob: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c27, 0) as any as S.Schema<DuplicateJobRequest>,
-  output: __S(434, __c27, 2) as any as S.Schema<DuplicateJobResponse>,
+  output: __S(433, __c27, 1) as any as S.Schema<DuplicateJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2682,7 +2674,7 @@ export const getJob: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c28, 0) as any as S.Schema<GetJobRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<GetJobResponse>,
+  output: __S(449, __c28, 1) as any as S.Schema<GetJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2736,7 +2728,7 @@ export const listJobs: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<ListJobsRequest>,
-  output: __S(100, __c6, 4) as any as S.Schema<ListJobsResponse>,
+  output: __S(99, __c6, 3) as any as S.Schema<ListJobsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2790,7 +2782,7 @@ export const runJob: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<RunJobRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<RunJobResponse>,
+  output: __S(145, __c9, 1) as any as S.Schema<RunJobResponse>,
   errors: [Conflict],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2808,7 +2800,7 @@ export const startJob: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<StartJobRequest>,
-  output: __S(162, __c10, 2) as any as S.Schema<StartJobResponse>,
+  output: __S(161, __c10, 1) as any as S.Schema<StartJobResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2898,7 +2890,7 @@ export const updateJobExposedPorts: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<UpdateJobExposedPortsRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<UpdateJobExposedPortsResponse>,
+  output: __S(273, __c17, 1) as any as S.Schema<UpdateJobExposedPortsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2916,7 +2908,7 @@ export const updateJobLabels: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<UpdateJobLabelsRequest>,
-  output: __S(290, __c18, 2) as any as S.Schema<UpdateJobLabelsResponse>,
+  output: __S(289, __c18, 1) as any as S.Schema<UpdateJobLabelsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -2984,17 +2976,6 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stage: S.String,
-          message: S.NullOr(S.String),
-          cancelReason: S.optional(S.Unknown),
-          failureCount: S.optional(S.Number),
-          exposeUrls: S.optional(__S(49, __c3, 1)),
-          sshUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CancelJobResponseStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String,
           createdAt: S.String,
           spaceId: S.optional(S.String),
@@ -3019,7 +3000,7 @@ function __c1(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(17, __c1, 1),
+          status: __S(65, __c4, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3112,6 +3093,17 @@ function __c4(j: number): any {
           avatarUrl: S.String,
         }),
       ).annotate({ identifier: "CancelJobResponseOwner" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          stage: S.String,
+          message: S.NullOr(S.String),
+          cancelReason: S.optional(S.String),
+          failureCount: S.optional(S.Number),
+          exposeUrls: S.optional(__S(49, __c3, 1)),
+          sshUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelJobResponseStatus" });
   }
 }
 function __c5(j: number): any {
@@ -3141,17 +3133,6 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stage: S.String,
-          message: S.NullOr(S.String),
-          cancelReason: S.optional(S.Unknown),
-          failureCount: S.optional(S.Number),
-          exposeUrls: S.optional(__S(49, __c3, 1)),
-          sshUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListJobsResponseBodyItemStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String,
           createdAt: S.String,
           spaceId: S.optional(S.String),
@@ -3176,16 +3157,16 @@ function __c6(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(97, __c6, 1),
+          status: __S(65, __c4, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
         }),
       ).annotate({ identifier: "ListJobsResponseBodyItem" });
+    case 2:
+      return S.Array(__S(97, __c6, 1));
     case 3:
-      return S.Array(__S(98, __c6, 2));
-    case 4:
-      return S.suspend(() => __S(99, __c6, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(98, __c6, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListJobsResponse",
       });
   }
@@ -3238,17 +3219,6 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stage: S.String,
-          message: S.NullOr(S.String),
-          cancelReason: S.optional(S.Unknown),
-          failureCount: S.optional(S.Number),
-          exposeUrls: S.optional(__S(49, __c3, 1)),
-          sshUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RunJobResponseStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String,
           createdAt: S.String,
           spaceId: S.optional(S.String),
@@ -3273,7 +3243,7 @@ function __c9(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(145, __c9, 1),
+          status: __S(65, __c4, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3293,17 +3263,6 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stage: S.String,
-          message: S.NullOr(S.String),
-          cancelReason: S.optional(S.Unknown),
-          failureCount: S.optional(S.Number),
-          exposeUrls: S.optional(__S(49, __c3, 1)),
-          sshUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StartJobResponseStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String,
           createdAt: S.String,
           spaceId: S.optional(S.String),
@@ -3328,7 +3287,7 @@ function __c10(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(161, __c10, 1),
+          status: __S(65, __c4, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3430,17 +3389,6 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stage: S.String,
-          message: S.NullOr(S.String),
-          cancelReason: S.optional(S.Unknown),
-          failureCount: S.optional(S.Number),
-          exposeUrls: S.optional(__S(49, __c3, 1)),
-          sshUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateJobExposedPortsResponseStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String,
           createdAt: S.String,
           spaceId: S.optional(S.String),
@@ -3465,7 +3413,7 @@ function __c17(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(273, __c17, 1),
+          status: __S(65, __c4, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3486,17 +3434,6 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stage: S.String,
-          message: S.NullOr(S.String),
-          cancelReason: S.optional(S.Unknown),
-          failureCount: S.optional(S.Number),
-          exposeUrls: S.optional(__S(49, __c3, 1)),
-          sshUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateJobLabelsResponseStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String,
           createdAt: S.String,
           spaceId: S.optional(S.String),
@@ -3521,7 +3458,7 @@ function __c18(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(289, __c18, 1),
+          status: __S(65, __c4, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3711,17 +3648,6 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stage: S.String,
-          message: S.NullOr(S.String),
-          cancelReason: S.optional(S.Unknown),
-          failureCount: S.optional(S.Number),
-          exposeUrls: S.optional(__S(49, __c3, 1)),
-          sshUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DuplicateJobResponseStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String,
           createdAt: S.String,
           spaceId: S.optional(S.String),
@@ -3746,7 +3672,7 @@ function __c27(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(433, __c27, 1),
+          status: __S(65, __c4, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),
@@ -3766,17 +3692,6 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stage: S.String,
-          message: S.NullOr(S.String),
-          cancelReason: S.optional(S.Unknown),
-          failureCount: S.optional(S.Number),
-          exposeUrls: S.optional(__S(49, __c3, 1)),
-          sshUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetJobResponseStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String,
           createdAt: S.String,
           spaceId: S.optional(S.String),
@@ -3801,7 +3716,7 @@ function __c28(j: number): any {
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
-          status: __S(449, __c28, 1),
+          status: __S(65, __c4, 1),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
           hfToken: S.optional(__S(57, __c3, 9)),

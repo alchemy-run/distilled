@@ -28,7 +28,8 @@ export type SpindleTokenMetricsLogRequestKind =
   | "UNSPECIFIED"
   | "FORWARD"
   | "FORWARD_BACKWARD"
-  | "SAMPLE";
+  | "SAMPLE"
+  | (string & {});
 export interface SpindleTokenMetricsLogRequest {
   workspaceId?: string | undefined;
   environmentId?: string | undefined;
@@ -37,7 +38,7 @@ export interface SpindleTokenMetricsLogRequest {
   /** Stable UUID of the tenant, owner and sequence. */
   operationId?: string | undefined;
   completedAtMs?: string | undefined;
-  kind?: SpindleTokenMetricsLogRequestKind | (string & {}) | undefined;
+  kind?: SpindleTokenMetricsLogRequestKind | undefined;
   trainingTokens?: string | undefined;
   promptTokens?: string | undefined;
   completionTokens?: string | undefined;

@@ -87,7 +87,8 @@ export type CustomPageStatusCode =
   | "INSUFFICIENT_STORAGE"
   | "LOOP_DETECTED"
   | "NOT_EXTENDED"
-  | "NETWORK_AUTHENTICATION_REQUIRED";
+  | "NETWORK_AUTHENTICATION_REQUIRED"
+  | (string & {});
 export interface CreateCustomPageRequest {
   /** ID of the folder to create the custom page in. */
   folderId?: string | undefined;
@@ -102,7 +103,7 @@ export interface CreateCustomPageRequest {
   /** MIME type of the custom page content. */
   contentType?: string | undefined;
   /** HTTP status code returned with the custom page. */
-  statusCode?: CustomPageStatusCode | (string & {}) | undefined;
+  statusCode?: CustomPageStatusCode | undefined;
   /** HTTP response headers returned with the custom page. */
   headers?: StringMap | undefined;
 }
@@ -252,7 +253,7 @@ export interface UpdateCustomPageRequest {
   /** MIME type of the custom page content. */
   contentType?: string | undefined;
   /** HTTP status code returned with the custom page. */
-  statusCode?: CustomPageStatusCode | (string & {}) | undefined;
+  statusCode?: CustomPageStatusCode | undefined;
   /** HTTP response headers returned with the custom page. */
   headers?: StringMap | undefined;
 }

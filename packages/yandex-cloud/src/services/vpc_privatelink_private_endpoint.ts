@@ -127,7 +127,12 @@ export interface GetPrivateEndpointRequest {
   privateEndpointId: string;
 }
 /** Status of the private endpoint. */
-export type PrivateEndpointStatus = "STATUS_UNSPECIFIED" | "PENDING" | "AVAILABLE" | "DELETING";
+export type PrivateEndpointStatus =
+  | "STATUS_UNSPECIFIED"
+  | "PENDING"
+  | "AVAILABLE"
+  | "DELETING"
+  | (string & {});
 /** Private endpoint ip address details. */
 export interface PrivateEndpointEndpointAddress {
   /** ID of the subnet that the private endpoint address belongs to. */

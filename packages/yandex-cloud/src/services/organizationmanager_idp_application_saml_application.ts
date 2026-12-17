@@ -42,7 +42,8 @@ export type AssertionConsumerServiceURLList = Array<AssertionConsumerServiceURL>
 export type SingleLogoutServiceURLProtocolBinding =
   | "PROTOCOL_BINDING_UNSPECIFIED"
   | "HTTP_POST"
-  | "HTTP_REDIRECT";
+  | "HTTP_REDIRECT"
+  | (string & {});
 /** Single Logout Service URL configuration. */
 export interface SingleLogoutServiceURL {
   /** The URL where logout requests are sent. */
@@ -50,7 +51,7 @@ export interface SingleLogoutServiceURL {
   /** Optional separate URL for logout responses. */
   responseUrl?: string | undefined;
   /** Protocol binding supported by the logout endpoint. */
-  protocolBinding?: SingleLogoutServiceURLProtocolBinding | (string & {}) | undefined;
+  protocolBinding?: SingleLogoutServiceURLProtocolBinding | undefined;
 }
 export type SingleLogoutServiceURLList = Array<SingleLogoutServiceURL>;
 /** Service provider configuration for SAML applications. */
@@ -67,18 +68,19 @@ export type SecuritySettingsSignatureMode =
   | "SIGNATURE_MODE_UNSPECIFIED"
   | "ASSERTIONS"
   | "RESPONSE"
-  | "RESPONSE_AND_ASSERTIONS";
+  | "RESPONSE_AND_ASSERTIONS"
+  | (string & {});
 /** Security settings specification for SAML application creation. */
 export interface SecuritySettingsSpec {
   /** Signature mode for SAML assertions and responses. */
-  signatureMode?: SecuritySettingsSignatureMode | (string & {}) | undefined;
+  signatureMode?: SecuritySettingsSignatureMode | undefined;
 }
 /** NameID formats supported by SAML. */
-export type NameIdFormat = "FORMAT_UNSPECIFIED" | "PERSISTENT" | "EMAIL";
+export type NameIdFormat = "FORMAT_UNSPECIFIED" | "PERSISTENT" | "EMAIL" | (string & {});
 /** NameID specification for SAML application. */
 export interface NameIdSpec {
   /** Format of the NameID. */
-  format?: NameIdFormat | (string & {}) | undefined;
+  format?: NameIdFormat | undefined;
   /** Value of the NameID. */
   value?: string | undefined;
 }
@@ -102,21 +104,23 @@ export type GroupDistributionType =
   | "GROUP_DISTRIBUTION_TYPE_UNSPECIFIED"
   | "NONE"
   | "ASSIGNED_GROUPS"
-  | "ALL_GROUPS";
+  | "ALL_GROUPS"
+  | (string & {});
 /** Source of the group value provided to the application. */
 export type GroupAttributeValue =
   | "GROUP_ATTRIBUTE_VALUE_UNSPECIFIED"
   | "NAME"
   | "ID"
-  | "EXTERNAL_ID";
+  | "EXTERNAL_ID"
+  | (string & {});
 /** Group claims settings for SAML applications. */
 export interface GroupClaimsSettings {
   /** Distribution type for group claims. */
-  groupDistributionType?: GroupDistributionType | (string & {}) | undefined;
+  groupDistributionType?: GroupDistributionType | undefined;
   /** Name of the SAML attribute that contains group information. */
   groupAttributeName?: string | undefined;
   /** Source of the group value provided to the application. */
-  groupAttributeValue?: GroupAttributeValue | (string & {}) | undefined;
+  groupAttributeValue?: GroupAttributeValue | undefined;
 }
 export interface CreateApplicationRequest {
   /** ID of the organization to create the application in. */
@@ -200,11 +204,12 @@ export type ApplicationStatus =
   | "CREATING"
   | "ACTIVE"
   | "SUSPENDED"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 /** Security settings for SAML applications. */
 export interface SecuritySettings {
   /** Signature mode for SAML messages. */
-  signatureMode?: SecuritySettingsSignatureMode | (string & {}) | undefined;
+  signatureMode?: SecuritySettingsSignatureMode | undefined;
   /** ID of the signature certificate to use. */
   signatureCertificateId?: string | undefined;
 }
@@ -478,10 +483,14 @@ export interface SuspendApplicationResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -553,11 +562,11 @@ export interface UpdateApplicationResponse {
   response?: unknown | undefined;
 }
 /** Actions that can be performed on assignments. */
-export type AssignmentAction = "ASSIGNMENT_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AssignmentAction = "ASSIGNMENT_ACTION_UNSPECIFIED" | "ADD" | "REMOVE" | (string & {});
 /** A delta operation on assignments. */
 export interface AssignmentDelta {
   /** Action to perform on the assignment. */
-  action?: AssignmentAction | (string & {}) | undefined;
+  action?: AssignmentAction | undefined;
   /** Assignment to perform the action on. */
   assignment?: Assignment | undefined;
 }

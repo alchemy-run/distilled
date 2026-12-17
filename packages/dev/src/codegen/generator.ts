@@ -32,9 +32,12 @@ import { orderIndex, reachableFrom, shapeDeps, topoOrder, type ShapeMap } from "
 import {
   ADDITIONAL_PROPERTIES_TRAIT,
   DEFAULT_TRAIT,
+  OPEN_ENUM_TRAIT,
   memberBases,
   smithyWireName,
   STREAM_WHEN_TRAIT,
+  streamMediaTypeOf,
+  streamsSseEvents,
   streamsOutput,
 } from "./members.ts";
 import { camel as _camel, local, lowerFirst, oneLine, q, tsKey, upperFirst } from "./naming.ts";
@@ -590,8 +593,6 @@ export interface SdkSpec {
   readonly prelude?: Record<string, string>;
   /** Prelude scalar → TS type map. Default {@link TS_JSON_PRELUDE}. */
   readonly tsPrelude?: Record<string, string>;
-  /** Use Codec for service-free, same-type schemas; Schema leaves services unspecified. */
-  readonly schemaType?: "Schema" | "Codec";
   /** Wire member name → TS-facing name. Default: identity. */
   readonly memberName?: (name: string) => string;
   /** Operation shape name → exported const name. Default: lowerFirst. */
@@ -1021,10 +1022,12 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     selected.map((op) => op.def.__input),
     shapeDeps,
   );
+  const isOpenAlias = (id: string): boolean => OPEN_ENUM_TRAIT in (shapes[id]?.traits ?? {});
   // Discriminant enums: single-value enums required by a union-arm
   // structure (e.g. the worker binding `type: "ai"` literals). These stay
   // CLOSED even on the request side — consumers and the union's TS
-  // narrowing rely on the exact literal (v0 parity).
+  // narrowing rely on the exact literal (v0 parity). An enum its source
+  // marks open takes other values, so it is not one.
   const discriminantEnums = new Set<string>();
   for (const d of Object.values(shapes) as any[]) {
     if (d?.type !== "union") continue;
@@ -1036,6 +1039,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         if (
           (t?.type === "enum" || t?.type === "intEnum") &&
           Object.keys(t.members ?? {}).length === 1 &&
+          !isOpenAlias(am.target) &&
           am.traits?.["smithy.api#required"] !== undefined
         ) {
           discriminantEnums.add(am.target);
@@ -1048,14 +1052,14 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
    * request-reachable shape re-opens the enum inline — including shapes
    * shared with responses (a value you can SEND must accept undocumented
    * members, and response runtime is open regardless). References inside
-   * pure response/error shapes stay the plain closed alias, and so do
-   * union-arm discriminant literals.
+   * pure response/error shapes stay the plain alias, and so do union-arm
+   * discriminant literals and enums whose alias is already open.
    */
   const tsRefAt = (rawTarget: string, ownerId: string): string => {
     const target = canon(rawTarget);
     const base = tsRef(target);
     if (!requestReachable.has(ownerId)) return base;
-    if (discriminantEnums.has(target)) return base;
+    if (discriminantEnums.has(target) || isOpenAlias(target)) return base;
     const d = shapes[target];
     if (d?.type === "enum") return `${base} | (string & {})`;
     if (d?.type === "intEnum") return `${base} | (number & {})`;
@@ -1139,7 +1143,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   /** The single value a one-value enum shape fixes, if `target` is one. */
   const soleEnumValue = (target: string): string | undefined => {
     const d = shapes[target];
-    if (d?.type !== "enum") return undefined;
+    if (d?.type !== "enum" || isOpenAlias(target)) return undefined;
     const values = Object.values(d.members ?? {}).map(
       (m: any) => m.traits?.["smithy.api#enumValue"],
     );
@@ -1499,7 +1503,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             pure,
             multiline: true,
             annotateIdentifier: true,
-            castTo: `S.${spec.schemaType ?? "Schema"}<${name}>`,
+            castTo: `S.Schema<${name}>`,
             expr: `${nullable ? `S.NullOr(${ref(m.target, i)})` : ref(m.target, i)}.pipe(${rootPipes.join(", ")})`,
           }),
         );
@@ -1604,7 +1608,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             pure,
             multiline: true,
             annotateIdentifier: true,
-            castTo: `S.${spec.schemaType ?? "Schema"}<${name}>`,
+            castTo: `S.Schema<${name}>`,
             expr: `${struct}${tail}`,
           }),
         );
@@ -1635,7 +1639,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           : `export type ${name} = { [key: string]: ${elemType} | undefined };`,
       );
       out.push(
-        `export const ${name} = ${pure}${d.type === "list" ? `S.Array(${elemExpr})` : `S.Record(S.String, ${elemExpr})`} as any as S.${spec.schemaType ?? "Schema"}<${name}>;\n`,
+        `export const ${name} = ${pure}${d.type === "list" ? `S.Array(${elemExpr})` : `S.Record(S.String, ${elemExpr})`} as any as S.Schema<${name}>;\n`,
       );
     } else if (d.type === "union") {
       // A union arm targeting the union itself carries no information
@@ -1655,7 +1659,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       } else if (spec.unionStyle === "untagged") {
         out.push(
           `export type ${name} = ${caseTargets.map((t) => tsRefAt(t, id)).join(" | ") || "never"};`,
-          `export const ${name} = ${pure}S.Union([${caseTargets.map((t) => ref(t, i)).join(", ")}]) as any as S.${spec.schemaType ?? "Schema"}<${name}>;\n`,
+          `export const ${name} = ${pure}S.Union([${caseTargets.map((t) => ref(t, i)).join(", ")}]) as any as S.Schema<${name}>;\n`,
         );
       } else if (
         spec.unionStyle === "primitive" &&
@@ -1670,13 +1674,14 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         // Primitive unions keep response enums open to match S.String/S.Number.
         const primitiveType = (target: string) => {
           const type = tsRef(target);
+          if (isOpenAlias(target)) return type;
           if (shapes[target]?.type === "enum") return `${type} | (string & {})`;
           if (shapes[target]?.type === "intEnum") return `${type} | (number & {})`;
           return type;
         };
         out.push(
           `export type ${name} = ${caseTargets.map(primitiveType).join(" | ")};`,
-          `export const ${name}: S.Codec<${name}> = ${pure}S.Union([${caseTargets.map((t) => ref(t, i)).join(", ")}]);\n`,
+          `export const ${name}: S.Schema<${name}> = ${pure}S.Union([${caseTargets.map((t) => ref(t, i)).join(", ")}]);\n`,
         );
       } else if (spec.unionStyle === "opaque-cases") {
         const disc = unionDiscriminator(caseTargets);
@@ -1708,7 +1713,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       const values = Object.values(d.members ?? {})
         .map((m: any) => m.traits?.["smithy.api#enumValue"])
         .filter((v: unknown): v is string => typeof v === "string");
-      out.push(...enumDecl({ name, values, pure }));
+      out.push(...enumDecl({ name, values, pure, open: isOpenAlias(id) }));
     } else if (d.type === "intEnum") {
       // CLOSED numeric literal union alias (`type Y = 1 | 30`); INPUT
       // references re-open it inline (`Y | (number & {})`). Schema stays
@@ -1716,7 +1721,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       const values = Object.values(d.members ?? {})
         .map((m: any) => m.traits?.["smithy.api#enumValue"])
         .filter((v: unknown): v is number => typeof v === "number");
-      const union = values.length ? values.join(" | ") : "number";
+      const union = values.length
+        ? [...values, ...(isOpenAlias(id) ? ["(number & {})"] : [])].join(" | ")
+        : "number";
       out.push(`export type ${name} = ${union};`, `export const ${name} = S.Number;\n`);
     }
   });
@@ -1792,6 +1799,20 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             "set `streams: true` on the SdkSpec only if its protocol implements `stream`",
         );
       }
+      const extraConfig = decl.extraConfig?.(ctx) ?? [];
+      const streamMediaType =
+        kind === "stream" || kind === "streamable"
+          ? streamMediaTypeOf(ctx.op.def.traits)
+          : undefined;
+      if (streamMediaType !== undefined && !extraConfig.some((l) => /^framing\s*:/.test(l))) {
+        throw new Error(
+          `${ctx.op.id}: streams as ${streamMediaType} but the SdkSpec sets no \`framing\` for it: ` +
+            "return one from `operationDecl.extraConfig`, or `.stream()` would fail on every call" +
+            (streamsSseEvents(ctx.op.def.traits)
+              ? "; its messages are whole SSE events, so frame them with `Sse.make({ envelope: true })`"
+              : ""),
+        );
+      }
       const streamLines: string[] = [];
       if (streamWhen !== undefined) {
         if (shapes[streamWhen.items] === undefined) {
@@ -1848,7 +1869,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         (decl.serviceErrors ? `  serviceErrors: ${decl.serviceErrors},\n` : "") +
         `  protocol: ${protocol},\n` +
         (decl.retry ? `  retry: ${decl.retry},\n` : "") +
-        (decl.extraConfig?.(ctx) ?? []).map((l) => `  ${l},\n`).join("") +
+        extraConfig.map((l) => `  ${l},\n`).join("") +
         streamLines.map((l) => `  ${l},\n`).join("") +
         ctx.telemetry.map((l) => `  ${l},\n`).join("") +
         (ctx.retryPolicy !== undefined ? `  ${ctx.retryPolicy},\n` : "") +

@@ -158,7 +158,8 @@ export type RequestMetadataUaDeviceKind =
   | "UA_DEVICE_MOBILE"
   | "UA_DEVICE_TABLET"
   | "UA_DEVICE_DESKTOP"
-  | "UA_DEVICE_BOT";
+  | "UA_DEVICE_BOT"
+  | (string & {});
 export interface RequestMetadata {
   requestId: string;
   userAgent: string;

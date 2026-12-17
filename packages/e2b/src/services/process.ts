@@ -77,10 +77,10 @@ export interface SendInputRequest {
   input?: ProcessInput | undefined;
 }
 export interface SendInputResponse {}
-export type Signal = "SIGNAL_UNSPECIFIED" | "SIGNAL_SIGTERM" | "SIGNAL_SIGKILL";
+export type Signal = "SIGNAL_UNSPECIFIED" | "SIGNAL_SIGTERM" | "SIGNAL_SIGKILL" | (string & {});
 export interface SendSignalRequest {
   process?: ProcessSelector | undefined;
-  signal?: Signal | (string & {}) | undefined;
+  signal?: Signal | undefined;
 }
 export interface SendSignalResponse {}
 export interface PTYSize {

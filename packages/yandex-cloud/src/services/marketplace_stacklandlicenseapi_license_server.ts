@@ -77,13 +77,14 @@ export type ProductType =
   | "PRODUCT_TYPE_ROBOTICS_AI"
   | "PRODUCT_TYPE_S3"
   | "PRODUCT_TYPE_YDB"
-  | "PRODUCT_TYPE_SOURCECRAFT";
+  | "PRODUCT_TYPE_SOURCECRAFT"
+  | (string & {});
 /** Usage data entry for a single installation */
 export interface UsageEntry {
   /** Installation ID */
   installationId?: string | undefined;
   /** Product type */
-  productType?: ProductType | (string & {}) | undefined;
+  productType?: ProductType | undefined;
   /** Usage metric type (e.g., "stackland.vcpu.cores") */
   type?: string | undefined;
   /** Usage value */

@@ -33,7 +33,12 @@ export interface GetUsedRequest {
   /** ID of the network to return. */
   networkId: string;
 }
-export type UsedNetworkStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "OBSOLETE";
+export type UsedNetworkStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "OBSOLETE"
+  | (string & {});
 export interface GetUsedResponse {
   /** ID of the VPC network. */
   networkId: string;

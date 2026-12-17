@@ -31,23 +31,27 @@ const TELEMETRY = {
 
 export type StringMap = { [key: string]: string | undefined };
 export type StringList = Array<string>;
-export type OsType = "TYPE_UNSPECIFIED" | "LINUX" | "WINDOWS";
+export type OsType = "TYPE_UNSPECIFIED" | "LINUX" | "WINDOWS" | (string & {});
 export interface Nvidia {
   /** Gpu driver version. */
   driver?: string | undefined;
 }
 export interface Os {
   /** Operating system type. The default is `LINUX`. This field is used to correctly emulate a vCPU and calculate the cost of using an instance. */
-  type?: OsType | (string & {}) | undefined;
+  type?: OsType | undefined;
   /** Gpu type. This field is used to correctly select a node with a host gpu that matches the gpu from here, in order to run the VM on it. */
   nvidia?: Nvidia | undefined;
 }
 /** PCI topology of the instance. */
-export type PCITopology = "PCI_TOPOLOGY_UNSPECIFIED" | "PCI_TOPOLOGY_V1" | "PCI_TOPOLOGY_V2";
+export type PCITopology =
+  | "PCI_TOPOLOGY_UNSPECIFIED"
+  | "PCI_TOPOLOGY_V1"
+  | "PCI_TOPOLOGY_V2"
+  | (string & {});
 /** A first hardware generation, by default compatible with all legacy images. Allows switching to PCI_TOPOLOGY_V2 and back. */
 export interface LegacyHardwareFeatures {
   /** PCI topology of the instance. */
-  pciTopology?: PCITopology | (string & {}) | undefined;
+  pciTopology?: PCITopology | undefined;
 }
 /** A second hardware generation, which by default assumes PCI_TOPOLOGY_V2 and UEFI boot (with UEFI related features). */
 export interface Generation2HardwareFeatures {
@@ -151,7 +155,13 @@ export interface GetImageRequest {
   /** ID of the Image resource to return. To get the image ID, use a [ImageService.List] request. The length must be less than or equal to 50. This field is required. */
   imageId: string;
 }
-export type ImageStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "DELETING";
+export type ImageStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "DELETING"
+  | (string & {});
 export interface KMSKey {
   /** ID of KMS symmetric key */
   keyId: string;
@@ -378,10 +388,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

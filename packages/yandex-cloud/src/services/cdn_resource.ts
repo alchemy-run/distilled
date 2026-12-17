@@ -72,7 +72,12 @@ export interface SecondaryHostnames {
   values?: StringList | undefined;
 }
 /** This option defines the protocol that will be used by CDN servers to request content from an origin source. If not specified, we will use HTTP to connect to an origin server. */
-export type OriginProtocol = "ORIGIN_PROTOCOL_UNSPECIFIED" | "HTTP" | "HTTPS" | "MATCH";
+export type OriginProtocol =
+  | "ORIGIN_PROTOCOL_UNSPECIFIED"
+  | "HTTP"
+  | "HTTPS"
+  | "MATCH"
+  | (string & {});
 /** Set up bool values. */
 export interface ResourceOptionsBoolOption {
   /** True - the option is enabled and its [value] is applied to the resource. False - the option is disabled and its default value is used for the resource. */
@@ -153,7 +158,13 @@ export interface ResourceOptionsStringsMapOption {
   value?: StringMap | undefined;
 }
 /** RewriteFlag defines flag for the Rewrite option. */
-export type RewriteFlag = "REWRITE_FLAG_UNSPECIFIED" | "LAST" | "BREAK" | "REDIRECT" | "PERMANENT";
+export type RewriteFlag =
+  | "REWRITE_FLAG_UNSPECIFIED"
+  | "LAST"
+  | "BREAK"
+  | "REDIRECT"
+  | "PERMANENT"
+  | (string & {});
 /** An option for changing or redirecting query paths. */
 export interface ResourceOptionsRewriteOption {
   /** True - the option is enabled and its [flag] is applied to the resource. False - the option is disabled and its default value of the [flag] is used for the resource. */
@@ -161,28 +172,33 @@ export interface ResourceOptionsRewriteOption {
   /** Pattern for rewrite. The value must have the following format: `<source path> <destination path>`, where both paths are regular expressions which use at least one group. E.g., `/foo/(.*) /bar/$1`. */
   body?: string | undefined;
   /** Break flag is applied to the option by default. It is not shown in the field. */
-  flag?: RewriteFlag | (string & {}) | undefined;
+  flag?: RewriteFlag | undefined;
 }
 /** SecureKeyURLType defines type of the URL signing. */
 export type SecureKeyURLType =
   | "SECURE_KEY_URL_TYPE_UNSPECIFIED"
   | "ENABLE_IP_SIGNING"
-  | "DISABLE_IP_SIGNING";
+  | "DISABLE_IP_SIGNING"
+  | (string & {});
 export interface ResourceOptionsSecureKeyOption {
   /** True - the option is enabled and its [flag] is applied to the resource. False - the option is disabled and its default value of the [flag] is used for the resource. */
   enabled?: boolean | undefined;
   /** The key for the URL signing. */
   key?: string | undefined;
   /** The type of the URL signing. The URL could be available for all IP addresses or for the only one IP. */
-  type?: SecureKeyURLType | (string & {}) | undefined;
+  type?: SecureKeyURLType | undefined;
 }
 /** PolicyType defines type of the policy in IP address acl rules. */
-export type PolicyType = "POLICY_TYPE_UNSPECIFIED" | "POLICY_TYPE_ALLOW" | "POLICY_TYPE_DENY";
+export type PolicyType =
+  | "POLICY_TYPE_UNSPECIFIED"
+  | "POLICY_TYPE_ALLOW"
+  | "POLICY_TYPE_DENY"
+  | (string & {});
 export interface ResourceOptionsIPAddressACLOption {
   /** True - the option is enabled and its [flag] is applied to the resource. False - the option is disabled and its default value of the [flag] is used for the resource. */
   enabled?: boolean | undefined;
   /** The policy type. One of allow or deny value. */
-  policyType?: PolicyType | (string & {}) | undefined;
+  policyType?: PolicyType | undefined;
   /** The list of IP addresses to be allowed or denied. */
   exceptedValues?: StringList | undefined;
 }
@@ -204,21 +220,29 @@ export interface ResourceOptionsHeaderFilterOption {
   /** Whitelist of headers. */
   headers?: StringList | undefined;
 }
-export type ResourceOptionsGeoACLOptionMode = "MODE_UNSPECIFIED" | "MODE_ALLOW" | "MODE_DENY";
+export type ResourceOptionsGeoACLOptionMode =
+  | "MODE_UNSPECIFIED"
+  | "MODE_ALLOW"
+  | "MODE_DENY"
+  | (string & {});
 export interface ResourceOptionsGeoACLOption {
   /** Enables or disables the Geo ACL option. */
   enabled?: boolean | undefined;
   /** Mode of the Geo ACL. */
-  mode?: ResourceOptionsGeoACLOptionMode | (string & {}) | undefined;
+  mode?: ResourceOptionsGeoACLOptionMode | undefined;
   /** List of country codes (ISO 3166, uppercase). */
   countries?: StringList | undefined;
 }
-export type ResourceOptionsReferrerACLOptionMode = "MODE_UNSPECIFIED" | "MODE_ALLOW" | "MODE_DENY";
+export type ResourceOptionsReferrerACLOptionMode =
+  | "MODE_UNSPECIFIED"
+  | "MODE_ALLOW"
+  | "MODE_DENY"
+  | (string & {});
 export interface ResourceOptionsReferrerACLOption {
   /** Enables or disables feature. */
   enabled?: boolean | undefined;
   /** Access mode for the referrer list. */
-  mode?: ResourceOptionsReferrerACLOptionMode | (string & {}) | undefined;
+  mode?: ResourceOptionsReferrerACLOptionMode | undefined;
   /** List of referer patterns. Supports three types of values: 1. Domain without scheme with or without query, e.g. "google.com", "ya.ru/abc" 2. Wildcard pattern with dot separator, e.g. "*.hello.com", "staging.*" Note: dot must be present before or after `*` (so "*abc.com" is NOT valid) 3. Regular expression starting with `~`, e.g. "~^prod\..*\.company.org/abc" */
   referrers?: StringList | undefined;
 }
@@ -292,7 +316,8 @@ export type SSLCertificateType =
   | "SSL_CERTIFICATE_TYPE_UNSPECIFIED"
   | "DONT_USE"
   | "LETS_ENCRYPT_GCORE"
-  | "CM";
+  | "CM"
+  | (string & {});
 /** A certificate data custom parameters. */
 export interface SSLCertificateCMData {
   /** ID of the custom certificate. */
@@ -306,7 +331,7 @@ export interface SSLCertificateData {
 /** A set of the personal SSL certificate parameters. */
 export interface SSLTargetCertificate {
   /** Type of the certificate. */
-  type?: SSLCertificateType | (string & {}) | undefined;
+  type?: SSLCertificateType | undefined;
   /** Certificate data. */
   data?: SSLCertificateData | undefined;
 }
@@ -315,10 +340,11 @@ export type TLSProfile =
   | "PROFILE_COMPATIBLE"
   | "PROFILE_LEGACY"
   | "PROFILE_SECURE"
-  | "PROFILE_STRICT";
+  | "PROFILE_STRICT"
+  | (string & {});
 export interface TLS {
   /** TLS profile used for the resource. */
-  profile?: TLSProfile | (string & {}) | undefined;
+  profile?: TLSProfile | undefined;
 }
 export interface CreateResourceRequest {
   /** ID of the to bind with new resource. */
@@ -330,7 +356,7 @@ export interface CreateResourceRequest {
   /** List of additional CNAMEs. */
   secondaryHostnames?: SecondaryHostnames | undefined;
   /** Specify the protocol schema to be used in communication with origin. */
-  originProtocol?: OriginProtocol | (string & {}) | undefined;
+  originProtocol?: OriginProtocol | undefined;
   /** Flag to create Resource either in active or disabled state. In active state Origins payload could be transmitted from CDN CNAME requests. Default value: true */
   active?: boolean | undefined;
   /** Resource settings and options to tune CDN edge behavior. Most is unset. */
@@ -413,7 +439,11 @@ export interface GetResourceRequest {
   resourceId: string;
 }
 /** A certificate status parameters. */
-export type SSLCertificateStatus = "SSL_CERTIFICATE_STATUS_UNSPECIFIED" | "READY" | "CREATING";
+export type SSLCertificateStatus =
+  | "SSL_CERTIFICATE_STATUS_UNSPECIFIED"
+  | "READY"
+  | "CREATING"
+  | (string & {});
 /** A SSL certificate parameters. */
 export interface SSLCertificate {
   /** Type of the certificate. */
@@ -517,7 +547,7 @@ export interface UpdateResourceRequest {
   /** Resource settings and options to tune CDN edge behavior. */
   options?: ResourceOptions | undefined;
   /** Specify the protocol schema to be used in communication with origin. */
-  originProtocol?: OriginProtocol | (string & {}) | undefined;
+  originProtocol?: OriginProtocol | undefined;
   /** Flag to create Resource either in active or disabled state. In active state Origins payload could be transmitted from CDN CNAME requests. Default value: true */
   active?: boolean | undefined;
   /** SSL Certificate options. */

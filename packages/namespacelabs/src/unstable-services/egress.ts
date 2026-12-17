@@ -136,8 +136,19 @@ export class Unauthenticated
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type EgressPolicySpecMode = "MODE_UNKNOWN" | "DISABLED" | "ALLOW_ALL" | "ADVISORY" | "BLOCK";
-export type EgressPolicySpecRuleRuleOp = "RULE_OP_UNKNOWN" | "ALLOW" | "PROXY" | "INJECT";
+export type EgressPolicySpecMode =
+  | "MODE_UNKNOWN"
+  | "DISABLED"
+  | "ALLOW_ALL"
+  | "ADVISORY"
+  | "BLOCK"
+  | (string & {});
+export type EgressPolicySpecRuleRuleOp =
+  | "RULE_OP_UNKNOWN"
+  | "ALLOW"
+  | "PROXY"
+  | "INJECT"
+  | (string & {});
 export type StringList = Array<string>;
 export interface EgressPolicySpecMatcher {
   matchDomains?: StringList | undefined;
@@ -163,7 +174,8 @@ export interface EgressPolicySpecInjectOptsFromEndpoint {
 export type EgressPolicySpecInjectOptsResolutionPolicy =
   | "RESOLUTION_POLICY_UNKNOWN"
   | "RESOLUTION_POLICY_ONCE"
-  | "RESOLUTION_POLICY_WHEN_STALE";
+  | "RESOLUTION_POLICY_WHEN_STALE"
+  | (string & {});
 export interface EgressPolicySpecInjectOpts {
   headerName?: string | undefined;
   /** Exactly one value source must be set. */
@@ -172,10 +184,10 @@ export interface EgressPolicySpecInjectOpts {
   value?: string | undefined;
   /** Fetches the value to inject from an HTTP endpoint using GET. */
   fromEndpoint?: EgressPolicySpecInjectOptsFromEndpoint | undefined;
-  resolutionPolicy?: EgressPolicySpecInjectOptsResolutionPolicy | (string & {}) | undefined;
+  resolutionPolicy?: EgressPolicySpecInjectOptsResolutionPolicy | undefined;
 }
 export interface EgressPolicySpecRule {
-  op?: EgressPolicySpecRuleRuleOp | (string & {}) | undefined;
+  op?: EgressPolicySpecRuleRuleOp | undefined;
   matcher?: EgressPolicySpecMatcher | undefined;
   allow?: EgressPolicySpecAllowOpts | undefined;
   proxy?: EgressPolicySpecProxyOpts | undefined;
@@ -183,7 +195,7 @@ export interface EgressPolicySpecRule {
 }
 export type EgressPolicySpecRuleList = Array<EgressPolicySpecRule>;
 export interface EgressPolicySpec {
-  mode?: EgressPolicySpecMode | (string & {}) | undefined;
+  mode?: EgressPolicySpecMode | undefined;
   /** Enables HTTP and HTTPS interception for PROXY and INJECT rules. */
   deepPacketInspection?: boolean | undefined;
   /** Rules applied in order to outbound connections. */

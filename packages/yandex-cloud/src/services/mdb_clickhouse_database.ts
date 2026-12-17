@@ -32,19 +32,21 @@ const TELEMETRY = {
 export type DatabaseEngine =
   | "DATABASE_ENGINE_UNSPECIFIED"
   | "DATABASE_ENGINE_ATOMIC"
-  | "DATABASE_ENGINE_REPLICATED";
+  | "DATABASE_ENGINE_REPLICATED"
+  | (string & {});
 export type DeletionProtectionMode =
   | "DELETION_PROTECTION_MODE_UNSPECIFIED"
   | "DELETION_PROTECTION_MODE_DISABLED"
   | "DELETION_PROTECTION_MODE_ENABLED"
-  | "DELETION_PROTECTION_MODE_INHERITED";
+  | "DELETION_PROTECTION_MODE_INHERITED"
+  | (string & {});
 export interface DatabaseSpec {
   /** Name of the ClickHouse database. 1-63 characters long. */
   name?: string | undefined;
   /** Database engine. For details, see [ClickHouse documentation](https://clickhouse.com/docs/engines/database-engines). */
-  engine?: DatabaseEngine | (string & {}) | undefined;
+  engine?: DatabaseEngine | undefined;
   /** Deletion protection mode. Default value: `DELETION_PROTECTION_MODE_DISABLED`. */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
 }
 export interface CreateDatabaseRequest {
   /** ID of the ClickHouse cluster to create a database in. To get the cluster ID, use a [ClusterService.List] request. */
@@ -158,7 +160,7 @@ export interface UpdateDatabaseRequest {
   /** Field mask that specifies which fields of the Database resource should be updated. */
   updateMask?: string | undefined;
   /** Deletion protection mode for the database. */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
 }
 export interface UpdateDatabaseResponse {
   /** ID of the operation. */

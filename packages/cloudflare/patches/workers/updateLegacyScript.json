@@ -64,6 +64,9 @@
         },
         {
           "target": "com.cloudflare.workers#DurableObjectDeletedClassStillInCode"
+        },
+        {
+          "target": "com.cloudflare.workers#ScriptStartupCpuLimitExceeded"
         }
       ]
     }

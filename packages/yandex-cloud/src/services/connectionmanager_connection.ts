@@ -45,24 +45,26 @@ export interface TLSParams {
   disabled?: GoogleProtobufEmpty | undefined;
   tls?: TLSConfig | undefined;
 }
-export type PostgreSQLClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA";
+export type PostgreSQLClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA" | (string & {});
 export type PostgreSQLClusterHostReplicaType =
   | "REPLICA_TYPE_UNSPECIFIED"
   | "ASYNC"
   | "SYNC"
-  | "QUORUM";
+  | "QUORUM"
+  | (string & {});
 export type PostgreSQLClusterHostHealth =
   | "HEALTH_UNSPECIFIED"
   | "ALIVE"
   | "DEAD"
   | "DEGRADED"
-  | "READONLY";
+  | "READONLY"
+  | (string & {});
 export interface PostgreSQLClusterHost {
   host?: string | undefined;
   port?: string | undefined;
-  role?: PostgreSQLClusterHostRole | (string & {}) | undefined;
-  replicaType?: PostgreSQLClusterHostReplicaType | (string & {}) | undefined;
-  health?: PostgreSQLClusterHostHealth | (string & {}) | undefined;
+  role?: PostgreSQLClusterHostRole | undefined;
+  replicaType?: PostgreSQLClusterHostReplicaType | undefined;
+  health?: PostgreSQLClusterHostHealth | undefined;
 }
 export type PostgreSQLClusterHostList = Array<PostgreSQLClusterHost>;
 export interface PostgreSQLCluster {
@@ -114,18 +116,19 @@ export interface PostgreSQLConnection {
   auth?: PostgreSQLAuth | undefined;
   databases?: StringList | undefined;
 }
-export type MySQLClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA";
+export type MySQLClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA" | (string & {});
 export type MySQLClusterHostHealth =
   | "HEALTH_UNSPECIFIED"
   | "ALIVE"
   | "DEAD"
   | "DEGRADED"
-  | "READONLY";
+  | "READONLY"
+  | (string & {});
 export interface MySQLClusterHost {
   host?: string | undefined;
   port?: string | undefined;
-  role?: MySQLClusterHostRole | (string & {}) | undefined;
-  health?: MySQLClusterHostHealth | (string & {}) | undefined;
+  role?: MySQLClusterHostRole | undefined;
+  health?: MySQLClusterHostHealth | undefined;
 }
 export type MySQLClusterHostList = Array<MySQLClusterHost>;
 export interface MySQLCluster {
@@ -141,15 +144,25 @@ export interface MySQLConnection {
   auth?: PostgreSQLAuth | undefined;
   databases?: StringList | undefined;
 }
-export type MongoDBClusterHostRole = "ROLE_UNSPECIFIED" | "PRIMARY" | "SECONDARY";
-export type MongoDBClusterHostHealth = "HEALTH_UNSPECIFIED" | "ALIVE" | "DEAD" | "DEGRADED";
-export type MongoDBClusterHostType = "TYPE_UNSPECIFIED" | "MONGOD" | "MONGOS" | "MONGOINFRA";
+export type MongoDBClusterHostRole = "ROLE_UNSPECIFIED" | "PRIMARY" | "SECONDARY" | (string & {});
+export type MongoDBClusterHostHealth =
+  | "HEALTH_UNSPECIFIED"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | (string & {});
+export type MongoDBClusterHostType =
+  | "TYPE_UNSPECIFIED"
+  | "MONGOD"
+  | "MONGOS"
+  | "MONGOINFRA"
+  | (string & {});
 export interface MongoDBClusterHost {
   host?: string | undefined;
   port?: string | undefined;
-  role?: MongoDBClusterHostRole | (string & {}) | undefined;
-  health?: MongoDBClusterHostHealth | (string & {}) | undefined;
-  type?: MongoDBClusterHostType | (string & {}) | undefined;
+  role?: MongoDBClusterHostRole | undefined;
+  health?: MongoDBClusterHostHealth | undefined;
+  type?: MongoDBClusterHostType | undefined;
 }
 export type MongoDBClusterHostList = Array<MongoDBClusterHost>;
 export interface MongoDBCluster {
@@ -168,14 +181,19 @@ export interface MongoDBConnection {
   auth?: MongoDBAuth | undefined;
   databases?: StringList | undefined;
 }
-export type ClickHouseClusterHostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClickHouseClusterHostHealth =
+  | "HEALTH_UNKNOWN"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | (string & {});
 export interface ClickHouseClusterHost {
   host?: string | undefined;
   /** depends on tls params may vary as http or https */
   httpPort?: string | undefined;
   tcpPort?: string | undefined;
   shardName?: string | undefined;
-  health?: ClickHouseClusterHostHealth | (string & {}) | undefined;
+  health?: ClickHouseClusterHostHealth | undefined;
 }
 export type ClickHouseClusterHostList = Array<ClickHouseClusterHost>;
 export interface ClickHouseClusterShardGroup {
@@ -197,11 +215,16 @@ export interface ClickHouseConnection {
   auth?: PostgreSQLAuth | undefined;
   databases?: StringList | undefined;
 }
-export type KafkaClusterHostHealth = "HEALTH_UNSPECIFIED" | "ALIVE" | "DEAD" | "DEGRADED";
+export type KafkaClusterHostHealth =
+  | "HEALTH_UNSPECIFIED"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | (string & {});
 export interface KafkaClusterHost {
   host?: string | undefined;
   port?: string | undefined;
-  health?: KafkaClusterHostHealth | (string & {}) | undefined;
+  health?: KafkaClusterHostHealth | undefined;
 }
 export type KafkaClusterHostList = Array<KafkaClusterHost>;
 export interface KafkaCluster {
@@ -212,8 +235,9 @@ export type KafkaSaslSecurityMechanism =
   | "MECHANISM_UNSPECIFIED"
   | "PLAIN"
   | "SCRAM_SHA256"
-  | "SCRAM_SHA512";
-export type KafkaSaslSecurityMechanismList = Array<KafkaSaslSecurityMechanism | (string & {})>;
+  | "SCRAM_SHA512"
+  | (string & {});
+export type KafkaSaslSecurityMechanismList = Array<KafkaSaslSecurityMechanism>;
 export interface KafkaSaslSecurity {
   user?: string | undefined;
   password?: Password | undefined;
@@ -230,13 +254,18 @@ export interface KafkaConnection {
   managedClusterId?: string | undefined;
   auth?: KafkaAuth | undefined;
 }
-export type RedisClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA";
-export type RedisClusterHostHealth = "HEALTH_UNSPECIFIED" | "ALIVE" | "DEAD" | "DEGRADED";
+export type RedisClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA" | (string & {});
+export type RedisClusterHostHealth =
+  | "HEALTH_UNSPECIFIED"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | (string & {});
 export interface RedisClusterHost {
   host?: string | undefined;
   port?: string | undefined;
-  role?: RedisClusterHostRole | (string & {}) | undefined;
-  health?: RedisClusterHostHealth | (string & {}) | undefined;
+  role?: RedisClusterHostRole | undefined;
+  health?: RedisClusterHostHealth | undefined;
   shardName?: string | undefined;
 }
 export type RedisClusterHostList = Array<RedisClusterHost>;
@@ -257,15 +286,18 @@ export type OpenSearchClusterHostHealth =
   | "ALIVE"
   | "DEAD"
   | "DEGRADED"
-  | "READONLY";
-export type OpenSearchClusterHostGroupRole = "GROUP_ROLE_UNSPECIFIED" | "DATA" | "MANAGER";
-export type OpenSearchClusterHostGroupRoleList = Array<
-  OpenSearchClusterHostGroupRole | (string & {})
->;
+  | "READONLY"
+  | (string & {});
+export type OpenSearchClusterHostGroupRole =
+  | "GROUP_ROLE_UNSPECIFIED"
+  | "DATA"
+  | "MANAGER"
+  | (string & {});
+export type OpenSearchClusterHostGroupRoleList = Array<OpenSearchClusterHostGroupRole>;
 export interface OpenSearchClusterHost {
   host?: string | undefined;
   port?: string | undefined;
-  health?: OpenSearchClusterHostHealth | (string & {}) | undefined;
+  health?: OpenSearchClusterHostHealth | undefined;
   roles?: OpenSearchClusterHostGroupRoleList | undefined;
 }
 export type OpenSearchClusterHostList = Array<OpenSearchClusterHost>;
@@ -294,13 +326,18 @@ export interface TrinoConnection {
   cluster?: TrinoCluster | undefined;
   auth?: PostgreSQLAuth | undefined;
 }
-export type ValkeyClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA";
-export type ValkeyClusterHostHealth = "HEALTH_UNSPECIFIED" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ValkeyClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA" | (string & {});
+export type ValkeyClusterHostHealth =
+  | "HEALTH_UNSPECIFIED"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | (string & {});
 export interface ValkeyClusterHost {
   host?: string | undefined;
   port?: string | undefined;
-  role?: ValkeyClusterHostRole | (string & {}) | undefined;
-  health?: ValkeyClusterHostHealth | (string & {}) | undefined;
+  role?: ValkeyClusterHostRole | undefined;
+  health?: ValkeyClusterHostHealth | undefined;
   shardName?: string | undefined;
 }
 export type ValkeyClusterHostList = Array<ValkeyClusterHost>;
@@ -319,18 +356,19 @@ export interface ValkeyConnection {
   auth?: PostgreSQLAuth | undefined;
   databases?: StringList | undefined;
 }
-export type GreenplumClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA";
+export type GreenplumClusterHostRole = "ROLE_UNSPECIFIED" | "MASTER" | "REPLICA" | (string & {});
 export type GreenplumClusterHostHealth =
   | "HEALTH_UNSPECIFIED"
   | "ALIVE"
   | "DEAD"
   | "DEGRADED"
-  | "UNBALANCED";
+  | "UNBALANCED"
+  | (string & {});
 export interface GreenplumClusterHost {
   host?: string | undefined;
   port?: string | undefined;
-  role?: GreenplumClusterHostRole | (string & {}) | undefined;
-  health?: GreenplumClusterHostHealth | (string & {}) | undefined;
+  role?: GreenplumClusterHostRole | undefined;
+  health?: GreenplumClusterHostHealth | undefined;
 }
 export type GreenplumClusterHostList = Array<GreenplumClusterHost>;
 export interface GreenplumCluster {
@@ -346,15 +384,25 @@ export interface GreenplumConnection {
   auth?: PostgreSQLAuth | undefined;
   databases?: StringList | undefined;
 }
-export type StoreDocClusterHostRole = "ROLE_UNSPECIFIED" | "PRIMARY" | "SECONDARY";
-export type StoreDocClusterHostHealth = "HEALTH_UNSPECIFIED" | "ALIVE" | "DEAD" | "DEGRADED";
-export type StoreDocClusterHostType = "TYPE_UNSPECIFIED" | "MONGOD" | "MONGOS" | "MONGOINFRA";
+export type StoreDocClusterHostRole = "ROLE_UNSPECIFIED" | "PRIMARY" | "SECONDARY" | (string & {});
+export type StoreDocClusterHostHealth =
+  | "HEALTH_UNSPECIFIED"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | (string & {});
+export type StoreDocClusterHostType =
+  | "TYPE_UNSPECIFIED"
+  | "MONGOD"
+  | "MONGOS"
+  | "MONGOINFRA"
+  | (string & {});
 export interface StoreDocClusterHost {
   host?: string | undefined;
   port?: string | undefined;
-  role?: StoreDocClusterHostRole | (string & {}) | undefined;
-  health?: StoreDocClusterHostHealth | (string & {}) | undefined;
-  type?: StoreDocClusterHostType | (string & {}) | undefined;
+  role?: StoreDocClusterHostRole | undefined;
+  health?: StoreDocClusterHostHealth | undefined;
+  type?: StoreDocClusterHostType | undefined;
 }
 export type StoreDocClusterHostList = Array<StoreDocClusterHost>;
 export interface StoreDocCluster {
@@ -517,7 +565,8 @@ export type DBType =
   | "TRINO"
   | "VALKEY"
   | "GREENPLUM"
-  | "STOREDOC";
+  | "STOREDOC"
+  | (string & {});
 export interface ListConnectionRequest {
   /** ID of the folder to list connections in. */
   folderId?: string | undefined;
@@ -538,7 +587,7 @@ export interface ListConnectionRequest {
   /** Filter by whether connections are manually configured. */
   isManual?: boolean | undefined;
   /** Filter connections by database type. */
-  dbType?: DBType | (string & {}) | undefined;
+  dbType?: DBType | undefined;
 }
 /** A Connection resource represents a configured connection to a database or service. */
 export interface Connection {

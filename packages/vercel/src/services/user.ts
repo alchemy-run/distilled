@@ -5257,12 +5257,10 @@ export interface UserEventPayloadCase146ProjectNewConnectConfigurationsItemAws {
   securityGroupId?: string | undefined;
   subnetIds: UserEventPayloadCase146ProjectNewConnectConfigurationsItemAwsSubnetIdsList;
 }
-export type UserEventPayloadCase146ProjectNewConnectConfigurationsItemEnvIdCase1 =
-  | "preview"
-  | "production";
 export type UserEventPayloadCase146ProjectNewConnectConfigurationsItemEnvId =
-  | string
-  | UserEventPayloadCase146ProjectNewConnectConfigurationsItemEnvIdCase1;
+  | "preview"
+  | "production"
+  | (string & {});
 export interface UserEventPayloadCase146ProjectNewConnectConfigurationsItem {
   aws?: UserEventPayloadCase146ProjectNewConnectConfigurationsItemAws | undefined;
   buildsEnabled: boolean;
@@ -5281,12 +5279,10 @@ export interface UserEventPayloadCase146ProjectOldConnectConfigurationsItemAws {
   securityGroupId?: string | undefined;
   subnetIds: UserEventPayloadCase146ProjectOldConnectConfigurationsItemAwsSubnetIdsList;
 }
-export type UserEventPayloadCase146ProjectOldConnectConfigurationsItemEnvIdCase1 =
-  | "preview"
-  | "production";
 export type UserEventPayloadCase146ProjectOldConnectConfigurationsItemEnvId =
-  | string
-  | UserEventPayloadCase146ProjectOldConnectConfigurationsItemEnvIdCase1;
+  | "preview"
+  | "production"
+  | (string & {});
 export interface UserEventPayloadCase146ProjectOldConnectConfigurationsItem {
   aws?: UserEventPayloadCase146ProjectOldConnectConfigurationsItemAws | undefined;
   buildsEnabled: boolean;
@@ -5796,10 +5792,7 @@ export interface UserEventPayloadCase191 {
   projectId?: string | undefined;
   projectName?: string | undefined;
 }
-export type UserEventPayloadCase192NextItemEnvIdCase1 = "preview" | "production";
-export type UserEventPayloadCase192NextItemEnvId =
-  | string
-  | UserEventPayloadCase192NextItemEnvIdCase1;
+export type UserEventPayloadCase192NextItemEnvId = "preview" | "production" | (string & {});
 export interface UserEventPayloadCase192NextItem {
   /** Explicit opt-in; missing values are false. */
   enableBuilds?: boolean | undefined;
@@ -5809,10 +5802,7 @@ export interface UserEventPayloadCase192NextItem {
   perimeterId: string;
 }
 export type UserEventPayloadCase192NextList = Array<UserEventPayloadCase192NextItem>;
-export type UserEventPayloadCase192PreviousItemEnvIdCase1 = "preview" | "production";
-export type UserEventPayloadCase192PreviousItemEnvId =
-  | string
-  | UserEventPayloadCase192PreviousItemEnvIdCase1;
+export type UserEventPayloadCase192PreviousItemEnvId = "preview" | "production" | (string & {});
 export interface UserEventPayloadCase192PreviousItem {
   /** Explicit opt-in; missing values are false. */
   enableBuilds?: boolean | undefined;

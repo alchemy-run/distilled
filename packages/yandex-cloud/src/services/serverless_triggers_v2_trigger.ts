@@ -103,8 +103,9 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
-export type LogLevelLevelList = Array<LogLevelLevel | (string & {})>;
+  | "FATAL"
+  | (string & {});
+export type LogLevelLevelList = Array<LogLevelLevel>;
 /** Logging triggers on log events matching the specified filters. */
 export interface Logging {
   /** ID of the log group to read from. */
@@ -124,8 +125,9 @@ export type ObjectStorageEventType =
   | "OBJECT_STORAGE_EVENT_TYPE_UNSPECIFIED"
   | "OBJECT_STORAGE_EVENT_TYPE_CREATE_OBJECT"
   | "OBJECT_STORAGE_EVENT_TYPE_UPDATE_OBJECT"
-  | "OBJECT_STORAGE_EVENT_TYPE_DELETE_OBJECT";
-export type ObjectStorageEventTypeList = Array<ObjectStorageEventType | (string & {})>;
+  | "OBJECT_STORAGE_EVENT_TYPE_DELETE_OBJECT"
+  | (string & {});
+export type ObjectStorageEventTypeList = Array<ObjectStorageEventType>;
 /** ObjectStorage triggers on object events in a bucket. Retry and dead-letter settings are configured on the Action. */
 export interface ObjectStorage {
   /** Event types to listen for. At least one value is required. */
@@ -144,8 +146,9 @@ export type ContainerRegistryEventType =
   | "CONTAINER_REGISTRY_EVENT_TYPE_CREATE_IMAGE"
   | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE"
   | "CONTAINER_REGISTRY_EVENT_TYPE_CREATE_IMAGE_TAG"
-  | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE_TAG";
-export type ContainerRegistryEventTypeList = Array<ContainerRegistryEventType | (string & {})>;
+  | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE_TAG"
+  | (string & {});
+export type ContainerRegistryEventTypeList = Array<ContainerRegistryEventType>;
 /** ContainerRegistry triggers on image and tag events in a registry. */
 export interface ContainerRegistry {
   /** Event types to listen for. At least one value is required. */
@@ -419,7 +422,8 @@ export type TriggerStatus =
   | "CREATING"
   | "DELETING"
   | "UPDATING"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 export interface GetTriggerResponse {
   /** ID of the trigger. */
   id: string;

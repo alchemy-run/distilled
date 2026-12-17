@@ -546,6 +546,8 @@ export interface ComponentsSchemaAdProduct {
 }
 /** Products associated with the ad. Up to 6 products. */
 export type ComponentsSchemaAdCreateStandardInputProductsList = Array<ComponentsSchemaAdProduct>;
+/** The page users go to after clicking the call to action. If empty or null, users will go to the product's page. */
+export type ComponentsSchemaShoppingCreativeDestinationUrl = "" | (string & {});
 /** The secondary line of text displayed in the ad. Automatically populated from the product. */
 export type ComponentsSchemaShoppingCreativeSecondLineCta = "DESCRIPTION" | "PRICE";
 /** Applicable only for dynamic product ads. Determines how many products appear in the ad. */
@@ -567,7 +569,7 @@ export interface ComponentsSchemaShoppingCreative {
   /** The text to display on the main action button of the ad's post. */
   call_to_action?: string | undefined;
   /** The page users go to after clicking the call to action. If empty or null, users will go to the product's page. */
-  destination_url?: string | null | undefined;
+  destination_url?: ComponentsSchemaShoppingCreativeDestinationUrl | null | undefined;
   /** Headline to use at the top of the Reddit post this ad will be displayed with. */
   headline?: string | undefined;
   /** The secondary line of text displayed in the ad. Automatically populated from the product. */

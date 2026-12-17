@@ -53,11 +53,17 @@ export type SubjectType =
   | "USER_ACCOUNT"
   | "SERVICE_ACCOUNT"
   | "GROUP"
-  | "INVITEE";
+  | "INVITEE"
+  | (string & {});
 /** Status of the subject. */
-export type SubjectStatus = "SUBJECT_STATUS_UNSPECIFIED" | "ACTIVE" | "SUSPENDED";
+export type SubjectStatus = "SUBJECT_STATUS_UNSPECIFIED" | "ACTIVE" | "SUSPENDED" | (string & {});
 /** Type of the group. */
-export type GroupType = "GROUP_TYPE_UNSPECIFIED" | "PUBLIC_ACCESS" | "EXPLICIT" | "META";
+export type GroupType =
+  | "GROUP_TYPE_UNSPECIFIED"
+  | "PUBLIC_ACCESS"
+  | "EXPLICIT"
+  | "META"
+  | (string & {});
 export interface Group {
   /** ID of the group. */
   id: string;
@@ -68,7 +74,12 @@ export interface Group {
 }
 export type GroupList = Array<Group>;
 /** Type of the subject container. */
-export type ContainerType = "CONTAINER_TYPE_UNSPECIFIED" | "SAML" | "PASSPORT" | "USERPOOL";
+export type ContainerType =
+  | "CONTAINER_TYPE_UNSPECIFIED"
+  | "SAML"
+  | "PASSPORT"
+  | "USERPOOL"
+  | (string & {});
 export interface SubjectContainer {
   /** ID of the subject container. */
   id: string;
