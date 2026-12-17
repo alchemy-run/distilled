@@ -17,6 +17,14 @@ describe("dedupeSchemas", () => {
     );
   });
 
+  test("an alias keeps the codec cast of the schema it replaces", () => {
+    const code = [
+      `export const A = S.Struct({ x: S.String }) as any as S.Codec<A>;`,
+      `export const B = /*@__PURE__*/ S.Struct({ x: S.String }) as any as S.Codec<B>;`,
+    ].join("\n");
+    expect(run(code)).toContain(`export const B = A as any as S.Codec<B>;`);
+  });
+
   test("merges bottom-up through references", () => {
     const code = [
       `export const A = S.Struct({ x: S.String });`,
