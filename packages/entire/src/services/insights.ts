@@ -198,6 +198,49 @@ export interface GetSingleTrailMetricsResponse {
   notes?: GetSingleTrailMetricsResponseNotesList | undefined;
   insights_version: string;
 }
+export interface GetTrailActivityRequest {
+  /** The project's ID (a ULID). The caller needs pull access to the repo in the path, and either view access to the project or list access to the repo with the repo installed in the project. */
+  project_id: string;
+  /** The repo's public ID, repo_<ULID>, as trail-metrics' repo_id. */
+  repo_id: string;
+  /** The positive trail number in this repo. */
+  number: number;
+}
+/** Computation caveats, as the notes of the same Trail's metrics. */
+export type TrailActivityNotesList = Array<string>;
+export type ActivitySliceTokens = ChangeTotalsTokens;
+export interface ActivityTool {
+  /** The tool's name, or the placeholder no_tools or unnamed; those are not tools. */
+  tool: string;
+  /** The program a shell tool ran */
+  program: string;
+  /** The program's subcommand when one is stored; empty otherwise. */
+  subcommand: string;
+  tokens: ChangeTotalsTokens;
+}
+/** Ordered by tool name, program and subcommand, in byte order. */
+export type ActivitySliceToolsList = Array<ActivityTool>;
+export interface ActivitySlice {
+  /** An activity such as edit, inspect or verify; no_operation for only model calls that used no tool; unknown for tool calls with no single known activity (tools the classifier cannot interpret, opaque shell commands, mixed or neutral shell commands); unclassified for calls with no stored activity. */
+  activity: string;
+  tokens: ChangeTotalsTokens;
+  /** Ordered by tool name, program and subcommand, in byte order. */
+  tools: ActivitySliceToolsList;
+}
+/** One slice per activity with counted calls, ordered by activity in byte order. An empty array, not null, when no call counts. */
+export type TrailActivityActivitiesList = Array<ActivitySlice>;
+export interface TrailActivity {
+  insights_version: string;
+  repo_id: string;
+  number: number;
+  provisional: boolean;
+  /** RFC 3339, UTC; null for an open Trail. */
+  merged_at: string | null;
+  /** Computation caveats, as the notes of the same Trail's metrics. */
+  notes: TrailActivityNotesList;
+  /** One slice per activity with counted calls, ordered by activity in byte order. An empty array, not null, when no call counts. */
+  activities: TrailActivityActivitiesList;
+}
 export interface GetTrailActivitySummaryRequest {
   /** The project's ID (a ULID). Without repo_id, the caller needs view access to it and totals are limited to repos the caller can pull. With repo_id, the caller needs pull access to that repo, and either view access to the project or list access to the repo with the repo installed in the project. */
   project_id: string;
@@ -469,6 +512,24 @@ export const getSingleTrailMetrics: API.OperationMethod<
   span: "GetSingleTrailMetrics",
 }));
 
+export type GetTrailActivityError = EntireOpError;
+/** The tokens of one trail by activity and tool Returns one TrailActivity object: the tokens of the trail's calls split by the activity of the tool calls that spent them, and within each activity by tool name. The calls are the same ones the trail's metrics count, read as for the turns operation, including which Trails are provisional. An activity is what a tool call was for: edit, inspect, verify and the other values the activity classifier stores. unknown is a value of its own: tool calls with no single known activity, such as tools the classifier cannot interpret (MCP), opaque or unparsed shell commands, and shell commands that mix activities or only do neutral things like cd or echo. no_operation is only model calls that used no tool (conversation and reasoning). unclassified is not a classification: it marks calls with no stored tool names, or only names stored before activity existed. Each call's tokens are split by its phase weights, then by the weights of its tools within each phase. Rows round to their phase's total, so for the same ingested data the sum of all slices equals the sum of the same Trail's phases entries in the metrics operation (see the turns operation), and each slice's tokens equal the sum of its tools. A provisional response, an open Trail whose metrics come from a background snapshot or a merged Trail awaiting recomputation, can differ from the metrics. */
+export const getTrailActivity: API.OperationMethod<
+  GetTrailActivityRequest,
+  TrailActivity,
+  GetTrailActivityError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<GetTrailActivityRequest>,
+  output: __S(77, __c9, 5) as any as S.Schema<TrailActivity>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTrailActivity",
+}));
+
 export type GetTrailActivitySummaryError = EntireOpError;
 /** Phase, development and review token totals for merged trails Sums all five token counters per raw phase across the project's latest stored TCO rows from active installations. trails_with_phases counts distinct Trails with at least one phase row, including zero-token rows. Phase names are sorted; grouping for display stays with the client. Uses the same merged_at window and repo scope as trail-metrics: since is inclusive and until is exclusive. Omitted bounds are unbounded. No pagination is needed. Project-wide totals include only repositories the caller can pull, for both phase and review tokens. No pullable repositories returns zero totals and an empty phases array. development.tokens is the sum of all five counters over every phase row in scope, review_fix included, equal to the sum of phases[] tokens; it never counts runner tokens. review.tokens is the sum of the four runner counters (fresh_input, output, cache_write, cache_read) over every runner run of Trails in scope, the sum of trail-metrics review.tokens; all runners count and none is identified. A Trail with no runner runs adds 0, and no has_activity filter applies. A repo covered by two active installations is counted once per installation, as in trail-metrics and the phase totals. Installed scopes with no rows return trails_with_phases 0, phases [], and development and review tokens of 0. Responses permit future additive fields; clients should ignore unknown properties and accept new phase names. Responses from servers that predate these totals may omit development and review; read a missing one as not available, never as 0. A parameter given twice, or a bracketed name other than repo_id[eq], is invalid_request. Other undocumented parameters are ignored. A project_id that is not a ULID gets the same 403 as a project the caller cannot view. HEAD is also accepted by the GET route. Methods other than GET and HEAD answer 405 method_not_allowed. */
 export const getTrailActivitySummary: API.OperationMethod<
@@ -477,8 +538,8 @@ export const getTrailActivitySummary: API.OperationMethod<
   GetTrailActivitySummaryError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetTrailActivitySummaryRequest>,
-  output: __S(74, __c9, 2) as any as S.Schema<TrailActivitySummary>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetTrailActivitySummaryRequest>,
+  output: __S(82, __c10, 2) as any as S.Schema<TrailActivitySummary>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -495,8 +556,8 @@ export const getTrailBreakdown: API.OperationMethod<
   GetTrailBreakdownError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetTrailBreakdownRequest>,
-  output: __S(86, __c10, 6) as any as S.Schema<TrailBreakdown>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetTrailBreakdownRequest>,
+  output: __S(94, __c11, 6) as any as S.Schema<TrailBreakdown>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -515,8 +576,8 @@ export const getTrailMetrics: API.PaginatedOperationMethod<
   TrailMetrics
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(88, __c11, 0) as any as S.Schema<GetTrailMetricsRequest>,
-    output: __S(91, __c11, 3) as any as S.Schema<TrailMetricsPage>,
+    input: __S(96, __c12, 0) as any as S.Schema<GetTrailMetricsRequest>,
+    output: __S(99, __c12, 3) as any as S.Schema<TrailMetricsPage>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -541,8 +602,8 @@ export const getTrailStats: API.OperationMethod<
   GetTrailStatsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetTrailStatsRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<TrailStats>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetTrailStatsRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<TrailStats>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -559,8 +620,8 @@ export const getTrailTurns: API.OperationMethod<
   GetTrailTurnsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetTrailTurnsRequest>,
-  output: __S(108, __c13, 4) as any as S.Schema<TrailTurns>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetTrailTurnsRequest>,
+  output: __S(116, __c14, 4) as any as S.Schema<TrailTurns>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -576,7 +637,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          change: __S(24, __c3, 0).pipe(T.Query()),
+          change: __S(16, __c2, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -604,9 +665,9 @@ function __c0(j: number): any {
           provisional: S.optional(S.Boolean),
           sessions: S.optional(S.Number),
           tokens: S.optional(__S(8, __c1, 0)),
-          review: S.optional(__S(16, __c2, 0)),
+          review: S.optional(__S(24, __c3, 0)),
           size: S.optional(__S(34, __c4, 2)),
-          notes: S.optional(__S(24, __c3, 0)),
+          notes: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "ChangeTotal" });
     case 3:
@@ -618,11 +679,11 @@ function __c0(j: number): any {
           provisional: S.Boolean,
           sessions: S.Number,
           tokens: __S(8, __c1, 0),
-          review: S.optional(__S(16, __c2, 0)),
+          review: S.optional(__S(24, __c3, 0)),
           models: __S(33, __c4, 1),
           size: __S(1, __c0, 1),
           changes: __S(3, __c0, 3),
-          notes: __S(24, __c3, 0),
+          notes: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "ChangeTotals" });
   }
@@ -644,6 +705,12 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           tokens: S.Number,
@@ -653,12 +720,6 @@ function __c2(j: number): any {
           output: S.Number,
         }),
       ).annotate({ identifier: "ChangeTotalsReview" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c4(j: number): any {
@@ -745,8 +806,8 @@ function __c6(j: number): any {
           models: __S(33, __c4, 1),
           phases: S.optional(__S(57, __c7, 1)),
           runner_usage: S.optional(__S(64, __c8, 0)),
-          review: S.optional(__S(16, __c2, 0)),
-          notes: S.optional(__S(24, __c3, 0)),
+          review: S.optional(__S(24, __c3, 0)),
+          notes: S.optional(__S(16, __c2, 0)),
           insights_version: S.String,
         }),
       ).annotate({ identifier: "GetSingleTrailMetricsResponse" });
@@ -782,6 +843,57 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          repo_id: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/insights/projects/{project_id}/repos/{repo_id}/trails/{number}/activity",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTrailActivityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          tool: S.String,
+          program: S.String,
+          subcommand: S.String,
+          tokens: __S(8, __c1, 0),
+        }),
+      ).annotate({ identifier: "ActivityTool" });
+    case 2:
+      return S.Array(__S(73, __c9, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          activity: S.String,
+          tokens: __S(8, __c1, 0),
+          tools: __S(74, __c9, 2),
+        }),
+      ).annotate({ identifier: "ActivitySlice" });
+    case 4:
+      return S.Array(__S(75, __c9, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          insights_version: S.String,
+          repo_id: S.String,
+          number: S.Number,
+          provisional: S.Boolean,
+          merged_at: S.NullOr(S.String),
+          notes: __S(16, __c2, 0),
+          activities: __S(76, __c9, 4),
+        }),
+      ).annotate({ identifier: "TrailActivity" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           repo_id: S.optional(S.String.pipe(T.Query())),
           repo_id_eq_: S.optional(S.String.pipe(T.Query("repo_id[eq]"))),
           since: S.optional(S.String.pipe(T.Query())),
@@ -806,13 +918,13 @@ function __c9(j: number): any {
           insights_version: S.String,
           trails_with_phases: S.Number,
           phases: __S(57, __c7, 1),
-          development: S.optional(__S(73, __c9, 1)),
-          review: S.optional(__S(16, __c2, 0)),
+          development: S.optional(__S(81, __c10, 1)),
+          review: S.optional(__S(24, __c3, 0)),
         }),
       ).annotate({ identifier: "TrailActivitySummary" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -837,7 +949,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "BreakdownModel" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.Array(S.Unknown);
     case 4:
@@ -851,12 +963,12 @@ function __c10(j: number): any {
           first_call_at: S.String,
           last_call_at: S.String,
           tokens: __S(8, __c1, 0),
-          models: __S(82, __c10, 2),
-          children: __S(83, __c10, 3),
+          models: __S(90, __c11, 2),
+          children: __S(91, __c11, 3),
         }),
       ).annotate({ identifier: "BreakdownNode" });
     case 5:
-      return S.Array(__S(84, __c10, 4));
+      return S.Array(__S(92, __c11, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -865,13 +977,13 @@ function __c10(j: number): any {
           number: S.Number,
           provisional: S.Boolean,
           merged_at: S.NullOr(S.String),
-          notes: __S(24, __c3, 0),
-          nodes: __S(85, __c10, 5),
+          notes: __S(16, __c2, 0),
+          nodes: __S(93, __c11, 5),
         }),
       ).annotate({ identifier: "TrailBreakdown" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -905,23 +1017,23 @@ function __c11(j: number): any {
           models: __S(33, __c4, 1),
           phases: S.optional(__S(57, __c7, 1)),
           runner_usage: S.optional(__S(64, __c8, 0)),
-          review: S.optional(__S(16, __c2, 0)),
-          notes: S.optional(__S(24, __c3, 0)),
+          review: S.optional(__S(24, __c3, 0)),
+          notes: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "TrailMetrics" });
     case 2:
-      return S.Array(__S(89, __c11, 1));
+      return S.Array(__S(97, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           insights_version: S.String,
-          trail_metrics: __S(90, __c11, 2),
+          trail_metrics: __S(98, __c12, 2),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrailMetricsPage" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -931,7 +1043,7 @@ function __c12(j: number): any {
           bucket: S.String.pipe(T.Query()),
           since: S.String.pipe(T.Query()),
           trail: S.optional(S.Number.pipe(T.Query())),
-          phase: S.optional(__S(24, __c3, 0).pipe(T.Query())),
+          phase: S.optional(__S(16, __c2, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -957,13 +1069,13 @@ function __c12(j: number): any {
         S.Struct({
           insights_version: S.String,
           trails: S.Number,
-          with_cache_reads: __S(97, __c12, 1),
-          without_cache_reads: __S(97, __c12, 1),
+          with_cache_reads: __S(105, __c13, 1),
+          without_cache_reads: __S(105, __c13, 1),
         }),
       ).annotate({ identifier: "TrailStats" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -993,7 +1105,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "Turn" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1009,9 +1121,9 @@ function __c13(j: number): any {
           number: S.Number,
           provisional: S.Boolean,
           merged_at: S.NullOr(S.String),
-          notes: __S(24, __c3, 0),
-          turns: __S(106, __c13, 2),
-          totals: __S(107, __c13, 3),
+          notes: __S(16, __c2, 0),
+          turns: __S(114, __c14, 2),
+          totals: __S(115, __c14, 3),
         }),
       ).annotate({ identifier: "TrailTurns" });
   }

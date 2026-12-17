@@ -30,6 +30,7 @@ export interface HealthResponse {
   timestamp: number;
 }
 export type SearchSemanticRequestRepoList = Array<string>;
+export type SearchSemanticRequestProjectList = Array<string>;
 export type SearchSemanticRequestDate = "week" | "month";
 export type SearchSemanticRequestMode = "hybrid" | "keyword";
 export type SearchSemanticRequestFilterType = "checkpoints" | "commits" | "sessions";
@@ -45,6 +46,8 @@ export interface SearchSemanticRequest {
   types?: string | undefined;
   /** Restrict results to specific repositories by repo ULID (case-insensitive; normalized to canonical uppercase). Repeatable; duplicate values are ignored. Omitted = all accessible repos. Full names (values containing '/'), blank values, more than 100 values, or values over 250 characters are rejected with 400. An explicit value may name any repo the caller can pull -- including a public repo outside their affiliations (ENT-3635); values naming no such repo are dropped, and a filter matching none overall is rejected with 404. Unfiltered searches never cover unaffiliated public repos. */
   repo?: SearchSemanticRequestRepoList | undefined;
+  /** Restrict results to the repos of these projects, by project ULID (case-insensitive; normalized to canonical uppercase). Repeatable; duplicate values are ignored. Several projects are a union. With `repo` as well, only the named repos inside the projects are searched, a named mirror placement included when its repo is in a project. The filter only narrows: a project covers the repos of the caller's unfiltered search in this cell that belong to it, so project access never grants repo access and unaffiliated public repos are never included. Repos of a project the caller cannot read are left out silently. Blank values, names (values containing '/'), values that are not ULIDs, or more than 10 values are rejected with 400. A filter that matches no searchable repo is rejected with the same 404 as an unmatched `repo` filter, whether the project is missing, hidden, empty or unreadable. Applies to every result type, trails included. */
+  project?: SearchSemanticRequestProjectList | undefined;
   /** Restrict results to a branch (max 250 characters) */
   branch?: string | undefined;
   /** Restrict results to an author */
@@ -423,6 +426,7 @@ function __c1(j: number): any {
           q: S.String.pipe(T.Query()),
           types: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          project: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           branch: S.optional(S.String.pipe(T.Query())),
           author: S.optional(S.String.pipe(T.Query())),
           date: S.optional(S.String.pipe(T.Query())),

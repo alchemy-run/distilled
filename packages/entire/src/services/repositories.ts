@@ -157,6 +157,8 @@ export interface CreateMergeRequest {
   expectedHeadSHA?: string | undefined;
   headRef: string;
   strategy: CreateMergeRequestStrategy | (string & {});
+  /** entire-api only: marks a Trail merge; ignored from any other caller. */
+  trailMerge?: boolean | undefined;
 }
 export type MergeResponseConflictReason = "treeType" | "treeMode" | "blobOverlap" | "blobBinary";
 export type MergeResponseConflictedPathsList = Array<string>;
@@ -1911,6 +1913,7 @@ function __c28(j: number): any {
           expectedHeadSHA: S.optional(S.String),
           headRef: S.String,
           strategy: S.String,
+          trailMerge: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/git/repos/{repoId}/merges", code: 200 })),
       ).annotate({ identifier: "CreateMergeRequest" });
     case 1:
