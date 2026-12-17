@@ -649,12 +649,14 @@ export interface CreateEnvGroupResponse {
   /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
   secretFiles?: CreateEnvGroupResponseSecretFilesList | undefined;
 }
+/** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
 export type CreateEnvironmentRequestIpAllowListList = Array<CidrBlockAndDescription>;
 export interface CreateEnvironmentRequest {
   name: string;
   projectId: string;
   protectedStatus?: ProtectedStatus | (string & {}) | undefined;
   networkIsolationEnabled?: boolean | undefined;
+  /** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
   ipAllowList?: CreateEnvironmentRequestIpAllowListList | undefined;
 }
 export type KeyValuePlan =
@@ -961,11 +963,13 @@ export interface CreatePostgresUserRequest {
   username: string;
 }
 export interface CreatePostgresUserResponse {}
+/** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
 export type ProjectPOSTEnvironmentInputIpAllowListList = Array<CidrBlockAndDescription>;
 export interface ProjectPOSTEnvironmentInput {
   name: string;
   protectedStatus?: ProtectedStatus | (string & {}) | undefined;
   networkIsolationEnabled?: boolean | undefined;
+  /** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
   ipAllowList?: ProjectPOSTEnvironmentInputIpAllowListList | undefined;
 }
 /** The environments to create when creating the project */
@@ -6687,12 +6691,14 @@ export interface UpdateEnvGroupSecretFileResponse {
   /** Omitted if the caller doesn't have the permission to read the environment group's secret values. */
   secretFiles?: UpdateEnvGroupSecretFileResponseSecretFilesList | undefined;
 }
+/** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
 export type UpdateEnvironmentRequestIpAllowListList = Array<CidrBlockAndDescription>;
 export interface UpdateEnvironmentRequest {
   environmentId: string;
   name?: string | undefined;
   networkIsolationEnabled?: boolean | undefined;
   protectedStatus?: ProtectedStatus | (string & {}) | undefined;
+  /** IP allow list for this environment. Available to Enterprise and Scale workspaces. */
   ipAllowList?: UpdateEnvironmentRequestIpAllowListList | undefined;
 }
 export interface UpdateEnvVarRequest {
