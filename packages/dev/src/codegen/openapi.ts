@@ -560,7 +560,7 @@ const PRELUDE = {
 } as const;
 
 /** snake/kebab/space/camel → PascalCase identifier (inner caps preserved). */
-const pascal = (s: string): string => {
+export const pascal = (s: string): string => {
   const parts = s.split(/[^A-Za-z0-9]+/).filter(Boolean);
   let out = parts.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
   if (out === "") out = "Shape";
