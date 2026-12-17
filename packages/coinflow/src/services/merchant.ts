@@ -930,6 +930,16 @@ export interface NuveiV1MerchantArgs {
   merchantSiteId: string;
   conversionAffiliateCountryCode?: string | undefined;
 }
+export type NatWestNamedMidCurrenciesList = Array<Currency>;
+export interface NatWestNamedMid {
+  entityId: string;
+  mcc?: string | null | undefined;
+  name: string;
+  label?: string | undefined;
+  enabled: boolean;
+  currencies?: NatWestNamedMidCurrenciesList | undefined;
+}
+export type CardSettingsNatWestAdditionalMidsList = Array<NatWestNamedMid>;
 export type CrbEnvironment = "sandbox" | "production";
 export type CrbBusinessType = "AA" | "BB" | "CD" | "CP" | "FD" | "FT" | "PP" | "WT" | "BI";
 /** The merchant's CRB banking identity. CRB is onboarded manually in CRB's dashboard -- these values are pasted into our merchant dashboard and verified live against CRB before being persisted. */
@@ -1375,6 +1385,7 @@ export interface CardSettings {
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
   neteviaMerchantArgs?: NeteviaMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
+  natWestAdditionalMids?: CardSettingsNatWestAdditionalMidsList | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
   highnote2MerchantArgs?:
@@ -1392,6 +1403,8 @@ export interface CardSettings {
   customStatementDescriptor?: boolean | undefined;
   cardOnFileSettings?: CardOnFileSettings | undefined;
   mitSettings?: CardOnFileSettings | undefined;
+  /** Unset follows the StoredCardOrchestrationAllMerchants runtime config. */
+  storedCardOrchestration?: boolean | undefined;
   /** When true, blocks a card payment if the same card token has been used by a different customer for this merchant. */
   blockCardReuseAcrossCustomers?: boolean | undefined;
   allowedCardNetworks?: CardSettingsAllowedCardNetworksList | undefined;
@@ -2154,6 +2167,8 @@ export interface BraidMerchantSettings {
   rollingAccountId?: number | undefined;
   /** the Braid rolling account number */
   rollingAccountNumber?: string | undefined;
+  /** ACH "From" name set on the Braid business (max 16 chars). Unset means Braid uses the business name. */
+  achCompanyName?: string | undefined;
 }
 export interface IvySettings {
   gbpPayinAccountId: string;
@@ -4619,6 +4634,7 @@ export interface OrchestrationFailedAttempt {
   modifiers?: OrchestrationFailedAttemptModifiersList | undefined;
 }
 export type OrchestrationInfoFailedAttemptsList = Array<OrchestrationFailedAttempt>;
+export type StoredCredentialSent = "processor" | "network" | "none";
 export interface OrchestrationInfo {
   ruleId?: string | undefined;
   ruleUsed?: string | undefined;
@@ -4628,6 +4644,7 @@ export interface OrchestrationInfo {
   successfulProcessor?: PaymentProcessor | undefined;
   usedFallback?: boolean | undefined;
   failedAttempts?: OrchestrationInfoFailedAttemptsList | undefined;
+  storedCredentialSent?: StoredCredentialSent | undefined;
 }
 export interface EnhancedTxInfo {
   firstName?: string | undefined;
@@ -5627,6 +5644,21 @@ export interface PaymentWebhookData {
   presentmentTotals: WebhookTotalsBreakdown;
   settlementTotals: WebhookTotalsBreakdown;
 }
+export interface WebhookBillingAddress {
+  streetAddress?: string | undefined;
+  city?: string | undefined;
+  state?: string | undefined;
+  zip?: string | undefined;
+  country?: string | undefined;
+}
+export interface WebhookBinInfo {
+  /** Issuing country ISO code. */
+  country?: string | undefined;
+  funding?: Funding | undefined;
+  segment?: Segment | undefined;
+  product?: string | undefined;
+  bankName?: string | undefined;
+}
 /** From T, pick a set of properties whose keys are in the union K */
 export interface PaymentWebhookData3 {
   merchantId: string;
@@ -5671,6 +5703,9 @@ export interface PaymentWebhookData3 {
   reasonMessage?: string | undefined;
   presentmentTotals: WebhookTotalsBreakdown;
   settlementTotals: WebhookTotalsBreakdown;
+  cardholderName?: string | undefined;
+  billingAddress?: WebhookBillingAddress | undefined;
+  binInfo?: WebhookBinInfo | undefined;
   customerId: string;
 }
 export type SavedCardStatus = "active" | "removed";
@@ -5723,6 +5758,9 @@ export interface PaymentDeclinedWebhookData {
   reasonMessage?: string | undefined;
   presentmentTotals: WebhookTotalsBreakdown;
   settlementTotals: WebhookTotalsBreakdown;
+  cardholderName?: string | undefined;
+  billingAddress?: WebhookBillingAddress | undefined;
+  binInfo?: WebhookBinInfo | undefined;
   declineCode: string;
   declineDescription: string;
   avsResponseCode?: string | undefined;
@@ -5780,6 +5818,9 @@ export interface PaymentDeclinedWebhookData3 {
   declineDescription: string;
   threeDsAuthenticationStatus: AuthenticationStatus;
   savedCard?: SavedCardDeclineState | undefined;
+  cardholderName: string;
+  billingAddress: WebhookBillingAddress;
+  binInfo: WebhookBinInfo;
   customerId: string;
 }
 export interface SettledWebhookData {
@@ -5826,6 +5867,9 @@ export interface SettledWebhookData {
   reasonMessage?: string | undefined;
   presentmentTotals: WebhookTotalsBreakdown;
   settlementTotals: WebhookTotalsBreakdown;
+  cardholderName?: string | undefined;
+  billingAddress?: WebhookBillingAddress | undefined;
+  binInfo?: WebhookBinInfo | undefined;
   signature: string;
   avsResponseCode?: string | undefined;
   cvvResponseCode?: string | undefined;
@@ -5882,6 +5926,9 @@ export interface SettledWebhookData3 {
   presentmentTotals: WebhookTotalsBreakdown;
   settlementTotals: WebhookTotalsBreakdown;
   threeDsAuthenticationStatus: AuthenticationStatus;
+  cardholderName: string;
+  billingAddress: WebhookBillingAddress;
+  binInfo: WebhookBinInfo;
   velocityHold?: boolean | undefined;
   rawCustomerId: string;
   customerId: string;
@@ -11402,6 +11449,7 @@ function __c27(j: number): any {
           successfulProcessor: S.optional(S.String),
           usedFallback: S.optional(S.Boolean),
           failedAttempts: S.optional(__S(874, __c27, 10)),
+          storedCredentialSent: S.optional(S.String),
         }),
       ).annotate({ identifier: "OrchestrationInfo" });
     case 12:

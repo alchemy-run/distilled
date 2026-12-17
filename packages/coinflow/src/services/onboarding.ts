@@ -49,7 +49,7 @@ export type OnboardingStepState = "blocked" | "action_required" | "in_review" | 
 export type OnboardingStepDependsOnList = Array<OnboardingStepKey>;
 /** The subset of `dependsOn` that is not complete yet. */
 export type OnboardingStepBlockedByList = Array<OnboardingStepKey>;
-export type OnboardingCompletionMethod = "embed";
+export type OnboardingCompletionMethod = "embed" | "api";
 export type OnboardingStepCompletionMethodsList = Array<OnboardingCompletionMethod>;
 export interface OnboardingStep {
   key: OnboardingStepKey;

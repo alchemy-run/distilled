@@ -802,6 +802,16 @@ export interface NuveiV1MerchantArgs {
   merchantSiteId: string;
   conversionAffiliateCountryCode?: string | undefined;
 }
+export type NatWestNamedMidCurrenciesList = Array<Currency>;
+export interface NatWestNamedMid {
+  entityId: string;
+  mcc?: string | null | undefined;
+  name: string;
+  label?: string | undefined;
+  enabled: boolean;
+  currencies?: NatWestNamedMidCurrenciesList | undefined;
+}
+export type CardSettingsNatWestAdditionalMidsList = Array<NatWestNamedMid>;
 export type CrbEnvironment = "sandbox" | "production";
 export type CrbBusinessType = "AA" | "BB" | "CD" | "CP" | "FD" | "FT" | "PP" | "WT" | "BI";
 /** The merchant's CRB banking identity. CRB is onboarded manually in CRB's dashboard -- these values are pasted into our merchant dashboard and verified live against CRB before being persisted. */
@@ -1247,6 +1257,7 @@ export interface CardSettings {
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
   neteviaMerchantArgs?: NeteviaMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
+  natWestAdditionalMids?: CardSettingsNatWestAdditionalMidsList | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
   highnote2MerchantArgs?:
@@ -1264,6 +1275,8 @@ export interface CardSettings {
   customStatementDescriptor?: boolean | undefined;
   cardOnFileSettings?: CardOnFileSettings | undefined;
   mitSettings?: CardOnFileSettings | undefined;
+  /** Unset follows the StoredCardOrchestrationAllMerchants runtime config. */
+  storedCardOrchestration?: boolean | undefined;
   /** When true, blocks a card payment if the same card token has been used by a different customer for this merchant. */
   blockCardReuseAcrossCustomers?: boolean | undefined;
   allowedCardNetworks?: CardSettingsAllowedCardNetworksList | undefined;
@@ -2027,6 +2040,8 @@ export interface BraidMerchantSettings {
   rollingAccountId?: number | undefined;
   /** the Braid rolling account number */
   rollingAccountNumber?: string | undefined;
+  /** ACH "From" name set on the Braid business (max 16 chars). Unset means Braid uses the business name. */
+  achCompanyName?: string | undefined;
 }
 export interface IvySettings {
   gbpPayinAccountId: string;
@@ -3142,6 +3157,7 @@ export interface OrchestrationFailedAttempt {
   modifiers?: OrchestrationFailedAttemptModifiersList | undefined;
 }
 export type OrchestrationInfoFailedAttemptsList = Array<OrchestrationFailedAttempt>;
+export type StoredCredentialSent = "processor" | "network" | "none";
 export interface OrchestrationInfo {
   ruleId?: string | undefined;
   ruleUsed?: string | undefined;
@@ -3151,6 +3167,7 @@ export interface OrchestrationInfo {
   successfulProcessor?: PaymentProcessor | undefined;
   usedFallback?: boolean | undefined;
   failedAttempts?: OrchestrationInfoFailedAttemptsList | undefined;
+  storedCredentialSent?: StoredCredentialSent | undefined;
 }
 export interface EnhancedTxInfo {
   firstName?: string | undefined;

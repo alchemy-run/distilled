@@ -963,6 +963,16 @@ export interface NuveiV1MerchantArgs {
   merchantSiteId: string;
   conversionAffiliateCountryCode?: string | undefined;
 }
+export type NatWestNamedMidCurrenciesList = Array<Currency>;
+export interface NatWestNamedMid {
+  entityId: string;
+  mcc?: string | null | undefined;
+  name: string;
+  label?: string | undefined;
+  enabled: boolean;
+  currencies?: NatWestNamedMidCurrenciesList | undefined;
+}
+export type CardSettingsNatWestAdditionalMidsList = Array<NatWestNamedMid>;
 export type CrbEnvironment = "sandbox" | "production";
 export type CrbBusinessType = "AA" | "BB" | "CD" | "CP" | "FD" | "FT" | "PP" | "WT" | "BI";
 /** The merchant's CRB banking identity. CRB is onboarded manually in CRB's dashboard -- these values are pasted into our merchant dashboard and verified live against CRB before being persisted. */
@@ -1408,6 +1418,7 @@ export interface CardSettings {
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
   neteviaMerchantArgs?: NeteviaMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
+  natWestAdditionalMids?: CardSettingsNatWestAdditionalMidsList | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
   highnote2MerchantArgs?:
@@ -1425,6 +1436,8 @@ export interface CardSettings {
   customStatementDescriptor?: boolean | undefined;
   cardOnFileSettings?: CardOnFileSettings | undefined;
   mitSettings?: CardOnFileSettings | undefined;
+  /** Unset follows the StoredCardOrchestrationAllMerchants runtime config. */
+  storedCardOrchestration?: boolean | undefined;
   /** When true, blocks a card payment if the same card token has been used by a different customer for this merchant. */
   blockCardReuseAcrossCustomers?: boolean | undefined;
   allowedCardNetworks?: CardSettingsAllowedCardNetworksList | undefined;
@@ -2188,6 +2201,8 @@ export interface BraidMerchantSettings {
   rollingAccountId?: number | undefined;
   /** the Braid rolling account number */
   rollingAccountNumber?: string | undefined;
+  /** ACH "From" name set on the Braid business (max 16 chars). Unset means Braid uses the business name. */
+  achCompanyName?: string | undefined;
 }
 export interface IvySettings {
   gbpPayinAccountId: string;
@@ -2740,6 +2755,8 @@ export interface PickIInteracExcludeKeyofIInteracVendorData {
   linkedAt?: string | undefined;
   deletedAt?: string | undefined;
 }
+/** Active Interac accounts, most recently linked first. */
+export type IWithdrawerWithAccountsInteracsList = Array<PickIInteracExcludeKeyofIInteracVendorData>;
 export type IWithdrawerMobileAccountType = "mobile";
 export type IWithdrawerMobileAccountRetiredTokensList = Array<string>;
 export interface IWithdrawerMobileAccount {
@@ -2805,6 +2822,8 @@ export interface IWithdrawerWithAccounts {
   /** Active PayPal accounts, most recently linked first. */
   paypals: IWithdrawerWithAccountsPaypalsList;
   interac?: PickIInteracExcludeKeyofIInteracVendorData | undefined;
+  /** Active Interac accounts, most recently linked first. */
+  interacs: IWithdrawerWithAccountsInteracsList;
   mobiles: IWithdrawerWithAccountsMobilesList;
   p2cAvailable: boolean;
   applePayAvailable: boolean;
@@ -2814,6 +2833,8 @@ export interface IWithdrawerWithAccounts {
   canAddPaypal: boolean;
   /** Linking another Venmo account adds it alongside `venmos`. False while Venmo multiple accounts is off (a new link replaces the current account) or the withdrawer is at the active-account limit. */
   canAddVenmo: boolean;
+  /** Linking another Interac account adds it alongside `interacs`. False while Interac multiple accounts is off (a new link replaces the current account) or the withdrawer is at the active-account limit. */
+  canAddInterac: boolean;
 }
 export type AddWithdrawMethodResponseTokensRequiringWireRoutingNumberList = Array<string>;
 export interface AddWithdrawMethodResponse {
@@ -4722,6 +4743,7 @@ function __c4(j: number): any {
           paypal: S.optional(__S(142, __c4, 14)),
           paypals: __S(143, __c4, 15),
           interac: S.optional(__S(142, __c4, 14)),
+          interacs: __S(143, __c4, 15),
           mobiles: __S(145, __c4, 17),
           p2cAvailable: S.Boolean,
           applePayAvailable: S.Boolean,
@@ -4729,6 +4751,7 @@ function __c4(j: number): any {
           freeWithdrawSpeeds: __S(160, __c5, 0),
           canAddPaypal: S.Boolean,
           canAddVenmo: S.Boolean,
+          canAddInterac: S.Boolean,
         }),
       ).annotate({ identifier: "IWithdrawerWithAccounts" });
   }
