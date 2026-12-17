@@ -174,7 +174,7 @@ export interface CreateDestinationRequest {
 /** The credential type for the resource. */
 export type DestinationResponseCredentialType = "bearerToken" | "basicAuth" | "accessKey";
 /** The current status of the resource. */
-export type DestinationResponseStatus = "reconciling" | "active" | "deleting";
+export type DestinationResponseStatus = "reconciling" | "active" | "unhealthy" | "deleting";
 export interface DestinationResponse {
   config: DestinationConfig;
   /** The point in time the resource was created. */
