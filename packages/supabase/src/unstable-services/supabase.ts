@@ -273,6 +273,30 @@ export interface OAuthTokenResponseOutput {
   /** Project refs the token is limited to. `null` means all projects. */
   project_refs: OAuthTokenResponseOutputProjectRefsList | null;
 }
+export interface V1ExchangeProjectTokenRequest {
+  /** Project ref */
+  ref: string;
+  /** Must be urn:ietf:params:oauth:grant-type:token-exchange. */
+  grant_type?: string | undefined;
+  /** Token to exchange. Beta - accepts Vercel Integrations OIDC tokens. */
+  subject_token?: Redacted.Redacted<string> | undefined;
+  /** Accepted values depend on the issuer. Vercel Integrations uses urn:ietf:params:oauth:token-type:jwt. */
+  subject_token_type?: string | undefined;
+  /** Only urn:ietf:params:oauth:token-type:access_token is supported. */
+  requested_token_type?: string | undefined;
+  /** When given, must equal the project ref in the path. */
+  audience?: string | undefined;
+}
+export type ProjectOAuthTokenResponseOutputIssuedTokenType =
+  "urn:ietf:params:oauth:token-type:access_token";
+export type ProjectOAuthTokenResponseOutputTokenType = "Bearer";
+export interface ProjectOAuthTokenResponseOutput {
+  /** JWT signed with the project key. */
+  access_token: Redacted.Redacted<string>;
+  issued_token_type: ProjectOAuthTokenResponseOutputIssuedTokenType;
+  token_type: ProjectOAuthTokenResponseOutputTokenType;
+  expires_in: number;
+}
 export type V1GetAvailableRegionsRequestContinent = "NA" | "SA" | "EU" | "AF" | "AS" | "OC" | "AN";
 export type V1GetAvailableRegionsRequestDesiredInstanceSize =
   | "nano"
@@ -1044,8 +1068,8 @@ export const v1ActivateCustomHostname: API.OperationMethod<
   V1ActivateCustomHostnameError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<V1ActivateCustomHostnameRequest>,
-  output: __S(474, __c29, 10) as any as S.Schema<UpdateCustomHostnameResponseOutput>,
+  input: __S(416, __c26, 0) as any as S.Schema<V1ActivateCustomHostnameRequest>,
+  output: __S(458, __c28, 10) as any as S.Schema<UpdateCustomHostnameResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1080,8 +1104,8 @@ export const v1AuthorizeUser: API.OperationMethod<
   V1AuthorizeUserError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<V1AuthorizeUserRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1AuthorizeUserResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<V1AuthorizeUserRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1AuthorizeUserResponse>,
   errors: [Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1098,8 +1122,8 @@ export const v1CheckVanitySubdomainAvailability: API.OperationMethod<
   V1CheckVanitySubdomainAvailabilityError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<V1CheckVanitySubdomainAvailabilityRequest>,
-  output: __S(705, __c44, 1) as any as S.Schema<SubdomainAvailabilityResponseOutput>,
+  input: __S(720, __c45, 0) as any as S.Schema<V1CheckVanitySubdomainAvailabilityRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<SubdomainAvailabilityResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1116,8 +1140,8 @@ export const v1CreateLoginRole: API.OperationMethod<
   V1CreateLoginRoleError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<V1CreateLoginRoleRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<CreateRoleResponseOutput>,
+  input: __S(736, __c46, 0) as any as S.Schema<V1CreateLoginRoleRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<CreateRoleResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1134,8 +1158,8 @@ export const v1DeactivateVanitySubdomainConfig: API.OperationMethod<
   V1DeactivateVanitySubdomainConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<V1DeactivateVanitySubdomainConfigRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1DeactivateVanitySubdomainConfigResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<V1DeactivateVanitySubdomainConfigRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1DeactivateVanitySubdomainConfigResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1152,8 +1176,8 @@ export const v1DeleteHostnameConfig: API.OperationMethod<
   V1DeleteHostnameConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<V1DeleteHostnameConfigRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1DeleteHostnameConfigResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<V1DeleteHostnameConfigRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1DeleteHostnameConfigResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1189,7 +1213,7 @@ export const v1DeleteNetworkBans: API.OperationMethod<
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<V1DeleteNetworkBansRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1DeleteNetworkBansResponse>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1DeleteNetworkBansResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1207,7 +1231,7 @@ export const v1DiffABranch: API.OperationMethod<
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<V1DiffABranchRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1DiffABranchResponse>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1DiffABranchResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1225,7 +1249,7 @@ export const v1EnableDatabaseWebhook: API.OperationMethod<
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<V1EnableDatabaseWebhookRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1EnableDatabaseWebhookResponse>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1EnableDatabaseWebhookResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1252,6 +1276,24 @@ export const v1ExchangeOauthToken: API.OperationMethod<
   span: "V1ExchangeOauthToken",
 }));
 
+export type V1ExchangeProjectTokenError = Forbidden | SupabaseOpError;
+/** Exchange a workload token for a short-lived project JWT RFC 8693 token exchange (`urn:ietf:params:oauth:grant-type:token-exchange`). Trades a Vercel Integrations OIDC token for a short-lived JWT signed with the project key, which project services such as Auth admin and Edge Functions accept. Needs no client credentials: the subject token is the credential. Use `/v1/oauth/token` for Management API tokens. This endpoint is currently in its **Beta** stage. */
+export const v1ExchangeProjectToken: API.OperationMethod<
+  V1ExchangeProjectTokenRequest,
+  ProjectOAuthTokenResponseOutput,
+  V1ExchangeProjectTokenError,
+  SupabaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<V1ExchangeProjectTokenRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<ProjectOAuthTokenResponseOutput>,
+  errors: [Forbidden],
+  serviceErrors: SupabaseServiceErrors,
+  protocol: SupabaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "V1ExchangeProjectToken",
+}));
+
 export type V1GetAvailableRegionsError = Forbidden | SupabaseOpError;
 /** Gets the list of available regions that can be used for a new project This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable. This endpoint is currently in its **Beta** stage. */
 export const v1GetAvailableRegions: API.OperationMethod<
@@ -1260,8 +1302,8 @@ export const v1GetAvailableRegions: API.OperationMethod<
   V1GetAvailableRegionsError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<V1GetAvailableRegionsRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<RegionsInfoV1Output>,
+  input: __S(112, __c7, 0) as any as S.Schema<V1GetAvailableRegionsRequest>,
+  output: __S(119, __c7, 7) as any as S.Schema<RegionsInfoV1Output>,
   errors: [Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1278,8 +1320,8 @@ export const v1GetDatabaseMetadata: API.OperationMethod<
   V1GetDatabaseMetadataError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<V1GetDatabaseMetadataRequest>,
-  output: __S(117, __c7, 5) as any as S.Schema<GetProjectDbMetadataResponseOutput>,
+  input: __S(128, __c8, 0) as any as S.Schema<V1GetDatabaseMetadataRequest>,
+  output: __S(133, __c8, 5) as any as S.Schema<GetProjectDbMetadataResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1296,8 +1338,8 @@ export const v1GetHostnameConfig: API.OperationMethod<
   V1GetHostnameConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<V1GetHostnameConfigRequest>,
-  output: __S(474, __c29, 10) as any as S.Schema<UpdateCustomHostnameResponseOutput>,
+  input: __S(144, __c9, 0) as any as S.Schema<V1GetHostnameConfigRequest>,
+  output: __S(458, __c28, 10) as any as S.Schema<UpdateCustomHostnameResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1314,8 +1356,8 @@ export const v1GetNetworkRestrictions: API.OperationMethod<
   V1GetNetworkRestrictionsError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<V1GetNetworkRestrictionsRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<NetworkRestrictionsResponseOutput>,
+  input: __S(160, __c10, 0) as any as S.Schema<V1GetNetworkRestrictionsRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<NetworkRestrictionsResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1332,8 +1374,8 @@ export const v1GetPerformanceAdvisors: API.OperationMethod<
   V1GetPerformanceAdvisorsError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<V1GetPerformanceAdvisorsRequest>,
-  output: __S(213, __c13, 5) as any as S.Schema<V1ProjectAdvisorsResponseOutput>,
+  input: __S(208, __c13, 0) as any as S.Schema<V1GetPerformanceAdvisorsRequest>,
+  output: __S(229, __c14, 5) as any as S.Schema<V1ProjectAdvisorsResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1350,8 +1392,8 @@ export const v1GetPgsodiumConfig: API.OperationMethod<
   V1GetPgsodiumConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<V1GetPgsodiumConfigRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<PgsodiumConfigResponseOutput>,
+  input: __S(240, __c15, 0) as any as S.Schema<V1GetPgsodiumConfigRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<PgsodiumConfigResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1368,8 +1410,8 @@ export const v1GetPostgresUpgradeEligibility: API.OperationMethod<
   V1GetPostgresUpgradeEligibilityError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<V1GetPostgresUpgradeEligibilityRequest>,
-  output: __S(263, __c16, 7) as any as S.Schema<ProjectUpgradeEligibilityResponseOutput>,
+  input: __S(272, __c17, 0) as any as S.Schema<V1GetPostgresUpgradeEligibilityRequest>,
+  output: __S(279, __c17, 7) as any as S.Schema<ProjectUpgradeEligibilityResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1386,8 +1428,8 @@ export const v1GetPostgresUpgradeStatus: API.OperationMethod<
   V1GetPostgresUpgradeStatusError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<V1GetPostgresUpgradeStatusRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<DatabaseUpgradeStatusResponseOutput>,
+  input: __S(288, __c18, 0) as any as S.Schema<V1GetPostgresUpgradeStatusRequest>,
+  output: __S(290, __c18, 2) as any as S.Schema<DatabaseUpgradeStatusResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1404,8 +1446,8 @@ export const v1GetSecurityAdvisors: API.OperationMethod<
   V1GetSecurityAdvisorsError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<V1GetSecurityAdvisorsRequest>,
-  output: __S(213, __c13, 5) as any as S.Schema<V1ProjectAdvisorsResponseOutput>,
+  input: __S(304, __c19, 0) as any as S.Schema<V1GetSecurityAdvisorsRequest>,
+  output: __S(229, __c14, 5) as any as S.Schema<V1ProjectAdvisorsResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1422,8 +1464,8 @@ export const v1GetSslEnforcementConfig: API.OperationMethod<
   V1GetSslEnforcementConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<V1GetSslEnforcementConfigRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<SslEnforcementResponseOutput>,
+  input: __S(320, __c20, 0) as any as S.Schema<V1GetSslEnforcementConfigRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<SslEnforcementResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1440,8 +1482,8 @@ export const v1GetVanitySubdomainConfig: API.OperationMethod<
   V1GetVanitySubdomainConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<V1GetVanitySubdomainConfigRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<VanitySubdomainConfigResponseOutput>,
+  input: __S(352, __c22, 0) as any as S.Schema<V1GetVanitySubdomainConfigRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<VanitySubdomainConfigResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1458,8 +1500,8 @@ export const v1ListAllNetworkBans: API.OperationMethod<
   V1ListAllNetworkBansError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<V1ListAllNetworkBansRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<NetworkBanResponseOutput>,
+  input: __S(368, __c23, 0) as any as S.Schema<V1ListAllNetworkBansRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<NetworkBanResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1476,8 +1518,8 @@ export const v1ListAllNetworkBansEnriched: API.OperationMethod<
   V1ListAllNetworkBansEnrichedError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<V1ListAllNetworkBansEnrichedRequest>,
-  output: __S(371, __c23, 3) as any as S.Schema<NetworkBanResponseEnrichedOutput>,
+  input: __S(384, __c24, 0) as any as S.Schema<V1ListAllNetworkBansEnrichedRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<NetworkBanResponseEnrichedOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1494,8 +1536,8 @@ export const v1PatchNetworkRestrictions: API.OperationMethod<
   V1PatchNetworkRestrictionsError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<V1PatchNetworkRestrictionsRequest>,
-  output: __S(388, __c24, 4) as any as S.Schema<NetworkRestrictionsV2ResponseOutput>,
+  input: __S(400, __c25, 0) as any as S.Schema<V1PatchNetworkRestrictionsRequest>,
+  output: __S(404, __c25, 4) as any as S.Schema<NetworkRestrictionsV2ResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1512,8 +1554,8 @@ export const v1ReadOnlyQuery: API.OperationMethod<
   V1ReadOnlyQueryError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<V1ReadOnlyQueryRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1ReadOnlyQueryResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<V1ReadOnlyQueryRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1ReadOnlyQueryResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1530,8 +1572,8 @@ export const v1RemoveAReadReplica: API.OperationMethod<
   V1RemoveAReadReplicaError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<V1RemoveAReadReplicaRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1RemoveAReadReplicaResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<V1RemoveAReadReplicaRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1RemoveAReadReplicaResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1548,8 +1590,8 @@ export const v1ReviewNetworkRestrictions: API.OperationMethod<
   V1ReviewNetworkRestrictionsError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<V1ReviewNetworkRestrictionsRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<NetworkRestrictionsResponseOutput>,
+  input: __S(512, __c32, 0) as any as S.Schema<V1ReviewNetworkRestrictionsRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<NetworkRestrictionsResponseOutput>,
   errors: [Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1566,8 +1608,8 @@ export const v1RevokeToken: API.OperationMethod<
   V1RevokeTokenError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<V1RevokeTokenRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1RevokeTokenResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<V1RevokeTokenRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1RevokeTokenResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1584,8 +1626,8 @@ export const v1RunAQuery: API.OperationMethod<
   V1RunAQueryError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<V1RunAQueryRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1RunAQueryResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<V1RunAQueryRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1RunAQueryResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1602,8 +1644,8 @@ export const v1SetupAReadReplica: API.OperationMethod<
   V1SetupAReadReplicaError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<V1SetupAReadReplicaRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<V1SetupAReadReplicaResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<V1SetupAReadReplicaRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<V1SetupAReadReplicaResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1620,8 +1662,8 @@ export const v1UpdateHostnameConfig: API.OperationMethod<
   V1UpdateHostnameConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<V1UpdateHostnameConfigRequest>,
-  output: __S(474, __c29, 10) as any as S.Schema<UpdateCustomHostnameResponseOutput>,
+  input: __S(576, __c36, 0) as any as S.Schema<V1UpdateHostnameConfigRequest>,
+  output: __S(458, __c28, 10) as any as S.Schema<UpdateCustomHostnameResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1638,8 +1680,8 @@ export const v1UpdateNetworkRestrictions: API.OperationMethod<
   V1UpdateNetworkRestrictionsError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<V1UpdateNetworkRestrictionsRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<NetworkRestrictionsResponseOutput>,
+  input: __S(592, __c37, 0) as any as S.Schema<V1UpdateNetworkRestrictionsRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<NetworkRestrictionsResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1656,8 +1698,8 @@ export const v1UpdatePgsodiumConfig: API.OperationMethod<
   V1UpdatePgsodiumConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<V1UpdatePgsodiumConfigRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<PgsodiumConfigResponseOutput>,
+  input: __S(608, __c38, 0) as any as S.Schema<V1UpdatePgsodiumConfigRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<PgsodiumConfigResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1674,8 +1716,8 @@ export const v1UpdateSslEnforcementConfig: API.OperationMethod<
   V1UpdateSslEnforcementConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<V1UpdateSslEnforcementConfigRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<SslEnforcementResponseOutput>,
+  input: __S(624, __c39, 0) as any as S.Schema<V1UpdateSslEnforcementConfigRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<SslEnforcementResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1692,8 +1734,8 @@ export const v1UpgradePostgresVersion: API.OperationMethod<
   V1UpgradePostgresVersionError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<V1UpgradePostgresVersionRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<ProjectUpgradeInitiateResponseOutput>,
+  input: __S(656, __c41, 0) as any as S.Schema<V1UpgradePostgresVersionRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<ProjectUpgradeInitiateResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1710,8 +1752,8 @@ export const v1VerifyDnsConfig: API.OperationMethod<
   V1VerifyDnsConfigError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<V1VerifyDnsConfigRequest>,
-  output: __S(474, __c29, 10) as any as S.Schema<UpdateCustomHostnameResponseOutput>,
+  input: __S(672, __c42, 0) as any as S.Schema<V1VerifyDnsConfigRequest>,
+  output: __S(458, __c28, 10) as any as S.Schema<UpdateCustomHostnameResponseOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SupabaseServiceErrors,
   protocol: SupabaseProtocol,
@@ -1762,7 +1804,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
-          ipv4_addresses: __S(448, __c28, 0),
+          ipv4_addresses: __S(432, __c27, 0),
           requester_ip: S.optional(S.Boolean),
           identifier: S.optional(S.String),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/projects/{ref}/network-bans", code: 200 })),
@@ -1825,12 +1867,43 @@ function __c5(j: number): any {
           expires_in: S.Number,
           token_type: S.String,
           scope: S.optional(S.String),
-          project_refs: S.NullOr(__S(448, __c28, 0)),
+          project_refs: S.NullOr(__S(432, __c27, 0)),
         }),
       ).annotate({ identifier: "OAuthTokenResponseOutput" });
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ref: S.String.pipe(T.Label()),
+          grant_type: S.optional(S.String),
+          subject_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          subject_token_type: S.optional(S.String),
+          requested_token_type: S.optional(S.String),
+          audience: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/projects/{ref}/oauth/token",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "V1ExchangeProjectTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          issued_token_type: S.String,
+          token_type: S.String,
+          expires_in: S.Number,
+        }),
+      ).annotate({ identifier: "ProjectOAuthTokenResponseOutput" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1859,33 +1932,33 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "RegionsInfoV1OutputRecommendationsSpecificItem" });
     case 3:
-      return S.Array(__S(98, __c6, 2));
+      return S.Array(__S(114, __c7, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          smartGroup: __S(97, __c6, 1),
-          specific: __S(99, __c6, 3),
+          smartGroup: __S(113, __c7, 1),
+          specific: __S(115, __c7, 3),
         }),
       ).annotate({ identifier: "RegionsInfoV1OutputRecommendations" });
     case 5:
-      return S.Array(__S(97, __c6, 1));
+      return S.Array(__S(113, __c7, 1));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          smartGroup: __S(101, __c6, 5),
-          specific: __S(99, __c6, 3),
+          smartGroup: __S(117, __c7, 5),
+          specific: __S(115, __c7, 3),
         }),
       ).annotate({ identifier: "RegionsInfoV1OutputAll" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          recommendations: __S(100, __c6, 4),
-          all: __S(102, __c6, 6),
+          recommendations: __S(116, __c7, 4),
+          all: __S(118, __c7, 6),
         }),
       ).annotate({ identifier: "RegionsInfoV1Output" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1900,25 +1973,25 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "GetProjectDbMetadataResponseOutputDatabasesItemSchemasItem" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          schemas: __S(114, __c7, 2),
+          schemas: __S(130, __c8, 2),
         }),
       ).annotate({ identifier: "GetProjectDbMetadataResponseOutputDatabasesItem" });
     case 4:
-      return S.Array(__S(115, __c7, 3));
+      return S.Array(__S(131, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          databases: __S(116, __c7, 4),
+          databases: __S(132, __c8, 4),
         }),
       ).annotate({ identifier: "GetProjectDbMetadataResponseOutput" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1928,7 +2001,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "V1GetHostnameConfigRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1940,26 +2013,26 @@ function __c9(j: number): any {
       ).annotate({ identifier: "V1GetNetworkRestrictionsRequest" });
   }
 }
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dbAllowedCidrs: S.optional(__S(448, __c28, 0)),
-          dbAllowedCidrsV6: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "NetworkRestrictionsResponseOutputConfig" });
-  }
-}
 function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          dbAllowedCidrs: S.optional(__S(432, __c27, 0)),
+          dbAllowedCidrsV6: S.optional(__S(432, __c27, 0)),
+        }),
+      ).annotate({ identifier: "NetworkRestrictionsResponseOutputConfig" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           entitlement: S.String,
-          config: __S(160, __c10, 0),
-          old_config: S.optional(__S(160, __c10, 0)),
-          pending_config: S.optional(__S(160, __c10, 0)),
+          config: __S(176, __c11, 0),
+          old_config: S.optional(__S(176, __c11, 0)),
+          pending_config: S.optional(__S(176, __c11, 0)),
           pending_requested_at: S.optional(S.String),
           status: S.String,
           updated_at: S.optional(S.String),
@@ -1968,7 +2041,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "NetworkRestrictionsResponseOutput" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1980,7 +2053,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "V1GetPerformanceAdvisorsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1994,7 +2067,7 @@ function __c13(j: number): any {
           entity: S.optional(S.String),
           type: S.optional(S.String),
           fkey_name: S.optional(S.String),
-          fkey_columns: S.optional(__S(209, __c13, 1)),
+          fkey_columns: S.optional(__S(225, __c14, 1)),
         }),
       ).annotate({ identifier: "V1ProjectAdvisorsResponseOutputLintsItemMetadata" });
     case 3:
@@ -2004,26 +2077,26 @@ function __c13(j: number): any {
           title: S.String,
           level: S.String,
           facing: S.String,
-          categories: __S(208, __c13, 0),
+          categories: __S(224, __c14, 0),
           description: S.String,
           detail: S.String,
           remediation: S.String,
-          metadata: S.optional(__S(210, __c13, 2)),
+          metadata: S.optional(__S(226, __c14, 2)),
           cache_key: S.String,
           observed_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "V1ProjectAdvisorsResponseOutputLintsItem" });
     case 4:
-      return S.Array(__S(211, __c13, 3));
+      return S.Array(__S(227, __c14, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          lints: __S(212, __c13, 4),
+          lints: __S(228, __c14, 4),
         }),
       ).annotate({ identifier: "V1ProjectAdvisorsResponseOutput" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2033,7 +2106,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "V1GetPgsodiumConfigRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2043,7 +2116,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "PgsodiumConfigResponseOutput" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2064,7 +2137,7 @@ function __c16(j: number): any {
         identifier: "ProjectUpgradeEligibilityResponseOutputTargetUpgradeVersionsItem",
       });
     case 2:
-      return S.Array(__S(257, __c16, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
@@ -2102,7 +2175,7 @@ function __c16(j: number): any {
         ),
       );
     case 4:
-      return S.Array(__S(259, __c16, 3));
+      return S.Array(__S(275, __c17, 3));
     case 5:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([["type"], ["type"], ["type"], ["type"], ["type"]], {
@@ -2117,7 +2190,7 @@ function __c16(j: number): any {
         }),
       );
     case 6:
-      return S.Array(__S(261, __c16, 5));
+      return S.Array(__S(277, __c17, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2125,19 +2198,19 @@ function __c16(j: number): any {
           current_app_version: S.String,
           current_app_version_release_channel: S.String,
           latest_app_version: S.String,
-          target_upgrade_versions: __S(258, __c16, 2),
+          target_upgrade_versions: __S(274, __c17, 2),
           duration_estimate_hours: S.Number,
-          legacy_auth_custom_roles: __S(448, __c28, 0),
-          objects_to_be_dropped: __S(448, __c28, 0),
-          unsupported_extensions: __S(448, __c28, 0),
-          user_defined_objects_in_internal_schemas: __S(448, __c28, 0),
-          validation_errors: __S(260, __c16, 4),
-          warnings: __S(262, __c16, 6),
+          legacy_auth_custom_roles: __S(432, __c27, 0),
+          objects_to_be_dropped: __S(432, __c27, 0),
+          unsupported_extensions: __S(432, __c27, 0),
+          user_defined_objects_in_internal_schemas: __S(432, __c27, 0),
+          validation_errors: __S(276, __c17, 4),
+          warnings: __S(278, __c17, 6),
         }),
       ).annotate({ identifier: "ProjectUpgradeEligibilityResponseOutput" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2160,12 +2233,12 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          databaseUpgradeStatus: S.NullOr(__S(273, __c17, 1)),
+          databaseUpgradeStatus: S.NullOr(__S(289, __c18, 1)),
         }),
       ).annotate({ identifier: "DatabaseUpgradeStatusResponseOutput" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2176,7 +2249,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "V1GetSecurityAdvisorsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2186,7 +2259,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "V1GetSslEnforcementConfigRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2197,13 +2270,13 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currentConfig: __S(320, __c20, 0),
+          currentConfig: __S(336, __c21, 0),
           appliedSuccessfully: S.Boolean,
         }),
       ).annotate({ identifier: "SslEnforcementResponseOutput" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2220,7 +2293,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "VanitySubdomainConfigResponseOutput" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2233,12 +2306,12 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          banned_ipv4_addresses: __S(448, __c28, 0),
+          banned_ipv4_addresses: __S(432, __c27, 0),
         }),
       ).annotate({ identifier: "NetworkBanResponseOutput" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2261,23 +2334,23 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "NetworkBanResponseEnrichedOutputBannedIpv4AddressesItem" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          banned_ipv4_addresses: __S(370, __c23, 2),
+          banned_ipv4_addresses: __S(386, __c24, 2),
         }),
       ).annotate({ identifier: "NetworkBanResponseEnrichedOutput" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
-          add: S.optional(__S(160, __c10, 0)),
-          remove: S.optional(__S(160, __c10, 0)),
+          add: S.optional(__S(176, __c11, 0)),
+          remove: S.optional(__S(176, __c11, 0)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/projects/{ref}/network-restrictions", code: 200 }),
         ),
@@ -2290,19 +2363,19 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "NetworkRestrictionsV2ResponseOutputConfigDbAllowedCidrsItem" });
     case 2:
-      return S.Array(__S(385, __c24, 1));
+      return S.Array(__S(401, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dbAllowedCidrs: S.optional(__S(386, __c24, 2)),
+          dbAllowedCidrs: S.optional(__S(402, __c25, 2)),
         }),
       ).annotate({ identifier: "NetworkRestrictionsV2ResponseOutputConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           entitlement: S.String,
-          config: __S(387, __c24, 3),
-          old_config: S.optional(__S(387, __c24, 3)),
+          config: __S(403, __c25, 3),
+          old_config: S.optional(__S(403, __c25, 3)),
           updated_at: S.optional(S.String),
           applied_at: S.optional(S.String),
           status: S.String,
@@ -2310,28 +2383,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "NetworkRestrictionsV2ResponseOutput" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ref: S.String.pipe(T.Label()),
-          query: S.String,
-          parameters: S.optional(__S(416, __c26, 0)),
-          disable_statement_timeout: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/projects/{ref}/database/query/read-only", code: 200 }),
-        ),
-      ).annotate({ identifier: "V1ReadOnlyQueryRequest" });
-  }
-}
 function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2343,18 +2395,18 @@ function __c27(j: number): any {
       ).annotate({ identifier: "V1ActivateCustomHostnameRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(448, __c28, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2365,7 +2417,7 @@ function __c29(j: number): any {
         identifier: "UpdateCustomHostnameResponseOutputDataResultSslValidationRecordsItem",
       });
     case 3:
-      return S.Array(__S(466, __c29, 2));
+      return S.Array(__S(450, __c28, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2375,13 +2427,13 @@ function __c29(j: number): any {
         identifier: "UpdateCustomHostnameResponseOutputDataResultSslValidationErrorsItem",
       });
     case 5:
-      return S.Array(__S(468, __c29, 4));
+      return S.Array(__S(452, __c28, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          validation_records: S.optional(__S(467, __c29, 3)),
-          validation_errors: S.optional(__S(469, __c29, 5)),
+          validation_records: S.optional(__S(451, __c28, 3)),
+          validation_errors: S.optional(__S(453, __c28, 5)),
         }),
       ).annotate({ identifier: "UpdateCustomHostnameResponseOutputDataResultSsl" });
     case 7:
@@ -2399,10 +2451,10 @@ function __c29(j: number): any {
         S.Struct({
           id: S.String,
           hostname: S.String,
-          ssl: S.optional(__S(470, __c29, 6)),
-          ownership_verification: S.optional(__S(471, __c29, 7)),
+          ssl: S.optional(__S(454, __c28, 6)),
+          ownership_verification: S.optional(__S(455, __c28, 7)),
           custom_origin_server: S.optional(S.String),
-          verification_errors: S.optional(__S(448, __c28, 0)),
+          verification_errors: S.optional(__S(432, __c27, 0)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateCustomHostnameResponseOutputDataResult" });
@@ -2410,9 +2462,9 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          errors: __S(465, __c29, 1),
-          messages: __S(465, __c29, 1),
-          result: __S(472, __c29, 8),
+          errors: __S(449, __c28, 1),
+          messages: __S(449, __c28, 1),
+          result: __S(456, __c28, 8),
         }),
       ).annotate({ identifier: "UpdateCustomHostnameResponseOutputData" });
     case 10:
@@ -2420,12 +2472,33 @@ function __c29(j: number): any {
         S.Struct({
           status: S.String,
           custom_hostname: S.optional(S.String),
-          data: __S(473, __c29, 9),
+          data: __S(457, __c28, 9),
         }),
       ).annotate({ identifier: "UpdateCustomHostnameResponseOutput" });
   }
 }
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ref: S.String.pipe(T.Label()),
+          query: S.String,
+          parameters: S.optional(__S(480, __c30, 0)),
+          disable_statement_timeout: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/projects/{ref}/database/query/read-only", code: 200 }),
+        ),
+      ).annotate({ identifier: "V1ReadOnlyQueryRequest" });
+  }
+}
 function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2438,7 +2511,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "V1RemoveAReadReplicaRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2456,7 +2529,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "V1ReviewNetworkRestrictionsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2468,21 +2541,21 @@ function __c32(j: number): any {
       ).annotate({ identifier: "V1RevokeTokenRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
           query: S.String,
-          parameters: S.optional(__S(416, __c26, 0)),
+          parameters: S.optional(__S(480, __c30, 0)),
           read_only: S.optional(S.Boolean),
           disable_statement_timeout: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects/{ref}/database/query", code: 200 })),
       ).annotate({ identifier: "V1RunAQueryRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2495,7 +2568,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "V1SetupAReadReplicaRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2512,14 +2585,14 @@ function __c35(j: number): any {
       ).annotate({ identifier: "V1UpdateHostnameConfigRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
-          dbAllowedCidrs: S.optional(__S(448, __c28, 0)),
-          dbAllowedCidrsV6: S.optional(__S(448, __c28, 0)),
+          dbAllowedCidrs: S.optional(__S(432, __c27, 0)),
+          dbAllowedCidrsV6: S.optional(__S(432, __c27, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2530,7 +2603,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "V1UpdateNetworkRestrictionsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2541,33 +2614,15 @@ function __c37(j: number): any {
       ).annotate({ identifier: "V1UpdatePgsodiumConfigRequest" });
   }
 }
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ref: S.String.pipe(T.Label()),
-          requestedConfig: __S(320, __c20, 0),
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/projects/{ref}/ssl-enforcement", code: 200 })),
-      ).annotate({ identifier: "V1UpdateSslEnforcementConfigRequest" });
-  }
-}
 function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
-          target_version: S.String,
-          release_channel: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/projects/{ref}/upgrade", code: 200 })),
-      ).annotate({ identifier: "V1UpgradePostgresVersionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          tracking_id: S.String,
-        }),
-      ).annotate({ identifier: "ProjectUpgradeInitiateResponseOutput" });
+          requestedConfig: __S(336, __c21, 0),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/projects/{ref}/ssl-enforcement", code: 200 })),
+      ).annotate({ identifier: "V1UpdateSslEnforcementConfigRequest" });
   }
 }
 function __c40(j: number): any {
@@ -2599,13 +2654,31 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
+          target_version: S.String,
+          release_channel: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/projects/{ref}/upgrade", code: 200 })),
+      ).annotate({ identifier: "V1UpgradePostgresVersionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          tracking_id: S.String,
+        }),
+      ).annotate({ identifier: "ProjectUpgradeInitiateResponseOutput" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ref: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/projects/{ref}/custom-hostname/reverify", code: 200 }),
         ),
       ).annotate({ identifier: "V1VerifyDnsConfigRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2627,13 +2700,13 @@ function __c42(j: number): any {
       ).annotate({ identifier: "V1AuthorizeUserRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "V1AuthorizeUserResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2656,7 +2729,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "SubdomainAvailabilityResponseOutput" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2675,7 +2748,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateRoleResponseOutput" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2687,7 +2760,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "V1DeactivateVanitySubdomainConfigRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
