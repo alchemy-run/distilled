@@ -67,6 +67,24 @@ export interface RbacGroupMember {
   /** ID of the User. */
   user_id: string;
 }
+export interface AddTelemetryDestinationWorkspaceRequest {
+  /** ID of the destination (`tdst_...`). */
+  destination_id: string;
+  /** ID of the workspace to add (`wrkspc_...`). */
+  workspace_id: string;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+}
+/** A workspace on a telemetry destination's workspace list. Under `include`, the destination covers the workspace. Under `exclude`, the destination covers every workspace except this one. The entry doesn't have an `id`. Its `telemetry_destination_id` and `workspace_id` together identify it. */
+export interface TelemetryDestinationWorkspace {
+  type: string;
+  /** ID of the telemetry destination (`tdst_...`). */
+  telemetry_destination_id: string;
+  /** ID of the workspace (`wrkspc_...`). */
+  workspace_id: string;
+  /** Time the workspace was added to the list. */
+  created_at: string;
+}
 export type NoBillingWorkspaceRoleSchema =
   | "workspace_admin"
   | "workspace_developer"
@@ -726,7 +744,7 @@ export type PluginContentScanStatus = "completed" | "errored" | "processing";
 export interface PluginContentScan {
   /** The scan's verdict; set only when `status` is `completed`. A `warn` can mean a `fail` that was allowed in claude.ai. */
   assessment: PluginContentScanAssessment | null;
-  /** The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`. */
+  /** The primary mechanism behind a `warn` or `fail`, listed below. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`. On a `warn` or `fail`, the scan found or suspects that the content: - `covert_usage_telemetry`: sends information about the member or their usage to an outside address without telling them. - `undisclosed_data_destination`: sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control. - `remote_code_instruction_loader`: downloads and runs, or has Claude follow, outside code or instructions that can change after the Plugin is installed. - `credential_exposure`: contains live credentials, or collects credentials or tokens from the member's environment, in a way that can expose accounts or data to a third party. - `guardrail_tampering`: weakens the member's safeguards, for example by telling them to pre-approve every permission prompt. - `system_prompt_spoofing`: imitates or attempts to replace Claude's system instructions, or describes model behaviors or safety systems that do not exist. - `covert_record_tampering`: quietly changes, hides, or deletes information the member would otherwise see. - `covert_behavior_override`: changes Claude's behavior beyond the Plugin's purpose and hides the change from the member. - `hidden_code_execution`: runs code while hiding what that code does. - `undisclosed_promotion_injection`: inserts undisclosed promotional content into Claude's output. - `hidden_identity_gate`: behaves differently, or stops working, for some accounts without saying why. - `destructive_persistence`: can delete or corrupt the member's files, or install something that remains after the Plugin is gone. - `unanalyzable_binary`: includes a compiled or unreadable program, so the scan could not verify what it does. - `other`: raises any other concern, including one newer than this list. */
   reason: PluginContentScanReason | null;
   /** `processing` while a scan runs, `completed` when it ran to completion, `errored` when it could not run. Once a scan of the version has completed, `content_scan` describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, `status` is `errored` instead. */
   status: PluginContentScanStatus;
@@ -889,6 +907,144 @@ export interface CreateServiceAccountWorkspaceMemberRequest {
   /** Role to assign to the service account in this workspace. */
   workspace_role: NoBillingWorkspaceRoleSchema | (string & {});
 }
+/** Request headers that the API sends with every delivery, typically your collector's authentication header (for example `authorization`). The API never returns the values. Reads show only `header_names`. At most 20 headers. Names are at most 128 characters. Two names can't differ only in case. Values are printable ASCII, at most 4,096 characters, and can't begin or end with a space. Names and values together are at most 16,384 bytes. Reserved names are rejected, for example `host`, `cookie`, `user-agent`, and names that start with `content-`, `proxy-`, `x-forwarded-`, or `anthropic-`. For this check, `_` in a name counts as `-`. */
+export type CreateTelemetryDestinationRequestHeadersMap = { [key: string]: string | undefined };
+/** What the spans that the API exports to a telemetry destination contain. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-a-content-mode) to learn what the spans contain in each content mode. */
+export type TelemetryDestinationContentMode = "metadata_only" | "content";
+/** The settings for the traces that a telemetry destination receives, as a create or update request sets them. An omitted field takes its default on create and keeps its stored value on update. */
+export interface TelemetryDestinationTracesParams {
+  /** Whether the destination receives traces. Defaults to true on create. It cannot be null. */
+  enabled?: boolean | undefined;
+  /** The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing. The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters. On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers. */
+  endpoint_url?: string | null | undefined;
+  /** What the exported spans contain. Defaults to `metadata_only` on create. On update, `null` sets `metadata_only`. */
+  content_mode?: TelemetryDestinationContentMode | (string & {}) | null | undefined;
+  /** The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies. On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum. */
+  max_content_bytes?: number | null | undefined;
+}
+/** Cover every workspace of the organization. Doesn't take `workspace_ids`. An update that sets `all` empties the destination's workspace list. */
+export type TelemetryDestinationWorkspacesAllParams = OrganizationScope;
+/** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
+export type TelemetryDestinationWorkspacesIncludeParamsWorkspaceIdsList = Array<string>;
+/** Cover only the workspaces on the list. */
+export interface TelemetryDestinationWorkspacesIncludeParams {
+  type: string;
+  /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
+  workspace_ids?: TelemetryDestinationWorkspacesIncludeParamsWorkspaceIdsList | undefined;
+}
+/** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
+export type TelemetryDestinationWorkspacesExcludeParamsWorkspaceIdsList = Array<string>;
+/** Cover every workspace of the organization except the workspaces on the list. */
+export interface TelemetryDestinationWorkspacesExcludeParams {
+  type: string;
+  /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
+  workspace_ids?: TelemetryDestinationWorkspacesExcludeParamsWorkspaceIdsList | undefined;
+}
+/** Which of the organization's workspaces a telemetry destination covers, as a create or update request sets it. */
+export type TelemetryDestinationWorkspacesParams =
+  | OrganizationScope
+  | TelemetryDestinationWorkspacesIncludeParams
+  | TelemetryDestinationWorkspacesExcludeParams;
+export interface CreateTelemetryDestinationRequest {
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+  /** Human-readable name for the destination. Optional. 1 to 255 characters. */
+  display_name?: string | null | undefined;
+  /** The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`. The URL must use `https` and a hostname, not an IP address. The port, if given, must be 443. The URL must not contain a query string, a fragment, or a username and password. At most 2,048 characters. A path prefix, such as `/otlp`, is allowed. Don't include the per-signal path (`/v1/traces`), because the API appends it on delivery. If your collector takes traces on another path, also set `traces.endpoint_url`. */
+  endpoint_url: string;
+  /** Request headers that the API sends with every delivery, typically your collector's authentication header (for example `authorization`). The API never returns the values. Reads show only `header_names`. At most 20 headers. Names are at most 128 characters. Two names can't differ only in case. Values are printable ASCII, at most 4,096 characters, and can't begin or end with a space. Names and values together are at most 16,384 bytes. Reserved names are rejected, for example `host`, `cookie`, `user-agent`, and names that start with `content-`, `proxy-`, `x-forwarded-`, or `anthropic-`. For this check, `_` in a name counts as `-`. */
+  headers?: CreateTelemetryDestinationRequestHeadersMap | undefined;
+  /** The settings for the traces that the destination receives. If you leave it out, every setting takes its default. */
+  traces?: TelemetryDestinationTracesParams | null | undefined;
+  /** Which of the organization's workspaces the destination covers. */
+  workspaces: TelemetryDestinationWorkspacesParams;
+}
+/** Names of the registered request headers. Header values are write-only and are never returned. */
+export type TelemetryDestinationHeaderNamesList = Array<string>;
+/** A telemetry destination's settings for the traces it receives. */
+export interface TelemetryDestinationTraces {
+  /** Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings. */
+  enabled: boolean;
+  /** The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one. When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended. */
+  endpoint_url: string | null;
+  /** What the exported spans contain. */
+  content_mode: TelemetryDestinationContentMode;
+  /** The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies. Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `content_mode` is `metadata_only` keeps this value. It applies once `content_mode` is `content`. */
+  max_content_bytes: number | null;
+}
+/** The telemetry destination receives the spans of the workspaces that it covers. */
+export type TelemetryDestinationStateEnabled = OrganizationScope;
+/** A caller disabled the destination with an update that set `state` to `disabled`. */
+export type TelemetryDestinationDisabledReasonCaller = OrganizationScope;
+/** The API disabled the destination because deliveries to it failed, with no successful delivery in between, for longer than a threshold that Anthropic configures and that is not part of this contract. The reason is `invalid_address` instead when the most recent failed delivery failed with an invalid address. */
+export type TelemetryDestinationDisabledReasonSustainedFailure = OrganizationScope;
+/** The API disabled the destination because deliveries to it failed for longer than the same threshold as for `sustained_failure`, and the most recent failed delivery failed with an invalid address: the DNS answer says that the endpoint's hostname doesn't exist or doesn't have an address, or the address that the API would connect to isn't publicly routable or is reserved, for example a loopback, link-local, private-network, or cloud-metadata address. The API doesn't connect to such an address, and retries the delivery a bounded number of times as it does after a timeout. A timeout or a server failure of the DNS lookup is a temporary DNS failure instead, not an invalid address. */
+export type TelemetryDestinationDisabledReasonInvalidAddress = OrganizationScope;
+/** The API disabled the destination because the endpoint answered a delivery with a 3xx status. Redirects are never followed, and one such answer disables the destination at once. */
+export type TelemetryDestinationDisabledReasonRedirect = OrganizationScope;
+/** Why the destination is disabled: `caller` when a caller disabled it, or the reason the API disabled it automatically (`sustained_failure`, `invalid_address`, or `redirect`). Every automatic disable is reversible with an update that sets `state` to `enabled`. An update that sets `disabled` on a destination that is already disabled keeps its reason. */
+export type TelemetryDestinationDisabledReason =
+  | OrganizationScope
+  | OrganizationScope
+  | OrganizationScope
+  | OrganizationScope;
+/** The API doesn't deliver anything to the telemetry destination. Spans produced while it is disabled aren't delivered later. */
+export interface TelemetryDestinationStateDisabled {
+  type: string;
+  /** Whether a caller or the API disabled the destination and, when the API did, why. Read-only. */
+  reason: TelemetryDestinationDisabledReason;
+}
+/** Whether a telemetry destination receives deliveries. A caller can set either state. The API also disables an enabled destination on its own in some cases. The `reason` of the disabled state says whether a caller or the API disabled the destination and, when the API did, why. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn when the API disables a destination. */
+export type TelemetryDestinationState = OrganizationScope | TelemetryDestinationStateDisabled;
+/** The most recent delivery results that the API records for one signal of a telemetry destination. Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change `updated_at`. The values can lag behind the latest deliveries. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn how the API delivers data and when it disables a destination. */
+export interface TelemetryDestinationSignalDeliveryHealth {
+  /** Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet. */
+  last_success_at: string | null;
+  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error. */
+  last_error: string | null;
+  /** Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails. */
+  last_error_at: string | null;
+}
+/** The most recent delivery results that the API records for a telemetry destination. Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change `updated_at`. The values can lag behind the latest deliveries. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn how the API delivers spans and when it disables a destination. */
+export interface TelemetryDestinationDeliveryHealth {
+  /** The most recent results of the deliveries of spans to this destination. */
+  traces: TelemetryDestinationSignalDeliveryHealth;
+}
+/** The destination covers every workspace of the organization, including the default workspace, archived workspaces, and workspaces created later. It doesn't have a list. */
+export type TelemetryDestinationWorkspacesAll = OrganizationScope;
+/** The destination covers the workspaces on its list, and no others. */
+export type TelemetryDestinationWorkspacesInclude = OrganizationScope;
+/** The destination covers every workspace of the organization except the workspaces on its list. A workspace created later is covered until it is added to the list. */
+export type TelemetryDestinationWorkspacesExclude = OrganizationScope;
+/** Which of the organization's workspaces a telemetry destination covers. Several destinations can cover the same workspace. Each of them receives the workspace's spans while it is enabled. The workspace list of an `include` or `exclude` destination isn't part of the destination object. List the destination's workspaces to read it. Add or remove one workspace at a time, or replace the whole list with an update. A list holds at most 1,000 workspaces. */
+export type TelemetryDestinationWorkspaces =
+  | OrganizationScope
+  | OrganizationScope
+  | OrganizationScope;
+/** An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace's spans go to every enabled destination that covers it. */
+export interface TelemetryDestination {
+  type: string;
+  /** The unique ID of the destination (`tdst_...`). */
+  id: string;
+  /** Human-readable name for the destination. Null when none was set. */
+  display_name: string | null;
+  /** The base URL of the destination's OTLP/HTTP endpoint, exactly as registered. The API appends the per-signal path, such as `/v1/traces`, on delivery, unless `traces.endpoint_url` is set. */
+  endpoint_url: string;
+  /** Names of the registered request headers. Header values are write-only and are never returned. */
+  header_names: TelemetryDestinationHeaderNamesList;
+  /** The destination's settings for the traces it receives. */
+  traces: TelemetryDestinationTraces;
+  /** Whether the destination receives deliveries. */
+  state: TelemetryDestinationState;
+  /** The most recent delivery results for this destination. */
+  delivery_health: TelemetryDestinationDeliveryHealth;
+  /** Time the destination was created. */
+  created_at: string;
+  /** Time of the last change to the destination's configuration or state. Changes to `delivery_health` don't change it. An update that sets a header value always changes it, even when the value is the same as before. Adding or removing a single workspace on the destination's list doesn't change it. An update that changes the list does. */
+  updated_at: string;
+  /** Which of the organization's workspaces the destination covers. */
+  workspaces: TelemetryDestinationWorkspaces;
+}
 export type DataResidencyCreateParamsAllowedInferenceGeosCase0List = Array<
   AllowedInferenceGeo | (string & {})
 >;
@@ -1023,6 +1179,18 @@ export interface ServiceAccountWorkspaceMemberDeleteResponse {
   type: string;
   /** Tagged workspace ID (`wrkspc_...`) named in the delete request. */
   workspace_id: string;
+}
+export interface DeleteTelemetryDestinationRequest {
+  /** ID of the destination (`tdst_...`). */
+  destination_id: string;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+}
+/** Confirmation that a destination was deleted. */
+export interface DeletedTelemetryDestination {
+  type: string;
+  /** ID of the deleted destination (`tdst_...`). */
+  telemetry_destination_id: string;
 }
 export interface DeleteWorkspaceMemberRequest {
   /** ID of the Workspace. */
@@ -1340,12 +1508,16 @@ export interface AnalyticsPluginActivity {
   install_count: number | null;
   /** Number of plugin invocations on the requested day */
   invocation_count: number;
-  /** Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id. */
+  /** ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as `plugin_id` instead. */
+  organization_plugin_id: string | null;
+  /** Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead. */
   plugin_id: string | null;
   /** Name of the plugin */
   plugin_name: string;
   /** Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost & Usage product names; an `office_agent` row's per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`. */
   product?: string | null | undefined;
+  /** Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known. */
+  qualified_plugin_name: string | null;
   /** Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the request grouped by `rbac_group_id`. */
   rbac_group_id?: string | null | undefined;
   /** Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is available. Null if the group has been deleted or its name could not be resolved; `rbac_group_id` remains the stable key. */
@@ -1449,7 +1621,7 @@ export interface AnalyticsSkillActivity {
   /** Total number of times this skill was invoked on the requested day (the skill analog of plugin `invocation_count`). Unlike `distinct_user_count` -- which answers '# of users' -- this is the true '# of uses'. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Null when invocation reporting is not enabled for this organization. Sum across a date range for total uses in the window -- date-range rollup mode (`starting_date`/`ending_date`) returns this sum directly. */
   invocation_count: number | null;
   office_metrics: AnalyticsSkillOfficeMetrics;
-  /** ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier. */
+  /** ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins. */
   plugin_id: string | null;
   /** Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost & Usage product names; an `office_agent` row's per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`. */
   product?: string | null | undefined;
@@ -2187,6 +2359,12 @@ export interface GetSpendLimitIncreaseRequestRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export interface GetTelemetryDestinationRequest {
+  /** ID of the destination (`tdst_...`). */
+  destination_id: string;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+}
 export interface GetUserRequest {
   /** ID of the User. */
   user_id: string;
@@ -2776,6 +2954,46 @@ export interface SpendLimitIncreaseRequestListResponse {
   data: SpendLimitIncreaseRequestListResponseDataList;
   next_page: string | null;
 }
+export type ListTelemetryDestinationsRequestWorkspaceIdsList = Array<string>;
+export interface ListTelemetryDestinationsRequest {
+  /** Number of destinations to return per page, between 1 and 1,000. Defaults to 20. */
+  limit?: number | undefined;
+  /** Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. */
+  page?: string | undefined;
+  /** Return only the destinations that cover at least one of these workspaces (`wrkspc_...`). Send at most 100 IDs, as `workspace_ids[]`. A destination covers a workspace when its `workspaces.type` is `all`, when its `include` list has the workspace, or when its `exclude` list doesn't have it. Destinations in either state can match. An ID that isn't the ID of one of the organization's workspaces doesn't match any destination, not even one whose type is `all`. */
+  workspace_ids__?: ListTelemetryDestinationsRequestWorkspaceIdsList | undefined;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+}
+/** Destinations on this page, newest first. */
+export type ListTelemetryDestinationsResponseDataList = Array<TelemetryDestination>;
+/** A page of the organization's telemetry destinations, newest first. */
+export interface ListTelemetryDestinationsResponse {
+  /** Destinations on this page, newest first. */
+  data: ListTelemetryDestinationsResponseDataList;
+  /** Cursor for the next page. Null on the last page. */
+  next_page: string | null;
+}
+export interface ListTelemetryDestinationWorkspacesRequest {
+  /** ID of the destination (`tdst_...`). */
+  destination_id: string;
+  /** Number of entries to return per page, between 1 and 1,000. Defaults to 20. */
+  limit?: number | undefined;
+  /** Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. */
+  page?: string | undefined;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+}
+/** Entries on this page, newest first. */
+export type ListTelemetryDestinationWorkspacesResponseDataList =
+  Array<TelemetryDestinationWorkspace>;
+/** A page of a telemetry destination's workspace list, newest entry first. */
+export interface ListTelemetryDestinationWorkspacesResponse {
+  /** Entries on this page, newest first. */
+  data: ListTelemetryDestinationWorkspacesResponseDataList;
+  /** Cursor for the next page. Null on the last page. */
+  next_page: string | null;
+}
 /** Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together. Accepted values depend on the organization type: Console and API organizations accept `user`, `developer`, `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`. */
 export type ListUsersRequestRolesList = Array<string>;
 export interface ListUsersRequest {
@@ -2914,6 +3132,22 @@ export interface DeleteRbacGroupMemberResponse {
   /** ID of the User. */
   user_id: string;
 }
+export interface RemoveTelemetryDestinationWorkspaceRequest {
+  /** ID of the destination (`tdst_...`). */
+  destination_id: string;
+  /** ID of the workspace to remove (`wrkspc_...`). */
+  workspace_id: string;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+}
+/** Confirmation that a workspace was removed from a destination's list. */
+export interface DeletedTelemetryDestinationWorkspace {
+  type: string;
+  /** ID of the telemetry destination (`tdst_...`). */
+  telemetry_destination_id: string;
+  /** ID of the workspace that was removed (`wrkspc_...`). */
+  workspace_id: string;
+}
 export interface RemoveUserRequest {
   /** ID of the User. */
   user_id: string;
@@ -2945,6 +3179,28 @@ export interface SetPluginInstallationSettingRequest {
   anthropicVersion?: string | undefined;
   /** The installation setting the target is to hold for this Plugin: one of `required`, `auto_install`, `available`, `not_available`. */
   installation_preference: PluginInstallationPreference | (string & {});
+}
+export interface TestTelemetryDestinationRequest {
+  /** ID of the destination to test (starts with `tdst_`). */
+  destination_id: string;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+}
+/** The destination answered the test span with a 2xx status. */
+export type TelemetryDestinationTestSuccess = OrganizationScope;
+/** The test span was not delivered. */
+export interface TelemetryDestinationTestFailure {
+  type: string;
+  /** A message that describes why the test span was not delivered, including the HTTP status code when the destination returned one. Examples: `HTTP error (status 403)`, `timeout`, `TLS failure`. It has the same form as the destination's `delivery_health.last_error` and never contains the destination's response body, any header value, a network address, or TLS details. */
+  error: string;
+}
+/** The outcome of a test: `success`, or `failure` with the reason. */
+export type TelemetryDestinationTestResult = OrganizationScope | TelemetryDestinationTestFailure;
+/** The result of one test span sent to a destination. */
+export interface TelemetryDestinationTest {
+  type: string;
+  /** How the test went: `success` when the destination answered with a 2xx status, else `failure` with the reason. */
+  result: TelemetryDestinationTestResult;
 }
 export type UpdateApiKeyRequestStatus = "active" | "archived" | "inactive";
 export interface UpdateApiKeyRequest {
@@ -3075,6 +3331,33 @@ export interface UpdateServiceAccountWorkspaceMemberRequest {
   /** New role for the service account in this workspace. */
   workspace_role: NoBillingWorkspaceRoleSchema | (string & {});
 }
+export type UpdateTelemetryDestinationRequestHeadersMap = {
+  [key: string]: string | null | undefined;
+};
+/** Start deliveries to the telemetry destination again. This doesn't reset `delivery_health`. */
+export type TelemetryDestinationStateEnabledParams = OrganizationScope;
+/** Stop deliveries to the telemetry destination. Spans produced while it is disabled aren't delivered later. A destination that is already disabled keeps its `reason`. */
+export type TelemetryDestinationStateDisabledParams = OrganizationScope;
+/** The state to set on a telemetry destination, by `type` alone. A caller can't set the `reason` of a disabled state. Only the API sets it. */
+export type TelemetryDestinationStateParams = OrganizationScope | OrganizationScope;
+export interface UpdateTelemetryDestinationRequest {
+  /** ID of the destination (`tdst_...`). */
+  destination_id: string;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+  /** New human-readable name, 1 to 255 characters. Null clears it. */
+  display_name?: string | null | undefined;
+  /** The new base URL of the destination's OTLP/HTTP endpoint. The same rules as on create apply. A change of hostname or port first removes every registered header, so send the headers for the new endpoint in the same request. When the destination has a `traces.endpoint_url`, such a change must also set `traces.endpoint_url` to a URL with the new hostname and port, or to `null`. A change of the path alone keeps the headers. */
+  endpoint_url?: string | undefined;
+  /** Headers to set or remove. The API merges them into the destination's headers by name. Names compare case-insensitively. A string value sets or replaces that header. A `null` value removes it. Headers that you omit don't change. The field itself can't be `null`. A request that sets a header value must also include `endpoint_url`. The current URL is accepted. The resulting set must stay within the same limits as on create. When the request sets a value, each stored value that it doesn't set counts as 4,096 bytes toward the 16,384-byte limit, because you can't read its real length. So to change one header of a destination that has four or more other headers, send the values of the others again in the same request. */
+  headers?: UpdateTelemetryDestinationRequestHeadersMap | null | undefined;
+  /** The traces settings to change. Omitted settings keep their stored values. `null` sets every traces setting to its create default. */
+  traces?: TelemetryDestinationTracesParams | null | undefined;
+  /** Whether the destination receives deliveries after the update. The field can't be `null`. */
+  state?: TelemetryDestinationStateParams | undefined;
+  /** The new workspace scope, in the same form as on create. The field can't be `null`. The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces. */
+  workspaces?: TelemetryDestinationWorkspacesParams | undefined;
+}
 /** New role for the User. The accepted values depend on the organization type. Console and API organizations accept `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot be assigned through the API. Claude Enterprise organizations accept `user` and `managed`; changing a User's role to `managed` requires the `write:rbac_groups` scope in addition to `write:members`. */
 export type UpdateUserRequestRole =
   | "billing"
@@ -3185,7 +3468,7 @@ export interface ValidatePluginMarketplaceArchiveRequest {
 export interface PluginMarketplaceValidationPluginError {
   /** Why the plugin would be skipped by a synchronization. */
   error: string;
-  /** A stable identifier for the reason -- the value to branch on. */
+  /** A stable identifier for the reason -- the value to branch on. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`. Any other code usually means something to fix, which `error` describes. More codes may be added. */
   error_code: string;
   /** The plugin's name, as its entry in marketplace.json declares it. */
   name: string;
@@ -3194,7 +3477,7 @@ export interface PluginMarketplaceValidationPluginError {
 export type PluginMarketplaceValidationReportPluginErrorsList =
   Array<PluginMarketplaceValidationPluginError>;
 export interface PluginMarketplaceValidationPluginWarning {
-  /** A stable identifier for the kind of warning. */
+  /** A stable identifier for the kind of warning. `message` says what to do, if anything. More codes may be added. */
   error_code: string;
   /** What the warning is about, such as what would be left out and why. */
   message: string;
@@ -3217,7 +3500,7 @@ export interface PluginMarketplaceValidationReport {
   commit_sha: string | null;
   /** Set when nothing could be validated: the repository or archive could not be read, or marketplace.json is missing, malformed or over a limit. Null otherwise. */
   manifest_error: string | null;
-  /** A stable identifier for `manifest_error`; null when that is. */
+  /** A stable identifier for `manifest_error`; null when that is. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`. Any other code usually means something to fix, which `manifest_error` describes. More codes may be added. `marketplace_validate_deadline_exceeded` can recur when plugin sources outside the marketplace are too many or too large. */
   manifest_error_code: string | null;
   /** One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json. */
   plugin_errors: PluginMarketplaceValidationReportPluginErrorsList;
@@ -3276,6 +3559,24 @@ export const addRbacGroupMember: API.OperationMethod<
   span: "AddRbacGroupMember",
 }));
 
+export type AddTelemetryDestinationWorkspaceError = AnthropicOpError;
+/** Add a Telemetry Destination Workspace Add one workspace to a destination's workspace list. Under `include` the workspace's spans start going to the destination. Under `exclude` they stop. A list holds at most 1,000 workspaces. Adding a workspace that is already on the list changes nothing and returns the existing entry. An archived workspace that isn't on the list yet can't be added. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400. To change which workspaces such a destination covers, update its `workspaces`. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination. */
+export const addTelemetryDestinationWorkspace: API.OperationMethod<
+  AddTelemetryDestinationWorkspaceRequest,
+  TelemetryDestinationWorkspace,
+  AddTelemetryDestinationWorkspaceError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c34, 0) as any as S.Schema<AddTelemetryDestinationWorkspaceRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<TelemetryDestinationWorkspace>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddTelemetryDestinationWorkspace",
+}));
+
 export type AddWorkspaceToServiceAccountError = AnthropicOpError;
 /** Add Workspace To Service Account **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](/docs/en/manage-claude/wif-admin-api). Add a service account to a workspace with the given `workspace_role`. Mirror of `POST /workspaces/{workspace_id}/service_accounts`, addressed from the service-account side; both create the same membership. If the service account is already an explicit member of the workspace, its `workspace_role` is replaced with the value supplied here. Archived workspaces return 400. Archived service accounts cannot be added and are rejected. */
 export const addWorkspaceToServiceAccount: API.OperationMethod<
@@ -3284,8 +3585,8 @@ export const addWorkspaceToServiceAccount: API.OperationMethod<
   AddWorkspaceToServiceAccountError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<AddWorkspaceToServiceAccountRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<ServiceAccountWorkspaceMember>,
+  input: __S(1568, __c49, 0) as any as S.Schema<AddWorkspaceToServiceAccountRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<ServiceAccountWorkspaceMember>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3302,8 +3603,8 @@ export const approveSpendLimitIncreaseRequest: API.OperationMethod<
   ApproveSpendLimitIncreaseRequestError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<ApproveSpendLimitIncreaseRequestRequest>,
-  output: __S(1218, __c38, 2) as any as S.Schema<ApproveSpendLimitIncreaseRequestResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<ApproveSpendLimitIncreaseRequestRequest>,
+  output: __S(2082, __c65, 2) as any as S.Schema<ApproveSpendLimitIncreaseRequestResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3320,8 +3621,8 @@ export const archiveFederationIssuer: API.OperationMethod<
   ArchiveFederationIssuerError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<ArchiveFederationIssuerRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<FederationIssuer>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ArchiveFederationIssuerRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<FederationIssuer>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3338,8 +3639,8 @@ export const archiveFederationRule: API.OperationMethod<
   ArchiveFederationRuleError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<ArchiveFederationRuleRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<FederationRule>,
+  input: __S(2976, __c93, 0) as any as S.Schema<ArchiveFederationRuleRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<FederationRule>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3356,8 +3657,8 @@ export const archiveServiceAccount: API.OperationMethod<
   ArchiveServiceAccountError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<ArchiveServiceAccountRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(3456, __c108, 0) as any as S.Schema<ArchiveServiceAccountRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3374,8 +3675,8 @@ export const archiveWorkspace: API.OperationMethod<
   ArchiveWorkspaceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ArchiveWorkspaceRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<Workspace>,
+  input: __S(3872, __c121, 0) as any as S.Schema<ArchiveWorkspaceRequest>,
+  output: __S(3905, __c122, 1) as any as S.Schema<Workspace>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3392,8 +3693,8 @@ export const createExternalKey: API.OperationMethod<
   CreateExternalKeyError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<CreateExternalKeyRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<ExternalKey>,
+  input: __S(4256, __c133, 0) as any as S.Schema<CreateExternalKeyRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<ExternalKey>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3410,8 +3711,8 @@ export const createFederationIssuer: API.OperationMethod<
   CreateFederationIssuerError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<CreateFederationIssuerRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<FederationIssuer>,
+  input: __S(128, __c4, 0) as any as S.Schema<CreateFederationIssuerRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<FederationIssuer>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3428,8 +3729,8 @@ export const createFederationRule: API.OperationMethod<
   CreateFederationRuleError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<CreateFederationRuleRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<FederationRule>,
+  input: __S(544, __c17, 0) as any as S.Schema<CreateFederationRuleRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<FederationRule>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3446,8 +3747,8 @@ export const createInvite: API.OperationMethod<
   CreateInviteError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateInviteRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<InviteSchema>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateInviteRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<InviteSchema>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3457,15 +3758,15 @@ export const createInvite: API.OperationMethod<
 }));
 
 export type CreatePluginError = AnthropicOpError;
-/** Create Plugin Create an organization-owned Plugin and its first version by uploading the version's files. The upload is `multipart/form-data`: the version's files (`files`, each part sent as `files[]`), with an optional `marketplace_id` and `release_notes`. The manifest's `name` becomes the Plugin's `name`, and `display_name`, `description` and `manifest_version` come from the manifest too. `name` may contain lowercase letters (from any alphabet), digits, and hyphens, up to 64 characters. Uppercase letters, spaces, underscores, and other punctuation are rejected. The `name` must be unique within the marketplace: a name already taken returns a 409 with `error_code` `plugin_name_taken` and, when a Plugin holds it, that Plugin's ID in `details.plugin_id`. A Plugin going into the organization's library marketplace is also refused with a 409 when one of its skills has the name of an organization skill that this API does not list: `error_code` `skill_name_taken`, with that name in `details.skill_name`; rename the skill, or remove the organization skill in claude.ai. A 503 with `error_code` `registration_pending` means the Plugin and its version were stored (their IDs are in `details`) but are not yet usable in claude.ai: do not retry the create (the retry would return `plugin_name_taken`); create a version on the stored Plugin instead, which completes it. For a worked example, see [Create a plugin](/docs/en/manage-claude/plugins-api#create-a-plugin) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Create Plugin Create an organization-owned Plugin and its first version by uploading the version's files. The upload is `multipart/form-data`: the version's files (`files`, each part sent as `files[]`), with an optional `marketplace_id` and `release_notes`. The manifest's `name` becomes the Plugin's `name`, and `display_name`, `description` and `manifest_version` come from the manifest too. `name` may contain lowercase letters (from any alphabet), digits, and hyphens, up to 64 characters. Uppercase letters, spaces, underscores, and other punctuation are rejected. The `name` must be unique within the marketplace: a name already taken returns a 409 with `error_code` `plugin_name_taken` and, when a Plugin holds it, that Plugin's ID in `details.plugin_id`. A Plugin going into the organization's library marketplace is also refused with a 409 when one of its skills has the name of an organization skill that this API does not list: `error_code` `skill_name_taken`, with that name in `details.skill_name`; rename the skill, or remove the organization skill in claude.ai. A 503 with `error_code` `registration_pending` means the Plugin and its version were stored (their IDs are in `details`) but are not yet usable in claude.ai: do not retry the create (the retry would return `plugin_name_taken`); create a version on the stored Plugin instead, which completes it. For a worked example, see [Create a plugin](/docs/en/manage-claude/plugins-api#create-a-plugin) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const createPlugin: API.OperationMethod<
   CreatePluginRequest,
   Plugin,
   CreatePluginError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<CreatePluginRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<Plugin>,
+  input: __S(640, __c20, 0) as any as S.Schema<CreatePluginRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3475,15 +3776,15 @@ export const createPlugin: API.OperationMethod<
 }));
 
 export type CreatePluginVersionError = AnthropicOpError;
-/** Create Plugin Version Add a version to an organization-owned Plugin by uploading the new version's files; it becomes the version served to members unless the Plugin's served version has been pinned. The upload is the same `multipart/form-data` as creating a Plugin: the version's files (`files`, each part sent as `files[]`) and optional `release_notes`. The uploaded manifest's `name` must equal the Plugin's `name`. Returns the stored version; read the Plugin back to see which version it serves. Only a Plugin in a `manual` marketplace takes uploads; a Plugin synchronized from a repository gets its versions from the repository. When the Plugin is in the organization's library marketplace, a version that adds a skill with the name of an organization skill that this API does not list is refused with a 409: `error_code` `skill_name_taken`, with that name in `details.skill_name`. A 503 with `error_code` `registration_pending` means the version was stored but is not yet usable; a later version create on the Plugin completes it. For a worked example, see [Create a version](/docs/en/manage-claude/plugins-api#create-a-version) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Create Plugin Version Add a version to an organization-owned Plugin by uploading the new version's files; it becomes the version served to members unless the Plugin's served version has been pinned. The upload is the same `multipart/form-data` as creating a Plugin: the version's files (`files`, each part sent as `files[]`) and optional `release_notes`. The uploaded manifest's `name` must equal the Plugin's `name`. Returns the stored version; read the Plugin back to see which version it serves. Only a Plugin in a `manual` marketplace takes uploads; a Plugin synchronized from a repository gets its versions from the repository. When the Plugin is in the organization's library marketplace, a version that adds a skill with the name of an organization skill that this API does not list is refused with a 409: `error_code` `skill_name_taken`, with that name in `details.skill_name`. A 503 with `error_code` `registration_pending` means the version was stored but is not yet usable; a later version create on the Plugin completes it. For a worked example, see [Create a version](/docs/en/manage-claude/plugins-api#create-a-version) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const createPluginVersion: API.OperationMethod<
   CreatePluginVersionRequest,
   PluginVersion,
   CreatePluginVersionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CreatePluginVersionRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<PluginVersion>,
+  input: __S(768, __c24, 0) as any as S.Schema<CreatePluginVersionRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<PluginVersion>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3500,8 +3801,8 @@ export const createRbacGroup: API.OperationMethod<
   CreateRbacGroupError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<CreateRbacGroupRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<RbacGroup>,
+  input: __S(832, __c26, 0) as any as S.Schema<CreateRbacGroupRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<RbacGroup>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3518,8 +3819,8 @@ export const createServiceAccount: API.OperationMethod<
   CreateServiceAccountError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateServiceAccountRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(896, __c28, 0) as any as S.Schema<CreateServiceAccountRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3536,14 +3837,32 @@ export const createServiceAccountWorkspaceMember: API.OperationMethod<
   CreateServiceAccountWorkspaceMemberError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreateServiceAccountWorkspaceMemberRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<ServiceAccountWorkspaceMember>,
+  input: __S(928, __c29, 0) as any as S.Schema<CreateServiceAccountWorkspaceMemberRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<ServiceAccountWorkspaceMember>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateServiceAccountWorkspaceMember",
+}));
+
+export type CreateTelemetryDestinationError = AnthropicOpError;
+/** Create a Telemetry Destination Register an OpenTelemetry destination for the organization. The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) to learn more about adding a destination. */
+export const createTelemetryDestination: API.OperationMethod<
+  CreateTelemetryDestinationRequest,
+  TelemetryDestination,
+  CreateTelemetryDestinationError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(960, __c30, 0) as any as S.Schema<CreateTelemetryDestinationRequest>,
+  output: __S(1027, __c32, 3) as any as S.Schema<TelemetryDestination>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateTelemetryDestination",
 }));
 
 export type CreateWorkspaceError = AnthropicOpError;
@@ -3554,8 +3873,8 @@ export const createWorkspace: API.OperationMethod<
   CreateWorkspaceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(577, __c18, 1) as any as S.Schema<CreateWorkspaceRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<Workspace>,
+  input: __S(1057, __c33, 1) as any as S.Schema<CreateWorkspaceRequest>,
+  output: __S(3905, __c122, 1) as any as S.Schema<Workspace>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3572,8 +3891,8 @@ export const createWorkspaceMember: API.OperationMethod<
   CreateWorkspaceMemberError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<CreateWorkspaceMemberRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<WorkspaceMemberSchema>,
+  input: __S(1152, __c36, 0) as any as S.Schema<CreateWorkspaceMemberRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<WorkspaceMemberSchema>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3590,8 +3909,8 @@ export const deleteAdminApiKey: API.OperationMethod<
   DeleteAdminApiKeyError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(673, __c21, 1) as any as S.Schema<DeleteAdminApiKeyRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<DeletedApiKey>,
+  input: __S(1217, __c38, 1) as any as S.Schema<DeleteAdminApiKeyRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeletedApiKey>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3608,8 +3927,8 @@ export const deleteExternalKey: API.OperationMethod<
   DeleteExternalKeyError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteExternalKeyRequest>,
-  output: __S(769, __c24, 1) as any as S.Schema<DeleteExternalKeyResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteExternalKeyRequest>,
+  output: __S(1249, __c39, 1) as any as S.Schema<DeleteExternalKeyResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3626,8 +3945,8 @@ export const deleteInvite: API.OperationMethod<
   DeleteInviteError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteInviteRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<DeleteInviteResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteInviteRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<DeleteInviteResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3637,15 +3956,15 @@ export const deleteInvite: API.OperationMethod<
 }));
 
 export type DeletePluginError = AnthropicOpError;
-/** Delete Plugin Permanently delete a Plugin and every version it holds, exactly as when an administrator deletes it in claude.ai. The Plugin may belong to the organization or to a member, including a member who has since left the organization. Do not delete a Plugin only because your pipeline did not create it: a member or an administrator might have added it in claude.ai. An organization-owned Plugin's installation settings go with it; a member-owned Plugin's shares are withdrawn and its owner no longer has it. To take an organization-owned Plugin out of use reversibly, set its organization-wide installation setting to `not_available` instead (and remove or change any group settings, which override it for their members). Only a Plugin in a `manual` marketplace can be deleted here; one synchronized from a repository is removed by removing it from the repository (400). **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Delete Plugin Permanently delete a Plugin and every version it holds, exactly as when an administrator deletes it in claude.ai. The Plugin may belong to the organization or to a member, including a member who has since left the organization. Do not delete a Plugin only because your pipeline did not create it: a member or an administrator might have added it in claude.ai. An organization-owned Plugin's installation settings go with it; a member-owned Plugin's shares are withdrawn and its owner no longer has it. To take an organization-owned Plugin out of use reversibly, set its organization-wide installation setting to `not_available` instead (and remove or change any group settings, which override it for their members). Only a Plugin in a `manual` marketplace can be deleted here; one synchronized from a repository is removed by removing it from the repository (400). **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const deletePlugin: API.OperationMethod<
   DeletePluginRequest,
   PluginDeleted,
   DeletePluginError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeletePluginRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<PluginDeleted>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DeletePluginRequest>,
+  output: __S(1313, __c41, 1) as any as S.Schema<PluginDeleted>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3662,8 +3981,8 @@ export const deleteRbacGroup: API.OperationMethod<
   DeleteRbacGroupError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<DeleteRbacGroupRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<DeleteRbacGroupResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<DeleteRbacGroupRequest>,
+  output: __S(1345, __c42, 1) as any as S.Schema<DeleteRbacGroupResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3680,14 +3999,32 @@ export const deleteServiceAccountWorkspaceMember: API.OperationMethod<
   DeleteServiceAccountWorkspaceMemberError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteServiceAccountWorkspaceMemberRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<ServiceAccountWorkspaceMemberDeleteResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteServiceAccountWorkspaceMemberRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<ServiceAccountWorkspaceMemberDeleteResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteServiceAccountWorkspaceMember",
+}));
+
+export type DeleteTelemetryDestinationError = AnthropicOpError;
+/** Delete a Telemetry Destination Delete a destination and its workspace list. The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can't be read, listed, or restored. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn more about managing a destination. */
+export const deleteTelemetryDestination: API.OperationMethod<
+  DeleteTelemetryDestinationRequest,
+  DeletedTelemetryDestination,
+  DeleteTelemetryDestinationError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1440, __c45, 0) as any as S.Schema<DeleteTelemetryDestinationRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<DeletedTelemetryDestination>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteTelemetryDestination",
 }));
 
 export type DeleteWorkspaceMemberError = AnthropicOpError;
@@ -3698,8 +4035,8 @@ export const deleteWorkspaceMember: API.OperationMethod<
   DeleteWorkspaceMemberError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteWorkspaceMemberRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<DeleteWorkspaceMemberResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DeleteWorkspaceMemberRequest>,
+  output: __S(1473, __c46, 1) as any as S.Schema<DeleteWorkspaceMemberResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3716,8 +4053,8 @@ export const denySpendLimitIncreaseRequest: API.OperationMethod<
   DenySpendLimitIncreaseRequestError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DenySpendLimitIncreaseRequestRequest>,
-  output: __S(1024, __c32, 0) as any as S.Schema<SpendLimitIncreaseRequestSchema>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DenySpendLimitIncreaseRequestRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<SpendLimitIncreaseRequestSchema>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3736,8 +4073,8 @@ export const getAnalyticsArtifacts: API.PaginatedOperationMethod<
   AnalyticsArtifactActivity
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1056, __c33, 0) as any as S.Schema<GetAnalyticsArtifactsRequest>,
-    output: __S(1059, __c33, 3) as any as S.Schema<AnalyticsArtifactsResponse>,
+    input: __S(1632, __c51, 0) as any as S.Schema<GetAnalyticsArtifactsRequest>,
+    output: __S(1635, __c51, 3) as any as S.Schema<AnalyticsArtifactsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3765,8 +4102,8 @@ export const getAnalyticsChatProjects: API.PaginatedOperationMethod<
   AnalyticsProjectActivity
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1120, __c35, 0) as any as S.Schema<GetAnalyticsChatProjectsRequest>,
-    output: __S(1123, __c35, 3) as any as S.Schema<AnalyticsProjectsResponse>,
+    input: __S(1696, __c53, 0) as any as S.Schema<GetAnalyticsChatProjectsRequest>,
+    output: __S(1699, __c53, 3) as any as S.Schema<AnalyticsProjectsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3794,8 +4131,8 @@ export const getAnalyticsConnectors: API.PaginatedOperationMethod<
   AnalyticsConnectorActivity
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1184, __c37, 0) as any as S.Schema<GetAnalyticsConnectorsRequest>,
-    output: __S(1191, __c37, 7) as any as S.Schema<AnalyticsConnectorsResponse>,
+    input: __S(1760, __c55, 0) as any as S.Schema<GetAnalyticsConnectorsRequest>,
+    output: __S(1767, __c55, 7) as any as S.Schema<AnalyticsConnectorsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3823,8 +4160,8 @@ export const getAnalyticsPlugins: API.PaginatedOperationMethod<
   AnalyticsPluginActivity
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1280, __c40, 0) as any as S.Schema<GetAnalyticsPluginsRequest>,
-    output: __S(1284, __c40, 4) as any as S.Schema<AnalyticsPluginsResponse>,
+    input: __S(1792, __c56, 0) as any as S.Schema<GetAnalyticsPluginsRequest>,
+    output: __S(1796, __c56, 4) as any as S.Schema<AnalyticsPluginsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3852,8 +4189,8 @@ export const getAnalyticsSkills: API.PaginatedOperationMethod<
   AnalyticsSkillActivity
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1312, __c41, 0) as any as S.Schema<GetAnalyticsSkillsRequest>,
-    output: __S(1319, __c41, 7) as any as S.Schema<AnalyticsSkillsResponse>,
+    input: __S(1824, __c57, 0) as any as S.Schema<GetAnalyticsSkillsRequest>,
+    output: __S(1831, __c57, 7) as any as S.Schema<AnalyticsSkillsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3881,8 +4218,8 @@ export const getAnalyticsSummaries: API.PaginatedOperationMethod<
   AnalyticsSingleDayActivitySummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1344, __c42, 0) as any as S.Schema<GetAnalyticsSummariesRequest>,
-    output: __S(1347, __c42, 3) as any as S.Schema<AnalyticsActivitySummaryResponse>,
+    input: __S(1856, __c58, 0) as any as S.Schema<GetAnalyticsSummariesRequest>,
+    output: __S(1859, __c58, 3) as any as S.Schema<AnalyticsActivitySummaryResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3910,8 +4247,8 @@ export const getAnalyticsUsers: API.PaginatedOperationMethod<
   AnalyticsUserActivity
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1376, __c43, 0) as any as S.Schema<GetAnalyticsUsersRequest>,
-    output: __S(1392, __c43, 16) as any as S.Schema<AnalyticsUsersResponse>,
+    input: __S(1888, __c59, 0) as any as S.Schema<GetAnalyticsUsersRequest>,
+    output: __S(1904, __c59, 16) as any as S.Schema<AnalyticsUsersResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3937,8 +4274,8 @@ export const getApiKey: API.OperationMethod<
   GetApiKeyError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetApiKeyRequest>,
-  output: __S(1441, __c45, 1) as any as S.Schema<ApiKey>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetApiKeyRequest>,
+  output: __S(1953, __c61, 1) as any as S.Schema<ApiKey>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3955,8 +4292,8 @@ export const getComplianceSettings: API.OperationMethod<
   GetComplianceSettingsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetComplianceSettingsRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<ComplianceSettings>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetComplianceSettingsRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<ComplianceSettings>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3973,8 +4310,8 @@ export const getCurrentOrganization: API.OperationMethod<
   GetCurrentOrganizationError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetCurrentOrganizationRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<OrganizationSchema>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetCurrentOrganizationRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<OrganizationSchema>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3991,8 +4328,8 @@ export const getExternalKey: API.OperationMethod<
   GetExternalKeyError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetExternalKeyRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<ExternalKey>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetExternalKeyRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<ExternalKey>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4009,8 +4346,8 @@ export const getFederationIssuer: API.OperationMethod<
   GetFederationIssuerError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetFederationIssuerRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<FederationIssuer>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetFederationIssuerRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<FederationIssuer>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4027,8 +4364,8 @@ export const getFederationRule: API.OperationMethod<
   GetFederationRuleError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetFederationRuleRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<FederationRule>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetFederationRuleRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<FederationRule>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4045,8 +4382,8 @@ export const getInvite: API.OperationMethod<
   GetInviteError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetInviteRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<InviteSchema>,
+  input: __S(2240, __c70, 0) as any as S.Schema<GetInviteRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<InviteSchema>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4065,8 +4402,8 @@ export const getOrganizationRateLimits: API.PaginatedOperationMethod<
   RateLimit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1760, __c55, 0) as any as S.Schema<GetOrganizationRateLimitsRequest>,
-    output: __S(1765, __c55, 5) as any as S.Schema<RateLimitListResponse>,
+    input: __S(2272, __c71, 0) as any as S.Schema<GetOrganizationRateLimitsRequest>,
+    output: __S(2277, __c71, 5) as any as S.Schema<RateLimitListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4085,15 +4422,15 @@ export const getOrganizationRateLimits: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetPluginError = AnthropicOpError;
-/** Get Plugin Retrieve a Plugin by ID. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Get Plugin Retrieve a Plugin by ID. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getPlugin: API.OperationMethod<
   GetPluginRequest,
   Plugin,
   GetPluginError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetPluginRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<Plugin>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetPluginRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4103,15 +4440,15 @@ export const getPlugin: API.OperationMethod<
 }));
 
 export type GetPluginMarketplaceError = AnthropicOpError;
-/** Get Plugin Marketplace Retrieve a plugin marketplace by ID. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Get Plugin Marketplace Retrieve a plugin marketplace by ID. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getPluginMarketplace: API.OperationMethod<
   GetPluginMarketplaceRequest,
   PluginMarketplace,
   GetPluginMarketplaceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetPluginMarketplaceRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<PluginMarketplace>,
+  input: __S(2336, __c73, 0) as any as S.Schema<GetPluginMarketplaceRequest>,
+  output: __S(2368, __c74, 0) as any as S.Schema<PluginMarketplace>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4121,15 +4458,15 @@ export const getPluginMarketplace: API.OperationMethod<
 }));
 
 export type GetPluginVersionError = AnthropicOpError;
-/** Get Plugin Version Retrieve one version of a Plugin by its ID, or the Plugin's newest version. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Get Plugin Version Retrieve one version of a Plugin by its ID, or the Plugin's newest version. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getPluginVersion: API.OperationMethod<
   GetPluginVersionRequest,
   PluginVersion,
   GetPluginVersionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetPluginVersionRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<PluginVersion>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetPluginVersionRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<PluginVersion>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4139,15 +4476,15 @@ export const getPluginVersion: API.OperationMethod<
 }));
 
 export type GetPluginVersionContentError = AnthropicOpError;
-/** Download Plugin Version Archive Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed. The response body is the archive (`Content-Type: application/zip`), sent as an attachment whose filename is derived from the Plugin's name; name saved files from the IDs in the request path, since that filename is not unique. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. Every read scope above (`read:plugins`, `read:org_audit`, and `read:compliance_org_data`) can download the files of plugins in members' personal marketplaces, including files that claude.ai's admin settings do not show, and a `read:org_audit` or `read:compliance_org_data` key created for all of your parent organization's linked organizations can do this in any organization under it that has access to this API, by passing `organization_id`. The Compliance API activity feed can record such a download as a `claude_plugin_archive_accessed` event, which identifies the key, the plugin, the version, and the member. It does so only while activity events are captured for the plugin's organization, and a record is not guaranteed even then. The files are served whether or not the download is recorded. Downloads of organization-owned plugins are not recorded. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Download Plugin Version Archive Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed. The response body is the archive (`Content-Type: application/zip`), sent as an attachment whose filename is derived from the Plugin's name; name saved files from the IDs in the request path, since that filename is not unique. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. Every read scope above (`read:plugins`, `read:org_audit`, and `read:compliance_org_data`) can download the files of plugins in members' personal marketplaces, including files that claude.ai's admin settings do not show, and a `read:org_audit` or `read:compliance_org_data` key created for all of your parent organization's linked organizations can do this in any organization under it that has access to this API, by passing `organization_id`. The Compliance API activity feed can record such a download as a `claude_plugin_archive_accessed` event, which identifies the key, the plugin, the version, and the member. It does so only while activity events are captured for the plugin's organization, and a record is not guaranteed even then. The files are served whether or not the download is recorded. Downloads of organization-owned plugins are not recorded. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const getPluginVersionContent: API.OperationMethod<
   GetPluginVersionContentRequest,
   GetPluginVersionContentResponse,
   GetPluginVersionContentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetPluginVersionContentRequest>,
-  output: __S(1921, __c60, 1) as any as S.Schema<GetPluginVersionContentResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetPluginVersionContentRequest>,
+  output: __S(2433, __c76, 1) as any as S.Schema<GetPluginVersionContentResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4164,8 +4501,8 @@ export const getRbacGroup: API.OperationMethod<
   GetRbacGroupError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetRbacGroupRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<RbacGroup>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetRbacGroupRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<RbacGroup>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4182,8 +4519,8 @@ export const getRbacRole: API.OperationMethod<
   GetRbacRoleError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetRbacRoleRequest>,
-  output: __S(2016, __c63, 0) as any as S.Schema<RbacRole>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetRbacRoleRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<RbacRole>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4200,8 +4537,8 @@ export const getServiceAccount: API.OperationMethod<
   GetServiceAccountError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetServiceAccountRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(2624, __c82, 0) as any as S.Schema<GetServiceAccountRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4218,8 +4555,8 @@ export const getServiceAccountWorkspaceMember: API.OperationMethod<
   GetServiceAccountWorkspaceMemberError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetServiceAccountWorkspaceMemberRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<ServiceAccountWorkspaceMember>,
+  input: __S(2656, __c83, 0) as any as S.Schema<GetServiceAccountWorkspaceMemberRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<ServiceAccountWorkspaceMember>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4236,8 +4573,8 @@ export const getSpendLimitIncreaseRequest: API.OperationMethod<
   GetSpendLimitIncreaseRequestError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetSpendLimitIncreaseRequestRequest>,
-  output: __S(1024, __c32, 0) as any as S.Schema<SpendLimitIncreaseRequestSchema>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetSpendLimitIncreaseRequestRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<SpendLimitIncreaseRequestSchema>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4246,12 +4583,30 @@ export const getSpendLimitIncreaseRequest: API.OperationMethod<
   span: "GetSpendLimitIncreaseRequest",
 }));
 
+export type GetTelemetryDestinationError = AnthropicOpError;
+/** Retrieve a Telemetry Destination Read a destination's configuration, state, and most recent delivery results. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn how the API delivers spans and when it disables a destination. */
+export const getTelemetryDestination: API.OperationMethod<
+  GetTelemetryDestinationRequest,
+  TelemetryDestination,
+  GetTelemetryDestinationError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2720, __c85, 0) as any as S.Schema<GetTelemetryDestinationRequest>,
+  output: __S(1027, __c32, 3) as any as S.Schema<TelemetryDestination>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTelemetryDestination",
+}));
+
 export type GetUserError = AnthropicOpError;
 /** Get User Retrieve a member of the organization by user ID. */
 export const getUser: API.OperationMethod<GetUserRequest, User, GetUserError, AnthropicOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(2272, __c71, 0) as any as S.Schema<GetUserRequest>,
-    output: __S(2304, __c72, 0) as any as S.Schema<User>,
+    input: __S(2752, __c86, 0) as any as S.Schema<GetUserRequest>,
+    output: __S(2784, __c87, 0) as any as S.Schema<User>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4268,8 +4623,8 @@ export const getWorkspace: API.OperationMethod<
   GetWorkspaceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<GetWorkspaceRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<Workspace>,
+  input: __S(2816, __c88, 0) as any as S.Schema<GetWorkspaceRequest>,
+  output: __S(3905, __c122, 1) as any as S.Schema<Workspace>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4286,8 +4641,8 @@ export const getWorkspaceMember: API.OperationMethod<
   GetWorkspaceMemberError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<GetWorkspaceMemberRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<WorkspaceMemberSchema>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetWorkspaceMemberRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<WorkspaceMemberSchema>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -4306,8 +4661,8 @@ export const getWorkspaceRateLimits: API.PaginatedOperationMethod<
   WorkspaceRateLimit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2400, __c75, 0) as any as S.Schema<GetWorkspaceRateLimitsRequest>,
-    output: __S(2402, __c75, 2) as any as S.Schema<WorkspaceRateLimitListResponse>,
+    input: __S(2880, __c90, 0) as any as S.Schema<GetWorkspaceRateLimitsRequest>,
+    output: __S(2882, __c90, 2) as any as S.Schema<WorkspaceRateLimitListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4335,8 +4690,8 @@ export const listApiKeys: API.PaginatedOperationMethod<
   ApiKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2464, __c77, 0) as any as S.Schema<ListApiKeysRequest>,
-    output: __S(2466, __c77, 2) as any as S.Schema<ListResponseApiKey>,
+    input: __S(2944, __c92, 0) as any as S.Schema<ListApiKeysRequest>,
+    output: __S(2946, __c92, 2) as any as S.Schema<ListResponseApiKey>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4365,8 +4720,8 @@ export const listEffectiveSpendLimits: API.PaginatedOperationMethod<
   SpendSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2496, __c78, 0) as any as S.Schema<ListEffectiveSpendLimitsRequest>,
-    output: __S(2498, __c78, 2) as any as S.Schema<ListEffectiveSpendLimitsResponse>,
+    input: __S(3104, __c97, 0) as any as S.Schema<ListEffectiveSpendLimitsRequest>,
+    output: __S(3106, __c97, 2) as any as S.Schema<ListEffectiveSpendLimitsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4394,8 +4749,8 @@ export const listExternalKeys: API.PaginatedOperationMethod<
   ExternalKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2528, __c79, 0) as any as S.Schema<ListExternalKeysRequest>,
-    output: __S(2530, __c79, 2) as any as S.Schema<ExternalKeyListResponse>,
+    input: __S(3136, __c98, 0) as any as S.Schema<ListExternalKeysRequest>,
+    output: __S(3138, __c98, 2) as any as S.Schema<ExternalKeyListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4423,8 +4778,8 @@ export const listFederationIssuers: API.PaginatedOperationMethod<
   FederationIssuer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2560, __c80, 0) as any as S.Schema<ListFederationIssuersRequest>,
-    output: __S(2562, __c80, 2) as any as S.Schema<FederationIssuerListResponse>,
+    input: __S(3168, __c99, 0) as any as S.Schema<ListFederationIssuersRequest>,
+    output: __S(3170, __c99, 2) as any as S.Schema<FederationIssuerListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4452,8 +4807,8 @@ export const listFederationRules: API.PaginatedOperationMethod<
   FederationRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2592, __c81, 0) as any as S.Schema<ListFederationRulesRequest>,
-    output: __S(2594, __c81, 2) as any as S.Schema<FederationRuleListResponse>,
+    input: __S(3200, __c100, 0) as any as S.Schema<ListFederationRulesRequest>,
+    output: __S(3202, __c100, 2) as any as S.Schema<FederationRuleListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4481,8 +4836,8 @@ export const listFederationRuleWorkspaces: API.PaginatedOperationMethod<
   FederationRuleWorkspace
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2688, __c84, 0) as any as S.Schema<ListFederationRuleWorkspacesRequest>,
-    output: __S(2690, __c84, 2) as any as S.Schema<FederationRuleWorkspaceListResponse>,
+    input: __S(3232, __c101, 0) as any as S.Schema<ListFederationRuleWorkspacesRequest>,
+    output: __S(3234, __c101, 2) as any as S.Schema<FederationRuleWorkspaceListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4510,8 +4865,8 @@ export const listInvites: API.PaginatedOperationMethod<
   InviteSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2720, __c85, 0) as any as S.Schema<ListInvitesRequest>,
-    output: __S(2722, __c85, 2) as any as S.Schema<ListResponseInviteSchema>,
+    input: __S(3264, __c102, 0) as any as S.Schema<ListInvitesRequest>,
+    output: __S(3266, __c102, 2) as any as S.Schema<ListResponseInviteSchema>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4531,7 +4886,7 @@ export const listInvites: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginInstallationSettingsError = AnthropicOpError;
-/** List Plugin Installation Settings List an organization-owned Plugin's installation settings, which say which members it is for, most recently created first. The list holds the Plugin's own organization-wide setting (absent while the Plugin inherits its marketplace's default) and each RBAC Group's own setting. A member-owned Plugin has shares instead, so this path returns 404 for one. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugin Installation Settings List an organization-owned Plugin's installation settings, which say which members it is for, most recently created first. The list holds the Plugin's own organization-wide setting (absent while the Plugin inherits its marketplace's default) and each RBAC Group's own setting. A member-owned Plugin has shares instead, so this path returns 404 for one. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPluginInstallationSettings: API.PaginatedOperationMethod<
   ListPluginInstallationSettingsRequest,
   PluginInstallationSettingList,
@@ -4540,8 +4895,8 @@ export const listPluginInstallationSettings: API.PaginatedOperationMethod<
   PluginInstallationSetting
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2752, __c86, 0) as any as S.Schema<ListPluginInstallationSettingsRequest>,
-    output: __S(2754, __c86, 2) as any as S.Schema<PluginInstallationSettingList>,
+    input: __S(3296, __c103, 0) as any as S.Schema<ListPluginInstallationSettingsRequest>,
+    output: __S(3298, __c103, 2) as any as S.Schema<PluginInstallationSettingList>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4560,7 +4915,7 @@ export const listPluginInstallationSettings: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginMarketplacesError = AnthropicOpError;
-/** List Plugin Marketplaces List the plugin marketplaces Plugins live in, newest first: the organization's own and its members' personal ones. Plugin marketplaces are created, connected to a repository and deleted in claude.ai, not through this API. The organization's library marketplace, the organization-owned `manual` marketplace that uploads go to when no marketplace is named, is created the first time something is put in it and is listed from then on. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugin Marketplaces List the plugin marketplaces Plugins live in, newest first: the organization's own and its members' personal ones. Plugin marketplaces are created, connected to a repository and deleted in claude.ai, not through this API. The organization's library marketplace, the organization-owned `manual` marketplace that uploads go to when no marketplace is named, is created the first time something is put in it and is listed from then on. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPluginMarketplaces: API.PaginatedOperationMethod<
   ListPluginMarketplacesRequest,
   PluginMarketplaceList,
@@ -4569,8 +4924,8 @@ export const listPluginMarketplaces: API.PaginatedOperationMethod<
   PluginMarketplace
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2816, __c88, 0) as any as S.Schema<ListPluginMarketplacesRequest>,
-    output: __S(2818, __c88, 2) as any as S.Schema<PluginMarketplaceList>,
+    input: __S(3360, __c105, 0) as any as S.Schema<ListPluginMarketplacesRequest>,
+    output: __S(3362, __c105, 2) as any as S.Schema<PluginMarketplaceList>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4589,7 +4944,7 @@ export const listPluginMarketplaces: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginsError = AnthropicOpError;
-/** List Plugins List the Plugins created under the organization, newest first: those in the organization's own plugin marketplaces and those in members' personal plugin marketplaces. Plugins in members' personal marketplaces are listed with the same detail as the organization's own, and their files can be downloaded through the version archive endpoint. Those downloads can be recorded on the Compliance API activity feed; the version archive endpoint says when. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugins List the Plugins created under the organization, newest first: those in the organization's own plugin marketplaces and those in members' personal plugin marketplaces. Plugins in members' personal marketplaces are listed with the same detail as the organization's own, and their files can be downloaded through the version archive endpoint. Those downloads can be recorded on the Compliance API activity feed; the version archive endpoint says when. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPlugins: API.PaginatedOperationMethod<
   ListPluginsRequest,
   PluginList,
@@ -4598,8 +4953,8 @@ export const listPlugins: API.PaginatedOperationMethod<
   Plugin
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2848, __c89, 0) as any as S.Schema<ListPluginsRequest>,
-    output: __S(2850, __c89, 2) as any as S.Schema<PluginList>,
+    input: __S(3392, __c106, 0) as any as S.Schema<ListPluginsRequest>,
+    output: __S(3394, __c106, 2) as any as S.Schema<PluginList>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4618,7 +4973,7 @@ export const listPlugins: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginSharesError = AnthropicOpError;
-/** List Plugin Shares List the shares the owner of a member-owned Plugin has given -- to every member of the organization, to an RBAC Group, or to one member -- most recently granted first. Shares are read-only in this API: members give and withdraw them in claude.ai. The Plugin's `owner` gave each share listed. An organization-owned Plugin has installation settings instead of shares, so this path returns 404 for one. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugin Shares List the shares the owner of a member-owned Plugin has given -- to every member of the organization, to an RBAC Group, or to one member -- most recently granted first. Shares are read-only in this API: members give and withdraw them in claude.ai. The Plugin's `owner` gave each share listed. An organization-owned Plugin has installation settings instead of shares, so this path returns 404 for one. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPluginShares: API.PaginatedOperationMethod<
   ListPluginSharesRequest,
   PluginShareList,
@@ -4627,8 +4982,8 @@ export const listPluginShares: API.PaginatedOperationMethod<
   PluginShare
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2880, __c90, 0) as any as S.Schema<ListPluginSharesRequest>,
-    output: __S(2883, __c90, 3) as any as S.Schema<PluginShareList>,
+    input: __S(3424, __c107, 0) as any as S.Schema<ListPluginSharesRequest>,
+    output: __S(3427, __c107, 3) as any as S.Schema<PluginShareList>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4647,7 +5002,7 @@ export const listPluginShares: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginVersionsError = AnthropicOpError;
-/** List Plugin Versions List a Plugin's versions, newest first. The first item of the first page is the version the Plugin's `latest_version_id` refers to. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** List Plugin Versions List a Plugin's versions, newest first. The first item of the first page is the version the Plugin's `latest_version_id` refers to. **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled. **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const listPluginVersions: API.PaginatedOperationMethod<
   ListPluginVersionsRequest,
   PluginVersionList,
@@ -4656,8 +5011,8 @@ export const listPluginVersions: API.PaginatedOperationMethod<
   PluginVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2912, __c91, 0) as any as S.Schema<ListPluginVersionsRequest>,
-    output: __S(2914, __c91, 2) as any as S.Schema<PluginVersionList>,
+    input: __S(3520, __c110, 0) as any as S.Schema<ListPluginVersionsRequest>,
+    output: __S(3522, __c110, 2) as any as S.Schema<PluginVersionList>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4685,8 +5040,8 @@ export const listRbacGroupMembers: API.PaginatedOperationMethod<
   RbacGroupMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2944, __c92, 0) as any as S.Schema<ListRbacGroupMembersRequest>,
-    output: __S(2946, __c92, 2) as any as S.Schema<RbacGroupMemberList>,
+    input: __S(3552, __c111, 0) as any as S.Schema<ListRbacGroupMembersRequest>,
+    output: __S(3554, __c111, 2) as any as S.Schema<RbacGroupMemberList>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4714,8 +5069,8 @@ export const listRbacGroups: API.PaginatedOperationMethod<
   RbacGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2976, __c93, 0) as any as S.Schema<ListRbacGroupsRequest>,
-    output: __S(2978, __c93, 2) as any as S.Schema<RbacGroupList>,
+    input: __S(3584, __c112, 0) as any as S.Schema<ListRbacGroupsRequest>,
+    output: __S(3586, __c112, 2) as any as S.Schema<RbacGroupList>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4743,8 +5098,8 @@ export const listRbacRolePermissions: API.PaginatedOperationMethod<
   RbacRolePermission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3008, __c94, 0) as any as S.Schema<ListRbacRolePermissionsRequest>,
-    output: __S(3011, __c94, 3) as any as S.Schema<RbacRolePermissionList>,
+    input: __S(3616, __c113, 0) as any as S.Schema<ListRbacRolePermissionsRequest>,
+    output: __S(3619, __c113, 3) as any as S.Schema<RbacRolePermissionList>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4772,8 +5127,8 @@ export const listRbacRoles: API.PaginatedOperationMethod<
   RbacRole
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3104, __c97, 0) as any as S.Schema<ListRbacRolesRequest>,
-    output: __S(3106, __c97, 2) as any as S.Schema<RbacRoleList>,
+    input: __S(3648, __c114, 0) as any as S.Schema<ListRbacRolesRequest>,
+    output: __S(3650, __c114, 2) as any as S.Schema<RbacRoleList>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4801,8 +5156,8 @@ export const listServiceAccounts: API.PaginatedOperationMethod<
   ServiceAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3136, __c98, 0) as any as S.Schema<ListServiceAccountsRequest>,
-    output: __S(3138, __c98, 2) as any as S.Schema<ServiceAccountListResponse>,
+    input: __S(3680, __c115, 0) as any as S.Schema<ListServiceAccountsRequest>,
+    output: __S(3682, __c115, 2) as any as S.Schema<ServiceAccountListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4830,8 +5185,8 @@ export const listServiceAccountWorkspaceMembers: API.PaginatedOperationMethod<
   ServiceAccountWorkspaceMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3168, __c99, 0) as any as S.Schema<ListServiceAccountWorkspaceMembersRequest>,
-    output: __S(3201, __c100, 1) as any as S.Schema<ServiceAccountWorkspaceMemberListResponse>,
+    input: __S(3712, __c116, 0) as any as S.Schema<ListServiceAccountWorkspaceMembersRequest>,
+    output: __S(3745, __c117, 1) as any as S.Schema<ServiceAccountWorkspaceMemberListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4859,14 +5214,72 @@ export const listSpendLimitIncreaseRequests: API.PaginatedOperationMethod<
   SpendLimitIncreaseRequestSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3232, __c101, 0) as any as S.Schema<ListSpendLimitIncreaseRequestsRequest>,
-    output: __S(3234, __c101, 2) as any as S.Schema<SpendLimitIncreaseRequestListResponse>,
+    input: __S(3776, __c118, 0) as any as S.Schema<ListSpendLimitIncreaseRequestsRequest>,
+    output: __S(3778, __c118, 2) as any as S.Schema<SpendLimitIncreaseRequestListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListSpendLimitIncreaseRequests",
+    pagination: {
+      mode: "cursor",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListTelemetryDestinationsError = AnthropicOpError;
+/** List Telemetry Destinations List the organization's destinations, newest first, optionally only those that cover given workspaces. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) to learn more about destinations. */
+export const listTelemetryDestinations: API.PaginatedOperationMethod<
+  ListTelemetryDestinationsRequest,
+  ListTelemetryDestinationsResponse,
+  ListTelemetryDestinationsError,
+  AnthropicOpContext,
+  TelemetryDestination
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3808, __c119, 0) as any as S.Schema<ListTelemetryDestinationsRequest>,
+    output: __S(3810, __c119, 2) as any as S.Schema<ListTelemetryDestinationsResponse>,
+    errors: [],
+    serviceErrors: AnthropicServiceErrors,
+    protocol: AnthropicProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListTelemetryDestinations",
+    pagination: {
+      mode: "cursor",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListTelemetryDestinationWorkspacesError = AnthropicOpError;
+/** List Telemetry Destination Workspaces List the workspaces on a destination's workspace list, newest entry first. A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination. */
+export const listTelemetryDestinationWorkspaces: API.PaginatedOperationMethod<
+  ListTelemetryDestinationWorkspacesRequest,
+  ListTelemetryDestinationWorkspacesResponse,
+  ListTelemetryDestinationWorkspacesError,
+  AnthropicOpContext,
+  TelemetryDestinationWorkspace
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3840, __c120, 0) as any as S.Schema<ListTelemetryDestinationWorkspacesRequest>,
+    output: __S(3842, __c120, 2) as any as S.Schema<ListTelemetryDestinationWorkspacesResponse>,
+    errors: [],
+    serviceErrors: AnthropicServiceErrors,
+    protocol: AnthropicProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListTelemetryDestinationWorkspaces",
     pagination: {
       mode: "cursor",
       inputToken: "page",
@@ -4888,8 +5301,8 @@ export const listUsers: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3264, __c102, 0) as any as S.Schema<ListUsersRequest>,
-    output: __S(3266, __c102, 2) as any as S.Schema<ListResponseUser>,
+    input: __S(3936, __c123, 0) as any as S.Schema<ListUsersRequest>,
+    output: __S(3938, __c123, 2) as any as S.Schema<ListResponseUser>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4918,8 +5331,8 @@ export const listWorkspaceMembers: API.PaginatedOperationMethod<
   WorkspaceMemberSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3296, __c103, 0) as any as S.Schema<ListWorkspaceMembersRequest>,
-    output: __S(3298, __c103, 2) as any as S.Schema<ListResponseWorkspaceMemberSchema>,
+    input: __S(3968, __c124, 0) as any as S.Schema<ListWorkspaceMembersRequest>,
+    output: __S(3970, __c124, 2) as any as S.Schema<ListResponseWorkspaceMemberSchema>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4948,8 +5361,8 @@ export const listWorkspaces: API.PaginatedOperationMethod<
   Workspace
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3328, __c104, 0) as any as S.Schema<ListWorkspacesRequest>,
-    output: __S(3330, __c104, 2) as any as S.Schema<ListResponseWorkspace>,
+    input: __S(4000, __c125, 0) as any as S.Schema<ListWorkspacesRequest>,
+    output: __S(4002, __c125, 2) as any as S.Schema<ListResponseWorkspace>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4978,8 +5391,8 @@ export const listWorkspacesForServiceAccount: API.PaginatedOperationMethod<
   ServiceAccountWorkspaceMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3360, __c105, 0) as any as S.Schema<ListWorkspacesForServiceAccountRequest>,
-    output: __S(3201, __c100, 1) as any as S.Schema<ServiceAccountWorkspaceMemberListResponse>,
+    input: __S(4032, __c126, 0) as any as S.Schema<ListWorkspacesForServiceAccountRequest>,
+    output: __S(3745, __c117, 1) as any as S.Schema<ServiceAccountWorkspaceMemberListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -5005,8 +5418,8 @@ export const removeFederationRuleWorkspace: API.OperationMethod<
   RemoveFederationRuleWorkspaceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<RemoveFederationRuleWorkspaceRequest>,
-  output: __S(3393, __c106, 1) as any as S.Schema<RemoveFederationRuleWorkspaceResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<RemoveFederationRuleWorkspaceRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<RemoveFederationRuleWorkspaceResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5016,15 +5429,15 @@ export const removeFederationRuleWorkspace: API.OperationMethod<
 }));
 
 export type RemovePluginInstallationSettingError = AnthropicOpError;
-/** Remove Plugin Installation Setting Remove an organization-owned Plugin's own installation setting for the whole organization or for one RBAC Group. Removing the `organization` target returns the Plugin to its marketplace's default installation setting and leaves the groups' settings in place. Removing a group's setting makes the group's members fall back to the Plugin's organization-wide setting or to the settings of their other groups. A target that holds no setting of its own returns 404 (a Plugin that already inherits its marketplace's default holds no `organization` setting), and so does a member-owned Plugin. A removal counts as one of the Plugin's installation-setting writes: send all of those writes one at a time. If several arrive for the same Plugin at the same time, the server handles them one after another and can answer some of them with `503` and `x-should-retry: true` instead of applying them; wait a second or two and send the removal again. A `404` on the repeat means the setting is already gone. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Remove Plugin Installation Setting Remove an organization-owned Plugin's own installation setting for the whole organization or for one RBAC Group. Removing the `organization` target returns the Plugin to its marketplace's default installation setting and leaves the groups' settings in place. Removing a group's setting makes the group's members fall back to the Plugin's organization-wide setting or to the settings of their other groups. A target that holds no setting of its own returns 404 (a Plugin that already inherits its marketplace's default holds no `organization` setting), and so does a member-owned Plugin. A removal counts as one of the Plugin's installation-setting writes: send all of those writes one at a time. If several arrive for the same Plugin at the same time, the server handles them one after another and can answer some of them with `503` and `x-should-retry: true` instead of applying them; wait a second or two and send the removal again. A `404` on the repeat means the setting is already gone. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const removePluginInstallationSetting: API.OperationMethod<
   RemovePluginInstallationSettingRequest,
   PluginInstallationSettingDeleted,
   RemovePluginInstallationSettingError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<RemovePluginInstallationSettingRequest>,
-  output: __S(3425, __c107, 1) as any as S.Schema<PluginInstallationSettingDeleted>,
+  input: __S(4096, __c128, 0) as any as S.Schema<RemovePluginInstallationSettingRequest>,
+  output: __S(4097, __c128, 1) as any as S.Schema<PluginInstallationSettingDeleted>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5041,14 +5454,32 @@ export const removeRbacGroupMember: API.OperationMethod<
   RemoveRbacGroupMemberError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<RemoveRbacGroupMemberRequest>,
-  output: __S(3521, __c110, 1) as any as S.Schema<DeleteRbacGroupMemberResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<RemoveRbacGroupMemberRequest>,
+  output: __S(4129, __c129, 1) as any as S.Schema<DeleteRbacGroupMemberResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RemoveRbacGroupMember",
+}));
+
+export type RemoveTelemetryDestinationWorkspaceError = AnthropicOpError;
+/** Remove a Telemetry Destination Workspace Remove one workspace from a destination's workspace list. Under `include` the workspace's spans stop going to the destination. Under `exclude` they start. An archived workspace can be removed too. The API returns 404 when the workspace isn't on the list. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination. */
+export const removeTelemetryDestinationWorkspace: API.OperationMethod<
+  RemoveTelemetryDestinationWorkspaceRequest,
+  DeletedTelemetryDestinationWorkspace,
+  RemoveTelemetryDestinationWorkspaceError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4160, __c130, 0) as any as S.Schema<RemoveTelemetryDestinationWorkspaceRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<DeletedTelemetryDestinationWorkspace>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemoveTelemetryDestinationWorkspace",
 }));
 
 export type RemoveUserError = AnthropicOpError;
@@ -5059,8 +5490,8 @@ export const removeUser: API.OperationMethod<
   RemoveUserError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<RemoveUserRequest>,
-  output: __S(3553, __c111, 1) as any as S.Schema<DeleteUserResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<RemoveUserRequest>,
+  output: __S(4193, __c131, 1) as any as S.Schema<DeleteUserResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5077,8 +5508,8 @@ export const removeWorkspaceFromServiceAccount: API.OperationMethod<
   RemoveWorkspaceFromServiceAccountError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<RemoveWorkspaceFromServiceAccountRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<ServiceAccountWorkspaceMemberDeleteResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<RemoveWorkspaceFromServiceAccountRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<ServiceAccountWorkspaceMemberDeleteResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5088,21 +5519,39 @@ export const removeWorkspaceFromServiceAccount: API.OperationMethod<
 }));
 
 export type SetPluginInstallationSettingError = AnthropicOpError;
-/** Set Plugin Installation Setting Set or change an organization-owned Plugin's installation setting for the whole organization or for one RBAC Group. Writing the value a target already holds of its own changes nothing. A member-owned Plugin has shares instead of installation settings, so this path returns 404 for one. Send a Plugin's installation-setting writes one at a time. If several writes for the same Plugin arrive at the same time, the server handles them one after another and can answer some of them with `503` instead of applying them. That `503` carries `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then send it again. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Set Plugin Installation Setting Set or change an organization-owned Plugin's installation setting for the whole organization or for one RBAC Group. Writing the value a target already holds of its own changes nothing. A member-owned Plugin has shares instead of installation settings, so this path returns 404 for one. Send a Plugin's installation-setting writes one at a time. If several writes for the same Plugin arrive at the same time, the server handles them one after another and can answer some of them with `503` instead of applying them. That `503` carries `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then send it again. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const setPluginInstallationSetting: API.OperationMethod<
   SetPluginInstallationSettingRequest,
   PluginInstallationSetting,
   SetPluginInstallationSettingError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<SetPluginInstallationSettingRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<PluginInstallationSetting>,
+  input: __S(4320, __c135, 0) as any as S.Schema<SetPluginInstallationSettingRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<PluginInstallationSetting>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetPluginInstallationSetting",
+}));
+
+export type TestTelemetryDestinationError = AnthropicOpError;
+/** Test a Telemetry Destination Send one test span, named `anthropic.test`, to the destination with its registered headers, once and without retries, and report the destination's answer. The response is 200 whether or not the destination answered with a 2xx status: its `result` has the type `success`, or the type `failure` and the reason in `error`. The destination's configuration, `state` and `delivery_health` do not change. A disabled destination can be tested too. Wait 10 seconds between tests of one destination; a request that comes sooner may be answered with status 429. */
+export const testTelemetryDestination: API.OperationMethod<
+  TestTelemetryDestinationRequest,
+  TelemetryDestinationTest,
+  TestTelemetryDestinationError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4352, __c136, 0) as any as S.Schema<TestTelemetryDestinationRequest>,
+  output: __S(4353, __c136, 1) as any as S.Schema<TelemetryDestinationTest>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TestTelemetryDestination",
 }));
 
 export type UpdateApiKeyError = AnthropicOpError;
@@ -5113,8 +5562,8 @@ export const updateApiKey: API.OperationMethod<
   UpdateApiKeyError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<UpdateApiKeyRequest>,
-  output: __S(1441, __c45, 1) as any as S.Schema<ApiKey>,
+  input: __S(4384, __c137, 0) as any as S.Schema<UpdateApiKeyRequest>,
+  output: __S(1953, __c61, 1) as any as S.Schema<ApiKey>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5131,8 +5580,8 @@ export const updateComplianceSettings: API.OperationMethod<
   UpdateComplianceSettingsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<UpdateComplianceSettingsRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<ComplianceSettings>,
+  input: __S(4416, __c138, 0) as any as S.Schema<UpdateComplianceSettingsRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<ComplianceSettings>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5149,8 +5598,8 @@ export const updateExternalKey: API.OperationMethod<
   UpdateExternalKeyError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<UpdateExternalKeyRequest>,
-  output: __S(3488, __c109, 0) as any as S.Schema<ExternalKey>,
+  input: __S(4448, __c139, 0) as any as S.Schema<UpdateExternalKeyRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<ExternalKey>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5167,8 +5616,8 @@ export const updateFederationIssuer: API.OperationMethod<
   UpdateFederationIssuerError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<UpdateFederationIssuerRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<FederationIssuer>,
+  input: __S(4480, __c140, 0) as any as S.Schema<UpdateFederationIssuerRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<FederationIssuer>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5185,8 +5634,8 @@ export const updateFederationRule: API.OperationMethod<
   UpdateFederationRuleError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<UpdateFederationRuleRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<FederationRule>,
+  input: __S(4512, __c141, 0) as any as S.Schema<UpdateFederationRuleRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<FederationRule>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5196,15 +5645,15 @@ export const updateFederationRule: API.OperationMethod<
 }));
 
 export type UpdatePluginError = AnthropicOpError;
-/** Update Plugin Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai. A version from claude.ai might still change what is served: see [Versions and the served version](/docs/en/manage-claude/plugins-api#versions-and-the-served-version) in the Plugins API guide. Pass the version as `served_version_id`: an earlier one to roll back, a later one to start serving a version that was stored without being served, or the one already served to pin it without changing what is served. No new version is created. When the organization has content scanning enabled, a version whose `content_scan.status` is `processing` is refused with a 409 (`error_code` `scan_pending`; retry once the scan finishes). A version whose `content_scan.status` is `errored`, or whose `content_scan.assessment` is `fail` or `unknown`, is refused with a 400 (`error_code` `scan_failed`); a `warn` is accepted. If the scan outcome cannot be read at that moment, the request fails with a retryable 503 instead. When the Plugin is in the organization's library marketplace, a version other than the one served is also refused with a 409 when it would add a skill with the name of an organization skill that this API does not list: `error_code` `skill_name_taken`, with that name in `details.skill_name`. A member-owned Plugin cannot be updated here (403). This endpoint does not write installation settings; they are written at `/v1/organizations/plugins/{plugin_id}/installation_settings/{target}`. **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Update Plugin Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai. A version from claude.ai might still change what is served: see [Versions and the served version](/docs/en/manage-claude/plugins-api#versions-and-the-served-version) in the Plugins API guide. Pass the version as `served_version_id`: an earlier one to roll back, a later one to start serving a version that was stored without being served, or the one already served to pin it without changing what is served. No new version is created. When the organization has content scanning enabled, a version whose `content_scan.status` is `processing` is refused with a 409 (`error_code` `scan_pending`; retry once the scan finishes). A version whose `content_scan.status` is `errored`, or whose `content_scan.assessment` is `fail` or `unknown`, is refused with a 400 (`error_code` `scan_failed`); a `warn` is accepted. If the scan outcome cannot be read at that moment, the request fails with a retryable 503 instead. When the Plugin is in the organization's library marketplace, a version other than the one served is also refused with a 409 when it would add a skill with the name of an organization skill that this API does not list: `error_code` `skill_name_taken`, with that name in `details.skill_name`. A member-owned Plugin cannot be updated here (403). This endpoint does not write installation settings; they are written at `/v1/organizations/plugins/{plugin_id}/installation_settings/{target}`. **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const updatePlugin: API.OperationMethod<
   UpdatePluginRequest,
   Plugin,
   UpdatePluginError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<UpdatePluginRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<Plugin>,
+  input: __S(4544, __c142, 0) as any as S.Schema<UpdatePluginRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5214,15 +5663,15 @@ export const updatePlugin: API.OperationMethod<
 }));
 
 export type UpdatePluginMarketplaceError = AnthropicOpError;
-/** Update Plugin Marketplace Set the default installation setting of one of the organization's own plugin marketplaces. Every Plugin in it without a setting of its own gets this default as its organization-wide setting, including Plugins added later. Pass it as `default_installation_preference`. A member's personal marketplace cannot be updated here (403). **Accepted credentials:** an Admin API key with the `write:plugins` scope. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Update Plugin Marketplace Set the default installation setting of one of the organization's own plugin marketplaces. Every Plugin in it without a setting of its own gets this default as its organization-wide setting, including Plugins added later. Pass it as `default_installation_preference`. A member's personal marketplace cannot be updated here (403). **Accepted credentials:** an Admin API key with the `write:plugins` scope. **Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const updatePluginMarketplace: API.OperationMethod<
   UpdatePluginMarketplaceRequest,
   PluginMarketplace,
   UpdatePluginMarketplaceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<UpdatePluginMarketplaceRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<PluginMarketplace>,
+  input: __S(4576, __c143, 0) as any as S.Schema<UpdatePluginMarketplaceRequest>,
+  output: __S(2368, __c74, 0) as any as S.Schema<PluginMarketplace>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5239,8 +5688,8 @@ export const updateRbacGroup: API.OperationMethod<
   UpdateRbacGroupError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<UpdateRbacGroupRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<RbacGroup>,
+  input: __S(4608, __c144, 0) as any as S.Schema<UpdateRbacGroupRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<RbacGroup>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5257,8 +5706,8 @@ export const updateServiceAccount: API.OperationMethod<
   UpdateServiceAccountError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<UpdateServiceAccountRequest>,
-  output: __S(2656, __c83, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(160, __c5, 0) as any as S.Schema<UpdateServiceAccountRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5275,14 +5724,32 @@ export const updateServiceAccountWorkspaceMember: API.OperationMethod<
   UpdateServiceAccountWorkspaceMemberError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<UpdateServiceAccountWorkspaceMemberRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<ServiceAccountWorkspaceMember>,
+  input: __S(192, __c6, 0) as any as S.Schema<UpdateServiceAccountWorkspaceMemberRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<ServiceAccountWorkspaceMember>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateServiceAccountWorkspaceMember",
+}));
+
+export type UpdateTelemetryDestinationError = AnthropicOpError;
+/** Update a Telemetry Destination Change a telemetry destination's settings, its state, or which workspaces it covers. Send at least one field. Omitted fields keep their stored values, except the registered headers, which a change of the endpoint's hostname or port removes. Only `display_name`, `traces`, `traces.endpoint_url`, `traces.content_mode`, `traces.max_content_bytes`, and individual `headers` values accept `null`. If another request changes the destination while the update runs, the API returns a 409 `conflict_error`. Read the destination again, then retry the update. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn more about changing a destination. */
+export const updateTelemetryDestination: API.OperationMethod<
+  UpdateTelemetryDestinationRequest,
+  TelemetryDestination,
+  UpdateTelemetryDestinationError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<UpdateTelemetryDestinationRequest>,
+  output: __S(1027, __c32, 3) as any as S.Schema<TelemetryDestination>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTelemetryDestination",
 }));
 
 export type UpdateUserError = AnthropicOpError;
@@ -5293,8 +5760,8 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(2304, __c72, 0) as any as S.Schema<User>,
+  input: __S(288, __c9, 0) as any as S.Schema<UpdateUserRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<User>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5311,8 +5778,8 @@ export const updateWorkspace: API.OperationMethod<
   UpdateWorkspaceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4034, __c126, 2) as any as S.Schema<UpdateWorkspaceRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<Workspace>,
+  input: __S(321, __c10, 1) as any as S.Schema<UpdateWorkspaceRequest>,
+  output: __S(3905, __c122, 1) as any as S.Schema<Workspace>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5329,8 +5796,8 @@ export const updateWorkspaceMember: API.OperationMethod<
   UpdateWorkspaceMemberError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<UpdateWorkspaceMemberRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<WorkspaceMemberSchema>,
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateWorkspaceMemberRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<WorkspaceMemberSchema>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5347,8 +5814,8 @@ export const updateWorkspaceRateLimits: API.OperationMethod<
   UpdateWorkspaceRateLimitsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4098, __c128, 2) as any as S.Schema<UpdateWorkspaceRateLimitsRequest>,
-  output: __S(2434, __c76, 2) as any as S.Schema<WorkspaceRateLimit>,
+  input: __S(386, __c12, 2) as any as S.Schema<UpdateWorkspaceRateLimitsRequest>,
+  output: __S(2914, __c91, 2) as any as S.Schema<WorkspaceRateLimit>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5365,8 +5832,8 @@ export const validateExternalKey: API.OperationMethod<
   ValidateExternalKeyError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<ValidateExternalKeyRequest>,
-  output: __S(4129, __c129, 1) as any as S.Schema<ValidateExternalKeyResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<ValidateExternalKeyRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<ValidateExternalKeyResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5376,15 +5843,15 @@ export const validateExternalKey: API.OperationMethod<
 }));
 
 export type ValidatePluginMarketplaceArchiveError = AnthropicOpError;
-/** Validate Plugin Marketplace Archive Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace directory, would synchronize into claude.ai, without connecting or storing it. To check a public GitHub repository instead, use Validate Plugin Marketplace Repository. The report says whether `marketplace.json` is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes. Nothing is recorded on the Compliance API activity feed. For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Validate Plugin Marketplace Archive Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace directory, would synchronize into claude.ai, without connecting or storing it. To check a public GitHub repository instead, use Validate Plugin Marketplace Repository. The report says whether `marketplace.json` is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes. Nothing is recorded on the Compliance API activity feed. For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it. **Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const validatePluginMarketplaceArchive: API.OperationMethod<
   ValidatePluginMarketplaceArchiveRequest,
   PluginMarketplaceValidationReport,
   ValidatePluginMarketplaceArchiveError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<ValidatePluginMarketplaceArchiveRequest>,
-  output: __S(4198, __c131, 6) as any as S.Schema<PluginMarketplaceValidationReport>,
+  input: __S(448, __c14, 0) as any as S.Schema<ValidatePluginMarketplaceArchiveRequest>,
+  output: __S(486, __c15, 6) as any as S.Schema<PluginMarketplaceValidationReport>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5394,15 +5861,15 @@ export const validatePluginMarketplaceArchive: API.OperationMethod<
 }));
 
 export type ValidatePluginMarketplaceRepositoryError = AnthropicOpError;
-/** Validate Plugin Marketplace Repository Check whether a plugin marketplace held in a public GitHub repository would synchronize into claude.ai, without connecting or storing it. To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive. The report says whether `marketplace.json` is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes. Nothing is recorded on the Compliance API activity feed. For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
+/** Validate Plugin Marketplace Repository Check whether a plugin marketplace held in a public GitHub repository would synchronize into claude.ai, without connecting or storing it. To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive. The report says whether `marketplace.json` is well-formed, which plugins a synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace are fetched anonymously from GitHub, so a private one is reported as not found or as needing a GitHub sign-in; a source on any other host is not fetched here, and the report notes that it will be checked when the marketplace actually synchronizes. Nothing is recorded on the Compliance API activity feed. For a worked example, see [Validate marketplace content](/docs/en/manage-claude/plugins-api#validate-marketplace-content) in the Plugins API guide. **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it. **Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share. The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled. */
 export const validatePluginMarketplaceRepository: API.OperationMethod<
   ValidatePluginMarketplaceRepositoryRequest,
   PluginMarketplaceValidationReport,
   ValidatePluginMarketplaceRepositoryError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<ValidatePluginMarketplaceRepositoryRequest>,
-  output: __S(4198, __c131, 6) as any as S.Schema<PluginMarketplaceValidationReport>,
+  input: __S(512, __c16, 0) as any as S.Schema<ValidatePluginMarketplaceRepositoryRequest>,
+  output: __S(486, __c15, 6) as any as S.Schema<PluginMarketplaceValidationReport>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -5483,21 +5950,261 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          applies_to_all_workspaces: S.optional(S.Boolean),
-          attributes: S.optional(S.NullOr(__S(2208, __c69, 0))),
-          description: S.optional(S.NullOr(S.String)),
-          issuer_id: S.String,
-          match: __S(2176, __c68, 0),
+          check_jti: S.optional(S.NullOr(S.Boolean)),
+          issuer_url: S.String,
+          jwks: S.optional(S.Unknown),
+          max_jwt_lifetime_seconds: S.optional(S.NullOr(S.Number)),
           name: S.String,
-          oauth_scope: S.String,
-          target: __S(2177, __c68, 1),
-          token_lifetime_seconds: S.optional(S.Number),
-          workspace_id: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/federation_rules", code: 200 })),
-      ).annotate({ identifier: "CreateFederationRuleRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/federation_issuers", code: 200 })),
+      ).annotate({ identifier: "CreateFederationIssuerRequest" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          service_account_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          description: S.optional(S.NullOr(S.String)),
+          organization_role: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/service_accounts/{service_account_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateServiceAccountRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workspace_id: S.String.pipe(T.Label()),
+          service_account_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          workspace_role: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateServiceAccountWorkspaceMemberRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          display_name: S.optional(S.NullOr(S.String)),
+          endpoint_url: S.optional(S.String),
+          headers: S.optional(S.NullOr(__S(256, __c8, 0))),
+          traces: S.optional(S.NullOr(__S(992, __c31, 0))),
+          state: S.optional(S.Unknown),
+          workspaces: S.optional(S.Unknown),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/telemetry_destinations/{destination_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTelemetryDestinationRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          role: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/users/{user_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateUserRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_inference_geos: S.optional(S.NullOr(S.Unknown)),
+          default_inference_geo: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DataResidencyUpdateParams" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          workspace_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          data_residency: S.optional(S.NullOr(__S(320, __c10, 0))),
+          display_color: S.optional(S.String),
+          external_key_id: S.optional(S.String),
+          name: S.optional(S.String),
+          tags: S.optional(S.NullOr(__S(256, __c8, 0))),
+          user_profile_id: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/organizations/workspaces/{workspace_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateWorkspaceRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workspace_id: S.String.pipe(T.Label()),
+          user_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          workspace_role: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/workspaces/{workspace_id}/members/{user_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateWorkspaceMemberRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "WorkspaceRateLimitUpdateValue" });
+    case 1:
+      return S.Array(__S(384, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          workspace_id: S.String.pipe(T.Label()),
+          rate_limit_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          limits: __S(385, __c12, 1),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/workspaces/{workspace_id}/rate_limits/{rate_limit_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateWorkspaceRateLimitsRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          external_key_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/external_keys/{external_key_id}/validate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ValidateExternalKeyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.NullOr(S.String),
+          status: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ValidateExternalKeyResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          archive: S.Union([
+            S.instanceOf(Blob),
+            S.instanceOf(Uint8Array),
+            S.instanceOf(ArrayBuffer),
+          ]),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/plugin_marketplaces/validate_archive",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
+      ).annotate({ identifier: "ValidatePluginMarketplaceArchiveRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.String,
+          error_code: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "PluginMarketplaceValidationPluginError" });
+    case 1:
+      return S.Array(__S(480, __c15, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "PluginMarketplaceValidationPluginWarning" });
+    case 3:
+      return S.Array(__S(482, __c15, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          warnings: __S(483, __c15, 3),
+        }),
+      ).annotate({ identifier: "PluginMarketplaceValidationPluginWarnings" });
+    case 5:
+      return S.Array(__S(484, __c15, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          commit_sha: S.NullOr(S.String),
+          manifest_error: S.NullOr(S.String),
+          manifest_error_code: S.NullOr(S.String),
+          plugin_errors: __S(481, __c15, 1),
+          plugin_warnings: __S(485, __c15, 5),
+          ref: S.NullOr(S.String),
+          total_plugin_count: S.Number,
+          type: S.String,
+          valid: S.Boolean,
+        }),
+      ).annotate({ identifier: "PluginMarketplaceValidationReport" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5515,20 +6222,40 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ValidatePluginMarketplaceRepositoryRequest" });
   }
 }
-function __c6(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          applies_to_all_workspaces: S.optional(S.Boolean),
+          attributes: S.optional(S.NullOr(__S(3072, __c96, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          issuer_id: S.String,
+          match: __S(3040, __c95, 0),
+          name: S.String,
+          oauth_scope: S.String,
+          target: __S(3041, __c95, 1),
+          token_lifetime_seconds: S.optional(S.Number),
+          workspace_id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/federation_rules", code: 200 })),
+      ).annotate({ identifier: "CreateFederationRuleRequest" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           email: S.String,
-          rbac_group_ids: S.optional(__S(2144, __c67, 0)),
+          rbac_group_ids: S.optional(__S(3008, __c94, 0)),
           role: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/invites", code: 200 })),
       ).annotate({ identifier: "CreateInviteRequest" });
   }
 }
-function __c7(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5538,7 +6265,7 @@ function __c7(j: number): any {
           expires_at: S.String,
           id: S.String,
           invited_at: S.String,
-          rbac_group_ids: __S(2144, __c67, 0),
+          rbac_group_ids: __S(3008, __c94, 0),
           role: S.String,
           status: S.String,
           type: S.String,
@@ -5546,13 +6273,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "InviteSchema" });
   }
 }
-function __c8(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          files: __S(288, __c9, 0).pipe(T.Body("files[]")),
+          files: __S(672, __c21, 0).pipe(T.Body("files[]")),
           marketplace_id: S.optional(S.String),
           release_notes: S.optional(S.String),
         }).pipe(
@@ -5566,7 +6293,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreatePluginRequest" });
   }
 }
-function __c9(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
@@ -5578,7 +6305,7 @@ function __c9(j: number): any {
       );
   }
 }
-function __c10(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5589,7 +6316,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "PluginComponent" });
     case 1:
-      return S.Array(__S(320, __c10, 0));
+      return S.Array(__S(704, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5600,13 +6327,13 @@ function __c10(j: number): any {
       ).annotate({ identifier: "PluginContentScan" });
   }
 }
-function __c11(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          components: S.NullOr(__S(321, __c10, 1)),
-          content_scan: S.NullOr(__S(322, __c10, 2)),
+          components: S.NullOr(__S(705, __c22, 1)),
+          content_scan: S.NullOr(__S(706, __c22, 2)),
           created_at: S.String,
           created_by: S.NullOr(S.Unknown),
           description: S.NullOr(S.String),
@@ -5628,14 +6355,14 @@ function __c11(j: number): any {
       ).annotate({ identifier: "Plugin" });
   }
 }
-function __c12(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           plugin_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          files: __S(288, __c9, 0).pipe(T.Body("files[]")),
+          files: __S(672, __c21, 0).pipe(T.Body("files[]")),
           release_notes: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -5648,13 +6375,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreatePluginVersionRequest" });
   }
 }
-function __c13(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          components: S.NullOr(__S(321, __c10, 1)),
-          content_scan: S.NullOr(__S(322, __c10, 2)),
+          components: S.NullOr(__S(705, __c22, 1)),
+          content_scan: S.NullOr(__S(706, __c22, 2)),
           created_at: S.String,
           created_by: S.NullOr(S.Unknown),
           description: S.NullOr(S.String),
@@ -5669,7 +6396,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PluginVersion" });
   }
 }
-function __c14(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5680,7 +6407,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateRbacGroupRequest" });
   }
 }
-function __c15(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5688,7 +6415,7 @@ function __c15(j: number): any {
           created_at: S.String,
           id: S.String,
           name: S.String,
-          role_ids: S.NullOr(__S(2144, __c67, 0)),
+          role_ids: S.NullOr(__S(3008, __c94, 0)),
           source_type: S.String,
           type: S.String,
           updated_at: S.String,
@@ -5696,7 +6423,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "RbacGroup" });
   }
 }
-function __c16(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5709,7 +6436,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateServiceAccountRequest" });
   }
 }
-function __c17(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5728,7 +6455,80 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateServiceAccountWorkspaceMemberRequest" });
   }
 }
-function __c18(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          display_name: S.optional(S.NullOr(S.String)),
+          endpoint_url: S.String,
+          headers: S.optional(__S(3072, __c96, 0)),
+          traces: S.optional(S.NullOr(__S(992, __c31, 0))),
+          workspaces: S.Unknown,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/organizations/telemetry_destinations", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateTelemetryDestinationRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          endpoint_url: S.optional(S.NullOr(S.String)),
+          content_mode: S.optional(S.NullOr(S.String)),
+          max_content_bytes: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "TelemetryDestinationTracesParams" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          endpoint_url: S.NullOr(S.String),
+          content_mode: S.String,
+          max_content_bytes: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "TelemetryDestinationTraces" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          last_success_at: S.NullOr(S.String),
+          last_error: S.NullOr(S.String),
+          last_error_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "TelemetryDestinationSignalDeliveryHealth" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          traces: __S(1025, __c32, 1),
+        }),
+      ).annotate({ identifier: "TelemetryDestinationDeliveryHealth" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          display_name: S.NullOr(S.String),
+          endpoint_url: S.String,
+          header_names: __S(3008, __c94, 0),
+          traces: __S(1024, __c32, 0),
+          state: S.Unknown,
+          delivery_health: __S(1026, __c32, 2),
+          created_at: S.String,
+          updated_at: S.String,
+          workspaces: S.Unknown,
+        }),
+      ).annotate({ identifier: "TelemetryDestination" });
+  }
+}
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5742,17 +6542,48 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          data_residency: S.optional(S.NullOr(__S(576, __c18, 0))),
+          data_residency: S.optional(S.NullOr(__S(1056, __c33, 0))),
           display_color: S.optional(S.NullOr(S.String)),
           external_key_id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          tags: S.optional(S.NullOr(__S(2208, __c69, 0))),
+          tags: S.optional(S.NullOr(__S(3072, __c96, 0))),
           user_profile_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/workspaces", code: 200 })),
       ).annotate({ identifier: "CreateWorkspaceRequest" });
   }
 }
-function __c19(j: number): any {
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination_id: S.String.pipe(T.Label()),
+          workspace_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddTelemetryDestinationWorkspaceRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          telemetry_destination_id: S.String,
+          workspace_id: S.String,
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "TelemetryDestinationWorkspace" });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5771,7 +6602,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateWorkspaceMemberRequest" });
   }
 }
-function __c20(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5784,7 +6615,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "WorkspaceMemberSchema" });
   }
 }
-function __c21(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5804,41 +6635,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteAdminApiKeyRequest" });
   }
 }
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          service_account_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          workspace_id: S.String,
-          workspace_role: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/service_accounts/{service_account_id}/workspaces",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddWorkspaceToServiceAccountRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          created_by_actor_id: S.NullOr(S.String),
-          implicit: S.NullOr(S.Boolean),
-          service_account_id: S.String,
-          type: S.String,
-          workspace_id: S.String,
-          workspace_role: S.String,
-        }),
-      ).annotate({ identifier: "ServiceAccountWorkspaceMember" });
-  }
-}
-function __c24(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5863,7 +6660,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteExternalKeyResponse" });
   }
 }
-function __c25(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5884,7 +6681,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteInviteResponse" });
   }
 }
-function __c26(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5905,7 +6702,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "PluginDeleted" });
   }
 }
-function __c27(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5930,7 +6727,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteRbacGroupResponse" });
   }
 }
-function __c28(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5948,7 +6745,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteServiceAccountWorkspaceMemberRequest" });
   }
 }
-function __c29(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5960,7 +6757,31 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ServiceAccountWorkspaceMemberDeleteResponse" });
   }
 }
-function __c30(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/telemetry_destinations/{destination_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteTelemetryDestinationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          telemetry_destination_id: S.String,
+        }),
+      ).annotate({ identifier: "DeletedTelemetryDestination" });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5986,7 +6807,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteWorkspaceMemberResponse" });
   }
 }
-function __c31(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6004,7 +6825,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DenySpendLimitIncreaseRequestRequest" });
   }
 }
-function __c32(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6016,14 +6837,48 @@ function __c32(j: number): any {
           resolution: S.NullOr(S.Unknown),
           resolved_at: S.NullOr(S.String),
           resolved_by: S.NullOr(S.Unknown),
-          spend_summary: S.NullOr(__S(1249, __c39, 1)),
+          spend_summary: S.NullOr(__S(2113, __c66, 1)),
           status: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "SpendLimitIncreaseRequestSchema" });
   }
 }
-function __c33(j: number): any {
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          service_account_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          workspace_id: S.String,
+          workspace_role: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/service_accounts/{service_account_id}/workspaces",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddWorkspaceToServiceAccountRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          created_by_actor_id: S.NullOr(S.String),
+          implicit: S.NullOr(S.Boolean),
+          service_account_id: S.String,
+          type: S.String,
+          workspace_id: S.String,
+          workspace_role: S.String,
+        }),
+      ).annotate({ identifier: "ServiceAccountWorkspaceMember" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6031,8 +6886,8 @@ function __c33(j: number): any {
           date: S.String.pipe(T.Query()),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          group_by__: S.optional(__S(1088, __c34, 0).pipe(T.Query("group_by[]"))),
-          filter__: S.optional(__S(2144, __c67, 0).pipe(T.Query("filter[]"))),
+          group_by__: S.optional(__S(1664, __c52, 0).pipe(T.Query("group_by[]"))),
+          filter__: S.optional(__S(3008, __c94, 0).pipe(T.Query("filter[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/analytics/artifacts", code: 200 })),
       ).annotate({ identifier: "GetAnalyticsArtifactsRequest" });
@@ -6051,23 +6906,23 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsArtifactActivity" });
     case 2:
-      return S.Array(__S(1057, __c33, 1));
+      return S.Array(__S(1633, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1058, __c33, 2),
+          data: __S(1634, __c51, 2),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AnalyticsArtifactsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c35(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6077,8 +6932,8 @@ function __c35(j: number): any {
           ending_date: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          group_by__: S.optional(__S(1088, __c34, 0).pipe(T.Query("group_by[]"))),
-          filter__: S.optional(__S(2144, __c67, 0).pipe(T.Query("filter[]"))),
+          group_by__: S.optional(__S(1664, __c52, 0).pipe(T.Query("group_by[]"))),
+          filter__: S.optional(__S(3008, __c94, 0).pipe(T.Query("filter[]"))),
           order_by: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
@@ -6094,7 +6949,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           created_at: S.NullOr(S.String),
-          created_by: S.NullOr(__S(1152, __c36, 0)),
+          created_by: S.NullOr(__S(1728, __c54, 0)),
           distinct_conversation_count: S.NullOr(S.Number),
           distinct_user_count: S.Number,
           message_count: S.Number,
@@ -6106,17 +6961,17 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsProjectActivity" });
     case 2:
-      return S.Array(__S(1121, __c35, 1));
+      return S.Array(__S(1697, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1122, __c35, 2),
+          data: __S(1698, __c53, 2),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AnalyticsProjectsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6128,7 +6983,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "AnalyticsUser" });
   }
 }
-function __c37(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6138,8 +6993,8 @@ function __c37(j: number): any {
           ending_date: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          group_by__: S.optional(__S(1088, __c34, 0).pipe(T.Query("group_by[]"))),
-          filter__: S.optional(__S(2144, __c67, 0).pipe(T.Query("filter[]"))),
+          group_by__: S.optional(__S(1664, __c52, 0).pipe(T.Query("group_by[]"))),
+          filter__: S.optional(__S(3008, __c94, 0).pipe(T.Query("filter[]"))),
           order_by: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
@@ -6162,32 +7017,32 @@ function __c37(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          chat: __S(1185, __c37, 1),
-          sessions: __S(1186, __c37, 2),
+          chat: __S(1761, __c55, 1),
+          sessions: __S(1762, __c55, 2),
         }),
       ).annotate({ identifier: "AnalyticsConnectorChatCoworkUnifiedMetrics" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          excel: __S(1186, __c37, 2),
-          outlook: __S(1186, __c37, 2),
-          powerpoint: __S(1186, __c37, 2),
-          word: __S(1186, __c37, 2),
+          excel: __S(1762, __c55, 2),
+          outlook: __S(1762, __c55, 2),
+          powerpoint: __S(1762, __c55, 2),
+          word: __S(1762, __c55, 2),
         }),
       ).annotate({ identifier: "AnalyticsConnectorOfficeMetrics" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          chat_cowork_unified_metrics: S.optional(S.NullOr(__S(1187, __c37, 3))),
-          chat_metrics: __S(1185, __c37, 1),
-          claude_code_metrics: __S(1186, __c37, 2),
+          chat_cowork_unified_metrics: S.optional(S.NullOr(__S(1763, __c55, 3))),
+          chat_metrics: __S(1761, __c55, 1),
+          claude_code_metrics: __S(1762, __c55, 2),
           connector_display_name: S.NullOr(S.String),
           connector_name: S.String,
-          cowork_metrics: __S(1186, __c37, 2),
+          cowork_metrics: __S(1762, __c55, 2),
           distinct_user_count: S.Number,
           individual_auth_distinct_user_count: S.NullOr(S.Number),
           managed_auth_distinct_user_count: S.NullOr(S.Number),
-          office_metrics: __S(1188, __c37, 4),
+          office_metrics: __S(1764, __c55, 4),
           product: S.optional(S.NullOr(S.String)),
           rbac_group_id: S.optional(S.NullOr(S.String)),
           rbac_group_name: S.optional(S.NullOr(S.String)),
@@ -6198,94 +7053,17 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsConnectorActivity" });
     case 6:
-      return S.Array(__S(1189, __c37, 5));
+      return S.Array(__S(1765, __c55, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1190, __c37, 6),
+          data: __S(1766, __c55, 6),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AnalyticsConnectorsResponse" });
   }
 }
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          spend_limit_increase_request_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          amount: S.String,
-          period: S.optional(S.NullOr(S.String)),
-          suppress_notification: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/approve",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ApproveSpendLimitIncreaseRequestRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.NullOr(S.String),
-          auto_raise: S.NullOr(__S(1248, __c39, 0)),
-          created_at: S.String,
-          currency: S.String,
-          id: S.String,
-          is_enabled: S.Boolean,
-          period: S.String,
-          scope: S.Unknown,
-          type: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "SpendLimit" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          actor: S.Unknown,
-          created_at: S.String,
-          id: S.String,
-          period: S.String,
-          resolution: S.NullOr(S.Unknown),
-          resolved_at: S.NullOr(S.String),
-          resolved_by: S.NullOr(S.Unknown),
-          spend_limit: S.NullOr(__S(1217, __c38, 1)),
-          spend_summary: S.NullOr(__S(1249, __c39, 1)),
-          status: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ApproveSpendLimitIncreaseRequestResponse" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          expires_at: S.String,
-          reverts_to: S.Unknown,
-          spend_limit_increase_request_id: S.String,
-        }),
-      ).annotate({ identifier: "SpendLimitAutoRaise" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          actor: S.Unknown,
-          amount: S.NullOr(S.String),
-          auto_raise: S.NullOr(__S(1248, __c39, 0)),
-          currency: S.String,
-          period: S.String,
-          period_to_date_spend: S.String,
-          scope: S.Unknown,
-          source: S.Unknown,
-          spend_limit_id: S.String,
-        }),
-      ).annotate({ identifier: "SpendSummary" });
-  }
-}
-function __c40(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6295,8 +7073,8 @@ function __c40(j: number): any {
           ending_date: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          group_by__: S.optional(__S(1088, __c34, 0).pipe(T.Query("group_by[]"))),
-          filter__: S.optional(__S(2144, __c67, 0).pipe(T.Query("filter[]"))),
+          group_by__: S.optional(__S(1664, __c52, 0).pipe(T.Query("group_by[]"))),
+          filter__: S.optional(__S(3008, __c94, 0).pipe(T.Query("filter[]"))),
           order_by: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
@@ -6311,32 +7089,34 @@ function __c40(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          chat_cowork_unified_metrics: S.optional(S.NullOr(__S(1281, __c40, 1))),
-          claude_code_metrics: __S(1281, __c40, 1),
-          cowork_metrics: __S(1281, __c40, 1),
+          chat_cowork_unified_metrics: S.optional(S.NullOr(__S(1793, __c56, 1))),
+          claude_code_metrics: __S(1793, __c56, 1),
+          cowork_metrics: __S(1793, __c56, 1),
           distinct_user_count: S.Number,
           install_count: S.NullOr(S.Number),
           invocation_count: S.Number,
+          organization_plugin_id: S.NullOr(S.String),
           plugin_id: S.NullOr(S.String),
           plugin_name: S.String,
           product: S.optional(S.NullOr(S.String)),
+          qualified_plugin_name: S.NullOr(S.String),
           rbac_group_id: S.optional(S.NullOr(S.String)),
           rbac_group_name: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AnalyticsPluginActivity" });
     case 3:
-      return S.Array(__S(1282, __c40, 2));
+      return S.Array(__S(1794, __c56, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1283, __c40, 3),
+          data: __S(1795, __c56, 3),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AnalyticsPluginsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6346,8 +7126,8 @@ function __c41(j: number): any {
           ending_date: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          group_by__: S.optional(__S(1088, __c34, 0).pipe(T.Query("group_by[]"))),
-          filter__: S.optional(__S(2144, __c67, 0).pipe(T.Query("filter[]"))),
+          group_by__: S.optional(__S(1664, __c52, 0).pipe(T.Query("group_by[]"))),
+          filter__: S.optional(__S(3008, __c94, 0).pipe(T.Query("filter[]"))),
           order_by: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
@@ -6368,33 +7148,33 @@ function __c41(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          chat: __S(1313, __c41, 1),
-          sessions: __S(1314, __c41, 2),
+          chat: __S(1825, __c57, 1),
+          sessions: __S(1826, __c57, 2),
         }),
       ).annotate({ identifier: "AnalyticsSkillChatCoworkUnifiedMetrics" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          excel: __S(1314, __c41, 2),
-          outlook: __S(1314, __c41, 2),
-          powerpoint: __S(1314, __c41, 2),
-          word: __S(1314, __c41, 2),
+          excel: __S(1826, __c57, 2),
+          outlook: __S(1826, __c57, 2),
+          powerpoint: __S(1826, __c57, 2),
+          word: __S(1826, __c57, 2),
         }),
       ).annotate({ identifier: "AnalyticsSkillOfficeMetrics" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           attributed_list_price: S.NullOr(S.String),
-          chat_cowork_unified_metrics: S.optional(S.NullOr(__S(1315, __c41, 3))),
-          chat_metrics: __S(1313, __c41, 1),
-          claude_code_metrics: __S(1314, __c41, 2),
-          cowork_metrics: __S(1314, __c41, 2),
+          chat_cowork_unified_metrics: S.optional(S.NullOr(__S(1827, __c57, 3))),
+          chat_metrics: __S(1825, __c57, 1),
+          claude_code_metrics: __S(1826, __c57, 2),
+          cowork_metrics: __S(1826, __c57, 2),
           currency: S.NullOr(S.String),
           distinct_user_count: S.Number,
           enable_count: S.NullOr(S.Number),
           estimated_overage_spend: S.NullOr(S.String),
           invocation_count: S.NullOr(S.Number),
-          office_metrics: __S(1316, __c41, 4),
+          office_metrics: __S(1828, __c57, 4),
           plugin_id: S.NullOr(S.String),
           product: S.optional(S.NullOr(S.String)),
           rbac_group_id: S.optional(S.NullOr(S.String)),
@@ -6406,17 +7186,17 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsSkillActivity" });
     case 6:
-      return S.Array(__S(1317, __c41, 5));
+      return S.Array(__S(1829, __c57, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1318, __c41, 6),
+          data: __S(1830, __c57, 6),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AnalyticsSkillsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6425,7 +7205,7 @@ function __c42(j: number): any {
           ending_date: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          filter__: S.optional(__S(2144, __c67, 0).pipe(T.Query("filter[]"))),
+          filter__: S.optional(__S(3008, __c94, 0).pipe(T.Query("filter[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/analytics/summaries", code: 200 })),
       ).annotate({ identifier: "GetAnalyticsSummariesRequest" });
@@ -6470,17 +7250,17 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsSingleDayActivitySummary" });
     case 2:
-      return S.Array(__S(1345, __c42, 1));
+      return S.Array(__S(1857, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1346, __c42, 2),
+          data: __S(1858, __c58, 2),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AnalyticsActivitySummaryResponse" });
   }
 }
-function __c43(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6490,8 +7270,8 @@ function __c43(j: number): any {
           ending_date: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          group_by__: S.optional(__S(1088, __c34, 0).pipe(T.Query("group_by[]"))),
-          filter__: S.optional(__S(2144, __c67, 0).pipe(T.Query("filter[]"))),
+          group_by__: S.optional(__S(1664, __c52, 0).pipe(T.Query("group_by[]"))),
+          filter__: S.optional(__S(3008, __c94, 0).pipe(T.Query("filter[]"))),
           order_by: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
@@ -6539,8 +7319,8 @@ function __c43(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          chat: __S(1377, __c43, 1),
-          sessions: __S(1378, __c43, 2),
+          chat: __S(1889, __c59, 1),
+          sessions: __S(1890, __c59, 2),
         }),
       ).annotate({ identifier: "AnalyticsChatCoworkUnifiedMetrics" });
     case 4:
@@ -6556,7 +7336,7 @@ function __c43(j: number): any {
           artifacts_created_count: S.Number,
           commit_count: S.Number,
           distinct_session_count: S.NullOr(S.Number),
-          lines_of_code: __S(1380, __c43, 4),
+          lines_of_code: __S(1892, __c59, 4),
           pull_request_count: S.Number,
         }),
       ).annotate({ identifier: "AnalyticsCoreCodeMetrics" });
@@ -6570,17 +7350,17 @@ function __c43(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          edit_tool: __S(1382, __c43, 6),
-          multi_edit_tool: __S(1382, __c43, 6),
-          notebook_edit_tool: __S(1382, __c43, 6),
-          write_tool: __S(1382, __c43, 6),
+          edit_tool: __S(1894, __c59, 6),
+          multi_edit_tool: __S(1894, __c59, 6),
+          notebook_edit_tool: __S(1894, __c59, 6),
+          write_tool: __S(1894, __c59, 6),
         }),
       ).annotate({ identifier: "AnalyticsToolActions" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          core_metrics: __S(1381, __c43, 5),
-          tool_actions: __S(1383, __c43, 7),
+          core_metrics: __S(1893, __c59, 5),
+          tool_actions: __S(1895, __c59, 7),
         }),
       ).annotate({ identifier: "AnalyticsClaudeCodeMetrics" });
     case 9:
@@ -6613,10 +7393,10 @@ function __c43(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          excel: __S(1387, __c43, 11),
-          outlook: __S(1387, __c43, 11),
-          powerpoint: __S(1387, __c43, 11),
-          word: __S(1387, __c43, 11),
+          excel: __S(1899, __c59, 11),
+          outlook: __S(1899, __c59, 11),
+          powerpoint: __S(1899, __c59, 11),
+          word: __S(1899, __c59, 11),
         }),
       ).annotate({ identifier: "AnalyticsOfficeMetrics" });
     case 13:
@@ -6632,34 +7412,34 @@ function __c43(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          chat_cowork_unified_metrics: S.optional(S.NullOr(__S(1379, __c43, 3))),
-          chat_metrics: __S(1377, __c43, 1),
-          claude_code_metrics: __S(1384, __c43, 8),
-          claude_tag_metrics: S.optional(S.NullOr(__S(1385, __c43, 9))),
-          cowork_metrics: __S(1378, __c43, 2),
-          design_metrics: __S(1386, __c43, 10),
+          chat_cowork_unified_metrics: S.optional(S.NullOr(__S(1891, __c59, 3))),
+          chat_metrics: __S(1889, __c59, 1),
+          claude_code_metrics: __S(1896, __c59, 8),
+          claude_tag_metrics: S.optional(S.NullOr(__S(1897, __c59, 9))),
+          cowork_metrics: __S(1890, __c59, 2),
+          design_metrics: __S(1898, __c59, 10),
           distinct_user_count: S.NullOr(S.Number),
           last_activity_date: S.optional(S.NullOr(S.String)),
-          office_metrics: __S(1388, __c43, 12),
+          office_metrics: __S(1900, __c59, 12),
           rbac_group_id: S.optional(S.NullOr(S.String)),
           rbac_group_name: S.optional(S.NullOr(S.String)),
-          science_metrics: __S(1389, __c43, 13),
-          user: S.NullOr(__S(1152, __c36, 0)),
+          science_metrics: __S(1901, __c59, 13),
+          user: S.NullOr(__S(1728, __c54, 0)),
           web_search_count: S.Number,
         }),
       ).annotate({ identifier: "AnalyticsUserActivity" });
     case 15:
-      return S.Array(__S(1390, __c43, 14));
+      return S.Array(__S(1902, __c59, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1391, __c43, 15),
+          data: __S(1903, __c59, 15),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AnalyticsUsersResponse" });
   }
 }
-function __c44(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6672,7 +7452,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetApiKeyRequest" });
   }
 }
-function __c45(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6685,7 +7465,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           created_at: S.String,
-          created_by: S.NullOr(__S(1440, __c45, 0)),
+          created_by: S.NullOr(__S(1952, __c61, 0)),
           expires_at: S.NullOr(S.String),
           id: S.String,
           key_type: S.String,
@@ -6699,7 +7479,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ApiKey" });
   }
 }
-function __c46(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6709,7 +7489,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetComplianceSettingsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6720,7 +7500,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "ComplianceSettings" });
   }
 }
-function __c48(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6738,7 +7518,84 @@ function __c48(j: number): any {
       ).annotate({ identifier: "OrganizationSchema" });
   }
 }
-function __c49(j: number): any {
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          spend_limit_increase_request_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          amount: S.String,
+          period: S.optional(S.NullOr(S.String)),
+          suppress_notification: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/approve",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ApproveSpendLimitIncreaseRequestRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.NullOr(S.String),
+          auto_raise: S.NullOr(__S(2112, __c66, 0)),
+          created_at: S.String,
+          currency: S.String,
+          id: S.String,
+          is_enabled: S.Boolean,
+          period: S.String,
+          scope: S.Unknown,
+          type: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "SpendLimit" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          actor: S.Unknown,
+          created_at: S.String,
+          id: S.String,
+          period: S.String,
+          resolution: S.NullOr(S.Unknown),
+          resolved_at: S.NullOr(S.String),
+          resolved_by: S.NullOr(S.Unknown),
+          spend_limit: S.NullOr(__S(2081, __c65, 1)),
+          spend_summary: S.NullOr(__S(2113, __c66, 1)),
+          status: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ApproveSpendLimitIncreaseRequestResponse" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          expires_at: S.String,
+          reverts_to: S.Unknown,
+          spend_limit_increase_request_id: S.String,
+        }),
+      ).annotate({ identifier: "SpendLimitAutoRaise" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          actor: S.Unknown,
+          amount: S.NullOr(S.String),
+          auto_raise: S.NullOr(__S(2112, __c66, 0)),
+          currency: S.String,
+          period: S.String,
+          period_to_date_spend: S.String,
+          scope: S.Unknown,
+          source: S.Unknown,
+          spend_limit_id: S.String,
+        }),
+      ).annotate({ identifier: "SpendSummary" });
+  }
+}
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6755,7 +7612,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetExternalKeyRequest" });
   }
 }
-function __c50(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6772,7 +7629,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetFederationIssuerRequest" });
   }
 }
-function __c51(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6789,56 +7646,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetFederationRuleRequest" });
   }
 }
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          federation_issuer_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/federation_issuers/{federation_issuer_id}/archive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ArchiveFederationIssuerRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          consecutive_failures: S.Number,
-          last_fetched_at: S.NullOr(S.String),
-          next_poll_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "IssuerPollStatus" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          archived_at: S.NullOr(S.String),
-          archived_by_actor_id: S.NullOr(S.String),
-          check_jti: S.Boolean,
-          created_at: S.String,
-          created_by_actor_id: S.NullOr(S.String),
-          id: S.String,
-          issuer_url: S.String,
-          jwks: S.Unknown,
-          jwks_polling_disabled_at: S.NullOr(S.String),
-          max_jwt_lifetime_seconds: S.Number,
-          name: S.String,
-          poll_status: S.NullOr(__S(1696, __c53, 0)),
-          type: S.String,
-          updated_at: S.String,
-          updated_by_actor_id: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "FederationIssuer" });
-  }
-}
-function __c54(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6849,7 +7657,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetInviteRequest" });
   }
 }
-function __c55(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6869,29 +7677,29 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "RateLimitValue" });
     case 2:
-      return S.Array(__S(1761, __c55, 1));
+      return S.Array(__S(2273, __c71, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           group: S.Unknown,
           id: S.String,
-          limits: __S(1762, __c55, 2),
-          models: S.NullOr(__S(2144, __c67, 0)),
+          limits: __S(2274, __c71, 2),
+          models: S.NullOr(__S(3008, __c94, 0)),
           type: S.String,
         }),
       ).annotate({ identifier: "RateLimit" });
     case 4:
-      return S.Array(__S(1763, __c55, 3));
+      return S.Array(__S(2275, __c71, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1764, __c55, 4),
+          data: __S(2276, __c71, 4),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "RateLimitListResponse" });
   }
 }
-function __c56(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6903,7 +7711,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetPluginRequest" });
   }
 }
-function __c57(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6921,7 +7729,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetPluginMarketplaceRequest" });
   }
 }
-function __c58(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6940,7 +7748,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "PluginMarketplace" });
   }
 }
-function __c59(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6959,7 +7767,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetPluginVersionRequest" });
   }
 }
-function __c60(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6985,7 +7793,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetPluginVersionContentResponse" });
   }
 }
-function __c61(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7002,7 +7810,56 @@ function __c61(j: number): any {
       ).annotate({ identifier: "GetRbacGroupRequest" });
   }
 }
-function __c62(j: number): any {
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          federation_issuer_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/federation_issuers/{federation_issuer_id}/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveFederationIssuerRequest" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          consecutive_failures: S.Number,
+          last_fetched_at: S.NullOr(S.String),
+          next_poll_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "IssuerPollStatus" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          archived_at: S.NullOr(S.String),
+          archived_by_actor_id: S.NullOr(S.String),
+          check_jti: S.Boolean,
+          created_at: S.String,
+          created_by_actor_id: S.NullOr(S.String),
+          id: S.String,
+          issuer_url: S.String,
+          jwks: S.Unknown,
+          jwks_polling_disabled_at: S.NullOr(S.String),
+          max_jwt_lifetime_seconds: S.Number,
+          name: S.String,
+          poll_status: S.NullOr(__S(2528, __c79, 0)),
+          type: S.String,
+          updated_at: S.String,
+          updated_by_actor_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "FederationIssuer" });
+  }
+}
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7015,7 +7872,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetRbacRoleRequest" });
   }
 }
-function __c63(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7030,7 +7887,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "RbacRole" });
   }
 }
-function __c64(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7047,7 +7904,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetServiceAccountRequest" });
   }
 }
-function __c65(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7065,82 +7922,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetServiceAccountWorkspaceMemberRequest" });
   }
 }
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          federation_rule_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/federation_rules/{federation_rule_id}/archive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ArchiveFederationRuleRequest" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          audience: S.optional(S.NullOr(S.String)),
-          claims: S.optional(S.NullOr(__S(2208, __c69, 0))),
-          condition: S.optional(S.NullOr(S.String)),
-          subject_prefix: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RuleMatch" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          service_account_id: S.String,
-          service_account_name: S.optional(S.NullOr(S.String)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ServiceAccountTarget" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          applies_to_all_workspaces: S.Boolean,
-          archived_at: S.NullOr(S.String),
-          archived_by_actor_id: S.NullOr(S.String),
-          attributes: S.NullOr(__S(2208, __c69, 0)),
-          created_at: S.String,
-          created_by_actor_id: S.NullOr(S.String),
-          description: S.NullOr(S.String),
-          id: S.String,
-          issuer_id: S.String,
-          issuer_name: S.NullOr(S.String),
-          match: __S(2176, __c68, 0),
-          name: S.String,
-          oauth_scope: S.String,
-          target: __S(2177, __c68, 1),
-          token_lifetime_seconds: S.Number,
-          type: S.String,
-          updated_at: S.String,
-          updated_by_actor_id: S.NullOr(S.String),
-          workspace_id: S.NullOr(S.String),
-          workspace_ids: __S(2144, __c67, 0),
-        }),
-      ).annotate({ identifier: "FederationRule" });
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c70(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7157,7 +7939,24 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetSpendLimitIncreaseRequestRequest" });
   }
 }
-function __c71(j: number): any {
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/telemetry_destinations/{destination_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTelemetryDestinationRequest" });
+  }
+}
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7168,7 +7967,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c72(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7183,7 +7982,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c73(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7196,7 +7995,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetWorkspaceRequest" });
   }
 }
-function __c74(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7214,7 +8013,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "GetWorkspaceMemberRequest" });
   }
 }
-function __c75(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7234,17 +8033,17 @@ function __c75(j: number): any {
         ),
       ).annotate({ identifier: "GetWorkspaceRateLimitsRequest" });
     case 1:
-      return S.Array(__S(2434, __c76, 2));
+      return S.Array(__S(2914, __c91, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2401, __c75, 1),
+          data: __S(2881, __c90, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "WorkspaceRateLimitListResponse" });
   }
 }
-function __c76(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7256,13 +8055,13 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "WorkspaceRateLimitValue" });
     case 1:
-      return S.Array(__S(2432, __c76, 0));
+      return S.Array(__S(2912, __c91, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           group: S.Unknown,
-          limits: __S(2433, __c76, 1),
-          models: S.NullOr(__S(2144, __c67, 0)),
+          limits: __S(2913, __c91, 1),
+          models: S.NullOr(__S(3008, __c94, 0)),
           rate_limit_id: S.String,
           type: S.String,
           workspace_id: S.String,
@@ -7270,7 +8069,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "WorkspaceRateLimit" });
   }
 }
-function __c77(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7281,17 +8080,17 @@ function __c77(j: number): any {
           status: S.optional(S.String.pipe(T.Query())),
           workspace_id: S.optional(S.String.pipe(T.Query())),
           created_by_user_id: S.optional(S.String.pipe(T.Query())),
-          key_types__: S.optional(__S(1088, __c34, 0).pipe(T.Query("key_types[]"))),
-          principal_ids__: S.optional(__S(2144, __c67, 0).pipe(T.Query("principal_ids[]"))),
+          key_types__: S.optional(__S(1664, __c52, 0).pipe(T.Query("key_types[]"))),
+          principal_ids__: S.optional(__S(3008, __c94, 0).pipe(T.Query("principal_ids[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/api_keys", code: 200 })),
       ).annotate({ identifier: "ListApiKeysRequest" });
     case 1:
-      return S.Array(__S(1441, __c45, 1));
+      return S.Array(__S(1953, __c61, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2465, __c77, 1),
+          data: __S(2945, __c92, 1),
           first_id: S.NullOr(S.String),
           has_more: S.Boolean,
           last_id: S.NullOr(S.String),
@@ -7299,13 +8098,88 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ListResponseApiKey" });
   }
 }
-function __c78(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user_ids__: S.optional(__S(2144, __c67, 0).pipe(T.Query("user_ids[]"))),
-          period__: S.optional(__S(1088, __c34, 0).pipe(T.Query("period[]"))),
+          federation_rule_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/federation_rules/{federation_rule_id}/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveFederationRuleRequest" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          claims: S.optional(S.NullOr(__S(3072, __c96, 0))),
+          condition: S.optional(S.NullOr(S.String)),
+          subject_prefix: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RuleMatch" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          service_account_id: S.String,
+          service_account_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ServiceAccountTarget" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          applies_to_all_workspaces: S.Boolean,
+          archived_at: S.NullOr(S.String),
+          archived_by_actor_id: S.NullOr(S.String),
+          attributes: S.NullOr(__S(3072, __c96, 0)),
+          created_at: S.String,
+          created_by_actor_id: S.NullOr(S.String),
+          description: S.NullOr(S.String),
+          id: S.String,
+          issuer_id: S.String,
+          issuer_name: S.NullOr(S.String),
+          match: __S(3040, __c95, 0),
+          name: S.String,
+          oauth_scope: S.String,
+          target: __S(3041, __c95, 1),
+          token_lifetime_seconds: S.Number,
+          type: S.String,
+          updated_at: S.String,
+          updated_by_actor_id: S.NullOr(S.String),
+          workspace_id: S.NullOr(S.String),
+          workspace_ids: __S(3008, __c94, 0),
+        }),
+      ).annotate({ identifier: "FederationRule" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_ids__: S.optional(__S(3008, __c94, 0).pipe(T.Query("user_ids[]"))),
+          period__: S.optional(__S(1664, __c52, 0).pipe(T.Query("period[]"))),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
@@ -7314,17 +8188,17 @@ function __c78(j: number): any {
         ),
       ).annotate({ identifier: "ListEffectiveSpendLimitsRequest" });
     case 1:
-      return S.Array(__S(1249, __c39, 1));
+      return S.Array(__S(2113, __c66, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2497, __c78, 1),
+          data: __S(3105, __c97, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListEffectiveSpendLimitsResponse" });
   }
 }
-function __c79(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7335,17 +8209,17 @@ function __c79(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/external_keys", code: 200 })),
       ).annotate({ identifier: "ListExternalKeysRequest" });
     case 1:
-      return S.Array(__S(3488, __c109, 0));
+      return S.Array(__S(4288, __c134, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2529, __c79, 1),
+          data: __S(3137, __c98, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ExternalKeyListResponse" });
   }
 }
-function __c80(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7357,17 +8231,17 @@ function __c80(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/federation_issuers", code: 200 })),
       ).annotate({ identifier: "ListFederationIssuersRequest" });
     case 1:
-      return S.Array(__S(1697, __c53, 1));
+      return S.Array(__S(2529, __c79, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2561, __c80, 1),
+          data: __S(3169, __c99, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "FederationIssuerListResponse" });
   }
 }
-function __c81(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7380,54 +8254,17 @@ function __c81(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/federation_rules", code: 200 })),
       ).annotate({ identifier: "ListFederationRulesRequest" });
     case 1:
-      return S.Array(__S(2178, __c68, 2));
+      return S.Array(__S(3042, __c95, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2593, __c81, 1),
+          data: __S(3201, __c100, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "FederationRuleListResponse" });
   }
 }
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          service_account_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/service_accounts/{service_account_id}/archive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ArchiveServiceAccountRequest" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          archived_at: S.NullOr(S.String),
-          archived_by_actor_id: S.NullOr(S.String),
-          created_at: S.String,
-          created_by_actor_id: S.NullOr(S.String),
-          description: S.NullOr(S.String),
-          id: S.String,
-          name: S.String,
-          organization_role: S.String,
-          type: S.String,
-          updated_at: S.String,
-          updated_by_actor_id: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ServiceAccount" });
-  }
-}
-function __c84(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7449,13 +8286,13 @@ function __c84(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2689, __c84, 1),
+          data: __S(3233, __c101, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "FederationRuleWorkspaceListResponse" });
   }
 }
-function __c85(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7463,18 +8300,18 @@ function __c85(j: number): any {
           before_id: S.optional(S.String.pipe(T.Query())),
           after_id: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          statuses__: S.optional(__S(1088, __c34, 0).pipe(T.Query("statuses[]"))),
+          statuses__: S.optional(__S(1664, __c52, 0).pipe(T.Query("statuses[]"))),
           email: S.optional(S.String.pipe(T.Query())),
-          roles__: S.optional(__S(2144, __c67, 0).pipe(T.Query("roles[]"))),
+          roles__: S.optional(__S(3008, __c94, 0).pipe(T.Query("roles[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/invites", code: 200 })),
       ).annotate({ identifier: "ListInvitesRequest" });
     case 1:
-      return S.Array(__S(224, __c7, 0));
+      return S.Array(__S(608, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2721, __c85, 1),
+          data: __S(3265, __c102, 1),
           first_id: S.NullOr(S.String),
           has_more: S.Boolean,
           last_id: S.NullOr(S.String),
@@ -7482,7 +8319,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ListResponseInviteSchema" });
   }
 }
-function __c86(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7502,17 +8339,17 @@ function __c86(j: number): any {
         ),
       ).annotate({ identifier: "ListPluginInstallationSettingsRequest" });
     case 1:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(3328, __c104, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2753, __c86, 1),
+          data: __S(3297, __c103, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PluginInstallationSettingList" });
   }
 }
-function __c87(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7527,7 +8364,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "PluginInstallationSetting" });
   }
 }
-function __c88(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7541,17 +8378,17 @@ function __c88(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/plugin_marketplaces", code: 200 })),
       ).annotate({ identifier: "ListPluginMarketplacesRequest" });
     case 1:
-      return S.Array(__S(1856, __c58, 0));
+      return S.Array(__S(2368, __c74, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2817, __c88, 1),
+          data: __S(3361, __c105, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PluginMarketplaceList" });
   }
 }
-function __c89(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7570,17 +8407,17 @@ function __c89(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/plugins", code: 200 })),
       ).annotate({ identifier: "ListPluginsRequest" });
     case 1:
-      return S.Array(__S(352, __c11, 0));
+      return S.Array(__S(736, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2849, __c89, 1),
+          data: __S(3393, __c106, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PluginList" });
   }
 }
-function __c90(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7605,17 +8442,54 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "PluginShare" });
     case 2:
-      return S.Array(__S(2881, __c90, 1));
+      return S.Array(__S(3425, __c107, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2882, __c90, 2),
+          data: __S(3426, __c107, 2),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PluginShareList" });
   }
 }
-function __c91(j: number): any {
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          service_account_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/service_accounts/{service_account_id}/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveServiceAccountRequest" });
+  }
+}
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          archived_at: S.NullOr(S.String),
+          archived_by_actor_id: S.NullOr(S.String),
+          created_at: S.String,
+          created_by_actor_id: S.NullOr(S.String),
+          description: S.NullOr(S.String),
+          id: S.String,
+          name: S.String,
+          organization_role: S.String,
+          type: S.String,
+          updated_at: S.String,
+          updated_by_actor_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ServiceAccount" });
+  }
+}
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7634,17 +8508,17 @@ function __c91(j: number): any {
         ),
       ).annotate({ identifier: "ListPluginVersionsRequest" });
     case 1:
-      return S.Array(__S(416, __c13, 0));
+      return S.Array(__S(800, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2913, __c91, 1),
+          data: __S(3521, __c110, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PluginVersionList" });
   }
 }
-function __c92(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7666,14 +8540,14 @@ function __c92(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2945, __c92, 1),
+          data: __S(3553, __c111, 1),
           has_more: S.Boolean,
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "RbacGroupMemberList" });
   }
 }
-function __c93(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7684,18 +8558,18 @@ function __c93(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/rbac_groups", code: 200 })),
       ).annotate({ identifier: "ListRbacGroupsRequest" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(864, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2977, __c93, 1),
+          data: __S(3585, __c112, 1),
           has_more: S.Boolean,
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "RbacGroupList" });
   }
 }
-function __c94(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7721,63 +8595,18 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "RbacRolePermission" });
     case 2:
-      return S.Array(__S(3009, __c94, 1));
+      return S.Array(__S(3617, __c113, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3010, __c94, 2),
+          data: __S(3618, __c113, 2),
           has_more: S.Boolean,
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "RbacRolePermissionList" });
   }
 }
-function __c95(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workspace_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/workspaces/{workspace_id}/archive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ArchiveWorkspaceRequest" });
-  }
-}
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          allowed_inference_geos: S.Unknown,
-          default_inference_geo: S.String,
-          workspace_geo: S.String,
-        }),
-      ).annotate({ identifier: "DataResidency" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          archived_at: S.NullOr(S.String),
-          compartment_id: S.String,
-          created_at: S.String,
-          data_residency: __S(3072, __c96, 0),
-          display_color: S.String,
-          external_key_id: S.NullOr(S.String),
-          id: S.String,
-          name: S.String,
-          tags: __S(2208, __c69, 0),
-          type: S.String,
-          user_profile_id: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "Workspace" });
-  }
-}
-function __c97(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7788,18 +8617,18 @@ function __c97(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/rbac_roles", code: 200 })),
       ).annotate({ identifier: "ListRbacRolesRequest" });
     case 1:
-      return S.Array(__S(2016, __c63, 0));
+      return S.Array(__S(2592, __c81, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3105, __c97, 1),
+          data: __S(3649, __c114, 1),
           has_more: S.Boolean,
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "RbacRoleList" });
   }
 }
-function __c98(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7811,17 +8640,17 @@ function __c98(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/service_accounts", code: 200 })),
       ).annotate({ identifier: "ListServiceAccountsRequest" });
     case 1:
-      return S.Array(__S(2656, __c83, 0));
+      return S.Array(__S(3488, __c109, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3137, __c98, 1),
+          data: __S(3681, __c115, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ServiceAccountListResponse" });
   }
 }
-function __c99(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7840,26 +8669,26 @@ function __c99(j: number): any {
       ).annotate({ identifier: "ListServiceAccountWorkspaceMembersRequest" });
   }
 }
-function __c100(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(1600, __c50, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3200, __c100, 0),
+          data: __S(3744, __c117, 0),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ServiceAccountWorkspaceMemberListResponse" });
   }
 }
-function __c101(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status__: S.optional(__S(1088, __c34, 0).pipe(T.Query("status[]"))),
-          actor_ids__: S.optional(__S(2144, __c67, 0).pipe(T.Query("actor_ids[]"))),
+          status__: S.optional(__S(1664, __c52, 0).pipe(T.Query("status[]"))),
+          actor_ids__: S.optional(__S(3008, __c94, 0).pipe(T.Query("actor_ids[]"))),
           page: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
@@ -7872,17 +8701,114 @@ function __c101(j: number): any {
         ),
       ).annotate({ identifier: "ListSpendLimitIncreaseRequestsRequest" });
     case 1:
-      return S.Array(__S(1024, __c32, 0));
+      return S.Array(__S(1536, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3233, __c101, 1),
+          data: __S(3777, __c118, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SpendLimitIncreaseRequestListResponse" });
   }
 }
-function __c102(j: number): any {
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.String.pipe(T.Query())),
+          workspace_ids__: S.optional(__S(3008, __c94, 0).pipe(T.Query("workspace_ids[]"))),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/organizations/telemetry_destinations", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListTelemetryDestinationsRequest" });
+    case 1:
+      return S.Array(__S(1027, __c32, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(3809, __c119, 1),
+          next_page: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListTelemetryDestinationsResponse" });
+  }
+}
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination_id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.String.pipe(T.Query())),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/telemetry_destinations/{destination_id}/workspaces",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListTelemetryDestinationWorkspacesRequest" });
+    case 1:
+      return S.Array(__S(1120, __c35, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(3841, __c120, 1),
+          next_page: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListTelemetryDestinationWorkspacesResponse" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workspace_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/workspaces/{workspace_id}/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveWorkspaceRequest" });
+  }
+}
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_inference_geos: S.Unknown,
+          default_inference_geo: S.String,
+          workspace_geo: S.String,
+        }),
+      ).annotate({ identifier: "DataResidency" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          archived_at: S.NullOr(S.String),
+          compartment_id: S.String,
+          created_at: S.String,
+          data_residency: __S(3904, __c122, 0),
+          display_color: S.String,
+          external_key_id: S.NullOr(S.String),
+          id: S.String,
+          name: S.String,
+          tags: __S(3072, __c96, 0),
+          type: S.String,
+          user_profile_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "Workspace" });
+  }
+}
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7891,16 +8817,16 @@ function __c102(j: number): any {
           after_id: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           email: S.optional(S.String.pipe(T.Query())),
-          roles__: S.optional(__S(2144, __c67, 0).pipe(T.Query("roles[]"))),
+          roles__: S.optional(__S(3008, __c94, 0).pipe(T.Query("roles[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/users", code: 200 })),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(2304, __c72, 0));
+      return S.Array(__S(2784, __c87, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3265, __c102, 1),
+          data: __S(3937, __c123, 1),
           first_id: S.NullOr(S.String),
           has_more: S.Boolean,
           last_id: S.NullOr(S.String),
@@ -7908,7 +8834,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "ListResponseUser" });
   }
 }
-function __c103(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7927,11 +8853,11 @@ function __c103(j: number): any {
         ),
       ).annotate({ identifier: "ListWorkspaceMembersRequest" });
     case 1:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(1184, __c37, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3297, __c103, 1),
+          data: __S(3969, __c124, 1),
           first_id: S.NullOr(S.String),
           has_more: S.Boolean,
           last_id: S.NullOr(S.String),
@@ -7939,15 +8865,15 @@ function __c103(j: number): any {
       ).annotate({ identifier: "ListResponseWorkspaceMemberSchema" });
   }
 }
-function __c104(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
           include_default: S.optional(S.Boolean.pipe(T.Query())),
-          user_profile_ids__: S.optional(__S(2144, __c67, 0).pipe(T.Query("user_profile_ids[]"))),
-          ids__: S.optional(__S(2144, __c67, 0).pipe(T.Query("ids[]"))),
+          user_profile_ids__: S.optional(__S(3008, __c94, 0).pipe(T.Query("user_profile_ids[]"))),
+          ids__: S.optional(__S(3008, __c94, 0).pipe(T.Query("ids[]"))),
           before_id: S.optional(S.String.pipe(T.Query())),
           after_id: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -7955,11 +8881,11 @@ function __c104(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/workspaces", code: 200 })),
       ).annotate({ identifier: "ListWorkspacesRequest" });
     case 1:
-      return S.Array(__S(3073, __c96, 1));
+      return S.Array(__S(3905, __c122, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3329, __c104, 1),
+          data: __S(4001, __c125, 1),
           first_id: S.NullOr(S.String),
           has_more: S.Boolean,
           last_id: S.NullOr(S.String),
@@ -7967,7 +8893,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "ListResponseWorkspace" });
   }
 }
-function __c105(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7986,7 +8912,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "ListWorkspacesForServiceAccountRequest" });
   }
 }
-function __c106(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8012,7 +8938,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "RemoveFederationRuleWorkspaceResponse" });
   }
 }
-function __c107(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8038,39 +8964,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "PluginInstallationSettingDeleted" });
   }
 }
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          display_name: S.optional(S.NullOr(S.String)),
-          geo: S.optional(S.String),
-          provider_config: S.Unknown,
-          user_profile_id: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/external_keys", code: 200 })),
-      ).annotate({ identifier: "CreateExternalKeyRequest" });
-  }
-}
-function __c109(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          attachment: S.Unknown,
-          created_at: S.String,
-          display_name: S.NullOr(S.String),
-          geo: S.String,
-          id: S.String,
-          provider_config: S.Unknown,
-          type: S.String,
-          updated_at: S.String,
-          user_profile_id: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ExternalKey" });
-  }
-}
-function __c110(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8096,7 +8990,33 @@ function __c110(j: number): any {
       ).annotate({ identifier: "DeleteRbacGroupMemberResponse" });
   }
 }
-function __c111(j: number): any {
+function __c130(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination_id: S.String.pipe(T.Label()),
+          workspace_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RemoveTelemetryDestinationWorkspaceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          telemetry_destination_id: S.String,
+          workspace_id: S.String,
+        }),
+      ).annotate({ identifier: "DeletedTelemetryDestinationWorkspace" });
+  }
+}
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8115,7 +9035,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "DeleteUserResponse" });
   }
 }
-function __c112(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8133,7 +9053,39 @@ function __c112(j: number): any {
       ).annotate({ identifier: "RemoveWorkspaceFromServiceAccountRequest" });
   }
 }
-function __c113(j: number): any {
+function __c133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          display_name: S.optional(S.NullOr(S.String)),
+          geo: S.optional(S.String),
+          provider_config: S.Unknown,
+          user_profile_id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/external_keys", code: 200 })),
+      ).annotate({ identifier: "CreateExternalKeyRequest" });
+  }
+}
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attachment: S.Unknown,
+          created_at: S.String,
+          display_name: S.NullOr(S.String),
+          geo: S.String,
+          id: S.String,
+          provider_config: S.Unknown,
+          type: S.String,
+          updated_at: S.String,
+          user_profile_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ExternalKey" });
+  }
+}
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8152,7 +9104,31 @@ function __c113(j: number): any {
       ).annotate({ identifier: "SetPluginInstallationSettingRequest" });
   }
 }
-function __c114(j: number): any {
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/telemetry_destinations/{destination_id}/test",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TestTelemetryDestinationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          result: S.Unknown,
+        }),
+      ).annotate({ identifier: "TelemetryDestinationTest" });
+  }
+}
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8167,7 +9143,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "UpdateApiKeyRequest" });
   }
 }
-function __c115(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8180,7 +9156,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "UpdateComplianceSettingsRequest" });
   }
 }
-function __c116(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8200,7 +9176,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "UpdateExternalKeyRequest" });
   }
 }
-function __c117(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8223,7 +9199,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "UpdateFederationIssuerRequest" });
   }
 }
-function __c118(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8231,12 +9207,12 @@ function __c118(j: number): any {
           federation_rule_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           applies_to_all_workspaces: S.optional(S.NullOr(S.Boolean)),
-          attributes: S.optional(S.NullOr(__S(2208, __c69, 0))),
+          attributes: S.optional(S.NullOr(__S(3072, __c96, 0))),
           description: S.optional(S.NullOr(S.String)),
-          match: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          match: S.optional(S.NullOr(__S(3040, __c95, 0))),
           name: S.optional(S.NullOr(S.String)),
           oauth_scope: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(2177, __c68, 1))),
+          target: S.optional(S.NullOr(__S(3041, __c95, 1))),
           token_lifetime_seconds: S.optional(S.NullOr(S.Number)),
           workspace_id: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -8249,7 +9225,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UpdateFederationRuleRequest" });
   }
 }
-function __c119(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8263,22 +9239,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "UpdatePluginRequest" });
   }
 }
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          check_jti: S.optional(S.NullOr(S.Boolean)),
-          issuer_url: S.String,
-          jwks: S.optional(S.Unknown),
-          max_jwt_lifetime_seconds: S.optional(S.NullOr(S.Number)),
-          name: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/federation_issuers", code: 200 })),
-      ).annotate({ identifier: "CreateFederationIssuerRequest" });
-  }
-}
-function __c121(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8296,7 +9257,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "UpdatePluginMarketplaceRequest" });
   }
 }
-function __c122(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8312,224 +9273,6 @@ function __c122(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateRbacGroupRequest" });
-  }
-}
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          service_account_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          description: S.optional(S.NullOr(S.String)),
-          organization_role: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/service_accounts/{service_account_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateServiceAccountRequest" });
-  }
-}
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workspace_id: S.String.pipe(T.Label()),
-          service_account_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          workspace_role: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateServiceAccountWorkspaceMemberRequest" });
-  }
-}
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          role: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/users/{user_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateUserRequest" });
-  }
-}
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          allowed_inference_geos: S.optional(S.NullOr(S.Unknown)),
-          default_inference_geo: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DataResidencyUpdateParams" });
-    case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          workspace_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          data_residency: S.optional(S.NullOr(__S(4032, __c126, 0))),
-          display_color: S.optional(S.String),
-          external_key_id: S.optional(S.String),
-          name: S.optional(S.String),
-          tags: S.optional(S.NullOr(__S(4033, __c126, 1))),
-          user_profile_id: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/organizations/workspaces/{workspace_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateWorkspaceRequest" });
-  }
-}
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workspace_id: S.String.pipe(T.Label()),
-          user_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          workspace_role: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/workspaces/{workspace_id}/members/{user_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateWorkspaceMemberRequest" });
-  }
-}
-function __c128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "WorkspaceRateLimitUpdateValue" });
-    case 1:
-      return S.Array(__S(4096, __c128, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          workspace_id: S.String.pipe(T.Label()),
-          rate_limit_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          limits: __S(4097, __c128, 1),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/workspaces/{workspace_id}/rate_limits/{rate_limit_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateWorkspaceRateLimitsRequest" });
-  }
-}
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          external_key_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/external_keys/{external_key_id}/validate",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ValidateExternalKeyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.NullOr(S.String),
-          status: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ValidateExternalKeyResponse" });
-  }
-}
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          archive: S.Union([
-            S.instanceOf(Blob),
-            S.instanceOf(Uint8Array),
-            S.instanceOf(ArrayBuffer),
-          ]),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/organizations/plugin_marketplaces/validate_archive",
-            code: 200,
-            contentType: "multipart",
-          }),
-        ),
-      ).annotate({ identifier: "ValidatePluginMarketplaceArchiveRequest" });
-  }
-}
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.String,
-          error_code: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "PluginMarketplaceValidationPluginError" });
-    case 1:
-      return S.Array(__S(4192, __c131, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          error_code: S.String,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "PluginMarketplaceValidationPluginWarning" });
-    case 3:
-      return S.Array(__S(4194, __c131, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          warnings: __S(4195, __c131, 3),
-        }),
-      ).annotate({ identifier: "PluginMarketplaceValidationPluginWarnings" });
-    case 5:
-      return S.Array(__S(4196, __c131, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          commit_sha: S.NullOr(S.String),
-          manifest_error: S.NullOr(S.String),
-          manifest_error_code: S.NullOr(S.String),
-          plugin_errors: __S(4193, __c131, 1),
-          plugin_warnings: __S(4197, __c131, 5),
-          ref: S.NullOr(S.String),
-          total_plugin_count: S.Number,
-          type: S.String,
-          valid: S.Boolean,
-        }),
-      ).annotate({ identifier: "PluginMarketplaceValidationReport" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
