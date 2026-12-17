@@ -31,6 +31,8 @@ await runOpenApiConvert({
     namespace: "com.boat.api",
     serviceName: "Boat",
     skipDeprecated: true,
+    // eventsStream and attachCommand answer `application/x-ndjson`.
+    serverStreaming: true,
     // Create / stop / resume / fork / prompt / delete answer 202 with a
     // JSON body; without 202 those ops would generate as void.
     successStatuses: ["200", "201", "202", "204"],
