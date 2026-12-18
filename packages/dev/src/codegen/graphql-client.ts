@@ -203,6 +203,8 @@ const literal = (value: unknown): string => JSON.stringify(value);
 const union = (values: readonly string[]): string => (values.length ? values.join(" | ") : "never");
 const documentation = (description?: string): string =>
   description ? `/** ${description.replaceAll("*/", "* /")} */\n` : "";
+const PRIMITIVE_ATOM = `(?:string|number|boolean|bigint|unknown|any|never|void|null|undefined|"(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')`;
+const PRIMITIVE_SCALAR = new RegExp(`^${PRIMITIVE_ATOM}(?:\\s*\\|\\s*${PRIMITIVE_ATOM})*$`);
 
 export interface GenerateGraphQLClientOptions {
   readonly transportImport: string;
@@ -291,6 +293,11 @@ export const generateGraphQLClient = (
           : tsNamed(inner);
     return nonNull ? ts : `${ts} | null`;
   };
+  const isPrimitiveScalar = (ts: string): boolean => PRIMITIVE_SCALAR.test(ts.trim());
+  const isOpaqueScalar = (name: string): boolean => {
+    const type = model.types[name];
+    return type?.kind === "SCALAR" && !isPrimitiveScalar(type.scalar ?? "unknown");
+  };
   /** Response type: nullable GraphQL types (no `!`) include `null`. */
   const tsOutput = (ref: string, sensitive = false): string => {
     const nonNull = ref.endsWith("!");
@@ -302,7 +309,11 @@ export const generateGraphQLClient = (
       ts = `Redacted.Redacted<${tsNamed(inner)}>`;
     } else {
       const node = connectionNode(inner);
-      ts = node ? `ReadonlyArray<${tsNamed(node)}>` : tsNamed(inner);
+      ts = node
+        ? `ReadonlyArray<${tsNamed(node)}>`
+        : isOpaqueScalar(inner)
+          ? `OpaqueScalar<${tsNamed(inner)}>`
+          : tsNamed(inner);
     }
     return nonNull ? ts : `${ts} | null`;
   };
@@ -389,6 +400,7 @@ export const generateGraphQLClient = (
     "S",
     "Category",
     "Redacted",
+    "OpaqueScalar",
     "errorFields",
   ]);
   for (const tag of errorTags) {
@@ -488,13 +500,8 @@ export const generateGraphQLClient = (
     `  rootList,`,
     `  scalarField,`,
     `  type ErrorSpec,`,
-    ...(objects.some((name) =>
-      Object.entries(model.types[name]!.fields ?? {}).some(
-        (entry) => selectable(entry) && takesArgs(entry[1]),
-      ),
-    )
-      ? [`  type FieldWithArgs,`]
-      : []),
+    `  type FieldWithArgs,`,
+    `  type OpaqueScalar,`,
     `  type Query,`,
     `  type TypeMeta,`,
     `} from "@distilled.cloud/core/graphql";`,
@@ -627,7 +634,7 @@ export const generateGraphQLClient = (
   return (
     code
       .slice(0, importEnd)
-      .replace(/^  (\w+),\n/gm, (line, name: string) =>
+      .replace(/^  (?:type )?(\w+),\n/gm, (line, name: string) =>
         new RegExp(`\\b${name}\\b`).test(rest) ? line : "",
       ) + rest
   );

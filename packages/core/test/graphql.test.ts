@@ -23,6 +23,7 @@ import {
   scalarField,
   type FieldWithArgs,
   type GraphQLResponse,
+  type OpaqueScalar,
   type TypeMeta,
 } from "../src/graphql.ts";
 import { Query } from "../src/query.ts";
@@ -562,4 +563,356 @@ describe("malformed responses fail with typed errors", () => {
 test("the GraphQL client does not load the REST or HTTP protocol modules", () => {
   const source = readFileSync(join(import.meta.dirname, "..", "src", "graphql.ts"), "utf8");
   expect(source).not.toMatch(/from "\.\/protocol-(rest|http)\.ts"/);
+});
+
+test("OpaqueScalar fields select as scalars and pass plain values to Query.map and Query.flatMap", async () => {
+  interface SettingsPayload {
+    readonly entries?: Readonly<Record<string, { readonly label: string }>>;
+  }
+  interface ResourceRow {
+    readonly settings: OpaqueScalar<SettingsPayload>;
+    readonly snapshots: ReadonlyArray<OpaqueScalar<SettingsPayload>>;
+    readonly credentials: Redacted.Redacted<Readonly<Record<string, string>>>;
+  }
+  const Resource: TypeMeta = {
+    name: "Resource",
+    fields: {
+      settings: scalarField("settings"),
+      snapshots: scalarField("snapshots"),
+      credentials: scalarField("credentials", { sensitive: true }),
+    },
+  };
+  let document = "";
+  const layer = Layer.succeed(GqlTransport, {
+    execute: (request) =>
+      Effect.sync(() => {
+        document = request.document;
+        return {
+          data: {
+            resource: {
+              settings: { entries: { alpha: { label: "alpha" }, beta: { label: "beta" } } },
+              snapshots: [
+                { entries: { one: { label: "one" } } },
+                { entries: { two: { label: "two" }, three: { label: "three" } } },
+              ],
+              credentials: { API_KEY: "secret-token" },
+            },
+            rootSnapshots: [{ entries: { root: { label: "root" } } }],
+          },
+        };
+      }),
+  });
+  const result = await Effect.runPromise(
+    Query.fn(() => {
+      const resource = root<ResourceRow>("query", "resource", Resource);
+      const rootSnapshots = rootLeaf<ReadonlyArray<OpaqueScalar<SettingsPayload>>>(
+        "query",
+        "rootSnapshots",
+        true,
+      );
+      return {
+        settings: resource.settings,
+        entryNames: resource.settings.pipe(Query.map((s) => Object.keys(s.entries ?? {}))),
+        firstEntry: resource.settings.pipe(
+          Query.flatMap((s) => Effect.succeed(s.entries?.alpha?.label ?? "")),
+        ),
+        snapshotCounts: resource.snapshots.pipe(
+          Query.map((snaps) => snaps.map((s) => Object.keys(s.entries ?? {}).length)),
+        ),
+        rootSnapshotKeys: rootSnapshots.pipe(
+          Query.map((snaps) => snaps.flatMap((s) => Object.keys(s.entries ?? {}))),
+        ),
+        credentials: resource.credentials,
+      };
+    })().pipe(Effect.provide(layer)),
+  );
+  expect(document).toContain("settings");
+  expect(document).toContain("snapshots");
+  expect(document).toContain("credentials");
+  expect(document).not.toContain("entries");
+  expect(result.settings).toEqual({
+    entries: { alpha: { label: "alpha" }, beta: { label: "beta" } },
+  });
+  expect(result.entryNames).toEqual(["alpha", "beta"]);
+  expect(result.firstEntry).toBe("alpha");
+  expect(result.snapshotCounts).toEqual([1, 2]);
+  expect(result.rootSnapshotKeys).toEqual(["root"]);
+  expect(Redacted.isRedacted(result.credentials)).toBe(true);
+  expect(Redacted.value(result.credentials)).toEqual({ API_KEY: "secret-token" });
+});
+
+test("primitive and nested scalar lists pass plain arrays to Query.map", async () => {
+  interface BundleRow {
+    readonly tags: ReadonlyArray<string>;
+    readonly optionalTags: ReadonlyArray<string> | null;
+    readonly matrix: ReadonlyArray<ReadonlyArray<string>>;
+  }
+  const Bundle: TypeMeta = {
+    name: "Bundle",
+    fields: {
+      tags: scalarField("tags"),
+      optionalTags: scalarField("optionalTags"),
+      matrix: scalarField("matrix"),
+    },
+  };
+  const layer = Layer.succeed(GqlTransport, {
+    execute: () =>
+      Effect.succeed({
+        data: {
+          writableScopes: ["repo", "read:org"],
+          nullableScopes: null,
+          nestedScopes: [["a", "b"], ["c"]],
+          bundle: {
+            tags: ["prod", "edge"],
+            optionalTags: null,
+            matrix: [["x"], ["y", "z"]],
+          },
+        },
+      }),
+  });
+  const result = await Effect.runPromise(
+    Query.fn(() => {
+      const writableScopes = rootLeaf<ReadonlyArray<string>>("query", "writableScopes", true);
+      const nullableScopes = rootLeaf<ReadonlyArray<string> | null>(
+        "query",
+        "nullableScopes",
+        true,
+      );
+      const nestedScopes = rootLeaf<ReadonlyArray<ReadonlyArray<string>>>(
+        "query",
+        "nestedScopes",
+        true,
+      );
+      const bundle = root<BundleRow>("query", "bundle", Bundle);
+      return {
+        upperScopes: writableScopes.pipe(Query.map((scopes) => scopes.map((s) => s.toUpperCase()))),
+        nullableCount: nullableScopes.pipe(Query.map((scopes) => scopes?.length ?? -1)),
+        flatNested: nestedScopes.pipe(Query.map((rows) => rows.flat())),
+        joinedTags: bundle.tags.pipe(Query.map((tags) => tags.join(","))),
+        optionalCount: bundle.optionalTags.pipe(Query.map((tags) => tags?.length ?? -1)),
+        matrixSize: bundle.matrix.pipe(Query.map((rows) => rows.flat().length)),
+      };
+    })().pipe(Effect.provide(layer)),
+  );
+  expect(result).toEqual({
+    upperScopes: ["REPO", "READ:ORG"],
+    nullableCount: -1,
+    flatNested: ["a", "b", "c"],
+    joinedTags: "prod,edge",
+    optionalCount: -1,
+    matrixSize: 3,
+  });
+});
+
+test("chaining Query.map, Query.filter, Query.pages, and Query.items after object and OpaqueScalar projections", async () => {
+  type EnvConfig = { readonly entries: Readonly<Record<string, { readonly enabled: boolean }>> };
+  type EnvRow = {
+    readonly id: string;
+    readonly name: string;
+    readonly config: OpaqueScalar<EnvConfig>;
+  };
+  const Env: TypeMeta = {
+    name: "Env",
+    fields: { id: scalarField("id"), name: scalarField("name"), config: scalarField("config") },
+  };
+  const e1 = {
+    id: "e1",
+    name: "production",
+    config: { entries: { api: { enabled: true }, web: { enabled: true } } },
+  };
+  const e2 = { id: "e2", name: "staging", config: { entries: { worker: { enabled: false } } } };
+  const e3 = { id: "e3", name: "preview", config: { entries: { preview: { enabled: true } } } };
+  const documents: Array<string> = [];
+  const layer = Layer.succeed(GqlTransport, {
+    execute: (request) =>
+      Effect.sync(() => {
+        documents.push(request.document);
+        if (request.document.includes("environments")) {
+          const after = Object.values(request.variables).find(
+            (v): v is string => typeof v === "string",
+          );
+          return {
+            data: {
+              environments:
+                after === "c1"
+                  ? {
+                      edges: [{ node: e2 }, { node: e3 }],
+                      pageInfo: { hasNextPage: false, endCursor: null },
+                    }
+                  : { edges: [{ node: e1 }], pageInfo: { hasNextPage: true, endCursor: "c1" } },
+            },
+          };
+        }
+        return { data: { env: e1, missingEnv: null, envList: [e1, e2] } };
+      }),
+  });
+
+  const singleAndList = await Effect.runPromise(
+    Query.fn(() => {
+      const env = root<EnvRow | null>("query", "env", Env);
+      const missingEnv = root<EnvRow | null>("query", "missingEnv", Env);
+      const envList = rootList<EnvRow>("query", "envList", Env);
+      return {
+        singleSummary: env.pipe(
+          Query.map((item) => ({ id: item.id, config: item.config })),
+          Query.map((x) => (x ? `${x.id}:${Object.keys(x.config.entries).length}` : "")),
+        ),
+        missingSummary: missingEnv.pipe(
+          Query.map((item) => ({ id: item.id, config: item.config })),
+          Query.map((x) => (x ? x.id : "none")),
+        ),
+        singleConfigKeys: env.pipe(
+          Query.map((x) => x.config),
+          Query.map((cfg) => Object.keys(cfg?.entries ?? {})),
+        ),
+        missingConfigKeys: missingEnv.pipe(
+          Query.map((x) => x.config),
+          Query.map((cfg) => Object.keys(cfg?.entries ?? {})),
+        ),
+        listMappedIds: envList.pipe(
+          Query.map((item) => ({ id: item.id, config: item.config })),
+          Query.filter((i) => i.pipe(Query.map((x) => Object.keys(x.config.entries).length > 1))),
+          Query.map((items) => items.map((x) => x.id)),
+        ),
+        configCounts: envList.pipe(
+          Query.map((item) => item.config),
+          Query.filter((c) =>
+            c.pipe(Query.map((x) => Object.values(x.entries).some((s) => s.enabled))),
+          ),
+          Query.map((cfgs) => cfgs.map((c) => Object.keys(c.entries).length)),
+        ),
+      };
+    })().pipe(Effect.provide(layer)),
+  );
+  expect(documents[0]).not.toContain("entries");
+  expect(documents[0]).not.toContain("name");
+  expect(singleAndList).toEqual({
+    singleSummary: "e1:2",
+    missingSummary: "none",
+    singleConfigKeys: ["api", "web"],
+    missingConfigKeys: [],
+    listMappedIds: ["e1"],
+    configCounts: [2],
+  });
+
+  const conn = rootConnection<EnvRow>(
+    "query",
+    "environments",
+    Env,
+    { first: 2 },
+    { first: "Int", after: "String" },
+  );
+  const doubleMapped = conn.pipe(
+    Query.map((e) => ({ id: e.id, name: e.name, config: e.config })),
+    Query.map((items) => items.filter((i) => i.id !== "e2")),
+  );
+  const filteredDoubleMapped = doubleMapped.pipe(
+    Query.filter((item) => item.pipe(Query.map((i) => i.name === "production"))),
+  );
+  const [doubleItems, doublePages, filteredItems, configs] = await Effect.runPromise(
+    Effect.all([
+      Stream.runCollect(Query.items(doubleMapped)),
+      Stream.runCollect(Query.pages(doubleMapped)),
+      Stream.runCollect(Query.items(filteredDoubleMapped)),
+      Stream.runCollect(Query.items(conn.pipe(Query.map((e) => e.config)))),
+    ]).pipe(Effect.provide(layer)),
+  );
+  expect(Array.from(doubleItems)).toEqual([e1, e3]);
+  expect(Array.from(doublePages)).toEqual([[e1], [e3]]);
+  expect(Array.from(filteredItems)).toEqual([e1]);
+  expect(Array.from(configs)).toEqual([e1.config, e2.config, e3.config]);
+});
+
+test("Query.filter works on scalar-list fields, mapped scalar arrays, and Query.of lists while rejecting object queries", async () => {
+  type ServiceRow = {
+    readonly id: string;
+    readonly tags: ReadonlyArray<string>;
+    readonly configs: ReadonlyArray<
+      OpaqueScalar<{ readonly enabled: boolean; readonly region: string }>
+    >;
+  };
+  const Service: TypeMeta = {
+    name: "Service",
+    fields: { id: scalarField("id"), tags: scalarField("tags"), configs: scalarField("configs") },
+  };
+  let document = "";
+  let calls = 0;
+  const layer = Layer.succeed(GqlTransport, {
+    execute: (request) =>
+      Effect.sync(() => {
+        calls++;
+        document = request.document;
+        return {
+          data: {
+            count: 2,
+            service: {
+              id: "svc-1",
+              tags: ["prod", "edge", "preview"],
+              configs: [
+                { enabled: true, region: "us-west" },
+                { enabled: false, region: "eu-west" },
+                { enabled: true, region: "ap-south" },
+              ],
+            },
+          },
+        };
+      }),
+  });
+
+  const result = await Effect.runPromise(
+    Query.fn(() => {
+      const row = root<ServiceRow>("query", "service", Service);
+      const count = rootLeaf<number>("query", "count", false);
+      return {
+        filteredTags: row.tags.pipe(
+          Query.filter((t) => t.pipe(Query.map((v) => v.startsWith("p")))),
+        ),
+        filteredConfigs: row.configs.pipe(Query.filter((c) => c.pipe(Query.map((v) => v.enabled)))),
+        filteredSingleMappedTags: row.pipe(
+          Query.map((r) => r.tags),
+          Query.filter((t) => t.pipe(Query.map((v) => v.length > 4))),
+        ),
+        mappedArrayFiltered: count.pipe(
+          Query.map((n) => [{ n }, { n: 0 }]),
+          Query.filter((item) => item.pipe(Query.map((v) => v.n > 0))),
+        ),
+      };
+    })().pipe(Effect.provide(layer)),
+  );
+  expect(document).toContain("tags");
+  expect(document).toContain("configs");
+  expect(document).not.toContain("enabled");
+  expect(result).toEqual({
+    filteredTags: ["prod", "preview"],
+    filteredConfigs: [
+      { enabled: true, region: "us-west" },
+      { enabled: true, region: "ap-south" },
+    ],
+    filteredSingleMappedTags: ["preview"],
+    mappedArrayFiltered: [{ n: 2 }],
+  });
+
+  const row = root<ServiceRow>("query", "service", Service);
+  expect(() =>
+    (Query.filter as (source: unknown, pred: unknown) => unknown)(row, (item: unknown) => item),
+  ).toThrow("expected a list Query");
+
+  const callsBeforeLiteral = calls;
+  expect(
+    await Effect.runPromise(
+      Query.fn(() =>
+        Query.of(["a", "b"]).pipe(Query.filter((s) => s.pipe(Query.map((v) => v === "a")))),
+      )().pipe(Effect.provide(layer)),
+    ),
+  ).toEqual(["a"]);
+  expect(calls).toBe(callsBeforeLiteral);
+  expect(
+    await Effect.runPromise(
+      Effect.flip(
+        Query.fn(() =>
+          Query.of(["a", "b"]).pipe(Query.filter(() => rootLeaf<boolean>("query", "flag", false))),
+        )().pipe(Effect.provide(layer)),
+      ),
+    ),
+  ).toMatchObject({ _tag: "GqlError", message: "root inside list item" });
 });

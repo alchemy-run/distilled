@@ -344,10 +344,70 @@ describe("GraphQL Query SDK generator", () => {
     expect(output).toContain('environment: scalarField("environment", { sensitive: true }),');
   });
 
+  test("wraps object-typed scalar outputs in OpaqueScalar while keeping sensitive and primitive scalars clean", () => {
+    const model = convertGraphQLClient(fixture);
+    applyOperation(model, {
+      op: "add",
+      path: "/types/ConfigMap",
+      value: { kind: "SCALAR", scalar: "Readonly<Record<string, string>>" },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/ModeLiteral",
+      value: { kind: "SCALAR", scalar: '"fast" | "safe"' },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/AnyPayload",
+      value: { kind: "SCALAR", scalar: "any" },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Project/fields/config",
+      value: { type: "ConfigMap", args: {}, errors: [] },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Project/fields/secrets",
+      value: { type: "ConfigMap!", args: {}, errors: [], sensitive: true },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Project/fields/mode",
+      value: { type: "ModeLiteral!", args: {}, errors: [] },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Project/fields/rawAny",
+      value: { type: "AnyPayload!", args: {}, errors: [] },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Query/fields/project/args/patch",
+      value: { type: "ConfigMap" },
+    });
+    validateGraphQLModel(model);
+    const output = generateGraphQLClient(model, options);
+    expect(output).toContain("type OpaqueScalar,");
+    expect(output).toContain(
+      "readonly config: OpaqueScalar<Readonly<Record<string, string>>> | null;",
+    );
+    expect(output).toContain(
+      "readonly secrets: Redacted.Redacted<Readonly<Record<string, string>>>;",
+    );
+    expect(output).not.toContain("OpaqueScalar<Redacted.Redacted<");
+    expect(output).toContain('readonly mode: "fast" | "safe";');
+    expect(output).toContain("readonly rawAny: any;");
+    expect(output).toContain(
+      "readonly patch?: Readonly<Record<string, string>> | null | undefined",
+    );
+  });
+
   test("imports only the runtime helpers the module uses", () => {
     const output = generateGraphQLClient(convertGraphQLClient(fixture), options);
     expect(output).not.toContain("rootLeaf,");
     expect(output).not.toContain("type FieldWithArgs,");
+    expect(output).not.toContain("type OpaqueScalar,");
     expect(output).toContain("rootConnection,");
   });
 
