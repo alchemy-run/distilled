@@ -144,15 +144,11 @@ const RailwayRateLimitedSpec: ErrorSpec<RailwayRateLimited> = errorSpec(
   [
     { code: "RATE_LIMITED" },
     { code: "TOO_MANY_REQUESTS" },
-    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating projects too quickly" },
-    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating volumes too quickly" },
-    { code: "BAD_USER_INPUT", messageIncludes: "creating volumes too quickly" },
-    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating environments too quickly" },
-    {
-      code: "INTERNAL_SERVER_ERROR",
-      messageIncludes: "one environment can be created per user every 30s",
-    },
-    { code: "BAD_USER_INPUT", messageIncludes: "creating environments too quickly" },
+    { messageIncludes: "creating projects too quickly" },
+    { messageIncludes: "creating volumes too quickly" },
+    { messageIncludes: "creating environments too quickly" },
+    { messageIncludes: "one environment can be created per user every 30s" },
+    { messageIncludes: "querying the template marketplace too fast" },
   ],
   { retryable: true, global: true },
 );
