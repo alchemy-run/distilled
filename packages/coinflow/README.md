@@ -18,7 +18,7 @@ import * as Coinflow from "@distilled.cloud/coinflow";
 import * as Withdraw from "@distilled.cloud/coinflow/withdraw";
 
 const program = Effect.gen(function* () {
-  const user = { authWallet: "0x1111111111111111111111111111111111111111", authBlockchain: "base" };
+  const user = { authUserId: "user-123" };
 
   const { withdrawer } = yield* Withdraw.getWithdrawer(user);
   const quote = yield* Withdraw.getQuote({

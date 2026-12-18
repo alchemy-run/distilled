@@ -74,16 +74,6 @@ export class VerificationRequired
 }
 
 export type BankAccountType = "checking" | "savings";
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
 export interface AddBankAccountRequest {
   country?: string | undefined;
   email: string;
@@ -104,10 +94,8 @@ export interface AddBankAccountRequest {
   plaidItemId?: string | undefined;
   plaidAccountType?: string | undefined;
   plaidAccountSubtype?: string | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authUserId: string;
 }
 export interface AddBankAccountResponse {}
 export interface IbanData {
@@ -215,6 +203,16 @@ export interface CustomerPayPalAccount {
   /** Derived, not persisted: true when the account holds a PayPal vault token and the merchant has vaulting enabled -- the frontend's signal to use the one-click vaulted checkout. */
   vaulted?: boolean | undefined;
 }
+export type Blockchain =
+  | "solana"
+  | "eth"
+  | "polygon"
+  | "base"
+  | "user"
+  | "arbitrum"
+  | "stellar"
+  | "monad"
+  | "tempo";
 export type VerificationStatus =
   | "pending"
   | "partial-approval"
@@ -2425,7 +2423,6 @@ export interface IMerchantString {
   onboardingStepStates?: PartialRecordOnboardingStepKeyOnboardingStepState | undefined;
   creditSeed: string;
   withdrawSettlementLocation: SettlementLocations;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: IMerchantStringWhitelistedAncestorUrlsList | undefined;
@@ -3328,8 +3325,7 @@ function __c8(j: number): any {
           plaidItemId: S.optional(S.String),
           plaidAccountType: S.optional(S.String),
           plaidAccountSubtype: S.optional(S.String),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/customer/v2/bankAccount", code: 200 })),
       ).annotate({ identifier: "AddBankAccountRequest" });
   }
