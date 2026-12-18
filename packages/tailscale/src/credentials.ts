@@ -1,16 +1,15 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
+import type { OAuthTokenResponse } from "./services/tailscale.ts";
 
 export const DEFAULT_API_BASE_URL = "https://api.tailscale.com/api/v2";
 
@@ -61,11 +60,6 @@ export interface ClientCredentialsConfig {
   readonly tokenTailnet?: string;
 }
 
-const TokenResponse = Schema.Struct({
-  access_token: Schema.Redacted(Schema.String),
-  expires_in: Schema.Number,
-});
-
 const exchangeFailed = (reason: string, status: number | undefined) =>
   new TokenRequestFailed({ message: `OAuth token exchange failed: ${reason}`, status });
 
@@ -74,32 +68,43 @@ interface CachedToken {
   readonly refreshAt: number;
 }
 
-const makeTokenExchangeCredentials = (options: {
+type TokenOperations = typeof import("./token-operation.ts");
+
+/** The token endpoints ignore the bearer header, so the token calls send an empty one. */
+const unauthenticated = (apiBaseUrl: string): Effect.Effect<Config, TokenRequestFailed> =>
+  Effect.succeed({ token: Redacted.make(""), apiBaseUrl });
+
+const makeTokenExchangeCredentials = <Input>(options: {
   readonly apiBaseUrl: string;
-  readonly request: Effect.Effect<
-    HttpClientRequest.HttpClientRequest,
-    TokenRequestFailed,
-    HttpClient.HttpClient
-  >;
+  readonly input: Effect.Effect<Input, TokenRequestFailed, HttpClient.HttpClient>;
+  readonly call: (
+    operations: TokenOperations,
+    input: Input,
+  ) => ReturnType<TokenOperations["createOAuthToken"] | TokenOperations["exchangeOAuthToken"]>;
   readonly onError: (reason: string, status: number | undefined) => TokenRequestFailed;
   readonly timeoutLabel: string;
 }): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, never, HttpClient.HttpClient> =>
   Effect.gen(function* () {
     const client = yield* HttpClient.HttpClient;
-    const exchange = Effect.provideService(options.request, HttpClient.HttpClient, client).pipe(
-      Effect.flatMap((request) =>
-        client.execute(request).pipe(
-          Effect.flatMap(HttpClientResponse.filterStatusOk),
-          Effect.mapError((cause) => options.onError(cause.message, cause.response?.status)),
-          Effect.flatMap((response) =>
-            HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-              Effect.mapError((cause) => options.onError(cause.message, response.status)),
-            ),
-          ),
-        ),
+    const exchange = Effect.provideService(options.input, HttpClient.HttpClient, client).pipe(
+      Effect.flatMap((input) =>
+        Effect.suspend(() => {
+          let status: number | undefined;
+          const tapped = HttpClient.tap(client, (response) =>
+            Effect.sync(() => {
+              status = response.status;
+            }),
+          );
+          return loadModule(() => import("./token-operation.ts")).pipe(
+            Effect.flatMap((operations) => options.call(operations, input)),
+            Effect.provideService(Credentials, unauthenticated(options.apiBaseUrl)),
+            Effect.provideService(HttpClient.HttpClient, tapped),
+            Effect.mapError((cause) => options.onError(cause.message || cause._tag, status)),
+          );
+        }),
       ),
     );
-    const mint = Effect.map(exchange, (token): CachedToken => ({
+    const mint = Effect.map(exchange, (token: OAuthTokenResponse): CachedToken => ({
       config: {
         token: token.access_token,
         apiBaseUrl: options.apiBaseUrl,
@@ -127,17 +132,15 @@ export const makeClientCredentials = (
   const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
   return makeTokenExchangeCredentials({
     apiBaseUrl,
-    request: Effect.succeed(
-      HttpClientRequest.post(`${apiBaseUrl}/oauth/token`).pipe(
-        HttpClientRequest.bodyUrlParams({
-          grant_type: "client_credentials",
-          client_id: config.clientId,
-          client_secret: Redacted.value(config.clientSecret),
-          ...(config.scope ? { scope: config.scope } : {}),
-          ...(config.tokenTailnet ? { tailnet: config.tokenTailnet } : {}),
-        }),
-      ),
-    ),
+    input: Effect.void,
+    call: ({ createOAuthToken }) =>
+      createOAuthToken({
+        grant_type: "client_credentials",
+        client_id: config.clientId,
+        client_secret: config.clientSecret,
+        ...(config.scope ? { scope: config.scope } : {}),
+        ...(config.tokenTailnet ? { tailnet: config.tokenTailnet } : {}),
+      }),
     onError: exchangeFailed,
     timeoutLabel: "Tailscale OAuth token exchange",
   });
@@ -187,14 +190,12 @@ export const makeWorkloadIdentityCredentials = (
   const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
   return makeTokenExchangeCredentials({
     apiBaseUrl,
-    request: Effect.map(config.getJwt, (jwt) =>
-      HttpClientRequest.post(`${apiBaseUrl}/oauth/token-exchange`).pipe(
-        HttpClientRequest.bodyUrlParams({
-          client_id: config.clientId,
-          jwt: Redacted.value(jwt),
-        }),
-      ),
-    ),
+    input: config.getJwt,
+    call: ({ exchangeOAuthToken }, jwt) =>
+      exchangeOAuthToken({
+        client_id: config.clientId,
+        jwt,
+      }),
     onError: workloadExchangeFailed,
     timeoutLabel: "Tailscale workload identity token exchange",
   });
