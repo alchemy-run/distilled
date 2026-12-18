@@ -43,6 +43,18 @@ const RailwayCustomDomainCreateFailedSpec: ErrorSpec<RailwayCustomDomainCreateFa
   { retryable: true },
 );
 
+/** Railway could not connect to the database to change its password, for example while the database is still starting. The password was not changed. Wait for the database to serve, then call again, with a bound. */
+export class RailwayDatabaseUnreachable extends S.TaggedError<RailwayDatabaseUnreachable>()(
+  "RailwayDatabaseUnreachable",
+  errorFields,
+).pipe(Category.withServerError, Category.withRetryable()) {}
+const RailwayDatabaseUnreachableSpec: ErrorSpec<RailwayDatabaseUnreachable> = errorSpec(
+  RailwayDatabaseUnreachable,
+  "RailwayDatabaseUnreachable",
+  [{ messageIncludes: "Couldn't connect to the database to change its password" }],
+  { retryable: true },
+);
+
 /** Token lacks access to the requested operation. */
 export class RailwayForbidden extends S.TaggedError<RailwayForbidden>()(
   "RailwayForbidden",
@@ -400,6 +412,7 @@ const globalErrors: ReadonlyArray<ErrorSpec> = [
 export type RailwayError =
   | RailwayBucketCredentialsNotReady
   | RailwayCustomDomainCreateFailed
+  | RailwayDatabaseUnreachable
   | RailwayForbidden
   | RailwayIacPartialConflict
   | RailwayInternalError
@@ -16734,14 +16747,14 @@ export const Railway = {
     ),
   databasePasswordReset: (args: {
     readonly input: DatabasePasswordResetInput;
-  }): Query<DatabasePasswordResetResponse, RailwayGlobalError> =>
+  }): Query<DatabasePasswordResetResponse, RailwayDatabaseUnreachable | RailwayGlobalError> =>
     root(
       "mutation",
       "databasePasswordReset",
       DatabasePasswordResetResponse,
       args,
       { input: "DatabasePasswordResetInput!" },
-      globalErrors,
+      [RailwayDatabaseUnreachableSpec, ...globalErrors],
       { type: "DatabasePasswordResetResponse!" },
     ),
   databaseReadOnlyPublicUrlAdd: (args: {
