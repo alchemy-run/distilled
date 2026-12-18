@@ -230,6 +230,8 @@ export interface GetAliasResponseMicrofrontendsDefaultApp {
 export interface GetAliasResponseMicrofrontends {
   applications: GetAliasResponseMicrofrontendsApplications;
   defaultApp: GetAliasResponseMicrofrontendsDefaultApp;
+  /** Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
 }
 export type GetAliasResponseProtectionBypassValueCase0Scope = "shareable-link";
 /** The protection bypass for the alias */
@@ -360,6 +362,8 @@ export type ListAliasesResponseAliasesItemMicrofrontendsDefaultApp =
 export interface ListAliasesResponseAliasesItemMicrofrontends {
   applications: ListAliasesResponseAliasesItemMicrofrontendsApplications;
   defaultApp: GetAliasResponseMicrofrontendsDefaultApp;
+  /** Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
 }
 export type ListAliasesResponseAliasesItemProtectionBypassValueCase0Scope = "shareable-link";
 /** The protection bypass for the alias */
@@ -778,6 +782,7 @@ function __c3(j: number): any {
         S.Struct({
           applications: S.Unknown,
           defaultApp: __S(34, __c4, 2),
+          inheritStandardProtectionAsAll: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetAliasResponseMicrofrontends" });
     case 2:
@@ -850,6 +855,7 @@ function __c5(j: number): any {
         S.Struct({
           applications: S.Unknown,
           defaultApp: __S(34, __c4, 2),
+          inheritStandardProtectionAsAll: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ListAliasesResponseAliasesItemMicrofrontends" });
     case 2:

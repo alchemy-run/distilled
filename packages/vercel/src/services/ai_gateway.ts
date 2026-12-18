@@ -2458,7 +2458,7 @@ function __c19(j: number): any {
           archived: S.optional(S.Boolean),
           alertThresholds: S.optional(__S(320, __c20, 0)),
           justification: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/api-keys/{apiKeyID}/quota", code: 200 })),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/api-keys/{apiKeyID}/quota", code: 200 })),
       ).annotate({ identifier: "UpdateApiKeyQuotaRequest" });
     case 1:
       return S.suspend(() =>

@@ -263,6 +263,8 @@ export type CreateDrainRequestSource =
   | CreateDrainRequestSourceCase0
   | CreateDrainRequestSourceCase0Case2;
 export interface CreateDrainRequest {
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -878,6 +880,8 @@ export interface GetDrainRequest {
   includeMetadata?: boolean | undefined;
   /** Include `deliveryStats` with the delivery health of the drain over the last 24 hours. Ignored for teams without drain delivery metrics. */
   includeDeliveryStats?: boolean | undefined;
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -1151,6 +1155,8 @@ export interface GetDrainsRequest {
   includeMetadata?: boolean | undefined;
   /** Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics. */
   includeDeliveryStats?: boolean | undefined;
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -1970,6 +1976,8 @@ export type UpdateDrainRequestSource =
   | CreateDrainRequestSourceCase0Case2;
 export interface UpdateDrainRequest {
   id: string;
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -2655,7 +2663,7 @@ export const testDrain: API.OperationMethod<
 }));
 
 export type UpdateDrainError = BadRequest | PaymentRequired | Forbidden | NotFound | VercelOpError;
-/** Update an existing Drain Update the configuration of an existing drain. A `delivery` with masked values is rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller. */
+/** Update an existing Drain Update the configuration of an existing drain. Masked values in `delivery` that match what the API returned keep the stored values; other masked values are rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller. */
 export const updateDrain: API.OperationMethod<
   UpdateDrainRequest,
   UpdateDrainResponse,
@@ -2685,6 +2693,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.String,
@@ -2804,6 +2813,7 @@ function __c5(j: number): any {
           id: S.String.pipe(T.Label()),
           includeMetadata: S.optional(S.Boolean.pipe(T.Query())),
           includeDeliveryStats: S.optional(S.Boolean.pipe(T.Query())),
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/drains/{id}", code: 200 })),
@@ -2849,6 +2859,7 @@ function __c6(j: number): any {
           projectId: S.optional(S.String.pipe(T.Query())),
           includeMetadata: S.optional(S.Boolean.pipe(T.Query())),
           includeDeliveryStats: S.optional(S.Boolean.pipe(T.Query())),
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/drains", code: 200 })),
@@ -2884,6 +2895,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String),

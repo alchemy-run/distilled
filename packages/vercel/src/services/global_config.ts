@@ -424,9 +424,12 @@ export interface PatchEdgeConfigItemsRequest {
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
+  /** A single store digest in double quotes. Get the `digest` from `GET /v1/global-config/{edgeConfigId}` before reading the items you plan to change. If your changes build on a previous PATCH, use the `digest` from that response. The item list's `ETag` is a cache validator. Omit `If-Match` for an unconditional update. */
+  ifMatch?: string | undefined;
   items: PatchEdgeConfigItemsRequestItemsList;
 }
 export interface PatchEdgeConfigItemsResponse {
+  digest: string;
   status: string;
 }
 export interface PatchEdgeConfigSchemaRequest {
@@ -756,7 +759,7 @@ export type PatchEdgeConfigItemsError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Update Global Config items in batch Update multiple Global Config Items in batch. */
+/** Update Global Config items in batch Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config. */
 export const patchEdgeConfigItems: API.OperationMethod<
   PatchEdgeConfigItemsRequest,
   PatchEdgeConfigItemsResponse,
@@ -1093,6 +1096,7 @@ function __c11(j: number): any {
           edgeConfigId: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
           items: __S(88, __c11, 0),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/global-config/{edgeConfigId}/items", code: 200 }),
@@ -1101,6 +1105,7 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          digest: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "PatchEdgeConfigItemsResponse" });
