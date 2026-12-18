@@ -19,6 +19,10 @@
  * new host. A hop to the same origin keeps every header; a hop to another
  * origin keeps only {@link CROSS_ORIGIN_HEADERS}. Every `HttpClient` gets
  * the same rule: the Node clients hand a `3xx` back too.
+ *
+ * A caller that must never send a request twice (a write that is not
+ * idempotent) sets {@link Redirects} to `"reject"`: the first `3xx` fails
+ * the call, and no hop is sent.
  */
 
 import * as Context from "effect/Context";
@@ -29,7 +33,7 @@ import * as HttpBody from "effect/http/HttpBody";
 import type * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Url from "effect/http/Url";
 import * as UrlParams from "effect/http/UrlParams";
 import * as Option from "effect/Option";
@@ -68,13 +72,37 @@ const isBrowser =
   typeof (globalThis as { importScripts?: unknown }).importScripts === "function";
 
 /**
- * The caller's `RequestInit` with `redirect: "manual"`, unless the caller
- * chose a redirect mode. Only the fetch client reads it.
+ * What a call does with a redirect. `"follow"` (the default) follows it as
+ * described above. `"reject"` fails the call with the `3xx` as an
+ * `HttpClientError` (`StatusCodeError`), before a request body could be
+ * sent again or a redirect decoded as the result. A rejected redirect is
+ * not retried: the retry layer treats a `StatusCodeError` as final.
  */
-const manualRedirects = (context: Context.Context<any>): globalThis.RequestInit | undefined => {
-  if (isBrowser) return undefined;
+export type RedirectPolicy = "follow" | "reject";
+
+/** The {@link RedirectPolicy} of the calls below it. */
+export const Redirects = /*@__PURE__*/ Context.Reference<RedirectPolicy>(
+  "@distilled.cloud/core/send/Redirects",
+  { defaultValue: () => "follow" },
+);
+
+/** Fail every call below it on a redirect (see {@link RedirectPolicy}). */
+export const rejectRedirects = <A, E, R>(effect: Effect.Effect<A, E, R>): Effect.Effect<A, E, R> =>
+  Effect.provideService(effect, Redirects, "reject");
+
+/**
+ * The caller's `RequestInit` with `redirect: "manual"`, unless the caller
+ * chose a redirect mode. Only the fetch client reads it. Rejecting
+ * redirects overrides the caller's mode, so `fetch` never follows one
+ * itself; Cloudflare Workers support `"manual"` but not `"error"`.
+ */
+const manualRedirects = (
+  context: Context.Context<any>,
+  reject: boolean,
+): globalThis.RequestInit | undefined => {
   const init = Context.getOrUndefined(context, FetchHttpClient.RequestInit);
-  return init?.redirect !== undefined ? undefined : { ...init, redirect: "manual" };
+  if (!reject && (isBrowser || init?.redirect !== undefined)) return undefined;
+  return { ...init, redirect: "manual" };
 };
 
 /**
@@ -133,6 +161,7 @@ export const send = (
   request: HttpClientRequest.HttpClientRequest,
   oneShot?: boolean,
 ): Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError.HttpClientError> => {
+  const reject = Context.get(context, Redirects) === "reject";
   const once = oneShot ?? request.body._tag === "Stream";
   const hop = (
     request: HttpClientRequest.HttpClientRequest,
@@ -143,6 +172,16 @@ export const send = (
     Effect.suspend(() => {
       RetryState.recordRequest(request.url, once);
       return Effect.flatMap(Telemetry.execute(context, client, request), (response) => {
+        // A browser reports a manual redirect as an opaque response with status 0.
+        if (
+          reject &&
+          (response.status === 0 || (response.status >= 300 && response.status < 400))
+        ) {
+          const web = HttpClientResponse.toWeb(response);
+          // Best effort: a body that fails to cancel must not hide the redirect.
+          if (Option.isSome(web)) void web.value.body?.cancel().catch(() => {});
+          return HttpClientResponse.filterStatusOk(response);
+        }
         const next = redirects < MAX_REDIRECTS ? nextHop(request, response, !once) : undefined;
         if (next !== undefined) return hop(next, redirects + 1);
         RetryState.recordResponse(
@@ -152,7 +191,7 @@ export const send = (
         return Effect.succeed(response);
       });
     });
-  const init = manualRedirects(context);
+  const init = manualRedirects(context, reject);
   const sent = hop(request, 0);
   return init === undefined ? sent : Effect.provideService(sent, FetchHttpClient.RequestInit, init);
 };

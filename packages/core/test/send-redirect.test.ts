@@ -94,6 +94,7 @@ const send = (
   layer: Layer.Layer<HttpClient.HttpClient>,
   request: HttpClientRequest.HttpClientRequest,
   init?: RequestInit,
+  redirects: Send.RedirectPolicy = "follow",
 ) => {
   seenA = [];
   seenB = [];
@@ -107,7 +108,9 @@ const send = (
     init === undefined
       ? program
       : program.pipe(Effect.provideService(FetchHttpClient.RequestInit, init));
-  return Effect.runPromise(withInit.pipe(Effect.provide(layer)));
+  return Effect.runPromise(
+    withInit.pipe(Effect.provideService(Send.Redirects, redirects), Effect.provide(layer)),
+  );
 };
 
 const clients: ReadonlyArray<readonly [string, Layer.Layer<HttpClient.HttpClient>]> = [
@@ -188,6 +191,35 @@ describe.each(clients)("%s client", (_, layer) => {
     );
     expect(result.status).toBe(307);
     expect(seenB).toHaveLength(0);
+  });
+
+  test("rejecting redirects sends a POST once, even with fetch set to follow", async () => {
+    const request = HttpClientRequest.post(`${originA}/cross?status=307`).pipe(
+      HttpClientRequest.setHeaders(headers),
+      HttpClientRequest.bodyText("private", "text/plain"),
+    );
+    await expect(send(layer, request, { redirect: "follow" }, "reject")).rejects.toMatchObject({
+      reason: { _tag: "StatusCodeError", response: { status: 307 } },
+    });
+    expect(seenA).toHaveLength(1);
+    expect(seenB).toHaveLength(0);
+  });
+
+  test("rejecting redirects fails a same-origin GET without a second request", async () => {
+    await expect(
+      send(layer, HttpClientRequest.get(`${originA}/same?status=302`), undefined, "reject"),
+    ).rejects.toMatchObject({ reason: { _tag: "StatusCodeError", response: { status: 302 } } });
+    expect(seenA).toHaveLength(1);
+  });
+
+  test("rejecting redirects leaves a direct response alone", async () => {
+    const result = await send(
+      layer,
+      HttpClientRequest.get(`${originA}/final`),
+      undefined,
+      "reject",
+    );
+    expect(result).toEqual({ status: 200, text: "from-a" });
   });
 
   test(`after ${Send.MAX_REDIRECTS} hops the last 3xx is the response`, async () => {
