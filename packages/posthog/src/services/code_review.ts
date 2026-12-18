@@ -186,14 +186,15 @@ export interface CodeReviewReviewsTriggerCreateRequest {
   project_id: string;
   /** GitHub pull request URL to review, e.g. 'https://github.com/PostHog/posthog.com/pull/123'. The repository must be accessible to the project's GitHub App installation. */
   pr_url: string;
-  /** What to run on the pull request. 'flash' (default) runs a Standard review: a lower-cost model for the review passes and validation, never resolves comments, and is refused once the PR has a published Deep review. 'review' runs a Deep review and, when the pull request owner's resolve_comments setting is on, chains the resolution stage; 'review_only' reviews without resolving regardless of that setting; 'resolve_only' skips the review and only runs the resolution stage on the PR's existing unresolved review threads, which needs the owner's opt-in. The owner is the PR's author, or the Inbox reviewer of a pull request the PostHog app opened. * `review` - Review * `review_only` - Review only * `resolve_only` - Resolve only * `flash` - Standard */
+  /** What to run on the pull request. 'flash' (default, also for re-reviews) runs a Standard review: a lower-cost model for the review passes and validation, which never resolves comments. 'review' runs a Deep review, a precise second opinion for large or risky pull requests, and, when the pull request owner's resolve_comments setting is on, chains the resolution stage; 'review_only' reviews without resolving regardless of that setting; 'resolve_only' skips the review and only runs the resolution stage on the PR's existing unresolved review threads, which needs the owner's opt-in. The owner is the PR's author, or the Inbox reviewer of a pull request the PostHog app opened. A pull request gets at most 2 Deep reviews, and a later Deep request runs as a Standard review without resolving. It gets at most 8 Standard reviews, and a later one is refused. * `review` - Review * `review_only` - Review only * `resolve_only` - Resolve only * `flash` - Standard */
   run_mode?: ReviewTriggerRequestRunModeEnum | (string & {}) | undefined;
 }
 /** * `full` - Deep * `flash` - Standard */
 export type ReviewTriggerReviewModeEnum = "full" | "flash";
-/** * `run_mode_excludes_resolve` - The run mode never resolves comments * `owner_not_opted_in` - The pull request owner has not opted in to resolution * `already_reviewed` - No run starts, because the head already has a review in this mode */
+/** * `run_mode_excludes_resolve` - The run mode never resolves comments * `deep_limit_reached` - The Deep limit made this a Standard review, which never resolves * `owner_not_opted_in` - The pull request owner has not opted in to resolution * `already_reviewed` - No run starts, because the head already has a review in this mode */
 export type ResolveSkipReasonEnum =
   | "run_mode_excludes_resolve"
+  | "deep_limit_reached"
   | "owner_not_opted_in"
   | "already_reviewed";
 export interface ReviewTriggerResponse {
@@ -207,15 +208,17 @@ export interface ReviewTriggerResponse {
   pr_number: number;
   /** The pull request's head commit when the request was accepted. */
   head_sha: string | null;
-  /** The review this request runs: 'full' (Deep) or 'flash' (Standard). Null for 'resolve_only', which runs no review. * `full` - Deep * `flash` - Standard */
+  /** The review this request runs: 'full' (Deep) or 'flash' (Standard). It is 'flash' for a Deep request past the Deep limit. A Deep request that reaches the limit while it waits in the queue also runs as Standard. Null for 'resolve_only', which runs no review. * `full` - Deep * `flash` - Standard */
   review_mode: ReviewTriggerReviewModeEnum | null;
+  /** How the run differs from the request, for example a Deep request that runs as a Standard review because the pull request had all its Deep reviews. Empty when the run is what was asked for. */
+  notice: string;
   /** Id of the pull request's existing review, for `code-review-reviews-get`. Null on the pull request's first run, which creates the review later. */
   report_id: string | null;
   /** Server time when the request was accepted. */
   requested_at: string;
   /** Whether this request plans to run the resolution stage, which can push fix commits to the pull request. It is the plan at request time: a request queued behind a running turn on the same head can be skipped as already published. `code-review-reviews-pr-status` reports what actually ran. */
   resolve_will_run: boolean;
-  /** Why the resolution stage does not run: 'run_mode_excludes_resolve' ('review_only' and 'flash' never resolve), 'owner_not_opted_in' (the pull request owner has not turned on resolving comments), 'already_reviewed' (no run starts). Null when it runs. * `run_mode_excludes_resolve` - The run mode never resolves comments * `owner_not_opted_in` - The pull request owner has not opted in to resolution * `already_reviewed` - No run starts, because the head already has a review in this mode */
+  /** Why the resolution stage does not run: 'run_mode_excludes_resolve' ('review_only' and 'flash' never resolve), 'owner_not_opted_in' (the pull request owner has not turned on resolving comments), 'already_reviewed' (no run starts), 'deep_limit_reached' (the request runs as a Standard review, which never resolves). Null when it runs. * `run_mode_excludes_resolve` - The run mode never resolves comments * `deep_limit_reached` - The Deep limit made this a Standard review, which never resolves * `owner_not_opted_in` - The pull request owner has not opted in to resolution * `already_reviewed` - No run starts, because the head already has a review in this mode */
   resolve_skip_reason: ResolveSkipReasonEnum | null;
 }
 export interface CreateCodeReviewApprovalsRepositoriesSyncInstallationRequest {
@@ -1376,7 +1379,7 @@ export interface ReviewDetail {
   review_design: ReviewTurnDesignEnum | null;
   /** Link to the review's status comment on the pull request; null when there is no status comment or no pull request URL. */
   status_comment_url: string | null;
-  /** Whether a Deep review of this pull request has been published. No Standard review runs after one. */
+  /** Whether a Deep review of this pull request has been published. Automatic reviews stop after one; a requested Standard review still runs. */
   full_review_published: boolean;
   /** Whether a run is on this report right now: a review turn or a resolution run (activity within the last 30 minutes). */
   in_progress: boolean;
@@ -1503,9 +1506,9 @@ export type ReviewRequestOutcomeStatusEnum =
   | "failed"
   | "unknown";
 export interface ReviewPRStatusRequestOutcome {
-  /** How the request ended: 'pending' while a run for it is queued or running, 'completed' when a turn of the requested mode or deeper finished after `requested_at` and either started after it or reviewed the given `head_sha` (Deep covers Standard), 'skipped' when the run ended without doing the work, 'failed' when the run died or no run answered the request, 'unknown' when the run state could not be read (retry later). * `pending` - Pending * `completed` - Completed * `skipped` - Skipped * `failed` - Failed * `unknown` - Unknown */
+  /** How the request ended: 'pending' while a run for it is queued or running, 'completed' when a turn of the requested mode finished after `requested_at` and either started after it or reviewed the given `head_sha` (a Standard turn answers a Deep request that ran as Standard past the Deep limit), 'skipped' when the run ended without doing the work, 'failed' when the run died or no run answered the request, 'unknown' when the run state could not be read (retry later). * `pending` - Pending * `completed` - Completed * `skipped` - Skipped * `failed` - Failed * `unknown` - Unknown */
   status: ReviewRequestOutcomeStatusEnum;
-  /** Why it was skipped or failed: 'flash_after_full' (Standard dropped after a Deep review), 'review_failed', 'stopped' (Resolve died partway), 'no_matching_run' (nothing ran for the request and nothing is queued, for example when the queue replaced it), or a Resolve skip reason such as 'pr_not_open', 'resolution_not_opted_in', 'no_unresolved_threads', 'pr_in_merge_queue'. Null otherwise. */
+  /** Why it was skipped or failed: 'standard_limit_reached' (the PR had all its Standard reviews when the turn started), 'flash_after_full' (only on older requests), 'review_failed', 'stopped' (Resolve died partway), 'no_matching_run' (nothing ran for the request and nothing is queued, for example when the queue replaced it), or a Resolve skip reason such as 'pr_not_open', 'resolution_not_opted_in', 'no_unresolved_threads', 'pr_in_merge_queue'. Null otherwise. */
   reason: string | null;
   /** The review to read with `code-review-reviews-get`; null before the PR has one. */
   review_id: string | null;
@@ -1584,7 +1587,7 @@ export interface ReviewRecentReview {
   review_design: ReviewTurnDesignEnum | null;
   /** Link to the review's status comment on the pull request; null when there is no status comment or no pull request URL. */
   status_comment_url: string | null;
-  /** Whether a Deep review of this pull request has been published. No Standard review runs after one. */
+  /** Whether a Deep review of this pull request has been published. Automatic reviews stop after one; a requested Standard review still runs. */
   full_review_published: boolean;
   /** Whether a run is on this report right now: a review turn or a resolution run (activity within the last 30 minutes). */
   in_progress: boolean;
@@ -2150,12 +2153,12 @@ export interface UpdateCodeReviewValidatorPartialRequest {
   /** Set true to make this the single validator that runs on the user's PR reviews. Only true is accepted -- validators are single-active, so you switch by selecting a different one, not by deactivating the current one. */
   active?: boolean | undefined;
 }
-/** * `flash_after_full` - Standard after a published Deep review * `resolution_not_opted_in` - The pull request owner has not opted in to resolution */
-export type ReviewRequestRefusalEnum = "flash_after_full" | "resolution_not_opted_in";
+/** * `standard_limit_reached` - The pull request had all its Standard reviews * `resolution_not_opted_in` - The pull request owner has not opted in to resolution */
+export type ReviewRequestRefusalEnum = "standard_limit_reached" | "resolution_not_opted_in";
 export interface ReviewTriggerError {
   /** Human-readable explanation of why the trigger was rejected. */
   error: string;
-  /** Why the request was refused, for a client that shows its own reason: 'flash_after_full' (the PR already has a published Deep review), 'resolution_not_opted_in' (the PR owner has not turned on resolving comments). Absent for other errors. * `flash_after_full` - Standard after a published Deep review * `resolution_not_opted_in` - The pull request owner has not opted in to resolution */
+  /** Why the request was refused, for a client that shows its own reason: 'standard_limit_reached' (the PR already had 8 Standard reviews, and 2 Deep ones if the request was Deep), 'resolution_not_opted_in' (the PR owner has not turned on resolving comments). Absent for other errors. * `standard_limit_reached` - The pull request had all its Standard reviews * `resolution_not_opted_in` - The pull request owner has not opted in to resolution */
   code?: ReviewRequestRefusalEnum | undefined;
 }
 export interface CodeReviewSettingsError {
@@ -2213,7 +2216,7 @@ export type CodeReviewReviewsTriggerCreateError =
   | Forbidden
   | Conflict
   | PosthogOpError;
-/** Start a review of a pull request Start a PostHog Review run on any pull request the project's GitHub App installation can access, and publish it back to the PR. The run appears under the requesting user's recent reviews. A Deep review uses the requester's enabled perspectives, blind-spot check, validator, and urgency threshold; a Standard review uses none of them. Resolution writes to the branch only when the pull request owner opted in, whoever asks. `run_mode` picks the variant: 'flash' (the default) is a lower-cost Standard review that never resolves comments and is refused after a published Deep review, 'review' is a Deep review that chains the resolution stage per the owner's resolve_comments setting, 'review_only' is a Deep review without resolving, and 'resolve_only' runs resolution only. Nonexistent, closed, and fork PRs are rejected synchronously. A PR whose current commit already has a published review in the requested mode returns 'already_reviewed' without starting a run (resolve_only skips that check, because settling threads on a reviewed head is its whole point). A request while a review runs is queued on that PR's run. Otherwise non-blocking: returns immediately with the PR's head, the review's id when one exists, and whether resolution will run, while the run executes in the worker. */
+/** Start a review of a pull request Start a PostHog Review run on any pull request the project's GitHub App installation can access, and publish it back to the PR. The run appears under the requesting user's recent reviews. A Deep review uses the requester's enabled perspectives, blind-spot check, validator, and urgency threshold; a Standard review uses none of them. Resolution writes to the branch only when the pull request owner opted in, whoever asks. `run_mode` picks the variant: 'flash' (the default) is a lower-cost Standard review that never resolves comments and is also the default for re-reviews, 'review' is a Deep review (a precise second opinion for large or risky pull requests) that chains the resolution stage per the owner's resolve_comments setting, 'review_only' is a Deep review without resolving, and 'resolve_only' runs resolution only. A pull request gets at most 2 Deep reviews, and a later Deep request runs as a Standard review: `review_mode` is then 'flash' and `notice` says so. It gets at most 8 Standard reviews, and a later one is refused. Nonexistent, closed, and fork PRs are rejected synchronously. A PR whose current commit already has a published review in the requested mode returns 'already_reviewed' without starting a run (resolve_only skips that check, because settling threads on a reviewed head is its whole point). A request while a review runs is queued on that PR's run. Otherwise non-blocking: returns immediately with the PR's head, the review's id when one exists, and whether resolution will run, while the run executes in the worker. */
 export const codeReviewReviewsTriggerCreate: API.OperationMethod<
   CodeReviewReviewsTriggerCreateRequest,
   ReviewTriggerResponse,
@@ -5021,6 +5024,7 @@ function __c72(j: number): any {
           pr_number: S.Number,
           head_sha: S.NullOr(S.String),
           review_mode: S.NullOr(S.String),
+          notice: S.String,
           report_id: S.NullOr(S.String),
           requested_at: S.String,
           resolve_will_run: S.Boolean,

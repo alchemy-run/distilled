@@ -826,6 +826,22 @@ export interface SavedQueryRenameJoin {
 }
 /** The saved joins that name this model as their source or joining table. The rename changes that name to the new one. */
 export type SavedQueryRenamePlanJoinsList = Array<SavedQueryRenameJoin>;
+export interface SavedQueryRenameConsumer {
+  /** Registered lineage consumer type reading this model (e.g. metric, workflow, insight). */
+  consumer_type: string;
+  /** Primary key of the consumer in its owning product. */
+  consumer_id: string;
+  /** Human-readable label of the consumer. */
+  label: string;
+  /** In-app URL to open the consumer, if any. */
+  url: string | null;
+  /** Icon key for the consumer, if any. */
+  icon: string | null;
+  /** True when the consumer's owning product automatically rewrites its reference during the rename. */
+  will_auto_update?: boolean | undefined;
+}
+/** External consumers that read this model, with whether each is automatically rewritten during the rename. */
+export type SavedQueryRenamePlanConsumersList = Array<SavedQueryRenameConsumer>;
 export interface SavedQueryRenamePlan {
   /** The name the model is stored under after the rename. */
   name: string;
@@ -835,6 +851,10 @@ export interface SavedQueryRenamePlan {
   blocked: SavedQueryRenamePlanBlockedList;
   /** The saved joins that name this model as their source or joining table. The rename changes that name to the new one. */
   joins: SavedQueryRenamePlanJoinsList;
+  /** External consumers that read this model, with whether each is automatically rewritten during the rename. */
+  consumers: SavedQueryRenamePlanConsumersList;
+  /** True when at least one external consumer reads this model that you do not have access to view. */
+  has_hidden_consumers: boolean;
   /** Send this back to the `rename` action to apply this plan. */
   plan_token: Redacted.Redacted<string>;
 }
@@ -1224,7 +1244,7 @@ export const warehouseSavedQueriesRenamePlanCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<WarehouseSavedQueriesRenamePlanCreateRequest>,
-  output: __S(199, __c12, 7) as any as S.Schema<SavedQueryRenamePlan>,
+  output: __S(201, __c12, 9) as any as S.Schema<SavedQueryRenamePlan>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1647,10 +1667,25 @@ function __c12(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          consumer_type: S.String,
+          consumer_id: S.String,
+          label: S.String,
+          url: S.NullOr(S.String),
+          icon: S.NullOr(S.String),
+          will_auto_update: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SavedQueryRenameConsumer" });
+    case 8:
+      return S.Array(__S(199, __c12, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           dependents: __S(194, __c12, 2),
           blocked: __S(196, __c12, 4),
           joins: __S(198, __c12, 6),
+          consumers: __S(200, __c12, 8),
+          has_hidden_consumers: S.Boolean,
           plan_token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "SavedQueryRenamePlan" });

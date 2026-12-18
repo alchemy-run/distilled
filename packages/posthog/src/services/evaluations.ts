@@ -482,6 +482,8 @@ export interface EvaluationBackfillEstimate {
   total_units: number;
   /** Units in the range this evaluation has already judged. They are excluded from total_units unless rerun_existing is set. */
   already_evaluated_units: number;
+  /** True when generations in the window match the conditions but none carries the id a session evaluation groups by, $ai_session_id, so total_units is 0 because there are no sessions to evaluate. Always false for generation and trace evaluations. */
+  unit_ids_missing: boolean;
   /** What one unit is: a generation, a trace, or a session. * `generation` - Generation * `trace` - Trace * `session` - Session */
   unit: EvaluationTargetEnum;
   /** Window start after clamping. */
@@ -2324,6 +2326,7 @@ function __c18(j: number): any {
         S.Struct({
           total_units: S.Number,
           already_evaluated_units: S.Number,
+          unit_ids_missing: S.Boolean,
           unit: S.String,
           window_start: S.String,
           window_end: S.String,
