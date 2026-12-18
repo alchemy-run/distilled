@@ -43,6 +43,12 @@
       "worker": "./src/retry.ts",
       "default": "./lib/retry.js"
     },
+    "./Operation": {
+      "types": "./lib/operation.d.ts",
+      "bun": "./src/operation.ts",
+      "worker": "./src/operation.ts",
+      "default": "./lib/operation.js"
+    },
     "./Region": {
       "types": "./lib/region.d.ts",
       "bun": "./src/region.ts",
