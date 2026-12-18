@@ -20,16 +20,15 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { FederationExchangeFailed, FederationTokenRefused } from "./errors.ts";
 
 /** The API root (the spec's `servers` entry; routes carry `/v1`). */
@@ -147,30 +146,14 @@ export interface FederationConfig {
   readonly version?: string;
 }
 
-/** The token endpoint's route. It takes no credential of its own. */
-const TOKEN_ROUTE = "/v1/oauth/token";
-
 /** The betas the exchange names, as Anthropic's own SDKs send them. */
-const FEDERATION_BETAS = "oauth-2025-04-20,oidc-federation-2026-04-01";
+const FEDERATION_BETAS = ["oauth-2025-04-20", "oidc-federation-2026-04-01"];
 
 /** The endpoint rejects a longer assertion. */
 const MAX_ASSERTION_BYTES = 16 * 1024;
 
 /** A token is exchanged again this long before it expires. */
 const TOKEN_REFRESH_WINDOW_MS = 60_000;
-
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  access_token: /*@__PURE__*/ Schema.Redacted(Schema.String),
-  expires_in: Schema.Number,
-});
-
-const ErrorResponse = /*@__PURE__*/ Schema.Struct({
-  error: /*@__PURE__*/ Schema.Struct({
-    message: Schema.String,
-    reason: /*@__PURE__*/ Schema.optional(Schema.String),
-  }),
-  request_id: /*@__PURE__*/ Schema.optional(Schema.String),
-});
 
 interface CachedToken {
   readonly config: Config;
@@ -184,14 +167,30 @@ const failed = (reason: string, status?: number, requestId?: string) =>
     requestId,
   });
 
+const field = (value: unknown, key: string): unknown =>
+  typeof value === "object" && value !== null && key in value
+    ? (value as Record<string, unknown>)[key]
+    : undefined;
+
+const requestIdOf = (cause: object): string | undefined => {
+  const id = field(field(cause, "body"), "request_id");
+  return typeof id === "string" ? id : undefined;
+};
+
+const reasonOf = (cause: { readonly _tag: string; readonly message: string }): string => {
+  const reason = field(field(field(cause, "body"), "error"), "reason");
+  const message = cause.message || cause._tag;
+  return typeof reason === "string" && reason !== "" ? `${message}: ${reason}` : message;
+};
+
 /**
  * Builds the workload identity federation token cache. The returned effect
- * reads the workload's identity token, exchanges it at `/v1/oauth/token`
- * (the RFC 7523 jwt-bearer grant) through the captured `HttpClient` for a
- * short-lived access token, and reuses that until 60 seconds before it
- * expires. Concurrent resolutions of a cold or stale token share one
- * exchange (core `refreshing`). The grant returns no refresh token: the
- * identity token is exchanged again.
+ * reads the workload's identity token, exchanges it with the
+ * `exchangeFederationToken` operation (the RFC 7523 jwt-bearer grant)
+ * through the captured `HttpClient` for a short-lived access token, and
+ * reuses that until 60 seconds before it expires. Concurrent resolutions of
+ * a cold or stale token share one exchange (core `refreshing`). The grant
+ * returns no refresh token: the identity token is exchanged again.
  *
  * A token the rule does not accept fails with {@link FederationTokenRefused};
  * anything else with {@link FederationExchangeFailed}.
@@ -204,51 +203,56 @@ export const makeFederationCredentials = (
   HttpClient.HttpClient
 > =>
   Effect.gen(function* () {
-    const client = yield* HttpClient.HttpClient;
+    let status: number | undefined;
+    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
+      Effect.sync(() => {
+        status = response.status;
+      }),
+    );
     const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
     const version = config.version ?? DEFAULT_ANTHROPIC_VERSION;
     const exchange = Effect.gen(function* () {
       const assertion = yield* config.identityToken.pipe(
-        Effect.mapError(() => failed("the workload's identity token could not be read")),
+        Effect.mapError((cause) =>
+          failed(
+            `the workload's identity token could not be read${
+              cause instanceof Error && cause.message ? `: ${cause.message}` : ""
+            }`,
+          ),
+        ),
       );
       if (Redacted.value(assertion).length > MAX_ASSERTION_BYTES) {
         return yield* failed("the identity token is longer than the 16 KiB the endpoint accepts");
       }
-      const request = yield* HttpClientRequest.post(`${apiBaseUrl}${TOKEN_ROUTE}`).pipe(
-        HttpClientRequest.setHeader("anthropic-beta", FEDERATION_BETAS),
-        HttpClientRequest.bodyJson({
-          grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-          assertion: Redacted.value(assertion),
-          federation_rule_id: config.federationRuleId,
-          organization_id: config.organizationId,
-          ...(config.serviceAccountId === undefined
-            ? {}
-            : { service_account_id: config.serviceAccountId }),
-          ...(config.workspaceId === undefined ? {} : { workspace_id: config.workspaceId }),
-        }),
-        Effect.mapError(() => failed("the request could not be encoded")),
+      status = undefined;
+      const Organizations = yield* loadModule(() => import("./services/organizations.ts")).pipe(
+        Effect.mapError((cause) => failed(cause.message)),
       );
-      const response = yield* client
-        .execute(request)
-        .pipe(Effect.mapError((cause) => failed(cause.message)));
-      if (response.status < 200 || response.status >= 300) {
-        // The endpoint answers the API's error envelope; it never echoes the assertion.
-        const body = yield* HttpClientResponse.schemaBodyJson(ErrorResponse)(response).pipe(
-          Effect.mapError(() => failed(`status ${response.status}`, response.status)),
-        );
-        const reason = body.error.reason
-          ? `${body.error.message}: ${body.error.reason}`
-          : body.error.message;
-        if (response.status === 401) {
-          return yield* new FederationTokenRefused({
-            message: `Anthropic refused the workload's identity token for federation rule ${config.federationRuleId}: ${reason}. The rule may not exist, or the token's issuer or claims do not match it`,
-            requestId: body.request_id,
-          });
-        }
-        return yield* failed(reason, response.status, body.request_id);
-      }
-      return yield* HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-        Effect.mapError(() => failed("the answer was not a token", response.status)),
+      return yield* Organizations.exchangeFederationToken({
+        anthropicBeta: FEDERATION_BETAS,
+        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+        assertion,
+        federation_rule_id: config.federationRuleId,
+        organization_id: config.organizationId,
+        ...(config.serviceAccountId === undefined
+          ? {}
+          : { service_account_id: config.serviceAccountId }),
+        ...(config.workspaceId === undefined ? {} : { workspace_id: config.workspaceId }),
+      }).pipe(
+        Effect.provide(lenient),
+        Effect.provideService(
+          Credentials,
+          Effect.succeed({ apiKey: Redacted.make(""), apiBaseUrl, version }),
+        ),
+        Effect.provideService(HttpClient.HttpClient, client),
+        Effect.mapError((cause) =>
+          cause._tag === "Unauthorized"
+            ? new FederationTokenRefused({
+                message: `Anthropic refused the workload's identity token for federation rule ${config.federationRuleId}: ${reasonOf(cause)}. The rule may not exist, or the token's issuer or claims do not match it`,
+                requestId: requestIdOf(cause),
+              })
+            : failed(reasonOf(cause), status, requestIdOf(cause)),
+        ),
       );
     });
     const mint = Effect.map(exchange, (token): CachedToken => ({
