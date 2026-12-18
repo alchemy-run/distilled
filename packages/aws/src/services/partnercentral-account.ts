@@ -1244,11 +1244,11 @@ export type VerificationStatus =
   | (string & {});
 export type VerificationStatusReason = string;
 export type LegalName = redacted.Redacted<string>;
-export type RegistrationId = redacted.Redacted<string>;
+export type RegistrationId = string;
 export type JurisdictionCode = string;
 export interface BusinessVerificationDetails {
   LegalName: redacted.Redacted<string>;
-  RegistrationId: redacted.Redacted<string>;
+  RegistrationId: string;
   CountryCode: string;
   JurisdictionOfIncorporation?: string | undefined;
 }
@@ -4797,7 +4797,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           LegalName: SensitiveString,
-          RegistrationId: SensitiveString,
+          RegistrationId: S.String,
           CountryCode: S.String,
           JurisdictionOfIncorporation: S.optional(S.String),
         }),

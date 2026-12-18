@@ -1304,7 +1304,7 @@ export interface CreateProjectResponse {
   projectArn: string;
 }
 export type EcrUri = redacted.Redacted<string>;
-export type IamRoleArn = redacted.Redacted<string>;
+export type IamRoleArn = string;
 export type ProcessingType =
   | "GENERIC_COMPUTE_PROCESSING"
   | "HARDWARE_ACCELERATED_PROCESSING"
@@ -1356,7 +1356,7 @@ export interface Mount {
 export type MountList = Mount[];
 export interface ContainerTaskConfiguration {
   ecrUri: redacted.Redacted<string>;
-  taskExecutionRole: redacted.Redacted<string>;
+  taskExecutionRole: string;
   processingType: ProcessingType;
   processingUnit: ProcessingUnit;
   ephemeralStorageConfiguration?: EphemeralStorageConfiguration | undefined;
@@ -13472,7 +13472,7 @@ function __c139(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ecrUri: SensitiveString,
-          taskExecutionRole: SensitiveString,
+          taskExecutionRole: S.String,
           processingType: S.String,
           processingUnit: S.String,
           ephemeralStorageConfiguration: S.optional(__S(2224, __c139, 0)),

@@ -184,10 +184,10 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type SourceNetworkID = string;
-export type CfnStackName = redacted.Redacted<string>;
+export type CfnStackName = string;
 export interface AssociateSourceNetworkStackRequest {
   sourceNetworkID: string;
-  cfnStackName: redacted.Redacted<string>;
+  cfnStackName: string;
 }
 export type JobID = string;
 export type ARN = string;
@@ -902,7 +902,7 @@ export interface SourceNetwork {
   tags?: { [key: string]: string | undefined } | undefined;
   replicationStatus?: string | undefined;
   replicationStatusDetails?: redacted.Redacted<string> | undefined;
-  cfnStackName?: redacted.Redacted<string> | undefined;
+  cfnStackName?: string | undefined;
   sourceRegion?: string | undefined;
   sourceAccountID?: string | undefined;
   lastRecovery?: RecoveryLifeCycle | undefined;
@@ -1269,7 +1269,7 @@ export interface StartReplicationResponse {
 }
 export interface StartSourceNetworkRecoveryRequestNetworkEntry {
   sourceNetworkID: string;
-  cfnStackName?: redacted.Redacted<string> | undefined;
+  cfnStackName?: string | undefined;
 }
 export type StartSourceNetworkRecoveryRequestNetworkEntries =
   StartSourceNetworkRecoveryRequestNetworkEntry[];
@@ -4969,7 +4969,7 @@ function __c38(j: number): any {
           tags: S.optional(__S(1536, __c96, 0)),
           replicationStatus: S.optional(S.String),
           replicationStatusDetails: S.optional(SensitiveString),
-          cfnStackName: S.optional(SensitiveString),
+          cfnStackName: S.optional(S.String),
           sourceRegion: S.optional(S.String),
           sourceAccountID: S.optional(S.String),
           lastRecovery: S.optional(__S(608, __c38, 0)),
@@ -5781,7 +5781,7 @@ function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ sourceNetworkID: S.String, cfnStackName: S.optional(SensitiveString) }),
+        S.Struct({ sourceNetworkID: S.String, cfnStackName: S.optional(S.String) }),
       ).annotate({ identifier: "StartSourceNetworkRecoveryRequestNetworkEntry" });
     case 1:
       return S.Array(__S(1168, __c73, 0));
@@ -6151,7 +6151,7 @@ function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ sourceNetworkID: S.String, cfnStackName: SensitiveString }).pipe(
+        S.Struct({ sourceNetworkID: S.String, cfnStackName: S.String }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/AssociateSourceNetworkStack" }),
             svc,

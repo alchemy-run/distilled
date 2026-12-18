@@ -371,11 +371,11 @@ export interface HoneycodeConnectorProfileCredentials {
   refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
-export type AccessKeyId = redacted.Redacted<string>;
+export type AccessKeyId = string;
 export type Username = string;
 export type Key = string;
 export interface InforNexusConnectorProfileCredentials {
-  accessKeyId: redacted.Redacted<string>;
+  accessKeyId: string;
   userId: string;
   secretAccessKey: redacted.Redacted<string>;
   datakey: redacted.Redacted<string>;
@@ -2809,7 +2809,7 @@ function __c6(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: SensitiveString,
+          accessKeyId: S.String,
           userId: S.String,
           secretAccessKey: SensitiveString,
           datakey: SensitiveString,

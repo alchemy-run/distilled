@@ -162,7 +162,7 @@ export interface ArchiveProjectRequest {
 }
 export type ProjectResourceId = string;
 export type ProjectArn = string;
-export type ProjectName = redacted.Redacted<string>;
+export type ProjectName = string;
 export type ProjectStatus = "active" | "archived" | (string & {});
 export type DataRetentionMode =
   | "default"
@@ -177,7 +177,7 @@ export interface ProjectDataRetention {
 export interface ArchiveProjectResponse {
   id: string;
   arn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;
@@ -214,13 +214,13 @@ export interface BatchDeleteAdvancedPromptOptimizationJobResponse {
   errors: BatchDeleteAdvancedPromptOptimizationJobError_[];
   advancedPromptOptimizationJobs: BatchDeleteAdvancedPromptOptimizationJobItem[];
 }
-export type EvaluationJobIdentifier = redacted.Redacted<string>;
-export type EvaluationJobIdentifiers = redacted.Redacted<string>[];
+export type EvaluationJobIdentifier = string;
+export type EvaluationJobIdentifiers = string[];
 export interface BatchDeleteEvaluationJobRequest {
-  jobIdentifiers: redacted.Redacted<string>[];
+  jobIdentifiers: string[];
 }
 export interface BatchDeleteEvaluationJobError_ {
-  jobIdentifier: redacted.Redacted<string>;
+  jobIdentifier: string;
   code: string;
   message?: string | undefined;
 }
@@ -234,7 +234,7 @@ export type EvaluationJobStatus =
   | "Deleting"
   | (string & {});
 export interface BatchDeleteEvaluationJobItem {
-  jobIdentifier: redacted.Redacted<string>;
+  jobIdentifier: string;
   jobStatus: EvaluationJobStatus;
 }
 export type BatchDeleteEvaluationJobItems = BatchDeleteEvaluationJobItem[];
@@ -299,10 +299,10 @@ export type AdvancedPromptOptimizationJobArn = string;
 export interface CreateAdvancedPromptOptimizationJobResponse {
   jobArn: string;
 }
-export type AutomatedReasoningPolicyName = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyName = string;
 export type AutomatedReasoningPolicyDescription = redacted.Redacted<string>;
 export type AutomatedReasoningPolicyFormatVersion = string;
-export type AutomatedReasoningPolicyDefinitionTypeName = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDefinitionTypeName = string;
 export type AutomatedReasoningPolicyDefinitionTypeDescription = redacted.Redacted<string>;
 export type AutomatedReasoningPolicyDefinitionTypeValueName = string;
 export type AutomatedReasoningPolicyDefinitionTypeValueDescription = redacted.Redacted<string>;
@@ -313,7 +313,7 @@ export interface AutomatedReasoningPolicyDefinitionTypeValue {
 export type AutomatedReasoningPolicyDefinitionTypeValueList =
   AutomatedReasoningPolicyDefinitionTypeValue[];
 export interface AutomatedReasoningPolicyDefinitionType {
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   values: AutomatedReasoningPolicyDefinitionTypeValue[];
 }
@@ -327,11 +327,11 @@ export interface AutomatedReasoningPolicyDefinitionRule {
   alternateExpression?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningPolicyDefinitionRuleList = AutomatedReasoningPolicyDefinitionRule[];
-export type AutomatedReasoningPolicyDefinitionVariableName = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDefinitionVariableName = string;
 export type AutomatedReasoningPolicyDefinitionVariableDescription = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyDefinitionVariable {
-  name: redacted.Redacted<string>;
-  type: redacted.Redacted<string>;
+  name: string;
+  type: string;
   description: redacted.Redacted<string>;
 }
 export type AutomatedReasoningPolicyDefinitionVariableList =
@@ -344,7 +344,7 @@ export interface AutomatedReasoningPolicyDefinition {
 }
 export type KmsKeyId = string;
 export interface CreateAutomatedReasoningPolicyRequest {
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   clientRequestToken?: string | undefined;
   policyDefinition?: AutomatedReasoningPolicyDefinition | undefined;
@@ -356,7 +356,7 @@ export type AutomatedReasoningPolicyHash = string;
 export interface CreateAutomatedReasoningPolicyResponse {
   policyArn: string;
   version: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   definitionHash?: string | undefined;
   createdAt: Date;
@@ -396,7 +396,7 @@ export interface CreateAutomatedReasoningPolicyVersionRequest {
 export interface CreateAutomatedReasoningPolicyVersionResponse {
   policyArn: string;
   version: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   definitionHash: string;
   createdAt: Date;
@@ -449,18 +449,18 @@ export type EvaluationTaskType =
   | "Generation"
   | "Custom"
   | (string & {});
-export type EvaluationDatasetName = redacted.Redacted<string>;
+export type EvaluationDatasetName = string;
 export type EvaluationDatasetLocation = { s3Uri: string };
 export interface EvaluationDataset {
-  name: redacted.Redacted<string>;
+  name: string;
   datasetLocation?: EvaluationDatasetLocation | undefined;
 }
-export type EvaluationMetricName = redacted.Redacted<string>;
-export type EvaluationMetricNames = redacted.Redacted<string>[];
+export type EvaluationMetricName = string;
+export type EvaluationMetricNames = string[];
 export interface EvaluationDatasetMetricConfig {
   taskType: EvaluationTaskType;
   dataset: EvaluationDataset;
-  metricNames: redacted.Redacted<string>[];
+  metricNames: string[];
 }
 export type EvaluationDatasetMetricConfigs = EvaluationDatasetMetricConfig[];
 export type EvaluatorModelIdentifier = string;
@@ -469,7 +469,7 @@ export interface BedrockEvaluatorModel {
 }
 export type BedrockEvaluatorModels = BedrockEvaluatorModel[];
 export type EvaluatorModelConfig = { bedrockEvaluatorModels: BedrockEvaluatorModel[] };
-export type MetricName = redacted.Redacted<string>;
+export type MetricName = string;
 export type CustomMetricInstructions = string;
 export type RatingScaleItemDefinition = string;
 export type RatingScaleItemValue =
@@ -481,7 +481,7 @@ export interface RatingScaleItem {
 }
 export type RatingScale = RatingScaleItem[];
 export interface CustomMetricDefinition {
-  name: redacted.Redacted<string>;
+  name: string;
   instructions: string;
   ratingScale?: RatingScaleItem[] | undefined;
 }
@@ -514,7 +514,7 @@ export interface HumanWorkflowConfig {
 export type EvaluationMetricDescription = redacted.Redacted<string>;
 export type EvaluationRatingMethod = string;
 export interface HumanEvaluationCustomMetric {
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   ratingMethod: string;
 }
@@ -851,11 +851,11 @@ export type KBS3Uri = string;
 export interface S3ObjectDoc {
   uri: string;
 }
-export type Identifier = redacted.Redacted<string>;
+export type Identifier = string;
 export type ContentType = string;
 export type ByteContentBlob = redacted.Redacted<Uint8Array>;
 export interface ByteContentDoc {
-  identifier: redacted.Redacted<string>;
+  identifier: string;
   contentType: string;
   data: redacted.Redacted<Uint8Array>;
 }
@@ -938,16 +938,16 @@ export interface CreateFoundationModelAgreementRequest {
 export interface CreateFoundationModelAgreementResponse {
   modelId: string;
 }
-export type GuardrailName = redacted.Redacted<string>;
+export type GuardrailName = string;
 export type GuardrailDescription = redacted.Redacted<string>;
-export type GuardrailTopicName = redacted.Redacted<string>;
+export type GuardrailTopicName = string;
 export type GuardrailTopicDefinition = redacted.Redacted<string>;
 export type GuardrailTopicExample = redacted.Redacted<string>;
 export type GuardrailTopicExamples = redacted.Redacted<string>[];
 export type GuardrailTopicType = "DENY" | (string & {});
 export type GuardrailTopicAction = "BLOCK" | "NONE" | (string & {});
 export interface GuardrailTopicConfig {
-  name: redacted.Redacted<string>;
+  name: string;
   definition: redacted.Redacted<string>;
   examples?: redacted.Redacted<string>[] | undefined;
   type: GuardrailTopicType;
@@ -1106,7 +1106,7 @@ export interface GuardrailCrossRegionConfig {
 }
 export type GuardrailBlockedMessaging = redacted.Redacted<string>;
 export interface CreateGuardrailRequest {
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   topicPolicyConfig?: GuardrailTopicPolicyConfig | undefined;
   contentPolicyConfig?: GuardrailContentPolicyConfig | undefined;
@@ -1391,14 +1391,14 @@ export interface CreateModelInvocationJobResponse {
   jobArn: string;
 }
 export interface CreateProjectRequest {
-  name: redacted.Redacted<string>;
+  name: string;
   tags?: Tag[] | undefined;
   dataRetention?: ProjectDataRetention | undefined;
 }
 export interface CreateProjectResponse {
   id: string;
   arn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;
@@ -1590,7 +1590,7 @@ export interface GetAutomatedReasoningPolicyRequest {
 export type AutomatedReasoningPolicyId = string;
 export interface GetAutomatedReasoningPolicyResponse {
   policyArn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   version: string;
   policyId: string;
   description?: redacted.Redacted<string> | undefined;
@@ -1604,7 +1604,7 @@ export interface GetAutomatedReasoningPolicyAnnotationsRequest {
   buildWorkflowId: string;
 }
 export interface AutomatedReasoningPolicyAddTypeAnnotation {
-  name: redacted.Redacted<string>;
+  name: string;
   description: redacted.Redacted<string>;
   values: AutomatedReasoningPolicyDefinitionTypeValue[];
 }
@@ -1639,26 +1639,26 @@ export type AutomatedReasoningPolicyTypeValueAnnotation =
 export type AutomatedReasoningPolicyTypeValueAnnotationList =
   AutomatedReasoningPolicyTypeValueAnnotation[];
 export interface AutomatedReasoningPolicyUpdateTypeAnnotation {
-  name: redacted.Redacted<string>;
-  newName?: redacted.Redacted<string> | undefined;
+  name: string;
+  newName?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   values: AutomatedReasoningPolicyTypeValueAnnotation[];
 }
 export interface AutomatedReasoningPolicyDeleteTypeAnnotation {
-  name: redacted.Redacted<string>;
+  name: string;
 }
 export interface AutomatedReasoningPolicyAddVariableAnnotation {
-  name: redacted.Redacted<string>;
-  type: redacted.Redacted<string>;
+  name: string;
+  type: string;
   description: redacted.Redacted<string>;
 }
 export interface AutomatedReasoningPolicyUpdateVariableAnnotation {
-  name: redacted.Redacted<string>;
-  newName?: redacted.Redacted<string> | undefined;
+  name: string;
+  newName?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
 }
 export interface AutomatedReasoningPolicyDeleteVariableAnnotation {
-  name: redacted.Redacted<string>;
+  name: string;
 }
 export interface AutomatedReasoningPolicyAddRuleAnnotation {
   expression: redacted.Redacted<string>;
@@ -1889,7 +1889,7 @@ export type AutomatedReasoningPolicyAnnotation =
 export type AutomatedReasoningPolicyAnnotationList = AutomatedReasoningPolicyAnnotation[];
 export interface GetAutomatedReasoningPolicyAnnotationsResponse {
   policyArn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   buildWorkflowId: string;
   annotations: AutomatedReasoningPolicyAnnotation[];
   annotationSetHash: string;
@@ -1918,7 +1918,7 @@ export type AutomatedReasoningPolicyBuildWorkflowType =
   | "RESOLVE_POLICY_AMBIGUITIES"
   | "ITERATIVELY_REFINE_POLICY"
   | (string & {});
-export type AutomatedReasoningPolicyBuildDocumentName = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyBuildDocumentName = string;
 export type AutomatedReasoningPolicyBuildDocumentContentType = "pdf" | "txt" | (string & {});
 export type AutomatedReasoningPolicyBuildDocumentDescription = redacted.Redacted<string>;
 export interface GetAutomatedReasoningPolicyBuildWorkflowResponse {
@@ -1926,7 +1926,7 @@ export interface GetAutomatedReasoningPolicyBuildWorkflowResponse {
   buildWorkflowId: string;
   status: AutomatedReasoningPolicyBuildWorkflowStatus;
   buildWorkflowType: AutomatedReasoningPolicyBuildWorkflowType;
-  documentName?: redacted.Redacted<string> | undefined;
+  documentName?: string | undefined;
   documentContentType?: AutomatedReasoningPolicyBuildDocumentContentType | undefined;
   documentDescription?: redacted.Redacted<string> | undefined;
   createdAt: Date;
@@ -1949,18 +1949,18 @@ export interface GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest {
   assetType: AutomatedReasoningPolicyBuildResultAssetType;
   assetId?: string | undefined;
 }
-export type AutomatedReasoningPolicyDefinitionTypeNameList = redacted.Redacted<string>[];
+export type AutomatedReasoningPolicyDefinitionTypeNameList = string[];
 export interface AutomatedReasoningPolicyDefinitionTypeValuePair {
-  typeName: redacted.Redacted<string>;
+  typeName: string;
   valueName: string;
 }
 export type AutomatedReasoningPolicyDefinitionTypeValuePairList =
   AutomatedReasoningPolicyDefinitionTypeValuePair[];
-export type AutomatedReasoningPolicyDefinitionVariableNameList = redacted.Redacted<string>[];
+export type AutomatedReasoningPolicyDefinitionVariableNameList = string[];
 export type AutomatedReasoningPolicyConflictedRuleIdList = string[];
 export type AutomatedReasoningPolicyDisjointedRuleIdList = string[];
 export interface AutomatedReasoningPolicyDisjointRuleSet {
-  variables: redacted.Redacted<string>[];
+  variables: string[];
   rules: string[];
 }
 export type AutomatedReasoningPolicyDisjointRuleSetList = AutomatedReasoningPolicyDisjointRuleSet[];
@@ -1968,9 +1968,9 @@ export interface AutomatedReasoningPolicyDefinitionQualityReport {
   typeCount: number;
   variableCount: number;
   ruleCount: number;
-  unusedTypes: redacted.Redacted<string>[];
+  unusedTypes: string[];
   unusedTypeValues: AutomatedReasoningPolicyDefinitionTypeValuePair[];
-  unusedVariables: redacted.Redacted<string>[];
+  unusedVariables: string[];
   conflictingRules: string[];
   disjointRuleSets: AutomatedReasoningPolicyDisjointRuleSet[];
 }
@@ -1983,7 +1983,7 @@ export interface AutomatedReasoningPolicyUpdateTypeMutation {
   type: AutomatedReasoningPolicyDefinitionType;
 }
 export interface AutomatedReasoningPolicyDeleteTypeMutation {
-  name: redacted.Redacted<string>;
+  name: string;
 }
 export interface AutomatedReasoningPolicyAddVariableMutation {
   variable: AutomatedReasoningPolicyDefinitionVariable;
@@ -1992,7 +1992,7 @@ export interface AutomatedReasoningPolicyUpdateVariableMutation {
   variable: AutomatedReasoningPolicyDefinitionVariable;
 }
 export interface AutomatedReasoningPolicyDeleteVariableMutation {
-  name: redacted.Redacted<string>;
+  name: string;
 }
 export interface AutomatedReasoningPolicyAddRuleMutation {
   rule: AutomatedReasoningPolicyDefinitionRule;
@@ -2165,10 +2165,10 @@ export type AutomatedReasoningPolicyScenarioList = AutomatedReasoningPolicyScena
 export interface AutomatedReasoningPolicyScenarios {
   policyScenarios: AutomatedReasoningPolicyScenario[];
 }
-export type AutomatedReasoningPolicyBuildResultAssetName = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyBuildResultAssetName = string;
 export interface AutomatedReasoningPolicyBuildResultAssetManifestEntry {
   assetType: AutomatedReasoningPolicyBuildResultAssetType;
-  assetName?: redacted.Redacted<string> | undefined;
+  assetName?: string | undefined;
   assetId?: string | undefined;
 }
 export type AutomatedReasoningPolicyBuildResultAssetManifestList =
@@ -2181,7 +2181,7 @@ export type AutomatedReasoningPolicyDocumentSha256 = string;
 export interface AutomatedReasoningPolicySourceDocument {
   document: redacted.Redacted<Uint8Array>;
   documentContentType: AutomatedReasoningPolicyBuildDocumentContentType;
-  documentName: redacted.Redacted<string>;
+  documentName: string;
   documentDescription?: redacted.Redacted<string> | undefined;
   documentHash: string;
 }
@@ -2208,7 +2208,7 @@ export type AutomatedReasoningPolicyRuleReportMap = {
   [key: string]: AutomatedReasoningPolicyRuleReport | undefined;
 };
 export interface AutomatedReasoningPolicyVariableReport {
-  policyVariable: redacted.Redacted<string>;
+  policyVariable: string;
   groundingStatements?: AutomatedReasoningPolicyStatementReference[] | undefined;
   groundingJustifications?: redacted.Redacted<string>[] | undefined;
   accuracyScore?: number | undefined;
@@ -2244,7 +2244,7 @@ export interface AutomatedReasoningPolicyAnnotatedChunk {
 }
 export type AutomatedReasoningPolicyAnnotatedChunkList = AutomatedReasoningPolicyAnnotatedChunk[];
 export interface AutomatedReasoningPolicyReportSourceDocument {
-  documentName: redacted.Redacted<string>;
+  documentName: string;
   documentHash: string;
   documentId: string;
   atomicStatements: AutomatedReasoningPolicyAtomicStatement[];
@@ -2587,7 +2587,7 @@ export interface GetCustomModelDeploymentResponse {
   lastUpdatedAt?: Date | undefined;
 }
 export interface GetEvaluationJobRequest {
-  jobIdentifier: redacted.Redacted<string>;
+  jobIdentifier: string;
 }
 export type EvaluationJobType = "Human" | "Automated" | (string & {});
 export type ErrorMessages = string[];
@@ -2679,7 +2679,7 @@ export type GuardrailStatus =
   | "DELETING"
   | (string & {});
 export interface GuardrailTopic {
-  name: redacted.Redacted<string>;
+  name: string;
   definition: redacted.Redacted<string>;
   examples?: redacted.Redacted<string>[] | undefined;
   type?: GuardrailTopicType | undefined;
@@ -2788,7 +2788,7 @@ export type GuardrailStatusReasons = redacted.Redacted<string>[];
 export type GuardrailFailureRecommendation = redacted.Redacted<string>;
 export type GuardrailFailureRecommendations = redacted.Redacted<string>[];
 export interface GetGuardrailResponse {
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   guardrailId: string;
   guardrailArn: string;
@@ -3042,7 +3042,7 @@ export interface GetProjectRequest {
 export interface GetProjectResponse {
   id: string;
   arn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;
@@ -3207,7 +3207,7 @@ export interface ListAutomatedReasoningPoliciesRequest {
 }
 export interface AutomatedReasoningPolicySummary {
   policyArn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   version: string;
   policyId: string;
@@ -3474,7 +3474,7 @@ export interface GuardrailSummary {
   id: string;
   arn: string;
   status: GuardrailStatus;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   version: string;
   createdAt: Date;
@@ -3684,7 +3684,7 @@ export interface ListProjectsRequest {
 export interface ProjectSummary {
   id: string;
   arn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;
@@ -3901,7 +3901,7 @@ export interface RegisterMarketplaceModelEndpointResponse {
 export interface AutomatedReasoningPolicyBuildWorkflowDocument {
   document: redacted.Redacted<Uint8Array>;
   documentContentType: AutomatedReasoningPolicyBuildDocumentContentType;
-  documentName: redacted.Redacted<string>;
+  documentName: string;
   documentDescription?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningPolicyBuildWorkflowDocumentList =
@@ -4003,7 +4003,7 @@ export interface StopAdvancedPromptOptimizationJobRequest {
 }
 export interface StopAdvancedPromptOptimizationJobResponse {}
 export interface StopEvaluationJobRequest {
-  jobIdentifier: redacted.Redacted<string>;
+  jobIdentifier: string;
 }
 export interface StopEvaluationJobResponse {}
 export interface StopModelCustomizationJobRequest {
@@ -4028,12 +4028,12 @@ export interface UntagResourceResponse {}
 export interface UpdateAutomatedReasoningPolicyRequest {
   policyArn: string;
   policyDefinition: AutomatedReasoningPolicyDefinition;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateAutomatedReasoningPolicyResponse {
   policyArn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   definitionHash: string;
   updatedAt: Date;
 }
@@ -4072,7 +4072,7 @@ export interface UpdateCustomModelDeploymentResponse {
 }
 export interface UpdateGuardrailRequest {
   guardrailIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   topicPolicyConfig?: GuardrailTopicPolicyConfig | undefined;
   contentPolicyConfig?: GuardrailContentPolicyConfig | undefined;
@@ -4101,13 +4101,13 @@ export interface UpdateMarketplaceModelEndpointResponse {
 }
 export interface UpdateProjectRequest {
   projectIdentifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   dataRetention?: ProjectDataRetention | undefined;
 }
 export interface UpdateProjectResponse {
   id: string;
   arn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;
@@ -4171,7 +4171,7 @@ export const batchDeleteAdvancedPromptOptimizationJob: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<BatchDeleteAdvancedPromptOptimizationJobRequest>,
-  output: __S(389, __c12, 5) as any as S.Schema<BatchDeleteAdvancedPromptOptimizationJobResponse>,
+  output: __S(387, __c12, 3) as any as S.Schema<BatchDeleteAdvancedPromptOptimizationJobResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4203,8 +4203,8 @@ export const batchDeleteEvaluationJob: API.OperationMethod<
   BatchDeleteEvaluationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<BatchDeleteEvaluationJobRequest>,
-  output: __S(805, __c25, 5) as any as S.Schema<BatchDeleteEvaluationJobResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<BatchDeleteEvaluationJobRequest>,
+  output: __S(835, __c26, 3) as any as S.Schema<BatchDeleteEvaluationJobResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4667,8 +4667,8 @@ export const createGuardrailVersion: API.OperationMethod<
   CreateGuardrailVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<CreateGuardrailVersionRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<CreateGuardrailVersionResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<CreateGuardrailVersionRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<CreateGuardrailVersionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4705,8 +4705,8 @@ export const createInferenceProfile: API.OperationMethod<
   CreateInferenceProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2529, __c79, 1) as any as S.Schema<CreateInferenceProfileRequest>,
-  output: __S(2530, __c79, 2) as any as S.Schema<CreateInferenceProfileResponse>,
+  input: __S(2561, __c80, 1) as any as S.Schema<CreateInferenceProfileRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<CreateInferenceProfileResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4743,8 +4743,8 @@ export const createMarketplaceModelEndpoint: API.OperationMethod<
   CreateMarketplaceModelEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<CreateMarketplaceModelEndpointRequest>,
-  output: __S(2592, __c81, 0) as any as S.Schema<CreateMarketplaceModelEndpointResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<CreateMarketplaceModelEndpointRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<CreateMarketplaceModelEndpointResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4777,7 +4777,7 @@ export const createModelCopyJob: API.OperationMethod<
   CreateModelCopyJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<CreateModelCopyJobRequest>,
+  input: __S(2720, __c85, 0) as any as S.Schema<CreateModelCopyJobRequest>,
   output: __S(1696, __c53, 0) as any as S.Schema<CreateModelCopyJobResponse>,
   errors: [
     AccessDeniedException,
@@ -4820,7 +4820,7 @@ export const createModelCustomizationJob: API.OperationMethod<
   CreateModelCustomizationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<CreateModelCustomizationJobRequest>,
+  input: __S(2752, __c86, 0) as any as S.Schema<CreateModelCustomizationJobRequest>,
   output: __S(1696, __c53, 0) as any as S.Schema<CreateModelCustomizationJobResponse>,
   errors: [
     AccessDeniedException,
@@ -4859,7 +4859,7 @@ export const createModelImportJob: API.OperationMethod<
   CreateModelImportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<CreateModelImportJobRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<CreateModelImportJobRequest>,
   output: __S(1696, __c53, 0) as any as S.Schema<CreateModelImportJobResponse>,
   errors: [
     AccessDeniedException,
@@ -4899,7 +4899,7 @@ export const createModelInvocationJob: API.OperationMethod<
   CreateModelInvocationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<CreateModelInvocationJobRequest>,
+  input: __S(2848, __c89, 0) as any as S.Schema<CreateModelInvocationJobRequest>,
   output: __S(1696, __c53, 0) as any as S.Schema<CreateModelInvocationJobResponse>,
   errors: [
     AccessDeniedException,
@@ -4936,7 +4936,7 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<CreateProjectRequest>,
+  input: __S(2912, __c91, 0) as any as S.Schema<CreateProjectRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<CreateProjectResponse>,
   errors: [
     AccessDeniedException,
@@ -4974,8 +4974,8 @@ export const createPromptRouter: API.OperationMethod<
   CreatePromptRouterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<CreatePromptRouterRequest>,
-  output: __S(2913, __c91, 1) as any as S.Schema<CreatePromptRouterResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<CreatePromptRouterRequest>,
+  output: __S(2945, __c92, 1) as any as S.Schema<CreatePromptRouterResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5012,8 +5012,8 @@ export const createProvisionedModelThroughput: API.OperationMethod<
   CreateProvisionedModelThroughputError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<CreateProvisionedModelThroughputRequest>,
-  output: __S(3009, __c94, 1) as any as S.Schema<CreateProvisionedModelThroughputResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<CreateProvisionedModelThroughputRequest>,
+  output: __S(3041, __c95, 1) as any as S.Schema<CreateProvisionedModelThroughputResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5046,7 +5046,7 @@ export const deleteAccountDataRetentionStorage: API.OperationMethod<
   DeleteAccountDataRetentionStorageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<DeleteAccountDataRetentionStorageRequest>,
+  input: __S(3072, __c96, 0) as any as S.Schema<DeleteAccountDataRetentionStorageRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteAccountDataRetentionStorageResponse>,
   errors: [
     AccessDeniedException,
@@ -5080,7 +5080,7 @@ export const deleteAutomatedReasoningPolicy: API.OperationMethod<
   DeleteAutomatedReasoningPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<DeleteAutomatedReasoningPolicyRequest>,
+  input: __S(3104, __c97, 0) as any as S.Schema<DeleteAutomatedReasoningPolicyRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteAutomatedReasoningPolicyResponse>,
   errors: [
     AccessDeniedException,
@@ -5117,7 +5117,7 @@ export const deleteAutomatedReasoningPolicyBuildWorkflow: API.OperationMethod<
   DeleteAutomatedReasoningPolicyBuildWorkflowError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<DeleteAutomatedReasoningPolicyBuildWorkflowRequest>,
+  input: __S(3136, __c98, 0) as any as S.Schema<DeleteAutomatedReasoningPolicyBuildWorkflowRequest>,
   output: __S(
     1248,
     __c39,
@@ -5158,7 +5158,7 @@ export const deleteAutomatedReasoningPolicyTestCase: API.OperationMethod<
   DeleteAutomatedReasoningPolicyTestCaseError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<DeleteAutomatedReasoningPolicyTestCaseRequest>,
+  input: __S(3168, __c99, 0) as any as S.Schema<DeleteAutomatedReasoningPolicyTestCaseRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteAutomatedReasoningPolicyTestCaseResponse>,
   errors: [
     AccessDeniedException,
@@ -5194,7 +5194,7 @@ export const deleteCustomModel: API.OperationMethod<
   DeleteCustomModelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<DeleteCustomModelRequest>,
+  input: __S(3200, __c100, 0) as any as S.Schema<DeleteCustomModelRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteCustomModelResponse>,
   errors: [
     AccessDeniedException,
@@ -5237,7 +5237,7 @@ export const deleteCustomModelDeployment: API.OperationMethod<
   DeleteCustomModelDeploymentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<DeleteCustomModelDeploymentRequest>,
+  input: __S(3232, __c101, 0) as any as S.Schema<DeleteCustomModelDeploymentRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteCustomModelDeploymentResponse>,
   errors: [
     AccessDeniedException,
@@ -5271,7 +5271,7 @@ export const deleteEnforcedGuardrailConfiguration: API.OperationMethod<
   DeleteEnforcedGuardrailConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<DeleteEnforcedGuardrailConfigurationRequest>,
+  input: __S(3264, __c102, 0) as any as S.Schema<DeleteEnforcedGuardrailConfigurationRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteEnforcedGuardrailConfigurationResponse>,
   errors: [
     AccessDeniedException,
@@ -5305,7 +5305,7 @@ export const deleteFoundationModelAgreement: API.OperationMethod<
   DeleteFoundationModelAgreementError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<DeleteFoundationModelAgreementRequest>,
+  input: __S(3296, __c103, 0) as any as S.Schema<DeleteFoundationModelAgreementRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteFoundationModelAgreementResponse>,
   errors: [
     AccessDeniedException,
@@ -5345,7 +5345,7 @@ export const deleteGuardrail: API.OperationMethod<
   DeleteGuardrailError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<DeleteGuardrailRequest>,
+  input: __S(3328, __c104, 0) as any as S.Schema<DeleteGuardrailRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteGuardrailResponse>,
   errors: [
     AccessDeniedException,
@@ -5381,7 +5381,7 @@ export const deleteImportedModel: API.OperationMethod<
   DeleteImportedModelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<DeleteImportedModelRequest>,
+  input: __S(3360, __c105, 0) as any as S.Schema<DeleteImportedModelRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteImportedModelResponse>,
   errors: [
     AccessDeniedException,
@@ -5416,7 +5416,7 @@ export const deleteInferenceProfile: API.OperationMethod<
   DeleteInferenceProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<DeleteInferenceProfileRequest>,
+  input: __S(3392, __c106, 0) as any as S.Schema<DeleteInferenceProfileRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteInferenceProfileResponse>,
   errors: [
     AccessDeniedException,
@@ -5450,7 +5450,7 @@ export const deleteMarketplaceModelEndpoint: API.OperationMethod<
   DeleteMarketplaceModelEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<DeleteMarketplaceModelEndpointRequest>,
+  input: __S(3424, __c107, 0) as any as S.Schema<DeleteMarketplaceModelEndpointRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteMarketplaceModelEndpointResponse>,
   errors: [
     AccessDeniedException,
@@ -5481,7 +5481,7 @@ export const deleteModelInvocationLoggingConfiguration: API.OperationMethod<
   DeleteModelInvocationLoggingConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<DeleteModelInvocationLoggingConfigurationRequest>,
+  input: __S(3456, __c108, 0) as any as S.Schema<DeleteModelInvocationLoggingConfigurationRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteModelInvocationLoggingConfigurationResponse>,
   errors: [AccessDeniedException, InternalServerException, ThrottlingException],
   serviceErrors: AwsServiceErrors,
@@ -5507,7 +5507,7 @@ export const deleteOrganizationDataRetentionStorage: API.OperationMethod<
   DeleteOrganizationDataRetentionStorageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<DeleteOrganizationDataRetentionStorageRequest>,
+  input: __S(3488, __c109, 0) as any as S.Schema<DeleteOrganizationDataRetentionStorageRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteOrganizationDataRetentionStorageResponse>,
   errors: [
     AccessDeniedException,
@@ -5539,7 +5539,7 @@ export const deleteProjectDataRetentionStorage: API.OperationMethod<
   DeleteProjectDataRetentionStorageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<DeleteProjectDataRetentionStorageRequest>,
+  input: __S(3520, __c110, 0) as any as S.Schema<DeleteProjectDataRetentionStorageRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteProjectDataRetentionStorageResponse>,
   errors: [
     AccessDeniedException,
@@ -5572,7 +5572,7 @@ export const deletePromptRouter: API.OperationMethod<
   DeletePromptRouterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<DeletePromptRouterRequest>,
+  input: __S(3552, __c111, 0) as any as S.Schema<DeletePromptRouterRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeletePromptRouterResponse>,
   errors: [
     AccessDeniedException,
@@ -5606,7 +5606,7 @@ export const deleteProvisionedModelThroughput: API.OperationMethod<
   DeleteProvisionedModelThroughputError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<DeleteProvisionedModelThroughputRequest>,
+  input: __S(3584, __c112, 0) as any as S.Schema<DeleteProvisionedModelThroughputRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteProvisionedModelThroughputResponse>,
   errors: [
     AccessDeniedException,
@@ -5640,7 +5640,7 @@ export const deleteResourcePolicy: API.OperationMethod<
   DeleteResourcePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<DeleteResourcePolicyRequest>,
+  input: __S(3616, __c113, 0) as any as S.Schema<DeleteResourcePolicyRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeleteResourcePolicyResponse>,
   errors: [
     AccessDeniedException,
@@ -5674,7 +5674,7 @@ export const deregisterMarketplaceModelEndpoint: API.OperationMethod<
   DeregisterMarketplaceModelEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<DeregisterMarketplaceModelEndpointRequest>,
+  input: __S(3648, __c114, 0) as any as S.Schema<DeregisterMarketplaceModelEndpointRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<DeregisterMarketplaceModelEndpointResponse>,
   errors: [
     AccessDeniedException,
@@ -5708,8 +5708,8 @@ export const exportAutomatedReasoningPolicyVersion: API.OperationMethod<
   ExportAutomatedReasoningPolicyVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<ExportAutomatedReasoningPolicyVersionRequest>,
-  output: __S(3649, __c114, 1) as any as S.Schema<ExportAutomatedReasoningPolicyVersionResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<ExportAutomatedReasoningPolicyVersionRequest>,
+  output: __S(3681, __c115, 1) as any as S.Schema<ExportAutomatedReasoningPolicyVersionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5740,8 +5740,8 @@ export const getAccountDataRetention: API.OperationMethod<
   GetAccountDataRetentionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<GetAccountDataRetentionRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<GetAccountDataRetentionResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<GetAccountDataRetentionRequest>,
+  output: __S(3744, __c117, 0) as any as S.Schema<GetAccountDataRetentionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5772,8 +5772,8 @@ export const getAccountDataRetentionStorage: API.OperationMethod<
   GetAccountDataRetentionStorageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetAccountDataRetentionStorageRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<GetAccountDataRetentionStorageResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetAccountDataRetentionStorageRequest>,
+  output: __S(3808, __c119, 0) as any as S.Schema<GetAccountDataRetentionStorageResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5805,8 +5805,8 @@ export const getAdvancedPromptOptimizationJob: API.OperationMethod<
   GetAdvancedPromptOptimizationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetAdvancedPromptOptimizationJobRequest>,
-  output: __S(3841, __c120, 1) as any as S.Schema<GetAdvancedPromptOptimizationJobResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<GetAdvancedPromptOptimizationJobRequest>,
+  output: __S(3873, __c121, 1) as any as S.Schema<GetAdvancedPromptOptimizationJobResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5838,8 +5838,8 @@ export const getAutomatedReasoningPolicy: API.OperationMethod<
   GetAutomatedReasoningPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<GetAutomatedReasoningPolicyRequest>,
-  output: __S(3873, __c121, 1) as any as S.Schema<GetAutomatedReasoningPolicyResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<GetAutomatedReasoningPolicyRequest>,
+  output: __S(3905, __c122, 1) as any as S.Schema<GetAutomatedReasoningPolicyResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5871,8 +5871,8 @@ export const getAutomatedReasoningPolicyAnnotations: API.OperationMethod<
   GetAutomatedReasoningPolicyAnnotationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<GetAutomatedReasoningPolicyAnnotationsRequest>,
-  output: __S(3905, __c122, 1) as any as S.Schema<GetAutomatedReasoningPolicyAnnotationsResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<GetAutomatedReasoningPolicyAnnotationsRequest>,
+  output: __S(3937, __c123, 1) as any as S.Schema<GetAutomatedReasoningPolicyAnnotationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5904,8 +5904,8 @@ export const getAutomatedReasoningPolicyBuildWorkflow: API.OperationMethod<
   GetAutomatedReasoningPolicyBuildWorkflowError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<GetAutomatedReasoningPolicyBuildWorkflowRequest>,
-  output: __S(4001, __c125, 1) as any as S.Schema<GetAutomatedReasoningPolicyBuildWorkflowResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<GetAutomatedReasoningPolicyBuildWorkflowRequest>,
+  output: __S(4033, __c126, 1) as any as S.Schema<GetAutomatedReasoningPolicyBuildWorkflowResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5938,13 +5938,13 @@ export const getAutomatedReasoningPolicyBuildWorkflowResultAssets: API.Operation
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4032,
-    __c126,
+    4064,
+    __c127,
     0,
   ) as any as S.Schema<GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest>,
   output: __S(
-    4080,
-    __c127,
+    4112,
+    __c128,
     16,
   ) as any as S.Schema<GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse>,
   errors: [
@@ -5978,8 +5978,8 @@ export const getAutomatedReasoningPolicyNextScenario: API.OperationMethod<
   GetAutomatedReasoningPolicyNextScenarioError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<GetAutomatedReasoningPolicyNextScenarioRequest>,
-  output: __S(4129, __c129, 1) as any as S.Schema<GetAutomatedReasoningPolicyNextScenarioResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<GetAutomatedReasoningPolicyNextScenarioRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<GetAutomatedReasoningPolicyNextScenarioResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6011,8 +6011,8 @@ export const getAutomatedReasoningPolicyTestCase: API.OperationMethod<
   GetAutomatedReasoningPolicyTestCaseError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<GetAutomatedReasoningPolicyTestCaseRequest>,
-  output: __S(4161, __c130, 1) as any as S.Schema<GetAutomatedReasoningPolicyTestCaseResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<GetAutomatedReasoningPolicyTestCaseRequest>,
+  output: __S(4193, __c131, 1) as any as S.Schema<GetAutomatedReasoningPolicyTestCaseResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6044,8 +6044,8 @@ export const getAutomatedReasoningPolicyTestResult: API.OperationMethod<
   GetAutomatedReasoningPolicyTestResultError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<GetAutomatedReasoningPolicyTestResultRequest>,
-  output: __S(4225, __c132, 1) as any as S.Schema<GetAutomatedReasoningPolicyTestResultResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<GetAutomatedReasoningPolicyTestResultRequest>,
+  output: __S(4257, __c133, 1) as any as S.Schema<GetAutomatedReasoningPolicyTestResultResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6077,8 +6077,8 @@ export const getCustomModel: API.OperationMethod<
   GetCustomModelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<GetCustomModelRequest>,
-  output: __S(4289, __c134, 1) as any as S.Schema<GetCustomModelResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<GetCustomModelRequest>,
+  output: __S(4321, __c135, 1) as any as S.Schema<GetCustomModelResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6118,8 +6118,8 @@ export const getCustomModelDeployment: API.OperationMethod<
   GetCustomModelDeploymentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetCustomModelDeploymentRequest>,
-  output: __S(4354, __c136, 2) as any as S.Schema<GetCustomModelDeploymentResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<GetCustomModelDeploymentRequest>,
+  output: __S(4386, __c137, 2) as any as S.Schema<GetCustomModelDeploymentResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6151,8 +6151,8 @@ export const getEvaluationJob: API.OperationMethod<
   GetEvaluationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetEvaluationJobRequest>,
-  output: __S(4385, __c137, 1) as any as S.Schema<GetEvaluationJobResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<GetEvaluationJobRequest>,
+  output: __S(4417, __c138, 1) as any as S.Schema<GetEvaluationJobResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6184,8 +6184,8 @@ export const getFoundationModel: API.OperationMethod<
   GetFoundationModelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<GetFoundationModelRequest>,
-  output: __S(4417, __c138, 1) as any as S.Schema<GetFoundationModelResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<GetFoundationModelRequest>,
+  output: __S(4449, __c139, 1) as any as S.Schema<GetFoundationModelResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6217,8 +6217,8 @@ export const getFoundationModelAvailability: API.OperationMethod<
   GetFoundationModelAvailabilityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<GetFoundationModelAvailabilityRequest>,
-  output: __S(4482, __c140, 2) as any as S.Schema<GetFoundationModelAvailabilityResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<GetFoundationModelAvailabilityRequest>,
+  output: __S(4514, __c141, 2) as any as S.Schema<GetFoundationModelAvailabilityResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6250,8 +6250,8 @@ export const getGuardrail: API.OperationMethod<
   GetGuardrailError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<GetGuardrailRequest>,
-  output: __S(4520, __c141, 8) as any as S.Schema<GetGuardrailResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<GetGuardrailRequest>,
+  output: __S(4552, __c142, 8) as any as S.Schema<GetGuardrailResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6283,8 +6283,8 @@ export const getImportedModel: API.OperationMethod<
   GetImportedModelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<GetImportedModelRequest>,
-  output: __S(4578, __c143, 2) as any as S.Schema<GetImportedModelResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<GetImportedModelRequest>,
+  output: __S(4610, __c144, 2) as any as S.Schema<GetImportedModelResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6316,8 +6316,8 @@ export const getInferenceProfile: API.OperationMethod<
   GetInferenceProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<GetInferenceProfileRequest>,
-  output: __S(4640, __c145, 0) as any as S.Schema<GetInferenceProfileResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<GetInferenceProfileRequest>,
+  output: __S(4672, __c146, 0) as any as S.Schema<GetInferenceProfileResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6349,8 +6349,8 @@ export const getMarketplaceModelEndpoint: API.OperationMethod<
   GetMarketplaceModelEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<GetMarketplaceModelEndpointRequest>,
-  output: __S(4673, __c146, 1) as any as S.Schema<GetMarketplaceModelEndpointResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<GetMarketplaceModelEndpointRequest>,
+  output: __S(4705, __c147, 1) as any as S.Schema<GetMarketplaceModelEndpointResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6382,8 +6382,8 @@ export const getModelCopyJob: API.OperationMethod<
   GetModelCopyJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<GetModelCopyJobRequest>,
-  output: __S(4736, __c148, 0) as any as S.Schema<GetModelCopyJobResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<GetModelCopyJobRequest>,
+  output: __S(4768, __c149, 0) as any as S.Schema<GetModelCopyJobResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6415,8 +6415,8 @@ export const getModelCustomizationJob: API.OperationMethod<
   GetModelCustomizationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<GetModelCustomizationJobRequest>,
-  output: __S(4769, __c149, 1) as any as S.Schema<GetModelCustomizationJobResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<GetModelCustomizationJobRequest>,
+  output: __S(4801, __c150, 1) as any as S.Schema<GetModelCustomizationJobResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6448,8 +6448,8 @@ export const getModelImportJob: API.OperationMethod<
   GetModelImportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<GetModelImportJobRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<GetModelImportJobResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<GetModelImportJobRequest>,
+  output: __S(4865, __c152, 1) as any as S.Schema<GetModelImportJobResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6481,8 +6481,8 @@ export const getModelInvocationJob: API.OperationMethod<
   GetModelInvocationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<GetModelInvocationJobRequest>,
-  output: __S(4865, __c152, 1) as any as S.Schema<GetModelInvocationJobResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<GetModelInvocationJobRequest>,
+  output: __S(4897, __c153, 1) as any as S.Schema<GetModelInvocationJobResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6512,8 +6512,8 @@ export const getModelInvocationLoggingConfiguration: API.OperationMethod<
   GetModelInvocationLoggingConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<GetModelInvocationLoggingConfigurationRequest>,
-  output: __S(4897, __c153, 1) as any as S.Schema<GetModelInvocationLoggingConfigurationResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<GetModelInvocationLoggingConfigurationRequest>,
+  output: __S(4929, __c154, 1) as any as S.Schema<GetModelInvocationLoggingConfigurationResponse>,
   errors: [AccessDeniedException, InternalServerException, ThrottlingException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -6539,8 +6539,8 @@ export const getOrganizationDataRetentionStorage: API.OperationMethod<
   GetOrganizationDataRetentionStorageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<GetOrganizationDataRetentionStorageRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<GetOrganizationDataRetentionStorageResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<GetOrganizationDataRetentionStorageRequest>,
+  output: __S(3808, __c119, 0) as any as S.Schema<GetOrganizationDataRetentionStorageResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6572,7 +6572,7 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<GetProjectRequest>,
+  input: __S(5024, __c157, 0) as any as S.Schema<GetProjectRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<GetProjectResponse>,
   errors: [
     AccessDeniedException,
@@ -6605,8 +6605,8 @@ export const getProjectDataRetentionStorage: API.OperationMethod<
   GetProjectDataRetentionStorageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<GetProjectDataRetentionStorageRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<GetProjectDataRetentionStorageResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<GetProjectDataRetentionStorageRequest>,
+  output: __S(5088, __c159, 0) as any as S.Schema<GetProjectDataRetentionStorageResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6638,8 +6638,8 @@ export const getPromptRouter: API.OperationMethod<
   GetPromptRouterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<GetPromptRouterRequest>,
-  output: __S(5120, __c160, 0) as any as S.Schema<GetPromptRouterResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<GetPromptRouterRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<GetPromptRouterResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6671,8 +6671,8 @@ export const getProvisionedModelThroughput: API.OperationMethod<
   GetProvisionedModelThroughputError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<GetProvisionedModelThroughputRequest>,
-  output: __S(5153, __c161, 1) as any as S.Schema<GetProvisionedModelThroughputResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<GetProvisionedModelThroughputRequest>,
+  output: __S(5185, __c162, 1) as any as S.Schema<GetProvisionedModelThroughputResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6704,8 +6704,8 @@ export const getResourcePolicy: API.OperationMethod<
   GetResourcePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<GetResourcePolicyRequest>,
-  output: __S(5185, __c162, 1) as any as S.Schema<GetResourcePolicyResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<GetResourcePolicyRequest>,
+  output: __S(5217, __c163, 1) as any as S.Schema<GetResourcePolicyResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6737,8 +6737,8 @@ export const getTrustedAccessProgram: API.OperationMethod<
   GetTrustedAccessProgramError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<GetTrustedAccessProgramRequest>,
-  output: __S(5249, __c164, 1) as any as S.Schema<GetTrustedAccessProgramResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<GetTrustedAccessProgramRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<GetTrustedAccessProgramResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6770,8 +6770,8 @@ export const getTrustedAccessProgramAccountEnrollment: API.OperationMethod<
   GetTrustedAccessProgramAccountEnrollmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<GetTrustedAccessProgramAccountEnrollmentRequest>,
-  output: __S(5312, __c166, 0) as any as S.Schema<GetTrustedAccessProgramAccountEnrollmentResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<GetTrustedAccessProgramAccountEnrollmentRequest>,
+  output: __S(5344, __c167, 0) as any as S.Schema<GetTrustedAccessProgramAccountEnrollmentResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6804,13 +6804,13 @@ export const getTrustedAccessProgramOrganizationEnrollment: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5344,
-    __c167,
+    5376,
+    __c168,
     0,
   ) as any as S.Schema<GetTrustedAccessProgramOrganizationEnrollmentRequest>,
   output: __S(
-    5312,
-    __c166,
+    5344,
+    __c167,
     0,
   ) as any as S.Schema<GetTrustedAccessProgramOrganizationEnrollmentResponse>,
   errors: [
@@ -6844,8 +6844,8 @@ export const getTrustedAccessProgramProjectEnrollment: API.OperationMethod<
   GetTrustedAccessProgramProjectEnrollmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<GetTrustedAccessProgramProjectEnrollmentRequest>,
-  output: __S(5312, __c166, 0) as any as S.Schema<GetTrustedAccessProgramProjectEnrollmentResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<GetTrustedAccessProgramProjectEnrollmentRequest>,
+  output: __S(5344, __c167, 0) as any as S.Schema<GetTrustedAccessProgramProjectEnrollmentResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6876,8 +6876,8 @@ export const getUseCaseForModelAccess: API.OperationMethod<
   GetUseCaseForModelAccessError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<GetUseCaseForModelAccessRequest>,
-  output: __S(5409, __c169, 1) as any as S.Schema<GetUseCaseForModelAccessResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<GetUseCaseForModelAccessRequest>,
+  output: __S(5441, __c170, 1) as any as S.Schema<GetUseCaseForModelAccessResponse>,
   errors: [
     InternalServerException,
     ResourceNotFoundException,
@@ -6908,8 +6908,8 @@ export const listAdvancedPromptOptimizationJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AdvancedPromptOptimizationJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<ListAdvancedPromptOptimizationJobsRequest>,
-  output: __S(5443, __c170, 3) as any as S.Schema<ListAdvancedPromptOptimizationJobsResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<ListAdvancedPromptOptimizationJobsRequest>,
+  output: __S(5475, __c171, 3) as any as S.Schema<ListAdvancedPromptOptimizationJobsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6947,8 +6947,8 @@ export const listAutomatedReasoningPolicies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AutomatedReasoningPolicySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<ListAutomatedReasoningPoliciesRequest>,
-  output: __S(5475, __c171, 3) as any as S.Schema<ListAutomatedReasoningPoliciesResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<ListAutomatedReasoningPoliciesRequest>,
+  output: __S(5507, __c172, 3) as any as S.Schema<ListAutomatedReasoningPoliciesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -6987,10 +6987,10 @@ export const listAutomatedReasoningPolicyBuildWorkflows: API.PaginatedOperationM
   Credentials | HttpClient.HttpClient,
   AutomatedReasoningPolicyBuildWorkflowSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<ListAutomatedReasoningPolicyBuildWorkflowsRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<ListAutomatedReasoningPolicyBuildWorkflowsRequest>,
   output: __S(
-    5507,
-    __c172,
+    5539,
+    __c173,
     3,
   ) as any as S.Schema<ListAutomatedReasoningPolicyBuildWorkflowsResponse>,
   errors: [
@@ -7031,8 +7031,8 @@ export const listAutomatedReasoningPolicyTestCases: API.PaginatedOperationMethod
   Credentials | HttpClient.HttpClient,
   AutomatedReasoningPolicyTestCase
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<ListAutomatedReasoningPolicyTestCasesRequest>,
-  output: __S(5538, __c173, 2) as any as S.Schema<ListAutomatedReasoningPolicyTestCasesResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<ListAutomatedReasoningPolicyTestCasesRequest>,
+  output: __S(5570, __c174, 2) as any as S.Schema<ListAutomatedReasoningPolicyTestCasesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7072,8 +7072,8 @@ export const listAutomatedReasoningPolicyTestResults: API.PaginatedOperationMeth
   Credentials | HttpClient.HttpClient,
   AutomatedReasoningPolicyTestResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<ListAutomatedReasoningPolicyTestResultsRequest>,
-  output: __S(5570, __c174, 2) as any as S.Schema<ListAutomatedReasoningPolicyTestResultsResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<ListAutomatedReasoningPolicyTestResultsRequest>,
+  output: __S(5602, __c175, 2) as any as S.Schema<ListAutomatedReasoningPolicyTestResultsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7122,8 +7122,8 @@ export const listCustomModelDeployments: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CustomModelDeploymentSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<ListCustomModelDeploymentsRequest>,
-  output: __S(5603, __c175, 3) as any as S.Schema<ListCustomModelDeploymentsResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<ListCustomModelDeploymentsRequest>,
+  output: __S(5635, __c176, 3) as any as S.Schema<ListCustomModelDeploymentsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7162,8 +7162,8 @@ export const listCustomModels: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CustomModelSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<ListCustomModelsRequest>,
-  output: __S(5635, __c176, 3) as any as S.Schema<ListCustomModelsResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<ListCustomModelsRequest>,
+  output: __S(5667, __c177, 3) as any as S.Schema<ListCustomModelsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7201,8 +7201,8 @@ export const listEnforcedGuardrailsConfiguration: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AccountEnforcedGuardrailOutputConfiguration
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<ListEnforcedGuardrailsConfigurationRequest>,
-  output: __S(5667, __c177, 3) as any as S.Schema<ListEnforcedGuardrailsConfigurationResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<ListEnforcedGuardrailsConfigurationRequest>,
+  output: __S(5699, __c178, 3) as any as S.Schema<ListEnforcedGuardrailsConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7239,8 +7239,8 @@ export const listEvaluationJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   EvaluationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<ListEvaluationJobsRequest>,
-  output: __S(5734, __c179, 6) as any as S.Schema<ListEvaluationJobsResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<ListEvaluationJobsRequest>,
+  output: __S(5766, __c180, 6) as any as S.Schema<ListEvaluationJobsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7277,8 +7277,8 @@ export const listFoundationModelAgreementOffers: API.OperationMethod<
   ListFoundationModelAgreementOffersError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<ListFoundationModelAgreementOffersRequest>,
-  output: __S(5770, __c180, 10) as any as S.Schema<ListFoundationModelAgreementOffersResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<ListFoundationModelAgreementOffersRequest>,
+  output: __S(5802, __c181, 10) as any as S.Schema<ListFoundationModelAgreementOffersResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7309,8 +7309,8 @@ export const listFoundationModels: API.OperationMethod<
   ListFoundationModelsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<ListFoundationModelsRequest>,
-  output: __S(5794, __c181, 2) as any as S.Schema<ListFoundationModelsResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<ListFoundationModelsRequest>,
+  output: __S(5826, __c182, 2) as any as S.Schema<ListFoundationModelsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7344,8 +7344,8 @@ export const listGuardrails: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   GuardrailSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<ListGuardrailsRequest>,
-  output: __S(5827, __c182, 3) as any as S.Schema<ListGuardrailsResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<ListGuardrailsRequest>,
+  output: __S(5859, __c183, 3) as any as S.Schema<ListGuardrailsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7771,8 +7771,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7805,8 +7805,8 @@ export const listTrustedAccessPrograms: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TrustedAccessProgramSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<ListTrustedAccessProgramsRequest>,
-  output: __S(482, __c15, 2) as any as S.Schema<ListTrustedAccessProgramsResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<ListTrustedAccessProgramsRequest>,
+  output: __S(514, __c16, 2) as any as S.Schema<ListTrustedAccessProgramsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7843,8 +7843,8 @@ export const putAccountDataRetention: API.OperationMethod<
   PutAccountDataRetentionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<PutAccountDataRetentionRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<PutAccountDataRetentionResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<PutAccountDataRetentionRequest>,
+  output: __S(3744, __c117, 0) as any as S.Schema<PutAccountDataRetentionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7877,8 +7877,8 @@ export const putAccountDataRetentionStorage: API.OperationMethod<
   PutAccountDataRetentionStorageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<PutAccountDataRetentionStorageRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<PutAccountDataRetentionStorageResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<PutAccountDataRetentionStorageRequest>,
+  output: __S(3808, __c119, 0) as any as S.Schema<PutAccountDataRetentionStorageResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -7911,8 +7911,8 @@ export const putEnforcedGuardrailConfiguration: API.OperationMethod<
   PutEnforcedGuardrailConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(577, __c18, 1) as any as S.Schema<PutEnforcedGuardrailConfigurationRequest>,
-  output: __S(578, __c18, 2) as any as S.Schema<PutEnforcedGuardrailConfigurationResponse>,
+  input: __S(609, __c19, 1) as any as S.Schema<PutEnforcedGuardrailConfigurationRequest>,
+  output: __S(610, __c19, 2) as any as S.Schema<PutEnforcedGuardrailConfigurationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -7944,7 +7944,7 @@ export const putModelInvocationLoggingConfiguration: API.OperationMethod<
   PutModelInvocationLoggingConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<PutModelInvocationLoggingConfigurationRequest>,
+  input: __S(640, __c20, 0) as any as S.Schema<PutModelInvocationLoggingConfigurationRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<PutModelInvocationLoggingConfigurationResponse>,
   errors: [
     AccessDeniedException,
@@ -7978,8 +7978,8 @@ export const putOrganizationDataRetentionStorage: API.OperationMethod<
   PutOrganizationDataRetentionStorageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<PutOrganizationDataRetentionStorageRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<PutOrganizationDataRetentionStorageResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<PutOrganizationDataRetentionStorageRequest>,
+  output: __S(3808, __c119, 0) as any as S.Schema<PutOrganizationDataRetentionStorageResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -8018,8 +8018,8 @@ export const putProjectDataRetentionStorage: API.OperationMethod<
   PutProjectDataRetentionStorageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<PutProjectDataRetentionStorageRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<PutProjectDataRetentionStorageResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<PutProjectDataRetentionStorageRequest>,
+  output: __S(5088, __c159, 0) as any as S.Schema<PutProjectDataRetentionStorageResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -8052,8 +8052,8 @@ export const putResourcePolicy: API.OperationMethod<
   PutResourcePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<PutResourcePolicyRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<PutResourcePolicyResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<PutResourcePolicyRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<PutResourcePolicyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -8086,8 +8086,8 @@ export const putTrustedAccessProgramAccountEnrollment: API.OperationMethod<
   PutTrustedAccessProgramAccountEnrollmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<PutTrustedAccessProgramAccountEnrollmentRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<PutTrustedAccessProgramAccountEnrollmentResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<PutTrustedAccessProgramAccountEnrollmentRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<PutTrustedAccessProgramAccountEnrollmentResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -8127,8 +8127,8 @@ export const putTrustedAccessProgramOrganizationEnrollment: API.OperationMethod<
     0,
   ) as any as S.Schema<PutTrustedAccessProgramOrganizationEnrollmentRequest>,
   output: __S(
-    768,
-    __c24,
+    800,
+    __c25,
     0,
   ) as any as S.Schema<PutTrustedAccessProgramOrganizationEnrollmentResponse>,
   errors: [
@@ -8165,7 +8165,7 @@ export const putTrustedAccessProgramProjectEnrollment: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<PutTrustedAccessProgramProjectEnrollmentRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<PutTrustedAccessProgramProjectEnrollmentResponse>,
+  output: __S(800, __c25, 0) as any as S.Schema<PutTrustedAccessProgramProjectEnrollmentResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -8231,7 +8231,7 @@ export const registerMarketplaceModelEndpoint: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<RegisterMarketplaceModelEndpointRequest>,
-  output: __S(2592, __c81, 0) as any as S.Schema<RegisterMarketplaceModelEndpointResponse>,
+  output: __S(2624, __c82, 0) as any as S.Schema<RegisterMarketplaceModelEndpointResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -8867,7 +8867,7 @@ export const updateMarketplaceModelEndpoint: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<UpdateMarketplaceModelEndpointRequest>,
-  output: __S(2592, __c81, 0) as any as S.Schema<UpdateMarketplaceModelEndpointResponse>,
+  output: __S(2624, __c82, 0) as any as S.Schema<UpdateMarketplaceModelEndpointResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -8982,7 +8982,7 @@ function __c1(j: number): any {
         S.Struct({
           id: S.String,
           arn: S.String,
-          name: SensitiveString,
+          name: S.String,
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           archivedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -9050,7 +9050,7 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListInferenceProfilesRequest" });
     case 1:
-      return S.Array(__S(4640, __c145, 0));
+      return S.Array(__S(4672, __c146, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9127,7 +9127,7 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListModelCopyJobsRequest" });
     case 1:
-      return S.Array(__S(4736, __c148, 0));
+      return S.Array(__S(4768, __c149, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9172,7 +9172,7 @@ function __c6(j: number): any {
           baseModelArn: S.String,
           jobName: S.String,
           status: S.String,
-          statusDetails: S.optional(__S(4801, __c150, 1)),
+          statusDetails: S.optional(__S(4833, __c151, 1)),
           lastModifiedTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           endTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -9278,9 +9278,9 @@ function __c8(j: number): any {
           submitTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastModifiedTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           endTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          inputDataConfig: __S(2849, __c89, 1),
-          outputDataConfig: __S(2851, __c89, 3),
-          vpcConfig: S.optional(__S(2624, __c82, 0)),
+          inputDataConfig: __S(2881, __c90, 1),
+          outputDataConfig: __S(2883, __c90, 3),
+          vpcConfig: S.optional(__S(2656, __c83, 0)),
           timeoutDurationInHours: S.optional(S.Number),
           jobExpirationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           modelInvocationType: S.optional(S.String),
@@ -9332,7 +9332,7 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListPromptRoutersRequest" });
     case 1:
-      return S.Array(__S(5120, __c160, 0));
+      return S.Array(__S(5152, __c161, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9405,7 +9405,7 @@ function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ jobIdentifiers: __S(416, __c13, 0) }).pipe(
+        S.Struct({ jobIdentifiers: __S(448, __c14, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/advanced-prompt-optimization-job/batch-delete" }),
             svc,
@@ -9423,16 +9423,10 @@ function __c12(j: number): any {
     case 2:
       return S.Array(__S(385, __c12, 1));
     case 3:
-      return S.suspend(() => S.Struct({ jobIdentifier: S.String, jobStatus: S.String })).annotate({
-        identifier: "BatchDeleteAdvancedPromptOptimizationJobItem",
-      });
-    case 4:
-      return S.Array(__S(387, __c12, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           errors: __S(386, __c12, 2),
-          advancedPromptOptimizationJobs: __S(388, __c12, 4),
+          advancedPromptOptimizationJobs: __S(417, __c13, 1),
         }),
       ).annotate({ identifier: "BatchDeleteAdvancedPromptOptimizationJobResponse" });
   }
@@ -9440,10 +9434,20 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() => S.Struct({ jobIdentifier: S.String, jobStatus: S.String })).annotate({
+        identifier: "BatchDeleteAdvancedPromptOptimizationJobItem",
+      });
+    case 1:
+      return S.Array(__S(416, __c13, 0));
   }
 }
 function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9464,7 +9468,7 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9484,14 +9488,14 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListTrustedAccessProgramsRequest" });
     case 1:
-      return S.Array(__S(5249, __c164, 1));
+      return S.Array(__S(5281, __c165, 1));
     case 2:
       return S.suspend(() =>
-        S.Struct({ programSummaries: __S(481, __c15, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ programSummaries: __S(513, __c16, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTrustedAccessProgramsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9501,14 +9505,14 @@ function __c16(j: number): any {
       ).annotate({ identifier: "PutAccountDataRetentionRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           modelProvider: S.String.pipe(T.HttpLabel("modelProvider")),
           storageDestination: S.String,
-          storageConfiguration: S.optional(__S(3808, __c119, 0)),
+          storageConfiguration: S.optional(__S(3840, __c120, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/v1/data_retention/storage/{modelProvider}" }),
@@ -9522,22 +9526,22 @@ function __c17(j: number): any {
       ).annotate({ identifier: "PutAccountDataRetentionStorageRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           guardrailIdentifier: S.String,
           guardrailVersion: S.String,
-          selectiveContentGuarding: S.optional(__S(5696, __c178, 0)),
-          modelEnforcement: S.optional(__S(5697, __c178, 1)),
+          selectiveContentGuarding: S.optional(__S(5728, __c179, 0)),
+          modelEnforcement: S.optional(__S(5729, __c179, 1)),
         }),
       ).annotate({ identifier: "AccountEnforcedGuardrailInferenceInputConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           configId: S.optional(S.String),
-          guardrailInferenceConfig: __S(576, __c18, 0),
+          guardrailInferenceConfig: __S(608, __c19, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/enforcedGuardrailsConfiguration" }),
@@ -9559,11 +9563,11 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PutEnforcedGuardrailConfigurationResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ loggingConfig: __S(4930, __c154, 2) }).pipe(
+        S.Struct({ loggingConfig: __S(4962, __c155, 2) }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/logging/modelinvocations" }),
             svc,
@@ -9576,14 +9580,14 @@ function __c19(j: number): any {
       ).annotate({ identifier: "PutModelInvocationLoggingConfigurationRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           modelProvider: S.String.pipe(T.HttpLabel("modelProvider")),
           storageDestination: S.String,
-          storageConfiguration: S.optional(__S(3808, __c119, 0)),
+          storageConfiguration: S.optional(__S(3840, __c120, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -9600,7 +9604,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "PutOrganizationDataRetentionStorageRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9608,7 +9612,7 @@ function __c21(j: number): any {
           projectIdentifier: S.String.pipe(T.HttpLabel("projectIdentifier")),
           modelProvider: S.String.pipe(T.HttpLabel("modelProvider")),
           storageDestination: S.String,
-          storageConfiguration: S.optional(__S(3808, __c119, 0)),
+          storageConfiguration: S.optional(__S(3840, __c120, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -9625,7 +9629,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "PutProjectDataRetentionStorageRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9639,7 +9643,7 @@ function __c22(j: number): any {
       });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9662,7 +9666,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "PutTrustedAccessProgramAccountEnrollmentRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9673,11 +9677,11 @@ function __c24(j: number): any {
       ).annotate({ identifier: "PutTrustedAccessProgramAccountEnrollmentResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ jobIdentifiers: __S(832, __c26, 0) }).pipe(
+        S.Struct({ jobIdentifiers: __S(448, __c14, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/evaluation-jobs/batch-delete" }),
             svc,
@@ -9690,26 +9694,14 @@ function __c25(j: number): any {
       ).annotate({ identifier: "BatchDeleteEvaluationJobRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ jobIdentifier: SensitiveString, code: S.String, message: S.optional(S.String) }),
+        S.Struct({ jobIdentifier: S.String, code: S.String, message: S.optional(S.String) }),
       ).annotate({ identifier: "BatchDeleteEvaluationJobError" });
     case 2:
-      return S.Array(__S(801, __c25, 1));
+      return S.Array(__S(833, __c26, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ jobIdentifier: SensitiveString, jobStatus: S.String }),
-      ).annotate({ identifier: "BatchDeleteEvaluationJobItem" });
-    case 4:
-      return S.Array(__S(803, __c25, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({ errors: __S(802, __c25, 2), evaluationJobs: __S(804, __c25, 4) }),
+        S.Struct({ errors: __S(834, __c26, 2), evaluationJobs: __S(417, __c13, 1) }),
       ).annotate({ identifier: "BatchDeleteEvaluationJobResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(SensitiveString);
   }
 }
 function __c27(j: number): any {
@@ -9806,14 +9798,14 @@ function __c31(j: number): any {
         S.Struct({
           document: SensitiveBlob,
           documentContentType: S.String,
-          documentName: SensitiveString,
+          documentName: S.String,
           documentDescription: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyBuildWorkflowDocument" });
     case 1:
       return S.Array(__S(992, __c31, 0));
     case 2:
-      return S.suspend(() => S.Struct({ annotations: __S(3936, __c123, 0) })).annotate({
+      return S.suspend(() => S.Struct({ annotations: __S(3968, __c124, 0) })).annotate({
         identifier: "AutomatedReasoningPolicyBuildWorkflowRepairContent",
       });
     case 3:
@@ -9875,7 +9867,7 @@ function __c32(j: number): any {
         S.Struct({
           policyArn: S.String.pipe(T.HttpLabel("policyArn")),
           buildWorkflowId: S.String.pipe(T.HttpLabel("buildWorkflowId")),
-          testCaseIds: S.optional(__S(416, __c13, 0)),
+          testCaseIds: S.optional(__S(448, __c14, 0)),
           clientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -10033,7 +10025,7 @@ function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ jobIdentifier: SensitiveString.pipe(T.HttpLabel("jobIdentifier")) }).pipe(
+        S.Struct({ jobIdentifier: S.String.pipe(T.HttpLabel("jobIdentifier")) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/evaluation-job/{jobIdentifier}/stop" }),
             svc,
@@ -10094,7 +10086,7 @@ function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ resourceARN: S.String, tagKeys: __S(416, __c13, 0) }).pipe(
+        S.Struct({ resourceARN: S.String, tagKeys: __S(448, __c14, 0) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/untagResource" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagResourceRequest" });
@@ -10107,7 +10099,7 @@ function __c45(j: number): any {
         S.Struct({
           policyArn: S.String.pipe(T.HttpLabel("policyArn")),
           policyDefinition: __S(1957, __c61, 5),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
         }).pipe(
           T.all(
@@ -10124,7 +10116,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policyArn: S.String,
-          name: SensitiveString,
+          name: S.String,
           definitionHash: S.String,
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
@@ -10138,7 +10130,7 @@ function __c46(j: number): any {
         S.Struct({
           policyArn: S.String.pipe(T.HttpLabel("policyArn")),
           buildWorkflowId: S.String.pipe(T.HttpLabel("buildWorkflowId")),
-          annotations: __S(3936, __c123, 0),
+          annotations: __S(3968, __c124, 0),
           lastUpdatedAnnotationSetHash: S.String,
         }).pipe(
           T.all(
@@ -10225,14 +10217,14 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           guardrailIdentifier: S.String.pipe(T.HttpLabel("guardrailIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           topicPolicyConfig: S.optional(__S(2402, __c75, 2)),
           contentPolicyConfig: S.optional(__S(2403, __c75, 3)),
           wordPolicyConfig: S.optional(__S(2404, __c75, 4)),
           sensitiveInformationPolicyConfig: S.optional(__S(2405, __c75, 5)),
           contextualGroundingPolicyConfig: S.optional(__S(2406, __c75, 6)),
-          automatedReasoningPolicyConfig: S.optional(__S(2477, __c77, 13)),
+          automatedReasoningPolicyConfig: S.optional(__S(2509, __c78, 13)),
           crossRegionConfig: S.optional(__S(2407, __c75, 7)),
           blockedInputMessaging: SensitiveString,
           blockedOutputsMessaging: SensitiveString,
@@ -10325,7 +10317,7 @@ function __c55(j: number): any {
           maxTokens: S.optional(S.Number),
           temperature: S.optional(S.Number),
           topP: S.optional(S.Number),
-          stopSequences: S.optional(__S(416, __c13, 0)),
+          stopSequences: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "InferenceConfiguration" });
     case 1:
@@ -10346,7 +10338,7 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endpointArn: S.String.pipe(T.HttpLabel("endpointArn")),
-          endpointConfig: __S(2657, __c83, 1),
+          endpointConfig: __S(2689, __c84, 1),
           clientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -10367,7 +10359,7 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectIdentifier: S.String.pipe(T.HttpLabel("projectIdentifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           dataRetention: S.optional(__S(32, __c1, 0)),
         }).pipe(
           T.all(
@@ -10408,7 +10400,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           clientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           policyDefinition: S.optional(__S(1957, __c61, 5)),
@@ -10430,7 +10422,7 @@ function __c59(j: number): any {
         S.Struct({
           policyArn: S.String,
           version: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           definitionHash: S.optional(S.String),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -10449,7 +10441,7 @@ function __c60(j: number): any {
       return S.Array(__S(1920, __c60, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ name: SensitiveString, type: SensitiveString, description: SensitiveString }),
+        S.Struct({ name: S.String, type: S.String, description: SensitiveString }),
       ).annotate({ identifier: "AutomatedReasoningPolicyDefinitionVariable" });
   }
 }
@@ -10458,7 +10450,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           values: __S(1921, __c60, 1),
         }),
@@ -10545,7 +10537,7 @@ function __c64(j: number): any {
         S.Struct({
           policyArn: S.String,
           version: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           definitionHash: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -10656,14 +10648,14 @@ function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ name: SensitiveString, datasetLocation: S.optional(__S(2240, __c70, 0)) }),
+        S.Struct({ name: S.String, datasetLocation: S.optional(__S(2240, __c70, 0)) }),
       ).annotate({ identifier: "EvaluationDataset" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           taskType: S.String,
           dataset: __S(2272, __c71, 0),
-          metricNames: __S(832, __c26, 0),
+          metricNames: __S(448, __c14, 0),
         }),
       ).annotate({ identifier: "EvaluationDatasetMetricConfig" });
     case 2:
@@ -10690,7 +10682,7 @@ function __c71(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           instructions: S.String,
           ratingScale: S.optional(__S(2280, __c71, 8)),
         }),
@@ -10725,7 +10717,7 @@ function __c71(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           ratingMethod: S.String,
         }),
@@ -10891,7 +10883,7 @@ function __c72(j: number): any {
           temperature: S.optional(S.Number),
           topP: S.optional(S.Number),
           maxTokens: S.optional(S.Number),
-          stopSequences: S.optional(__S(416, __c13, 0)),
+          stopSequences: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "TextInferenceConfig" });
     case 12:
@@ -10929,7 +10921,7 @@ function __c72(j: number): any {
       return S.suspend(() => S.Struct({ uri: S.String })).annotate({ identifier: "S3ObjectDoc" });
     case 18:
       return S.suspend(() =>
-        S.Struct({ identifier: SensitiveString, contentType: S.String, data: SensitiveBlob }),
+        S.Struct({ identifier: S.String, contentType: S.String, data: SensitiveBlob }),
       ).annotate({ identifier: "ByteContentDoc" });
     case 19:
       return S.suspend(() =>
@@ -11011,14 +11003,14 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           topicPolicyConfig: S.optional(__S(2402, __c75, 2)),
           contentPolicyConfig: S.optional(__S(2403, __c75, 3)),
           wordPolicyConfig: S.optional(__S(2404, __c75, 4)),
           sensitiveInformationPolicyConfig: S.optional(__S(2405, __c75, 5)),
           contextualGroundingPolicyConfig: S.optional(__S(2406, __c75, 6)),
-          automatedReasoningPolicyConfig: S.optional(__S(2477, __c77, 13)),
+          automatedReasoningPolicyConfig: S.optional(__S(2509, __c78, 13)),
           crossRegionConfig: S.optional(__S(2407, __c75, 7)),
           blockedInputMessaging: SensitiveString,
           blockedOutputsMessaging: SensitiveString,
@@ -11045,9 +11037,9 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           definition: SensitiveString,
-          examples: S.optional(__S(832, __c26, 0)),
+          examples: S.optional(__S(2432, __c76, 0)),
           type: S.String,
           inputAction: S.optional(S.String),
           outputAction: S.optional(S.String),
@@ -11061,35 +11053,35 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           topicsConfig: __S(2401, __c75, 1),
-          tierConfig: S.optional(__S(2464, __c77, 0)),
+          tierConfig: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "GuardrailTopicPolicyConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          filtersConfig: __S(2466, __c77, 2),
-          tierConfig: S.optional(__S(2464, __c77, 0)),
+          filtersConfig: __S(2498, __c78, 2),
+          tierConfig: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "GuardrailContentPolicyConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          wordsConfig: S.optional(__S(2468, __c77, 4)),
-          managedWordListsConfig: S.optional(__S(2470, __c77, 6)),
+          wordsConfig: S.optional(__S(2500, __c78, 4)),
+          managedWordListsConfig: S.optional(__S(2502, __c78, 6)),
         }),
       ).annotate({ identifier: "GuardrailWordPolicyConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          piiEntitiesConfig: S.optional(__S(2472, __c77, 8)),
-          regexesConfig: S.optional(__S(2474, __c77, 10)),
+          piiEntitiesConfig: S.optional(__S(2504, __c78, 8)),
+          regexesConfig: S.optional(__S(2506, __c78, 10)),
         }),
       ).annotate({ identifier: "GuardrailSensitiveInformationPolicyConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          filtersConfig: __S(2476, __c77, 12),
-          tierConfig: S.optional(__S(2464, __c77, 0)),
+          filtersConfig: __S(2508, __c78, 12),
+          tierConfig: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "GuardrailContextualGroundingPolicyConfig" });
     case 7:
@@ -11101,10 +11093,16 @@ function __c75(j: number): any {
 function __c76(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(SensitiveString);
   }
 }
 function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ tierName: S.String })).annotate({
@@ -11116,8 +11114,8 @@ function __c77(j: number): any {
           type: S.String,
           inputStrength: S.String,
           outputStrength: S.String,
-          inputModalities: S.optional(__S(2432, __c76, 0)),
-          outputModalities: S.optional(__S(2432, __c76, 0)),
+          inputModalities: S.optional(__S(2464, __c77, 0)),
+          outputModalities: S.optional(__S(2464, __c77, 0)),
           inputAction: S.optional(S.String),
           outputAction: S.optional(S.String),
           inputEnabled: S.optional(S.Boolean),
@@ -11125,7 +11123,7 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "GuardrailContentFilterConfig" });
     case 2:
-      return S.Array(__S(2465, __c77, 1));
+      return S.Array(__S(2497, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11137,7 +11135,7 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "GuardrailWordConfig" });
     case 4:
-      return S.Array(__S(2467, __c77, 3));
+      return S.Array(__S(2499, __c78, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -11149,7 +11147,7 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "GuardrailManagedWordsConfig" });
     case 6:
-      return S.Array(__S(2469, __c77, 5));
+      return S.Array(__S(2501, __c78, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -11162,7 +11160,7 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "GuardrailPiiEntityConfig" });
     case 8:
-      return S.Array(__S(2471, __c77, 7));
+      return S.Array(__S(2503, __c78, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -11177,7 +11175,7 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "GuardrailRegexConfig" });
     case 10:
-      return S.Array(__S(2473, __c77, 9));
+      return S.Array(__S(2505, __c78, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -11188,14 +11186,14 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "GuardrailContextualGroundingFilterConfig" });
     case 12:
-      return S.Array(__S(2475, __c77, 11));
+      return S.Array(__S(2507, __c78, 11));
     case 13:
       return S.suspend(() =>
-        S.Struct({ policies: __S(416, __c13, 0), confidenceThreshold: S.optional(S.Number) }),
+        S.Struct({ policies: __S(448, __c14, 0), confidenceThreshold: S.optional(S.Number) }),
       ).annotate({ identifier: "GuardrailAutomatedReasoningPolicyConfig" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11220,7 +11218,7 @@ function __c78(j: number): any {
       });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ copyFrom: S.String })]);
@@ -11230,7 +11228,7 @@ function __c79(j: number): any {
           inferenceProfileName: S.String,
           description: S.optional(SensitiveString),
           clientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          modelSource: __S(2528, __c79, 0),
+          modelSource: __S(2560, __c80, 0),
           tags: S.optional(__S(1633, __c51, 1)),
         }).pipe(
           T.all(
@@ -11249,13 +11247,13 @@ function __c79(j: number): any {
       ).annotate({ identifier: "CreateInferenceProfileResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           modelSourceIdentifier: S.String,
-          endpointConfig: __S(2657, __c83, 1),
+          endpointConfig: __S(2689, __c84, 1),
           acceptEula: S.optional(S.Boolean),
           endpointName: S.String,
           clientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -11273,23 +11271,23 @@ function __c80(j: number): any {
       ).annotate({ identifier: "CreateMarketplaceModelEndpointRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ marketplaceModelEndpoint: __S(2658, __c83, 2) })).annotate({
+      return S.suspend(() => S.Struct({ marketplaceModelEndpoint: __S(2690, __c84, 2) })).annotate({
         identifier: "CreateMarketplaceModelEndpointResponse",
       });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ subnetIds: __S(416, __c13, 0), securityGroupIds: __S(416, __c13, 0) }),
+        S.Struct({ subnetIds: __S(448, __c14, 0), securityGroupIds: __S(448, __c14, 0) }),
       ).annotate({ identifier: "VpcConfig" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11298,11 +11296,11 @@ function __c83(j: number): any {
           instanceType: S.String,
           executionRole: S.String,
           kmsEncryptionKey: S.optional(S.String),
-          vpc: S.optional(__S(2624, __c82, 0)),
+          vpc: S.optional(__S(2656, __c83, 0)),
         }),
       ).annotate({ identifier: "SageMakerEndpoint" });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ sageMaker: __S(2656, __c83, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ sageMaker: __S(2688, __c84, 0) })]);
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11312,14 +11310,14 @@ function __c83(j: number): any {
           statusMessage: S.optional(S.String),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          endpointConfig: __S(2657, __c83, 1),
+          endpointConfig: __S(2689, __c84, 1),
           endpointStatus: S.String,
           endpointStatusMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "MarketplaceModelEndpoint" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11335,7 +11333,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "CreateModelCopyJobRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11349,12 +11347,12 @@ function __c85(j: number): any {
           customModelKmsKeyId: S.optional(S.String),
           jobTags: S.optional(__S(1633, __c51, 1)),
           customModelTags: S.optional(__S(1633, __c51, 1)),
-          trainingDataConfig: __S(2757, __c86, 5),
-          validationDataConfig: S.optional(__S(2759, __c86, 7)),
+          trainingDataConfig: __S(2789, __c87, 5),
+          validationDataConfig: S.optional(__S(2791, __c87, 7)),
           outputDataConfig: __S(1664, __c52, 0),
-          hyperParameters: S.optional(__S(2752, __c86, 0)),
-          vpcConfig: S.optional(__S(2624, __c82, 0)),
-          customizationConfig: S.optional(__S(2766, __c86, 14)),
+          hyperParameters: S.optional(__S(2784, __c87, 0)),
+          vpcConfig: S.optional(__S(2656, __c83, 0)),
+          customizationConfig: S.optional(__S(2798, __c87, 14)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/model-customization-jobs" }),
@@ -11368,45 +11366,45 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateModelCustomizationJobRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          equals: S.optional(__S(2752, __c86, 0)),
-          notEquals: S.optional(__S(2752, __c86, 0)),
+          equals: S.optional(__S(2784, __c87, 0)),
+          notEquals: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "RequestMetadataBaseFilters" });
     case 2:
-      return S.Array(__S(2753, __c86, 1));
+      return S.Array(__S(2785, __c87, 1));
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ equals: __S(2752, __c86, 0) }),
-        /*@__PURE__*/ S.Struct({ notEquals: __S(2752, __c86, 0) }),
-        /*@__PURE__*/ S.Struct({ andAll: __S(2754, __c86, 2) }),
-        /*@__PURE__*/ S.Struct({ orAll: __S(2754, __c86, 2) }),
+        /*@__PURE__*/ S.Struct({ equals: __S(2784, __c87, 0) }),
+        /*@__PURE__*/ S.Struct({ notEquals: __S(2784, __c87, 0) }),
+        /*@__PURE__*/ S.Struct({ andAll: __S(2786, __c87, 2) }),
+        /*@__PURE__*/ S.Struct({ orAll: __S(2786, __c87, 2) }),
       ]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           usePromptResponse: S.optional(S.Boolean),
           invocationLogSource: __S(2240, __c70, 0),
-          requestMetadataFilters: S.optional(__S(2755, __c86, 3)),
+          requestMetadataFilters: S.optional(__S(2787, __c87, 3)),
         }),
       ).annotate({ identifier: "InvocationLogsConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           s3Uri: S.optional(S.String),
-          invocationLogsConfig: S.optional(__S(2756, __c86, 4)),
+          invocationLogsConfig: S.optional(__S(2788, __c87, 4)),
         }),
       ).annotate({ identifier: "TrainingDataConfig" });
     case 6:
       return S.Array(__S(1664, __c52, 0));
     case 7:
-      return S.suspend(() => S.Struct({ validators: __S(2758, __c86, 6) })).annotate({
+      return S.suspend(() => S.Struct({ validators: __S(2790, __c87, 6) })).annotate({
         identifier: "ValidationDataConfig",
       });
     case 8:
@@ -11417,7 +11415,7 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "TeacherModelConfig" });
     case 9:
-      return S.suspend(() => S.Struct({ teacherModelConfig: __S(2760, __c86, 8) })).annotate({
+      return S.suspend(() => S.Struct({ teacherModelConfig: __S(2792, __c87, 8) })).annotate({
         identifier: "DistillationConfig",
       });
     case 10:
@@ -11425,7 +11423,7 @@ function __c86(j: number): any {
         identifier: "LambdaGraderConfig",
       });
     case 11:
-      return S.Union([/*@__PURE__*/ S.Struct({ lambdaGrader: __S(2762, __c86, 10) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ lambdaGrader: __S(2794, __c87, 10) })]);
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -11442,18 +11440,18 @@ function __c86(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          graderConfig: S.optional(__S(2763, __c86, 11)),
-          hyperParameters: S.optional(__S(2764, __c86, 12)),
+          graderConfig: S.optional(__S(2795, __c87, 11)),
+          hyperParameters: S.optional(__S(2796, __c87, 12)),
         }),
       ).annotate({ identifier: "RFTConfig" });
     case 14:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ distillationConfig: __S(2761, __c86, 9) }),
-        /*@__PURE__*/ S.Struct({ rftConfig: __S(2765, __c86, 13) }),
+        /*@__PURE__*/ S.Struct({ distillationConfig: __S(2793, __c87, 9) }),
+        /*@__PURE__*/ S.Struct({ rftConfig: __S(2797, __c87, 13) }),
       ]);
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11465,7 +11463,7 @@ function __c87(j: number): any {
           jobTags: S.optional(__S(1633, __c51, 1)),
           importedModelTags: S.optional(__S(1633, __c51, 1)),
           clientRequestToken: S.optional(S.String),
-          vpcConfig: S.optional(__S(2624, __c82, 0)),
+          vpcConfig: S.optional(__S(2656, __c83, 0)),
           importedModelKmsKeyId: S.optional(S.String),
         }).pipe(
           T.all(
@@ -11480,7 +11478,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "CreateModelImportJobRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11489,9 +11487,9 @@ function __c88(j: number): any {
           roleArn: S.String,
           clientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           modelId: S.String,
-          inputDataConfig: __S(2849, __c89, 1),
-          outputDataConfig: __S(2851, __c89, 3),
-          vpcConfig: S.optional(__S(2624, __c82, 0)),
+          inputDataConfig: __S(2881, __c90, 1),
+          outputDataConfig: __S(2883, __c90, 3),
+          vpcConfig: S.optional(__S(2656, __c83, 0)),
           timeoutDurationInHours: S.optional(S.Number),
           tags: S.optional(__S(1633, __c51, 1)),
           modelInvocationType: S.optional(S.String),
@@ -11508,7 +11506,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CreateModelInvocationJobRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11519,7 +11517,7 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "ModelInvocationJobS3InputDataConfig" });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ s3InputDataConfig: __S(2848, __c89, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ s3InputDataConfig: __S(2880, __c90, 0) })]);
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11529,19 +11527,7 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "ModelInvocationJobS3OutputDataConfig" });
     case 3:
-      return S.Union([/*@__PURE__*/ S.Struct({ s3OutputDataConfig: __S(2850, __c89, 2) })]);
-  }
-}
-function __c90(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: SensitiveString,
-          tags: S.optional(__S(1633, __c51, 1)),
-          dataRetention: S.optional(__S(32, __c1, 0)),
-        }).pipe(T.all(T.Http({ method: "POST", uri: "/projects" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateProjectRequest" });
+      return S.Union([/*@__PURE__*/ S.Struct({ s3OutputDataConfig: __S(2882, __c90, 2) })]);
   }
 }
 function __c91(j: number): any {
@@ -11549,12 +11535,24 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          tags: S.optional(__S(1633, __c51, 1)),
+          dataRetention: S.optional(__S(32, __c1, 0)),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/projects" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateProjectRequest" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           clientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           promptRouterName: S.String,
-          models: __S(2945, __c92, 1),
+          models: __S(2977, __c93, 1),
           description: S.optional(SensitiveString),
-          routingCriteria: __S(2976, __c93, 0),
-          fallbackModel: __S(2944, __c92, 0),
+          routingCriteria: __S(3008, __c94, 0),
+          fallbackModel: __S(2976, __c93, 0),
           tags: S.optional(__S(1633, __c51, 1)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/prompt-routers" }), svc, auth, proto, ver, rules),
@@ -11566,17 +11564,17 @@ function __c91(j: number): any {
       });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ modelArn: S.optional(S.String) })).annotate({
         identifier: "PromptRouterTargetModel",
       });
     case 1:
-      return S.Array(__S(2944, __c92, 0));
+      return S.Array(__S(2976, __c93, 0));
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ responseQualityDifference: S.Number })).annotate({
@@ -11584,7 +11582,7 @@ function __c93(j: number): any {
       });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11612,7 +11610,7 @@ function __c94(j: number): any {
       });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11629,7 +11627,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "DeleteAccountDataRetentionStorageRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11649,7 +11647,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "DeleteAutomatedReasoningPolicyRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11675,7 +11673,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "DeleteAutomatedReasoningPolicyBuildWorkflowRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11701,7 +11699,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "DeleteAutomatedReasoningPolicyTestCaseRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11718,7 +11716,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "DeleteCustomModelRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11742,7 +11740,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "DeleteCustomModelDeploymentRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11759,7 +11757,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "DeleteEnforcedGuardrailConfigurationRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11776,7 +11774,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "DeleteFoundationModelAgreementRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11796,7 +11794,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "DeleteGuardrailRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11813,7 +11811,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "DeleteImportedModelRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11832,7 +11830,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "DeleteInferenceProfileRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11849,7 +11847,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DeleteMarketplaceModelEndpointRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11866,7 +11864,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "DeleteModelInvocationLoggingConfigurationRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11886,7 +11884,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationDataRetentionStorageRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11909,7 +11907,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "DeleteProjectDataRetentionStorageRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11926,7 +11924,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "DeletePromptRouterRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11943,7 +11941,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "DeleteProvisionedModelThroughputRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11960,7 +11958,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "DeleteResourcePolicyRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11980,7 +11978,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "DeregisterMarketplaceModelEndpointRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12005,7 +12003,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "ExportAutomatedReasoningPolicyVersionResponse" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12015,7 +12013,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetAccountDataRetentionRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12026,7 +12024,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetAccountDataRetentionResponse" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12043,7 +12041,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "GetAccountDataRetentionStorageRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12051,7 +12049,7 @@ function __c118(j: number): any {
           scope: S.String,
           modelProvider: S.String,
           storageDestination: S.String,
-          storageConfiguration: S.optional(__S(3808, __c119, 0)),
+          storageConfiguration: S.optional(__S(3840, __c120, 0)),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           kmsKeyStatus: S.optional(S.String),
           s3BucketStatus: S.optional(S.String),
@@ -12059,7 +12057,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GetAccountDataRetentionStorageResponse" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12067,7 +12065,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "DataRetentionStorageConfiguration" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12100,7 +12098,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetAdvancedPromptOptimizationJobResponse" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12119,7 +12117,7 @@ function __c121(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policyArn: S.String,
-          name: SensitiveString,
+          name: S.String,
           version: S.String,
           policyId: S.String,
           description: S.optional(SensitiveString),
@@ -12131,7 +12129,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetAutomatedReasoningPolicyResponse" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12156,30 +12154,26 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policyArn: S.String,
-          name: SensitiveString,
+          name: S.String,
           buildWorkflowId: S.String,
-          annotations: __S(3936, __c123, 0),
+          annotations: __S(3968, __c124, 0),
           annotationSetHash: S.String,
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "GetAutomatedReasoningPolicyAnnotationsResponse" });
   }
 }
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(3983, __c124, 15));
-  }
-}
 function __c124(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(4015, __c125, 15));
+  }
+}
+function __c125(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
-        S.Struct({
-          name: SensitiveString,
-          description: SensitiveString,
-          values: __S(1921, __c60, 1),
-        }),
+        S.Struct({ name: S.String, description: SensitiveString, values: __S(1921, __c60, 1) }),
       ).annotate({ identifier: "AutomatedReasoningPolicyAddTypeAnnotation" });
     case 1:
       return S.suspend(() =>
@@ -12196,29 +12190,29 @@ function __c124(j: number): any {
     case 3:
       return S.Union([
         /*@__PURE__*/ S.Struct({ addTypeValue: __S(1920, __c60, 0) }),
-        /*@__PURE__*/ S.Struct({ updateTypeValue: __S(3969, __c124, 1) }),
-        /*@__PURE__*/ S.Struct({ deleteTypeValue: __S(3970, __c124, 2) }),
+        /*@__PURE__*/ S.Struct({ updateTypeValue: __S(4001, __c125, 1) }),
+        /*@__PURE__*/ S.Struct({ deleteTypeValue: __S(4002, __c125, 2) }),
       ]);
     case 4:
-      return S.Array(__S(3971, __c124, 3));
+      return S.Array(__S(4003, __c125, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
-          newName: S.optional(SensitiveString),
+          name: S.String,
+          newName: S.optional(S.String),
           description: S.optional(SensitiveString),
-          values: __S(3972, __c124, 4),
+          values: __S(4004, __c125, 4),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyUpdateTypeAnnotation" });
     case 6:
-      return S.suspend(() => S.Struct({ name: SensitiveString })).annotate({
+      return S.suspend(() => S.Struct({ name: S.String })).annotate({
         identifier: "AutomatedReasoningPolicyDeleteTypeAnnotation",
       });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
-          newName: S.optional(SensitiveString),
+          name: S.String,
+          newName: S.optional(S.String),
           description: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyUpdateVariableAnnotation" });
@@ -12240,12 +12234,12 @@ function __c124(j: number): any {
       });
     case 12:
       return S.suspend(() =>
-        S.Struct({ ruleIds: S.optional(__S(416, __c13, 0)), feedback: SensitiveString }),
+        S.Struct({ ruleIds: S.optional(__S(448, __c14, 0)), feedback: SensitiveString }),
       ).annotate({ identifier: "AutomatedReasoningPolicyUpdateFromRuleFeedbackAnnotation" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          ruleIds: S.optional(__S(416, __c13, 0)),
+          ruleIds: S.optional(__S(448, __c14, 0)),
           scenarioExpression: SensitiveString,
           feedback: S.optional(SensitiveString),
         }),
@@ -12256,23 +12250,23 @@ function __c124(j: number): any {
       });
     case 15:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ addType: __S(3968, __c124, 0) }),
-        /*@__PURE__*/ S.Struct({ updateType: __S(3973, __c124, 5) }),
-        /*@__PURE__*/ S.Struct({ deleteType: __S(3974, __c124, 6) }),
+        /*@__PURE__*/ S.Struct({ addType: __S(4000, __c125, 0) }),
+        /*@__PURE__*/ S.Struct({ updateType: __S(4005, __c125, 5) }),
+        /*@__PURE__*/ S.Struct({ deleteType: __S(4006, __c125, 6) }),
         /*@__PURE__*/ S.Struct({ addVariable: __S(1922, __c60, 2) }),
-        /*@__PURE__*/ S.Struct({ updateVariable: __S(3975, __c124, 7) }),
-        /*@__PURE__*/ S.Struct({ deleteVariable: __S(3974, __c124, 6) }),
-        /*@__PURE__*/ S.Struct({ addRule: __S(3976, __c124, 8) }),
-        /*@__PURE__*/ S.Struct({ updateRule: __S(3977, __c124, 9) }),
-        /*@__PURE__*/ S.Struct({ deleteRule: __S(3978, __c124, 10) }),
-        /*@__PURE__*/ S.Struct({ addRuleFromNaturalLanguage: __S(3979, __c124, 11) }),
-        /*@__PURE__*/ S.Struct({ updateFromRulesFeedback: __S(3980, __c124, 12) }),
-        /*@__PURE__*/ S.Struct({ updateFromScenarioFeedback: __S(3981, __c124, 13) }),
-        /*@__PURE__*/ S.Struct({ ingestContent: __S(3982, __c124, 14) }),
+        /*@__PURE__*/ S.Struct({ updateVariable: __S(4007, __c125, 7) }),
+        /*@__PURE__*/ S.Struct({ deleteVariable: __S(4006, __c125, 6) }),
+        /*@__PURE__*/ S.Struct({ addRule: __S(4008, __c125, 8) }),
+        /*@__PURE__*/ S.Struct({ updateRule: __S(4009, __c125, 9) }),
+        /*@__PURE__*/ S.Struct({ deleteRule: __S(4010, __c125, 10) }),
+        /*@__PURE__*/ S.Struct({ addRuleFromNaturalLanguage: __S(4011, __c125, 11) }),
+        /*@__PURE__*/ S.Struct({ updateFromRulesFeedback: __S(4012, __c125, 12) }),
+        /*@__PURE__*/ S.Struct({ updateFromScenarioFeedback: __S(4013, __c125, 13) }),
+        /*@__PURE__*/ S.Struct({ ingestContent: __S(4014, __c125, 14) }),
       ]);
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12300,7 +12294,7 @@ function __c125(j: number): any {
           buildWorkflowId: S.String,
           status: S.String,
           buildWorkflowType: S.String,
-          documentName: S.optional(SensitiveString),
+          documentName: S.optional(S.String),
           documentContentType: S.optional(S.String),
           documentDescription: S.optional(SensitiveString),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -12309,7 +12303,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "GetAutomatedReasoningPolicyBuildWorkflowResponse" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12333,28 +12327,28 @@ function __c126(j: number): any {
         ),
       ).annotate({ identifier: "GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ typeName: SensitiveString, valueName: S.String })).annotate(
-        { identifier: "AutomatedReasoningPolicyDefinitionTypeValuePair" },
-      );
+      return S.suspend(() => S.Struct({ typeName: S.String, valueName: S.String })).annotate({
+        identifier: "AutomatedReasoningPolicyDefinitionTypeValuePair",
+      });
     case 2:
-      return S.Array(__S(4033, __c126, 1));
+      return S.Array(__S(4065, __c127, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ variables: __S(832, __c26, 0), rules: __S(416, __c13, 0) }),
+        S.Struct({ variables: __S(448, __c14, 0), rules: __S(448, __c14, 0) }),
       ).annotate({ identifier: "AutomatedReasoningPolicyDisjointRuleSet" });
     case 4:
-      return S.Array(__S(4035, __c126, 3));
+      return S.Array(__S(4067, __c127, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           typeCount: S.Number,
           variableCount: S.Number,
           ruleCount: S.Number,
-          unusedTypes: __S(832, __c26, 0),
-          unusedTypeValues: __S(4034, __c126, 2),
-          unusedVariables: __S(832, __c26, 0),
-          conflictingRules: __S(416, __c13, 0),
-          disjointRuleSets: __S(4036, __c126, 4),
+          unusedTypes: __S(448, __c14, 0),
+          unusedTypeValues: __S(4066, __c127, 2),
+          unusedVariables: __S(448, __c14, 0),
+          conflictingRules: __S(448, __c14, 0),
+          disjointRuleSets: __S(4068, __c127, 4),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyDefinitionQualityReport" });
     case 6:
@@ -12375,20 +12369,20 @@ function __c126(j: number): any {
       });
     case 10:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ addType: __S(4038, __c126, 6) }),
-        /*@__PURE__*/ S.Struct({ updateType: __S(4038, __c126, 6) }),
-        /*@__PURE__*/ S.Struct({ deleteType: __S(3974, __c124, 6) }),
-        /*@__PURE__*/ S.Struct({ addVariable: __S(4039, __c126, 7) }),
-        /*@__PURE__*/ S.Struct({ updateVariable: __S(4039, __c126, 7) }),
-        /*@__PURE__*/ S.Struct({ deleteVariable: __S(3974, __c124, 6) }),
-        /*@__PURE__*/ S.Struct({ addRule: __S(4040, __c126, 8) }),
-        /*@__PURE__*/ S.Struct({ updateRule: __S(4040, __c126, 8) }),
-        /*@__PURE__*/ S.Struct({ deleteRule: __S(4041, __c126, 9) }),
+        /*@__PURE__*/ S.Struct({ addType: __S(4070, __c127, 6) }),
+        /*@__PURE__*/ S.Struct({ updateType: __S(4070, __c127, 6) }),
+        /*@__PURE__*/ S.Struct({ deleteType: __S(4006, __c125, 6) }),
+        /*@__PURE__*/ S.Struct({ addVariable: __S(4071, __c127, 7) }),
+        /*@__PURE__*/ S.Struct({ updateVariable: __S(4071, __c127, 7) }),
+        /*@__PURE__*/ S.Struct({ deleteVariable: __S(4006, __c125, 6) }),
+        /*@__PURE__*/ S.Struct({ addRule: __S(4072, __c127, 8) }),
+        /*@__PURE__*/ S.Struct({ updateRule: __S(4072, __c127, 8) }),
+        /*@__PURE__*/ S.Struct({ deleteRule: __S(4073, __c127, 9) }),
       ]);
     case 11:
       return S.Union([
         /*@__PURE__*/ S.Struct({ planning: __S(1248, __c39, 0) }),
-        /*@__PURE__*/ S.Struct({ mutation: __S(4042, __c126, 10) }),
+        /*@__PURE__*/ S.Struct({ mutation: __S(4074, __c127, 10) }),
       ]);
     case 12:
       return S.Union([
@@ -12401,29 +12395,29 @@ function __c126(j: number): any {
         identifier: "AutomatedReasoningPolicyBuildStepMessage",
       });
     case 14:
-      return S.Array(__S(4045, __c126, 13));
+      return S.Array(__S(4077, __c127, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          context: __S(4043, __c126, 11),
-          priorElement: S.optional(__S(4044, __c126, 12)),
-          messages: __S(4046, __c126, 14),
+          context: __S(4075, __c127, 11),
+          priorElement: S.optional(__S(4076, __c127, 12)),
+          messages: __S(4078, __c127, 14),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyBuildStep" });
     case 16:
-      return S.Array(__S(4047, __c126, 15));
+      return S.Array(__S(4079, __c127, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          annotation: __S(3983, __c124, 15),
+          annotation: __S(4015, __c125, 15),
           status: S.String,
-          buildSteps: __S(4048, __c126, 16),
+          buildSteps: __S(4080, __c127, 16),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyBuildLogEntry" });
     case 18:
-      return S.Array(__S(4049, __c126, 17));
+      return S.Array(__S(4081, __c127, 17));
     case 19:
-      return S.suspend(() => S.Struct({ entries: __S(4050, __c126, 18) })).annotate({
+      return S.suspend(() => S.Struct({ entries: __S(4082, __c127, 18) })).annotate({
         identifier: "AutomatedReasoningPolicyBuildLog",
       });
     case 20:
@@ -12435,29 +12429,29 @@ function __c126(j: number): any {
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyGeneratedTestCase" });
     case 21:
-      return S.Array(__S(4052, __c126, 20));
+      return S.Array(__S(4084, __c127, 20));
     case 22:
-      return S.suspend(() => S.Struct({ generatedTestCases: __S(4053, __c126, 21) })).annotate({
+      return S.suspend(() => S.Struct({ generatedTestCases: __S(4085, __c127, 21) })).annotate({
         identifier: "AutomatedReasoningPolicyGeneratedTestCases",
       });
     case 23:
-      return S.Array(__S(4096, __c128, 0));
+      return S.Array(__S(4128, __c129, 0));
     case 24:
-      return S.suspend(() => S.Struct({ policyScenarios: __S(4055, __c126, 23) })).annotate({
+      return S.suspend(() => S.Struct({ policyScenarios: __S(4087, __c127, 23) })).annotate({
         identifier: "AutomatedReasoningPolicyScenarios",
       });
     case 25:
       return S.suspend(() =>
         S.Struct({
           assetType: S.String,
-          assetName: S.optional(SensitiveString),
+          assetName: S.optional(S.String),
           assetId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyBuildResultAssetManifestEntry" });
     case 26:
-      return S.Array(__S(4057, __c126, 25));
+      return S.Array(__S(4089, __c127, 25));
     case 27:
-      return S.suspend(() => S.Struct({ entries: __S(4058, __c126, 26) })).annotate({
+      return S.suspend(() => S.Struct({ entries: __S(4090, __c127, 26) })).annotate({
         identifier: "AutomatedReasoningPolicyBuildResultAssetManifest",
       });
     case 28:
@@ -12465,7 +12459,7 @@ function __c126(j: number): any {
         S.Struct({
           document: SensitiveBlob,
           documentContentType: S.String,
-          documentName: SensitiveString,
+          documentName: S.String,
           documentDescription: S.optional(SensitiveString),
           documentHash: S.String,
         }),
@@ -12475,105 +12469,105 @@ function __c126(j: number): any {
         identifier: "AutomatedReasoningPolicyStatementReference",
       });
     case 30:
-      return S.Array(__S(4061, __c126, 29));
+      return S.Array(__S(4093, __c127, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
           rule: S.String,
-          groundingStatements: S.optional(__S(4062, __c126, 30)),
-          groundingJustifications: S.optional(__S(832, __c26, 0)),
+          groundingStatements: S.optional(__S(4094, __c127, 30)),
+          groundingJustifications: S.optional(__S(2432, __c76, 0)),
           accuracyScore: S.optional(S.Number),
           accuracyJustification: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyRuleReport" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ __S(4063, __c126, 31).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(4095, __c127, 31).pipe(S.optional));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          policyVariable: SensitiveString,
-          groundingStatements: S.optional(__S(4062, __c126, 30)),
-          groundingJustifications: S.optional(__S(832, __c26, 0)),
+          policyVariable: S.String,
+          groundingStatements: S.optional(__S(4094, __c127, 30)),
+          groundingJustifications: S.optional(__S(2432, __c76, 0)),
           accuracyScore: S.optional(S.Number),
           accuracyJustification: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyVariableReport" });
     case 2:
-      return S.Record(S.String, /*@__PURE__*/ __S(4065, __c127, 1).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(4097, __c128, 1).pipe(S.optional));
     case 3:
       return S.Array(S.Number);
     case 4:
-      return S.suspend(() => S.Struct({ lines: __S(4067, __c127, 3) })).annotate({
+      return S.suspend(() => S.Struct({ lines: __S(4099, __c128, 3) })).annotate({
         identifier: "AutomatedReasoningPolicyStatementLocation",
       });
     case 5:
       return S.suspend(() =>
-        S.Struct({ id: S.String, text: SensitiveString, location: __S(4068, __c127, 4) }),
+        S.Struct({ id: S.String, text: SensitiveString, location: __S(4100, __c128, 4) }),
       ).annotate({ identifier: "AutomatedReasoningPolicyAtomicStatement" });
     case 6:
-      return S.Array(__S(4069, __c127, 5));
+      return S.Array(__S(4101, __c128, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({ lineNumber: S.optional(S.Number), lineText: S.optional(SensitiveString) }),
       ).annotate({ identifier: "AutomatedReasoningPolicyAnnotatedLine" });
     case 8:
-      return S.Union([/*@__PURE__*/ S.Struct({ line: __S(4071, __c127, 7) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ line: __S(4103, __c128, 7) })]);
     case 9:
-      return S.Array(__S(4072, __c127, 8));
+      return S.Array(__S(4104, __c128, 8));
     case 10:
       return S.suspend(() =>
-        S.Struct({ pageNumber: S.optional(S.Number), content: __S(4073, __c127, 9) }),
+        S.Struct({ pageNumber: S.optional(S.Number), content: __S(4105, __c128, 9) }),
       ).annotate({ identifier: "AutomatedReasoningPolicyAnnotatedChunk" });
     case 11:
-      return S.Array(__S(4074, __c127, 10));
+      return S.Array(__S(4106, __c128, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          documentName: SensitiveString,
+          documentName: S.String,
           documentHash: S.String,
           documentId: S.String,
-          atomicStatements: __S(4070, __c127, 6),
-          documentContent: __S(4075, __c127, 11),
+          atomicStatements: __S(4102, __c128, 6),
+          documentContent: __S(4107, __c128, 11),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyReportSourceDocument" });
     case 13:
-      return S.Array(__S(4076, __c127, 12));
+      return S.Array(__S(4108, __c128, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           coverageScore: S.Number,
           accuracyScore: S.Number,
-          ruleReports: __S(4064, __c127, 0),
-          variableReports: __S(4066, __c127, 2),
-          documentSources: __S(4077, __c127, 13),
+          ruleReports: __S(4096, __c128, 0),
+          variableReports: __S(4098, __c128, 2),
+          documentSources: __S(4109, __c128, 13),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyFidelityReport" });
     case 15:
       return S.Union([
         /*@__PURE__*/ S.Struct({ policyDefinition: __S(1957, __c61, 5) }),
-        /*@__PURE__*/ S.Struct({ qualityReport: __S(4037, __c126, 5) }),
-        /*@__PURE__*/ S.Struct({ buildLog: __S(4051, __c126, 19) }),
-        /*@__PURE__*/ S.Struct({ generatedTestCases: __S(4054, __c126, 22) }),
-        /*@__PURE__*/ S.Struct({ policyScenarios: __S(4056, __c126, 24) }),
-        /*@__PURE__*/ S.Struct({ assetManifest: __S(4059, __c126, 27) }),
-        /*@__PURE__*/ S.Struct({ document: __S(4060, __c126, 28) }),
-        /*@__PURE__*/ S.Struct({ fidelityReport: __S(4078, __c127, 14) }),
+        /*@__PURE__*/ S.Struct({ qualityReport: __S(4069, __c127, 5) }),
+        /*@__PURE__*/ S.Struct({ buildLog: __S(4083, __c127, 19) }),
+        /*@__PURE__*/ S.Struct({ generatedTestCases: __S(4086, __c127, 22) }),
+        /*@__PURE__*/ S.Struct({ policyScenarios: __S(4088, __c127, 24) }),
+        /*@__PURE__*/ S.Struct({ assetManifest: __S(4091, __c127, 27) }),
+        /*@__PURE__*/ S.Struct({ document: __S(4092, __c127, 28) }),
+        /*@__PURE__*/ S.Struct({ fidelityReport: __S(4110, __c128, 14) }),
       ]);
     case 16:
       return S.suspend(() =>
         S.Struct({
           policyArn: S.String,
           buildWorkflowId: S.String,
-          buildWorkflowAssets: S.optional(__S(4079, __c127, 15)),
+          buildWorkflowAssets: S.optional(__S(4111, __c128, 15)),
         }),
       ).annotate({ identifier: "GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12581,12 +12575,12 @@ function __c128(j: number): any {
           expression: SensitiveString,
           alternateExpression: SensitiveString,
           expectedResult: S.String,
-          ruleIds: __S(416, __c13, 0),
+          ruleIds: __S(448, __c14, 0),
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyScenario" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12609,11 +12603,11 @@ function __c129(j: number): any {
       ).annotate({ identifier: "GetAutomatedReasoningPolicyNextScenarioRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ policyArn: S.String, scenario: S.optional(__S(4096, __c128, 0)) }),
+        S.Struct({ policyArn: S.String, scenario: S.optional(__S(4128, __c129, 0)) }),
       ).annotate({ identifier: "GetAutomatedReasoningPolicyNextScenarioResponse" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12636,11 +12630,11 @@ function __c130(j: number): any {
       ).annotate({ identifier: "GetAutomatedReasoningPolicyTestCaseRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ policyArn: S.String, testCase: __S(4192, __c131, 0) }),
+        S.Struct({ policyArn: S.String, testCase: __S(4224, __c132, 0) }),
       ).annotate({ identifier: "GetAutomatedReasoningPolicyTestCaseResponse" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12656,7 +12650,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "AutomatedReasoningPolicyTestCase" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12679,37 +12673,37 @@ function __c132(j: number): any {
         ),
       ).annotate({ identifier: "GetAutomatedReasoningPolicyTestResultRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ testResult: __S(4275, __c133, 19) })).annotate({
+      return S.suspend(() => S.Struct({ testResult: __S(4307, __c134, 19) })).annotate({
         identifier: "GetAutomatedReasoningPolicyTestResultResponse",
       });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ logic: SensitiveString, naturalLanguage: S.optional(SensitiveString) }),
       ).annotate({ identifier: "AutomatedReasoningLogicStatement" });
     case 1:
-      return S.Array(__S(4256, __c133, 0));
+      return S.Array(__S(4288, __c134, 0));
     case 2:
       return S.suspend(() => S.Struct({ text: S.optional(SensitiveString) })).annotate({
         identifier: "AutomatedReasoningCheckInputTextReference",
       });
     case 3:
-      return S.Array(__S(4258, __c133, 2));
+      return S.Array(__S(4290, __c134, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          premises: S.optional(__S(4257, __c133, 1)),
-          claims: __S(4257, __c133, 1),
-          untranslatedPremises: S.optional(__S(4259, __c133, 3)),
-          untranslatedClaims: S.optional(__S(4259, __c133, 3)),
+          premises: S.optional(__S(4289, __c134, 1)),
+          claims: __S(4289, __c134, 1),
+          untranslatedPremises: S.optional(__S(4291, __c134, 3)),
+          untranslatedClaims: S.optional(__S(4291, __c134, 3)),
           confidence: S.Number,
         }),
       ).annotate({ identifier: "AutomatedReasoningCheckTranslation" });
     case 5:
-      return S.suspend(() => S.Struct({ statements: S.optional(__S(4257, __c133, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ statements: S.optional(__S(4289, __c134, 1)) })).annotate({
         identifier: "AutomatedReasoningCheckScenario",
       });
     case 6:
@@ -12717,77 +12711,77 @@ function __c133(j: number): any {
         S.Struct({ id: S.optional(S.String), policyVersionArn: S.optional(S.String) }),
       ).annotate({ identifier: "AutomatedReasoningCheckRule" });
     case 7:
-      return S.Array(__S(4262, __c133, 6));
+      return S.Array(__S(4294, __c134, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          premises: S.optional(__S(4257, __c133, 1)),
-          claims: S.optional(__S(4257, __c133, 1)),
+          premises: S.optional(__S(4289, __c134, 1)),
+          claims: S.optional(__S(4289, __c134, 1)),
         }),
       ).annotate({ identifier: "AutomatedReasoningCheckLogicWarning" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          translation: S.optional(__S(4260, __c133, 4)),
-          claimsTrueScenario: S.optional(__S(4261, __c133, 5)),
-          supportingRules: S.optional(__S(4263, __c133, 7)),
-          logicWarning: S.optional(__S(4264, __c133, 8)),
+          translation: S.optional(__S(4292, __c134, 4)),
+          claimsTrueScenario: S.optional(__S(4293, __c134, 5)),
+          supportingRules: S.optional(__S(4295, __c134, 7)),
+          logicWarning: S.optional(__S(4296, __c134, 8)),
         }),
       ).annotate({ identifier: "AutomatedReasoningCheckValidFinding" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          translation: S.optional(__S(4260, __c133, 4)),
-          contradictingRules: S.optional(__S(4263, __c133, 7)),
-          logicWarning: S.optional(__S(4264, __c133, 8)),
+          translation: S.optional(__S(4292, __c134, 4)),
+          contradictingRules: S.optional(__S(4295, __c134, 7)),
+          logicWarning: S.optional(__S(4296, __c134, 8)),
         }),
       ).annotate({ identifier: "AutomatedReasoningCheckInvalidFinding" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          translation: S.optional(__S(4260, __c133, 4)),
-          claimsTrueScenario: S.optional(__S(4261, __c133, 5)),
-          claimsFalseScenario: S.optional(__S(4261, __c133, 5)),
-          logicWarning: S.optional(__S(4264, __c133, 8)),
+          translation: S.optional(__S(4292, __c134, 4)),
+          claimsTrueScenario: S.optional(__S(4293, __c134, 5)),
+          claimsFalseScenario: S.optional(__S(4293, __c134, 5)),
+          logicWarning: S.optional(__S(4296, __c134, 8)),
         }),
       ).annotate({ identifier: "AutomatedReasoningCheckSatisfiableFinding" });
     case 12:
-      return S.Array(__S(4260, __c133, 4));
+      return S.Array(__S(4292, __c134, 4));
     case 13:
       return S.suspend(() =>
-        S.Struct({ translations: S.optional(__S(4268, __c133, 12)) }),
+        S.Struct({ translations: S.optional(__S(4300, __c134, 12)) }),
       ).annotate({ identifier: "AutomatedReasoningCheckTranslationOption" });
     case 14:
-      return S.Array(__S(4269, __c133, 13));
+      return S.Array(__S(4301, __c134, 13));
     case 15:
-      return S.Array(__S(4261, __c133, 5));
+      return S.Array(__S(4293, __c134, 5));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(4270, __c133, 14)),
-          differenceScenarios: S.optional(__S(4271, __c133, 15)),
+          options: S.optional(__S(4302, __c134, 14)),
+          differenceScenarios: S.optional(__S(4303, __c134, 15)),
         }),
       ).annotate({ identifier: "AutomatedReasoningCheckTranslationAmbiguousFinding" });
     case 17:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ valid: __S(4265, __c133, 9) }),
-        /*@__PURE__*/ S.Struct({ invalid: __S(4266, __c133, 10) }),
-        /*@__PURE__*/ S.Struct({ satisfiable: __S(4267, __c133, 11) }),
-        /*@__PURE__*/ S.Struct({ impossible: __S(4266, __c133, 10) }),
-        /*@__PURE__*/ S.Struct({ translationAmbiguous: __S(4272, __c133, 16) }),
+        /*@__PURE__*/ S.Struct({ valid: __S(4297, __c134, 9) }),
+        /*@__PURE__*/ S.Struct({ invalid: __S(4298, __c134, 10) }),
+        /*@__PURE__*/ S.Struct({ satisfiable: __S(4299, __c134, 11) }),
+        /*@__PURE__*/ S.Struct({ impossible: __S(4298, __c134, 10) }),
+        /*@__PURE__*/ S.Struct({ translationAmbiguous: __S(4304, __c134, 16) }),
         /*@__PURE__*/ S.Struct({ tooComplex: __S(1248, __c39, 0) }),
         /*@__PURE__*/ S.Struct({ noTranslations: __S(1248, __c39, 0) }),
       ]);
     case 18:
-      return S.Array(__S(4273, __c133, 17));
+      return S.Array(__S(4305, __c134, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          testCase: __S(4192, __c131, 0),
+          testCase: __S(4224, __c132, 0),
           policyArn: S.String,
           testRunStatus: S.String,
-          testFindings: S.optional(__S(4274, __c133, 18)),
+          testFindings: S.optional(__S(4306, __c134, 18)),
           testRunResult: S.optional(S.String),
           aggregatedTestFindingsResult: S.optional(S.String),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -12795,7 +12789,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "AutomatedReasoningPolicyTestResult" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12820,21 +12814,21 @@ function __c134(j: number): any {
           baseModelArn: S.optional(S.String),
           customizationType: S.optional(S.String),
           modelKmsKeyArn: S.optional(S.String),
-          hyperParameters: S.optional(__S(2752, __c86, 0)),
-          trainingDataConfig: S.optional(__S(2757, __c86, 5)),
-          validationDataConfig: S.optional(__S(2759, __c86, 7)),
+          hyperParameters: S.optional(__S(2784, __c87, 0)),
+          trainingDataConfig: S.optional(__S(2789, __c87, 5)),
+          validationDataConfig: S.optional(__S(2791, __c87, 7)),
           outputDataConfig: S.optional(__S(1664, __c52, 0)),
-          trainingMetrics: S.optional(__S(4320, __c135, 0)),
-          validationMetrics: S.optional(__S(4322, __c135, 2)),
+          trainingMetrics: S.optional(__S(4352, __c136, 0)),
+          validationMetrics: S.optional(__S(4354, __c136, 2)),
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          customizationConfig: S.optional(__S(2766, __c86, 14)),
+          customizationConfig: S.optional(__S(2798, __c87, 14)),
           modelStatus: S.optional(S.String),
           failureMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetCustomModelResponse" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ trainingLoss: S.optional(S.Number) })).annotate({
@@ -12845,10 +12839,10 @@ function __c135(j: number): any {
         identifier: "ValidatorMetric",
       });
     case 2:
-      return S.Array(__S(4321, __c135, 1));
+      return S.Array(__S(4353, __c136, 1));
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12883,18 +12877,18 @@ function __c136(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           status: S.String,
           description: S.optional(S.String),
-          updateDetails: S.optional(__S(4353, __c136, 1)),
+          updateDetails: S.optional(__S(4385, __c137, 1)),
           failureMessage: S.optional(S.String),
           lastUpdatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "GetCustomModelDeploymentResponse" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ jobIdentifier: SensitiveString.pipe(T.HttpLabel("jobIdentifier")) }).pipe(
+        S.Struct({ jobIdentifier: S.String.pipe(T.HttpLabel("jobIdentifier")) }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/evaluation-jobs/{jobIdentifier}" }),
             svc,
@@ -12921,12 +12915,12 @@ function __c137(j: number): any {
           outputDataConfig: __S(1664, __c52, 0),
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastModifiedTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          failureMessages: S.optional(__S(416, __c13, 0)),
+          failureMessages: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "GetEvaluationJobResponse" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12945,12 +12939,12 @@ function __c138(j: number): any {
         ),
       ).annotate({ identifier: "GetFoundationModelRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ modelDetails: S.optional(__S(4449, __c139, 1)) })).annotate(
+      return S.suspend(() => S.Struct({ modelDetails: S.optional(__S(4481, __c140, 1)) })).annotate(
         { identifier: "GetFoundationModelResponse" },
       );
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12971,17 +12965,17 @@ function __c139(j: number): any {
           modelId: S.String,
           modelName: S.optional(S.String),
           providerName: S.optional(S.String),
-          inputModalities: S.optional(__S(2432, __c76, 0)),
-          outputModalities: S.optional(__S(2432, __c76, 0)),
+          inputModalities: S.optional(__S(2464, __c77, 0)),
+          outputModalities: S.optional(__S(2464, __c77, 0)),
           responseStreamingSupported: S.optional(S.Boolean),
-          customizationsSupported: S.optional(__S(2432, __c76, 0)),
-          inferenceTypesSupported: S.optional(__S(2432, __c76, 0)),
-          modelLifecycle: S.optional(__S(4448, __c139, 0)),
+          customizationsSupported: S.optional(__S(2464, __c77, 0)),
+          inferenceTypesSupported: S.optional(__S(2464, __c77, 0)),
+          modelLifecycle: S.optional(__S(4480, __c140, 0)),
         }),
       ).annotate({ identifier: "FoundationModelDetails" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13004,7 +12998,7 @@ function __c140(j: number): any {
       return S.suspend(() =>
         S.Struct({
           modelId: S.String,
-          agreementAvailability: __S(4481, __c140, 1),
+          agreementAvailability: __S(4513, __c141, 1),
           authorizationStatus: S.String,
           entitlementAvailability: S.String,
           regionAvailability: S.String,
@@ -13012,7 +13006,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "GetFoundationModelAvailabilityResponse" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13033,9 +13027,9 @@ function __c141(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           definition: SensitiveString,
-          examples: S.optional(__S(832, __c26, 0)),
+          examples: S.optional(__S(2432, __c76, 0)),
           type: S.optional(S.String),
           inputAction: S.optional(S.String),
           outputAction: S.optional(S.String),
@@ -13044,56 +13038,56 @@ function __c141(j: number): any {
         }),
       ).annotate({ identifier: "GuardrailTopic" });
     case 2:
-      return S.Array(__S(4513, __c141, 1));
+      return S.Array(__S(4545, __c142, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ topics: __S(4514, __c141, 2), tier: S.optional(__S(2464, __c77, 0)) }),
+        S.Struct({ topics: __S(4546, __c142, 2), tier: S.optional(__S(2496, __c78, 0)) }),
       ).annotate({ identifier: "GuardrailTopicPolicy" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          filters: S.optional(__S(2466, __c77, 2)),
-          tier: S.optional(__S(2464, __c77, 0)),
+          filters: S.optional(__S(2498, __c78, 2)),
+          tier: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "GuardrailContentPolicy" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          words: S.optional(__S(2468, __c77, 4)),
-          managedWordLists: S.optional(__S(2470, __c77, 6)),
+          words: S.optional(__S(2500, __c78, 4)),
+          managedWordLists: S.optional(__S(2502, __c78, 6)),
         }),
       ).annotate({ identifier: "GuardrailWordPolicy" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          piiEntities: S.optional(__S(2472, __c77, 8)),
-          regexes: S.optional(__S(2474, __c77, 10)),
+          piiEntities: S.optional(__S(2504, __c78, 8)),
+          regexes: S.optional(__S(2506, __c78, 10)),
         }),
       ).annotate({ identifier: "GuardrailSensitiveInformationPolicy" });
     case 7:
       return S.suspend(() =>
-        S.Struct({ filters: __S(2476, __c77, 12), tier: S.optional(__S(2464, __c77, 0)) }),
+        S.Struct({ filters: __S(2508, __c78, 12), tier: S.optional(__S(2496, __c78, 0)) }),
       ).annotate({ identifier: "GuardrailContextualGroundingPolicy" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           guardrailId: S.String,
           guardrailArn: S.String,
           version: S.String,
           status: S.String,
-          topicPolicy: S.optional(__S(4515, __c141, 3)),
-          contentPolicy: S.optional(__S(4516, __c141, 4)),
-          wordPolicy: S.optional(__S(4517, __c141, 5)),
-          sensitiveInformationPolicy: S.optional(__S(4518, __c141, 6)),
-          contextualGroundingPolicy: S.optional(__S(4519, __c141, 7)),
-          automatedReasoningPolicy: S.optional(__S(2477, __c77, 13)),
-          crossRegionDetails: S.optional(__S(4544, __c142, 0)),
+          topicPolicy: S.optional(__S(4547, __c142, 3)),
+          contentPolicy: S.optional(__S(4548, __c142, 4)),
+          wordPolicy: S.optional(__S(4549, __c142, 5)),
+          sensitiveInformationPolicy: S.optional(__S(4550, __c142, 6)),
+          contextualGroundingPolicy: S.optional(__S(4551, __c142, 7)),
+          automatedReasoningPolicy: S.optional(__S(2509, __c78, 13)),
+          crossRegionDetails: S.optional(__S(4576, __c143, 0)),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          statusReasons: S.optional(__S(832, __c26, 0)),
-          failureRecommendations: S.optional(__S(832, __c26, 0)),
+          statusReasons: S.optional(__S(2432, __c76, 0)),
+          failureRecommendations: S.optional(__S(2432, __c76, 0)),
           blockedInputMessaging: SensitiveString,
           blockedOutputsMessaging: SensitiveString,
           kmsKeyArn: S.optional(S.String),
@@ -13101,7 +13095,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "GetGuardrailResponse" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13112,7 +13106,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "GuardrailCrossRegionDetails" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13146,12 +13140,12 @@ function __c143(j: number): any {
           modelArchitecture: S.optional(S.String),
           modelKmsKeyArn: S.optional(S.String),
           instructSupported: S.optional(S.Boolean),
-          customModelUnits: S.optional(__S(4577, __c143, 1)),
+          customModelUnits: S.optional(__S(4609, __c144, 1)),
         }),
       ).annotate({ identifier: "GetImportedModelResponse" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13171,7 +13165,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "GetInferenceProfileRequest" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13181,7 +13175,7 @@ function __c145(j: number): any {
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           inferenceProfileArn: S.String,
-          models: __S(2945, __c92, 1),
+          models: __S(2977, __c93, 1),
           inferenceProfileId: S.String,
           status: S.String,
           type: S.String,
@@ -13189,7 +13183,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "GetInferenceProfileResponse" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13206,11 +13200,11 @@ function __c146(j: number): any {
       ).annotate({ identifier: "GetMarketplaceModelEndpointRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ marketplaceModelEndpoint: S.optional(__S(2658, __c83, 2)) }),
+        S.Struct({ marketplaceModelEndpoint: S.optional(__S(2690, __c84, 2)) }),
       ).annotate({ identifier: "GetMarketplaceModelEndpointResponse" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13227,7 +13221,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "GetModelCopyJobRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13247,7 +13241,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "GetModelCopyJobResponse" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13272,27 +13266,27 @@ function __c149(j: number): any {
           clientRequestToken: S.optional(S.String),
           roleArn: S.String,
           status: S.optional(S.String),
-          statusDetails: S.optional(__S(4801, __c150, 1)),
+          statusDetails: S.optional(__S(4833, __c151, 1)),
           failureMessage: S.optional(S.String),
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastModifiedTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           endTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           baseModelArn: S.String,
-          hyperParameters: S.optional(__S(2752, __c86, 0)),
-          trainingDataConfig: __S(2757, __c86, 5),
-          validationDataConfig: __S(2759, __c86, 7),
+          hyperParameters: S.optional(__S(2784, __c87, 0)),
+          trainingDataConfig: __S(2789, __c87, 5),
+          validationDataConfig: __S(2791, __c87, 7),
           outputDataConfig: __S(1664, __c52, 0),
           customizationType: S.optional(S.String),
           outputModelKmsKeyArn: S.optional(S.String),
-          trainingMetrics: S.optional(__S(4320, __c135, 0)),
-          validationMetrics: S.optional(__S(4322, __c135, 2)),
-          vpcConfig: S.optional(__S(2624, __c82, 0)),
-          customizationConfig: S.optional(__S(2766, __c86, 14)),
+          trainingMetrics: S.optional(__S(4352, __c136, 0)),
+          validationMetrics: S.optional(__S(4354, __c136, 2)),
+          vpcConfig: S.optional(__S(2656, __c83, 0)),
+          customizationConfig: S.optional(__S(2798, __c87, 14)),
         }),
       ).annotate({ identifier: "GetModelCustomizationJobResponse" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13305,14 +13299,14 @@ function __c150(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          validationDetails: S.optional(__S(4800, __c150, 0)),
-          dataProcessingDetails: S.optional(__S(4800, __c150, 0)),
-          trainingDetails: S.optional(__S(4800, __c150, 0)),
+          validationDetails: S.optional(__S(4832, __c151, 0)),
+          dataProcessingDetails: S.optional(__S(4832, __c151, 0)),
+          trainingDetails: S.optional(__S(4832, __c151, 0)),
         }),
       ).annotate({ identifier: "StatusDetails" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13341,13 +13335,13 @@ function __c151(j: number): any {
           creationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           lastModifiedTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           endTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          vpcConfig: S.optional(__S(2624, __c82, 0)),
+          vpcConfig: S.optional(__S(2656, __c83, 0)),
           importedModelKmsKeyArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetModelImportJobResponse" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13375,9 +13369,9 @@ function __c152(j: number): any {
           submitTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastModifiedTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           endTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          inputDataConfig: __S(2849, __c89, 1),
-          outputDataConfig: __S(2851, __c89, 3),
-          vpcConfig: S.optional(__S(2624, __c82, 0)),
+          inputDataConfig: __S(2881, __c90, 1),
+          outputDataConfig: __S(2883, __c90, 3),
+          vpcConfig: S.optional(__S(2656, __c83, 0)),
           timeoutDurationInHours: S.optional(S.Number),
           jobExpirationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           modelInvocationType: S.optional(S.String),
@@ -13389,7 +13383,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "GetModelInvocationJobResponse" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13406,11 +13400,11 @@ function __c153(j: number): any {
       ).annotate({ identifier: "GetModelInvocationLoggingConfigurationRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ loggingConfig: S.optional(__S(4930, __c154, 2)) }),
+        S.Struct({ loggingConfig: S.optional(__S(4962, __c155, 2)) }),
       ).annotate({ identifier: "GetModelInvocationLoggingConfigurationResponse" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13421,14 +13415,14 @@ function __c154(j: number): any {
         S.Struct({
           logGroupName: S.String,
           roleArn: S.String,
-          largeDataDeliveryS3Config: S.optional(__S(4928, __c154, 0)),
+          largeDataDeliveryS3Config: S.optional(__S(4960, __c155, 0)),
         }),
       ).annotate({ identifier: "CloudWatchConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cloudWatchConfig: S.optional(__S(4929, __c154, 1)),
-          s3Config: S.optional(__S(4928, __c154, 0)),
+          cloudWatchConfig: S.optional(__S(4961, __c155, 1)),
+          s3Config: S.optional(__S(4960, __c155, 0)),
           textDataDeliveryEnabled: S.optional(S.Boolean),
           imageDataDeliveryEnabled: S.optional(S.Boolean),
           embeddingDataDeliveryEnabled: S.optional(S.Boolean),
@@ -13438,7 +13432,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "LoggingConfig" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13458,7 +13452,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "GetOrganizationDataRetentionStorageRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13475,7 +13469,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13498,7 +13492,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "GetProjectDataRetentionStorageRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13506,7 +13500,7 @@ function __c158(j: number): any {
           scope: S.String,
           modelProvider: S.String,
           storageDestination: S.String,
-          storageConfiguration: S.optional(__S(3808, __c119, 0)),
+          storageConfiguration: S.optional(__S(3840, __c120, 0)),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           kmsKeyStatus: S.optional(S.String),
           s3BucketStatus: S.optional(S.String),
@@ -13515,7 +13509,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "GetProjectDataRetentionStorageResponse" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13532,26 +13526,26 @@ function __c159(j: number): any {
       ).annotate({ identifier: "GetPromptRouterRequest" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           promptRouterName: S.String,
-          routingCriteria: __S(2976, __c93, 0),
+          routingCriteria: __S(3008, __c94, 0),
           description: S.optional(SensitiveString),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           promptRouterArn: S.String,
-          models: __S(2945, __c92, 1),
-          fallbackModel: __S(2944, __c92, 0),
+          models: __S(2977, __c93, 1),
+          fallbackModel: __S(2976, __c93, 0),
           status: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "GetPromptRouterResponse" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13588,7 +13582,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "GetProvisionedModelThroughputResponse" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13609,7 +13603,7 @@ function __c162(j: number): any {
       });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13629,7 +13623,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "GetTrustedAccessProgramRequest" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13648,14 +13642,14 @@ function __c164(j: number): any {
           statusReason: S.optional(S.String),
           source: S.String,
           eligibilityScope: S.optional(S.String),
-          resolvedFor: __S(5248, __c164, 0),
+          resolvedFor: __S(5280, __c165, 0),
           optIn: S.String,
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "GetTrustedAccessProgramResponse" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13675,7 +13669,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GetTrustedAccessProgramAccountEnrollmentRequest" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13686,7 +13680,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "GetTrustedAccessProgramAccountEnrollmentResponse" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13706,7 +13700,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "GetTrustedAccessProgramOrganizationEnrollmentRequest" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13729,7 +13723,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "GetTrustedAccessProgramProjectEnrollmentRequest" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13750,7 +13744,7 @@ function __c169(j: number): any {
       });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13781,17 +13775,17 @@ function __c170(j: number): any {
         }),
       ).annotate({ identifier: "AdvancedPromptOptimizationJobSummary" });
     case 2:
-      return S.Array(__S(5441, __c170, 1));
+      return S.Array(__S(5473, __c171, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          jobSummaries: S.optional(__S(5442, __c170, 2)),
+          jobSummaries: S.optional(__S(5474, __c171, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAdvancedPromptOptimizationJobsResponse" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13814,7 +13808,7 @@ function __c171(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policyArn: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           version: S.String,
           policyId: S.String,
@@ -13823,17 +13817,17 @@ function __c171(j: number): any {
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicySummary" });
     case 2:
-      return S.Array(__S(5473, __c171, 1));
+      return S.Array(__S(5505, __c172, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          automatedReasoningPolicySummaries: __S(5474, __c171, 2),
+          automatedReasoningPolicySummaries: __S(5506, __c172, 2),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAutomatedReasoningPoliciesResponse" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13867,17 +13861,17 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "AutomatedReasoningPolicyBuildWorkflowSummary" });
     case 2:
-      return S.Array(__S(5505, __c172, 1));
+      return S.Array(__S(5537, __c173, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          automatedReasoningPolicyBuildWorkflowSummaries: __S(5506, __c172, 2),
+          automatedReasoningPolicyBuildWorkflowSummaries: __S(5538, __c173, 2),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAutomatedReasoningPolicyBuildWorkflowsResponse" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13897,14 +13891,14 @@ function __c173(j: number): any {
         ),
       ).annotate({ identifier: "ListAutomatedReasoningPolicyTestCasesRequest" });
     case 1:
-      return S.Array(__S(4192, __c131, 0));
+      return S.Array(__S(4224, __c132, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ testCases: __S(5537, __c173, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ testCases: __S(5569, __c174, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAutomatedReasoningPolicyTestCasesResponse" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13928,14 +13922,14 @@ function __c174(j: number): any {
         ),
       ).annotate({ identifier: "ListAutomatedReasoningPolicyTestResultsRequest" });
     case 1:
-      return S.Array(__S(4275, __c133, 19));
+      return S.Array(__S(4307, __c134, 19));
     case 2:
       return S.suspend(() =>
-        S.Struct({ testResults: __S(5569, __c174, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ testResults: __S(5601, __c175, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAutomatedReasoningPolicyTestResultsResponse" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13977,17 +13971,17 @@ function __c175(j: number): any {
         }),
       ).annotate({ identifier: "CustomModelDeploymentSummary" });
     case 2:
-      return S.Array(__S(5601, __c175, 1));
+      return S.Array(__S(5633, __c176, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextToken: S.optional(S.String),
-          modelDeploymentSummaries: S.optional(__S(5602, __c175, 2)),
+          modelDeploymentSummaries: S.optional(__S(5634, __c176, 2)),
         }),
       ).annotate({ identifier: "ListCustomModelDeploymentsResponse" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14027,17 +14021,17 @@ function __c176(j: number): any {
         }),
       ).annotate({ identifier: "CustomModelSummary" });
     case 2:
-      return S.Array(__S(5633, __c176, 1));
+      return S.Array(__S(5665, __c177, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextToken: S.optional(S.String),
-          modelSummaries: S.optional(__S(5634, __c176, 2)),
+          modelSummaries: S.optional(__S(5666, __c177, 2)),
         }),
       ).annotate({ identifier: "ListCustomModelsResponse" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14059,25 +14053,25 @@ function __c177(j: number): any {
           guardrailArn: S.optional(S.String),
           guardrailId: S.optional(S.String),
           inputTags: S.optional(S.String),
-          selectiveContentGuarding: S.optional(__S(5696, __c178, 0)),
+          selectiveContentGuarding: S.optional(__S(5728, __c179, 0)),
           guardrailVersion: S.optional(S.String),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           createdBy: S.optional(S.String),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedBy: S.optional(S.String),
           owner: S.optional(S.String),
-          modelEnforcement: S.optional(__S(5697, __c178, 1)),
+          modelEnforcement: S.optional(__S(5729, __c179, 1)),
         }),
       ).annotate({ identifier: "AccountEnforcedGuardrailOutputConfiguration" });
     case 2:
-      return S.Array(__S(5665, __c177, 1));
+      return S.Array(__S(5697, __c178, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ guardrailsConfig: __S(5666, __c177, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ guardrailsConfig: __S(5698, __c178, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListEnforcedGuardrailsConfigurationResponse" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14085,11 +14079,11 @@ function __c178(j: number): any {
       ).annotate({ identifier: "SelectiveContentGuarding" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ includedModels: __S(416, __c13, 0), excludedModels: __S(416, __c13, 0) }),
+        S.Struct({ includedModels: __S(448, __c14, 0), excludedModels: __S(448, __c14, 0) }),
       ).annotate({ identifier: "ModelEnforcement" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14114,22 +14108,22 @@ function __c179(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bedrockModelIdentifiers: S.optional(__S(416, __c13, 0)),
-          precomputedInferenceSourceIdentifiers: S.optional(__S(416, __c13, 0)),
+          bedrockModelIdentifiers: S.optional(__S(448, __c14, 0)),
+          precomputedInferenceSourceIdentifiers: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "EvaluationModelConfigSummary" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bedrockKnowledgeBaseIdentifiers: S.optional(__S(416, __c13, 0)),
-          precomputedRagSourceIdentifiers: S.optional(__S(416, __c13, 0)),
+          bedrockKnowledgeBaseIdentifiers: S.optional(__S(448, __c14, 0)),
+          precomputedRagSourceIdentifiers: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "EvaluationRagConfigSummary" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          modelConfigSummary: S.optional(__S(5729, __c179, 1)),
-          ragConfigSummary: S.optional(__S(5730, __c179, 2)),
+          modelConfigSummary: S.optional(__S(5761, __c180, 1)),
+          ragConfigSummary: S.optional(__S(5762, __c180, 2)),
         }),
       ).annotate({ identifier: "EvaluationInferenceConfigSummary" });
     case 4:
@@ -14140,27 +14134,27 @@ function __c179(j: number): any {
           status: S.String,
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           jobType: S.String,
-          evaluationTaskTypes: __S(2432, __c76, 0),
-          modelIdentifiers: S.optional(__S(416, __c13, 0)),
-          ragIdentifiers: S.optional(__S(416, __c13, 0)),
-          evaluatorModelIdentifiers: S.optional(__S(416, __c13, 0)),
-          customMetricsEvaluatorModelIdentifiers: S.optional(__S(416, __c13, 0)),
-          inferenceConfigSummary: S.optional(__S(5731, __c179, 3)),
+          evaluationTaskTypes: __S(2464, __c77, 0),
+          modelIdentifiers: S.optional(__S(448, __c14, 0)),
+          ragIdentifiers: S.optional(__S(448, __c14, 0)),
+          evaluatorModelIdentifiers: S.optional(__S(448, __c14, 0)),
+          customMetricsEvaluatorModelIdentifiers: S.optional(__S(448, __c14, 0)),
+          inferenceConfigSummary: S.optional(__S(5763, __c180, 3)),
           applicationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluationSummary" });
     case 5:
-      return S.Array(__S(5732, __c179, 4));
+      return S.Array(__S(5764, __c180, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           nextToken: S.optional(S.String),
-          jobSummaries: S.optional(__S(5733, __c179, 5)),
+          jobSummaries: S.optional(__S(5765, __c180, 5)),
         }),
       ).annotate({ identifier: "ListEvaluationJobsResponse" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14188,9 +14182,9 @@ function __c180(j: number): any {
         }),
       ).annotate({ identifier: "DimensionalPriceRate" });
     case 2:
-      return S.Array(__S(5761, __c180, 1));
+      return S.Array(__S(5793, __c181, 1));
     case 3:
-      return S.suspend(() => S.Struct({ rateCard: __S(5762, __c180, 2) })).annotate({
+      return S.suspend(() => S.Struct({ rateCard: __S(5794, __c181, 2) })).annotate({
         identifier: "PricingTerm",
       });
     case 4:
@@ -14208,10 +14202,10 @@ function __c180(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          usageBasedPricingTerm: __S(5763, __c180, 3),
-          legalTerm: __S(5764, __c180, 4),
-          supportTerm: __S(5765, __c180, 5),
-          validityTerm: S.optional(__S(5766, __c180, 6)),
+          usageBasedPricingTerm: __S(5795, __c181, 3),
+          legalTerm: __S(5796, __c181, 4),
+          supportTerm: __S(5797, __c181, 5),
+          validityTerm: S.optional(__S(5798, __c181, 6)),
         }),
       ).annotate({ identifier: "TermDetails" });
     case 8:
@@ -14219,18 +14213,18 @@ function __c180(j: number): any {
         S.Struct({
           offerId: S.optional(S.String),
           offerToken: S.String,
-          termDetails: __S(5767, __c180, 7),
+          termDetails: __S(5799, __c181, 7),
         }),
       ).annotate({ identifier: "Offer" });
     case 9:
-      return S.Array(__S(5768, __c180, 8));
+      return S.Array(__S(5800, __c181, 8));
     case 10:
       return S.suspend(() =>
-        S.Struct({ modelId: S.String, offers: __S(5769, __c180, 9) }),
+        S.Struct({ modelId: S.String, offers: __S(5801, __c181, 9) }),
       ).annotate({ identifier: "ListFoundationModelAgreementOffersResponse" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14245,14 +14239,14 @@ function __c181(j: number): any {
         ),
       ).annotate({ identifier: "ListFoundationModelsRequest" });
     case 1:
-      return S.Array(__S(4449, __c139, 1));
+      return S.Array(__S(4481, __c140, 1));
     case 2:
       return S.suspend(() =>
-        S.Struct({ modelSummaries: S.optional(__S(5793, __c181, 1)) }),
+        S.Struct({ modelSummaries: S.optional(__S(5825, __c182, 1)) }),
       ).annotate({ identifier: "ListFoundationModelsResponse" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14268,19 +14262,19 @@ function __c182(j: number): any {
           id: S.String,
           arn: S.String,
           status: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           version: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          crossRegionDetails: S.optional(__S(4544, __c142, 0)),
+          crossRegionDetails: S.optional(__S(4576, __c143, 0)),
         }),
       ).annotate({ identifier: "GuardrailSummary" });
     case 2:
-      return S.Array(__S(5825, __c182, 1));
+      return S.Array(__S(5857, __c183, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ guardrails: __S(5826, __c182, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ guardrails: __S(5858, __c183, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListGuardrailsResponse" });
   }
 }

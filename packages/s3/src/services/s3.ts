@@ -3054,7 +3054,7 @@ export type ServerSideEncryption =
   | "aws:kms"
   | "aws:kms:dsse"
   | (string & {});
-export type SSEKMSKeyId = redacted.Redacted<string>;
+export type SSEKMSKeyId = string;
 export type BucketKeyEnabled = boolean;
 export interface CompleteMultipartUploadOutput {
   Location?: string | undefined;
@@ -3075,7 +3075,7 @@ export interface CompleteMultipartUploadOutput {
   ChecksumType?: ChecksumType | undefined;
   ServerSideEncryption?: ServerSideEncryption | undefined;
   VersionId?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
 }
@@ -3182,7 +3182,7 @@ export interface CopyObjectRequest {
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   CopySourceSSECustomerAlgorithm?: string | undefined;
@@ -3224,7 +3224,7 @@ export interface CopyObjectOutput {
   ServerSideEncryption?: ServerSideEncryption | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
@@ -3405,7 +3405,7 @@ export interface CreateMultipartUploadRequest {
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestPayer?: RequestPayer | undefined;
@@ -3431,7 +3431,7 @@ export interface CreateMultipartUploadOutput {
   ServerSideEncryption?: ServerSideEncryption | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
@@ -3444,7 +3444,7 @@ export interface CreateSessionRequest {
   SessionMode?: SessionMode | undefined;
   Bucket: string;
   ServerSideEncryption?: ServerSideEncryption | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
 }
@@ -3459,7 +3459,7 @@ export interface SessionCredentials {
 }
 export interface CreateSessionOutput {
   ServerSideEncryption?: ServerSideEncryption | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   Credentials: SessionCredentials;
@@ -3783,7 +3783,7 @@ export interface GetBucketEncryptionRequest {
 }
 export interface ServerSideEncryptionByDefault {
   SSEAlgorithm: ServerSideEncryption;
-  KMSMasterKeyID?: redacted.Redacted<string> | undefined;
+  KMSMasterKeyID?: string | undefined;
 }
 export type EncryptionType = "NONE" | "SSE-C" | (string & {});
 export type EncryptionTypeList = EncryptionType[];
@@ -3841,7 +3841,7 @@ export interface GetBucketInventoryConfigurationRequest {
 export type InventoryFormat = "CSV" | "ORC" | "Parquet" | (string & {});
 export interface SSES3 {}
 export interface SSEKMS {
-  KeyId: redacted.Redacted<string>;
+  KeyId: string;
 }
 export interface InventoryEncryption {
   SSES3?: SSES3 | undefined;
@@ -4482,7 +4482,7 @@ export interface GetObjectOutput {
   Metadata?: { [key: string]: string | undefined } | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   BucketKeyEnabled?: boolean | undefined;
   StorageClass?: StorageClass | undefined;
   RequestCharged?: RequestCharged | undefined;
@@ -4718,7 +4718,7 @@ export interface GetPartOutput {
   VersionId?: string | undefined;
   ContentRange?: string | undefined;
   ServerSideEncryption?: ServerSideEncryption | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   BucketKeyEnabled?: boolean | undefined;
   StorageClass?: StorageClass | undefined;
   RequestCharged?: RequestCharged | undefined;
@@ -4809,7 +4809,7 @@ export interface HeadObjectOutput {
   Metadata?: { [key: string]: string | undefined } | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   BucketKeyEnabled?: boolean | undefined;
   StorageClass?: StorageClass | undefined;
   RequestCharged?: RequestCharged | undefined;
@@ -5432,7 +5432,7 @@ export interface PutObjectRequest {
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestPayer?: RequestPayer | undefined;
@@ -5463,7 +5463,7 @@ export interface PutObjectOutput {
   VersionId?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   Size?: number | undefined;
@@ -5671,7 +5671,7 @@ export type LocationPrefix = string;
 export type KMSContext = string;
 export interface Encryption {
   EncryptionType: ServerSideEncryption;
-  KMSKeyId?: redacted.Redacted<string> | undefined;
+  KMSKeyId?: string | undefined;
   KMSContext?: string | undefined;
 }
 export interface MetadataEntry {
@@ -5898,7 +5898,7 @@ export interface UploadPartOutput {
   ChecksumXXHASH128?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
   VersionId?: string | undefined;
@@ -5945,7 +5945,7 @@ export interface UploadPartCopyOutput {
   ServerSideEncryption?: ServerSideEncryption | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
   VersionId?: string | undefined;
@@ -5994,7 +5994,7 @@ export interface WriteGetObjectResponseRequest {
   Restore?: string | undefined;
   ServerSideEncryption?: ServerSideEncryption | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
   StorageClass?: StorageClass | undefined;
   TagCount?: number | undefined;
@@ -15166,7 +15166,7 @@ function __c7(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           BucketKeyEnabled: S.optional(S.Boolean).pipe(
@@ -15683,7 +15683,7 @@ function __c20(j: number): any {
           ServerSideEncryption: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           BucketKeyEnabled: S.optional(S.Boolean).pipe(
@@ -15869,7 +15869,7 @@ function __c24(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           BucketKeyEnabled: S.optional(S.Boolean).pipe(
@@ -17446,7 +17446,7 @@ function __c65(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           SSEKMSEncryptionContext: S.optional(SensitiveString).pipe(
@@ -17515,7 +17515,7 @@ function __c65(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           SSEKMSEncryptionContext: S.optional(SensitiveString).pipe(
@@ -17925,7 +17925,7 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           EncryptionType: S.String,
-          KMSKeyId: S.optional(SensitiveString),
+          KMSKeyId: S.optional(S.String),
           KMSContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "Encryption" });
@@ -18421,7 +18421,7 @@ function __c81(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           BucketKeyEnabled: S.optional(S.Boolean).pipe(
@@ -18527,7 +18527,7 @@ function __c82(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           BucketKeyEnabled: S.optional(S.Boolean).pipe(
@@ -18632,7 +18632,7 @@ function __c83(j: number): any {
           SSECustomerAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-fwd-header-x-amz-server-side-encryption-customer-algorithm"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-fwd-header-x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           SSECustomerKeyMD5: S.optional(S.String).pipe(
@@ -18812,7 +18812,7 @@ function __c86(j: number): any {
             T.HttpHeader("x-amz-server-side-encryption"),
           ),
           VersionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-version-id")),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           BucketKeyEnabled: S.optional(S.Boolean).pipe(
@@ -18880,7 +18880,7 @@ function __c87(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           SSEKMSEncryptionContext: S.optional(SensitiveString).pipe(
@@ -18973,7 +18973,7 @@ function __c87(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           SSEKMSEncryptionContext: S.optional(SensitiveString).pipe(
@@ -19236,7 +19236,7 @@ function __c95(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           SSEKMSEncryptionContext: S.optional(SensitiveString).pipe(
@@ -19299,7 +19299,7 @@ function __c95(j: number): any {
           SSECustomerKeyMD5: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-customer-key-MD5"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           SSEKMSEncryptionContext: S.optional(SensitiveString).pipe(
@@ -19326,7 +19326,7 @@ function __c96(j: number): any {
           ServerSideEncryption: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           SSEKMSEncryptionContext: S.optional(SensitiveString).pipe(
@@ -19363,7 +19363,7 @@ function __c96(j: number): any {
           ServerSideEncryption: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption"),
           ),
-          SSEKMSKeyId: S.optional(SensitiveString).pipe(
+          SSEKMSKeyId: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-server-side-encryption-aws-kms-key-id"),
           ),
           SSEKMSEncryptionContext: S.optional(SensitiveString).pipe(
@@ -20383,7 +20383,7 @@ function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ SSEAlgorithm: S.String, KMSMasterKeyID: S.optional(SensitiveString) }),
+        S.Struct({ SSEAlgorithm: S.String, KMSMasterKeyID: S.optional(S.String) }),
       ).annotate({ identifier: "ServerSideEncryptionByDefault" });
     case 1:
       return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.XmlName("EncryptionType")));
@@ -20520,9 +20520,9 @@ function __c135(j: number): any {
         identifier: "SSES3",
       });
     case 1:
-      return S.suspend(() =>
-        S.Struct({ KeyId: SensitiveString }).pipe(T.XmlName("SSE-KMS")),
-      ).annotate({ identifier: "SSEKMS" });
+      return S.suspend(() => S.Struct({ KeyId: S.String }).pipe(T.XmlName("SSE-KMS"))).annotate({
+        identifier: "SSEKMS",
+      });
     case 2:
       return S.suspend(() =>
         S.Struct({

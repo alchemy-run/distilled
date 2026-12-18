@@ -307,11 +307,11 @@ export interface CreateBrowserSettingsResponse {
 }
 export type DisplayNameSafe = redacted.Redacted<string>;
 export type DescriptionSafe = redacted.Redacted<string>;
-export type BuiltInPatternId = redacted.Redacted<string>;
-export type PatternName = redacted.Redacted<string>;
+export type BuiltInPatternId = string;
+export type PatternName = string;
 export type Regex = redacted.Redacted<string>;
 export interface CustomPattern {
-  patternName: redacted.Redacted<string>;
+  patternName: string;
   patternRegex: redacted.Redacted<string>;
   patternDescription?: redacted.Redacted<string> | undefined;
   keywordRegex?: redacted.Redacted<string> | undefined;
@@ -326,7 +326,7 @@ export type InlineRedactionUrl = redacted.Redacted<string>;
 export type InlineRedactionUrls = redacted.Redacted<string>[];
 export type ConfidenceLevel = number;
 export interface InlineRedactionPattern {
-  builtInPatternId?: redacted.Redacted<string> | undefined;
+  builtInPatternId?: string | undefined;
   customPattern?: CustomPattern | undefined;
   redactionPlaceHolder: RedactionPlaceHolder;
   enforcedUrls?: redacted.Redacted<string>[] | undefined;
@@ -353,12 +353,12 @@ export interface CreateDataProtectionSettingsRequest {
 export interface CreateDataProtectionSettingsResponse {
   dataProtectionSettingsArn: string;
 }
-export type IdentityProviderName = redacted.Redacted<string>;
+export type IdentityProviderName = string;
 export type IdentityProviderType = string;
 export type IdentityProviderDetails = { [key: string]: string | undefined };
 export interface CreateIdentityProviderRequest {
   portalArn: string;
-  identityProviderName: redacted.Redacted<string>;
+  identityProviderName: string;
   identityProviderType: string;
   identityProviderDetails: { [key: string]: string | undefined };
   clientToken?: string | undefined;
@@ -496,11 +496,11 @@ export type EnabledType = string;
 export type DisconnectTimeoutInMinutes = number;
 export type IdleDisconnectTimeoutInMinutes = number;
 export type CookieDomain = redacted.Redacted<string>;
-export type CookieName = redacted.Redacted<string>;
+export type CookieName = string;
 export type CookiePath = redacted.Redacted<string>;
 export interface CookieSpecification {
   domain: redacted.Redacted<string>;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   path?: redacted.Redacted<string> | undefined;
 }
 export type CookieSpecifications = CookieSpecification[];
@@ -700,7 +700,7 @@ export interface GetIdentityProviderRequest {
 }
 export interface IdentityProvider {
   identityProviderArn: string;
-  identityProviderName?: redacted.Redacted<string> | undefined;
+  identityProviderName?: string | undefined;
   identityProviderType?: string | undefined;
   identityProviderDetails?: { [key: string]: string | undefined } | undefined;
 }
@@ -927,7 +927,7 @@ export interface ListIdentityProvidersRequest {
 }
 export interface IdentityProviderSummary {
   identityProviderArn: string;
-  identityProviderName?: redacted.Redacted<string> | undefined;
+  identityProviderName?: string | undefined;
   identityProviderType?: string | undefined;
 }
 export type IdentityProviderList = IdentityProviderSummary[];
@@ -1137,7 +1137,7 @@ export interface UpdateDataProtectionSettingsResponse {
 }
 export interface UpdateIdentityProviderRequest {
   identityProviderArn: string;
-  identityProviderName?: redacted.Redacted<string> | undefined;
+  identityProviderName?: string | undefined;
   identityProviderType?: string | undefined;
   identityProviderDetails?: { [key: string]: string | undefined } | undefined;
   clientToken?: string | undefined;
@@ -4086,7 +4086,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          patternName: SensitiveString,
+          patternName: S.String,
           patternRegex: SensitiveString,
           patternDescription: S.optional(SensitiveString),
           keywordRegex: S.optional(SensitiveString),
@@ -4102,7 +4102,7 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          builtInPatternId: S.optional(SensitiveString),
+          builtInPatternId: S.optional(S.String),
           customPattern: S.optional(__S(112, __c14, 0)),
           redactionPlaceHolder: __S(113, __c14, 1),
           enforcedUrls: S.optional(__S(72, __c9, 0)),
@@ -4129,7 +4129,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           portalArn: S.String,
-          identityProviderName: SensitiveString,
+          identityProviderName: S.String,
           identityProviderType: S.String,
           identityProviderDetails: __S(64, __c8, 0),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -4377,7 +4377,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: SensitiveString,
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           path: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "CookieSpecification" });
@@ -4869,7 +4869,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityProviderArn: S.String,
-          identityProviderName: S.optional(SensitiveString),
+          identityProviderName: S.optional(S.String),
           identityProviderType: S.optional(S.String),
           identityProviderDetails: S.optional(__S(64, __c8, 0)),
         }),
@@ -5346,7 +5346,7 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityProviderArn: S.String,
-          identityProviderName: S.optional(SensitiveString),
+          identityProviderName: S.optional(S.String),
           identityProviderType: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentityProviderSummary" });
@@ -5803,7 +5803,7 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityProviderArn: S.String.pipe(T.HttpLabel("identityProviderArn")),
-          identityProviderName: S.optional(SensitiveString),
+          identityProviderName: S.optional(S.String),
           identityProviderType: S.optional(S.String),
           identityProviderDetails: S.optional(__S(64, __c8, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),

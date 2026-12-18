@@ -715,13 +715,35 @@ function collectPayloadUnionShapeIds(model: SmithyModel): Set<string> {
   return ids;
 }
 
-/** Shape ids carrying the @sensitive trait. */
+/** A string shape named for a resource identifier: an ARN, an id or a resource name. */
+const IDENTIFIER_SHAPE = /(Arn|ARN|Arns|Id|ID|Ids|IDs|Identifier|Identifiers|Name|Names|UID)$/;
+/** Names that still hold a secret, whatever their suffix. */
+const SECRET_SHAPE =
+  /secret|password|passwd|passphrase|token|credential|privatekey|apikey|signature|otp|ssn|cvv|sensitive/i;
+/** Names that identify a person rather than a resource (personal data). */
+const PERSONAL_SHAPE =
+  /^(user)?name$|user|first|last|given|surname|middle|legal|company|holder|calling|display|contact|person|full|nick|maiden|principal|player|speaker|fraudster|customer|attendee|host|member|patient|author|family|street|signatory|inviter|contributor|approver|responder|dicom|study|series/i;
+
+/**
+ * Whether a `@sensitive` string shape is a resource identifier, which callers
+ * pass around as a plain value (a KMS key ARN, a role ARN, a queue name).
+ * AWS marks these sensitive so they stay out of its own logs; they are not
+ * secrets, and typing them `Redacted` forces callers to redact values that
+ * flow between resources (an alchemy `Output` inside `Redacted` never
+ * resolves). Secrets and personal data stay `Redacted`.
+ */
+const isIdentifierShape = (shapeId: string): boolean => {
+  const name = shapeId.slice(shapeId.indexOf("#") + 1);
+  return IDENTIFIER_SHAPE.test(name) && !SECRET_SHAPE.test(name) && !PERSONAL_SHAPE.test(name);
+};
+
+/** Shape ids carrying the @sensitive trait, except string resource identifiers. */
 function collectSensitiveShapeIds(model: SmithyModel): Set<string> {
   const sensitiveShapeIds = new Set<string>();
   for (const [shapeId, shape] of Object.entries(model.shapes)) {
-    if (shape.traits?.["smithy.api#sensitive"]) {
-      sensitiveShapeIds.add(shapeId);
-    }
+    if (!shape.traits?.["smithy.api#sensitive"]) continue;
+    if (shape.type === "string" && isIdentifierShape(shapeId)) continue;
+    sensitiveShapeIds.add(shapeId);
   }
   return sensitiveShapeIds;
 }

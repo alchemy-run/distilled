@@ -183,8 +183,8 @@ export type DataSourceTypesList = string[];
 export type Description = redacted.Redacted<string>;
 export type Endpoint = string;
 export type GrafanaVersion = string;
-export type WorkspaceName = redacted.Redacted<string>;
-export type OrganizationRoleName = redacted.Redacted<string>;
+export type WorkspaceName = string;
+export type OrganizationRoleName = string;
 export type NotificationDestinationType = string;
 export type NotificationDestinationsList = string[];
 export type OrganizationalUnit = string;
@@ -192,7 +192,7 @@ export type OrganizationalUnitList = string[];
 export type PermissionType = string;
 export type StackSetName = string;
 export type WorkspaceStatus = string;
-export type IamRoleArn = redacted.Redacted<string>;
+export type IamRoleArn = string;
 export type AuthenticationProviderTypes = string;
 export type AuthenticationProviders = string[];
 export type SamlConfigurationStatus = string;
@@ -231,14 +231,14 @@ export interface WorkspaceDescription {
   grafanaVersion: string;
   id: string;
   modified: Date;
-  name?: redacted.Redacted<string> | undefined;
-  organizationRoleName?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
+  organizationRoleName?: string | undefined;
   notificationDestinations?: string[] | undefined;
   organizationalUnits?: string[] | undefined;
   permissionType?: string | undefined;
   stackSetName?: string | undefined;
   status: string;
-  workspaceRoleArn?: redacted.Redacted<string> | undefined;
+  workspaceRoleArn?: string | undefined;
   licenseType?: string | undefined;
   freeTrialConsumed?: boolean | undefined;
   licenseExpiration?: Date | undefined;
@@ -260,15 +260,15 @@ export type OverridableConfigurationJson = string;
 export interface CreateWorkspaceRequest {
   accountAccessType: string;
   clientToken?: string | undefined;
-  organizationRoleName?: redacted.Redacted<string> | undefined;
+  organizationRoleName?: string | undefined;
   permissionType: string;
   stackSetName?: string | undefined;
   workspaceDataSources?: string[] | undefined;
   workspaceDescription?: redacted.Redacted<string> | undefined;
-  workspaceName?: redacted.Redacted<string> | undefined;
+  workspaceName?: string | undefined;
   workspaceNotificationDestinations?: string[] | undefined;
   workspaceOrganizationalUnits?: string[] | undefined;
-  workspaceRoleArn?: redacted.Redacted<string> | undefined;
+  workspaceRoleArn?: string | undefined;
   authenticationProviders: string[];
   tags?: { [key: string]: string | undefined } | undefined;
   vpcConfiguration?: VpcConfiguration | undefined;
@@ -474,7 +474,7 @@ export interface WorkspaceSummary {
   grafanaVersion: string;
   id: string;
   modified: Date;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   notificationDestinations?: string[] | undefined;
   status: string;
   authentication: AuthenticationSummary;
@@ -558,16 +558,16 @@ export interface UpdatePermissionsResponse {
 }
 export interface UpdateWorkspaceRequest {
   accountAccessType?: string | undefined;
-  organizationRoleName?: redacted.Redacted<string> | undefined;
+  organizationRoleName?: string | undefined;
   permissionType?: string | undefined;
   stackSetName?: string | undefined;
   workspaceDataSources?: string[] | undefined;
   workspaceDescription?: redacted.Redacted<string> | undefined;
   workspaceId: string;
-  workspaceName?: redacted.Redacted<string> | undefined;
+  workspaceName?: string | undefined;
   workspaceNotificationDestinations?: string[] | undefined;
   workspaceOrganizationalUnits?: string[] | undefined;
-  workspaceRoleArn?: redacted.Redacted<string> | undefined;
+  workspaceRoleArn?: string | undefined;
   vpcConfiguration?: VpcConfiguration | undefined;
   removeVpcConfiguration?: boolean | undefined;
   networkAccessControl?: NetworkAccessConfiguration | undefined;
@@ -1909,7 +1909,7 @@ function __c15(j: number): any {
           grafanaVersion: S.String,
           id: S.String,
           modified: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           notificationDestinations: S.optional(__S(216, __c27, 0)),
           status: S.String,
           authentication: __S(232, __c29, 0),
@@ -2097,16 +2097,16 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountAccessType: S.optional(S.String),
-          organizationRoleName: S.optional(SensitiveString),
+          organizationRoleName: S.optional(S.String),
           permissionType: S.optional(S.String),
           stackSetName: S.optional(S.String),
           workspaceDataSources: S.optional(__S(216, __c27, 0)),
           workspaceDescription: S.optional(SensitiveString),
           workspaceId: S.String.pipe(T.HttpLabel("workspaceId")),
-          workspaceName: S.optional(SensitiveString),
+          workspaceName: S.optional(S.String),
           workspaceNotificationDestinations: S.optional(__S(216, __c27, 0)),
           workspaceOrganizationalUnits: S.optional(__S(216, __c27, 0)),
-          workspaceRoleArn: S.optional(SensitiveString),
+          workspaceRoleArn: S.optional(S.String),
           vpcConfiguration: S.optional(__S(240, __c30, 0)),
           removeVpcConfiguration: S.optional(S.Boolean),
           networkAccessControl: S.optional(__S(241, __c30, 1)),
@@ -2239,14 +2239,14 @@ function __c30(j: number): any {
           grafanaVersion: S.String,
           id: S.String,
           modified: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          name: S.optional(SensitiveString),
-          organizationRoleName: S.optional(SensitiveString),
+          name: S.optional(S.String),
+          organizationRoleName: S.optional(S.String),
           notificationDestinations: S.optional(__S(216, __c27, 0)),
           organizationalUnits: S.optional(__S(216, __c27, 0)),
           permissionType: S.optional(S.String),
           stackSetName: S.optional(S.String),
           status: S.String,
-          workspaceRoleArn: S.optional(SensitiveString),
+          workspaceRoleArn: S.optional(S.String),
           licenseType: S.optional(S.String),
           freeTrialConsumed: S.optional(S.Boolean),
           licenseExpiration: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -2274,15 +2274,15 @@ function __c31(j: number): any {
         S.Struct({
           accountAccessType: S.String,
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          organizationRoleName: S.optional(SensitiveString),
+          organizationRoleName: S.optional(S.String),
           permissionType: S.String,
           stackSetName: S.optional(S.String),
           workspaceDataSources: S.optional(__S(216, __c27, 0)),
           workspaceDescription: S.optional(SensitiveString),
-          workspaceName: S.optional(SensitiveString),
+          workspaceName: S.optional(S.String),
           workspaceNotificationDestinations: S.optional(__S(216, __c27, 0)),
           workspaceOrganizationalUnits: S.optional(__S(216, __c27, 0)),
-          workspaceRoleArn: S.optional(SensitiveString),
+          workspaceRoleArn: S.optional(S.String),
           authenticationProviders: __S(216, __c27, 0),
           tags: S.optional(__S(224, __c28, 0)),
           vpcConfiguration: S.optional(__S(240, __c30, 0)),

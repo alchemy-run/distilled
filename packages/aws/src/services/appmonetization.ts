@@ -309,14 +309,14 @@ export type TaxRegistrationType =
   | "NPWP"
   | "NCID"
   | (string & {});
-export type TaxRegistrationId = redacted.Redacted<string>;
+export type TaxRegistrationId = string;
 export type TaxLocalityCode = string;
 export interface TaxRegistration {
   countryCode: string;
   state?: redacted.Redacted<string> | undefined;
   collectionType: string;
   registrationType?: TaxRegistrationType | undefined;
-  registrationId?: redacted.Redacted<string> | undefined;
+  registrationId?: string | undefined;
   locality?: string | undefined;
 }
 export type TaxRegistrationList = TaxRegistration[];
@@ -877,13 +877,13 @@ export interface FeatureScores {
   weights?: { [key: string]: number | undefined } | undefined;
 }
 export type CostSource = "ACTUALS" | "LIVE" | "ESTIMATE" | "NONE" | (string & {});
-export type UnknownCostName = redacted.Redacted<string>;
-export type UnknownCostList = redacted.Redacted<string>[];
+export type UnknownCostName = string;
+export type UnknownCostList = string[];
 export type MarginFraction = number;
 export type MarginList = number[];
 export interface CostInputs {
   source?: CostSource | undefined;
-  unknown?: redacted.Redacted<string>[] | undefined;
+  unknown?: string[] | undefined;
   fixedMonthlyCost?: number | undefined;
   margins?: number[] | undefined;
 }
@@ -2420,8 +2420,8 @@ export const getPlanRecommendation: API.OperationMethod<
   GetPlanRecommendationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1399, __c43, 23) as any as S.Schema<GetPlanRecommendationRequest>,
-  output: __S(1426, __c44, 18) as any as S.Schema<GetPlanRecommendationResponse>,
+  input: __S(1398, __c43, 22) as any as S.Schema<GetPlanRecommendationRequest>,
+  output: __S(1425, __c44, 17) as any as S.Schema<GetPlanRecommendationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3500,7 +3500,7 @@ function __c11(j: number): any {
           state: S.optional(SensitiveString),
           collectionType: S.String,
           registrationType: S.optional(S.String),
-          registrationId: S.optional(SensitiveString),
+          registrationId: S.optional(S.String),
           locality: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaxRegistration" });
@@ -4361,19 +4361,17 @@ function __c43(j: number): any {
         S.Struct({ appScores: __S(1378, __c43, 2), weights: S.optional(__S(1378, __c43, 2)) }),
       ).annotate({ identifier: "FeatureScores" });
     case 4:
-      return S.Array(SensitiveString);
-    case 5:
       return S.Array(S.Number);
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           source: S.optional(S.String),
-          unknown: S.optional(__S(1380, __c43, 4)),
+          unknown: S.optional(__S(448, __c14, 0)),
           fixedMonthlyCost: S.optional(S.Number),
-          margins: S.optional(__S(1381, __c43, 5)),
+          margins: S.optional(__S(1380, __c43, 4)),
         }),
       ).annotate({ identifier: "CostInputs" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -4387,9 +4385,9 @@ function __c43(j: number): any {
           features: S.optional(__S(1378, __c43, 2)),
         }),
       ).annotate({ identifier: "Comparable" });
+    case 7:
+      return S.Array(__S(1382, __c43, 6));
     case 8:
-      return S.Array(__S(1383, __c43, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -4398,21 +4396,21 @@ function __c43(j: number): any {
           features: S.optional(__S(1378, __c43, 2)),
         }),
       ).annotate({ identifier: "OutsideOption" });
+    case 9:
+      return S.Array(__S(1384, __c43, 8));
     case 10:
-      return S.Array(__S(1385, __c43, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
           comparablesOptIn: S.optional(S.String),
-          comparables: S.optional(__S(1384, __c43, 8)),
-          outsideOptions: S.optional(__S(1386, __c43, 10)),
+          comparables: S.optional(__S(1383, __c43, 7)),
+          outsideOptions: S.optional(__S(1385, __c43, 9)),
         }),
       ).annotate({ identifier: "AlternativeInputs" });
-    case 12:
+    case 11:
       return S.suspend(() => S.Struct({ payingUsers: S.Number, users: S.Number })).annotate({
         identifier: "MeasuredConversion",
       });
-    case 13:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -4423,9 +4421,9 @@ function __c43(j: number): any {
           featureWeights: S.optional(__S(1378, __c43, 2)),
         }),
       ).annotate({ identifier: "CustomerType" });
+    case 13:
+      return S.Array(__S(1388, __c43, 12));
     case 14:
-      return S.Array(__S(1389, __c43, 13));
-    case 15:
       return S.suspend(() =>
         S.Struct({
           freePlan: S.optional(S.Number),
@@ -4434,16 +4432,16 @@ function __c43(j: number): any {
           tiered: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CheckoutDropOff" });
-    case 16:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           expectedUsers: S.optional(S.Number),
-          measuredConversion: S.optional(__S(1388, __c43, 12)),
-          customerTypes: S.optional(__S(1390, __c43, 14)),
-          checkoutDropOff: S.optional(__S(1391, __c43, 15)),
+          measuredConversion: S.optional(__S(1387, __c43, 11)),
+          customerTypes: S.optional(__S(1389, __c43, 13)),
+          checkoutDropOff: S.optional(__S(1390, __c43, 14)),
         }),
       ).annotate({ identifier: "MarketInputs" });
-    case 17:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           planCode: S.String,
@@ -4451,9 +4449,9 @@ function __c43(j: number): any {
           price: __S(608, __c19, 0),
         }),
       ).annotate({ identifier: "PlanPrice" });
+    case 17:
+      return S.Array(__S(1392, __c43, 16));
     case 18:
-      return S.Array(__S(1393, __c43, 17));
-    case 19:
       return S.suspend(() =>
         S.Struct({
           pricingModelPreference: S.optional(S.String),
@@ -4461,25 +4459,25 @@ function __c43(j: number): any {
           maxTierInclusion: S.optional(S.String),
           annualPlanInclusion: S.optional(S.String),
           creditPackInclusion: S.optional(S.String),
-          planPrices: S.optional(__S(1394, __c43, 18)),
+          planPrices: S.optional(__S(1393, __c43, 17)),
           publishedPrice: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "PlanOptions" });
-    case 20:
+    case 19:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
-    case 21:
+    case 20:
       return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           nonAwsCostsNote: S.optional(SensitiveString),
           valueBasis: S.optional(SensitiveString),
           expectedUsersBasis: S.optional(SensitiveString),
-          usageSources: S.optional(__S(1396, __c43, 20)),
-          customerTypeDescriptions: S.optional(__S(1397, __c43, 21)),
+          usageSources: S.optional(__S(1395, __c43, 19)),
+          customerTypeDescriptions: S.optional(__S(1396, __c43, 20)),
         }),
       ).annotate({ identifier: "RequestContext" });
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           appName: S.optional(S.String),
@@ -4490,11 +4488,11 @@ function __c43(j: number): any {
           hourlyRate: S.optional(S.Number),
           valueShare: S.optional(S.Number),
           features: S.optional(__S(1379, __c43, 3)),
-          costs: S.optional(__S(1382, __c43, 6)),
-          alternatives: S.optional(__S(1387, __c43, 11)),
-          market: S.optional(__S(1392, __c43, 16)),
-          planOptions: S.optional(__S(1395, __c43, 19)),
-          context: S.optional(__S(1398, __c43, 22)),
+          costs: S.optional(__S(1381, __c43, 5)),
+          alternatives: S.optional(__S(1386, __c43, 10)),
+          market: S.optional(__S(1391, __c43, 15)),
+          planOptions: S.optional(__S(1394, __c43, 18)),
+          context: S.optional(__S(1397, __c43, 21)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/plan-recommendation" }),
@@ -4506,17 +4504,17 @@ function __c43(j: number): any {
           ),
         ),
       ).annotate({ identifier: "GetPlanRecommendationRequest" });
-    case 24:
+    case 23:
       return S.suspend(() =>
         S.Struct({ low: __S(608, __c19, 0), high: __S(608, __c19, 0) }),
       ).annotate({ identifier: "PriceRange" });
-    case 25:
+    case 24:
       return S.suspend(() =>
         S.Struct({ actionName: S.String, price: __S(608, __c19, 0) }),
       ).annotate({ identifier: "UnitPrice" });
+    case 25:
+      return S.Array(__S(1400, __c43, 24));
     case 26:
-      return S.Array(__S(1401, __c43, 25));
-    case 27:
       return S.suspend(() =>
         S.Struct({
           actionName: S.String,
@@ -4525,23 +4523,23 @@ function __c43(j: number): any {
           overagePrice: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "RecommendedQuota" });
+    case 27:
+      return S.Array(__S(1402, __c43, 26));
     case 28:
-      return S.Array(__S(1403, __c43, 27));
-    case 29:
       return S.suspend(() =>
         S.Struct({
           planCode: S.String,
           name: S.String,
           billingCycle: S.String,
           price: __S(608, __c19, 0),
-          includedQuotas: __S(1404, __c43, 28),
+          includedQuotas: __S(1403, __c43, 27),
           upgradePlanCodes: __S(448, __c14, 0),
           downgradePlanCodes: __S(448, __c14, 0),
         }),
       ).annotate({ identifier: "RecommendedPlan" });
+    case 29:
+      return S.Array(__S(1404, __c43, 28));
     case 30:
-      return S.Array(__S(1405, __c43, 29));
-    case 31:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -4550,51 +4548,51 @@ function __c43(j: number): any {
           price: __S(608, __c19, 0),
         }),
       ).annotate({ identifier: "RecommendedCreditPack" });
+    case 31:
+      return S.Array(__S(1406, __c43, 30));
   }
 }
 function __c44(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1407, __c43, 31));
-    case 1:
       return S.suspend(() => S.Struct({ margin: S.Number, price: __S(608, __c19, 0) })).annotate({
         identifier: "CostCover",
       });
+    case 1:
+      return S.Array(__S(1408, __c44, 0));
     case 2:
-      return S.Array(__S(1409, __c44, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({ costPerPayer: __S(608, __c19, 0), payers: S.Number }),
       ).annotate({ identifier: "BreakEvenPoint" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          expected: __S(1411, __c44, 3),
-          low: __S(1411, __c44, 3),
-          high: __S(1411, __c44, 3),
+          expected: __S(1410, __c44, 2),
+          low: __S(1410, __c44, 2),
+          high: __S(1410, __c44, 2),
         }),
       ).annotate({ identifier: "BreakEvenRange" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           coverStatus: S.String,
-          coverPrices: __S(1410, __c44, 2),
-          breakEven: S.optional(__S(1412, __c44, 4)),
+          coverPrices: __S(1409, __c44, 1),
+          breakEven: S.optional(__S(1411, __c44, 3)),
           impliedMargin: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CostOutcome" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({ name: S.String, price: __S(608, __c19, 0), reason: SensitiveString }),
       ).annotate({ identifier: "DroppedComparable" });
+    case 6:
+      return S.Array(__S(1413, __c44, 5));
     case 7:
-      return S.Array(__S(1414, __c44, 6));
-    case 8:
       return S.suspend(() =>
-        S.Struct({ comparablesUsed: __S(448, __c14, 0), comparablesDropped: __S(1415, __c44, 7) }),
+        S.Struct({ comparablesUsed: __S(448, __c14, 0), comparablesDropped: __S(1414, __c44, 6) }),
       ).annotate({ identifier: "AlternativesOutcome" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -4605,11 +4603,11 @@ function __c44(j: number): any {
           monthlyCost: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "FreeTierOutcome" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({ status: S.String, price: S.optional(__S(608, __c19, 0)) }),
       ).annotate({ identifier: "MaxTierOutcome" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           planCode: S.String,
@@ -4617,22 +4615,22 @@ function __c44(j: number): any {
           monthlyProfit: S.String,
           paidShare: S.Number,
           verdict: S.String,
-          plans: S.optional(__S(1406, __c43, 30)),
-          creditPacks: S.optional(__S(1408, __c44, 0)),
+          plans: S.optional(__S(1405, __c43, 29)),
+          creditPacks: S.optional(__S(1407, __c43, 31)),
         }),
       ).annotate({ identifier: "EvaluatedPlanPrice" });
+    case 11:
+      return S.Array(__S(1418, __c44, 10));
     case 12:
-      return S.Array(__S(1419, __c44, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
           preferenceOutcome: S.String,
-          freeTier: S.optional(__S(1417, __c44, 9)),
-          maxTier: S.optional(__S(1418, __c44, 10)),
-          evaluatedPlanPrices: __S(1420, __c44, 12),
+          freeTier: S.optional(__S(1416, __c44, 8)),
+          maxTier: S.optional(__S(1417, __c44, 9)),
+          evaluatedPlanPrices: __S(1419, __c44, 11),
         }),
       ).annotate({ identifier: "PlanOptionsOutcome" });
-    case 14:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           pricingModel: S.String,
@@ -4642,35 +4640,35 @@ function __c44(j: number): any {
           paidShare: S.Number,
         }),
       ).annotate({ identifier: "ModelComparison" });
+    case 14:
+      return S.Array(__S(1421, __c44, 13));
     case 15:
-      return S.Array(__S(1422, __c44, 14));
-    case 16:
       return S.Array(S.String);
-    case 17:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          modelComparison: __S(1423, __c44, 15),
-          pricingModelCaveats: __S(1424, __c44, 16),
+          modelComparison: __S(1422, __c44, 14),
+          pricingModelCaveats: __S(1423, __c44, 15),
           frictionAlternative: S.optional(S.String),
         }),
       ).annotate({ identifier: "PricingAnalysis" });
-    case 18:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           pricingModel: S.String,
           recommendedPrice: S.optional(__S(608, __c19, 0)),
-          recommendedPriceRange: S.optional(__S(1400, __c43, 24)),
-          unitPrices: S.optional(__S(1402, __c43, 26)),
-          plans: __S(1406, __c43, 30),
-          creditPacks: __S(1408, __c44, 0),
+          recommendedPriceRange: S.optional(__S(1399, __c43, 23)),
+          unitPrices: S.optional(__S(1401, __c43, 25)),
+          plans: __S(1405, __c43, 29),
+          creditPacks: __S(1407, __c43, 31),
           verdict: S.String,
           confidence: S.String,
           confidenceReason: SensitiveString,
           basis: SensitiveString,
-          costs: __S(1413, __c44, 5),
-          alternatives: __S(1416, __c44, 8),
-          planOptions: __S(1421, __c44, 13),
-          analysis: __S(1425, __c44, 17),
+          costs: __S(1412, __c44, 4),
+          alternatives: __S(1415, __c44, 7),
+          planOptions: __S(1420, __c44, 12),
+          analysis: __S(1424, __c44, 16),
           recommendationVersion: S.String,
           summary: SensitiveString,
           details: SensitiveString,

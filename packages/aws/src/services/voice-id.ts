@@ -158,7 +158,7 @@ export interface Fraudster {
 export interface AssociateFraudsterResponse {
   Fraudster?: Fraudster | undefined;
 }
-export type DomainName = redacted.Redacted<string>;
+export type DomainName = string;
 export type Description = redacted.Redacted<string>;
 export type KmsKeyId = string;
 export interface ServerSideEncryptionConfiguration {
@@ -173,7 +173,7 @@ export interface Tag {
 }
 export type TagList = Tag[];
 export interface CreateDomainRequest {
-  Name: redacted.Redacted<string>;
+  Name: string;
   Description?: redacted.Redacted<string> | undefined;
   ServerSideEncryptionConfiguration: ServerSideEncryptionConfiguration;
   ClientToken?: string | undefined;
@@ -193,7 +193,7 @@ export interface WatchlistDetails {
 export interface Domain {
   DomainId?: string | undefined;
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   DomainStatus?: string | undefined;
   ServerSideEncryptionConfiguration?: ServerSideEncryptionConfiguration | undefined;
@@ -205,18 +205,18 @@ export interface Domain {
 export interface CreateDomainResponse {
   Domain?: Domain | undefined;
 }
-export type WatchlistName = redacted.Redacted<string>;
+export type WatchlistName = string;
 export type WatchlistDescription = redacted.Redacted<string>;
 export interface CreateWatchlistRequest {
   DomainId: string;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Description?: redacted.Redacted<string> | undefined;
   ClientToken?: string | undefined;
 }
 export interface Watchlist {
   DomainId?: string | undefined;
   WatchlistId?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   DefaultWatchlist?: boolean | undefined;
   CreatedAt?: Date | undefined;
@@ -263,7 +263,7 @@ export interface DescribeFraudsterRegistrationJobRequest {
   DomainId: string;
   JobId: string;
 }
-export type JobName = redacted.Redacted<string>;
+export type JobName = string;
 export type FraudsterRegistrationJobStatus = string;
 export type IamRoleArn = string;
 export type DuplicateRegistrationAction = string;
@@ -290,7 +290,7 @@ export interface JobProgress {
   PercentComplete?: number | undefined;
 }
 export interface FraudsterRegistrationJob {
-  JobName?: redacted.Redacted<string> | undefined;
+  JobName?: string | undefined;
   JobId?: string | undefined;
   JobStatus?: string | undefined;
   DomainId?: string | undefined;
@@ -343,7 +343,7 @@ export interface EnrollmentConfig {
   FraudDetectionConfig?: EnrollmentJobFraudDetectionConfig | undefined;
 }
 export interface SpeakerEnrollmentJob {
-  JobName?: redacted.Redacted<string> | undefined;
+  JobName?: string | undefined;
   JobId?: string | undefined;
   JobStatus?: string | undefined;
   DomainId?: string | undefined;
@@ -441,7 +441,7 @@ export interface ListDomainsRequest {
 export interface DomainSummary {
   DomainId?: string | undefined;
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   DomainStatus?: string | undefined;
   ServerSideEncryptionConfiguration?: ServerSideEncryptionConfiguration | undefined;
@@ -463,7 +463,7 @@ export interface ListFraudsterRegistrationJobsRequest {
   NextToken?: string | undefined;
 }
 export interface FraudsterRegistrationJobSummary {
-  JobName?: redacted.Redacted<string> | undefined;
+  JobName?: string | undefined;
   JobId?: string | undefined;
   JobStatus?: string | undefined;
   DomainId?: string | undefined;
@@ -501,7 +501,7 @@ export interface ListSpeakerEnrollmentJobsRequest {
   NextToken?: string | undefined;
 }
 export interface SpeakerEnrollmentJobSummary {
-  JobName?: redacted.Redacted<string> | undefined;
+  JobName?: string | undefined;
   JobId?: string | undefined;
   JobStatus?: string | undefined;
   DomainId?: string | undefined;
@@ -549,7 +549,7 @@ export interface ListWatchlistsRequest {
 export interface WatchlistSummary {
   DomainId?: string | undefined;
   WatchlistId?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   DefaultWatchlist?: boolean | undefined;
   CreatedAt?: Date | undefined;
@@ -569,7 +569,7 @@ export interface OptOutSpeakerResponse {
 }
 export interface StartFraudsterRegistrationJobRequest {
   ClientToken?: string | undefined;
-  JobName?: redacted.Redacted<string> | undefined;
+  JobName?: string | undefined;
   DomainId: string;
   DataAccessRoleArn: string;
   RegistrationConfig?: RegistrationConfig | undefined;
@@ -581,7 +581,7 @@ export interface StartFraudsterRegistrationJobResponse {
 }
 export interface StartSpeakerEnrollmentJobRequest {
   ClientToken?: string | undefined;
-  JobName?: redacted.Redacted<string> | undefined;
+  JobName?: string | undefined;
   DomainId: string;
   DataAccessRoleArn: string;
   EnrollmentConfig?: EnrollmentConfig | undefined;
@@ -604,7 +604,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateDomainRequest {
   DomainId: string;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Description?: redacted.Redacted<string> | undefined;
   ServerSideEncryptionConfiguration: ServerSideEncryptionConfiguration;
 }
@@ -614,7 +614,7 @@ export interface UpdateDomainResponse {
 export interface UpdateWatchlistRequest {
   DomainId: string;
   WatchlistId: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateWatchlistResponse {
@@ -1794,7 +1794,7 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          JobName: S.optional(SensitiveString),
+          JobName: S.optional(S.String),
           JobId: S.optional(S.String),
           JobStatus: S.optional(S.String),
           DomainId: S.optional(S.String),
@@ -1878,7 +1878,7 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          JobName: S.optional(SensitiveString),
+          JobName: S.optional(S.String),
           JobId: S.optional(S.String),
           JobStatus: S.optional(S.String),
           DomainId: S.optional(S.String),
@@ -2021,7 +2021,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          JobName: S.optional(SensitiveString),
+          JobName: S.optional(S.String),
           JobId: S.optional(S.String),
           JobStatus: S.optional(S.String),
           DomainId: S.optional(S.String),
@@ -2146,7 +2146,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          JobName: S.optional(SensitiveString),
+          JobName: S.optional(S.String),
           DomainId: S.String,
           DataAccessRoleArn: S.String,
           RegistrationConfig: S.optional(__S(160, __c10, 0)),
@@ -2162,7 +2162,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          JobName: S.optional(SensitiveString),
+          JobName: S.optional(S.String),
           DomainId: S.String,
           DataAccessRoleArn: S.String,
           EnrollmentConfig: S.optional(__S(241, __c15, 1)),
@@ -2200,7 +2200,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DomainId: S.String,
-          Name: SensitiveString,
+          Name: S.String,
           Description: S.optional(SensitiveString),
           ServerSideEncryptionConfiguration: __S(624, __c39, 0),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -2214,7 +2214,7 @@ function __c33(j: number): any {
         S.Struct({
           DomainId: S.String,
           WatchlistId: S.String,
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateWatchlistRequest" });
@@ -2262,7 +2262,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Name: SensitiveString,
+          Name: S.String,
           Description: S.optional(SensitiveString),
           ServerSideEncryptionConfiguration: __S(624, __c39, 0),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -2294,7 +2294,7 @@ function __c39(j: number): any {
         S.Struct({
           DomainId: S.optional(S.String),
           Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
           DomainStatus: S.optional(S.String),
           ServerSideEncryptionConfiguration: S.optional(__S(624, __c39, 0)),
@@ -2330,7 +2330,7 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DomainId: S.String,
-          Name: SensitiveString,
+          Name: S.String,
           Description: S.optional(SensitiveString),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -2344,7 +2344,7 @@ function __c43(j: number): any {
         S.Struct({
           DomainId: S.optional(S.String),
           WatchlistId: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
           DefaultWatchlist: S.optional(S.Boolean),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),

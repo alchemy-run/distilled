@@ -275,12 +275,12 @@ export interface CreateAttendeeResponse {
 }
 export type ClientRequestToken = redacted.Redacted<string>;
 export type MediaRegion = string;
-export type ExternalMeetingId = redacted.Redacted<string>;
-export type Arn = redacted.Redacted<string>;
+export type ExternalMeetingId = string;
+export type Arn = string;
 export interface NotificationsConfiguration {
-  LambdaFunctionArn?: redacted.Redacted<string> | undefined;
-  SnsTopicArn?: redacted.Redacted<string> | undefined;
-  SqsQueueArn?: redacted.Redacted<string> | undefined;
+  LambdaFunctionArn?: string | undefined;
+  SnsTopicArn?: string | undefined;
+  SqsQueueArn?: string | undefined;
 }
 export type MeetingFeatureStatus = "AVAILABLE" | "UNAVAILABLE" | (string & {});
 export interface AudioFeatures {
@@ -319,7 +319,7 @@ export interface CreateMeetingRequest {
   ClientRequestToken?: redacted.Redacted<string> | undefined;
   MediaRegion: string;
   MeetingHostId?: redacted.Redacted<string> | undefined;
-  ExternalMeetingId: redacted.Redacted<string>;
+  ExternalMeetingId: string;
   NotificationsConfiguration?: NotificationsConfiguration | undefined;
   MeetingFeatures?: MeetingFeaturesConfiguration | undefined;
   PrimaryMeetingId?: string | undefined;
@@ -341,7 +341,7 @@ export type AmazonResourceName = string;
 export interface Meeting {
   MeetingId?: string | undefined;
   MeetingHostId?: redacted.Redacted<string> | undefined;
-  ExternalMeetingId?: redacted.Redacted<string> | undefined;
+  ExternalMeetingId?: string | undefined;
   MediaRegion?: string | undefined;
   MediaPlacement?: MediaPlacement | undefined;
   MeetingFeatures?: MeetingFeaturesConfiguration | undefined;
@@ -357,7 +357,7 @@ export interface CreateMeetingWithAttendeesRequest {
   ClientRequestToken?: redacted.Redacted<string> | undefined;
   MediaRegion: string;
   MeetingHostId?: redacted.Redacted<string> | undefined;
-  ExternalMeetingId: redacted.Redacted<string>;
+  ExternalMeetingId: string;
   MeetingFeatures?: MeetingFeaturesConfiguration | undefined;
   NotificationsConfiguration?: NotificationsConfiguration | undefined;
   Attendees: CreateAttendeeRequestItem[];
@@ -1443,7 +1443,7 @@ function __c9(j: number): any {
           ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
           MediaRegion: S.String,
           MeetingHostId: S.optional(SensitiveString),
-          ExternalMeetingId: SensitiveString,
+          ExternalMeetingId: S.String,
           NotificationsConfiguration: S.optional(__S(80, __c10, 0)),
           MeetingFeatures: S.optional(__S(91, __c11, 3)),
           PrimaryMeetingId: S.optional(S.String),
@@ -1459,9 +1459,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          LambdaFunctionArn: S.optional(SensitiveString),
-          SnsTopicArn: S.optional(SensitiveString),
-          SqsQueueArn: S.optional(SensitiveString),
+          LambdaFunctionArn: S.optional(S.String),
+          SnsTopicArn: S.optional(S.String),
+          SqsQueueArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "NotificationsConfiguration" });
   }
@@ -1507,7 +1507,7 @@ function __c11(j: number): any {
         S.Struct({
           MeetingId: S.optional(S.String),
           MeetingHostId: S.optional(SensitiveString),
-          ExternalMeetingId: S.optional(SensitiveString),
+          ExternalMeetingId: S.optional(S.String),
           MediaRegion: S.optional(S.String),
           MediaPlacement: S.optional(__S(92, __c11, 4)),
           MeetingFeatures: S.optional(__S(91, __c11, 3)),
@@ -1550,7 +1550,7 @@ function __c15(j: number): any {
           ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
           MediaRegion: S.String,
           MeetingHostId: S.optional(SensitiveString),
-          ExternalMeetingId: SensitiveString,
+          ExternalMeetingId: S.String,
           MeetingFeatures: S.optional(__S(91, __c11, 3)),
           NotificationsConfiguration: S.optional(__S(80, __c10, 0)),
           Attendees: __S(25, __c3, 1),

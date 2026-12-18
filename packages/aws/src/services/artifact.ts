@@ -204,7 +204,7 @@ export class ValidationException
     },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type InquiryName = redacted.Redacted<string>;
+export type InquiryName = string;
 export type LongStringAttribute = string;
 export type ShortStringAttribute = string;
 export type FileSectionList = string[];
@@ -221,7 +221,7 @@ export type TagKey = string;
 export type TagValue = string;
 export type TagsMap = { [key: string]: string | undefined };
 export interface CreateComplianceInquiryRequest {
-  name: redacted.Redacted<string>;
+  name: string;
   inquiryContent: InquiryContent;
   clientToken?: string | undefined;
   supportMode?: InquirySupportMode | undefined;
@@ -1597,7 +1597,7 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           inquiryContent: __S(137, __c17, 1),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           supportMode: S.optional(S.String),

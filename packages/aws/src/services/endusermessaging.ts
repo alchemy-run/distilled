@@ -216,14 +216,14 @@ export interface CreateBrandProfileOutput {
   updatedAt: Date;
   attributesCreated: number;
 }
-export type BrandProfileAttributeName = redacted.Redacted<string>;
+export type BrandProfileAttributeName = string;
 export type BrandProfileAttributeType = "TEXT" | "IMAGE" | "DOCUMENT" | (string & {});
 export type BrandProfileAttributeValue = redacted.Redacted<string>;
 export type AttachmentBody = redacted.Redacted<Uint8Array>;
 export type BrandProfileAttributeDescription = redacted.Redacted<string>;
 export type BrandProfileAttributeCategory = string;
 export interface BrandProfileAttributeInput {
-  attributeName: redacted.Redacted<string>;
+  attributeName: string;
   attributeType: BrandProfileAttributeType;
   attributeValue?: redacted.Redacted<string> | undefined;
   attachmentBody?: redacted.Redacted<Uint8Array> | undefined;
@@ -238,7 +238,7 @@ export interface CreateBrandProfileAttributesInput {
 }
 export type MediaDownloadUrl = redacted.Redacted<string>;
 export interface BrandProfileAttributeOutput {
-  attributeName: redacted.Redacted<string>;
+  attributeName: string;
   attributeType: BrandProfileAttributeType;
   mediaDownloadUrl?: redacted.Redacted<string> | undefined;
 }
@@ -356,11 +356,11 @@ export interface DeleteBrandProfileOutput {
 }
 export interface DeleteBrandProfileAttributeInput {
   brandProfileId: string;
-  attributeName: redacted.Redacted<string>;
+  attributeName: string;
 }
 export interface DeleteBrandProfileAttributeOutput {
   brandProfileId: string;
-  attributeName: redacted.Redacted<string>;
+  attributeName: string;
 }
 export type NotifyCodeConfigurationIdOrArn = string;
 export interface DeleteNotifyCodeConfigurationInput {
@@ -395,10 +395,10 @@ export interface GetBrandProfileOutput {
 }
 export interface GetBrandProfileAttributeInput {
   brandProfileId: string;
-  attributeName: redacted.Redacted<string>;
+  attributeName: string;
 }
 export interface GetBrandProfileAttributeOutput {
-  attributeName: redacted.Redacted<string>;
+  attributeName: string;
   attributeType: BrandProfileAttributeType;
   attributeValue?: redacted.Redacted<string> | undefined;
   description?: redacted.Redacted<string> | undefined;
@@ -477,7 +477,7 @@ export interface ListBrandProfileAttributesInput {
   maxResults?: number | undefined;
 }
 export interface BrandProfileAttributeSummary {
-  attributeName: redacted.Redacted<string>;
+  attributeName: string;
   attributeType: BrandProfileAttributeType;
   description?: redacted.Redacted<string> | undefined;
   category?: string | undefined;
@@ -622,14 +622,14 @@ export interface UpdateBrandProfileOutput {
 }
 export interface UpdateBrandProfileAttributeInput {
   brandProfileId: string;
-  attributeName: redacted.Redacted<string>;
+  attributeName: string;
   attributeValue?: redacted.Redacted<string> | undefined;
   attachmentBody?: Uint8Array | undefined;
   description?: redacted.Redacted<string> | undefined;
   category?: string | undefined;
 }
 export interface UpdateBrandProfileAttributeOutput {
-  attributeName: redacted.Redacted<string>;
+  attributeName: string;
   attributeType: BrandProfileAttributeType;
   attributeValue?: redacted.Redacted<string> | undefined;
   description?: redacted.Redacted<string> | undefined;
@@ -2144,7 +2144,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brandProfileId: S.String.pipe(T.HttpLabel("brandProfileId")),
-          attributeName: SensitiveString.pipe(T.HttpLabel("attributeName")),
+          attributeName: S.String.pipe(T.HttpLabel("attributeName")),
         }).pipe(
           T.all(
             T.Http({
@@ -2161,7 +2161,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteBrandProfileAttributeInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ brandProfileId: S.String, attributeName: SensitiveString }),
+        S.Struct({ brandProfileId: S.String, attributeName: S.String }),
       ).annotate({ identifier: "DeleteBrandProfileAttributeOutput" });
   }
 }
@@ -2270,7 +2270,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brandProfileId: S.String.pipe(T.HttpLabel("brandProfileId")),
-          attributeName: SensitiveString.pipe(T.HttpLabel("attributeName")),
+          attributeName: S.String.pipe(T.HttpLabel("attributeName")),
         }).pipe(
           T.all(
             T.Http({
@@ -2288,7 +2288,7 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributeName: SensitiveString,
+          attributeName: S.String,
           attributeType: S.String,
           attributeValue: S.optional(SensitiveString),
           description: S.optional(SensitiveString),
@@ -2444,7 +2444,7 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributeName: SensitiveString,
+          attributeName: S.String,
           attributeType: S.String,
           description: S.optional(SensitiveString),
           category: S.optional(S.String),
@@ -2701,7 +2701,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brandProfileId: S.String.pipe(T.HttpLabel("brandProfileId")),
-          attributeName: SensitiveString.pipe(T.HttpLabel("attributeName")),
+          attributeName: S.String.pipe(T.HttpLabel("attributeName")),
           attributeValue: S.optional(SensitiveString),
           attachmentBody: S.optional(T.Blob),
           description: S.optional(SensitiveString),
@@ -2723,7 +2723,7 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributeName: SensitiveString,
+          attributeName: S.String,
           attributeType: S.String,
           attributeValue: S.optional(SensitiveString),
           description: S.optional(SensitiveString),
@@ -2960,7 +2960,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributeName: SensitiveString,
+          attributeName: S.String,
           attributeType: S.String,
           attributeValue: S.optional(SensitiveString),
           attachmentBody: S.optional(SensitiveBlob),
@@ -2990,7 +2990,7 @@ function __c47(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          attributeName: SensitiveString,
+          attributeName: S.String,
           attributeType: S.String,
           mediaDownloadUrl: S.optional(SensitiveString),
         }),

@@ -3364,9 +3364,9 @@ export interface Statistics {
 export interface GetStatisticsResponse {
   statistics?: Statistics | undefined;
 }
-export type ConnectivityApiThingName = redacted.Redacted<string>;
+export type ConnectivityApiThingName = string;
 export interface GetThingConnectivityDataRequest {
-  thingName: redacted.Redacted<string>;
+  thingName: string;
   includeSocketInformation?: boolean | undefined;
 }
 export type DisconnectReasonValue =
@@ -3390,11 +3390,11 @@ export type SourceIp = redacted.Redacted<string>;
 export type SourcePort = number;
 export type TargetIp = redacted.Redacted<string>;
 export type TargetPort = number;
-export type VpcEndpointId = redacted.Redacted<string>;
+export type VpcEndpointId = string;
 export type KeepAliveDuration = number;
 export type SessionExpiry = number;
 export interface GetThingConnectivityDataResponse {
-  thingName?: redacted.Redacted<string> | undefined;
+  thingName?: string | undefined;
   connected?: boolean | undefined;
   timestamp?: Date | undefined;
   disconnectReason?: DisconnectReasonValue | undefined;
@@ -3402,7 +3402,7 @@ export interface GetThingConnectivityDataResponse {
   sourcePort?: number | undefined;
   targetIp?: redacted.Redacted<string> | undefined;
   targetPort?: number | undefined;
-  vpcEndpointId?: redacted.Redacted<string> | undefined;
+  vpcEndpointId?: string | undefined;
   keepAliveDuration?: number | undefined;
   cleanSession?: boolean | undefined;
   sessionExpiry?: number | undefined;
@@ -17910,7 +17910,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          thingName: SensitiveString.pipe(T.HttpLabel("thingName")),
+          thingName: S.String.pipe(T.HttpLabel("thingName")),
           includeSocketInformation: S.optional(S.Boolean),
         }).pipe(
           T.all(
@@ -17926,7 +17926,7 @@ function __c98(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          thingName: S.optional(SensitiveString),
+          thingName: S.optional(S.String),
           connected: S.optional(S.Boolean),
           timestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           disconnectReason: S.optional(S.String),
@@ -17934,7 +17934,7 @@ function __c98(j: number): any {
           sourcePort: S.optional(S.Number),
           targetIp: S.optional(SensitiveString),
           targetPort: S.optional(S.Number),
-          vpcEndpointId: S.optional(SensitiveString),
+          vpcEndpointId: S.optional(S.String),
           keepAliveDuration: S.optional(S.Number),
           cleanSession: S.optional(S.Boolean),
           sessionExpiry: S.optional(S.Number),

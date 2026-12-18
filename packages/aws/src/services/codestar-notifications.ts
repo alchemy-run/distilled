@@ -145,7 +145,7 @@ export class ValidationException
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type NotificationRuleName = redacted.Redacted<string>;
+export type NotificationRuleName = string;
 export type EventTypeId = string;
 export type EventTypeIds = string[];
 export type NotificationRuleResource = string;
@@ -163,7 +163,7 @@ export type TagValue = string;
 export type Tags = { [key: string]: string | undefined };
 export type NotificationRuleStatus = "ENABLED" | "DISABLED" | (string & {});
 export interface CreateNotificationRuleRequest {
-  Name: redacted.Redacted<string>;
+  Name: string;
   EventTypeIds: string[];
   Resource: string;
   Targets: Target[];
@@ -219,7 +219,7 @@ export type CreatedTimestamp = Date;
 export type LastModifiedTimestamp = Date;
 export interface DescribeNotificationRuleResult {
   Arn: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   EventTypes?: EventTypeSummary[] | undefined;
   Resource?: string | undefined;
   Targets?: TargetSummary[] | undefined;
@@ -331,7 +331,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResult {}
 export interface UpdateNotificationRuleRequest {
   Arn: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Status?: NotificationRuleStatus | undefined;
   EventTypeIds?: string[] | undefined;
   Targets?: Target[] | undefined;
@@ -738,7 +738,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.String,
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           EventTypes: S.optional(__S(13, __c3, 1)),
           Resource: S.optional(S.String),
           Targets: S.optional(__S(17, __c4, 1)),
@@ -948,7 +948,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.String,
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Status: S.optional(S.String),
           EventTypeIds: S.optional(__S(76, __c19, 0)),
           Targets: S.optional(__S(80, __c20, 0)),
@@ -971,7 +971,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Name: SensitiveString,
+          Name: S.String,
           EventTypeIds: __S(76, __c19, 0),
           Resource: S.String,
           Targets: __S(80, __c20, 0),

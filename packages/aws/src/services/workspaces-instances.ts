@@ -191,7 +191,7 @@ export interface AssociateVolumeResponse {}
 export type String64 = string;
 export type ClientToken = redacted.Redacted<string>;
 export type NonNegativeInteger = number;
-export type KmsKeyId = redacted.Redacted<string>;
+export type KmsKeyId = string;
 export type VolumeSizeInGB = number;
 export type SnapshotId = string;
 export type ResourceTypeEnum =
@@ -226,7 +226,7 @@ export interface CreateVolumeRequest {
   ClientToken?: redacted.Redacted<string> | undefined;
   Encrypted?: boolean | undefined;
   Iops?: number | undefined;
-  KmsKeyId?: redacted.Redacted<string> | undefined;
+  KmsKeyId?: string | undefined;
   SizeInGB?: number | undefined;
   SnapshotId?: string | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
@@ -239,7 +239,7 @@ export interface CreateVolumeResponse {
 export interface EbsBlockDevice {
   VolumeType?: VolumeTypeEnum | undefined;
   Encrypted?: boolean | undefined;
-  KmsKeyId?: redacted.Redacted<string> | undefined;
+  KmsKeyId?: string | undefined;
   Iops?: number | undefined;
   Throughput?: number | undefined;
   VolumeSize?: number | undefined;
@@ -1138,7 +1138,7 @@ function __c0(j: number): any {
         S.Struct({
           VolumeType: S.optional(S.String),
           Encrypted: S.optional(S.Boolean),
-          KmsKeyId: S.optional(SensitiveString),
+          KmsKeyId: S.optional(S.String),
           Iops: S.optional(S.Number),
           Throughput: S.optional(S.Number),
           VolumeSize: S.optional(S.Number),
@@ -1663,7 +1663,7 @@ function __c20(j: number): any {
           ClientToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
           Encrypted: S.optional(S.Boolean),
           Iops: S.optional(S.Number),
-          KmsKeyId: S.optional(SensitiveString),
+          KmsKeyId: S.optional(S.String),
           SizeInGB: S.optional(S.Number),
           SnapshotId: S.optional(S.String),
           TagSpecifications: S.optional(__S(673, __c21, 1)),

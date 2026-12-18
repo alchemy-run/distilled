@@ -385,17 +385,17 @@ export interface CreateCustomActionResult {
   CustomActionArn: string;
 }
 export type TeamsChannelId = string;
-export type TeamsChannelName = redacted.Redacted<string>;
+export type TeamsChannelName = string;
 export type UUID = string;
-export type TeamName = redacted.Redacted<string>;
+export type TeamName = string;
 export type GuardrailPolicyArn = string;
 export type GuardrailPolicyArnList = string[];
 export type BooleanAccountPreference = boolean;
 export interface CreateTeamsChannelConfigurationRequest {
   ChannelId: string;
-  ChannelName?: redacted.Redacted<string> | undefined;
+  ChannelName?: string | undefined;
   TeamId: string;
-  TeamName?: redacted.Redacted<string> | undefined;
+  TeamName?: string | undefined;
   TenantId: string;
   SnsTopicArns?: string[] | undefined;
   IamRoleArn: string;
@@ -407,9 +407,9 @@ export interface CreateTeamsChannelConfigurationRequest {
 }
 export interface TeamsChannelConfiguration {
   ChannelId: string;
-  ChannelName?: redacted.Redacted<string> | undefined;
+  ChannelName?: string | undefined;
   TeamId: string;
-  TeamName?: redacted.Redacted<string> | undefined;
+  TeamName?: string | undefined;
   TenantId: string;
   ChatConfigurationArn: string;
   IamRoleArn: string;
@@ -698,7 +698,7 @@ export interface UpdateCustomActionResult {
 export interface UpdateTeamsChannelConfigurationRequest {
   ChatConfigurationArn: string;
   ChannelId: string;
-  ChannelName?: redacted.Redacted<string> | undefined;
+  ChannelName?: string | undefined;
   SnsTopicArns?: string[] | undefined;
   IamRoleArn?: string | undefined;
   LoggingLevel?: string | undefined;
@@ -1936,9 +1936,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ChannelId: S.String,
-          ChannelName: S.optional(SensitiveString),
+          ChannelName: S.optional(S.String),
           TeamId: S.String,
-          TeamName: S.optional(SensitiveString),
+          TeamName: S.optional(S.String),
           TenantId: S.String,
           SnsTopicArns: S.optional(__S(32, __c4, 0)),
           IamRoleArn: S.String,
@@ -1967,9 +1967,9 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ChannelId: S.String,
-          ChannelName: S.optional(SensitiveString),
+          ChannelName: S.optional(S.String),
           TeamId: S.String,
-          TeamName: S.optional(SensitiveString),
+          TeamName: S.optional(S.String),
           TenantId: S.String,
           ChatConfigurationArn: S.String,
           IamRoleArn: S.String,
@@ -2732,7 +2732,7 @@ function __c44(j: number): any {
         S.Struct({
           ChatConfigurationArn: S.String,
           ChannelId: S.String,
-          ChannelName: S.optional(SensitiveString),
+          ChannelName: S.optional(S.String),
           SnsTopicArns: S.optional(__S(32, __c4, 0)),
           IamRoleArn: S.optional(S.String),
           LoggingLevel: S.optional(S.String),

@@ -205,28 +205,28 @@ export interface PipeSourceSqsQueueParameters {
 }
 export type SecretManagerArn = string;
 export type MQBrokerAccessCredentials = { BasicAuth: string };
-export type MQBrokerQueueName = redacted.Redacted<string>;
+export type MQBrokerQueueName = string;
 export interface PipeSourceActiveMQBrokerParameters {
   Credentials: MQBrokerAccessCredentials;
-  QueueName: redacted.Redacted<string>;
+  QueueName: string;
   BatchSize?: number | undefined;
   MaximumBatchingWindowInSeconds?: number | undefined;
 }
 export type URI = redacted.Redacted<string>;
 export interface PipeSourceRabbitMQBrokerParameters {
   Credentials: MQBrokerAccessCredentials;
-  QueueName: redacted.Redacted<string>;
+  QueueName: string;
   VirtualHost?: redacted.Redacted<string> | undefined;
   BatchSize?: number | undefined;
   MaximumBatchingWindowInSeconds?: number | undefined;
 }
-export type KafkaTopicName = redacted.Redacted<string>;
+export type KafkaTopicName = string;
 export type MSKStartPosition = string;
 export type MSKAccessCredentials =
   | { SaslScram512Auth: string; ClientCertificateTlsAuth?: undefined }
   | { SaslScram512Auth?: undefined; ClientCertificateTlsAuth: string };
 export interface PipeSourceManagedStreamingKafkaParameters {
-  TopicName: redacted.Redacted<string>;
+  TopicName: string;
   StartingPosition?: string | undefined;
   BatchSize?: number | undefined;
   MaximumBatchingWindowInSeconds?: number | undefined;
@@ -261,16 +261,16 @@ export type SelfManagedKafkaAccessConfigurationCredentials =
       SaslScram256Auth?: undefined;
       ClientCertificateTlsAuth: string;
     };
-export type SubnetId = redacted.Redacted<string>;
-export type SubnetIds = redacted.Redacted<string>[];
-export type SecurityGroupId = redacted.Redacted<string>;
-export type SecurityGroupIds = redacted.Redacted<string>[];
+export type SubnetId = string;
+export type SubnetIds = string[];
+export type SecurityGroupId = string;
+export type SecurityGroupIds = string[];
 export interface SelfManagedKafkaAccessConfigurationVpc {
-  Subnets?: redacted.Redacted<string>[] | undefined;
-  SecurityGroup?: redacted.Redacted<string>[] | undefined;
+  Subnets?: string[] | undefined;
+  SecurityGroup?: string[] | undefined;
 }
 export interface PipeSourceSelfManagedKafkaParameters {
-  TopicName: redacted.Redacted<string>;
+  TopicName: string;
   StartingPosition?: string | undefined;
   AdditionalBootstrapServers?: redacted.Redacted<string>[] | undefined;
   BatchSize?: number | undefined;
@@ -360,7 +360,7 @@ export interface PlacementStrategy {
 }
 export type PlacementStrategies = PlacementStrategy[];
 export type PropagateTags = string;
-export type ReferenceId = redacted.Redacted<string>;
+export type ReferenceId = string;
 export type StringList = string[];
 export interface EcsEnvironmentVariable {
   name?: string | undefined;
@@ -428,7 +428,7 @@ export interface PipeTargetEcsTaskParameters {
   PlacementConstraints?: PlacementConstraint[] | undefined;
   PlacementStrategy?: PlacementStrategy[] | undefined;
   PropagateTags?: string | undefined;
-  ReferenceId?: redacted.Redacted<string> | undefined;
+  ReferenceId?: string | undefined;
   Overrides?: EcsTaskOverride | undefined;
   Tags?: Tag[] | undefined;
 }
@@ -473,11 +473,11 @@ export interface PipeTargetBatchJobParameters {
   DependsOn?: BatchJobDependency[] | undefined;
   Parameters?: { [key: string]: string | undefined } | undefined;
 }
-export type MessageGroupId = redacted.Redacted<string>;
-export type MessageDeduplicationId = redacted.Redacted<string>;
+export type MessageGroupId = string;
+export type MessageDeduplicationId = string;
 export interface PipeTargetSqsQueueParameters {
-  MessageGroupId?: redacted.Redacted<string> | undefined;
-  MessageDeduplicationId?: redacted.Redacted<string> | undefined;
+  MessageGroupId?: string | undefined;
+  MessageDeduplicationId?: string | undefined;
 }
 export interface PipeTargetHttpParameters {
   PathParameterValues?: redacted.Redacted<string>[] | undefined;
@@ -487,34 +487,34 @@ export interface PipeTargetHttpParameters {
 export type SecretManagerArnOrJsonPath = string;
 export type Database = redacted.Redacted<string>;
 export type DbUser = redacted.Redacted<string>;
-export type StatementName = redacted.Redacted<string>;
+export type StatementName = string;
 export type Sql = redacted.Redacted<string>;
 export type Sqls = redacted.Redacted<string>[];
 export interface PipeTargetRedshiftDataParameters {
   SecretManagerArn?: string | undefined;
   Database: redacted.Redacted<string>;
   DbUser?: redacted.Redacted<string> | undefined;
-  StatementName?: redacted.Redacted<string> | undefined;
+  StatementName?: string | undefined;
   WithEvent?: boolean | undefined;
   Sqls: redacted.Redacted<string>[];
 }
-export type SageMakerPipelineParameterName = redacted.Redacted<string>;
+export type SageMakerPipelineParameterName = string;
 export type SageMakerPipelineParameterValue = redacted.Redacted<string>;
 export interface SageMakerPipelineParameter {
-  Name: redacted.Redacted<string>;
+  Name: string;
   Value: redacted.Redacted<string>;
 }
 export type SageMakerPipelineParameterList = SageMakerPipelineParameter[];
 export interface PipeTargetSageMakerPipelineParameters {
   PipelineParameterList?: SageMakerPipelineParameter[] | undefined;
 }
-export type EventBridgeEndpointId = redacted.Redacted<string>;
+export type EventBridgeEndpointId = string;
 export type EventBridgeDetailType = redacted.Redacted<string>;
 export type EventBridgeEventSource = redacted.Redacted<string>;
 export type EventBridgeEventResourceList = string[];
 export type JsonPath = string;
 export interface PipeTargetEventBridgeEventBusParameters {
-  EndpointId?: redacted.Redacted<string> | undefined;
+  EndpointId?: string | undefined;
   DetailType?: redacted.Redacted<string> | undefined;
   Source?: redacted.Redacted<string> | undefined;
   Resources?: string[] | undefined;
@@ -1478,7 +1478,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Credentials: __S(453, __c14, 5),
-          QueueName: SensitiveString,
+          QueueName: S.String,
           BatchSize: S.optional(S.Number),
           MaximumBatchingWindowInSeconds: S.optional(S.Number),
         }),
@@ -1487,7 +1487,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Credentials: __S(453, __c14, 5),
-          QueueName: SensitiveString,
+          QueueName: S.String,
           VirtualHost: S.optional(SensitiveString),
           BatchSize: S.optional(S.Number),
           MaximumBatchingWindowInSeconds: S.optional(S.Number),
@@ -1496,7 +1496,7 @@ function __c11(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          TopicName: SensitiveString,
+          TopicName: S.String,
           StartingPosition: S.optional(S.String),
           BatchSize: S.optional(S.Number),
           MaximumBatchingWindowInSeconds: S.optional(S.Number),
@@ -1507,7 +1507,7 @@ function __c11(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          TopicName: SensitiveString,
+          TopicName: S.String,
           StartingPosition: S.optional(S.String),
           AdditionalBootstrapServers: S.optional(__S(455, __c14, 7)),
           BatchSize: S.optional(S.Number),
@@ -1587,8 +1587,8 @@ function __c14(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Subnets: S.optional(__S(455, __c14, 7)),
-          SecurityGroup: S.optional(__S(455, __c14, 7)),
+          Subnets: S.optional(__S(416, __c13, 0)),
+          SecurityGroup: S.optional(__S(416, __c13, 0)),
         }),
       ).annotate({ identifier: "SelfManagedKafkaAccessConfigurationVpc" });
     case 10:
@@ -1722,7 +1722,7 @@ function __c15(j: number): any {
           PlacementConstraints: S.optional(__S(467, __c14, 19)),
           PlacementStrategy: S.optional(__S(469, __c14, 21)),
           PropagateTags: S.optional(S.String),
-          ReferenceId: S.optional(SensitiveString),
+          ReferenceId: S.optional(S.String),
           Overrides: S.optional(__S(479, __c14, 31)),
           Tags: S.optional(__S(481, __c15, 1)),
         }),
@@ -1779,8 +1779,8 @@ function __c15(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          MessageGroupId: S.optional(SensitiveString),
-          MessageDeduplicationId: S.optional(SensitiveString),
+          MessageGroupId: S.optional(S.String),
+          MessageDeduplicationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PipeTargetSqsQueueParameters" });
     case 15:
@@ -1789,13 +1789,13 @@ function __c15(j: number): any {
           SecretManagerArn: S.optional(S.String),
           Database: SensitiveString,
           DbUser: S.optional(SensitiveString),
-          StatementName: S.optional(SensitiveString),
+          StatementName: S.optional(S.String),
           WithEvent: S.optional(S.Boolean),
           Sqls: __S(455, __c14, 7),
         }),
       ).annotate({ identifier: "PipeTargetRedshiftDataParameters" });
     case 16:
-      return S.suspend(() => S.Struct({ Name: SensitiveString, Value: SensitiveString })).annotate({
+      return S.suspend(() => S.Struct({ Name: S.String, Value: SensitiveString })).annotate({
         identifier: "SageMakerPipelineParameter",
       });
     case 17:
@@ -1807,7 +1807,7 @@ function __c15(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          EndpointId: S.optional(SensitiveString),
+          EndpointId: S.optional(S.String),
           DetailType: S.optional(SensitiveString),
           Source: S.optional(SensitiveString),
           Resources: S.optional(__S(416, __c13, 0)),

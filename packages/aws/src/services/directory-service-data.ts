@@ -242,13 +242,13 @@ export interface DescribeGroupRequest {
   SAMAccountName: string;
   OtherAttributes?: string[] | undefined;
 }
-export type DistinguishedName = redacted.Redacted<string>;
+export type DistinguishedName = string;
 export interface DescribeGroupResult {
   DirectoryId?: string | undefined;
   Realm?: string | undefined;
   SID?: string | undefined;
   SAMAccountName?: string | undefined;
-  DistinguishedName?: redacted.Redacted<string> | undefined;
+  DistinguishedName?: string | undefined;
   GroupType?: GroupType | undefined;
   GroupScope?: GroupScope | undefined;
   OtherAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
@@ -265,7 +265,7 @@ export interface DescribeUserResult {
   Realm?: string | undefined;
   SID?: string | undefined;
   SAMAccountName?: string | undefined;
-  DistinguishedName?: redacted.Redacted<string> | undefined;
+  DistinguishedName?: string | undefined;
   UserPrincipalName?: redacted.Redacted<string> | undefined;
   EmailAddress?: redacted.Redacted<string> | undefined;
   GivenName?: redacted.Redacted<string> | undefined;
@@ -377,7 +377,7 @@ export interface SearchGroupsRequest {
 export interface Group {
   SID?: string | undefined;
   SAMAccountName: string;
-  DistinguishedName?: redacted.Redacted<string> | undefined;
+  DistinguishedName?: string | undefined;
   GroupType?: GroupType | undefined;
   GroupScope?: GroupScope | undefined;
   OtherAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
@@ -400,7 +400,7 @@ export interface SearchUsersRequest {
 export interface User {
   SID?: string | undefined;
   SAMAccountName: string;
-  DistinguishedName?: redacted.Redacted<string> | undefined;
+  DistinguishedName?: string | undefined;
   UserPrincipalName?: redacted.Redacted<string> | undefined;
   EmailAddress?: redacted.Redacted<string> | undefined;
   GivenName?: redacted.Redacted<string> | undefined;
@@ -1233,7 +1233,7 @@ function __c2(j: number): any {
           Realm: S.optional(S.String),
           SID: S.optional(S.String),
           SAMAccountName: S.optional(S.String),
-          DistinguishedName: S.optional(SensitiveString),
+          DistinguishedName: S.optional(S.String),
           GroupType: S.optional(S.String),
           GroupScope: S.optional(S.String),
           OtherAttributes: S.optional(__S(78, __c19, 2)),
@@ -1275,7 +1275,7 @@ function __c4(j: number): any {
           Realm: S.optional(S.String),
           SID: S.optional(S.String),
           SAMAccountName: S.optional(S.String),
-          DistinguishedName: S.optional(SensitiveString),
+          DistinguishedName: S.optional(S.String),
           UserPrincipalName: S.optional(SensitiveString),
           EmailAddress: S.optional(SensitiveString),
           GivenName: S.optional(SensitiveString),
@@ -1527,7 +1527,7 @@ function __c12(j: number): any {
         S.Struct({
           SID: S.optional(S.String),
           SAMAccountName: S.String,
-          DistinguishedName: S.optional(SensitiveString),
+          DistinguishedName: S.optional(S.String),
           GroupType: S.optional(S.String),
           GroupScope: S.optional(S.String),
           OtherAttributes: S.optional(__S(78, __c19, 2)),
@@ -1574,7 +1574,7 @@ function __c13(j: number): any {
         S.Struct({
           SID: S.optional(S.String),
           SAMAccountName: S.String,
-          DistinguishedName: S.optional(SensitiveString),
+          DistinguishedName: S.optional(S.String),
           UserPrincipalName: S.optional(SensitiveString),
           EmailAddress: S.optional(SensitiveString),
           GivenName: S.optional(SensitiveString),

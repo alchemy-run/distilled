@@ -203,10 +203,10 @@ export interface StaticPolicyDefinitionDetail {
 }
 export type PolicyTemplateId = string;
 export type EntityType = redacted.Redacted<string>;
-export type EntityId = redacted.Redacted<string>;
+export type EntityId = string;
 export interface EntityIdentifier {
   entityType: redacted.Redacted<string>;
-  entityId: redacted.Redacted<string>;
+  entityId: string;
 }
 export interface TemplateLinkedPolicyDefinitionDetail {
   policyTemplateId: string;
@@ -512,10 +512,10 @@ export type EntitiesDefinition =
   | { entityList: EntityItem[]; cedarJson?: undefined }
   | { entityList?: undefined; cedarJson: redacted.Redacted<string> };
 export type ActionType = redacted.Redacted<string>;
-export type ActionId = redacted.Redacted<string>;
+export type ActionId = string;
 export interface ActionIdentifier {
   actionType: redacted.Redacted<string>;
-  actionId: redacted.Redacted<string>;
+  actionId: string;
 }
 export type ContextMap = { [key: string]: AttributeValue | undefined };
 export type ContextDefinition =
@@ -579,15 +579,15 @@ export interface BatchIsAuthorizedWithTokenOutput {
 }
 export type IdempotencyToken = string;
 export type UserPoolArn = string;
-export type ClientId = redacted.Redacted<string>;
-export type ClientIds = redacted.Redacted<string>[];
+export type ClientId = string;
+export type ClientIds = string[];
 export type GroupEntityType = redacted.Redacted<string>;
 export interface CognitoGroupConfiguration {
   groupEntityType: redacted.Redacted<string>;
 }
 export interface CognitoUserPoolConfiguration {
   userPoolArn: string;
-  clientIds?: redacted.Redacted<string>[] | undefined;
+  clientIds?: string[] | undefined;
   groupConfiguration?: CognitoGroupConfiguration | undefined;
 }
 export type Issuer = string;
@@ -605,7 +605,7 @@ export interface OpenIdConnectAccessTokenConfiguration {
 }
 export interface OpenIdConnectIdentityTokenConfiguration {
   principalIdClaim?: redacted.Redacted<string> | undefined;
-  clientIds?: redacted.Redacted<string>[] | undefined;
+  clientIds?: string[] | undefined;
 }
 export type OpenIdConnectTokenSelection =
   | { accessTokenOnly: OpenIdConnectAccessTokenConfiguration; identityTokenOnly?: undefined }
@@ -763,7 +763,7 @@ export interface GetIdentitySourceInput {
 export type DiscoveryUrl = string;
 export type OpenIdIssuer = "COGNITO" | (string & {});
 export interface IdentitySourceDetails {
-  clientIds?: redacted.Redacted<string>[] | undefined;
+  clientIds?: string[] | undefined;
   userPoolArn?: string | undefined;
   discoveryUrl?: string | undefined;
   openIdIssuer?: OpenIdIssuer | undefined;
@@ -773,7 +773,7 @@ export interface CognitoGroupConfigurationDetail {
 }
 export interface CognitoUserPoolConfigurationDetail {
   userPoolArn: string;
-  clientIds: redacted.Redacted<string>[];
+  clientIds: string[];
   issuer: string;
   groupConfiguration?: CognitoGroupConfigurationDetail | undefined;
 }
@@ -787,7 +787,7 @@ export interface OpenIdConnectAccessTokenConfigurationDetail {
 }
 export interface OpenIdConnectIdentityTokenConfigurationDetail {
   principalIdClaim?: redacted.Redacted<string> | undefined;
-  clientIds?: redacted.Redacted<string>[] | undefined;
+  clientIds?: string[] | undefined;
 }
 export type OpenIdConnectTokenSelectionDetail =
   | { accessTokenOnly: OpenIdConnectAccessTokenConfigurationDetail; identityTokenOnly?: undefined }
@@ -938,7 +938,7 @@ export interface ListIdentitySourcesInput {
   filters?: IdentitySourceFilter[] | undefined;
 }
 export interface IdentitySourceItemDetails {
-  clientIds?: redacted.Redacted<string>[] | undefined;
+  clientIds?: string[] | undefined;
   userPoolArn?: string | undefined;
   discoveryUrl?: string | undefined;
   openIdIssuer?: OpenIdIssuer | undefined;
@@ -948,7 +948,7 @@ export interface CognitoGroupConfigurationItem {
 }
 export interface CognitoUserPoolConfigurationItem {
   userPoolArn: string;
-  clientIds: redacted.Redacted<string>[];
+  clientIds: string[];
   issuer: string;
   groupConfiguration?: CognitoGroupConfigurationItem | undefined;
 }
@@ -962,7 +962,7 @@ export interface OpenIdConnectAccessTokenConfigurationItem {
 }
 export interface OpenIdConnectIdentityTokenConfigurationItem {
   principalIdClaim?: redacted.Redacted<string> | undefined;
-  clientIds?: redacted.Redacted<string>[] | undefined;
+  clientIds?: string[] | undefined;
 }
 export type OpenIdConnectTokenSelectionItem =
   | { accessTokenOnly: OpenIdConnectAccessTokenConfigurationItem; identityTokenOnly?: undefined }
@@ -1129,7 +1129,7 @@ export interface UpdateCognitoGroupConfiguration {
 }
 export interface UpdateCognitoUserPoolConfiguration {
   userPoolArn: string;
-  clientIds?: redacted.Redacted<string>[] | undefined;
+  clientIds?: string[] | undefined;
   groupConfiguration?: UpdateCognitoGroupConfiguration | undefined;
 }
 export interface UpdateOpenIdConnectGroupConfiguration {
@@ -1142,7 +1142,7 @@ export interface UpdateOpenIdConnectAccessTokenConfiguration {
 }
 export interface UpdateOpenIdConnectIdentityTokenConfiguration {
   principalIdClaim?: redacted.Redacted<string> | undefined;
-  clientIds?: redacted.Redacted<string>[] | undefined;
+  clientIds?: string[] | undefined;
 }
 export type UpdateOpenIdConnectTokenSelection =
   | { accessTokenOnly: UpdateOpenIdConnectAccessTokenConfiguration; identityTokenOnly?: undefined }
@@ -1382,7 +1382,7 @@ export const createIdentitySource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<CreateIdentitySourceInput>,
-  output: __S(291, __c9, 3) as any as S.Schema<CreateIdentitySourceOutput>,
+  output: __S(259, __c8, 3) as any as S.Schema<CreateIdentitySourceOutput>,
   errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1423,8 +1423,8 @@ export const createPolicy: API.OperationMethod<
   CreatePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<CreatePolicyInput>,
-  output: __S(384, __c12, 0) as any as S.Schema<CreatePolicyOutput>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreatePolicyInput>,
+  output: __S(352, __c11, 0) as any as S.Schema<CreatePolicyOutput>,
   errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1460,8 +1460,8 @@ export const createPolicyStore: API.OperationMethod<
   CreatePolicyStoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(418, __c13, 2) as any as S.Schema<CreatePolicyStoreInput>,
-  output: __S(512, __c16, 0) as any as S.Schema<CreatePolicyStoreOutput>,
+  input: __S(386, __c12, 2) as any as S.Schema<CreatePolicyStoreInput>,
+  output: __S(480, __c15, 0) as any as S.Schema<CreatePolicyStoreOutput>,
   errors: [ConflictException, ServiceQuotaExceededException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1498,8 +1498,8 @@ export const createPolicyStoreAlias: API.OperationMethod<
   CreatePolicyStoreAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreatePolicyStoreAliasInput>,
-  output: __S(545, __c17, 1) as any as S.Schema<CreatePolicyStoreAliasOutput>,
+  input: __S(512, __c16, 0) as any as S.Schema<CreatePolicyStoreAliasInput>,
+  output: __S(513, __c16, 1) as any as S.Schema<CreatePolicyStoreAliasOutput>,
   errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1534,8 +1534,8 @@ export const createPolicyTemplate: API.OperationMethod<
   CreatePolicyTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<CreatePolicyTemplateInput>,
-  output: __S(608, __c19, 0) as any as S.Schema<CreatePolicyTemplateOutput>,
+  input: __S(544, __c17, 0) as any as S.Schema<CreatePolicyTemplateInput>,
+  output: __S(576, __c18, 0) as any as S.Schema<CreatePolicyTemplateOutput>,
   errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1567,8 +1567,8 @@ export const deleteIdentitySource: API.OperationMethod<
   DeleteIdentitySourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DeleteIdentitySourceInput>,
-  output: __S(672, __c21, 0) as any as S.Schema<DeleteIdentitySourceOutput>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteIdentitySourceInput>,
+  output: __S(640, __c20, 0) as any as S.Schema<DeleteIdentitySourceOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1602,8 +1602,8 @@ export const deletePolicy: API.OperationMethod<
   DeletePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DeletePolicyInput>,
-  output: __S(672, __c21, 0) as any as S.Schema<DeletePolicyOutput>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeletePolicyInput>,
+  output: __S(640, __c20, 0) as any as S.Schema<DeletePolicyOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1636,8 +1636,8 @@ export const deletePolicyStore: API.OperationMethod<
   DeletePolicyStoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<DeletePolicyStoreInput>,
-  output: __S(672, __c21, 0) as any as S.Schema<DeletePolicyStoreOutput>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeletePolicyStoreInput>,
+  output: __S(640, __c20, 0) as any as S.Schema<DeletePolicyStoreOutput>,
   errors: [InvalidStateException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1677,8 +1677,8 @@ export const deletePolicyStoreAlias: API.OperationMethod<
   DeletePolicyStoreAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeletePolicyStoreAliasInput>,
-  output: __S(672, __c21, 0) as any as S.Schema<DeletePolicyStoreAliasOutput>,
+  input: __S(736, __c23, 0) as any as S.Schema<DeletePolicyStoreAliasInput>,
+  output: __S(640, __c20, 0) as any as S.Schema<DeletePolicyStoreAliasOutput>,
   errors: [InvalidStateException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1712,8 +1712,8 @@ export const deletePolicyTemplate: API.OperationMethod<
   DeletePolicyTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeletePolicyTemplateInput>,
-  output: __S(672, __c21, 0) as any as S.Schema<DeletePolicyTemplateOutput>,
+  input: __S(768, __c24, 0) as any as S.Schema<DeletePolicyTemplateInput>,
+  output: __S(640, __c20, 0) as any as S.Schema<DeletePolicyTemplateOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1744,8 +1744,8 @@ export const getIdentitySource: API.OperationMethod<
   GetIdentitySourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetIdentitySourceInput>,
-  output: __S(868, __c27, 4) as any as S.Schema<GetIdentitySourceOutput>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetIdentitySourceInput>,
+  output: __S(836, __c26, 4) as any as S.Schema<GetIdentitySourceOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1776,8 +1776,8 @@ export const getPolicy: API.OperationMethod<
   GetPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetPolicyInput>,
-  output: __S(897, __c28, 1) as any as S.Schema<GetPolicyOutput>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetPolicyInput>,
+  output: __S(865, __c27, 1) as any as S.Schema<GetPolicyOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1808,8 +1808,8 @@ export const getPolicyStore: API.OperationMethod<
   GetPolicyStoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetPolicyStoreInput>,
-  output: __S(931, __c29, 3) as any as S.Schema<GetPolicyStoreOutput>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetPolicyStoreInput>,
+  output: __S(899, __c28, 3) as any as S.Schema<GetPolicyStoreOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1840,8 +1840,8 @@ export const getPolicyStoreAlias: API.OperationMethod<
   GetPolicyStoreAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetPolicyStoreAliasInput>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetPolicyStoreAliasOutput>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetPolicyStoreAliasInput>,
+  output: __S(960, __c30, 0) as any as S.Schema<GetPolicyStoreAliasOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1872,8 +1872,8 @@ export const getPolicyTemplate: API.OperationMethod<
   GetPolicyTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetPolicyTemplateInput>,
-  output: __S(1025, __c32, 1) as any as S.Schema<GetPolicyTemplateOutput>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetPolicyTemplateInput>,
+  output: __S(993, __c31, 1) as any as S.Schema<GetPolicyTemplateOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1904,8 +1904,8 @@ export const getSchema: API.OperationMethod<
   GetSchemaError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetSchemaInput>,
-  output: __S(1057, __c33, 1) as any as S.Schema<GetSchemaOutput>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetSchemaInput>,
+  output: __S(1025, __c32, 1) as any as S.Schema<GetSchemaOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2273,7 +2273,7 @@ export const tagResource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<TagResourceInput>,
-  output: __S(672, __c21, 0) as any as S.Schema<TagResourceOutput>,
+  output: __S(640, __c20, 0) as any as S.Schema<TagResourceOutput>,
   errors: [ResourceNotFoundException, TooManyTagsException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2305,7 +2305,7 @@ export const untagResource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<UntagResourceInput>,
-  output: __S(672, __c21, 0) as any as S.Schema<UntagResourceOutput>,
+  output: __S(640, __c20, 0) as any as S.Schema<UntagResourceOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2340,7 +2340,7 @@ export const updateIdentitySource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<UpdateIdentitySourceInput>,
-  output: __S(291, __c9, 3) as any as S.Schema<UpdateIdentitySourceOutput>,
+  output: __S(259, __c8, 3) as any as S.Schema<UpdateIdentitySourceOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2396,7 +2396,7 @@ export const updatePolicy: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1473, __c46, 1) as any as S.Schema<UpdatePolicyInput>,
-  output: __S(384, __c12, 0) as any as S.Schema<UpdatePolicyOutput>,
+  output: __S(352, __c11, 0) as any as S.Schema<UpdatePolicyOutput>,
   errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2431,7 +2431,7 @@ export const updatePolicyStore: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<UpdatePolicyStoreInput>,
-  output: __S(512, __c16, 0) as any as S.Schema<UpdatePolicyStoreOutput>,
+  output: __S(480, __c15, 0) as any as S.Schema<UpdatePolicyStoreOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2468,7 +2468,7 @@ export const updatePolicyTemplate: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<UpdatePolicyTemplateInput>,
-  output: __S(608, __c19, 0) as any as S.Schema<UpdatePolicyTemplateOutput>,
+  output: __S(576, __c18, 0) as any as S.Schema<UpdatePolicyTemplateOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2536,7 +2536,7 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ actionType: SensitiveString, actionId: SensitiveString }),
+        S.Struct({ actionType: SensitiveString, actionId: S.String }),
       ).annotate({ identifier: "ActionIdentifier" });
   }
 }
@@ -2703,7 +2703,7 @@ function __c5(j: number): any {
         S.Struct({
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           policyStoreId: S.String,
-          configuration: __S(290, __c9, 2),
+          configuration: __S(258, __c8, 2),
           principalEntityType: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateIdentitySourceInput" });
@@ -2712,16 +2712,10 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(SensitiveString);
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2731,7 +2725,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           principalIdClaim: S.optional(SensitiveString),
-          audiences: S.optional(__S(224, __c7, 0)),
+          audiences: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "OpenIdConnectAccessTokenConfiguration" });
     case 2:
@@ -2743,21 +2737,21 @@ function __c8(j: number): any {
       ).annotate({ identifier: "OpenIdConnectIdentityTokenConfiguration" });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ accessTokenOnly: __S(257, __c8, 1) }),
-        /*@__PURE__*/ S.Struct({ identityTokenOnly: __S(258, __c8, 2) }),
+        /*@__PURE__*/ S.Struct({ accessTokenOnly: __S(225, __c7, 1) }),
+        /*@__PURE__*/ S.Struct({ identityTokenOnly: __S(226, __c7, 2) }),
       ]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           issuer: S.String,
           entityIdPrefix: S.optional(SensitiveString),
-          groupConfiguration: S.optional(__S(256, __c8, 0)),
-          tokenSelection: __S(259, __c8, 3),
+          groupConfiguration: S.optional(__S(224, __c7, 0)),
+          tokenSelection: __S(227, __c7, 3),
         }),
       ).annotate({ identifier: "OpenIdConnectConfiguration" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ groupEntityType: SensitiveString })).annotate({
@@ -2768,13 +2762,13 @@ function __c9(j: number): any {
         S.Struct({
           userPoolArn: S.String,
           clientIds: S.optional(__S(192, __c6, 0)),
-          groupConfiguration: S.optional(__S(288, __c9, 0)),
+          groupConfiguration: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "CognitoUserPoolConfiguration" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ cognitoUserPoolConfiguration: __S(289, __c9, 1) }),
-        /*@__PURE__*/ S.Struct({ openIdConnectConfiguration: __S(260, __c8, 4) }),
+        /*@__PURE__*/ S.Struct({ cognitoUserPoolConfiguration: __S(257, __c8, 1) }),
+        /*@__PURE__*/ S.Struct({ openIdConnectConfiguration: __S(228, __c7, 4) }),
       ]);
     case 3:
       return S.suspend(() =>
@@ -2787,7 +2781,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateIdentitySourceOutput" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2800,13 +2794,13 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreatePolicyInput" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(64, __c2, 0));
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2816,7 +2810,7 @@ function __c12(j: number): any {
           policyType: S.String,
           principal: S.optional(__S(1632, __c51, 0)),
           resource: S.optional(__S(1632, __c51, 0)),
-          actions: S.optional(__S(352, __c11, 0)),
+          actions: S.optional(__S(320, __c10, 0)),
           createdDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastUpdatedDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           effect: S.optional(S.String),
@@ -2824,37 +2818,37 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreatePolicyOutput" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ key: S.String, encryptionContext: S.optional(__S(448, __c14, 0)) }),
+        S.Struct({ key: S.String, encryptionContext: S.optional(__S(416, __c13, 0)) }),
       ).annotate({ identifier: "KmsEncryptionSettings" });
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ kmsEncryptionSettings: __S(416, __c13, 0) }),
+        /*@__PURE__*/ S.Struct({ kmsEncryptionSettings: __S(384, __c12, 0) }),
         /*@__PURE__*/ S.Struct({ default: /*@__PURE__*/ S.Struct({}) }),
       ]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          validationSettings: __S(480, __c15, 0),
+          validationSettings: __S(448, __c14, 0),
           description: S.optional(SensitiveString),
           deletionProtection: S.optional(S.String),
-          encryptionSettings: S.optional(__S(417, __c13, 1)),
-          tags: S.optional(__S(448, __c14, 0)),
+          encryptionSettings: S.optional(__S(385, __c12, 1)),
+          tags: S.optional(__S(416, __c13, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreatePolicyStoreInput" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ mode: S.String })).annotate({
@@ -2862,7 +2856,7 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2875,7 +2869,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreatePolicyStoreOutput" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2894,7 +2888,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreatePolicyStoreAliasOutput" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2908,7 +2902,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreatePolicyTemplateInput" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2921,7 +2915,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreatePolicyTemplateOutput" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2931,13 +2925,13 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteIdentitySourceInput" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteIdentitySourceOutput" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2947,7 +2941,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeletePolicyInput" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2957,7 +2951,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeletePolicyStoreInput" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2967,7 +2961,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeletePolicyStoreAliasInput" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2977,7 +2971,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeletePolicyTemplateInput" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2987,7 +2981,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetIdentitySourceInput" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3008,29 +3002,29 @@ function __c27(j: number): any {
           userPoolArn: S.String,
           clientIds: __S(192, __c6, 0),
           issuer: S.String,
-          groupConfiguration: S.optional(__S(865, __c27, 1)),
+          groupConfiguration: S.optional(__S(833, __c26, 1)),
         }),
       ).annotate({ identifier: "CognitoUserPoolConfigurationDetail" });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ cognitoUserPoolConfiguration: __S(866, __c27, 2) }),
-        /*@__PURE__*/ S.Struct({ openIdConnectConfiguration: __S(260, __c8, 4) }),
+        /*@__PURE__*/ S.Struct({ cognitoUserPoolConfiguration: __S(834, __c26, 2) }),
+        /*@__PURE__*/ S.Struct({ openIdConnectConfiguration: __S(228, __c7, 4) }),
       ]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           createdDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          details: S.optional(__S(864, __c27, 0)),
+          details: S.optional(__S(832, __c26, 0)),
           identitySourceId: S.String,
           lastUpdatedDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           policyStoreId: S.String,
           principalEntityType: SensitiveString,
-          configuration: S.optional(__S(867, __c27, 3)),
+          configuration: S.optional(__S(835, __c26, 3)),
         }),
       ).annotate({ identifier: "GetIdentitySourceOutput" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3046,7 +3040,7 @@ function __c28(j: number): any {
           policyType: S.String,
           principal: S.optional(__S(1632, __c51, 0)),
           resource: S.optional(__S(1632, __c51, 0)),
-          actions: S.optional(__S(352, __c11, 0)),
+          actions: S.optional(__S(320, __c10, 0)),
           definition: __S(1664, __c52, 0),
           createdDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastUpdatedDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -3056,7 +3050,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetPolicyOutput" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3066,11 +3060,11 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetPolicyStoreInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ key: S.String, encryptionContext: __S(448, __c14, 0) }),
+        S.Struct({ key: S.String, encryptionContext: __S(416, __c13, 0) }),
       ).annotate({ identifier: "KmsEncryptionState" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ kmsEncryptionState: __S(929, __c29, 1) }),
+        /*@__PURE__*/ S.Struct({ kmsEncryptionState: __S(897, __c28, 1) }),
         /*@__PURE__*/ S.Struct({ default: /*@__PURE__*/ S.Struct({}) }),
       ]);
     case 3:
@@ -3078,19 +3072,19 @@ function __c29(j: number): any {
         S.Struct({
           policyStoreId: S.String,
           arn: S.String,
-          validationSettings: __S(480, __c15, 0),
+          validationSettings: __S(448, __c14, 0),
           createdDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastUpdatedDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           description: S.optional(SensitiveString),
           deletionProtection: S.optional(S.String),
-          encryptionState: S.optional(__S(930, __c29, 2)),
+          encryptionState: S.optional(__S(898, __c28, 2)),
           cedarVersion: S.optional(S.String),
-          tags: S.optional(__S(448, __c14, 0)),
+          tags: S.optional(__S(416, __c13, 0)),
         }),
       ).annotate({ identifier: "GetPolicyStoreOutput" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3100,7 +3094,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetPolicyStoreAliasInput" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3114,7 +3108,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetPolicyStoreAliasOutput" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3136,7 +3130,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetPolicyTemplateOutput" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3151,9 +3145,15 @@ function __c33(j: number): any {
           schema: SensitiveString,
           createdDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastUpdatedDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          namespaces: S.optional(__S(192, __c6, 0)),
+          namespaces: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "GetSchemaOutput" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(SensitiveString);
   }
 }
 function __c34(j: number): any {
@@ -3222,7 +3222,7 @@ function __c36(j: number): any {
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListIdentitySourcesInput" });
     case 3:
-      return S.Array(__S(868, __c27, 4));
+      return S.Array(__S(836, __c26, 4));
     case 4:
       return S.suspend(() =>
         S.Struct({ nextToken: S.optional(S.String), identitySources: __S(1155, __c36, 3) }),
@@ -3271,7 +3271,7 @@ function __c37(j: number): any {
           policyType: S.String,
           principal: S.optional(__S(1632, __c51, 0)),
           resource: S.optional(__S(1632, __c51, 0)),
-          actions: S.optional(__S(352, __c11, 0)),
+          actions: S.optional(__S(320, __c10, 0)),
           definition: __S(1188, __c37, 4),
           createdDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastUpdatedDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -3302,7 +3302,7 @@ function __c38(j: number): any {
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListPolicyStoreAliasesInput" });
     case 2:
-      return S.Array(__S(992, __c31, 0));
+      return S.Array(__S(960, __c30, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({ nextToken: S.optional(S.String), policyStoreAliases: __S(1218, __c38, 2) }),
@@ -3373,7 +3373,7 @@ function __c41(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceInput" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(448, __c14, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(416, __c13, 0)) })).annotate({
         identifier: "ListTagsForResourceOutput",
       });
   }
@@ -3392,7 +3392,7 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policyStoreId: S.String,
-          namespaces: __S(192, __c6, 0),
+          namespaces: __S(1056, __c33, 0),
           createdDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastUpdatedDate: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
@@ -3403,7 +3403,7 @@ function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ resourceArn: S.String, tags: __S(448, __c14, 0) }).pipe(
+        S.Struct({ resourceArn: S.String, tags: __S(416, __c13, 0) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "TagResourceInput" });
@@ -3413,7 +3413,7 @@ function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ resourceArn: S.String, tagKeys: __S(224, __c7, 0) }).pipe(
+        S.Struct({ resourceArn: S.String, tagKeys: __S(192, __c6, 0) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagResourceInput" });
@@ -3426,7 +3426,7 @@ function __c45(j: number): any {
         S.Struct({
           policyStoreId: S.String,
           identitySourceId: S.String,
-          updateConfiguration: __S(290, __c9, 2),
+          updateConfiguration: __S(258, __c8, 2),
           principalEntityType: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateIdentitySourceInput" });
@@ -3453,7 +3453,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policyStoreId: S.String,
-          validationSettings: __S(480, __c15, 0),
+          validationSettings: __S(448, __c14, 0),
           deletionProtection: S.optional(S.String),
           description: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -3533,7 +3533,7 @@ function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ entityType: SensitiveString, entityId: SensitiveString }),
+        S.Struct({ entityType: SensitiveString, entityId: S.String }),
       ).annotate({ identifier: "EntityIdentifier" });
   }
 }

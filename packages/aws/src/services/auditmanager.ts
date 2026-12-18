@@ -207,12 +207,12 @@ export interface BatchCreateDelegationByAssessmentRequest {
   createDelegationRequests: CreateDelegationRequest[];
   assessmentId: string;
 }
-export type AssessmentName = redacted.Redacted<string>;
+export type AssessmentName = string;
 export type DelegationStatus = "IN_PROGRESS" | "UNDER_REVIEW" | "COMPLETE" | (string & {});
 export type CreatedBy = redacted.Redacted<string>;
 export interface Delegation {
   id?: string | undefined;
-  assessmentName?: redacted.Redacted<string> | undefined;
+  assessmentName?: string | undefined;
   assessmentId?: string | undefined;
   status?: DelegationStatus | undefined;
   roleArn?: string | undefined;
@@ -259,11 +259,11 @@ export interface BatchDisassociateAssessmentReportEvidenceResponse {
 }
 export type S3Url = string;
 export type ManualEvidenceTextResponse = redacted.Redacted<string>;
-export type ManualEvidenceLocalFileName = redacted.Redacted<string>;
+export type ManualEvidenceLocalFileName = string;
 export interface ManualEvidence {
   s3ResourcePath?: string | undefined;
   textResponse?: redacted.Redacted<string> | undefined;
-  evidenceFileName?: redacted.Redacted<string> | undefined;
+  evidenceFileName?: string | undefined;
 }
 export type ManualEvidenceList = ManualEvidence[];
 export interface BatchImportEvidenceToAssessmentControlRequest {
@@ -315,7 +315,7 @@ export type TagKey = string;
 export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
 export interface CreateAssessmentRequest {
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   assessmentReportsDestination: AssessmentReportsDestination;
   scope: Scope;
@@ -327,7 +327,7 @@ export type AuditManagerArn = string;
 export type ComplianceType = redacted.Redacted<string>;
 export type AssessmentStatus = "ACTIVE" | "INACTIVE" | (string & {});
 export interface AssessmentMetadata {
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   id?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   complianceType?: redacted.Redacted<string> | undefined;
@@ -342,7 +342,7 @@ export interface AssessmentMetadata {
 export type AssessmentFrameworkDescription = string;
 export type Filename = string;
 export interface FrameworkMetadata {
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: string | undefined;
   logo?: string | undefined;
   complianceType?: redacted.Redacted<string> | undefined;
@@ -522,7 +522,7 @@ export interface AssessmentReport {
   description?: redacted.Redacted<string> | undefined;
   awsAccountId?: string | undefined;
   assessmentId?: string | undefined;
-  assessmentName?: redacted.Redacted<string> | undefined;
+  assessmentName?: string | undefined;
   author?: redacted.Redacted<string> | undefined;
   status?: AssessmentReportStatus | undefined;
   creationTime?: Date | undefined;
@@ -669,7 +669,7 @@ export interface GetDelegationsRequest {
 }
 export interface DelegationMetadata {
   id?: string | undefined;
-  assessmentName?: redacted.Redacted<string> | undefined;
+  assessmentName?: string | undefined;
   assessmentId?: string | undefined;
   status?: DelegationStatus | undefined;
   roleArn?: string | undefined;
@@ -731,7 +731,7 @@ export interface GetEvidenceByEvidenceFolderResponse {
   nextToken?: string | undefined;
 }
 export interface GetEvidenceFileUploadUrlRequest {
-  fileName: redacted.Redacted<string>;
+  fileName: string;
 }
 export interface GetEvidenceFileUploadUrlResponse {
   evidenceFileName?: string | undefined;
@@ -983,7 +983,7 @@ export interface AssessmentReportMetadata {
   name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   assessmentId?: string | undefined;
-  assessmentName?: redacted.Redacted<string> | undefined;
+  assessmentName?: string | undefined;
   author?: redacted.Redacted<string> | undefined;
   status?: AssessmentReportStatus | undefined;
   creationTime?: Date | undefined;
@@ -999,7 +999,7 @@ export interface ListAssessmentsRequest {
   maxResults?: number | undefined;
 }
 export interface AssessmentMetadataItem {
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   id?: string | undefined;
   complianceType?: redacted.Redacted<string> | undefined;
   status?: AssessmentStatus | undefined;
@@ -1100,7 +1100,7 @@ export type TimestampUUID = string;
 export interface Notification {
   id?: string | undefined;
   assessmentId?: string | undefined;
-  assessmentName?: redacted.Redacted<string> | undefined;
+  assessmentName?: string | undefined;
   controlSetId?: string | undefined;
   controlSetName?: string | undefined;
   description?: string | undefined;
@@ -1154,7 +1154,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateAssessmentRequest {
   assessmentId: string;
-  assessmentName?: redacted.Redacted<string> | undefined;
+  assessmentName?: string | undefined;
   assessmentDescription?: redacted.Redacted<string> | undefined;
   scope: Scope;
   assessmentReportsDestination?: AssessmentReportsDestination | undefined;
@@ -3487,7 +3487,7 @@ function __c3(j: number): any {
         S.Struct({
           s3ResourcePath: S.optional(S.String),
           textResponse: S.optional(SensitiveString),
-          evidenceFileName: S.optional(SensitiveString),
+          evidenceFileName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManualEvidence" });
     case 1:
@@ -3534,7 +3534,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           assessmentReportsDestination: __S(112, __c7, 0),
           scope: __S(164, __c10, 4),
@@ -3646,7 +3646,7 @@ function __c10(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           id: S.optional(S.String),
           description: S.optional(SensitiveString),
           complianceType: S.optional(SensitiveString),
@@ -3662,7 +3662,7 @@ function __c10(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(S.String),
           logo: S.optional(S.String),
           complianceType: S.optional(SensitiveString),
@@ -3849,7 +3849,7 @@ function __c16(j: number): any {
           description: S.optional(SensitiveString),
           awsAccountId: S.optional(S.String),
           assessmentId: S.optional(S.String),
-          assessmentName: S.optional(SensitiveString),
+          assessmentName: S.optional(S.String),
           author: S.optional(SensitiveString),
           status: S.optional(S.String),
           creationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -4211,7 +4211,7 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          assessmentName: S.optional(SensitiveString),
+          assessmentName: S.optional(S.String),
           assessmentId: S.optional(S.String),
           status: S.optional(S.String),
           roleArn: S.optional(S.String),
@@ -4326,7 +4326,7 @@ function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ fileName: SensitiveString.pipe(T.HttpQuery("fileName")) }).pipe(
+        S.Struct({ fileName: S.String.pipe(T.HttpQuery("fileName")) }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/evidenceFileUploadUrl" }),
             svc,
@@ -4788,7 +4788,7 @@ function __c56(j: number): any {
           name: S.optional(S.String),
           description: S.optional(SensitiveString),
           assessmentId: S.optional(S.String),
-          assessmentName: S.optional(SensitiveString),
+          assessmentName: S.optional(S.String),
           author: S.optional(SensitiveString),
           status: S.optional(S.String),
           creationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -4820,7 +4820,7 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           id: S.optional(S.String),
           complianceType: S.optional(SensitiveString),
           status: S.optional(S.String),
@@ -5012,7 +5012,7 @@ function __c64(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           assessmentId: S.optional(S.String),
-          assessmentName: S.optional(SensitiveString),
+          assessmentName: S.optional(S.String),
           controlSetId: S.optional(S.String),
           controlSetName: S.optional(S.String),
           description: S.optional(S.String),
@@ -5165,7 +5165,7 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           assessmentId: S.String.pipe(T.HttpLabel("assessmentId")),
-          assessmentName: S.optional(SensitiveString),
+          assessmentName: S.optional(S.String),
           assessmentDescription: S.optional(SensitiveString),
           scope: __S(164, __c10, 4),
           assessmentReportsDestination: S.optional(__S(112, __c7, 0)),
@@ -5516,7 +5516,7 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          assessmentName: S.optional(SensitiveString),
+          assessmentName: S.optional(S.String),
           assessmentId: S.optional(S.String),
           status: S.optional(S.String),
           roleArn: S.optional(S.String),

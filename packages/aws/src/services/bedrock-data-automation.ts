@@ -172,7 +172,7 @@ export interface CopyBlueprintStageRequest {
   clientToken?: string | undefined;
 }
 export interface CopyBlueprintStageResponse {}
-export type BlueprintName = redacted.Redacted<string>;
+export type BlueprintName = string;
 export type Type = "DOCUMENT" | "IMAGE" | "AUDIO" | "VIDEO" | (string & {});
 export type BlueprintSchema = redacted.Redacted<string>;
 export type KmsKeyId = string;
@@ -191,7 +191,7 @@ export interface Tag {
 }
 export type TagList = Tag[];
 export interface CreateBlueprintRequest {
-  blueprintName: redacted.Redacted<string>;
+  blueprintName: string;
   type: Type;
   blueprintStage?: BlueprintStage | undefined;
   schema: redacted.Redacted<string>;
@@ -217,7 +217,7 @@ export interface Blueprint {
   type: Type;
   creationTime: Date;
   lastModifiedTime: Date;
-  blueprintName: redacted.Redacted<string>;
+  blueprintName: string;
   blueprintVersion?: string | undefined;
   blueprintStage?: BlueprintStage | undefined;
   kmsKeyId?: string | undefined;
@@ -235,10 +235,10 @@ export interface CreateBlueprintVersionRequest {
 export interface CreateBlueprintVersionResponse {
   blueprint: Blueprint;
 }
-export type DataAutomationLibraryName = redacted.Redacted<string>;
+export type DataAutomationLibraryName = string;
 export type DataAutomationLibraryDescription = redacted.Redacted<string>;
 export interface CreateDataAutomationLibraryRequest {
-  libraryName: redacted.Redacted<string>;
+  libraryName: string;
   libraryDescription?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
@@ -250,7 +250,7 @@ export interface CreateDataAutomationLibraryResponse {
   libraryArn?: string | undefined;
   status?: DataAutomationLibraryStatus | undefined;
 }
-export type DataAutomationProjectName = redacted.Redacted<string>;
+export type DataAutomationProjectName = string;
 export type DataAutomationProjectDescription = redacted.Redacted<string>;
 export type DataAutomationProjectStage = "DEVELOPMENT" | "LIVE" | (string & {});
 export type DataAutomationProjectType = "ASYNC" | "SYNC" | (string & {});
@@ -532,7 +532,7 @@ export interface DataAutomationLibraryConfiguration {
   libraries?: DataAutomationLibraryItem[] | undefined;
 }
 export interface CreateDataAutomationProjectRequest {
-  projectName: redacted.Redacted<string>;
+  projectName: string;
   projectDescription?: redacted.Redacted<string> | undefined;
   projectStage?: DataAutomationProjectStage | undefined;
   projectType?: DataAutomationProjectType | undefined;
@@ -611,7 +611,7 @@ export type EntityTypeInfoList = EntityTypeInfo[];
 export interface DataAutomationLibrary {
   libraryArn: string;
   creationTime: Date;
-  libraryName: redacted.Redacted<string>;
+  libraryName: string;
   libraryDescription?: redacted.Redacted<string> | undefined;
   status: DataAutomationLibraryStatus;
   entityTypes?: EntityTypeInfo[] | undefined;
@@ -683,7 +683,7 @@ export interface DataAutomationProject {
   projectArn: string;
   creationTime: Date;
   lastModifiedTime: Date;
-  projectName: redacted.Redacted<string>;
+  projectName: string;
   projectStage?: DataAutomationProjectStage | undefined;
   projectType?: DataAutomationProjectType | undefined;
   projectDescription?: redacted.Redacted<string> | undefined;
@@ -772,7 +772,7 @@ export interface BlueprintSummary {
   blueprintArn: string;
   blueprintVersion?: string | undefined;
   blueprintStage?: BlueprintStage | undefined;
-  blueprintName?: redacted.Redacted<string> | undefined;
+  blueprintName?: string | undefined;
   creationTime: Date;
   lastModifiedTime?: Date | undefined;
 }
@@ -788,7 +788,7 @@ export interface ListDataAutomationLibrariesRequest {
 }
 export interface DataAutomationLibrarySummary {
   libraryArn: string;
-  libraryName?: redacted.Redacted<string> | undefined;
+  libraryName?: string | undefined;
   creationTime: Date;
 }
 export type DataAutomationLibrarySummaries = DataAutomationLibrarySummary[];
@@ -854,7 +854,7 @@ export interface DataAutomationProjectSummary {
   projectArn: string;
   projectStage?: DataAutomationProjectStage | undefined;
   projectType?: DataAutomationProjectType | undefined;
-  projectName?: redacted.Redacted<string> | undefined;
+  projectName?: string | undefined;
   creationTime: Date;
 }
 export type DataAutomationProjectSummaries = DataAutomationProjectSummary[];
@@ -1897,7 +1897,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          libraryName: SensitiveString,
+          libraryName: S.String,
           libraryDescription: S.optional(SensitiveString),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           encryptionConfiguration: S.optional(__S(1376, __c43, 0)),
@@ -1928,7 +1928,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectName: SensitiveString,
+          projectName: S.String,
           projectDescription: S.optional(SensitiveString),
           projectStage: S.optional(S.String),
           projectType: S.optional(S.String),
@@ -2291,7 +2291,7 @@ function __c13(j: number): any {
         S.Struct({
           libraryArn: S.String,
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          libraryName: SensitiveString,
+          libraryName: S.String,
           libraryDescription: S.optional(SensitiveString),
           status: S.String,
           entityTypes: S.optional(__S(418, __c13, 2)),
@@ -2428,7 +2428,7 @@ function __c18(j: number): any {
           projectArn: S.String,
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastModifiedTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          projectName: SensitiveString,
+          projectName: S.String,
           projectStage: S.optional(S.String),
           projectType: S.optional(S.String),
           projectDescription: S.optional(SensitiveString),
@@ -2576,7 +2576,7 @@ function __c22(j: number): any {
           blueprintArn: S.String,
           blueprintVersion: S.optional(S.String),
           blueprintStage: S.optional(S.String),
-          blueprintName: S.optional(SensitiveString),
+          blueprintName: S.optional(S.String),
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastModifiedTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
@@ -2620,7 +2620,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           libraryArn: S.String,
-          libraryName: S.optional(SensitiveString),
+          libraryName: S.optional(S.String),
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "DataAutomationLibrarySummary" });
@@ -2744,7 +2744,7 @@ function __c27(j: number): any {
           projectArn: S.String,
           projectStage: S.optional(S.String),
           projectType: S.optional(S.String),
-          projectName: S.optional(SensitiveString),
+          projectName: S.optional(S.String),
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "DataAutomationProjectSummary" });
@@ -2909,7 +2909,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          blueprintName: SensitiveString,
+          blueprintName: S.String,
           type: S.String,
           blueprintStage: S.optional(S.String),
           schema: SensitiveString,
@@ -2956,7 +2956,7 @@ function __c41(j: number): any {
           type: S.String,
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastModifiedTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          blueprintName: SensitiveString,
+          blueprintName: S.String,
           blueprintVersion: S.optional(S.String),
           blueprintStage: S.optional(S.String),
           kmsKeyId: S.optional(S.String),

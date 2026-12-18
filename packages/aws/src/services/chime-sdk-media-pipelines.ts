@@ -206,7 +206,7 @@ export class UnauthorizedClientException
     /*@__PURE__*/ T.HttpError(401),
   ).pipe(C.withAuthError) {}
 export type MediaPipelineSourceType = "ChimeSdkMeeting" | (string & {});
-export type Arn = redacted.Redacted<string>;
+export type Arn = string;
 export type MediaPipelineSinkType = "S3Bucket" | (string & {});
 export type ClientRequestToken = redacted.Redacted<string>;
 export type GuidString = string;
@@ -337,13 +337,13 @@ export interface Tag {
 export type TagList = Tag[];
 export interface CreateMediaCapturePipelineRequest {
   SourceType: MediaPipelineSourceType;
-  SourceArn: redacted.Redacted<string>;
+  SourceArn: string;
   SinkType: MediaPipelineSinkType;
-  SinkArn: redacted.Redacted<string>;
+  SinkArn: string;
   ClientRequestToken?: redacted.Redacted<string> | undefined;
   ChimeSdkMeetingConfiguration?: ChimeSdkMeetingConfiguration | undefined;
   SseAwsKeyManagementParams?: SseAwsKeyManagementParams | undefined;
-  SinkIamRoleArn?: redacted.Redacted<string> | undefined;
+  SinkIamRoleArn?: string | undefined;
   Tags?: Tag[] | undefined;
 }
 export type AmazonResourceName = string;
@@ -361,15 +361,15 @@ export interface MediaCapturePipeline {
   MediaPipelineId?: string | undefined;
   MediaPipelineArn?: string | undefined;
   SourceType?: MediaPipelineSourceType | undefined;
-  SourceArn?: redacted.Redacted<string> | undefined;
+  SourceArn?: string | undefined;
   Status?: MediaPipelineStatus | undefined;
   SinkType?: MediaPipelineSinkType | undefined;
-  SinkArn?: redacted.Redacted<string> | undefined;
+  SinkArn?: string | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
   ChimeSdkMeetingConfiguration?: ChimeSdkMeetingConfiguration | undefined;
   SseAwsKeyManagementParams?: SseAwsKeyManagementParams | undefined;
-  SinkIamRoleArn?: redacted.Redacted<string> | undefined;
+  SinkIamRoleArn?: string | undefined;
 }
 export interface CreateMediaCapturePipelineResponse {
   MediaCapturePipeline?: MediaCapturePipeline | undefined;
@@ -411,7 +411,7 @@ export interface ChimeSdkMeetingConcatenationConfiguration {
   ArtifactsConfiguration: ArtifactsConcatenationConfiguration;
 }
 export interface MediaCapturePipelineSourceConfiguration {
-  MediaPipelineArn: redacted.Redacted<string>;
+  MediaPipelineArn: string;
   ChimeSdkMeetingConfiguration: ChimeSdkMeetingConcatenationConfiguration;
 }
 export interface ConcatenationSource {
@@ -421,7 +421,7 @@ export interface ConcatenationSource {
 export type ConcatenationSourceList = ConcatenationSource[];
 export type ConcatenationSinkType = "S3Bucket" | (string & {});
 export interface S3BucketSinkConfiguration {
-  Destination: redacted.Redacted<string>;
+  Destination: string;
 }
 export interface ConcatenationSink {
   Type: ConcatenationSinkType;
@@ -494,11 +494,11 @@ export interface KinesisVideoStreamRecordingSourceRuntimeConfiguration {
 }
 export type RecordingFileFormat = "Wav" | "Opus" | (string & {});
 export interface S3RecordingSinkRuntimeConfiguration {
-  Destination: redacted.Redacted<string>;
+  Destination: string;
   RecordingFileFormat: RecordingFileFormat;
 }
 export interface CreateMediaInsightsPipelineRequest {
-  MediaInsightsPipelineConfigurationArn: redacted.Redacted<string>;
+  MediaInsightsPipelineConfigurationArn: string;
   KinesisVideoStreamSourceRuntimeConfiguration?:
     | KinesisVideoStreamSourceRuntimeConfiguration
     | undefined;
@@ -538,8 +538,8 @@ export interface MediaInsightsPipelineElementStatus {
 export type MediaInsightsPipelineElementStatuses = MediaInsightsPipelineElementStatus[];
 export interface MediaInsightsPipeline {
   MediaPipelineId?: string | undefined;
-  MediaPipelineArn?: redacted.Redacted<string> | undefined;
-  MediaInsightsPipelineConfigurationArn?: redacted.Redacted<string> | undefined;
+  MediaPipelineArn?: string | undefined;
+  MediaInsightsPipelineConfigurationArn?: string | undefined;
   Status?: MediaPipelineStatus | undefined;
   KinesisVideoStreamSourceRuntimeConfiguration?:
     | KinesisVideoStreamSourceRuntimeConfiguration
@@ -652,10 +652,10 @@ export interface AmazonTranscribeProcessorConfiguration {
   VocabularyFilterNames?: string | undefined;
 }
 export interface KinesisDataStreamSinkConfiguration {
-  InsightsTarget?: redacted.Redacted<string> | undefined;
+  InsightsTarget?: string | undefined;
 }
 export interface S3RecordingSinkConfiguration {
-  Destination?: redacted.Redacted<string> | undefined;
+  Destination?: string | undefined;
   RecordingFileFormat?: RecordingFileFormat | undefined;
 }
 export type VoiceAnalyticsConfigurationStatus = "Enabled" | "Disabled" | (string & {});
@@ -664,13 +664,13 @@ export interface VoiceAnalyticsProcessorConfiguration {
   VoiceToneAnalysisStatus?: VoiceAnalyticsConfigurationStatus | undefined;
 }
 export interface LambdaFunctionSinkConfiguration {
-  InsightsTarget?: redacted.Redacted<string> | undefined;
+  InsightsTarget?: string | undefined;
 }
 export interface SqsQueueSinkConfiguration {
-  InsightsTarget?: redacted.Redacted<string> | undefined;
+  InsightsTarget?: string | undefined;
 }
 export interface SnsTopicSinkConfiguration {
-  InsightsTarget?: redacted.Redacted<string> | undefined;
+  InsightsTarget?: string | undefined;
 }
 export interface VoiceEnhancementSinkConfiguration {
   Disabled?: boolean | undefined;
@@ -693,7 +693,7 @@ export type MediaInsightsPipelineConfigurationElements =
   MediaInsightsPipelineConfigurationElement[];
 export interface CreateMediaInsightsPipelineConfigurationRequest {
   MediaInsightsPipelineConfigurationName: string;
-  ResourceAccessRoleArn: redacted.Redacted<string>;
+  ResourceAccessRoleArn: string;
   RealTimeAlertConfiguration?: RealTimeAlertConfiguration | undefined;
   Elements: MediaInsightsPipelineConfigurationElement[];
   Tags?: Tag[] | undefined;
@@ -701,8 +701,8 @@ export interface CreateMediaInsightsPipelineConfigurationRequest {
 }
 export interface MediaInsightsPipelineConfiguration {
   MediaInsightsPipelineConfigurationName?: string | undefined;
-  MediaInsightsPipelineConfigurationArn?: redacted.Redacted<string> | undefined;
-  ResourceAccessRoleArn?: redacted.Redacted<string> | undefined;
+  MediaInsightsPipelineConfigurationArn?: string | undefined;
+  ResourceAccessRoleArn?: string | undefined;
   RealTimeAlertConfiguration?: RealTimeAlertConfiguration | undefined;
   Elements?: MediaInsightsPipelineConfigurationElement[] | undefined;
   MediaInsightsPipelineConfigurationId?: string | undefined;
@@ -718,7 +718,7 @@ export type LiveConnectorMuxType =
   | "AudioWithActiveSpeakerVideo"
   | (string & {});
 export interface ChimeSdkMeetingLiveConnectorConfiguration {
-  Arn: redacted.Redacted<string>;
+  Arn: string;
   MuxType: LiveConnectorMuxType;
   CompositedVideo?: CompositedVideoArtifactsConfiguration | undefined;
   SourceConfiguration?: SourceConfiguration | undefined;
@@ -783,7 +783,7 @@ export type KinesisVideoStreamPoolStatus =
   | (string & {});
 export type KinesisVideoStreamPoolSize = number;
 export interface KinesisVideoStreamPoolConfiguration {
-  PoolArn?: redacted.Redacted<string> | undefined;
+  PoolArn?: string | undefined;
   PoolName?: string | undefined;
   PoolId?: string | undefined;
   PoolStatus?: KinesisVideoStreamPoolStatus | undefined;
@@ -797,14 +797,14 @@ export interface CreateMediaPipelineKinesisVideoStreamPoolResponse {
 }
 export interface MediaStreamSource {
   SourceType: MediaPipelineSourceType;
-  SourceArn: redacted.Redacted<string>;
+  SourceArn: string;
 }
 export type MediaStreamSourceList = MediaStreamSource[];
 export type MediaStreamPipelineSinkType = "KinesisVideoStreamPool" | (string & {});
 export type ReservedStreamCapacity = number;
 export type MediaStreamType = "MixedAudio" | "IndividualAudio" | (string & {});
 export interface MediaStreamSink {
-  SinkArn: redacted.Redacted<string>;
+  SinkArn: string;
   SinkType: MediaStreamPipelineSinkType;
   ReservedStreamCapacity: number;
   MediaStreamType: MediaStreamType;
@@ -930,7 +930,7 @@ export interface ListMediaInsightsPipelineConfigurationsRequest {
 export interface MediaInsightsPipelineConfigurationSummary {
   MediaInsightsPipelineConfigurationName?: string | undefined;
   MediaInsightsPipelineConfigurationId?: string | undefined;
-  MediaInsightsPipelineConfigurationArn?: redacted.Redacted<string> | undefined;
+  MediaInsightsPipelineConfigurationArn?: string | undefined;
 }
 export type MediaInsightsPipelineConfigurationSummaryList =
   MediaInsightsPipelineConfigurationSummary[];
@@ -945,7 +945,7 @@ export interface ListMediaPipelineKinesisVideoStreamPoolsRequest {
 export interface KinesisVideoStreamPoolSummary {
   PoolName?: string | undefined;
   PoolId?: string | undefined;
-  PoolArn?: redacted.Redacted<string> | undefined;
+  PoolArn?: string | undefined;
 }
 export type KinesisVideoStreamPoolSummaryList = KinesisVideoStreamPoolSummary[];
 export interface ListMediaPipelineKinesisVideoStreamPoolsResponse {
@@ -978,7 +978,7 @@ export interface KinesisVideoStreamSourceTaskConfiguration {
 }
 export interface StartSpeakerSearchTaskRequest {
   Identifier: string;
-  VoiceProfileDomainArn: redacted.Redacted<string>;
+  VoiceProfileDomainArn: string;
   KinesisVideoStreamSourceTaskConfiguration?: KinesisVideoStreamSourceTaskConfiguration | undefined;
   ClientRequestToken?: redacted.Redacted<string> | undefined;
 }
@@ -1018,7 +1018,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateMediaInsightsPipelineConfigurationRequest {
   Identifier: string;
-  ResourceAccessRoleArn: redacted.Redacted<string>;
+  ResourceAccessRoleArn: string;
   RealTimeAlertConfiguration?: RealTimeAlertConfiguration | undefined;
   Elements: MediaInsightsPipelineConfigurationElement[];
 }
@@ -2326,10 +2326,7 @@ function __c1(j: number): any {
       });
     case 3:
       return S.suspend(() =>
-        S.Struct({
-          MediaPipelineArn: SensitiveString,
-          ChimeSdkMeetingConfiguration: __S(34, __c1, 2),
-        }),
+        S.Struct({ MediaPipelineArn: S.String, ChimeSdkMeetingConfiguration: __S(34, __c1, 2) }),
       ).annotate({ identifier: "MediaCapturePipelineSourceConfiguration" });
     case 4:
       return S.suspend(() =>
@@ -2338,7 +2335,7 @@ function __c1(j: number): any {
     case 5:
       return S.Array(__S(36, __c1, 4));
     case 6:
-      return S.suspend(() => S.Struct({ Destination: SensitiveString })).annotate({
+      return S.suspend(() => S.Struct({ Destination: S.String })).annotate({
         identifier: "S3BucketSinkConfiguration",
       });
     case 7:
@@ -2366,7 +2363,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          MediaInsightsPipelineConfigurationArn: SensitiveString,
+          MediaInsightsPipelineConfigurationArn: S.String,
           KinesisVideoStreamSourceRuntimeConfiguration: S.optional(__S(101, __c3, 5)),
           MediaInsightsRuntimeMetadata: S.optional(__S(102, __c3, 6)),
           KinesisVideoStreamRecordingSourceRuntimeConfiguration: S.optional(__S(107, __c3, 11)),
@@ -2445,7 +2442,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "KinesisVideoStreamRecordingSourceRuntimeConfiguration" });
     case 12:
       return S.suspend(() =>
-        S.Struct({ Destination: SensitiveString, RecordingFileFormat: S.String }),
+        S.Struct({ Destination: S.String, RecordingFileFormat: S.String }),
       ).annotate({ identifier: "S3RecordingSinkRuntimeConfiguration" });
     case 13:
       return S.suspend(() =>
@@ -2457,8 +2454,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           MediaPipelineId: S.optional(S.String),
-          MediaPipelineArn: S.optional(SensitiveString),
-          MediaInsightsPipelineConfigurationArn: S.optional(SensitiveString),
+          MediaPipelineArn: S.optional(S.String),
+          MediaInsightsPipelineConfigurationArn: S.optional(S.String),
           Status: S.optional(S.String),
           KinesisVideoStreamSourceRuntimeConfiguration: S.optional(__S(101, __c3, 5)),
           MediaInsightsRuntimeMetadata: S.optional(__S(102, __c3, 6)),
@@ -2476,7 +2473,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           MediaInsightsPipelineConfigurationName: S.String,
-          ResourceAccessRoleArn: SensitiveString,
+          ResourceAccessRoleArn: S.String,
           RealTimeAlertConfiguration: S.optional(__S(165, __c5, 5)),
           Elements: __S(174, __c5, 14),
           Tags: S.optional(__S(1345, __c42, 1)),
@@ -2578,15 +2575,12 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "AmazonTranscribeProcessorConfiguration" });
     case 9:
-      return S.suspend(() => S.Struct({ InsightsTarget: S.optional(SensitiveString) })).annotate({
+      return S.suspend(() => S.Struct({ InsightsTarget: S.optional(S.String) })).annotate({
         identifier: "KinesisDataStreamSinkConfiguration",
       });
     case 10:
       return S.suspend(() =>
-        S.Struct({
-          Destination: S.optional(SensitiveString),
-          RecordingFileFormat: S.optional(S.String),
-        }),
+        S.Struct({ Destination: S.optional(S.String), RecordingFileFormat: S.optional(S.String) }),
       ).annotate({ identifier: "S3RecordingSinkConfiguration" });
     case 11:
       return S.suspend(() =>
@@ -2620,8 +2614,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           MediaInsightsPipelineConfigurationName: S.optional(S.String),
-          MediaInsightsPipelineConfigurationArn: S.optional(SensitiveString),
-          ResourceAccessRoleArn: S.optional(SensitiveString),
+          MediaInsightsPipelineConfigurationArn: S.optional(S.String),
+          ResourceAccessRoleArn: S.optional(S.String),
           RealTimeAlertConfiguration: S.optional(__S(165, __c5, 5)),
           Elements: S.optional(__S(174, __c5, 14)),
           MediaInsightsPipelineConfigurationId: S.optional(S.String),
@@ -2666,7 +2660,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Arn: SensitiveString,
+          Arn: S.String,
           MuxType: S.String,
           CompositedVideo: S.optional(__S(1416, __c44, 8)),
           SourceConfiguration: S.optional(__S(1410, __c44, 2)),
@@ -2740,7 +2734,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          PoolArn: S.optional(SensitiveString),
+          PoolArn: S.optional(S.String),
           PoolName: S.optional(S.String),
           PoolId: S.optional(S.String),
           PoolStatus: S.optional(S.String),
@@ -2785,15 +2779,15 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({ SourceType: S.String, SourceArn: SensitiveString }),
-      ).annotate({ identifier: "MediaStreamSource" });
+      return S.suspend(() => S.Struct({ SourceType: S.String, SourceArn: S.String })).annotate({
+        identifier: "MediaStreamSource",
+      });
     case 1:
       return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SinkArn: SensitiveString,
+          SinkArn: S.String,
           SinkType: S.String,
           ReservedStreamCapacity: S.Number,
           MediaStreamType: S.String,
@@ -3122,7 +3116,7 @@ function __c27(j: number): any {
         S.Struct({
           MediaInsightsPipelineConfigurationName: S.optional(S.String),
           MediaInsightsPipelineConfigurationId: S.optional(S.String),
-          MediaInsightsPipelineConfigurationArn: S.optional(SensitiveString),
+          MediaInsightsPipelineConfigurationArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediaInsightsPipelineConfigurationSummary" });
     case 2:
@@ -3159,7 +3153,7 @@ function __c28(j: number): any {
         S.Struct({
           PoolName: S.optional(S.String),
           PoolId: S.optional(S.String),
-          PoolArn: S.optional(SensitiveString),
+          PoolArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "KinesisVideoStreamPoolSummary" });
     case 2:
@@ -3220,7 +3214,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Identifier: S.String.pipe(T.HttpLabel("Identifier")),
-          VoiceProfileDomainArn: SensitiveString,
+          VoiceProfileDomainArn: S.String,
           KinesisVideoStreamSourceTaskConfiguration: S.optional(__S(1024, __c32, 0)),
           ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -3362,7 +3356,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Identifier: S.String.pipe(T.HttpLabel("Identifier")),
-          ResourceAccessRoleArn: SensitiveString,
+          ResourceAccessRoleArn: S.String,
           RealTimeAlertConfiguration: S.optional(__S(165, __c5, 5)),
           Elements: __S(174, __c5, 14),
         }).pipe(
@@ -3431,13 +3425,13 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SourceType: S.String,
-          SourceArn: SensitiveString,
+          SourceArn: S.String,
           SinkType: S.String,
-          SinkArn: SensitiveString,
+          SinkArn: S.String,
           ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
           ChimeSdkMeetingConfiguration: S.optional(__S(1475, __c46, 3)),
           SseAwsKeyManagementParams: S.optional(__S(1476, __c46, 4)),
-          SinkIamRoleArn: S.optional(SensitiveString),
+          SinkIamRoleArn: S.optional(S.String),
           Tags: S.optional(__S(1345, __c42, 1)),
         }).pipe(
           T.all(
@@ -3575,15 +3569,15 @@ function __c46(j: number): any {
           MediaPipelineId: S.optional(S.String),
           MediaPipelineArn: S.optional(S.String),
           SourceType: S.optional(S.String),
-          SourceArn: S.optional(SensitiveString),
+          SourceArn: S.optional(S.String),
           Status: S.optional(S.String),
           SinkType: S.optional(S.String),
-          SinkArn: S.optional(SensitiveString),
+          SinkArn: S.optional(S.String),
           CreatedTimestamp: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           UpdatedTimestamp: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           ChimeSdkMeetingConfiguration: S.optional(__S(1475, __c46, 3)),
           SseAwsKeyManagementParams: S.optional(__S(1476, __c46, 4)),
-          SinkIamRoleArn: S.optional(SensitiveString),
+          SinkIamRoleArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediaCapturePipeline" });
   }

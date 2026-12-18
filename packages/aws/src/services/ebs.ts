@@ -3,7 +3,6 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -11,7 +10,6 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
-import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -268,7 +266,7 @@ export interface Tag {
 export type Tags = Tag[];
 export type Description = string;
 export type IdempotencyToken = string;
-export type KmsKeyArn = redacted.Redacted<string>;
+export type KmsKeyArn = string;
 export type Timeout = number;
 export interface StartSnapshotRequest {
   VolumeSize: number;
@@ -277,7 +275,7 @@ export interface StartSnapshotRequest {
   Description?: string | undefined;
   ClientToken?: string | undefined;
   Encrypted?: boolean | undefined;
-  KmsKeyArn?: redacted.Redacted<string> | undefined;
+  KmsKeyArn?: string | undefined;
   Timeout?: number | undefined;
 }
 export type OwnerId = string;
@@ -292,7 +290,7 @@ export interface StartSnapshotResponse {
   BlockSize?: number | undefined;
   Tags?: Tag[] | undefined;
   ParentSnapshotId?: string | undefined;
-  KmsKeyArn?: redacted.Redacted<string> | undefined;
+  KmsKeyArn?: string | undefined;
   SseType?: SSEType | undefined;
 }
 export type ErrorMessage = string;
@@ -763,7 +761,7 @@ function __c4(j: number): any {
           Description: S.optional(S.String),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Encrypted: S.optional(S.Boolean),
-          KmsKeyArn: S.optional(SensitiveString),
+          KmsKeyArn: S.optional(S.String),
           Timeout: S.optional(S.Number),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/snapshots" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "StartSnapshotRequest" });
@@ -779,7 +777,7 @@ function __c4(j: number): any {
           BlockSize: S.optional(S.Number),
           Tags: S.optional(__S(17, __c4, 1)),
           ParentSnapshotId: S.optional(S.String),
-          KmsKeyArn: S.optional(SensitiveString),
+          KmsKeyArn: S.optional(S.String),
           SseType: S.optional(S.String),
         }),
       ).annotate({ identifier: "StartSnapshotResponse" });

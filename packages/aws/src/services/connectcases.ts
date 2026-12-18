@@ -157,7 +157,7 @@ export type FileArn = string;
 export interface FileContent {
   fileArn: string;
 }
-export type SlaName = redacted.Redacted<string>;
+export type SlaName = string;
 export type SlaType = string;
 export type FieldId = string;
 export type FieldName = string;
@@ -201,7 +201,7 @@ export type FieldValueUnion =
 export type SlaFieldValueUnionList = FieldValueUnion[];
 export type TargetSlaMinutes = number;
 export interface SlaInputConfiguration {
-  name: redacted.Redacted<string>;
+  name: string;
   type: string;
   fieldId?: string | undefined;
   fieldName?: string | undefined;
@@ -1007,7 +1007,7 @@ export interface FileFilter {
 }
 export type SlaStatus = string;
 export interface SlaFilter {
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   status?: string | undefined;
 }
 export interface ConnectCaseFilter {
@@ -1145,7 +1145,7 @@ export interface ContactContent {
 export type SlaTargetTime = Date;
 export type SlaCompletionTime = Date;
 export interface SlaConfiguration {
-  name: redacted.Redacted<string>;
+  name: string;
   type: string;
   status: string;
   fieldId?: string | undefined;
@@ -4460,7 +4460,7 @@ function __c40(j: number): any {
       });
     case 2:
       return S.suspend(() =>
-        S.Struct({ name: S.optional(SensitiveString), status: S.optional(S.String) }),
+        S.Struct({ name: S.optional(S.String), status: S.optional(S.String) }),
       ).annotate({ identifier: "SlaFilter" });
     case 3:
       return S.suspend(() => S.Struct({ caseId: S.optional(S.String) })).annotate({
@@ -4521,7 +4521,7 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           type: S.String,
           status: S.String,
           fieldId: S.optional(S.String),
@@ -5022,7 +5022,7 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           type: S.String,
           fieldId: S.optional(S.String),
           fieldName: S.optional(S.String),

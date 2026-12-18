@@ -240,12 +240,12 @@ export interface EnableRegionResponse {}
 export interface GetAccountInformationRequest {
   AccountId?: string | undefined;
 }
-export type AccountName = redacted.Redacted<string>;
+export type AccountName = string;
 export type AccountCreatedDate = Date;
 export type AccountState = string;
 export interface GetAccountInformationResponse {
   AccountId?: string | undefined;
-  AccountName?: redacted.Redacted<string> | undefined;
+  AccountName?: string | undefined;
   AccountCreatedDate?: Date | undefined;
   AccountState?: string | undefined;
 }
@@ -347,7 +347,7 @@ export interface ListRegionsResponse {
   Regions?: Region[] | undefined;
 }
 export interface PutAccountNameRequest {
-  AccountName: redacted.Redacted<string>;
+  AccountName: string;
   AccountId?: string | undefined;
 }
 export interface PutAccountNameResponse {}
@@ -1043,7 +1043,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AccountId: S.optional(S.String),
-          AccountName: S.optional(SensitiveString),
+          AccountName: S.optional(S.String),
           AccountCreatedDate: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           AccountState: S.optional(S.String),
         }),
@@ -1229,7 +1229,7 @@ function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AccountName: SensitiveString, AccountId: S.optional(S.String) }).pipe(
+        S.Struct({ AccountName: S.String, AccountId: S.optional(S.String) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/putAccountName" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "PutAccountNameRequest" });

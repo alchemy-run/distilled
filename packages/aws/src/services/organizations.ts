@@ -492,10 +492,10 @@ export interface AcceptHandshakeRequest {
   OneTimePasscode?: redacted.Redacted<string> | undefined;
 }
 export type HandshakeArn = string;
-export type HandshakePartyId = redacted.Redacted<string>;
+export type HandshakePartyId = string;
 export type HandshakePartyType = "ACCOUNT" | "ORGANIZATION" | "EMAIL" | (string & {});
 export interface HandshakeParty {
-  Id: redacted.Redacted<string>;
+  Id: string;
   Type: HandshakePartyType;
 }
 export type HandshakeParties = HandshakeParty[];
@@ -570,7 +570,7 @@ export interface CloseAccountRequest {
 }
 export interface CloseAccountResponse {}
 export type Email = redacted.Redacted<string>;
-export type CreateAccountName = redacted.Redacted<string>;
+export type CreateAccountName = string;
 export type RoleName = string;
 export type IAMUserAccessToBilling = "ALLOW" | "DENY" | (string & {});
 export type TagKey = string;
@@ -582,7 +582,7 @@ export interface Tag {
 export type Tags = Tag[];
 export interface CreateAccountRequest {
   Email: redacted.Redacted<string>;
-  AccountName: redacted.Redacted<string>;
+  AccountName: string;
   RoleName?: string | undefined;
   IamUserAccessToBilling?: IAMUserAccessToBilling | undefined;
   Tags?: Tag[] | undefined;
@@ -608,7 +608,7 @@ export type CreateAccountFailureReason =
   | (string & {});
 export interface CreateAccountStatus {
   Id?: string | undefined;
-  AccountName?: redacted.Redacted<string> | undefined;
+  AccountName?: string | undefined;
   State?: CreateAccountState | undefined;
   RequestedTimestamp?: Date | undefined;
   CompletedTimestamp?: Date | undefined;
@@ -621,7 +621,7 @@ export interface CreateAccountResponse {
 }
 export interface CreateGovCloudAccountRequest {
   Email: redacted.Redacted<string>;
-  AccountName: redacted.Redacted<string>;
+  AccountName: string;
   RoleName?: string | undefined;
   IamUserAccessToBilling?: IAMUserAccessToBilling | undefined;
   Tags?: Tag[] | undefined;
@@ -744,7 +744,7 @@ export interface DeregisterDelegatedAdministratorResponse {}
 export interface DescribeAccountRequest {
   AccountId: string;
 }
-export type AccountName = redacted.Redacted<string>;
+export type AccountName = string;
 export type AccountStatus = "ACTIVE" | "SUSPENDED" | "PENDING_CLOSURE" | (string & {});
 export type AccountState =
   | "PENDING_ACTIVATION"
@@ -759,7 +759,7 @@ export interface Account {
   Id?: string | undefined;
   Arn?: string | undefined;
   Email?: redacted.Redacted<string> | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Status?: AccountStatus | undefined;
   State?: AccountState | undefined;
   Paths?: string[] | undefined;
@@ -845,7 +845,7 @@ export interface DescribeResponsibilityTransferRequest {
   Id: string;
 }
 export type ResponsibilityTransferArn = string;
-export type ResponsibilityTransferName = redacted.Redacted<string>;
+export type ResponsibilityTransferName = string;
 export type ResponsibilityTransferType = "BILLING" | (string & {});
 export type ResponsibilityTransferStatus =
   | "REQUESTED"
@@ -861,7 +861,7 @@ export interface TransferParticipant {
 }
 export interface ResponsibilityTransfer {
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Id?: string | undefined;
   Type?: ResponsibilityTransferType | undefined;
   Status?: ResponsibilityTransferStatus | undefined;
@@ -928,7 +928,7 @@ export interface InviteOrganizationToTransferResponsibilityRequest {
   Target: HandshakeParty;
   Notes?: redacted.Redacted<string> | undefined;
   StartTimestamp: Date;
-  SourceName: redacted.Redacted<string>;
+  SourceName: string;
   Tags?: Tag[] | undefined;
 }
 export interface InviteOrganizationToTransferResponsibilityResponse {
@@ -1016,7 +1016,7 @@ export interface DelegatedAdministrator {
   Id?: string | undefined;
   Arn?: string | undefined;
   Email?: redacted.Redacted<string> | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Status?: AccountStatus | undefined;
   State?: AccountState | undefined;
   JoinedMethod?: AccountJoinedMethod | undefined;
@@ -1258,7 +1258,7 @@ export interface UpdatePolicyResponse {
 }
 export interface UpdateResponsibilityTransferRequest {
   Id: string;
-  Name: redacted.Redacted<string>;
+  Name: string;
 }
 export interface UpdateResponsibilityTransferResponse {
   ResponsibilityTransfer?: ResponsibilityTransfer | undefined;
@@ -5080,7 +5080,7 @@ function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Id: S.String, Name: SensitiveString }).pipe(
+        S.Struct({ Id: S.String, Name: S.String }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UpdateResponsibilityTransferRequest" });
@@ -5107,7 +5107,7 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Id: SensitiveString, Type: S.String })).annotate({
+      return S.suspend(() => S.Struct({ Id: S.String, Type: S.String })).annotate({
         identifier: "HandshakeParty",
       });
     case 1:
@@ -5187,7 +5187,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Email: SensitiveString,
-          AccountName: SensitiveString,
+          AccountName: S.String,
           RoleName: S.optional(S.String),
           IamUserAccessToBilling: S.optional(S.String),
           Tags: S.optional(__S(185, __c23, 1)),
@@ -5219,7 +5219,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.String),
-          AccountName: S.optional(SensitiveString),
+          AccountName: S.optional(S.String),
           State: S.optional(S.String),
           RequestedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CompletedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -5236,7 +5236,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Email: SensitiveString,
-          AccountName: SensitiveString,
+          AccountName: S.String,
           RoleName: S.optional(S.String),
           IamUserAccessToBilling: S.optional(S.String),
           Tags: S.optional(__S(185, __c23, 1)),
@@ -5438,7 +5438,7 @@ function __c43(j: number): any {
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
           Email: S.optional(SensitiveString),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Status: S.optional(S.String),
           State: S.optional(S.String),
           Paths: S.optional(__S(352, __c44, 0)),
@@ -5587,7 +5587,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Id: S.optional(S.String),
           Type: S.optional(S.String),
           Status: S.optional(S.String),
@@ -5702,7 +5702,7 @@ function __c65(j: number): any {
           Target: __S(136, __c17, 0),
           Notes: S.optional(SensitiveString),
           StartTimestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          SourceName: SensitiveString,
+          SourceName: S.String,
           Tags: S.optional(__S(185, __c23, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "InviteOrganizationToTransferResponsibilityRequest" });
@@ -5872,7 +5872,7 @@ function __c76(j: number): any {
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
           Email: S.optional(SensitiveString),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Status: S.optional(S.String),
           State: S.optional(S.String),
           JoinedMethod: S.optional(S.String),

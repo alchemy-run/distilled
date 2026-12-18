@@ -724,3 +724,57 @@ describe("AwsProtocol Content-Type serialization", () => {
     assert.equal(await web.text(), content);
   });
 });
+
+describe("@sensitive resource identifiers", () => {
+  const keyArn = "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab";
+  const encryptionXml = `<ServerSideEncryptionConfiguration xmlns="${xmlns}"><Rule><ApplyServerSideEncryptionByDefault><SSEAlgorithm>aws:kms</SSEAlgorithm><KMSMasterKeyID>${keyArn}</KMSMasterKeyID></ApplyServerSideEncryptionByDefault><BucketKeyEnabled>true</BucketKeyEnabled></Rule></ServerSideEncryptionConfiguration>`;
+
+  it("sends a KMS key ARN as a plain string", async () => {
+    const { request } = await Effect.runPromise(
+      capture(
+        S3.putBucketEncryption({
+          ...bucket,
+          ServerSideEncryptionConfiguration: {
+            Rules: [
+              {
+                ApplyServerSideEncryptionByDefault: {
+                  SSEAlgorithm: "aws:kms",
+                  KMSMasterKeyID: keyArn,
+                },
+                BucketKeyEnabled: true,
+              },
+            ],
+          },
+        }),
+        "",
+      ),
+    );
+    const web = await Effect.runPromise(HttpClientRequest.toWeb(request));
+    assert.match(await web.text(), new RegExp(`<KMSMasterKeyID>${keyArn}</KMSMasterKeyID>`));
+  });
+
+  it("reads a KMS key ARN as a plain string", async () => {
+    const { output } = await Effect.runPromise(
+      capture(S3.getBucketEncryption(bucket), encryptionXml),
+    );
+    const key =
+      output.ServerSideEncryptionConfiguration?.Rules[0]?.ApplyServerSideEncryptionByDefault
+        ?.KMSMasterKeyID;
+    assert.equal(key, keyArn);
+  });
+
+  it("keeps a customer-provided key Redacted", async () => {
+    const { request } = await Effect.runPromise(
+      capture(
+        S3.headObject({
+          ...bucket,
+          Key: "object",
+          SSECustomerAlgorithm: "AES256",
+          SSECustomerKey: Redacted.make("c2VjcmV0LWtleQ=="),
+        }),
+        "",
+      ),
+    );
+    assert.equal(request.headers["x-amz-server-side-encryption-customer-key"], "c2VjcmV0LWtleQ==");
+  });
+});

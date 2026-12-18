@@ -1616,7 +1616,7 @@ export type InvocationType =
   | "ACTION_GROUP_CODE_INTERPRETER"
   | "AGENT_COLLABORATOR"
   | (string & {});
-export type ActionGroupName = redacted.Redacted<string>;
+export type ActionGroupName = string;
 export type Verb = redacted.Redacted<string>;
 export interface Parameter {
   name?: string | undefined;
@@ -1630,7 +1630,7 @@ export interface RequestBody {
 }
 export type ExecutionType = "LAMBDA" | "RETURN_CONTROL" | (string & {});
 export interface ActionGroupInvocationInput {
-  actionGroupName?: redacted.Redacted<string> | undefined;
+  actionGroupName?: string | undefined;
   verb?: redacted.Redacted<string> | undefined;
   apiPath?: redacted.Redacted<string> | undefined;
   parameters?: Parameter[] | undefined;
@@ -1640,10 +1640,10 @@ export interface ActionGroupInvocationInput {
   invocationId?: string | undefined;
 }
 export type KnowledgeBaseLookupInputString = redacted.Redacted<string>;
-export type TraceKnowledgeBaseId = redacted.Redacted<string>;
+export type TraceKnowledgeBaseId = string;
 export interface KnowledgeBaseLookupInput {
   text?: redacted.Redacted<string> | undefined;
-  knowledgeBaseId?: redacted.Redacted<string> | undefined;
+  knowledgeBaseId?: string | undefined;
 }
 export type Files = string[];
 export interface CodeInterpreterInvocationInput {
@@ -2576,7 +2576,7 @@ export interface InvokeFlowResponse {
 }
 export type Instruction = redacted.Redacted<string>;
 export type SessionTTL = number;
-export type ResourceName = redacted.Redacted<string>;
+export type ResourceName = string;
 export type ResourceDescription = redacted.Redacted<string>;
 export type ActionGroupSignature =
   | "AMAZON.UserInput"
@@ -2612,7 +2612,7 @@ export interface ParameterDetail {
 export type ParameterMap = { [key: string]: ParameterDetail | undefined };
 export type RequireConfirmation = "ENABLED" | "DISABLED" | (string & {});
 export interface FunctionDefinition {
-  name: redacted.Redacted<string>;
+  name: string;
   description?: string | undefined;
   parameters?: { [key: string]: ParameterDetail | undefined } | undefined;
   requireConfirmation?: RequireConfirmation | undefined;
@@ -2621,7 +2621,7 @@ export type Functions = FunctionDefinition[];
 export type FunctionSchema = { functions: FunctionDefinition[] };
 export type ActionGroupSignatureParams = { [key: string]: string | undefined };
 export interface AgentActionGroup {
-  actionGroupName: redacted.Redacted<string>;
+  actionGroupName: string;
   description?: redacted.Redacted<string> | undefined;
   parentActionGroupSignature?: ActionGroupSignature | undefined;
   actionGroupExecutor?: ActionGroupExecutor | undefined;
@@ -3485,10 +3485,10 @@ export type ExternalSourceType = "S3" | "BYTE_CONTENT" | (string & {});
 export interface S3ObjectDoc {
   uri: string;
 }
-export type Identifier = redacted.Redacted<string>;
+export type Identifier = string;
 export type ContentType = string;
 export interface ByteContentDoc {
-  identifier: redacted.Redacted<string>;
+  identifier: string;
   contentType: string;
   data: redacted.Redacted<Uint8Array>;
 }
@@ -6495,7 +6495,7 @@ function __c30(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          actionGroupName: S.optional(SensitiveString),
+          actionGroupName: S.optional(S.String),
           verb: S.optional(SensitiveString),
           apiPath: S.optional(SensitiveString),
           parameters: S.optional(__S(968, __c30, 8)),
@@ -6507,10 +6507,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ActionGroupInvocationInput" });
     case 12:
       return S.suspend(() =>
-        S.Struct({
-          text: S.optional(SensitiveString),
-          knowledgeBaseId: S.optional(SensitiveString),
-        }),
+        S.Struct({ text: S.optional(SensitiveString), knowledgeBaseId: S.optional(S.String) }),
       ).annotate({ identifier: "KnowledgeBaseLookupInput" });
     case 13:
       return S.suspend(() =>
@@ -7293,7 +7290,7 @@ function __c46(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(S.String),
           parameters: S.optional(__S(1476, __c46, 4)),
           requireConfirmation: S.optional(S.String),
@@ -7306,7 +7303,7 @@ function __c46(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          actionGroupName: SensitiveString,
+          actionGroupName: S.String,
           description: S.optional(SensitiveString),
           parentActionGroupSignature: S.optional(S.String),
           actionGroupExecutor: S.optional(__S(1472, __c46, 0)),
@@ -8070,7 +8067,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "KnowledgeBaseRetrieveAndGenerateConfiguration" });
     case 7:
       return S.suspend(() =>
-        S.Struct({ identifier: SensitiveString, contentType: S.String, data: SensitiveBlob }),
+        S.Struct({ identifier: S.String, contentType: S.String, data: SensitiveBlob }),
       ).annotate({ identifier: "ByteContentDoc" });
     case 8:
       return S.suspend(() =>

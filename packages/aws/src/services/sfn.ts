@@ -479,9 +479,9 @@ export type StateMachineStatus = "ACTIVE" | "DELETING" | (string & {});
 export type MapRunLabel = string;
 export type RevisionId = string;
 export type StateName = string;
-export type VariableName = redacted.Redacted<string>;
-export type VariableNameList = redacted.Redacted<string>[];
-export type VariableReferences = { [key: string]: redacted.Redacted<string>[] | undefined };
+export type VariableName = string;
+export type VariableNameList = string[];
+export type VariableReferences = { [key: string]: string[] | undefined };
 export interface DescribeStateMachineOutput {
   stateMachineArn: string;
   name: string;
@@ -496,7 +496,7 @@ export interface DescribeStateMachineOutput {
   revisionId?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
-  variableReferences?: { [key: string]: redacted.Redacted<string>[] | undefined } | undefined;
+  variableReferences?: { [key: string]: string[] | undefined } | undefined;
 }
 export interface DescribeStateMachineAliasInput {
   stateMachineAliasArn: string;
@@ -525,7 +525,7 @@ export interface DescribeStateMachineForExecutionOutput {
   label?: string | undefined;
   revisionId?: string | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
-  variableReferences?: { [key: string]: redacted.Redacted<string>[] | undefined } | undefined;
+  variableReferences?: { [key: string]: string[] | undefined } | undefined;
 }
 export interface GetActivityTaskInput {
   activityArn: string;
@@ -1038,7 +1038,7 @@ export interface TagResourceInput {
 export interface TagResourceOutput {}
 export type InspectionLevel = "INFO" | "DEBUG" | "TRACE" | (string & {});
 export type RevealSecrets = boolean;
-export type TestStateStateName = redacted.Redacted<string>;
+export type TestStateStateName = string;
 export interface MockErrorOutput {
   error?: redacted.Redacted<string> | undefined;
   cause?: redacted.Redacted<string> | undefined;
@@ -1053,7 +1053,7 @@ export type RetrierRetryCount = number;
 export type MapIterationFailureCount = number;
 export interface TestStateConfiguration {
   retrierRetryCount?: number | undefined;
-  errorCausedByState?: redacted.Redacted<string> | undefined;
+  errorCausedByState?: string | undefined;
   mapIterationFailureCount?: number | undefined;
   mapItemReaderData?: redacted.Redacted<string> | undefined;
 }
@@ -1064,7 +1064,7 @@ export interface TestStateInput {
   inspectionLevel?: InspectionLevel | undefined;
   revealSecrets?: boolean | undefined;
   variables?: redacted.Redacted<string> | undefined;
-  stateName?: redacted.Redacted<string> | undefined;
+  stateName?: string | undefined;
   mock?: MockInput | undefined;
   context?: redacted.Redacted<string> | undefined;
   stateConfiguration?: TestStateConfiguration | undefined;
@@ -1717,8 +1717,8 @@ export const describeStateMachineAlias: API.OperationMethod<
   DescribeStateMachineAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DescribeStateMachineAliasInput>,
-  output: __S(577, __c18, 1) as any as S.Schema<DescribeStateMachineAliasOutput>,
+  input: __S(608, __c19, 0) as any as S.Schema<DescribeStateMachineAliasInput>,
+  output: __S(609, __c19, 1) as any as S.Schema<DescribeStateMachineAliasOutput>,
   errors: [InvalidArn, ResourceNotFound, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1751,8 +1751,8 @@ export const describeStateMachineForExecution: API.OperationMethod<
   DescribeStateMachineForExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DescribeStateMachineForExecutionInput>,
-  output: __S(609, __c19, 1) as any as S.Schema<DescribeStateMachineForExecutionOutput>,
+  input: __S(640, __c20, 0) as any as S.Schema<DescribeStateMachineForExecutionInput>,
+  output: __S(641, __c20, 1) as any as S.Schema<DescribeStateMachineForExecutionOutput>,
   errors: [
     ExecutionDoesNotExist,
     InvalidArn,
@@ -1797,8 +1797,8 @@ export const getActivityTask: API.OperationMethod<
   GetActivityTaskError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetActivityTaskInput>,
-  output: __S(641, __c20, 1) as any as S.Schema<GetActivityTaskOutput>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetActivityTaskInput>,
+  output: __S(673, __c21, 1) as any as S.Schema<GetActivityTaskOutput>,
   errors: [
     ActivityDoesNotExist,
     ActivityWorkerLimitExceeded,
@@ -1844,8 +1844,8 @@ export const getExecutionHistory: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   HistoryEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetExecutionHistoryInput>,
-  output: __S(695, __c21, 23) as any as S.Schema<GetExecutionHistoryOutput>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetExecutionHistoryInput>,
+  output: __S(727, __c22, 23) as any as S.Schema<GetExecutionHistoryOutput>,
   errors: [
     ExecutionDoesNotExist,
     InvalidArn,
@@ -1884,8 +1884,8 @@ export const listActivities: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ActivityListItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListActivitiesInput>,
-  output: __S(739, __c23, 3) as any as S.Schema<ListActivitiesOutput>,
+  input: __S(768, __c24, 0) as any as S.Schema<ListActivitiesInput>,
+  output: __S(771, __c24, 3) as any as S.Schema<ListActivitiesOutput>,
   errors: [InvalidToken],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1930,8 +1930,8 @@ export const listExecutions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ExecutionListItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<ListExecutionsInput>,
-  output: __S(771, __c24, 3) as any as S.Schema<ListExecutionsOutput>,
+  input: __S(800, __c25, 0) as any as S.Schema<ListExecutionsInput>,
+  output: __S(803, __c25, 3) as any as S.Schema<ListExecutionsOutput>,
   errors: [
     InvalidArn,
     InvalidToken,
@@ -1968,8 +1968,8 @@ export const listMapRuns: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MapRunListItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<ListMapRunsInput>,
-  output: __S(803, __c25, 3) as any as S.Schema<ListMapRunsOutput>,
+  input: __S(832, __c26, 0) as any as S.Schema<ListMapRunsInput>,
+  output: __S(835, __c26, 3) as any as S.Schema<ListMapRunsOutput>,
   errors: [ExecutionDoesNotExist, InvalidArn, InvalidToken],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2016,8 +2016,8 @@ export const listStateMachineAliases: API.OperationMethod<
   ListStateMachineAliasesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ListStateMachineAliasesInput>,
-  output: __S(835, __c26, 3) as any as S.Schema<ListStateMachineAliasesOutput>,
+  input: __S(864, __c27, 0) as any as S.Schema<ListStateMachineAliasesInput>,
+  output: __S(867, __c27, 3) as any as S.Schema<ListStateMachineAliasesOutput>,
   errors: [
     InvalidArn,
     InvalidToken,
@@ -2052,8 +2052,8 @@ export const listStateMachines: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   StateMachineListItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<ListStateMachinesInput>,
-  output: __S(867, __c27, 3) as any as S.Schema<ListStateMachinesOutput>,
+  input: __S(896, __c28, 0) as any as S.Schema<ListStateMachinesInput>,
+  output: __S(899, __c28, 3) as any as S.Schema<ListStateMachinesOutput>,
   errors: [InvalidToken],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2094,8 +2094,8 @@ export const listStateMachineVersions: API.OperationMethod<
   ListStateMachineVersionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<ListStateMachineVersionsInput>,
-  output: __S(899, __c28, 3) as any as S.Schema<ListStateMachineVersionsOutput>,
+  input: __S(928, __c29, 0) as any as S.Schema<ListStateMachineVersionsInput>,
+  output: __S(931, __c29, 3) as any as S.Schema<ListStateMachineVersionsOutput>,
   errors: [InvalidArn, InvalidToken, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2120,8 +2120,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<ListTagsForResourceInput>,
-  output: __S(929, __c29, 1) as any as S.Schema<ListTagsForResourceOutput>,
+  input: __S(960, __c30, 0) as any as S.Schema<ListTagsForResourceInput>,
+  output: __S(961, __c30, 1) as any as S.Schema<ListTagsForResourceOutput>,
   errors: [InvalidArn, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2166,8 +2166,8 @@ export const publishStateMachineVersion: API.OperationMethod<
   PublishStateMachineVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<PublishStateMachineVersionInput>,
-  output: __S(961, __c30, 1) as any as S.Schema<PublishStateMachineVersionOutput>,
+  input: __S(992, __c31, 0) as any as S.Schema<PublishStateMachineVersionInput>,
+  output: __S(993, __c31, 1) as any as S.Schema<PublishStateMachineVersionOutput>,
   errors: [
     ConflictException,
     InvalidArn,
@@ -2221,8 +2221,8 @@ export const redriveExecution: API.OperationMethod<
   RedriveExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<RedriveExecutionInput>,
-  output: __S(993, __c31, 1) as any as S.Schema<RedriveExecutionOutput>,
+  input: __S(1024, __c32, 0) as any as S.Schema<RedriveExecutionInput>,
+  output: __S(1025, __c32, 1) as any as S.Schema<RedriveExecutionOutput>,
   errors: [
     ExecutionDoesNotExist,
     ExecutionLimitExceeded,
@@ -2260,7 +2260,7 @@ export const sendTaskFailure: API.OperationMethod<
   SendTaskFailureError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<SendTaskFailureInput>,
+  input: __S(1056, __c33, 0) as any as S.Schema<SendTaskFailureInput>,
   output: __S(256, __c8, 0) as any as S.Schema<SendTaskFailureOutput>,
   errors: [
     InvalidToken,
@@ -2301,7 +2301,7 @@ export const sendTaskHeartbeat: API.OperationMethod<
   SendTaskHeartbeatError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<SendTaskHeartbeatInput>,
+  input: __S(1088, __c34, 0) as any as S.Schema<SendTaskHeartbeatInput>,
   output: __S(256, __c8, 0) as any as S.Schema<SendTaskHeartbeatOutput>,
   errors: [InvalidToken, TaskDoesNotExist, TaskTimedOut],
   serviceErrors: AwsServiceErrors,
@@ -2332,7 +2332,7 @@ export const sendTaskSuccess: API.OperationMethod<
   SendTaskSuccessError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<SendTaskSuccessInput>,
+  input: __S(1120, __c35, 0) as any as S.Schema<SendTaskSuccessInput>,
   output: __S(256, __c8, 0) as any as S.Schema<SendTaskSuccessOutput>,
   errors: [
     InvalidOutput,
@@ -2406,8 +2406,8 @@ export const startExecution: API.OperationMethod<
   StartExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<StartExecutionInput>,
-  output: __S(1121, __c35, 1) as any as S.Schema<StartExecutionOutput>,
+  input: __S(1152, __c36, 0) as any as S.Schema<StartExecutionInput>,
+  output: __S(1153, __c36, 1) as any as S.Schema<StartExecutionOutput>,
   errors: [
     ExecutionAlreadyExists,
     ExecutionLimitExceeded,
@@ -2459,8 +2459,8 @@ export const startSyncExecution: API.OperationMethod<
   StartSyncExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<StartSyncExecutionInput>,
-  output: __S(1154, __c36, 2) as any as S.Schema<StartSyncExecutionOutput>,
+  input: __S(1184, __c37, 0) as any as S.Schema<StartSyncExecutionInput>,
+  output: __S(1186, __c37, 2) as any as S.Schema<StartSyncExecutionOutput>,
   errors: [
     InvalidArn,
     InvalidExecutionInput,
@@ -2507,8 +2507,8 @@ export const stopExecution: API.OperationMethod<
   StopExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<StopExecutionInput>,
-  output: __S(1185, __c37, 1) as any as S.Schema<StopExecutionOutput>,
+  input: __S(1216, __c38, 0) as any as S.Schema<StopExecutionInput>,
+  output: __S(1217, __c38, 1) as any as S.Schema<StopExecutionOutput>,
   errors: [
     ExecutionDoesNotExist,
     InvalidArn,
@@ -2542,7 +2542,7 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<TagResourceInput>,
+  input: __S(1248, __c39, 0) as any as S.Schema<TagResourceInput>,
   output: __S(256, __c8, 0) as any as S.Schema<TagResourceOutput>,
   errors: [InvalidArn, ResourceNotFound, TooManyTags],
   serviceErrors: AwsServiceErrors,
@@ -2595,8 +2595,8 @@ export const testState: API.OperationMethod<
   TestStateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1250, __c39, 2) as any as S.Schema<TestStateInput>,
-  output: __S(1255, __c39, 7) as any as S.Schema<TestStateOutput>,
+  input: __S(1282, __c40, 2) as any as S.Schema<TestStateInput>,
+  output: __S(1287, __c40, 7) as any as S.Schema<TestStateOutput>,
   errors: [InvalidArn, InvalidDefinition, InvalidExecutionInput, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2617,7 +2617,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1281, __c40, 1) as any as S.Schema<UntagResourceInput>,
+  input: __S(1312, __c41, 0) as any as S.Schema<UntagResourceInput>,
   output: __S(256, __c8, 0) as any as S.Schema<UntagResourceOutput>,
   errors: [InvalidArn, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
@@ -2638,7 +2638,7 @@ export const updateMapRun: API.OperationMethod<
   UpdateMapRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<UpdateMapRunInput>,
+  input: __S(1344, __c42, 0) as any as S.Schema<UpdateMapRunInput>,
   output: __S(256, __c8, 0) as any as S.Schema<UpdateMapRunOutput>,
   errors: [InvalidArn, ResourceNotFound, ValidationException],
   serviceErrors: AwsServiceErrors,
@@ -2710,8 +2710,8 @@ export const updateStateMachine: API.OperationMethod<
   UpdateStateMachineError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<UpdateStateMachineInput>,
-  output: __S(1345, __c42, 1) as any as S.Schema<UpdateStateMachineOutput>,
+  input: __S(1376, __c43, 0) as any as S.Schema<UpdateStateMachineInput>,
+  output: __S(1377, __c43, 1) as any as S.Schema<UpdateStateMachineOutput>,
   errors: [
     ConflictException,
     InvalidArn,
@@ -2776,8 +2776,8 @@ export const updateStateMachineAlias: API.OperationMethod<
   UpdateStateMachineAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<UpdateStateMachineAliasInput>,
-  output: __S(1377, __c43, 1) as any as S.Schema<UpdateStateMachineAliasOutput>,
+  input: __S(1408, __c44, 0) as any as S.Schema<UpdateStateMachineAliasInput>,
+  output: __S(1409, __c44, 1) as any as S.Schema<UpdateStateMachineAliasOutput>,
   errors: [
     ConflictException,
     InvalidArn,
@@ -2834,8 +2834,8 @@ export const validateStateMachineDefinition: API.OperationMethod<
   ValidateStateMachineDefinitionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<ValidateStateMachineDefinitionInput>,
-  output: __S(1411, __c44, 3) as any as S.Schema<ValidateStateMachineDefinitionOutput>,
+  input: __S(1440, __c45, 0) as any as S.Schema<ValidateStateMachineDefinitionInput>,
+  output: __S(1443, __c45, 3) as any as S.Schema<ValidateStateMachineDefinitionOutput>,
   errors: [ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3145,7 +3145,7 @@ function __c16(j: number): any {
           revisionId: S.optional(S.String),
           description: S.optional(SensitiveString),
           encryptionConfiguration: S.optional(__S(32, __c1, 0)),
-          variableReferences: S.optional(__S(545, __c17, 1)),
+          variableReferences: S.optional(__S(544, __c17, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeStateMachineOutput" });
   }
@@ -3153,12 +3153,16 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(SensitiveString);
-    case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(544, __c17, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(576, __c18, 0).pipe(S.optional));
   }
 }
 function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3179,7 +3183,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DescribeStateMachineAliasOutput" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3201,12 +3205,12 @@ function __c19(j: number): any {
           label: S.optional(S.String),
           revisionId: S.optional(S.String),
           encryptionConfiguration: S.optional(__S(32, __c1, 0)),
-          variableReferences: S.optional(__S(545, __c17, 1)),
+          variableReferences: S.optional(__S(544, __c17, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeStateMachineForExecutionOutput" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3223,7 +3227,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetActivityTaskOutput" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3244,7 +3248,7 @@ function __c21(j: number): any {
         S.Struct({
           resource: S.String,
           input: S.optional(SensitiveString),
-          inputDetails: S.optional(__S(673, __c21, 1)),
+          inputDetails: S.optional(__S(705, __c22, 1)),
           timeoutInSeconds: S.optional(S.Number),
           heartbeatInSeconds: S.optional(S.Number),
         }),
@@ -3257,7 +3261,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           output: S.optional(SensitiveString),
-          outputDetails: S.optional(__S(673, __c21, 1)),
+          outputDetails: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "ActivitySucceededEventDetails" });
     case 5:
@@ -3282,7 +3286,7 @@ function __c21(j: number): any {
           parameters: SensitiveString,
           timeoutInSeconds: S.optional(S.Number),
           heartbeatInSeconds: S.optional(S.Number),
-          taskCredentials: S.optional(__S(678, __c21, 6)),
+          taskCredentials: S.optional(__S(710, __c22, 6)),
         }),
       ).annotate({ identifier: "TaskScheduledEventDetails" });
     case 8:
@@ -3295,14 +3299,14 @@ function __c21(j: number): any {
           resourceType: S.String,
           resource: S.String,
           output: S.optional(SensitiveString),
-          outputDetails: S.optional(__S(673, __c21, 1)),
+          outputDetails: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "TaskSubmittedEventDetails" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           input: S.optional(SensitiveString),
-          inputDetails: S.optional(__S(673, __c21, 1)),
+          inputDetails: S.optional(__S(705, __c22, 1)),
           roleArn: S.optional(S.String),
           stateMachineAliasArn: S.optional(S.String),
           stateMachineVersionArn: S.optional(S.String),
@@ -3325,9 +3329,9 @@ function __c21(j: number): any {
         S.Struct({
           resource: S.String,
           input: S.optional(SensitiveString),
-          inputDetails: S.optional(__S(673, __c21, 1)),
+          inputDetails: S.optional(__S(705, __c22, 1)),
           timeoutInSeconds: S.optional(S.Number),
-          taskCredentials: S.optional(__S(678, __c21, 6)),
+          taskCredentials: S.optional(__S(710, __c22, 6)),
         }),
       ).annotate({ identifier: "LambdaFunctionScheduledEventDetails" });
     case 15:
@@ -3335,7 +3339,7 @@ function __c21(j: number): any {
         S.Struct({
           name: S.String,
           input: S.optional(SensitiveString),
-          inputDetails: S.optional(__S(673, __c21, 1)),
+          inputDetails: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "StateEnteredEventDetails" });
     case 16:
@@ -3345,9 +3349,9 @@ function __c21(j: number): any {
         S.Struct({
           name: S.String,
           output: S.optional(SensitiveString),
-          outputDetails: S.optional(__S(673, __c21, 1)),
-          assignedVariables: S.optional(__S(688, __c21, 16)),
-          assignedVariablesDetails: S.optional(__S(673, __c21, 1)),
+          outputDetails: S.optional(__S(705, __c22, 1)),
+          assignedVariables: S.optional(__S(720, __c22, 16)),
+          assignedVariablesDetails: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "StateExitedEventDetails" });
     case 18:
@@ -3374,54 +3378,54 @@ function __c21(j: number): any {
           type: S.String,
           id: S.Number,
           previousEventId: S.optional(S.Number),
-          activityFailedEventDetails: S.optional(__S(704, __c22, 0)),
-          activityScheduleFailedEventDetails: S.optional(__S(704, __c22, 0)),
-          activityScheduledEventDetails: S.optional(__S(674, __c21, 2)),
-          activityStartedEventDetails: S.optional(__S(675, __c21, 3)),
-          activitySucceededEventDetails: S.optional(__S(676, __c21, 4)),
-          activityTimedOutEventDetails: S.optional(__S(704, __c22, 0)),
-          taskFailedEventDetails: S.optional(__S(677, __c21, 5)),
-          taskScheduledEventDetails: S.optional(__S(679, __c21, 7)),
-          taskStartFailedEventDetails: S.optional(__S(677, __c21, 5)),
-          taskStartedEventDetails: S.optional(__S(680, __c21, 8)),
-          taskSubmitFailedEventDetails: S.optional(__S(677, __c21, 5)),
-          taskSubmittedEventDetails: S.optional(__S(681, __c21, 9)),
-          taskSucceededEventDetails: S.optional(__S(681, __c21, 9)),
-          taskTimedOutEventDetails: S.optional(__S(677, __c21, 5)),
-          executionFailedEventDetails: S.optional(__S(704, __c22, 0)),
-          executionStartedEventDetails: S.optional(__S(682, __c21, 10)),
-          executionSucceededEventDetails: S.optional(__S(676, __c21, 4)),
-          executionAbortedEventDetails: S.optional(__S(704, __c22, 0)),
-          executionTimedOutEventDetails: S.optional(__S(704, __c22, 0)),
-          executionRedrivenEventDetails: S.optional(__S(683, __c21, 11)),
-          mapStateStartedEventDetails: S.optional(__S(684, __c21, 12)),
-          mapIterationStartedEventDetails: S.optional(__S(685, __c21, 13)),
-          mapIterationSucceededEventDetails: S.optional(__S(685, __c21, 13)),
-          mapIterationFailedEventDetails: S.optional(__S(685, __c21, 13)),
-          mapIterationAbortedEventDetails: S.optional(__S(685, __c21, 13)),
-          lambdaFunctionFailedEventDetails: S.optional(__S(704, __c22, 0)),
-          lambdaFunctionScheduleFailedEventDetails: S.optional(__S(704, __c22, 0)),
-          lambdaFunctionScheduledEventDetails: S.optional(__S(686, __c21, 14)),
-          lambdaFunctionStartFailedEventDetails: S.optional(__S(704, __c22, 0)),
-          lambdaFunctionSucceededEventDetails: S.optional(__S(676, __c21, 4)),
-          lambdaFunctionTimedOutEventDetails: S.optional(__S(704, __c22, 0)),
-          stateEnteredEventDetails: S.optional(__S(687, __c21, 15)),
-          stateExitedEventDetails: S.optional(__S(689, __c21, 17)),
-          mapRunStartedEventDetails: S.optional(__S(690, __c21, 18)),
-          mapRunFailedEventDetails: S.optional(__S(704, __c22, 0)),
-          mapRunRedrivenEventDetails: S.optional(__S(691, __c21, 19)),
-          evaluationFailedEventDetails: S.optional(__S(692, __c21, 20)),
+          activityFailedEventDetails: S.optional(__S(736, __c23, 0)),
+          activityScheduleFailedEventDetails: S.optional(__S(736, __c23, 0)),
+          activityScheduledEventDetails: S.optional(__S(706, __c22, 2)),
+          activityStartedEventDetails: S.optional(__S(707, __c22, 3)),
+          activitySucceededEventDetails: S.optional(__S(708, __c22, 4)),
+          activityTimedOutEventDetails: S.optional(__S(736, __c23, 0)),
+          taskFailedEventDetails: S.optional(__S(709, __c22, 5)),
+          taskScheduledEventDetails: S.optional(__S(711, __c22, 7)),
+          taskStartFailedEventDetails: S.optional(__S(709, __c22, 5)),
+          taskStartedEventDetails: S.optional(__S(712, __c22, 8)),
+          taskSubmitFailedEventDetails: S.optional(__S(709, __c22, 5)),
+          taskSubmittedEventDetails: S.optional(__S(713, __c22, 9)),
+          taskSucceededEventDetails: S.optional(__S(713, __c22, 9)),
+          taskTimedOutEventDetails: S.optional(__S(709, __c22, 5)),
+          executionFailedEventDetails: S.optional(__S(736, __c23, 0)),
+          executionStartedEventDetails: S.optional(__S(714, __c22, 10)),
+          executionSucceededEventDetails: S.optional(__S(708, __c22, 4)),
+          executionAbortedEventDetails: S.optional(__S(736, __c23, 0)),
+          executionTimedOutEventDetails: S.optional(__S(736, __c23, 0)),
+          executionRedrivenEventDetails: S.optional(__S(715, __c22, 11)),
+          mapStateStartedEventDetails: S.optional(__S(716, __c22, 12)),
+          mapIterationStartedEventDetails: S.optional(__S(717, __c22, 13)),
+          mapIterationSucceededEventDetails: S.optional(__S(717, __c22, 13)),
+          mapIterationFailedEventDetails: S.optional(__S(717, __c22, 13)),
+          mapIterationAbortedEventDetails: S.optional(__S(717, __c22, 13)),
+          lambdaFunctionFailedEventDetails: S.optional(__S(736, __c23, 0)),
+          lambdaFunctionScheduleFailedEventDetails: S.optional(__S(736, __c23, 0)),
+          lambdaFunctionScheduledEventDetails: S.optional(__S(718, __c22, 14)),
+          lambdaFunctionStartFailedEventDetails: S.optional(__S(736, __c23, 0)),
+          lambdaFunctionSucceededEventDetails: S.optional(__S(708, __c22, 4)),
+          lambdaFunctionTimedOutEventDetails: S.optional(__S(736, __c23, 0)),
+          stateEnteredEventDetails: S.optional(__S(719, __c22, 15)),
+          stateExitedEventDetails: S.optional(__S(721, __c22, 17)),
+          mapRunStartedEventDetails: S.optional(__S(722, __c22, 18)),
+          mapRunFailedEventDetails: S.optional(__S(736, __c23, 0)),
+          mapRunRedrivenEventDetails: S.optional(__S(723, __c22, 19)),
+          evaluationFailedEventDetails: S.optional(__S(724, __c22, 20)),
         }),
       ).annotate({ identifier: "HistoryEvent" });
     case 22:
-      return S.Array(__S(693, __c21, 21));
+      return S.Array(__S(725, __c22, 21));
     case 23:
       return S.suspend(() =>
-        S.Struct({ events: __S(694, __c21, 22), nextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ events: __S(726, __c22, 22), nextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "GetExecutionHistoryOutput" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3429,7 +3433,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ActivityFailedEventDetails" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3446,14 +3450,14 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "ActivityListItem" });
     case 2:
-      return S.Array(__S(737, __c23, 1));
+      return S.Array(__S(769, __c24, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ activities: __S(738, __c23, 2), nextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ activities: __S(770, __c24, 2), nextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListActivitiesOutput" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3484,14 +3488,14 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ExecutionListItem" });
     case 2:
-      return S.Array(__S(769, __c24, 1));
+      return S.Array(__S(801, __c25, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ executions: __S(770, __c24, 2), nextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ executions: __S(802, __c25, 2), nextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListExecutionsOutput" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3512,14 +3516,14 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "MapRunListItem" });
     case 2:
-      return S.Array(__S(801, __c25, 1));
+      return S.Array(__S(833, __c26, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ mapRuns: __S(802, __c25, 2), nextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ mapRuns: __S(834, __c26, 2), nextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListMapRunsOutput" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3537,16 +3541,16 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "StateMachineAliasListItem" });
     case 2:
-      return S.Array(__S(833, __c26, 1));
+      return S.Array(__S(865, __c27, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ stateMachineAliases: __S(834, __c26, 2), nextToken: S.optional(S.String) }).pipe(
+        S.Struct({ stateMachineAliases: __S(866, __c27, 2), nextToken: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListStateMachineAliasesOutput" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3564,14 +3568,14 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "StateMachineListItem" });
     case 2:
-      return S.Array(__S(865, __c27, 1));
+      return S.Array(__S(897, __c28, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ stateMachines: __S(866, __c27, 2), nextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ stateMachines: __S(898, __c28, 2), nextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListStateMachinesOutput" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3589,17 +3593,17 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "StateMachineVersionListItem" });
     case 2:
-      return S.Array(__S(897, __c28, 1));
+      return S.Array(__S(929, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          stateMachineVersions: __S(898, __c28, 2),
+          stateMachineVersions: __S(930, __c29, 2),
           nextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListStateMachineVersionsOutput" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3613,7 +3617,7 @@ function __c29(j: number): any {
       });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3632,7 +3636,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "PublishStateMachineVersionOutput" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3647,7 +3651,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "RedriveExecutionOutput" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3659,7 +3663,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "SendTaskFailureInput" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3669,7 +3673,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "SendTaskHeartbeatInput" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3679,7 +3683,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "SendTaskSuccessInput" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3699,7 +3703,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "StartExecutionOutput" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3734,12 +3738,12 @@ function __c36(j: number): any {
           output: S.optional(SensitiveString),
           outputDetails: S.optional(__S(448, __c14, 0)),
           traceHeader: S.optional(S.String),
-          billingDetails: S.optional(__S(1153, __c36, 1)),
+          billingDetails: S.optional(__S(1185, __c37, 1)),
         }).pipe(ns),
       ).annotate({ identifier: "StartSyncExecutionOutput" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3755,7 +3759,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "StopExecutionOutput" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3765,13 +3769,13 @@ function __c38(j: number): any {
       ).annotate({ identifier: "TagResourceInput" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           result: S.optional(SensitiveString),
-          errorOutput: S.optional(__S(704, __c22, 0)),
+          errorOutput: S.optional(__S(736, __c23, 0)),
           fieldValidationMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "MockInput" });
@@ -3779,7 +3783,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           retrierRetryCount: S.optional(S.Number),
-          errorCausedByState: S.optional(SensitiveString),
+          errorCausedByState: S.optional(S.String),
           mapIterationFailureCount: S.optional(S.Number),
           mapItemReaderData: S.optional(SensitiveString),
         }),
@@ -3793,10 +3797,10 @@ function __c39(j: number): any {
           inspectionLevel: S.optional(S.String),
           revealSecrets: S.optional(S.Boolean),
           variables: S.optional(SensitiveString),
-          stateName: S.optional(SensitiveString),
-          mock: S.optional(__S(1248, __c39, 0)),
+          stateName: S.optional(S.String),
+          mock: S.optional(__S(1280, __c40, 0)),
           context: S.optional(SensitiveString),
-          stateConfiguration: S.optional(__S(1249, __c39, 1)),
+          stateConfiguration: S.optional(__S(1281, __c40, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "TestStateInput" });
     case 3:
@@ -3837,10 +3841,10 @@ function __c39(j: number): any {
           result: S.optional(SensitiveString),
           afterResultSelector: S.optional(SensitiveString),
           afterResultPath: S.optional(SensitiveString),
-          request: S.optional(__S(1251, __c39, 3)),
-          response: S.optional(__S(1252, __c39, 4)),
+          request: S.optional(__S(1283, __c40, 3)),
+          response: S.optional(__S(1284, __c40, 4)),
           variables: S.optional(SensitiveString),
-          errorDetails: S.optional(__S(1253, __c39, 5)),
+          errorDetails: S.optional(__S(1285, __c40, 5)),
           afterItemsPath: S.optional(SensitiveString),
           afterItemSelector: S.optional(SensitiveString),
           afterItemBatcher: S.optional(SensitiveString),
@@ -3856,26 +3860,24 @@ function __c39(j: number): any {
           output: S.optional(SensitiveString),
           error: S.optional(SensitiveString),
           cause: S.optional(SensitiveString),
-          inspectionData: S.optional(__S(1254, __c39, 6)),
+          inspectionData: S.optional(__S(1286, __c40, 6)),
           nextState: S.optional(S.String),
           status: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "TestStateOutput" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
-        S.Struct({ resourceArn: S.String, tagKeys: __S(1280, __c40, 0) }).pipe(
+        S.Struct({ resourceArn: S.String, tagKeys: __S(576, __c18, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagResourceInput" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3888,7 +3890,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UpdateMapRunInput" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3913,7 +3915,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "UpdateStateMachineOutput" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3929,7 +3931,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "UpdateStateMachineAliasOutput" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3950,12 +3952,12 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "ValidateStateMachineDefinitionDiagnostic" });
     case 2:
-      return S.Array(__S(1409, __c44, 1));
+      return S.Array(__S(1441, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           result: S.String,
-          diagnostics: __S(1410, __c44, 2),
+          diagnostics: __S(1442, __c45, 2),
           truncated: S.optional(S.Boolean),
         }).pipe(ns),
       ).annotate({ identifier: "ValidateStateMachineDefinitionOutput" });

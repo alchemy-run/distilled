@@ -1153,9 +1153,9 @@ export type IndexEdition =
   | "ENTERPRISE_EDITION"
   | "GEN_AI_ENTERPRISE_EDITION"
   | (string & {});
-export type KmsKeyId = redacted.Redacted<string>;
+export type KmsKeyId = string;
 export interface ServerSideEncryptionConfiguration {
-  KmsKeyId?: redacted.Redacted<string> | undefined;
+  KmsKeyId?: string | undefined;
 }
 export type KeyLocation = "URL" | "SECRET_MANAGER" | (string & {});
 export type UserNameAttributeField = string;
@@ -6101,7 +6101,7 @@ function __c32(j: number): any {
 function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ KmsKeyId: S.optional(SensitiveString) })).annotate({
+      return S.suspend(() => S.Struct({ KmsKeyId: S.optional(S.String) })).annotate({
         identifier: "ServerSideEncryptionConfiguration",
       });
   }

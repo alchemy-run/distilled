@@ -193,7 +193,7 @@ export class ValidationException
         identifier: "ValidationExceptionReason",
       }),
       FieldList: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(145, __c18, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(137, __c17, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
         }),
       ),
@@ -204,11 +204,11 @@ export type CatalogName = "AWS" | "Sandbox" | (string & {});
 export type ClientToken = string;
 export type MarketplaceProductIdentifier = string;
 export type RevenueShareProductAccountType = "DEPLOYMENT" | "ORGANIZATION" | (string & {});
-export type RevenueShareProductAccountId = redacted.Redacted<string>;
-export type RevenueShareProductAccountIdList = redacted.Redacted<string>[];
+export type RevenueShareProductAccountId = string;
+export type RevenueShareProductAccountIdList = string[];
 export interface RevenueShareProductAccountEntry {
   AccountType: RevenueShareProductAccountType;
-  AccountIds: redacted.Redacted<string>[];
+  AccountIds: string[];
 }
 export type RevenueShareProductAccountEntryList = RevenueShareProductAccountEntry[];
 export interface MarketplaceRevenueShareProductEntry {
@@ -320,7 +320,7 @@ export interface GetMarketplaceRevenueShareInput {
 export interface RevenueShareProductAccountDetail {
   AccountType: RevenueShareProductAccountType;
   Count: number;
-  AccountIds: redacted.Redacted<string>[];
+  AccountIds: string[];
 }
 export type RevenueShareProductAccountDetailList = RevenueShareProductAccountDetail[];
 export interface MarketplaceRevenueShareProductDetail {
@@ -764,8 +764,8 @@ export const createMarketplaceRevenueShare: API.OperationMethod<
   CreateMarketplaceRevenueShareError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<CreateMarketplaceRevenueShareInput>,
-  output: __S(153, __c19, 1) as any as S.Schema<CreateMarketplaceRevenueShareOutput>,
+  input: __S(144, __c18, 0) as any as S.Schema<CreateMarketplaceRevenueShareInput>,
+  output: __S(145, __c18, 1) as any as S.Schema<CreateMarketplaceRevenueShareOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -801,8 +801,8 @@ export const createMarketplaceRevenueShareAllocation: API.OperationMethod<
   CreateMarketplaceRevenueShareAllocationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<CreateMarketplaceRevenueShareAllocationInput>,
-  output: __S(200, __c25, 0) as any as S.Schema<CreateMarketplaceRevenueShareAllocationOutput>,
+  input: __S(184, __c23, 0) as any as S.Schema<CreateMarketplaceRevenueShareAllocationInput>,
+  output: __S(192, __c24, 0) as any as S.Schema<CreateMarketplaceRevenueShareAllocationOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -838,8 +838,8 @@ export const createRevenueAttribution: API.OperationMethod<
   CreateRevenueAttributionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<CreateRevenueAttributionInput>,
-  output: __S(209, __c26, 1) as any as S.Schema<CreateRevenueAttributionOutput>,
+  input: __S(200, __c25, 0) as any as S.Schema<CreateRevenueAttributionInput>,
+  output: __S(201, __c25, 1) as any as S.Schema<CreateRevenueAttributionOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -909,7 +909,7 @@ export const getMarketplaceRevenueShareAllocation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<GetMarketplaceRevenueShareAllocationInput>,
-  output: __S(200, __c25, 0) as any as S.Schema<GetMarketplaceRevenueShareAllocationOutput>,
+  output: __S(192, __c24, 0) as any as S.Schema<GetMarketplaceRevenueShareAllocationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1121,8 +1121,8 @@ export const listRevenueAttributionAllocations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   RevenueAttributionAllocationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(65, __c8, 1) as any as S.Schema<ListRevenueAttributionAllocationsInput>,
-  output: __S(68, __c8, 4) as any as S.Schema<ListRevenueAttributionAllocationsOutput>,
+  input: __S(58, __c7, 2) as any as S.Schema<ListRevenueAttributionAllocationsInput>,
+  output: __S(61, __c7, 5) as any as S.Schema<ListRevenueAttributionAllocationsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1161,8 +1161,8 @@ export const listRevenueAttributions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AttributionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(74, __c9, 2) as any as S.Schema<ListRevenueAttributionsInput>,
-  output: __S(77, __c9, 5) as any as S.Schema<ListRevenueAttributionsOutput>,
+  input: __S(66, __c8, 2) as any as S.Schema<ListRevenueAttributionsInput>,
+  output: __S(69, __c8, 5) as any as S.Schema<ListRevenueAttributionsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1200,8 +1200,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ListTagsForResourceInput>,
-  output: __S(81, __c10, 1) as any as S.Schema<ListTagsForResourceOutput>,
+  input: __S(72, __c9, 0) as any as S.Schema<ListTagsForResourceInput>,
+  output: __S(73, __c9, 1) as any as S.Schema<ListTagsForResourceOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1234,8 +1234,8 @@ export const startRevenueAttributionAllocationsTask: API.OperationMethod<
   StartRevenueAttributionAllocationsTaskError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(90, __c11, 2) as any as S.Schema<StartRevenueAttributionAllocationsTaskInput>,
-  output: __S(91, __c11, 3) as any as S.Schema<StartRevenueAttributionAllocationsTaskOutput>,
+  input: __S(82, __c10, 2) as any as S.Schema<StartRevenueAttributionAllocationsTaskInput>,
+  output: __S(83, __c10, 3) as any as S.Schema<StartRevenueAttributionAllocationsTaskOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1269,8 +1269,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<TagResourceInput>,
-  output: __S(104, __c13, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<TagResourceInput>,
+  output: __S(96, __c12, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1304,8 +1304,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UntagResourceInput>,
-  output: __S(104, __c13, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<UntagResourceInput>,
+  output: __S(96, __c12, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1340,8 +1340,8 @@ export const updateMarketplaceRevenueShare: API.OperationMethod<
   UpdateMarketplaceRevenueShareError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<UpdateMarketplaceRevenueShareInput>,
-  output: __S(121, __c15, 1) as any as S.Schema<UpdateMarketplaceRevenueShareOutput>,
+  input: __S(112, __c14, 0) as any as S.Schema<UpdateMarketplaceRevenueShareInput>,
+  output: __S(113, __c14, 1) as any as S.Schema<UpdateMarketplaceRevenueShareOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1376,8 +1376,8 @@ export const updateMarketplaceRevenueShareAllocation: API.OperationMethod<
   UpdateMarketplaceRevenueShareAllocationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<UpdateMarketplaceRevenueShareAllocationInput>,
-  output: __S(200, __c25, 0) as any as S.Schema<UpdateMarketplaceRevenueShareAllocationOutput>,
+  input: __S(120, __c15, 0) as any as S.Schema<UpdateMarketplaceRevenueShareAllocationInput>,
+  output: __S(192, __c24, 0) as any as S.Schema<UpdateMarketplaceRevenueShareAllocationOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1411,8 +1411,8 @@ export const updateRevenueAttribution: API.OperationMethod<
   UpdateRevenueAttributionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<UpdateRevenueAttributionInput>,
-  output: __S(137, __c17, 1) as any as S.Schema<UpdateRevenueAttributionOutput>,
+  input: __S(128, __c16, 0) as any as S.Schema<UpdateRevenueAttributionInput>,
+  output: __S(129, __c16, 1) as any as S.Schema<UpdateRevenueAttributionOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1451,7 +1451,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GetMarketplaceRevenueShareInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ AccountType: S.String, Count: S.Number, AccountIds: __S(160, __c20, 0) }),
+        S.Struct({ AccountType: S.String, Count: S.Number, AccountIds: __S(152, __c19, 0) }),
       ).annotate({ identifier: "RevenueShareProductAccountDetail" });
     case 2:
       return S.Array(__S(1, __c0, 1));
@@ -1531,7 +1531,7 @@ function __c2(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           TenancyModel: S.String,
-          MarketplaceProduct: S.optional(__S(216, __c27, 0)),
+          MarketplaceProduct: S.optional(__S(208, __c26, 0)),
           CreatedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Revision: S.optional(S.String),
@@ -1540,7 +1540,7 @@ function __c2(j: number): any {
           EffectiveUntil: S.optional(S.String),
           TotalActiveRevenueAttributionAllocationCount: S.optional(S.Number),
           TotalRevenueAttributionAllocationCount: S.optional(S.Number),
-          Context: S.optional(__S(224, __c28, 0)),
+          Context: S.optional(__S(216, __c27, 0)),
         }),
       ).annotate({ identifier: "GetRevenueAttributionOutput" });
   }
@@ -1692,9 +1692,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Catalog: S.String,
-          Identifiers: S.optional(__S(56, __c7, 0)),
-          ProductIds: S.optional(__S(56, __c7, 0)),
-          ProductCodes: S.optional(__S(56, __c7, 0)),
+          Identifiers: S.optional(__S(152, __c19, 0)),
+          ProductIds: S.optional(__S(152, __c19, 0)),
+          ProductCodes: S.optional(__S(152, __c19, 0)),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
           SortBy: S.optional(S.String),
@@ -1718,7 +1718,7 @@ function __c6(j: number): any {
           Id: S.optional(S.String),
           Arn: S.String,
           Catalog: S.optional(S.String),
-          Products: S.optional(__S(171, __c21, 3)),
+          Products: S.optional(__S(163, __c20, 3)),
           CreatedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LatestRevision: S.optional(S.String),
@@ -1743,20 +1743,16 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
     case 1:
+      return S.Array(SensitiveString);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           Catalog: S.String,
           RevenueAttributionIdentifier: S.String,
-          EntityTypeFilters: S.optional(__S(64, __c8, 0)),
-          EntityIdentifierFilters: S.optional(__S(56, __c7, 0)),
-          CustomerAwsAccountIdFilters: S.optional(__S(160, __c20, 0)),
+          EntityTypeFilters: S.optional(__S(56, __c7, 0)),
+          EntityIdentifierFilters: S.optional(__S(152, __c19, 0)),
+          CustomerAwsAccountIdFilters: S.optional(__S(57, __c7, 1)),
           StatusFilter: S.optional(S.String),
           AfterEffectiveFrom: S.optional(S.String),
           BeforeEffectiveFrom: S.optional(S.String),
@@ -1778,7 +1774,7 @@ function __c8(j: number): any {
           ),
         ),
       ).annotate({ identifier: "ListRevenueAttributionAllocationsInput" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           RevenueAttributionAllocationId: S.String,
@@ -1793,37 +1789,37 @@ function __c8(j: number): any {
           Status: S.String,
         }),
       ).annotate({ identifier: "RevenueAttributionAllocationSummary" });
-    case 3:
-      return S.Array(__S(66, __c8, 2));
     case 4:
+      return S.Array(__S(59, __c7, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          RevenueAttributionAllocationSummaries: __S(67, __c8, 3),
+          RevenueAttributionAllocationSummaries: __S(60, __c7, 4),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRevenueAttributionAllocationsOutput" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Key: S.String, Values: S.optional(__S(56, __c7, 0)) }),
+        S.Struct({ Key: S.String, Values: S.optional(__S(152, __c19, 0)) }),
       ).annotate({ identifier: "ContextFilter" });
     case 1:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(64, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Catalog: S.String,
-          Identifiers: S.optional(__S(56, __c7, 0)),
+          Identifiers: S.optional(__S(152, __c19, 0)),
           CreatedAfter: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBefore: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           SortBy: S.optional(S.String),
           SortOrder: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          ContextFilters: S.optional(__S(73, __c9, 1)),
+          ContextFilters: S.optional(__S(65, __c8, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/ListRevenueAttributions" }),
@@ -1843,7 +1839,7 @@ function __c9(j: number): any {
           Catalog: S.optional(S.String),
           Name: S.optional(S.String),
           TenancyModel: S.String,
-          MarketplaceProduct: S.optional(__S(216, __c27, 0)),
+          MarketplaceProduct: S.optional(__S(208, __c26, 0)),
           CreatedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LatestRevision: S.optional(S.String),
@@ -1851,21 +1847,21 @@ function __c9(j: number): any {
           EffectiveUntil: S.optional(S.String),
           TotalActiveRevenueAttributionAllocationCount: S.optional(S.Number),
           TotalRevenueAttributionAllocationCount: S.optional(S.Number),
-          Context: S.optional(__S(224, __c28, 0)),
+          Context: S.optional(__S(216, __c27, 0)),
         }),
       ).annotate({ identifier: "AttributionSummary" });
     case 4:
-      return S.Array(__S(75, __c9, 3));
+      return S.Array(__S(67, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          RevenueAttributionSummaries: S.optional(__S(76, __c9, 4)),
+          RevenueAttributionSummaries: S.optional(__S(68, __c8, 4)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRevenueAttributionsOutput" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1881,12 +1877,12 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceInput" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(185, __c23, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(177, __c22, 1)) })).annotate({
         identifier: "ListTagsForResourceOutput",
       });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1903,14 +1899,14 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "RevenueShareAllocation" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Catalog: S.String,
           RevenueAttributionIdentifier: S.String,
           RevenueAttributionRevision: S.String,
-          RevenueShareAllocations: __S(89, __c11, 1),
+          RevenueShareAllocations: __S(81, __c10, 1),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Description: S.optional(S.String),
         }).pipe(
@@ -1937,33 +1933,33 @@ function __c11(j: number): any {
       ).annotate({ identifier: "StartRevenueAttributionAllocationsTaskOutput" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ resourceArn: S.String, tags: __S(185, __c23, 1) }).pipe(
+        S.Struct({ resourceArn: S.String, tags: __S(177, __c22, 1) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/TagResource" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "TagResourceInput" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "TagResourceResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ resourceArn: S.String, tagKeys: __S(56, __c7, 0) }).pipe(
+        S.Struct({ resourceArn: S.String, tagKeys: __S(152, __c19, 0) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/UntagResource" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagResourceInput" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1972,7 +1968,7 @@ function __c15(j: number): any {
           Identifier: S.String,
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Revision: S.String,
-          Products: __S(179, __c22, 3),
+          Products: __S(171, __c21, 3),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateMarketplaceRevenueShare" }),
@@ -1989,14 +1985,14 @@ function __c15(j: number): any {
         S.Struct({
           Id: S.String,
           Arn: S.String,
-          Products: __S(171, __c21, 3),
+          Products: __S(163, __c20, 3),
           LastModifiedDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LatestRevision: S.String,
         }),
       ).annotate({ identifier: "UpdateMarketplaceRevenueShareOutput" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2021,7 +2017,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "UpdateMarketplaceRevenueShareAllocationInput" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2031,7 +2027,7 @@ function __c17(j: number): any {
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Description: S.optional(S.String),
           Revision: S.String,
-          Context: S.optional(__S(224, __c28, 0)),
+          Context: S.optional(__S(216, __c27, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateRevenueAttribution" }),
@@ -2051,30 +2047,30 @@ function __c17(j: number): any {
           Description: S.optional(S.String),
           LastModifiedDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LatestRevision: S.optional(S.String),
-          Context: S.optional(__S(224, __c28, 0)),
+          Context: S.optional(__S(216, __c27, 0)),
         }),
       ).annotate({ identifier: "UpdateRevenueAttributionOutput" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Name: S.String, Message: S.String, Code: S.String }),
       ).annotate({ identifier: "ValidationExceptionField" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(136, __c17, 0));
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Catalog: S.String,
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          Products: S.optional(__S(179, __c22, 3)),
-          Tags: S.optional(__S(185, __c23, 1)),
+          Products: S.optional(__S(171, __c21, 3)),
+          Tags: S.optional(__S(177, __c22, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/CreateMarketplaceRevenueShare" }),
@@ -2092,7 +2088,7 @@ function __c19(j: number): any {
           Id: S.optional(S.String),
           Arn: S.String,
           Catalog: S.optional(S.String),
-          Products: S.optional(__S(171, __c21, 3)),
+          Products: S.optional(__S(163, __c20, 3)),
           CreatedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Revision: S.optional(S.String),
@@ -2100,29 +2096,45 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateMarketplaceRevenueShareOutput" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(SensitiveString);
+      return S.Array(S.String);
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ AccountType: S.String, Count: S.Number })).annotate({
         identifier: "RevenueShareProductAccountSummary",
       });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(160, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ProductId: S.String,
           ProductCode: S.optional(S.String),
           ProductName: S.optional(S.String),
-          Accounts: S.optional(__S(169, __c21, 1)),
+          Accounts: S.optional(__S(161, __c20, 1)),
         }),
       ).annotate({ identifier: "MarketplaceRevenueShareProductSummary" });
+    case 3:
+      return S.Array(__S(162, __c20, 2));
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ AccountType: S.String, AccountIds: __S(152, __c19, 0) }),
+      ).annotate({ identifier: "RevenueShareProductAccountEntry" });
+    case 1:
+      return S.Array(__S(168, __c21, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ ProductId: S.String, Accounts: S.optional(__S(169, __c21, 1)) }),
+      ).annotate({ identifier: "MarketplaceRevenueShareProductEntry" });
     case 3:
       return S.Array(__S(170, __c21, 2));
   }
@@ -2130,30 +2142,14 @@ function __c21(j: number): any {
 function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({ AccountType: S.String, AccountIds: __S(160, __c20, 0) }),
-      ).annotate({ identifier: "RevenueShareProductAccountEntry" });
-    case 1:
-      return S.Array(__S(176, __c22, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({ ProductId: S.String, Accounts: S.optional(__S(177, __c22, 1)) }),
-      ).annotate({ identifier: "MarketplaceRevenueShareProductEntry" });
-    case 3:
-      return S.Array(__S(178, __c22, 2));
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() => S.Struct({ Key: S.String, Value: S.String })).annotate({
         identifier: "Tag",
       });
     case 1:
-      return S.Array(__S(184, __c23, 0));
+      return S.Array(__S(176, __c22, 0));
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2178,7 +2174,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateMarketplaceRevenueShareAllocationInput" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2197,7 +2193,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateMarketplaceRevenueShareAllocationOutput" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2208,8 +2204,8 @@ function __c26(j: number): any {
           Description: S.optional(S.String),
           TenancyModel: S.String,
           ProductIdentifier: S.optional(S.String),
-          Tags: S.optional(__S(185, __c23, 1)),
-          Context: S.optional(__S(224, __c28, 0)),
+          Tags: S.optional(__S(177, __c22, 1)),
+          Context: S.optional(__S(216, __c27, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/CreateRevenueAttribution" }),
@@ -2229,14 +2225,14 @@ function __c26(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           TenancyModel: S.String,
-          MarketplaceProduct: S.optional(__S(216, __c27, 0)),
+          MarketplaceProduct: S.optional(__S(208, __c26, 0)),
           Revision: S.optional(S.String),
-          Context: S.optional(__S(224, __c28, 0)),
+          Context: S.optional(__S(216, __c27, 0)),
         }),
       ).annotate({ identifier: "CreateRevenueAttributionOutput" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2248,7 +2244,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "MarketplaceProductSummary" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));

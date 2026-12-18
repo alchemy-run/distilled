@@ -280,7 +280,7 @@ export interface BatchDisassociateResourcesFromCustomLineItemOutput {
   FailedDisassociatedResources?: DisassociateResourceResponseElement[] | undefined;
 }
 export type ClientToken = string;
-export type BillingGroupName = redacted.Redacted<string>;
+export type BillingGroupName = string;
 export type ResponsibilityTransferArn = string;
 export interface AccountGrouping {
   LinkedAccountIds?: string[] | undefined;
@@ -297,7 +297,7 @@ export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
 export interface CreateBillingGroupInput {
   ClientToken?: string | undefined;
-  Name: redacted.Redacted<string>;
+  Name: string;
   AccountGrouping: AccountGrouping;
   ComputationPreference: ComputationPreference;
   PrimaryAccountId?: string | undefined;
@@ -307,7 +307,7 @@ export interface CreateBillingGroupInput {
 export interface CreateBillingGroupOutput {
   Arn?: string | undefined;
 }
-export type CustomLineItemName = redacted.Redacted<string>;
+export type CustomLineItemName = string;
 export type CustomLineItemDescription = redacted.Redacted<string>;
 export type CustomLineItemChargeValue = number;
 export interface CustomLineItemFlatChargeDetails {
@@ -346,7 +346,7 @@ export interface PresentationObject {
 }
 export interface CreateCustomLineItemInput {
   ClientToken?: string | undefined;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Description: redacted.Redacted<string>;
   BillingGroupArn: string;
   BillingPeriodRange?: CustomLineItemBillingPeriodRange | undefined;
@@ -359,12 +359,12 @@ export interface CreateCustomLineItemInput {
 export interface CreateCustomLineItemOutput {
   Arn?: string | undefined;
 }
-export type PricingPlanName = redacted.Redacted<string>;
+export type PricingPlanName = string;
 export type PricingPlanDescription = redacted.Redacted<string>;
 export type PricingRuleArnsInput = string[];
 export interface CreatePricingPlanInput {
   ClientToken?: string | undefined;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Description?: redacted.Redacted<string> | undefined;
   PricingRuleArns?: string[] | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
@@ -372,7 +372,7 @@ export interface CreatePricingPlanInput {
 export interface CreatePricingPlanOutput {
   Arn?: string | undefined;
 }
-export type PricingRuleName = redacted.Redacted<string>;
+export type PricingRuleName = string;
 export type PricingRuleDescription = redacted.Redacted<string>;
 export type PricingRuleScope = "GLOBAL" | "SERVICE" | "BILLING_ENTITY" | "SKU" | (string & {});
 export type PricingRuleType = "MARKUP" | "DISCOUNT" | "TIERING" | (string & {});
@@ -399,7 +399,7 @@ export type UsageType = string;
 export type Operation = string;
 export interface CreatePricingRuleInput {
   ClientToken?: string | undefined;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Description?: redacted.Redacted<string> | undefined;
   Scope: PricingRuleScope;
   Type: PricingRuleType;
@@ -517,12 +517,12 @@ export interface ListAccountAssociationsInput {
   Filters?: ListAccountAssociationsFilter | undefined;
   NextToken?: string | undefined;
 }
-export type AccountName = redacted.Redacted<string>;
+export type AccountName = string;
 export type AccountEmail = redacted.Redacted<string>;
 export interface AccountAssociationsListElement {
   AccountId?: string | undefined;
   BillingGroupArn?: string | undefined;
-  AccountName?: redacted.Redacted<string> | undefined;
+  AccountName?: string | undefined;
   AccountEmail?: redacted.Redacted<string> | undefined;
 }
 export type AccountAssociationsList = AccountAssociationsListElement[];
@@ -590,7 +590,7 @@ export interface ListBillingGroupAccountGrouping {
   ResponsibilityTransferArn?: string | undefined;
 }
 export interface BillingGroupListElement {
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Arn?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   PrimaryAccountId?: string | undefined;
@@ -609,10 +609,10 @@ export interface ListBillingGroupsOutput {
   NextToken?: string | undefined;
 }
 export type MaxCustomLineItemResults = number;
-export type CustomLineItemNameList = redacted.Redacted<string>[];
+export type CustomLineItemNameList = string[];
 export type CustomLineItemArns = string[];
 export interface ListCustomLineItemsFilter {
-  Names?: redacted.Redacted<string>[] | undefined;
+  Names?: string[] | undefined;
   BillingGroups?: string[] | undefined;
   Arns?: string[] | undefined;
   AccountIds?: string[] | undefined;
@@ -640,7 +640,7 @@ export type CustomLineItemProductCode = string;
 export type NumberOfAssociations = number;
 export interface CustomLineItemListElement {
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   ChargeDetails?: ListCustomLineItemChargeDetails | undefined;
   CurrencyCode?: CurrencyCode | undefined;
   Description?: redacted.Redacted<string> | undefined;
@@ -672,7 +672,7 @@ export interface ListCustomLineItemVersionsInput {
   Filters?: ListCustomLineItemVersionsFilter | undefined;
 }
 export interface CustomLineItemVersionListElement {
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   ChargeDetails?: ListCustomLineItemChargeDetails | undefined;
   CurrencyCode?: CurrencyCode | undefined;
   Description?: redacted.Redacted<string> | undefined;
@@ -707,7 +707,7 @@ export interface ListPricingPlansInput {
 }
 export type NumberOfAssociatedPricingRules = number;
 export interface PricingPlanListElement {
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Arn?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   Size?: number | undefined;
@@ -752,7 +752,7 @@ export interface Tiering {
   CustomTiers?: CustomTier[] | undefined;
 }
 export interface PricingRuleListElement {
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Arn?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   Scope?: PricingRuleScope | undefined;
@@ -832,7 +832,7 @@ export interface UpdateBillingGroupAccountGrouping {
 }
 export interface UpdateBillingGroupInput {
   Arn: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Status?: BillingGroupStatus | undefined;
   ComputationPreference?: ComputationPreference | undefined;
   Description?: redacted.Redacted<string> | undefined;
@@ -840,7 +840,7 @@ export interface UpdateBillingGroupInput {
 }
 export interface UpdateBillingGroupOutput {
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   PrimaryAccountId?: string | undefined;
   PricingPlanArn?: string | undefined;
@@ -873,7 +873,7 @@ export interface UpdateCustomLineItemChargeDetails {
 }
 export interface UpdateCustomLineItemInput {
   Arn: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   ChargeDetails?: UpdateCustomLineItemChargeDetails | undefined;
   BillingPeriodRange?: CustomLineItemBillingPeriodRange | undefined;
@@ -882,7 +882,7 @@ export type BillingGroupFullArn = string;
 export interface UpdateCustomLineItemOutput {
   Arn?: string | undefined;
   BillingGroupArn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   ChargeDetails?: ListCustomLineItemChargeDetails | undefined;
   LastModifiedTime?: number | undefined;
@@ -890,12 +890,12 @@ export interface UpdateCustomLineItemOutput {
 }
 export interface UpdatePricingPlanInput {
   Arn: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatePricingPlanOutput {
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   Size?: number | undefined;
   LastModifiedTime?: number | undefined;
@@ -909,7 +909,7 @@ export interface UpdateTieringInput {
 }
 export interface UpdatePricingRuleInput {
   Arn: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   Type?: PricingRuleType | undefined;
   ModifierPercentage?: number | undefined;
@@ -917,7 +917,7 @@ export interface UpdatePricingRuleInput {
 }
 export interface UpdatePricingRuleOutput {
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: redacted.Redacted<string> | undefined;
   Scope?: PricingRuleScope | undefined;
   Type?: PricingRuleType | undefined;
@@ -1709,8 +1709,8 @@ export const listCustomLineItems: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CustomLineItemListElement
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(194, __c24, 2) as any as S.Schema<ListCustomLineItemsInput>,
-  output: __S(197, __c24, 5) as any as S.Schema<ListCustomLineItemsOutput>,
+  input: __S(193, __c24, 1) as any as S.Schema<ListCustomLineItemsInput>,
+  output: __S(196, __c24, 4) as any as S.Schema<ListCustomLineItemsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2288,7 +2288,7 @@ function __c1(j: number): any {
             T.HttpHeader("X-Amzn-Client-Token"),
             T.IdempotencyToken(),
           ),
-          Name: SensitiveString,
+          Name: S.String,
           AccountGrouping: __S(8, __c1, 0),
           ComputationPreference: __S(24, __c3, 0),
           PrimaryAccountId: S.optional(S.String),
@@ -2343,7 +2343,7 @@ function __c4(j: number): any {
             T.HttpHeader("X-Amzn-Client-Token"),
             T.IdempotencyToken(),
           ),
-          Name: SensitiveString,
+          Name: S.String,
           Description: SensitiveString,
           BillingGroupArn: S.String,
           BillingPeriodRange: S.optional(__S(392, __c49, 0)),
@@ -2407,7 +2407,7 @@ function __c8(j: number): any {
             T.HttpHeader("X-Amzn-Client-Token"),
             T.IdempotencyToken(),
           ),
-          Name: SensitiveString,
+          Name: S.String,
           Description: S.optional(SensitiveString),
           PricingRuleArns: S.optional(__S(360, __c45, 0)),
           Tags: S.optional(__S(16, __c2, 0)),
@@ -2433,7 +2433,7 @@ function __c9(j: number): any {
             T.HttpHeader("X-Amzn-Client-Token"),
             T.IdempotencyToken(),
           ),
-          Name: SensitiveString,
+          Name: S.String,
           Description: S.optional(SensitiveString),
           Scope: S.String,
           Type: S.String,
@@ -2703,7 +2703,7 @@ function __c20(j: number): any {
         S.Struct({
           AccountId: S.optional(S.String),
           BillingGroupArn: S.optional(S.String),
-          AccountName: S.optional(SensitiveString),
+          AccountName: S.optional(S.String),
           AccountEmail: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AccountAssociationsListElement" });
@@ -2806,7 +2806,7 @@ function __c22(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Arn: S.optional(S.String),
           Description: S.optional(SensitiveString),
           PrimaryAccountId: S.optional(S.String),
@@ -2845,23 +2845,21 @@ function __c23(j: number): any {
 function __c24(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(SensitiveString);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          Names: S.optional(__S(192, __c24, 0)),
+          Names: S.optional(__S(360, __c45, 0)),
           BillingGroups: S.optional(__S(360, __c45, 0)),
           Arns: S.optional(__S(360, __c45, 0)),
           AccountIds: S.optional(__S(360, __c45, 0)),
         }),
       ).annotate({ identifier: "ListCustomLineItemsFilter" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           BillingPeriod: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          Filters: S.optional(__S(193, __c24, 1)),
+          Filters: S.optional(__S(192, __c24, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/list-custom-line-items" }),
@@ -2873,11 +2871,11 @@ function __c24(j: number): any {
           ),
         ),
       ).annotate({ identifier: "ListCustomLineItemsInput" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           ChargeDetails: S.optional(__S(201, __c25, 1)),
           CurrencyCode: S.optional(S.String),
           Description: S.optional(SensitiveString),
@@ -2891,12 +2889,12 @@ function __c24(j: number): any {
           PresentationDetails: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "CustomLineItemListElement" });
+    case 3:
+      return S.Array(__S(194, __c24, 2));
     case 4:
-      return S.Array(__S(195, __c24, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          CustomLineItems: S.optional(__S(196, __c24, 4)),
+          CustomLineItems: S.optional(__S(195, __c24, 3)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCustomLineItemsOutput" });
@@ -2953,7 +2951,7 @@ function __c26(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           ChargeDetails: S.optional(__S(201, __c25, 1)),
           CurrencyCode: S.optional(S.String),
           Description: S.optional(SensitiveString),
@@ -3005,7 +3003,7 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Arn: S.optional(S.String),
           Description: S.optional(SensitiveString),
           Size: S.optional(S.Number),
@@ -3087,7 +3085,7 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Arn: S.optional(S.String),
           Description: S.optional(SensitiveString),
           Scope: S.optional(S.String),
@@ -3264,7 +3262,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.String,
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Status: S.optional(S.String),
           ComputationPreference: S.optional(__S(24, __c3, 0)),
           Description: S.optional(SensitiveString),
@@ -3284,7 +3282,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
           PrimaryAccountId: S.optional(S.String),
           PricingPlanArn: S.optional(S.String),
@@ -3343,7 +3341,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.String,
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
           ChargeDetails: S.optional(__S(312, __c39, 0)),
           BillingPeriodRange: S.optional(__S(392, __c49, 0)),
@@ -3363,7 +3361,7 @@ function __c39(j: number): any {
         S.Struct({
           Arn: S.optional(S.String),
           BillingGroupArn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
           ChargeDetails: S.optional(__S(201, __c25, 1)),
           LastModifiedTime: S.optional(S.Number),
@@ -3378,7 +3376,7 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.String,
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
         }).pipe(
           T.all(
@@ -3395,7 +3393,7 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
           Size: S.optional(S.Number),
           LastModifiedTime: S.optional(S.Number),
@@ -3409,7 +3407,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.String,
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
           Type: S.optional(S.String),
           ModifierPercentage: S.optional(S.Number),
@@ -3429,7 +3427,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(SensitiveString),
           Scope: S.optional(S.String),
           Type: S.optional(S.String),

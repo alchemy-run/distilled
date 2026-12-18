@@ -1020,7 +1020,7 @@ export interface GetAgentInsightRequest {
   agentInsightId: string;
 }
 export type InsightType = "FAILURE" | (string & {});
-export type InsightName = redacted.Redacted<string>;
+export type InsightName = string;
 export type InsightDescription = redacted.Redacted<string>;
 export type FindingTargetId = string;
 export type FindingTargetType = "SPAN_ID" | "TRACE_ID" | "SPAN_NAME" | (string & {});
@@ -1039,11 +1039,11 @@ export interface SampleSession {
   findings?: SessionFinding[] | undefined;
 }
 export type InsightSampleSessionList = SampleSession[];
-export type RootCauseName = redacted.Redacted<string>;
+export type RootCauseName = string;
 export type RootCauseExplanation = redacted.Redacted<string>;
 export type SuggestedFix = redacted.Redacted<string>;
 export interface InsightRootCause {
-  name: redacted.Redacted<string>;
+  name: string;
   explanation: redacted.Redacted<string>;
   affectedSessionCount?: number | undefined;
   suggestedFix?: redacted.Redacted<string> | undefined;
@@ -1058,7 +1058,7 @@ export type AgentInsightCustomerMetadataStatus =
 export type AgentInsightArchiveStatus = "ACTIVE" | "ARCHIVED" | (string & {});
 export interface GetAgentInsightResponse {
   type: InsightType;
-  name: redacted.Redacted<string>;
+  name: string;
   description: redacted.Redacted<string>;
   createdAt: Date;
   affectedSessionCount?: number | undefined;
@@ -1150,7 +1150,7 @@ export interface EvaluationJobResults {
 }
 export interface InsightResult {
   type: InsightType;
-  name: redacted.Redacted<string>;
+  name: string;
   description: redacted.Redacted<string>;
   createdAt: Date;
   affectedSessionCount?: number | undefined;
@@ -3396,7 +3396,7 @@ export interface ListAgentInsightsRequest {
 }
 export interface AgentInsightSummary {
   type: InsightType;
-  name: redacted.Redacted<string>;
+  name: string;
   description: redacted.Redacted<string>;
   createdAt: Date;
   affectedSessionCount?: number | undefined;
@@ -8531,7 +8531,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: SensitiveString,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           affectedSessionCount: S.optional(S.Number),
@@ -8575,7 +8575,7 @@ function __c47(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           explanation: SensitiveString,
           affectedSessionCount: S.optional(S.Number),
           suggestedFix: S.optional(SensitiveString),
@@ -8605,7 +8605,7 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: SensitiveString,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           affectedSessionCount: S.optional(S.Number),
@@ -10794,7 +10794,7 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: SensitiveString,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           affectedSessionCount: S.optional(S.Number),

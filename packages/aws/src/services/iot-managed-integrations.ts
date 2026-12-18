@@ -493,7 +493,7 @@ export interface CreateOtaTaskResponse {
   TaskArn?: string | undefined;
   Description?: string | undefined;
 }
-export type OtaTaskConfigurationName = redacted.Redacted<string>;
+export type OtaTaskConfigurationName = string;
 export type AbortCriteriaAction = "CANCEL" | (string & {});
 export type AbortCriteriaFailureType = "FAILED" | "REJECTED" | "TIMED_OUT" | "ALL" | (string & {});
 export type MinNumberOfExecutedThings = number;
@@ -537,7 +537,7 @@ export interface PushConfig {
 }
 export interface CreateOtaTaskConfigurationRequest {
   Description?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   PushConfig?: PushConfig | undefined;
   ClientToken?: string | undefined;
 }
@@ -785,7 +785,7 @@ export type ProvisioningStatus =
 export type UniversalProductCode = redacted.Redacted<string>;
 export type InternationalArticleNumber = redacted.Redacted<string>;
 export type ConnectorPolicyId = string;
-export type ConnectorDeviceId = redacted.Redacted<string>;
+export type ConnectorDeviceId = string;
 export type DeviceSpecificKey = redacted.Redacted<string>;
 export type MacAddress = redacted.Redacted<string>;
 export type ParentControllerId = string;
@@ -808,7 +808,7 @@ export interface GetManagedThingResponse {
   InternationalArticleNumber?: redacted.Redacted<string> | undefined;
   ConnectorPolicyId?: string | undefined;
   ConnectorDestinationId?: string | undefined;
-  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: string | undefined;
   DeviceSpecificKey?: redacted.Redacted<string> | undefined;
   MacAddress?: redacted.Redacted<string> | undefined;
   ParentControllerId?: string | undefined;
@@ -948,7 +948,7 @@ export interface GetOtaTaskConfigurationRequest {
 }
 export interface GetOtaTaskConfigurationResponse {
   TaskConfigurationId?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   PushConfig?: PushConfig | undefined;
   Description?: string | undefined;
   CreatedAt?: Date | undefined;
@@ -1122,7 +1122,7 @@ export type DeviceTypeList = string[];
 export type DiscoveryModification = "DISCOVERED" | "UPDATED" | "NO_CHANGE" | (string & {});
 export type DiscoveredAt = Date;
 export interface DiscoveredDeviceSummary {
-  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: string | undefined;
   ConnectorDeviceName?: string | undefined;
   DeviceTypes?: string[] | undefined;
   ManagedThingId?: string | undefined;
@@ -1176,7 +1176,7 @@ export interface ListManagedThingsRequest {
   ParentControllerIdentifierFilter?: string | undefined;
   ConnectorPolicyIdFilter?: string | undefined;
   ConnectorDestinationIdFilter?: string | undefined;
-  ConnectorDeviceIdFilter?: redacted.Redacted<string> | undefined;
+  ConnectorDeviceIdFilter?: string | undefined;
   SerialNumberFilter?: redacted.Redacted<string> | undefined;
   ProvisioningStatusFilter?: ProvisioningStatus | undefined;
   NextToken?: string | undefined;
@@ -1188,7 +1188,7 @@ export interface ManagedThingSummary {
   AdvertisedProductId?: string | undefined;
   Brand?: redacted.Redacted<string> | undefined;
   Classification?: redacted.Redacted<string> | undefined;
-  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: string | undefined;
   ConnectorPolicyId?: string | undefined;
   ConnectorDestinationId?: string | undefined;
   Model?: redacted.Redacted<string> | undefined;
@@ -1245,7 +1245,7 @@ export interface ListOtaTaskConfigurationsRequest {
 }
 export interface OtaTaskConfigurationSummary {
   TaskConfigurationId?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   CreatedAt?: Date | undefined;
 }
 export type OtaTaskConfigurationListDefinition = OtaTaskConfigurationSummary[];
@@ -1453,7 +1453,7 @@ export interface MatterCapabilityReport {
 }
 export type DeviceMetadata = unknown;
 export interface Device {
-  ConnectorDeviceId: redacted.Redacted<string>;
+  ConnectorDeviceId: string;
   ConnectorDeviceName?: string | undefined;
   CapabilityReport: MatterCapabilityReport;
   CapabilitySchemas?: CapabilitySchemaItem[] | undefined;
@@ -1483,7 +1483,7 @@ export interface SendConnectorEventRequest {
   StatusCode?: number | undefined;
   Message?: redacted.Redacted<string> | undefined;
   DeviceDiscoveryId?: string | undefined;
-  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: string | undefined;
   TraceId?: string | undefined;
   Devices?: Device[] | undefined;
   MatterEndpoint?: MatterEndpoint | undefined;
@@ -1533,7 +1533,7 @@ export type CustomProtocolDetailValue = string;
 export type CustomProtocolDetail = { [key: string]: string | undefined };
 export type DiscoveryAuthMaterialString = redacted.Redacted<string>;
 export type DiscoveryAuthMaterialType = "ZWAVE_INSTALL_CODE" | (string & {});
-export type ConnectorDeviceIdList = redacted.Redacted<string>[];
+export type ConnectorDeviceIdList = string[];
 export type ProtocolType = "ZWAVE" | "ZIGBEE" | "CUSTOM" | (string & {});
 export interface StartDeviceDiscoveryRequest {
   DiscoveryType: DiscoveryType;
@@ -1545,7 +1545,7 @@ export interface StartDeviceDiscoveryRequest {
   AuthenticationMaterialType?: DiscoveryAuthMaterialType | undefined;
   ClientToken?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
-  ConnectorDeviceIdList?: redacted.Redacted<string>[] | undefined;
+  ConnectorDeviceIdList?: string[] | undefined;
   Protocol?: ProtocolType | undefined;
   EndDeviceIdentifier?: string | undefined;
 }
@@ -4291,8 +4291,8 @@ export const startDeviceDiscovery: API.OperationMethod<
   StartDeviceDiscoveryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1457, __c91, 1) as any as S.Schema<StartDeviceDiscoveryRequest>,
-  output: __S(1458, __c91, 2) as any as S.Schema<StartDeviceDiscoveryResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<StartDeviceDiscoveryRequest>,
+  output: __S(1457, __c91, 1) as any as S.Schema<StartDeviceDiscoveryResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5064,7 +5064,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Description: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           PushConfig: S.optional(__S(359, __c22, 7)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -5706,7 +5706,7 @@ function __c51(j: number): any {
           InternationalArticleNumber: S.optional(SensitiveString),
           ConnectorPolicyId: S.optional(S.String),
           ConnectorDestinationId: S.optional(S.String),
-          ConnectorDeviceId: S.optional(SensitiveString),
+          ConnectorDeviceId: S.optional(S.String),
           DeviceSpecificKey: S.optional(SensitiveString),
           MacAddress: S.optional(SensitiveString),
           ParentControllerId: S.optional(S.String),
@@ -5952,7 +5952,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TaskConfigurationId: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           PushConfig: S.optional(__S(359, __c22, 7)),
           Description: S.optional(S.String),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -6287,7 +6287,7 @@ function __c70(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ConnectorDeviceId: S.optional(SensitiveString),
+          ConnectorDeviceId: S.optional(S.String),
           ConnectorDeviceName: S.optional(S.String),
           DeviceTypes: S.optional(__S(224, __c14, 0)),
           ManagedThingId: S.optional(S.String),
@@ -6388,7 +6388,7 @@ function __c73(j: number): any {
           ConnectorDestinationIdFilter: S.optional(S.String).pipe(
             T.HttpQuery("ConnectorDestinationIdFilter"),
           ),
-          ConnectorDeviceIdFilter: S.optional(SensitiveString).pipe(
+          ConnectorDeviceIdFilter: S.optional(S.String).pipe(
             T.HttpQuery("ConnectorDeviceIdFilter"),
           ),
           SerialNumberFilter: S.optional(SensitiveString).pipe(T.HttpQuery("SerialNumberFilter")),
@@ -6409,7 +6409,7 @@ function __c73(j: number): any {
           AdvertisedProductId: S.optional(S.String),
           Brand: S.optional(SensitiveString),
           Classification: S.optional(SensitiveString),
-          ConnectorDeviceId: S.optional(SensitiveString),
+          ConnectorDeviceId: S.optional(S.String),
           ConnectorPolicyId: S.optional(S.String),
           ConnectorDestinationId: S.optional(S.String),
           Model: S.optional(SensitiveString),
@@ -6525,7 +6525,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TaskConfigurationId: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "OtaTaskConfigurationSummary" });
@@ -6873,7 +6873,7 @@ function __c88(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          ConnectorDeviceId: SensitiveString,
+          ConnectorDeviceId: S.String,
           ConnectorDeviceName: S.optional(S.String),
           CapabilityReport: __S(1414, __c88, 6),
           CapabilitySchemas: S.optional(__S(273, __c17, 1)),
@@ -6909,7 +6909,7 @@ function __c88(j: number): any {
           StatusCode: S.optional(S.Number),
           Message: S.optional(SensitiveString),
           DeviceDiscoveryId: S.optional(S.String),
-          ConnectorDeviceId: S.optional(SensitiveString),
+          ConnectorDeviceId: S.optional(S.String),
           TraceId: S.optional(S.String),
           Devices: S.optional(__S(1416, __c88, 8)),
           MatterEndpoint: S.optional(__S(1420, __c88, 12)),
@@ -7003,8 +7003,6 @@ function __c90(j: number): any {
 function __c91(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(SensitiveString);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           DiscoveryType: S.String,
@@ -7016,7 +7014,7 @@ function __c91(j: number): any {
           AuthenticationMaterialType: S.optional(S.String),
           ClientToken: S.optional(S.String),
           Tags: S.optional(__S(16, __c1, 0)),
-          ConnectorDeviceIdList: S.optional(__S(1456, __c91, 0)),
+          ConnectorDeviceIdList: S.optional(__S(224, __c14, 0)),
           Protocol: S.optional(S.String),
           EndDeviceIdentifier: S.optional(S.String),
         }).pipe(
@@ -7030,7 +7028,7 @@ function __c91(j: number): any {
           ),
         ),
       ).annotate({ identifier: "StartDeviceDiscoveryRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.String),

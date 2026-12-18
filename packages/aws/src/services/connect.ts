@@ -2754,10 +2754,10 @@ export type ScenarioMaxTurns = number;
 export interface ScenarioStopConditions {
   MaxTurns?: number | undefined;
 }
-export type ScenarioKnownInputName = redacted.Redacted<string>;
+export type ScenarioKnownInputName = string;
 export type ScenarioKnownInputValue = redacted.Redacted<string>;
 export interface ScenarioKnownInput {
-  InputName: redacted.Redacted<string>;
+  InputName: string;
   InputValue: redacted.Redacted<string>;
 }
 export type ScenarioKnownInputsList = ScenarioKnownInput[];
@@ -2923,14 +2923,14 @@ export interface ViewInputContent {
   Actions?: redacted.Redacted<string>[] | undefined;
 }
 export type ViewDescription = string;
-export type ViewName = redacted.Redacted<string>;
+export type ViewName = string;
 export interface CreateViewRequest {
   InstanceId: string;
   ClientToken?: string | undefined;
   Status: ViewStatus;
   Content: ViewInputContent;
   Description?: string | undefined;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type ViewId = string;
@@ -2946,7 +2946,7 @@ export type ViewContentSha256 = string;
 export interface View {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Status?: ViewStatus | undefined;
   Type?: ViewType | undefined;
   Description?: string | undefined;
@@ -7579,7 +7579,7 @@ export interface ListViewsRequest {
 export interface ViewSummary {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Type?: ViewType | undefined;
   Status?: ViewStatus | undefined;
   Description?: string | undefined;
@@ -7599,7 +7599,7 @@ export interface ViewVersionSummary {
   Id?: string | undefined;
   Arn?: string | undefined;
   Description?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Type?: ViewType | undefined;
   Version?: number | undefined;
   VersionDescription?: string | undefined;
@@ -10086,7 +10086,7 @@ export interface UpdateViewContentResponse {
 export interface UpdateViewMetadataRequest {
   InstanceId: string;
   ViewId: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Description?: string | undefined;
 }
 export interface UpdateViewMetadataResponse {}
@@ -33897,7 +33897,7 @@ function __c238(j: number): any {
         S.Struct({
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Type: S.optional(S.String),
           Status: S.optional(S.String),
           Description: S.optional(S.String),
@@ -33940,7 +33940,7 @@ function __c239(j: number): any {
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
           Description: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Type: S.optional(S.String),
           Version: S.optional(S.Number),
           VersionDescription: S.optional(S.String),
@@ -39332,7 +39332,7 @@ function __c417(j: number): any {
         S.Struct({
           InstanceId: S.String.pipe(T.HttpLabel("InstanceId")),
           ViewId: S.String.pipe(T.HttpLabel("ViewId")),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Description: S.optional(S.String),
         }).pipe(
           T.all(
@@ -42260,7 +42260,7 @@ function __c533(j: number): any {
       });
     case 5:
       return S.suspend(() =>
-        S.Struct({ InputName: SensitiveString, InputValue: SensitiveString }),
+        S.Struct({ InputName: S.String, InputValue: SensitiveString }),
       ).annotate({ identifier: "ScenarioKnownInput" });
     case 6:
       return S.Array(__S(17061, __c533, 5));
@@ -42491,7 +42491,7 @@ function __c541(j: number): any {
           Status: S.String,
           Content: __S(17344, __c542, 0),
           Description: S.optional(S.String),
-          Name: SensitiveString,
+          Name: S.String,
           Tags: S.optional(__S(14464, __c452, 0)),
         }).pipe(
           T.all(
@@ -42535,7 +42535,7 @@ function __c544(j: number): any {
         S.Struct({
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Status: S.optional(S.String),
           Type: S.optional(S.String),
           Description: S.optional(S.String),

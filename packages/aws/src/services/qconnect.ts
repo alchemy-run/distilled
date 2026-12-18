@@ -545,13 +545,13 @@ export interface CreateAIAgentVersionResponse {
 }
 export type AIGuardrailBlockedMessaging = redacted.Redacted<string>;
 export type AIGuardrailDescription = redacted.Redacted<string>;
-export type GuardrailTopicName = redacted.Redacted<string>;
+export type GuardrailTopicName = string;
 export type GuardrailTopicDefinition = redacted.Redacted<string>;
 export type GuardrailTopicExample = redacted.Redacted<string>;
 export type GuardrailTopicExamples = redacted.Redacted<string>[];
 export type GuardrailTopicType = redacted.Redacted<string>;
 export interface GuardrailTopicConfig {
-  name: redacted.Redacted<string>;
+  name: string;
   definition: redacted.Redacted<string>;
   examples?: redacted.Redacted<string>[] | undefined;
   type: redacted.Redacted<string>;
@@ -592,11 +592,11 @@ export interface GuardrailPiiEntityConfig {
   action: redacted.Redacted<string>;
 }
 export type GuardrailPiiEntitiesConfig = GuardrailPiiEntityConfig[];
-export type GuardrailRegexName = redacted.Redacted<string>;
+export type GuardrailRegexName = string;
 export type GuardrailRegexDescription = redacted.Redacted<string>;
 export type GuardrailRegexPattern = redacted.Redacted<string>;
 export interface GuardrailRegexConfig {
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   pattern: redacted.Redacted<string>;
   action: redacted.Redacted<string>;
@@ -1288,18 +1288,18 @@ export interface CreateMessageTemplateResponse {
   messageTemplate?: MessageTemplateData | undefined;
 }
 export type ContentDisposition = string;
-export type AttachmentFileName = redacted.Redacted<string>;
+export type AttachmentFileName = string;
 export interface CreateMessageTemplateAttachmentRequest {
   knowledgeBaseId: string;
   messageTemplateId: string;
   contentDisposition: string;
-  name: redacted.Redacted<string>;
+  name: string;
   body: redacted.Redacted<string>;
   clientToken?: string | undefined;
 }
 export interface MessageTemplateAttachment {
   contentDisposition: string;
-  name: redacted.Redacted<string>;
+  name: string;
   uploadedTime: Date;
   url: redacted.Redacted<string>;
   urlExpiry: Date;
@@ -7242,7 +7242,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           definition: SensitiveString,
           examples: S.optional(__S(384, __c12, 0)),
           type: SensitiveString,
@@ -7292,7 +7292,7 @@ function __c23(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           pattern: SensitiveString,
           action: SensitiveString,
@@ -8235,7 +8235,7 @@ function __c57(j: number): any {
           knowledgeBaseId: S.String.pipe(T.HttpLabel("knowledgeBaseId")),
           messageTemplateId: S.String.pipe(T.HttpLabel("messageTemplateId")),
           contentDisposition: S.String,
-          name: SensitiveString,
+          name: S.String,
           body: SensitiveString,
           clientToken: S.optional(S.String),
         }).pipe(
@@ -8264,7 +8264,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contentDisposition: S.String,
-          name: SensitiveString,
+          name: S.String,
           uploadedTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           url: SensitiveString,
           urlExpiry: T.DateFromString.pipe(T.TimestampFormat("date-time")),

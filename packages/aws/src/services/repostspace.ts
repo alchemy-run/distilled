@@ -228,17 +228,17 @@ export interface BatchRemoveRoleOutput {
   removedAccessorIds: string[];
   errors: BatchError[];
 }
-export type ChannelName = redacted.Redacted<string>;
+export type ChannelName = string;
 export type ChannelDescription = redacted.Redacted<string>;
 export interface CreateChannelInput {
   spaceId: string;
-  channelName: redacted.Redacted<string>;
+  channelName: string;
   channelDescription?: redacted.Redacted<string> | undefined;
 }
 export interface CreateChannelOutput {
   channelId: string;
 }
-export type SpaceName = redacted.Redacted<string>;
+export type SpaceName = string;
 export type SpaceSubdomain = string;
 export type TierLevel = "BASIC" | "STANDARD" | (string & {});
 export type SpaceDescription = redacted.Redacted<string>;
@@ -255,7 +255,7 @@ export interface SupportedEmailDomainsParameters {
   allowedDomains?: redacted.Redacted<string>[] | undefined;
 }
 export interface CreateSpaceInput {
-  name: redacted.Redacted<string>;
+  name: string;
   subdomain: string;
   tier: TierLevel;
   description?: redacted.Redacted<string> | undefined;
@@ -294,7 +294,7 @@ export type ChannelStatus =
 export interface GetChannelOutput {
   spaceId: string;
   channelId: string;
-  channelName: redacted.Redacted<string>;
+  channelName: string;
   channelDescription?: redacted.Redacted<string> | undefined;
   createDateTime: Date;
   deleteDateTime?: Date | undefined;
@@ -325,7 +325,7 @@ export interface SupportedEmailDomainsStatus {
 export interface GetSpaceOutput {
   spaceId: string;
   arn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: string;
   configurationStatus: ConfigurationStatus;
   clientId: string;
@@ -358,7 +358,7 @@ export type GroupCount = number;
 export interface ChannelData {
   spaceId: string;
   channelId: string;
-  channelName: redacted.Redacted<string>;
+  channelName: string;
   channelDescription?: redacted.Redacted<string> | undefined;
   createDateTime: Date;
   deleteDateTime?: Date | undefined;
@@ -379,7 +379,7 @@ export interface ListSpacesInput {
 export interface SpaceData {
   spaceId: string;
   arn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status: string;
   configurationStatus: ConfigurationStatus;
@@ -434,7 +434,7 @@ export interface UntagResourceResponse {}
 export interface UpdateChannelInput {
   spaceId: string;
   channelId: string;
-  channelName: redacted.Redacted<string>;
+  channelName: string;
   channelDescription?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateChannelOutput {}
@@ -1136,7 +1136,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           spaceId: S.String.pipe(T.HttpLabel("spaceId")),
-          channelName: SensitiveString,
+          channelName: S.String,
           channelDescription: S.optional(SensitiveString),
         }).pipe(
           T.all(
@@ -1160,7 +1160,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           subdomain: S.String,
           tier: S.String,
           description: S.optional(SensitiveString),
@@ -1258,7 +1258,7 @@ function __c8(j: number): any {
         S.Struct({
           spaceId: S.String,
           channelId: S.String,
-          channelName: SensitiveString,
+          channelName: S.String,
           channelDescription: S.optional(SensitiveString),
           createDateTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           deleteDateTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -1289,7 +1289,7 @@ function __c10(j: number): any {
         S.Struct({
           spaceId: S.String,
           arn: S.String,
-          name: SensitiveString,
+          name: S.String,
           status: S.String,
           configurationStatus: S.String,
           clientId: S.String,
@@ -1339,7 +1339,7 @@ function __c11(j: number): any {
         S.Struct({
           spaceId: S.String,
           channelId: S.String,
-          channelName: SensitiveString,
+          channelName: S.String,
           channelDescription: S.optional(SensitiveString),
           createDateTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           deleteDateTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -1370,7 +1370,7 @@ function __c12(j: number): any {
         S.Struct({
           spaceId: S.String,
           arn: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           status: S.String,
           configurationStatus: S.String,
@@ -1505,7 +1505,7 @@ function __c18(j: number): any {
         S.Struct({
           spaceId: S.String.pipe(T.HttpLabel("spaceId")),
           channelId: S.String.pipe(T.HttpLabel("channelId")),
-          channelName: SensitiveString,
+          channelName: S.String,
           channelDescription: S.optional(SensitiveString),
         }).pipe(
           T.all(

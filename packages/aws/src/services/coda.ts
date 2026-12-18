@@ -258,7 +258,7 @@ export interface CancelDelegationInput {
   ClientToken?: string | undefined;
   DelegationArn: string;
 }
-export type TargetName = redacted.Redacted<string>;
+export type TargetName = string;
 export type DelegationMessage = redacted.Redacted<string>;
 export type TagKey = string;
 export type TagValue = string;
@@ -280,7 +280,7 @@ export interface DelegationDetail {
   ProposedExpiresAt?: Date | undefined;
   DefaultAccessGroupArn?: string | undefined;
   Target: DelegationTarget;
-  TargetName?: redacted.Redacted<string> | undefined;
+  TargetName?: string | undefined;
   Message?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   RoleTags?: { [key: string]: string | undefined } | undefined;
@@ -356,7 +356,7 @@ export interface CreateDelegationInput {
   PackageArn: string;
   DefaultAccessGroupArn: string;
   Target: DelegationTarget;
-  TargetName?: redacted.Redacted<string> | undefined;
+  TargetName?: string | undefined;
   ExpiresAt: Date;
   Message?: redacted.Redacted<string> | undefined;
   Description?: string | undefined;
@@ -642,7 +642,7 @@ export interface DelegationSummary {
   CreatedAt: Date;
   UpdatedAt: Date;
   RenewalStatus?: RenewalStatus | undefined;
-  TargetName?: redacted.Redacted<string> | undefined;
+  TargetName?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type DelegationSummaryList = DelegationSummary[];
@@ -2120,7 +2120,7 @@ function __c3(j: number): any {
           ProposedExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DefaultAccessGroupArn: S.optional(S.String),
           Target: __S(195, __c48, 3),
-          TargetName: S.optional(SensitiveString),
+          TargetName: S.optional(S.String),
           Message: S.optional(SensitiveString),
           Tags: S.optional(__S(4, __c1, 0)),
           RoleTags: S.optional(__S(4, __c1, 0)),
@@ -2225,7 +2225,7 @@ function __c8(j: number): any {
           PackageArn: S.String,
           DefaultAccessGroupArn: S.String,
           Target: __S(195, __c48, 3),
-          TargetName: S.optional(SensitiveString),
+          TargetName: S.optional(S.String),
           ExpiresAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           Message: S.optional(SensitiveString),
           Description: S.optional(S.String),
@@ -2643,7 +2643,7 @@ function __c31(j: number): any {
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           UpdatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           RenewalStatus: S.optional(S.String),
-          TargetName: S.optional(SensitiveString),
+          TargetName: S.optional(S.String),
           Tags: S.optional(__S(4, __c1, 0)),
         }),
       ).annotate({ identifier: "DelegationSummary" });

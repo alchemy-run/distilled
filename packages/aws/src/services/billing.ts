@@ -235,10 +235,10 @@ export class ValidationException
     ),
   ).pipe(C.withBadRequestError) {}
 export type ArnString = string;
-export type ContractDocumentId = redacted.Redacted<string>;
+export type ContractDocumentId = string;
 export interface AssociateContractRequest {
   contractArn: string;
-  contractDocumentId: redacted.Redacted<string>;
+  contractDocumentId: string;
 }
 export interface AssociateContractResponse {}
 export type BillingViewArn = string;
@@ -258,7 +258,7 @@ export interface CancelContractualInvestmentAttestationRequest {
   reason: string;
 }
 export interface CancelContractualInvestmentAttestationResponse {}
-export type BillingViewName = redacted.Redacted<string>;
+export type BillingViewName = string;
 export type BillingViewDescription = redacted.Redacted<string>;
 export type Dimension = "LINKED_ACCOUNT" | (string & {});
 export type Value = string;
@@ -296,7 +296,7 @@ export interface ResourceTag {
 }
 export type ResourceTagList = ResourceTag[];
 export interface CreateBillingViewRequest {
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   sourceViews: string[];
   dataFilterExpression?: Expression | undefined;
@@ -347,7 +347,7 @@ export interface CreateContractualInvestmentAttestationRequest {
   contractArn: string;
   investmentSummaryId: string;
   investmentId: string;
-  contractDocumentId: redacted.Redacted<string>;
+  contractDocumentId: string;
   approverDetails: ApproverDetails;
   investmentDisbursedAt?: Date | undefined;
   attestationDetails: AttestationDetails;
@@ -451,7 +451,7 @@ export interface BillingViewHealthStatus {
 }
 export interface BillingViewElement {
   arn?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   billingViewType?: BillingViewType | undefined;
   ownerAccountId?: string | undefined;
@@ -678,7 +678,7 @@ export interface ListBillingViewsRequest {
 }
 export interface BillingViewListElement {
   arn?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   ownerAccountId?: string | undefined;
   sourceAccountId?: string | undefined;
@@ -1003,7 +1003,7 @@ export interface UpdateBillingPreferencesRequest {
 export interface UpdateBillingPreferencesResponse {}
 export interface UpdateBillingViewRequest {
   arn: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   dataFilterExpression?: Expression | undefined;
 }
@@ -2289,7 +2289,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           sourceViews: __S(704, __c44, 0),
           dataFilterExpression: S.optional(__S(35, __c2, 3)),
@@ -2383,7 +2383,7 @@ function __c4(j: number): any {
           contractArn: S.String,
           investmentSummaryId: S.String,
           investmentId: S.String,
-          contractDocumentId: SensitiveString,
+          contractDocumentId: S.String,
           approverDetails: __S(64, __c4, 0),
           investmentDisbursedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           attestationDetails: __S(68, __c4, 4),
@@ -2503,7 +2503,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           arn: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           billingViewType: S.optional(S.String),
           ownerAccountId: S.optional(S.String),
@@ -2825,7 +2825,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           arn: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           ownerAccountId: S.optional(S.String),
           sourceAccountId: S.optional(S.String),
@@ -3317,7 +3317,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           arn: S.String,
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           dataFilterExpression: S.optional(__S(35, __c2, 3)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -3345,7 +3345,7 @@ function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ contractArn: S.String, contractDocumentId: SensitiveString }).pipe(
+        S.Struct({ contractArn: S.String, contractDocumentId: S.String }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "AssociateContractRequest" });

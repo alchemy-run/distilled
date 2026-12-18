@@ -282,12 +282,12 @@ export interface BatchDeletePhoneNumberResponse {
 }
 export type PhoneNumberProductType = "VoiceConnector" | "SipMediaApplicationDialIn" | (string & {});
 export type CallingName = redacted.Redacted<string>;
-export type PhoneNumberName = redacted.Redacted<string>;
+export type PhoneNumberName = string;
 export interface UpdatePhoneNumberRequestItem {
   PhoneNumberId: redacted.Redacted<string>;
   ProductType?: PhoneNumberProductType | undefined;
   CallingName?: redacted.Redacted<string> | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
 }
 export type UpdatePhoneNumberRequestItemList = UpdatePhoneNumberRequestItem[];
 export interface BatchUpdatePhoneNumberRequest {
@@ -299,7 +299,7 @@ export interface BatchUpdatePhoneNumberResponse {
 export interface CreatePhoneNumberOrderRequest {
   ProductType: PhoneNumberProductType;
   E164PhoneNumbers: redacted.Redacted<string>[];
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
 }
 export type GuidString = string;
 export type PhoneNumberOrderStatus =
@@ -386,9 +386,9 @@ export interface CreateProxySessionResponse {
   ProxySession?: ProxySession | undefined;
 }
 export type SipMediaApplicationName = string;
-export type FunctionArn = redacted.Redacted<string>;
+export type FunctionArn = string;
 export interface SipMediaApplicationEndpoint {
-  LambdaArn?: redacted.Redacted<string> | undefined;
+  LambdaArn?: string | undefined;
 }
 export type SipMediaApplicationEndpointList = SipMediaApplicationEndpoint[];
 export type TagKey = redacted.Redacted<string>;
@@ -534,10 +534,10 @@ export type NonEmptyString256 = string;
 export interface CreateVoiceProfileRequest {
   SpeakerSearchTaskId: string;
 }
-export type Arn = redacted.Redacted<string>;
+export type Arn = string;
 export interface VoiceProfile {
   VoiceProfileId?: string | undefined;
-  VoiceProfileArn?: redacted.Redacted<string> | undefined;
+  VoiceProfileArn?: string | undefined;
   VoiceProfileDomainId?: string | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
@@ -549,7 +549,7 @@ export interface CreateVoiceProfileResponse {
 export type VoiceProfileDomainName = string;
 export type VoiceProfileDomainDescription = string;
 export interface ServerSideEncryptionConfiguration {
-  KmsKeyArn: redacted.Redacted<string>;
+  KmsKeyArn: string;
 }
 export type ClientRequestId = string;
 export interface CreateVoiceProfileDomainRequest {
@@ -561,7 +561,7 @@ export interface CreateVoiceProfileDomainRequest {
 }
 export interface VoiceProfileDomain {
   VoiceProfileDomainId?: string | undefined;
-  VoiceProfileDomainArn?: redacted.Redacted<string> | undefined;
+  VoiceProfileDomainArn?: string | undefined;
   Name?: string | undefined;
   Description?: string | undefined;
   ServerSideEncryptionConfiguration?: ServerSideEncryptionConfiguration | undefined;
@@ -715,7 +715,7 @@ export interface PhoneNumber {
   UpdatedTimestamp?: Date | undefined;
   DeletionTimestamp?: Date | undefined;
   OrderId?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
 }
 export interface GetPhoneNumberResponse {
   PhoneNumber?: PhoneNumber | undefined;
@@ -748,11 +748,11 @@ export interface GetSipMediaApplicationAlexaSkillConfigurationRequest {
   SipMediaApplicationId: string;
 }
 export type AlexaSkillStatus = "ACTIVE" | "INACTIVE" | (string & {});
-export type AlexaSkillId = redacted.Redacted<string>;
-export type AlexaSkillIdList = redacted.Redacted<string>[];
+export type AlexaSkillId = string;
+export type AlexaSkillIdList = string[];
 export interface SipMediaApplicationAlexaSkillConfiguration {
   AlexaSkillStatus: AlexaSkillStatus;
-  AlexaSkillIds: redacted.Redacted<string>[];
+  AlexaSkillIds: string[];
 }
 export interface GetSipMediaApplicationAlexaSkillConfigurationResponse {
   SipMediaApplicationAlexaSkillConfiguration?:
@@ -914,7 +914,7 @@ export interface StreamingNotificationTarget {
 export type StreamingNotificationTargetList = StreamingNotificationTarget[];
 export interface MediaInsightsConfiguration {
   Disabled?: boolean | undefined;
-  ConfigurationArn?: redacted.Redacted<string> | undefined;
+  ConfigurationArn?: string | undefined;
 }
 export interface StreamingConfiguration {
   DataRetentionInHours: number;
@@ -1052,7 +1052,7 @@ export interface ListSupportedPhoneNumberCountriesResponse {
   PhoneNumberCountries?: PhoneNumberCountry[] | undefined;
 }
 export interface ListTagsForResourceRequest {
-  ResourceARN: redacted.Redacted<string>;
+  ResourceARN: string;
 }
 export interface ListTagsForResourceResponse {
   Tags?: Tag[] | undefined;
@@ -1087,7 +1087,7 @@ export interface ListVoiceProfileDomainsRequest {
 }
 export interface VoiceProfileDomainSummary {
   VoiceProfileDomainId?: string | undefined;
-  VoiceProfileDomainArn?: redacted.Redacted<string> | undefined;
+  VoiceProfileDomainArn?: string | undefined;
   Name?: string | undefined;
   Description?: string | undefined;
   CreatedTimestamp?: Date | undefined;
@@ -1105,7 +1105,7 @@ export interface ListVoiceProfilesRequest {
 }
 export interface VoiceProfileSummary {
   VoiceProfileId?: string | undefined;
-  VoiceProfileArn?: redacted.Redacted<string> | undefined;
+  VoiceProfileArn?: string | undefined;
   VoiceProfileDomainId?: string | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
@@ -1252,13 +1252,13 @@ export interface StopVoiceToneAnalysisTaskRequest {
 }
 export interface StopVoiceToneAnalysisTaskResponse {}
 export interface TagResourceRequest {
-  ResourceARN: redacted.Redacted<string>;
+  ResourceARN: string;
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
 export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
-  ResourceARN: redacted.Redacted<string>;
+  ResourceARN: string;
   TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
@@ -1270,7 +1270,7 @@ export interface UpdatePhoneNumberRequest {
   PhoneNumberId: redacted.Redacted<string>;
   ProductType?: PhoneNumberProductType | undefined;
   CallingName?: redacted.Redacted<string> | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
 }
 export interface UpdatePhoneNumberResponse {
   PhoneNumber?: PhoneNumber | undefined;
@@ -5660,7 +5660,7 @@ function __c14(j: number): any {
           PhoneNumberId: SensitiveString,
           ProductType: S.optional(S.String),
           CallingName: S.optional(SensitiveString),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdatePhoneNumberRequestItem" });
     case 1:
@@ -5687,7 +5687,7 @@ function __c15(j: number): any {
         S.Struct({
           ProductType: S.String,
           E164PhoneNumbers: __S(80, __c10, 0),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/phone-number-orders" }),
@@ -5850,7 +5850,7 @@ function __c24(j: number): any {
 function __c25(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ LambdaArn: S.optional(SensitiveString) })).annotate({
+      return S.suspend(() => S.Struct({ LambdaArn: S.optional(S.String) })).annotate({
         identifier: "SipMediaApplicationEndpoint",
       });
     case 1:
@@ -6077,7 +6077,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           VoiceProfileId: S.optional(S.String),
-          VoiceProfileArn: S.optional(SensitiveString),
+          VoiceProfileArn: S.optional(S.String),
           VoiceProfileDomainId: S.optional(S.String),
           CreatedTimestamp: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           UpdatedTimestamp: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -6112,14 +6112,14 @@ function __c40(j: number): any {
 function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ KmsKeyArn: SensitiveString })).annotate({
+      return S.suspend(() => S.Struct({ KmsKeyArn: S.String })).annotate({
         identifier: "ServerSideEncryptionConfiguration",
       });
     case 1:
       return S.suspend(() =>
         S.Struct({
           VoiceProfileDomainId: S.optional(S.String),
-          VoiceProfileDomainArn: S.optional(SensitiveString),
+          VoiceProfileDomainArn: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           ServerSideEncryptionConfiguration: S.optional(__S(328, __c41, 0)),
@@ -6548,7 +6548,7 @@ function __c63(j: number): any {
           UpdatedTimestamp: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           DeletionTimestamp: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           OrderId: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PhoneNumber" });
   }
@@ -6672,7 +6672,7 @@ function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AlexaSkillStatus: S.String, AlexaSkillIds: __S(80, __c10, 0) }),
+        S.Struct({ AlexaSkillStatus: S.String, AlexaSkillIds: __S(104, __c13, 0) }),
       ).annotate({ identifier: "SipMediaApplicationAlexaSkillConfiguration" });
     case 1:
       return S.suspend(() =>
@@ -7056,10 +7056,7 @@ function __c90(j: number): any {
       return S.Array(__S(720, __c90, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({
-          Disabled: S.optional(S.Boolean),
-          ConfigurationArn: S.optional(SensitiveString),
-        }),
+        S.Struct({ Disabled: S.optional(S.Boolean), ConfigurationArn: S.optional(S.String) }),
       ).annotate({ identifier: "MediaInsightsConfiguration" });
     case 3:
       return S.suspend(() =>
@@ -7408,7 +7405,7 @@ function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceARN: SensitiveString.pipe(T.HttpQuery("arn")) }).pipe(
+        S.Struct({ ResourceARN: S.String.pipe(T.HttpQuery("arn")) }).pipe(
           T.all(T.Http({ method: "GET", uri: "/tags" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
@@ -7515,7 +7512,7 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           VoiceProfileDomainId: S.optional(S.String),
-          VoiceProfileDomainArn: S.optional(SensitiveString),
+          VoiceProfileDomainArn: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           CreatedTimestamp: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -7941,7 +7938,7 @@ function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceARN: SensitiveString, Tags: __S(185, __c23, 1) }).pipe(
+        S.Struct({ ResourceARN: S.String, Tags: __S(185, __c23, 1) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags?operation=tag-resource" }),
             svc,
@@ -7958,7 +7955,7 @@ function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceARN: SensitiveString, TagKeys: __S(80, __c10, 0) }).pipe(
+        S.Struct({ ResourceARN: S.String, TagKeys: __S(80, __c10, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags?operation=untag-resource" }),
             svc,
@@ -7989,7 +7986,7 @@ function __c130(j: number): any {
           PhoneNumberId: SensitiveString.pipe(T.HttpLabel("PhoneNumberId")),
           ProductType: S.optional(S.String),
           CallingName: S.optional(SensitiveString),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/phone-numbers/{PhoneNumberId}" }),

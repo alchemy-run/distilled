@@ -840,9 +840,9 @@ export type InstanceArn = string;
 export type ClientIdForOIDC = string;
 export type ClientIdsForOIDC = string[];
 export type Description = string;
-export type KmsKeyId = redacted.Redacted<string>;
+export type KmsKeyId = string;
 export interface EncryptionConfiguration {
-  kmsKeyId?: redacted.Redacted<string> | undefined;
+  kmsKeyId?: string | undefined;
 }
 export type TagKey = string;
 export type TagValue = string;
@@ -928,7 +928,7 @@ export interface ActionConfiguration {
   filterConfiguration?: ActionFilterConfiguration | undefined;
 }
 export type ActionConfigurationList = ActionConfiguration[];
-export type DataAccessorName = redacted.Redacted<string>;
+export type DataAccessorName = string;
 export type DataAccessorAuthenticationType =
   | "AWS_IAM_IDC_TTI"
   | "AWS_IAM_IDC_AUTH_CODE"
@@ -952,7 +952,7 @@ export interface CreateDataAccessorRequest {
   principal: string;
   actionConfigurations: ActionConfiguration[];
   clientToken?: string | undefined;
-  displayName: redacted.Redacted<string>;
+  displayName: string;
   authenticationDetail?: DataAccessorAuthenticationDetail | undefined;
   tags?: Tag[] | undefined;
 }
@@ -1500,7 +1500,7 @@ export interface GetDataAccessorRequest {
   dataAccessorId: string;
 }
 export interface GetDataAccessorResponse {
-  displayName?: redacted.Redacted<string> | undefined;
+  displayName?: string | undefined;
   dataAccessorId?: string | undefined;
   dataAccessorArn?: string | undefined;
   applicationId?: string | undefined;
@@ -1811,7 +1811,7 @@ export interface ListDataAccessorsRequest {
   maxResults?: number | undefined;
 }
 export interface DataAccessor {
-  displayName?: redacted.Redacted<string> | undefined;
+  displayName?: string | undefined;
   dataAccessorId?: string | undefined;
   dataAccessorArn?: string | undefined;
   idcApplicationArn?: string | undefined;
@@ -2278,7 +2278,7 @@ export interface UpdateDataAccessorRequest {
   dataAccessorId: string;
   actionConfigurations: ActionConfiguration[];
   authenticationDetail?: DataAccessorAuthenticationDetail | undefined;
-  displayName?: redacted.Redacted<string> | undefined;
+  displayName?: string | undefined;
 }
 export interface UpdateDataAccessorResponse {}
 export interface UpdateDataSourceRequest {
@@ -6259,7 +6259,7 @@ function __c25(j: number): any {
 function __c26(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ kmsKeyId: S.optional(SensitiveString) })).annotate({
+      return S.suspend(() => S.Struct({ kmsKeyId: S.optional(S.String) })).annotate({
         identifier: "EncryptionConfiguration",
       });
   }
@@ -6354,7 +6354,7 @@ function __c32(j: number): any {
           principal: S.String,
           actionConfigurations: __S(1090, __c34, 2),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          displayName: SensitiveString,
+          displayName: S.String,
           authenticationDetail: S.optional(__S(1058, __c33, 2)),
           tags: S.optional(__S(801, __c25, 1)),
         }).pipe(
@@ -7321,7 +7321,7 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(SensitiveString),
+          displayName: S.optional(S.String),
           dataAccessorId: S.optional(S.String),
           dataAccessorArn: S.optional(S.String),
           applicationId: S.optional(S.String),
@@ -7910,7 +7910,7 @@ function __c85(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(SensitiveString),
+          displayName: S.optional(S.String),
           dataAccessorId: S.optional(S.String),
           dataAccessorArn: S.optional(S.String),
           idcApplicationArn: S.optional(S.String),
@@ -8804,7 +8804,7 @@ function __c111(j: number): any {
           dataAccessorId: S.String.pipe(T.HttpLabel("dataAccessorId")),
           actionConfigurations: __S(1090, __c34, 2),
           authenticationDetail: S.optional(__S(1058, __c33, 2)),
-          displayName: S.optional(SensitiveString),
+          displayName: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({

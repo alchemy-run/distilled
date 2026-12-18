@@ -1585,7 +1585,7 @@ export interface OpenSearchServerlessConfiguration {
 }
 export type OpenSearchManagedClusterDomainEndpoint = string;
 export type OpenSearchManagedClusterDomainArn = string;
-export type OpenSearchManagedClusterIndexName = redacted.Redacted<string>;
+export type OpenSearchManagedClusterIndexName = string;
 export interface OpenSearchManagedClusterFieldMapping {
   vectorField: string;
   textField: string;
@@ -1594,7 +1594,7 @@ export interface OpenSearchManagedClusterFieldMapping {
 export interface OpenSearchManagedClusterConfiguration {
   domainEndpoint: string;
   domainArn: string;
-  vectorIndexName: redacted.Redacted<string>;
+  vectorIndexName: string;
   fieldMapping: OpenSearchManagedClusterFieldMapping;
 }
 export type PineconeConnectionString = string;
@@ -1660,22 +1660,22 @@ export interface MongoDbAtlasConfiguration {
   endpointServiceName?: string | undefined;
   textIndexName?: string | undefined;
 }
-export type GraphArn = redacted.Redacted<string>;
+export type GraphArn = string;
 export interface NeptuneAnalyticsFieldMapping {
   textField: string;
   metadataField: string;
 }
 export interface NeptuneAnalyticsConfiguration {
-  graphArn: redacted.Redacted<string>;
+  graphArn: string;
   fieldMapping: NeptuneAnalyticsFieldMapping;
 }
-export type VectorBucketArn = redacted.Redacted<string>;
-export type IndexArn = redacted.Redacted<string>;
-export type IndexName = redacted.Redacted<string>;
+export type VectorBucketArn = string;
+export type IndexArn = string;
+export type IndexName = string;
 export interface S3VectorsConfiguration {
-  vectorBucketArn?: redacted.Redacted<string> | undefined;
-  indexArn?: redacted.Redacted<string> | undefined;
-  indexName?: redacted.Redacted<string> | undefined;
+  vectorBucketArn?: string | undefined;
+  indexArn?: string | undefined;
+  indexName?: string | undefined;
 }
 export interface StorageConfiguration {
   type: KnowledgeBaseStorageType;
@@ -1720,11 +1720,11 @@ export type KnowledgeBaseStatus =
   | "DELETE_UNSUCCESSFUL"
   | "UPDATE_UNSUCCESSFUL"
   | (string & {});
-export type MetadataKeyName = redacted.Redacted<string>;
+export type MetadataKeyName = string;
 export type FieldType = "STRING" | "STRING_LIST" | (string & {});
 export type SearchableStatus = "ENABLED" | "DISABLED" | (string & {});
 export interface MetadataConfiguration {
-  name: redacted.Redacted<string>;
+  name: string;
   type: FieldType;
   searchability: SearchableStatus;
 }
@@ -1816,7 +1816,7 @@ export interface CreatePromptVersionResponse {
   createdAt: Date;
   updatedAt: Date;
 }
-export type RetrievalInstructionName = redacted.Redacted<string>;
+export type RetrievalInstructionName = string;
 export type RetrievalInstructionFieldText = redacted.Redacted<string>;
 export interface RetrievalInstructionContent {
   retrievalGuidance?: redacted.Redacted<string> | undefined;
@@ -1827,7 +1827,7 @@ export interface RetrievalInstructionContent {
 export type RetrievalInstructionDescription = redacted.Redacted<string>;
 export interface CreateRetrievalInstructionRequest {
   clientToken?: string | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   instruction: RetrievalInstructionContent;
   description?: redacted.Redacted<string> | undefined;
   customerEncryptionKeyArn?: string | undefined;
@@ -1847,7 +1847,7 @@ export type RetrievalInstructionLastTransitionStatus =
 export interface CreateRetrievalInstructionResponse {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   createdAt: Date;
@@ -3613,7 +3613,7 @@ export type RetrievalInstructionFailureReasons = RetrievalInstructionFailureReas
 export interface GetRetrievalInstructionResponse {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   instruction?: RetrievalInstructionContent | undefined;
@@ -4016,7 +4016,7 @@ export interface ListRetrievalInstructionsRequest {
 export interface RetrievalInstructionSummary {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   createdAt: Date;
@@ -4291,7 +4291,7 @@ export interface UpdateRetrievalInstructionRequest {
 export interface UpdateRetrievalInstructionResponse {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   createdAt: Date;
@@ -8661,7 +8661,7 @@ function __c24(j: number): any {
         S.Struct({
           domainEndpoint: S.String,
           domainArn: S.String,
-          vectorIndexName: SensitiveString,
+          vectorIndexName: S.String,
           fieldMapping: __S(767, __c23, 31),
         }),
       ).annotate({ identifier: "OpenSearchManagedClusterConfiguration" });
@@ -8722,14 +8722,14 @@ function __c24(j: number): any {
       ).annotate({ identifier: "MongoDbAtlasConfiguration" });
     case 8:
       return S.suspend(() =>
-        S.Struct({ graphArn: SensitiveString, fieldMapping: __S(770, __c24, 2) }),
+        S.Struct({ graphArn: S.String, fieldMapping: __S(770, __c24, 2) }),
       ).annotate({ identifier: "NeptuneAnalyticsConfiguration" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          vectorBucketArn: S.optional(SensitiveString),
-          indexArn: S.optional(SensitiveString),
-          indexName: S.optional(SensitiveString),
+          vectorBucketArn: S.optional(S.String),
+          indexArn: S.optional(S.String),
+          indexName: S.optional(S.String),
         }),
       ).annotate({ identifier: "S3VectorsConfiguration" });
     case 10:
@@ -8755,7 +8755,7 @@ function __c24(j: number): any {
       return S.Array(__S(779, __c24, 11));
     case 13:
       return S.suspend(() =>
-        S.Struct({ name: SensitiveString, type: S.String, searchability: S.String }),
+        S.Struct({ name: S.String, type: S.String, searchability: S.String }),
       ).annotate({ identifier: "MetadataConfiguration" });
     case 14:
       return S.Array(__S(781, __c24, 13));
@@ -8874,7 +8874,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          name: SensitiveString,
+          name: S.String,
           instruction: __S(928, __c29, 0),
           description: S.optional(SensitiveString),
           customerEncryptionKeyArn: S.optional(S.String),
@@ -8912,7 +8912,7 @@ function __c30(j: number): any {
         S.Struct({
           retrievalInstructionId: S.String,
           retrievalInstructionArn: S.String,
-          name: SensitiveString,
+          name: S.String,
           status: S.String,
           lastTransitionStatus: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -9965,7 +9965,7 @@ function __c72(j: number): any {
         S.Struct({
           retrievalInstructionId: S.String,
           retrievalInstructionArn: S.String,
-          name: SensitiveString,
+          name: S.String,
           status: S.String,
           lastTransitionStatus: S.String,
           instruction: S.optional(__S(928, __c29, 0)),
@@ -10732,7 +10732,7 @@ function __c93(j: number): any {
         S.Struct({
           retrievalInstructionId: S.String,
           retrievalInstructionArn: S.String,
-          name: SensitiveString,
+          name: S.String,
           status: S.String,
           lastTransitionStatus: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),

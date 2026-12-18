@@ -504,10 +504,10 @@ export interface HttpEndpointBufferingHints {
   IntervalInSeconds?: number | undefined;
 }
 export type ContentEncoding = "NONE" | "GZIP" | (string & {});
-export type HttpEndpointAttributeName = redacted.Redacted<string>;
+export type HttpEndpointAttributeName = string;
 export type HttpEndpointAttributeValue = redacted.Redacted<string>;
 export interface HttpEndpointCommonAttribute {
-  AttributeName: redacted.Redacted<string>;
+  AttributeName: string;
   AttributeValue: redacted.Redacted<string>;
 }
 export type HttpEndpointCommonAttributesList = HttpEndpointCommonAttribute[];
@@ -598,11 +598,11 @@ export type SnowflakeDataLoadingOption =
   | "VARIANT_CONTENT_MAPPING"
   | "VARIANT_CONTENT_AND_METADATA_MAPPING"
   | (string & {});
-export type SnowflakeMetaDataColumnName = redacted.Redacted<string>;
-export type SnowflakeContentColumnName = redacted.Redacted<string>;
-export type SnowflakePrivateLinkVpceId = redacted.Redacted<string>;
+export type SnowflakeMetaDataColumnName = string;
+export type SnowflakeContentColumnName = string;
+export type SnowflakePrivateLinkVpceId = string;
 export interface SnowflakeVpcConfiguration {
-  PrivateLinkVpceId: redacted.Redacted<string>;
+  PrivateLinkVpceId: string;
 }
 export type SnowflakeRetryDurationInSeconds = number;
 export interface SnowflakeRetryOptions {
@@ -625,8 +625,8 @@ export interface SnowflakeDestinationConfiguration {
   Table: redacted.Redacted<string>;
   SnowflakeRoleConfiguration?: SnowflakeRoleConfiguration | undefined;
   DataLoadingOption?: SnowflakeDataLoadingOption | undefined;
-  MetaDataColumnName?: redacted.Redacted<string> | undefined;
-  ContentColumnName?: redacted.Redacted<string> | undefined;
+  MetaDataColumnName?: string | undefined;
+  ContentColumnName?: string | undefined;
   SnowflakeVpcConfiguration?: SnowflakeVpcConfiguration | undefined;
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
@@ -972,8 +972,8 @@ export interface SnowflakeDestinationDescription {
   Table?: redacted.Redacted<string> | undefined;
   SnowflakeRoleConfiguration?: SnowflakeRoleConfiguration | undefined;
   DataLoadingOption?: SnowflakeDataLoadingOption | undefined;
-  MetaDataColumnName?: redacted.Redacted<string> | undefined;
-  ContentColumnName?: redacted.Redacted<string> | undefined;
+  MetaDataColumnName?: string | undefined;
+  ContentColumnName?: string | undefined;
   SnowflakeVpcConfiguration?: SnowflakeVpcConfiguration | undefined;
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
@@ -1234,8 +1234,8 @@ export interface SnowflakeDestinationUpdate {
   Table?: redacted.Redacted<string> | undefined;
   SnowflakeRoleConfiguration?: SnowflakeRoleConfiguration | undefined;
   DataLoadingOption?: SnowflakeDataLoadingOption | undefined;
-  MetaDataColumnName?: redacted.Redacted<string> | undefined;
-  ContentColumnName?: redacted.Redacted<string> | undefined;
+  MetaDataColumnName?: string | undefined;
+  ContentColumnName?: string | undefined;
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
   RoleARN?: string | undefined;
@@ -2157,8 +2157,8 @@ function __c0(j: number): any {
           Table: S.optional(SensitiveString),
           SnowflakeRoleConfiguration: S.optional(__S(477, __c14, 29)),
           DataLoadingOption: S.optional(S.String),
-          MetaDataColumnName: S.optional(SensitiveString),
-          ContentColumnName: S.optional(SensitiveString),
+          MetaDataColumnName: S.optional(S.String),
+          ContentColumnName: S.optional(S.String),
           SnowflakeVpcConfiguration: S.optional(__S(385, __c12, 1)),
           CloudWatchLoggingOptions: S.optional(__S(451, __c14, 3)),
           ProcessingConfiguration: S.optional(__S(456, __c14, 8)),
@@ -2494,8 +2494,8 @@ function __c10(j: number): any {
           Table: S.optional(SensitiveString),
           SnowflakeRoleConfiguration: S.optional(__S(477, __c14, 29)),
           DataLoadingOption: S.optional(S.String),
-          MetaDataColumnName: S.optional(SensitiveString),
-          ContentColumnName: S.optional(SensitiveString),
+          MetaDataColumnName: S.optional(S.String),
+          ContentColumnName: S.optional(S.String),
           CloudWatchLoggingOptions: S.optional(__S(451, __c14, 3)),
           ProcessingConfiguration: S.optional(__S(456, __c14, 8)),
           RoleARN: S.optional(S.String),
@@ -2684,8 +2684,8 @@ function __c11(j: number): any {
           Table: SensitiveString,
           SnowflakeRoleConfiguration: S.optional(__S(477, __c14, 29)),
           DataLoadingOption: S.optional(S.String),
-          MetaDataColumnName: S.optional(SensitiveString),
-          ContentColumnName: S.optional(SensitiveString),
+          MetaDataColumnName: S.optional(S.String),
+          ContentColumnName: S.optional(S.String),
           SnowflakeVpcConfiguration: S.optional(__S(385, __c12, 1)),
           CloudWatchLoggingOptions: S.optional(__S(451, __c14, 3)),
           ProcessingConfiguration: S.optional(__S(456, __c14, 8)),
@@ -2766,7 +2766,7 @@ function __c12(j: number): any {
         identifier: "AuthenticationConfiguration",
       });
     case 1:
-      return S.suspend(() => S.Struct({ PrivateLinkVpceId: SensitiveString })).annotate({
+      return S.suspend(() => S.Struct({ PrivateLinkVpceId: S.String })).annotate({
         identifier: "SnowflakeVpcConfiguration",
       });
     case 2:
@@ -2949,7 +2949,7 @@ function __c14(j: number): any {
       });
     case 26:
       return S.suspend(() =>
-        S.Struct({ AttributeName: SensitiveString, AttributeValue: SensitiveString }),
+        S.Struct({ AttributeName: S.String, AttributeValue: SensitiveString }),
       ).annotate({ identifier: "HttpEndpointCommonAttribute" });
     case 27:
       return S.Array(__S(474, __c14, 26));

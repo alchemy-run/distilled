@@ -211,10 +211,10 @@ export interface BatchCreateChannelMembershipRequest {
   ChimeBearer: string;
   SubChannelId?: string | undefined;
 }
-export type ResourceName = redacted.Redacted<string>;
+export type ResourceName = string;
 export interface Identity {
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
 }
 export type Members = Identity[];
 export interface BatchChannelMemberships {
@@ -264,7 +264,7 @@ export interface PushNotificationConfiguration {
   Body?: redacted.Redacted<string> | undefined;
   Type?: PushNotificationType | undefined;
 }
-export type MessageAttributeName = redacted.Redacted<string>;
+export type MessageAttributeName = string;
 export type MessageAttributeStringValue = redacted.Redacted<string>;
 export type MessageAttributeStringValues = redacted.Redacted<string>[];
 export interface MessageAttributeValue {
@@ -291,7 +291,7 @@ export interface ChannelFlowCallbackResponse {
   ChannelArn?: string | undefined;
   CallbackId?: string | undefined;
 }
-export type NonEmptyResourceName = redacted.Redacted<string>;
+export type NonEmptyResourceName = string;
 export type ChannelMode = "UNRESTRICTED" | "RESTRICTED" | (string & {});
 export type ChannelPrivacy = "PUBLIC" | "PRIVATE" | (string & {});
 export type ClientRequestToken = redacted.Redacted<string>;
@@ -302,7 +302,7 @@ export interface Tag {
   Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
-export type ChannelId = redacted.Redacted<string>;
+export type ChannelId = string;
 export type ChannelMemberArns = string[];
 export type ChannelModeratorArns = string[];
 export type MaximumSubChannels = number;
@@ -321,14 +321,14 @@ export interface ExpirationSettings {
 }
 export interface CreateChannelRequest {
   AppInstanceArn: string;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Mode?: ChannelMode | undefined;
   Privacy?: ChannelPrivacy | undefined;
   Metadata?: redacted.Redacted<string> | undefined;
   ClientRequestToken?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
   ChimeBearer: string;
-  ChannelId?: redacted.Redacted<string> | undefined;
+  ChannelId?: string | undefined;
   MemberArns?: string[] | undefined;
   ModeratorArns?: string[] | undefined;
   ElasticChannelConfiguration?: ElasticChannelConfiguration | undefined;
@@ -358,7 +358,7 @@ export interface ProcessorConfiguration {
 export type ChannelFlowExecutionOrder = number;
 export type FallbackAction = "CONTINUE" | "ABORT" | (string & {});
 export interface Processor {
-  Name: redacted.Redacted<string>;
+  Name: string;
   Configuration: ProcessorConfiguration;
   ExecutionOrder: number;
   FallbackAction: FallbackAction;
@@ -367,7 +367,7 @@ export type ProcessorList = Processor[];
 export interface CreateChannelFlowRequest {
   AppInstanceArn: string;
   Processors: Processor[];
-  Name: redacted.Redacted<string>;
+  Name: string;
   Tags?: Tag[] | undefined;
   ClientRequestToken?: redacted.Redacted<string> | undefined;
 }
@@ -439,7 +439,7 @@ export interface DescribeChannelRequest {
   ChimeBearer: string;
 }
 export interface Channel {
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   ChannelArn?: string | undefined;
   Mode?: ChannelMode | undefined;
   Privacy?: ChannelPrivacy | undefined;
@@ -475,7 +475,7 @@ export interface DescribeChannelFlowRequest {
 export interface ChannelFlow {
   ChannelFlowArn?: string | undefined;
   Processors?: Processor[] | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
 }
@@ -506,7 +506,7 @@ export interface DescribeChannelMembershipForAppInstanceUserRequest {
   ChimeBearer: string;
 }
 export interface ChannelSummary {
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   ChannelArn?: string | undefined;
   Mode?: ChannelMode | undefined;
   Privacy?: ChannelPrivacy | undefined;
@@ -671,7 +671,7 @@ export interface ListChannelFlowsRequest {
 }
 export interface ChannelFlowSummary {
   ChannelFlowArn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Processors?: Processor[] | undefined;
 }
 export type ChannelFlowSummaryList = ChannelFlowSummary[];
@@ -774,7 +774,7 @@ export interface ListChannelsAssociatedWithChannelFlowRequest {
   NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ChannelAssociatedWithFlowSummary {
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   ChannelArn?: string | undefined;
   Mode?: ChannelMode | undefined;
   Privacy?: ChannelPrivacy | undefined;
@@ -911,7 +911,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateChannelRequest {
   ChannelArn: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Mode?: ChannelMode | undefined;
   Metadata?: redacted.Redacted<string> | undefined;
   ChimeBearer: string;
@@ -922,7 +922,7 @@ export interface UpdateChannelResponse {
 export interface UpdateChannelFlowRequest {
   ChannelFlowArn: string;
   Processors: Processor[];
-  Name: redacted.Redacted<string>;
+  Name: string;
 }
 export interface UpdateChannelFlowResponse {
   ChannelFlowArn?: string | undefined;
@@ -3226,7 +3226,7 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Arn: S.optional(S.String), Name: S.optional(SensitiveString) }),
+        S.Struct({ Arn: S.optional(S.String), Name: S.optional(S.String) }),
       ).annotate({ identifier: "Identity" });
   }
 }
@@ -3305,14 +3305,14 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AppInstanceArn: S.String,
-          Name: SensitiveString,
+          Name: S.String,
           Mode: S.optional(S.String),
           Privacy: S.optional(S.String),
           Metadata: S.optional(SensitiveString),
           ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(65, __c8, 1)),
           ChimeBearer: S.String.pipe(T.HttpHeader("x-amz-chime-bearer")),
-          ChannelId: S.optional(SensitiveString),
+          ChannelId: S.optional(S.String),
           MemberArns: S.optional(__S(8, __c1, 0)),
           ModeratorArns: S.optional(__S(8, __c1, 0)),
           ElasticChannelConfiguration: S.optional(__S(72, __c9, 0)),
@@ -3391,7 +3391,7 @@ function __c13(j: number): any {
         S.Struct({
           AppInstanceArn: S.String,
           Processors: __S(115, __c14, 3),
-          Name: SensitiveString,
+          Name: S.String,
           Tags: S.optional(__S(65, __c8, 1)),
           ClientRequestToken: S.optional(SensitiveString).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -3413,7 +3413,7 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Name: SensitiveString,
+          Name: S.String,
           Configuration: __S(113, __c14, 1),
           ExecutionOrder: S.Number,
           FallbackAction: S.String,
@@ -3657,7 +3657,7 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           ChannelArn: S.optional(S.String),
           Mode: S.optional(S.String),
           Privacy: S.optional(S.String),
@@ -3731,7 +3731,7 @@ function __c27(j: number): any {
         S.Struct({
           ChannelFlowArn: S.optional(S.String),
           Processors: S.optional(__S(115, __c14, 3)),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
@@ -3813,7 +3813,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           ChannelArn: S.optional(S.String),
           Mode: S.optional(S.String),
           Privacy: S.optional(S.String),
@@ -4192,7 +4192,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ChannelFlowArn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Processors: S.optional(__S(115, __c14, 3)),
         }),
       ).annotate({ identifier: "ChannelFlowSummary" });
@@ -4414,7 +4414,7 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           ChannelArn: S.optional(S.String),
           Mode: S.optional(S.String),
           Privacy: S.optional(S.String),
@@ -4733,7 +4733,7 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ChannelArn: S.String.pipe(T.HttpLabel("ChannelArn")),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Mode: S.optional(S.String),
           Metadata: S.optional(SensitiveString),
           ChimeBearer: S.String.pipe(T.HttpHeader("x-amz-chime-bearer")),
@@ -4757,7 +4757,7 @@ function __c68(j: number): any {
         S.Struct({
           ChannelFlowArn: S.String.pipe(T.HttpLabel("ChannelFlowArn")),
           Processors: __S(115, __c14, 3),
-          Name: SensitiveString,
+          Name: S.String,
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/channel-flows/{ChannelFlowArn}" }),

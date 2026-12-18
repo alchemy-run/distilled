@@ -175,7 +175,7 @@ export class ValidationException
     },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type EnvironmentName = redacted.Redacted<string>;
+export type EnvironmentName = string;
 export type Arn = string;
 export type DesktopEndpoint = redacted.Redacted<string>;
 export type SoftwareSetUpdateSchedule =
@@ -214,7 +214,7 @@ export type DeviceCreationTagKey = string;
 export type DeviceCreationTagValue = string;
 export type DeviceCreationTagsMap = { [key: string]: string | undefined };
 export interface CreateEnvironmentRequest {
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   desktopArn: string;
   desktopEndpoint?: redacted.Redacted<string> | undefined;
   softwareSetUpdateSchedule?: SoftwareSetUpdateSchedule | undefined;
@@ -231,7 +231,7 @@ export type DesktopType = "workspaces" | "appstream" | "workspaces-web" | (strin
 export type ActivationCode = redacted.Redacted<string>;
 export interface EnvironmentSummary {
   id?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   desktopArn?: string | undefined;
   desktopEndpoint?: redacted.Redacted<string> | undefined;
   desktopType?: DesktopType | undefined;
@@ -269,7 +269,7 @@ export interface DeregisterDeviceResponse {}
 export interface GetDeviceRequest {
   id: string;
 }
-export type DeviceName = redacted.Redacted<string>;
+export type DeviceName = string;
 export type DeviceStatus =
   | "REGISTERED"
   | "DEREGISTERING"
@@ -286,7 +286,7 @@ export type UserId = redacted.Redacted<string>;
 export interface Device {
   id?: string | undefined;
   serialNumber?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   model?: string | undefined;
   environmentId?: string | undefined;
   status?: DeviceStatus | undefined;
@@ -319,7 +319,7 @@ export type EnvironmentSoftwareSetComplianceStatus =
   | (string & {});
 export interface Environment {
   id?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   desktopArn?: string | undefined;
   desktopEndpoint?: redacted.Redacted<string> | undefined;
   desktopType?: DesktopType | undefined;
@@ -371,7 +371,7 @@ export interface ListDevicesRequest {
 export interface DeviceSummary {
   id?: string | undefined;
   serialNumber?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   model?: string | undefined;
   environmentId?: string | undefined;
   status?: DeviceStatus | undefined;
@@ -436,7 +436,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateDeviceRequest {
   id: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   desiredSoftwareSetId?: string | undefined;
   softwareSetUpdateSchedule?: SoftwareSetUpdateSchedule | undefined;
 }
@@ -446,7 +446,7 @@ export interface UpdateDeviceResponse {
 export type SoftwareSetIdOrEmptyString = string;
 export interface UpdateEnvironmentRequest {
   id: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   desktopArn?: string | undefined;
   desktopEndpoint?: redacted.Redacted<string> | undefined;
   softwareSetUpdateSchedule?: SoftwareSetUpdateSchedule | undefined;
@@ -1091,7 +1091,7 @@ function __c1(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           serialNumber: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           model: S.optional(S.String),
           environmentId: S.optional(S.String),
           status: S.optional(S.String),
@@ -1130,7 +1130,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           desktopArn: S.optional(S.String),
           desktopEndpoint: S.optional(SensitiveString),
           desktopType: S.optional(S.String),
@@ -1212,7 +1212,7 @@ function __c5(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           serialNumber: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           model: S.optional(S.String),
           environmentId: S.optional(S.String),
           status: S.optional(S.String),
@@ -1348,7 +1348,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.HttpLabel("id")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           desiredSoftwareSetId: S.optional(S.String),
           softwareSetUpdateSchedule: S.optional(S.String),
         }).pipe(
@@ -1367,7 +1367,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.HttpLabel("id")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           desktopArn: S.optional(S.String),
           desktopEndpoint: S.optional(SensitiveString),
           softwareSetUpdateSchedule: S.optional(S.String),
@@ -1420,7 +1420,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           desktopArn: S.String,
           desktopEndpoint: S.optional(SensitiveString),
           softwareSetUpdateSchedule: S.optional(S.String),
@@ -1467,7 +1467,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           desktopArn: S.optional(S.String),
           desktopEndpoint: S.optional(SensitiveString),
           desktopType: S.optional(S.String),

@@ -809,11 +809,11 @@ export interface GetMapTileResponse {
   ContentType?: string | undefined;
   CacheControl?: string | undefined;
 }
-export type PlaceId = redacted.Redacted<string>;
+export type PlaceId = string;
 export type LanguageTag = string;
 export interface GetPlaceRequest {
   IndexName: string;
-  PlaceId: redacted.Redacted<string>;
+  PlaceId: string;
   Language?: string | undefined;
   Key?: redacted.Redacted<string> | undefined;
 }
@@ -1069,7 +1069,7 @@ export interface SearchPlaceIndexForPositionSummary {
 export interface SearchForPositionResult {
   Place: Place;
   Distance: number;
-  PlaceId?: redacted.Redacted<string> | undefined;
+  PlaceId?: string | undefined;
 }
 export type SearchForPositionResultList = SearchForPositionResult[];
 export interface SearchPlaceIndexForPositionResponse {
@@ -1101,7 +1101,7 @@ export interface SearchPlaceIndexForSuggestionsSummary {
 }
 export interface SearchForSuggestionsResult {
   Text: redacted.Redacted<string>;
-  PlaceId?: redacted.Redacted<string> | undefined;
+  PlaceId?: string | undefined;
   Categories?: redacted.Redacted<string>[] | undefined;
   SupplementalCategories?: redacted.Redacted<string>[] | undefined;
 }
@@ -1136,7 +1136,7 @@ export interface SearchForTextResult {
   Place: Place;
   Distance?: number | undefined;
   Relevance?: number | undefined;
-  PlaceId?: redacted.Redacted<string> | undefined;
+  PlaceId?: string | undefined;
 }
 export type SearchForTextResultList = SearchForTextResult[];
 export interface SearchPlaceIndexForTextResponse {
@@ -5307,7 +5307,7 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           IndexName: S.String.pipe(T.HttpLabel("IndexName")),
-          PlaceId: SensitiveString.pipe(T.HttpLabel("PlaceId")),
+          PlaceId: S.String.pipe(T.HttpLabel("PlaceId")),
           Language: S.optional(S.String).pipe(T.HttpQuery("language")),
           Key: S.optional(SensitiveString).pipe(T.HttpQuery("key")),
         }).pipe(
@@ -5785,11 +5785,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "SearchPlaceIndexForPositionSummary" });
     case 2:
       return S.suspend(() =>
-        S.Struct({
-          Place: __S(882, __c55, 2),
-          Distance: S.Number,
-          PlaceId: S.optional(SensitiveString),
-        }),
+        S.Struct({ Place: __S(882, __c55, 2), Distance: S.Number, PlaceId: S.optional(S.String) }),
       ).annotate({ identifier: "SearchForPositionResult" });
     case 3:
       return S.Array(__S(1090, __c68, 2));
@@ -5841,7 +5837,7 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Text: SensitiveString,
-          PlaceId: S.optional(SensitiveString),
+          PlaceId: S.optional(S.String),
           Categories: S.optional(__S(320, __c20, 0)),
           SupplementalCategories: S.optional(__S(320, __c20, 0)),
         }),
@@ -5911,7 +5907,7 @@ function __c71(j: number): any {
           Place: __S(882, __c55, 2),
           Distance: S.optional(S.Number),
           Relevance: S.optional(S.Number),
-          PlaceId: S.optional(SensitiveString),
+          PlaceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchForTextResult" });
     case 3:

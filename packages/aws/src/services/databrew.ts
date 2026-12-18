@@ -3,7 +3,6 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -11,7 +10,6 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
-import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -963,7 +961,7 @@ export interface PublishRecipeResponse {
 }
 export type Preview = boolean;
 export type StepIndex = number;
-export type ClientSessionId = redacted.Redacted<string>;
+export type ClientSessionId = string;
 export type StartColumnIndex = number;
 export type ColumnRange = number;
 export type HiddenColumnList = string[];
@@ -983,7 +981,7 @@ export interface SendProjectSessionActionRequest {
   Name: string;
   RecipeStep?: RecipeStep | undefined;
   StepIndex?: number | undefined;
-  ClientSessionId?: redacted.Redacted<string> | undefined;
+  ClientSessionId?: string | undefined;
   ViewFrame?: ViewFrame | undefined;
 }
 export type Result = string;
@@ -1006,7 +1004,7 @@ export interface StartProjectSessionRequest {
 }
 export interface StartProjectSessionResponse {
   Name: string;
-  ClientSessionId?: redacted.Redacted<string> | undefined;
+  ClientSessionId?: string | undefined;
 }
 export interface StopJobRunRequest {
   Name: string;
@@ -3417,7 +3415,7 @@ function __c39(j: number): any {
           Name: S.String.pipe(T.HttpLabel("Name")),
           RecipeStep: S.optional(__S(115, __c7, 3)),
           StepIndex: S.optional(S.Number),
-          ClientSessionId: S.optional(SensitiveString),
+          ClientSessionId: S.optional(S.String),
           ViewFrame: S.optional(__S(624, __c39, 0)),
         }).pipe(
           T.all(
@@ -3481,7 +3479,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "StartProjectSessionRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Name: S.String, ClientSessionId: S.optional(SensitiveString) }),
+        S.Struct({ Name: S.String, ClientSessionId: S.optional(S.String) }),
       ).annotate({ identifier: "StartProjectSessionResponse" });
   }
 }

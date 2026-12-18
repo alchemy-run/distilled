@@ -1384,7 +1384,7 @@ export type ResourceArn = string;
 export interface DeadLetterConfig {
   TargetArn?: string | undefined;
 }
-export type EnvironmentVariableName = redacted.Redacted<string>;
+export type EnvironmentVariableName = string;
 export type EnvironmentVariableValue = redacted.Redacted<string>;
 export type EnvironmentVariables = { [key: string]: redacted.Redacted<string> | undefined };
 export interface Environment {

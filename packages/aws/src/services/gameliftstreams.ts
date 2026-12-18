@@ -352,7 +352,7 @@ export type LocationList = string[];
 export type SessionLengthSeconds = number;
 export type GameLaunchArgList = string[];
 export type EnvironmentVariables = { [key: string]: string | undefined };
-export type IamRoleArn = redacted.Redacted<string>;
+export type IamRoleArn = string;
 export type ResolutionWidth = number;
 export type ResolutionHeight = number;
 export interface Resolution {
@@ -373,7 +373,7 @@ export interface CreateStreamUrlInput {
   SessionLengthSeconds?: number | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
-  RoleArn?: redacted.Redacted<string> | undefined;
+  RoleArn?: string | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   ClientToken?: string | undefined;
 }
@@ -405,7 +405,7 @@ export interface CreateStreamUrlOutput {
   Description?: string | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
-  RoleArn?: redacted.Redacted<string> | undefined;
+  RoleArn?: string | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
 }
 export interface DeleteApplicationInput {
@@ -530,7 +530,7 @@ export interface GetStreamSessionOutput {
   CreatedAt?: Date | undefined;
   ApplicationArn?: string | undefined;
   ExportFilesMetadata?: ExportFilesMetadata | undefined;
-  RoleArn?: redacted.Redacted<string> | undefined;
+  RoleArn?: string | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   ApplicationStartedAt?: Date | undefined;
   StreamingStartedAt?: Date | undefined;
@@ -551,7 +551,7 @@ export interface StreamSessionSummary {
   ApplicationArn?: string | undefined;
   ExportFilesMetadata?: ExportFilesMetadata | undefined;
   Location?: string | undefined;
-  RoleArn?: redacted.Redacted<string> | undefined;
+  RoleArn?: string | undefined;
 }
 export type StreamSessionSummaryList = StreamSessionSummary[];
 export interface GetStreamUrlOutput {
@@ -572,7 +572,7 @@ export interface GetStreamUrlOutput {
   Description?: string | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
-  RoleArn?: redacted.Redacted<string> | undefined;
+  RoleArn?: string | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   StreamSessions?: StreamSessionSummary[] | undefined;
 }
@@ -718,7 +718,7 @@ export interface StartStreamSessionInput {
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
   PerformanceStatsConfiguration?: PerformanceStatsConfiguration | undefined;
-  RoleArn?: redacted.Redacted<string> | undefined;
+  RoleArn?: string | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
 }
 export interface StartStreamSessionOutput {
@@ -743,7 +743,7 @@ export interface StartStreamSessionOutput {
   CreatedAt?: Date | undefined;
   ApplicationArn?: string | undefined;
   ExportFilesMetadata?: ExportFilesMetadata | undefined;
-  RoleArn?: redacted.Redacted<string> | undefined;
+  RoleArn?: string | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   ApplicationStartedAt?: Date | undefined;
   StreamingStartedAt?: Date | undefined;
@@ -2222,7 +2222,7 @@ function __c9(j: number): any {
           SessionLengthSeconds: S.optional(S.Number),
           AdditionalLaunchArgs: S.optional(__S(168, __c42, 0)),
           AdditionalEnvironmentVariables: S.optional(__S(4, __c1, 0)),
-          RoleArn: S.optional(SensitiveString),
+          RoleArn: S.optional(S.String),
           DisplayConfiguration: S.optional(__S(41, __c10, 1)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -2256,7 +2256,7 @@ function __c9(j: number): any {
           Description: S.optional(S.String),
           AdditionalLaunchArgs: S.optional(__S(168, __c42, 0)),
           AdditionalEnvironmentVariables: S.optional(__S(4, __c1, 0)),
-          RoleArn: S.optional(SensitiveString),
+          RoleArn: S.optional(S.String),
           DisplayConfiguration: S.optional(__S(41, __c10, 1)),
         }),
       ).annotate({ identifier: "CreateStreamUrlOutput" });
@@ -2457,7 +2457,7 @@ function __c20(j: number): any {
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ApplicationArn: S.optional(S.String),
           ExportFilesMetadata: S.optional(__S(76, __c19, 0)),
-          RoleArn: S.optional(SensitiveString),
+          RoleArn: S.optional(S.String),
           DisplayConfiguration: S.optional(__S(41, __c10, 1)),
           ApplicationStartedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           StreamingStartedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -2507,7 +2507,7 @@ function __c21(j: number): any {
           Description: S.optional(S.String),
           AdditionalLaunchArgs: S.optional(__S(168, __c42, 0)),
           AdditionalEnvironmentVariables: S.optional(__S(4, __c1, 0)),
-          RoleArn: S.optional(SensitiveString),
+          RoleArn: S.optional(S.String),
           DisplayConfiguration: S.optional(__S(41, __c10, 1)),
           StreamSessions: S.optional(__S(89, __c22, 1)),
         }),
@@ -2529,7 +2529,7 @@ function __c22(j: number): any {
           ApplicationArn: S.optional(S.String),
           ExportFilesMetadata: S.optional(__S(76, __c19, 0)),
           Location: S.optional(S.String),
-          RoleArn: S.optional(SensitiveString),
+          RoleArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "StreamSessionSummary" });
     case 1:
@@ -2800,7 +2800,7 @@ function __c33(j: number): any {
           AdditionalLaunchArgs: S.optional(__S(168, __c42, 0)),
           AdditionalEnvironmentVariables: S.optional(__S(4, __c1, 0)),
           PerformanceStatsConfiguration: S.optional(__S(80, __c20, 0)),
-          RoleArn: S.optional(SensitiveString),
+          RoleArn: S.optional(S.String),
           DisplayConfiguration: S.optional(__S(41, __c10, 1)),
         }).pipe(
           T.all(

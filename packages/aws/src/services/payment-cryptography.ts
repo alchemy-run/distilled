@@ -391,7 +391,7 @@ export interface EnableDefaultKeyReplicationRegionsOutput {
 }
 export type KeyExportability = "EXPORTABLE" | "NON_EXPORTABLE" | "SENSITIVE" | (string & {});
 export type KeyVersion = string;
-export type OptionalBlockId = redacted.Redacted<string>;
+export type OptionalBlockId = string;
 export type OptionalBlockValue = redacted.Redacted<string>;
 export type OptionalBlocks = { [key: string]: redacted.Redacted<string> | undefined };
 export interface KeyBlockHeaders {

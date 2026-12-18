@@ -2231,12 +2231,12 @@ export interface GetDataAccessRequest {
   AuditContext?: string | undefined;
   InstanceScope?: InstanceScope | undefined;
 }
-export type AccessKeyId = redacted.Redacted<string>;
+export type AccessKeyId = string;
 export type SecretAccessKey = redacted.Redacted<string>;
 export type SessionToken = redacted.Redacted<string>;
 export type Expiration = Date;
 export interface Credentials {
-  AccessKeyId?: redacted.Redacted<string> | undefined;
+  AccessKeyId?: string | undefined;
   SecretAccessKey?: redacted.Redacted<string> | undefined;
   SessionToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
@@ -9898,7 +9898,7 @@ function __c92(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AccessKeyId: S.optional(SensitiveString),
+          AccessKeyId: S.optional(S.String),
           SecretAccessKey: S.optional(SensitiveString),
           SessionToken: S.optional(SensitiveString),
           Expiration: S.optional(T.DateFromString),

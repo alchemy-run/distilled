@@ -608,11 +608,11 @@ export interface CreateAgentRuntimeResponse {
   createdAt: Date;
   status: AgentRuntimeStatus;
 }
-export type EndpointName = redacted.Redacted<string>;
+export type EndpointName = string;
 export type AgentEndpointDescription = string;
 export interface CreateAgentRuntimeEndpointRequest {
   agentRuntimeId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   agentRuntimeVersion?: string | undefined;
   description?: string | undefined;
   clientToken?: string | undefined;
@@ -633,7 +633,7 @@ export interface CreateAgentRuntimeEndpointResponse {
   agentRuntimeEndpointArn: string;
   agentRuntimeArn: string;
   agentRuntimeId?: string | undefined;
-  endpointName?: redacted.Redacted<string> | undefined;
+  endpointName?: string | undefined;
   status: AgentRuntimeEndpointStatus;
   createdAt: Date;
 }
@@ -1379,7 +1379,7 @@ export interface WeightedOverride {
 export type ConfigurationBundleAction =
   | { staticOverride: StaticOverride; weightedOverride?: undefined }
   | { staticOverride?: undefined; weightedOverride: WeightedOverride };
-export type TargetName = redacted.Redacted<string>;
+export type TargetName = string;
 export type ConcreteModelId = string;
 export type ErrorStatusCodePattern = string;
 export type ErrorStatusCodePatterns = string[];
@@ -1398,7 +1398,7 @@ export interface CircuitBreakerConfiguration {
   mode?: CircuitBreakerMode | undefined;
 }
 export interface FallbackTarget {
-  targetName: redacted.Redacted<string>;
+  targetName: string;
   model?: string | undefined;
   triggerOn?: FallbackTriggers | undefined;
   firstByteTimeoutMilliseconds?: number | undefined;
@@ -1411,12 +1411,12 @@ export interface Fallback {
   targetFallback: FallbackTarget[];
 }
 export interface StaticRoute {
-  targetName: redacted.Redacted<string>;
+  targetName: string;
   model?: string | undefined;
   fallback?: Fallback | undefined;
 }
 export interface TargetTrafficSplitEntry {
-  targetName: redacted.Redacted<string>;
+  targetName: string;
   model?: string | undefined;
   fallback?: Fallback | undefined;
   name: string;
@@ -1804,7 +1804,7 @@ export interface MetadataConfiguration {
 }
 export interface CreateGatewayTargetRequest {
   gatewayIdentifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   targetConfiguration: TargetConfiguration;
@@ -1849,7 +1849,7 @@ export interface CreateGatewayTargetResponse {
   updatedAt: Date;
   status: TargetStatus;
   statusReasons?: string[] | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations: CredentialProviderConfiguration[];
@@ -3982,13 +3982,13 @@ export interface DeleteAgentRuntimeResponse {
 }
 export interface DeleteAgentRuntimeEndpointRequest {
   agentRuntimeId: string;
-  endpointName: redacted.Redacted<string>;
+  endpointName: string;
   clientToken?: string | undefined;
 }
 export interface DeleteAgentRuntimeEndpointResponse {
   status: AgentRuntimeEndpointStatus;
   agentRuntimeId?: string | undefined;
-  endpointName?: redacted.Redacted<string> | undefined;
+  endpointName?: string | undefined;
 }
 export interface DeleteApiKeyCredentialProviderRequest {
   name: string;
@@ -4311,7 +4311,7 @@ export interface GetAgentRuntimeResponse {
 }
 export interface GetAgentRuntimeEndpointRequest {
   agentRuntimeId: string;
-  endpointName: redacted.Redacted<string>;
+  endpointName: string;
 }
 export type AgentRuntimeEndpointId = string;
 export interface GetAgentRuntimeEndpointResponse {
@@ -4324,7 +4324,7 @@ export interface GetAgentRuntimeEndpointResponse {
   createdAt: Date;
   lastUpdatedAt: Date;
   failureReason?: string | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   id: string;
   quarantineStatus?: AgentRuntimeQuarantineStatus | undefined;
 }
@@ -4603,7 +4603,7 @@ export interface GetGatewayTargetResponse {
   updatedAt: Date;
   status: TargetStatus;
   statusReasons?: string[] | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations: CredentialProviderConfiguration[];
@@ -4917,7 +4917,7 @@ export interface ListAgentRuntimeEndpointsRequest {
   nextToken?: string | undefined;
 }
 export interface AgentRuntimeEndpoint {
-  name: redacted.Redacted<string>;
+  name: string;
   liveVersion?: string | undefined;
   targetVersion?: string | undefined;
   agentRuntimeEndpointArn: string;
@@ -5305,7 +5305,7 @@ export type TargetType =
   | (string & {});
 export interface TargetSummary {
   targetId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: TargetStatus;
   description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
@@ -5792,7 +5792,7 @@ export interface GatewayTarget {
   updatedAt: Date;
   status: TargetStatus;
   statusReasons?: string[] | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations: CredentialProviderConfiguration[];
@@ -5867,7 +5867,7 @@ export interface UpdateAgentRuntimeResponse {
 }
 export interface UpdateAgentRuntimeEndpointRequest {
   agentRuntimeId: string;
-  endpointName: redacted.Redacted<string>;
+  endpointName: string;
   agentRuntimeVersion?: string | undefined;
   description?: string | undefined;
   clientToken?: string | undefined;
@@ -6069,7 +6069,7 @@ export interface UpdateGatewayRuleResponse {
 export interface UpdateGatewayTargetRequest {
   gatewayIdentifier: string;
   targetId: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations?: CredentialProviderConfiguration[] | undefined;
@@ -6084,7 +6084,7 @@ export interface UpdateGatewayTargetResponse {
   updatedAt: Date;
   status: TargetStatus;
   statusReasons?: string[] | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations: CredentialProviderConfiguration[];
@@ -13449,7 +13449,7 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           liveVersion: S.optional(S.String),
           targetVersion: S.optional(S.String),
           agentRuntimeEndpointArn: S.String,
@@ -14115,7 +14115,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           targetId: S.String,
-          name: SensitiveString,
+          name: S.String,
           status: S.String,
           description: S.optional(SensitiveString),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -15147,7 +15147,7 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentRuntimeId: S.String.pipe(T.HttpLabel("agentRuntimeId")),
-          endpointName: SensitiveString.pipe(T.HttpLabel("endpointName")),
+          endpointName: S.String.pipe(T.HttpLabel("endpointName")),
           agentRuntimeVersion: S.optional(S.String),
           description: S.optional(S.String),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -15565,7 +15565,7 @@ function __c98(j: number): any {
         S.Struct({
           gatewayIdentifier: S.String.pipe(T.HttpLabel("gatewayIdentifier")),
           targetId: S.String.pipe(T.HttpLabel("targetId")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           targetConfiguration: __S(4998, __c156, 6),
           credentialProviderConfigurations: S.optional(__S(5003, __c156, 11)),
@@ -16461,7 +16461,7 @@ function __c124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentRuntimeId: S.String.pipe(T.HttpLabel("agentRuntimeId")),
-          name: SensitiveString,
+          name: S.String,
           agentRuntimeVersion: S.optional(S.String),
           description: S.optional(S.String),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -16484,7 +16484,7 @@ function __c124(j: number): any {
           agentRuntimeEndpointArn: S.String,
           agentRuntimeArn: S.String,
           agentRuntimeId: S.optional(S.String),
-          endpointName: S.optional(SensitiveString),
+          endpointName: S.optional(S.String),
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
@@ -17417,7 +17417,7 @@ function __c150(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          targetName: SensitiveString,
+          targetName: S.String,
           model: S.optional(S.String),
           triggerOn: S.optional(__S(4815, __c150, 15)),
           firstByteTimeoutMilliseconds: S.optional(S.Number),
@@ -17437,7 +17437,7 @@ function __c150(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          targetName: SensitiveString,
+          targetName: S.String,
           model: S.optional(S.String),
           fallback: S.optional(__S(4819, __c150, 19)),
         }),
@@ -17445,7 +17445,7 @@ function __c150(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          targetName: SensitiveString,
+          targetName: S.String,
           model: S.optional(S.String),
           fallback: S.optional(__S(4819, __c150, 19)),
           name: S.String,
@@ -17484,7 +17484,7 @@ function __c151(j: number): any {
       return S.suspend(() =>
         S.Struct({
           gatewayIdentifier: S.String.pipe(T.HttpLabel("gatewayIdentifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           targetConfiguration: __S(4998, __c156, 6),
@@ -17830,7 +17830,7 @@ function __c156(j: number): any {
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           status: S.String,
           statusReasons: S.optional(__S(2368, __c74, 0)),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           targetConfiguration: __S(4998, __c156, 6),
           credentialProviderConfigurations: __S(5003, __c156, 11),
@@ -19524,7 +19524,7 @@ function __c193(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentRuntimeId: S.String.pipe(T.HttpLabel("agentRuntimeId")),
-          endpointName: SensitiveString.pipe(T.HttpLabel("endpointName")),
+          endpointName: S.String.pipe(T.HttpLabel("endpointName")),
           clientToken: S.optional(S.String).pipe(T.HttpQuery("clientToken"), T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -19545,7 +19545,7 @@ function __c193(j: number): any {
         S.Struct({
           status: S.String,
           agentRuntimeId: S.optional(S.String),
-          endpointName: S.optional(SensitiveString),
+          endpointName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteAgentRuntimeEndpointResponse" });
   }
@@ -20308,7 +20308,7 @@ function __c226(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentRuntimeId: S.String.pipe(T.HttpLabel("agentRuntimeId")),
-          endpointName: SensitiveString.pipe(T.HttpLabel("endpointName")),
+          endpointName: S.String.pipe(T.HttpLabel("endpointName")),
         }).pipe(
           T.all(
             T.Http({
@@ -20335,7 +20335,7 @@ function __c226(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastUpdatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           failureReason: S.optional(S.String),
-          name: SensitiveString,
+          name: S.String,
           id: S.String,
           quarantineStatus: S.optional(S.String),
         }),

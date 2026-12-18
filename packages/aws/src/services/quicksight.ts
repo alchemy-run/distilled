@@ -998,7 +998,7 @@ export interface CreateAccountSubscriptionResponse {
   Status?: number | undefined;
   RequestId?: string | undefined;
 }
-export type ActionConnectorName = redacted.Redacted<string>;
+export type ActionConnectorName = string;
 export type ActionConnectorType =
   | "GENERIC_HTTP"
   | "SERVICENOW_NOW_PLATFORM"
@@ -1154,7 +1154,7 @@ export type ResourcePermissionList = ResourcePermission[];
 export interface CreateActionConnectorRequest {
   AwsAccountId: string;
   ActionConnectorId: string;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Type: ActionConnectorType;
   AuthenticationConfig: AuthConfig;
   Description?: redacted.Redacted<string> | undefined;
@@ -8505,11 +8505,11 @@ export interface WebProxyCredentials {
   WebProxyUsername: string;
   WebProxyPassword: redacted.Redacted<string>;
 }
-export type OAuthClientId = redacted.Redacted<string>;
+export type OAuthClientId = string;
 export type OAuthClientSecret = redacted.Redacted<string>;
 export type OAuthUsername = redacted.Redacted<string>;
 export interface OAuthClientCredentials {
-  ClientId?: redacted.Redacted<string> | undefined;
+  ClientId?: string | undefined;
   ClientSecret?: redacted.Redacted<string> | undefined;
   Username?: redacted.Redacted<string> | undefined;
 }
@@ -8520,14 +8520,14 @@ export interface ServiceAccountCredentials {
   ServiceAccountPrivateKey: redacted.Redacted<string>;
   ClientEmail: string;
 }
-export type DataSourceKmsKeyArn = redacted.Redacted<string>;
+export type DataSourceKmsKeyArn = string;
 export type DataSourceCertThumbprint = redacted.Redacted<string>;
 export interface SharePointClientCredentials {
-  KmsKeyArn: redacted.Redacted<string>;
+  KmsKeyArn: string;
   CertThumbprint: redacted.Redacted<string>;
 }
 export interface OneDriveClientCredentials {
-  KmsKeyArn: redacted.Redacted<string>;
+  KmsKeyArn: string;
   CertThumbprint: redacted.Redacted<string>;
 }
 export interface DataSourceCredentials {
@@ -8926,7 +8926,7 @@ export interface CreateOAuthClientApplicationRequest {
   OAuthClientApplicationId: string;
   Name: string;
   OAuthClientAuthenticationType: OAuthClientAuthenticationType;
-  ClientId: redacted.Redacted<string>;
+  ClientId: string;
   ClientSecret: redacted.Redacted<string>;
   OAuthTokenEndpointUrl: redacted.Redacted<string>;
   OAuthAuthorizationEndpointUrl?: redacted.Redacted<string> | undefined;
@@ -10325,7 +10325,7 @@ export interface ActionConnector {
   Arn: string;
   ActionConnectorId: string;
   Type: ActionConnectorType;
-  Name: redacted.Redacted<string>;
+  Name: string;
   CreatedTime?: Date | undefined;
   LastUpdatedTime: Date;
   Status?: ResourceStatus | undefined;
@@ -12525,7 +12525,7 @@ export interface ActionConnectorSummary {
   Arn: string;
   ActionConnectorId: string;
   Type: ActionConnectorType;
-  Name: redacted.Redacted<string>;
+  Name: string;
   CreatedTime?: Date | undefined;
   LastUpdatedTime: Date;
   Status?: ResourceStatus | undefined;
@@ -14155,7 +14155,7 @@ export interface UpdateAccountSettingsResponse {
 export interface UpdateActionConnectorRequest {
   AwsAccountId: string;
   ActionConnectorId: string;
-  Name: redacted.Redacted<string>;
+  Name: string;
   AuthenticationConfig: AuthConfig;
   Description?: redacted.Redacted<string> | undefined;
   VpcConnectionArn?: string | undefined;
@@ -14696,7 +14696,7 @@ export interface UpdateOAuthClientApplicationRequest {
   AwsAccountId: string;
   OAuthClientApplicationId: string;
   Name: string;
-  ClientId?: redacted.Redacted<string> | undefined;
+  ClientId?: string | undefined;
   ClientSecret?: redacted.Redacted<string> | undefined;
   OAuthTokenEndpointUrl?: redacted.Redacted<string> | undefined;
   OAuthAuthorizationEndpointUrl?: redacted.Redacted<string> | undefined;
@@ -28714,7 +28714,7 @@ function __c25(j: number): any {
           Arn: S.String,
           ActionConnectorId: S.String,
           Type: S.String,
-          Name: SensitiveString,
+          Name: S.String,
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           Status: S.optional(S.String),
@@ -32427,7 +32427,7 @@ function __c145(j: number): any {
           Arn: S.String,
           ActionConnectorId: S.String,
           Type: S.String,
-          Name: SensitiveString,
+          Name: S.String,
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           Status: S.optional(S.String),
@@ -36011,7 +36011,7 @@ function __c257(j: number): any {
         S.Struct({
           AwsAccountId: S.String.pipe(T.HttpLabel("AwsAccountId")),
           ActionConnectorId: S.String.pipe(T.HttpLabel("ActionConnectorId")),
-          Name: SensitiveString,
+          Name: S.String,
           AuthenticationConfig: __S(10858, __c339, 10),
           Description: S.optional(SensitiveString),
           VpcConnectionArn: S.optional(S.String),
@@ -37502,7 +37502,7 @@ function __c306(j: number): any {
           AwsAccountId: S.String.pipe(T.HttpLabel("AwsAccountId")),
           OAuthClientApplicationId: S.String.pipe(T.HttpLabel("OAuthClientApplicationId")),
           Name: S.String,
-          ClientId: S.optional(SensitiveString),
+          ClientId: S.optional(S.String),
           ClientSecret: S.optional(SensitiveString),
           OAuthTokenEndpointUrl: S.optional(SensitiveString),
           OAuthAuthorizationEndpointUrl: S.optional(SensitiveString),
@@ -38395,7 +38395,7 @@ function __c337(j: number): any {
         S.Struct({
           AwsAccountId: S.String.pipe(T.HttpLabel("AwsAccountId")),
           ActionConnectorId: S.String,
-          Name: SensitiveString,
+          Name: S.String,
           Type: S.String,
           AuthenticationConfig: __S(10858, __c339, 10),
           Description: S.optional(SensitiveString),
@@ -45294,7 +45294,7 @@ function __c397(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ClientId: S.optional(SensitiveString),
+          ClientId: S.optional(S.String),
           ClientSecret: S.optional(SensitiveString),
           Username: S.optional(SensitiveString),
         }),
@@ -45309,7 +45309,7 @@ function __c397(j: number): any {
       ).annotate({ identifier: "ServiceAccountCredentials" });
     case 5:
       return S.suspend(() =>
-        S.Struct({ KmsKeyArn: SensitiveString, CertThumbprint: SensitiveString }),
+        S.Struct({ KmsKeyArn: S.String, CertThumbprint: SensitiveString }),
       ).annotate({ identifier: "SharePointClientCredentials" });
     case 6:
       return S.suspend(() =>
@@ -45949,7 +45949,7 @@ function __c428(j: number): any {
           OAuthClientApplicationId: S.String,
           Name: S.String,
           OAuthClientAuthenticationType: S.String,
-          ClientId: SensitiveString,
+          ClientId: S.String,
           ClientSecret: SensitiveString,
           OAuthTokenEndpointUrl: SensitiveString,
           OAuthAuthorizationEndpointUrl: S.optional(SensitiveString),

@@ -227,7 +227,7 @@ export interface DescribeViewRequest {
 }
 export type ViewId = string;
 export type ARN = string;
-export type ViewName = redacted.Redacted<string>;
+export type ViewName = string;
 export type ViewVersion = number;
 export type ViewInputSchema = redacted.Redacted<string>;
 export type ViewTemplate = redacted.Redacted<string>;
@@ -241,7 +241,7 @@ export interface ViewContent {
 export interface View {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Version?: number | undefined;
   Content?: ViewContent | undefined;
 }
@@ -996,7 +996,7 @@ function __c0(j: number): any {
         S.Struct({
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Version: S.optional(S.Number),
           Content: S.optional(__S(2, __c0, 2)),
         }),

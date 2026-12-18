@@ -194,7 +194,7 @@ export class UnauthorizedClientException
     },
     /*@__PURE__*/ T.HttpError(401),
   ).pipe(C.withAuthError) {}
-export type NonEmptyResourceName = redacted.Redacted<string>;
+export type NonEmptyResourceName = string;
 export type Metadata = redacted.Redacted<string>;
 export type ClientRequestToken = string;
 export type TagKey = redacted.Redacted<string>;
@@ -205,7 +205,7 @@ export interface Tag {
 }
 export type TagList = Tag[];
 export interface CreateAppInstanceRequest {
-  Name: redacted.Redacted<string>;
+  Name: string;
   Metadata?: redacted.Redacted<string> | undefined;
   ClientRequestToken?: string | undefined;
   Tags?: Tag[] | undefined;
@@ -218,10 +218,10 @@ export interface CreateAppInstanceAdminRequest {
   AppInstanceAdminArn: string;
   AppInstanceArn: string;
 }
-export type ResourceName = redacted.Redacted<string>;
+export type ResourceName = string;
 export interface Identity {
   Arn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
 }
 export interface CreateAppInstanceAdminResponse {
   AppInstanceAdmin?: Identity | undefined;
@@ -248,7 +248,7 @@ export interface Configuration {
 }
 export interface CreateAppInstanceBotRequest {
   AppInstanceArn: string;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Metadata?: redacted.Redacted<string> | undefined;
   ClientRequestToken?: string | undefined;
   Tags?: Tag[] | undefined;
@@ -305,7 +305,7 @@ export interface DescribeAppInstanceRequest {
 }
 export interface AppInstance {
   AppInstanceArn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
   Metadata?: redacted.Redacted<string> | undefined;
@@ -330,7 +330,7 @@ export interface DescribeAppInstanceBotRequest {
 }
 export interface AppInstanceBot {
   AppInstanceBotArn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Configuration?: Configuration | undefined;
   CreatedTimestamp?: Date | undefined;
   LastUpdatedTimestamp?: Date | undefined;
@@ -424,7 +424,7 @@ export interface ListAppInstanceBotsRequest {
 }
 export interface AppInstanceBotSummary {
   AppInstanceBotArn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Metadata?: redacted.Redacted<string> | undefined;
 }
 export type AppInstanceBotList = AppInstanceBotSummary[];
@@ -439,7 +439,7 @@ export interface ListAppInstancesRequest {
 }
 export interface AppInstanceSummary {
   AppInstanceArn?: string | undefined;
-  Name?: redacted.Redacted<string> | undefined;
+  Name?: string | undefined;
   Metadata?: redacted.Redacted<string> | undefined;
 }
 export type AppInstanceList = AppInstanceSummary[];
@@ -530,7 +530,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateAppInstanceRequest {
   AppInstanceArn: string;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Metadata: redacted.Redacted<string>;
 }
 export interface UpdateAppInstanceResponse {
@@ -538,7 +538,7 @@ export interface UpdateAppInstanceResponse {
 }
 export interface UpdateAppInstanceBotRequest {
   AppInstanceBotArn: string;
-  Name: redacted.Redacted<string>;
+  Name: string;
   Metadata: redacted.Redacted<string>;
   Configuration?: Configuration | undefined;
 }
@@ -1776,7 +1776,7 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Arn: S.optional(S.String), Name: S.optional(SensitiveString) }),
+        S.Struct({ Arn: S.optional(S.String), Name: S.optional(S.String) }),
       ).annotate({ identifier: "Identity" });
   }
 }
@@ -1786,7 +1786,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AppInstanceArn: S.String,
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Metadata: S.optional(SensitiveString),
           ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(161, __c40, 1)),
@@ -1997,7 +1997,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AppInstanceArn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Metadata: S.optional(SensitiveString),
@@ -2063,7 +2063,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AppInstanceBotArn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Configuration: S.optional(__S(14, __c3, 2)),
           CreatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -2253,7 +2253,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AppInstanceBotArn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Metadata: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AppInstanceBotSummary" });
@@ -2284,7 +2284,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AppInstanceArn: S.optional(S.String),
-          Name: S.optional(SensitiveString),
+          Name: S.optional(S.String),
           Metadata: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AppInstanceSummary" });
@@ -2518,7 +2518,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AppInstanceArn: S.String.pipe(T.HttpLabel("AppInstanceArn")),
-          Name: SensitiveString,
+          Name: S.String,
           Metadata: SensitiveString,
         }).pipe(
           T.all(
@@ -2539,7 +2539,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AppInstanceBotArn: S.String.pipe(T.HttpLabel("AppInstanceBotArn")),
-          Name: SensitiveString,
+          Name: S.String,
           Metadata: SensitiveString,
           Configuration: S.optional(__S(14, __c3, 2)),
         }).pipe(
@@ -2606,7 +2606,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Name: SensitiveString,
+          Name: S.String,
           Metadata: S.optional(SensitiveString),
           ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(161, __c40, 1)),

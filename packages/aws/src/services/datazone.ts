@@ -216,10 +216,10 @@ export type CreatedAt = Date;
 export type UpdatedAt = Date;
 export type RequestReason = redacted.Redacted<string>;
 export type ProjectId = string;
-export type ProjectName = redacted.Redacted<string>;
+export type ProjectName = string;
 export interface SubscribedProject {
   id?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
 }
 export type UserProfileId = string;
 export interface IamUserProfileDetails {
@@ -244,10 +244,10 @@ export interface SubscribedUser {
   details?: UserProfileDetails | undefined;
 }
 export type GroupProfileId = string;
-export type GroupProfileName = redacted.Redacted<string>;
+export type GroupProfileName = string;
 export interface SubscribedGroup {
   id?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
 }
 export type IamPrincipalArn = string;
 export interface SubscribedIamPrincipal {
@@ -264,10 +264,10 @@ export type ListingName = string;
 export type Description = redacted.Redacted<string>;
 export type TypeName = string;
 export type Forms = string;
-export type GlossaryTermName = redacted.Redacted<string>;
+export type GlossaryTermName = string;
 export type ShortDescription = redacted.Redacted<string>;
 export interface DetailedGlossaryTerm {
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   shortDescription?: redacted.Redacted<string> | undefined;
 }
 export type DetailedGlossaryTerms = DetailedGlossaryTerm[];
@@ -316,10 +316,10 @@ export interface SubscribedListing {
 export type SubscribedListings = SubscribedListing[];
 export type SubscriptionId = string;
 export type FormName = string;
-export type FormTypeName = redacted.Redacted<string>;
+export type FormTypeName = string;
 export interface FormOutput {
   formName: string;
-  typeName?: redacted.Redacted<string> | undefined;
+  typeName?: string | undefined;
   typeRevision?: string | undefined;
   content?: string | undefined;
 }
@@ -819,14 +819,14 @@ export interface CancelSubscriptionOutput {
   retainPermissions?: boolean | undefined;
   defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
-export type AccountPoolName = redacted.Redacted<string>;
+export type AccountPoolName = string;
 export type ResolutionStrategy = "MANUAL" | (string & {});
 export type AwsRegionList = string[];
-export type AwsAccountName = redacted.Redacted<string>;
+export type AwsAccountName = string;
 export interface AccountInfo {
   awsAccountId: string;
   supportedRegions: string[];
-  awsAccountName?: redacted.Redacted<string> | undefined;
+  awsAccountName?: string | undefined;
 }
 export type AccountInfoList = AccountInfo[];
 export type LambdaFunctionArn = string;
@@ -840,7 +840,7 @@ export type AccountSource =
   | { accounts?: undefined; customAccountPoolHandler: CustomAccountPoolHandler };
 export interface CreateAccountPoolInput {
   domainIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   resolutionStrategy: ResolutionStrategy;
   accountSource: AccountSource;
@@ -848,7 +848,7 @@ export interface CreateAccountPoolInput {
 export type AccountPoolId = string;
 export interface CreateAccountPoolOutput {
   domainId?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   id?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
@@ -859,7 +859,7 @@ export interface CreateAccountPoolOutput {
   updatedBy?: string | undefined;
   domainUnitId?: string | undefined;
 }
-export type AssetName = redacted.Redacted<string>;
+export type AssetName = string;
 export type ExternalIdentifier = string;
 export type AssetTypeIdentifier = string;
 export type GlossaryTerms = string[];
@@ -870,7 +870,7 @@ export interface PredictionConfiguration {
   businessNameGeneration?: BusinessNameGenerationConfiguration | undefined;
 }
 export interface CreateAssetInput {
-  name: redacted.Redacted<string>;
+  name: string;
   domainIdentifier: string;
   externalIdentifier?: string | undefined;
   typeIdentifier: string;
@@ -900,7 +900,7 @@ export interface TimeSeriesDataPointSummaryFormOutput {
 export type TimeSeriesDataPointSummaryFormOutputList = TimeSeriesDataPointSummaryFormOutput[];
 export interface CreateAssetOutput {
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
@@ -920,7 +920,7 @@ export interface CreateAssetOutput {
   latestTimeSeriesDataPointFormsOutput?: TimeSeriesDataPointSummaryFormOutput[] | undefined;
   predictionConfiguration?: PredictionConfiguration | undefined;
 }
-export type FilterName = redacted.Redacted<string>;
+export type FilterName = string;
 export type ColumnNameList = string[];
 export interface ColumnFilterConfiguration {
   includedColumnNames?: string[] | undefined;
@@ -1156,7 +1156,7 @@ export type AssetFilterConfiguration =
 export interface CreateAssetFilterInput {
   domainIdentifier: string;
   assetIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   configuration: AssetFilterConfiguration;
   clientToken?: string | undefined;
@@ -1166,7 +1166,7 @@ export interface CreateAssetFilterOutput {
   id: string;
   domainId: string;
   assetId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   configuration: AssetFilterConfiguration;
@@ -1176,7 +1176,7 @@ export interface CreateAssetFilterOutput {
   effectiveRowFilter?: string | undefined;
 }
 export interface CreateAssetRevisionInput {
-  name: redacted.Redacted<string>;
+  name: string;
   domainIdentifier: string;
   identifier: string;
   typeRevision?: string | undefined;
@@ -1188,7 +1188,7 @@ export interface CreateAssetRevisionInput {
 }
 export interface CreateAssetRevisionOutput {
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
@@ -1222,7 +1222,7 @@ export interface CreateAssetTypeInput {
   owningProjectIdentifier: string;
 }
 export interface FormEntryOutput {
-  typeName: redacted.Redacted<string>;
+  typeName: string;
   typeRevision: string;
   required?: boolean | undefined;
 }
@@ -2347,7 +2347,7 @@ export interface CreateConnectionOutput {
   type: ConnectionType;
   scope?: ConnectionScope | undefined;
 }
-export type DataProductName = redacted.Redacted<string>;
+export type DataProductName = string;
 export type DataProductDescription = redacted.Redacted<string>;
 export type DataProductItemType = "ASSET" | (string & {});
 export type ItemGlossaryTerms = string[];
@@ -2360,7 +2360,7 @@ export interface DataProductItem {
 export type DataProductItems = DataProductItem[];
 export interface CreateDataProductInput {
   domainIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectIdentifier: string;
   description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
@@ -2375,7 +2375,7 @@ export interface CreateDataProductOutput {
   id: string;
   revision: string;
   owningProjectId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: DataProductStatus;
   description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
@@ -2389,7 +2389,7 @@ export interface CreateDataProductOutput {
 export interface CreateDataProductRevisionInput {
   domainIdentifier: string;
   identifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   items?: DataProductItem[] | undefined;
@@ -2401,7 +2401,7 @@ export interface CreateDataProductRevisionOutput {
   id: string;
   revision: string;
   owningProjectId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: DataProductStatus;
   description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
@@ -2657,11 +2657,11 @@ export interface CreateDomainOutput {
   domainVersion?: DomainVersion | undefined;
   serviceRole?: string | undefined;
 }
-export type DomainUnitName = redacted.Redacted<string>;
+export type DomainUnitName = string;
 export type DomainUnitDescription = redacted.Redacted<string>;
 export interface CreateDomainUnitInput {
   domainIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   parentDomainUnitIdentifier: string;
   description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
@@ -2680,7 +2680,7 @@ export type DomainUnitIds = string[];
 export interface CreateDomainUnitOutput {
   id: string;
   domainId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   parentDomainUnitId?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   owners: DomainUnitOwnerProperties[];
@@ -2694,7 +2694,7 @@ export interface EnvironmentParameter {
   value?: string | undefined;
 }
 export type EnvironmentParametersList = EnvironmentParameter[];
-export type EnvironmentConfigurationName = redacted.Redacted<string>;
+export type EnvironmentConfigurationName = string;
 export interface CreateEnvironmentInput {
   projectIdentifier: string;
   domainIdentifier: string;
@@ -2708,9 +2708,9 @@ export interface CreateEnvironmentInput {
   environmentBlueprintIdentifier?: string | undefined;
   deploymentOrder?: number | undefined;
   environmentConfigurationId?: string | undefined;
-  environmentConfigurationName?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: string | undefined;
 }
-export type EnvironmentName = redacted.Redacted<string>;
+export type EnvironmentName = string;
 export interface Resource {
   provider?: string | undefined;
   name?: string | undefined;
@@ -2787,7 +2787,7 @@ export interface DeploymentProperties {
   endTimeoutMinutes?: number | undefined;
 }
 export type EnvironmentBlueprintId = string;
-export type EnvironmentConfigurationId = redacted.Redacted<string>;
+export type EnvironmentConfigurationId = string;
 export interface CreateEnvironmentOutput {
   projectId: string;
   id?: string | undefined;
@@ -2795,7 +2795,7 @@ export interface CreateEnvironmentOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
@@ -2810,8 +2810,8 @@ export interface CreateEnvironmentOutput {
   provisioningProperties?: ProvisioningProperties | undefined;
   deploymentProperties?: DeploymentProperties | undefined;
   environmentBlueprintId?: string | undefined;
-  environmentConfigurationId?: redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: string | undefined;
+  environmentConfigurationName?: string | undefined;
 }
 export interface AwsConsoleLinkParameters {
   uri?: string | undefined;
@@ -2856,10 +2856,10 @@ export interface CreateEnvironmentBlueprintOutput {
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
 }
-export type EnvironmentProfileName = redacted.Redacted<string>;
+export type EnvironmentProfileName = string;
 export interface CreateEnvironmentProfileInput {
   domainIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   environmentBlueprintIdentifier: string;
   projectIdentifier: string;
@@ -2875,7 +2875,7 @@ export interface CreateEnvironmentProfileOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
@@ -2886,7 +2886,7 @@ export type Model = { smithy: string };
 export type FormTypeStatus = "ENABLED" | "DISABLED" | (string & {});
 export interface CreateFormTypeInput {
   domainIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   model: Model;
   owningProjectIdentifier: string;
   status?: FormTypeStatus | undefined;
@@ -2894,21 +2894,21 @@ export interface CreateFormTypeInput {
 }
 export interface CreateFormTypeOutput {
   domainId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   revision: string;
   description?: redacted.Redacted<string> | undefined;
   owningProjectId?: string | undefined;
   originDomainId?: string | undefined;
   originProjectId?: string | undefined;
 }
-export type GlossaryName = redacted.Redacted<string>;
+export type GlossaryName = string;
 export type GlossaryDescription = redacted.Redacted<string>;
 export type GlossaryStatus = "DISABLED" | "ENABLED" | (string & {});
 export type GlossaryUsageRestriction = "ASSET_GOVERNED_TERMS" | (string & {});
 export type GlossaryUsageRestrictions = GlossaryUsageRestriction[];
 export interface CreateGlossaryInput {
   domainIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectIdentifier: string;
   description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
@@ -2919,7 +2919,7 @@ export type GlossaryId = string;
 export interface CreateGlossaryOutput {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectId: string;
   description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
@@ -2934,7 +2934,7 @@ export interface TermRelations {
 export interface CreateGlossaryTermInput {
   domainIdentifier: string;
   glossaryIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status?: GlossaryTermStatus | undefined;
   shortDescription?: redacted.Redacted<string> | undefined;
   longDescription?: redacted.Redacted<string> | undefined;
@@ -2945,7 +2945,7 @@ export interface CreateGlossaryTermOutput {
   id: string;
   domainId: string;
   glossaryId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: GlossaryTermStatus;
   shortDescription?: redacted.Redacted<string> | undefined;
   longDescription?: redacted.Redacted<string> | undefined;
@@ -2963,7 +2963,7 @@ export interface CreateGroupProfileOutput {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: redacted.Redacted<string> | undefined;
+  groupName?: string | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -2982,7 +2982,7 @@ export interface CreateListingChangeSetOutput {
   listingRevision: string;
   status: ListingStatus;
 }
-export type NotebookName = redacted.Redacted<string>;
+export type NotebookName = string;
 export type NotebookType = "DATA" | "SQL" | (string & {});
 export type MetadataKey = string;
 export type MetadataValue = redacted.Redacted<string>;
@@ -2993,7 +2993,7 @@ export type Parameters = { [key: string]: string | undefined };
 export interface CreateNotebookInput {
   domainIdentifier: string;
   owningProjectIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
@@ -3039,7 +3039,7 @@ export interface GitMetadata {
 }
 export interface CreateNotebookOutput {
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectId: string;
   domainId: string;
   cellOrder: CellInformation[];
@@ -3070,7 +3070,7 @@ export interface EnvironmentConfigurationUserParameter {
   environmentId?: string | undefined;
   environmentBlueprintId?: string | undefined;
   environmentResolvedAccount?: EnvironmentResolvedAccount | undefined;
-  environmentConfigurationName?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: string | undefined;
   environmentParameters?: EnvironmentParameter[] | undefined;
 }
 export type EnvironmentConfigurationUserParametersList = EnvironmentConfigurationUserParameter[];
@@ -3093,7 +3093,7 @@ export interface ProjectMembershipAssignment {
 export type ProjectMembershipAssignments = ProjectMembershipAssignment[];
 export interface CreateProjectInput {
   domainIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   resourceTags?: { [key: string]: string | undefined } | undefined;
   glossaryTerms?: string[] | undefined;
@@ -3140,7 +3140,7 @@ export interface EnvironmentDeploymentDetails {
 export interface CreateProjectOutput {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
@@ -3163,7 +3163,7 @@ export interface CreateProjectMembershipInput {
   userCreatedDesignationId?: string | undefined;
 }
 export interface CreateProjectMembershipOutput {}
-export type ProjectProfileName = redacted.Redacted<string>;
+export type ProjectProfileName = string;
 export type Status = "ENABLED" | "DISABLED" | (string & {});
 export interface ResourceTagParameter {
   key: string;
@@ -3196,8 +3196,8 @@ export type Region =
 const Region = /*@__PURE__*/ __L.at(__c268, 0);
 export type DeploymentOrder = number;
 export interface EnvironmentConfiguration {
-  name: redacted.Redacted<string>;
-  id?: redacted.Redacted<string> | undefined;
+  name: string;
+  id?: string | undefined;
   environmentBlueprintId: string;
   description?: redacted.Redacted<string> | undefined;
   deploymentMode?: DeploymentMode | undefined;
@@ -3210,7 +3210,7 @@ export interface EnvironmentConfiguration {
 export type EnvironmentConfigurationsList = EnvironmentConfiguration[];
 export interface CreateProjectProfileInput {
   domainIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
@@ -3222,7 +3222,7 @@ export interface CreateProjectProfileInput {
 export interface CreateProjectProfileOutput {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
@@ -3234,7 +3234,7 @@ export interface CreateProjectProfileOutput {
   lastUpdatedAt?: Date | undefined;
   domainUnitId?: string | undefined;
 }
-export type RuleName = redacted.Redacted<string>;
+export type RuleName = string;
 export interface DomainUnitTarget {
   domainUnitId: string;
   includeChildDomainUnits?: boolean | undefined;
@@ -3283,7 +3283,7 @@ export type RuleDetail =
     };
 export interface CreateRuleInput {
   domainIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   target: RuleTarget;
   action: RuleAction;
   scope: RuleScope;
@@ -3296,7 +3296,7 @@ export type RuleType = "METADATA_FORM_ENFORCEMENT" | "GLOSSARY_TERM_ENFORCEMENT"
 export type RuleTargetType = "DOMAIN_UNIT" | (string & {});
 export interface CreateRuleOutput {
   identifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   ruleType: RuleType;
   target: RuleTarget;
   action: RuleAction;
@@ -3435,7 +3435,7 @@ export interface CreateSubscriptionRequestOutput {
   metadataForms?: FormOutput[] | undefined;
   defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
-export type SubscriptionTargetName = redacted.Redacted<string>;
+export type SubscriptionTargetName = string;
 export interface SubscriptionTargetForm {
   formName: string;
   content: string;
@@ -3449,7 +3449,7 @@ export type SubscriptionGrantCreationMode = "AUTOMATIC" | "MANUAL" | (string & {
 export interface CreateSubscriptionTargetInput {
   domainIdentifier: string;
   environmentIdentifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   type: string;
   subscriptionTargetConfig: SubscriptionTargetForm[];
   authorizedPrincipals: string[];
@@ -3465,7 +3465,7 @@ export interface CreateSubscriptionTargetOutput {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -3758,7 +3758,7 @@ export interface GetAccountPoolInput {
 }
 export interface GetAccountPoolOutput {
   domainId?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   id?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
@@ -3784,7 +3784,7 @@ export interface AssetOwnershipTransfer {
 }
 export interface GetAssetOutput {
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
@@ -3813,7 +3813,7 @@ export interface GetAssetFilterOutput {
   id: string;
   domainId: string;
   assetId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   configuration: AssetFilterConfiguration;
@@ -3894,7 +3894,7 @@ export interface GetDataProductOutput {
   id: string;
   revision: string;
   owningProjectId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: DataProductStatus;
   description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
@@ -4025,7 +4025,7 @@ export interface GetDomainUnitInput {
 export interface GetDomainUnitOutput {
   id: string;
   domainId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   parentDomainUnitId?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   owners: DomainUnitOwnerProperties[];
@@ -4045,7 +4045,7 @@ export interface GetEnvironmentOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
@@ -4060,8 +4060,8 @@ export interface GetEnvironmentOutput {
   provisioningProperties?: ProvisioningProperties | undefined;
   deploymentProperties?: DeploymentProperties | undefined;
   environmentBlueprintId?: string | undefined;
-  environmentConfigurationId?: redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: string | undefined;
+  environmentConfigurationName?: string | undefined;
 }
 export interface GetEnvironmentActionInput {
   domainIdentifier: string;
@@ -4158,7 +4158,7 @@ export interface GetEnvironmentProfileOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
@@ -4170,13 +4170,13 @@ export interface GetFormTypeInput {
   revision?: string | undefined;
 }
 export interface Import {
-  name: redacted.Redacted<string>;
+  name: string;
   revision: string;
 }
 export type ImportList = Import[];
 export interface GetFormTypeOutput {
   domainId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   revision: string;
   model: Model;
   owningProjectId?: string | undefined;
@@ -4196,7 +4196,7 @@ export interface GetGlossaryOutput {
   domainId: string;
   id: string;
   owningProjectId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status: GlossaryStatus;
   createdAt?: Date | undefined;
@@ -4213,7 +4213,7 @@ export interface GetGlossaryTermOutput {
   domainId: string;
   glossaryId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   shortDescription?: redacted.Redacted<string> | undefined;
   longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
@@ -4232,7 +4232,7 @@ export interface GetGroupProfileOutput {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: redacted.Redacted<string> | undefined;
+  groupName?: string | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -4427,7 +4427,7 @@ export interface GetNotebookInput {
 }
 export interface GetNotebookOutput {
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectId: string;
   domainId: string;
   cellOrder: CellInformation[];
@@ -4567,7 +4567,7 @@ export interface GetProjectInput {
 export interface GetProjectOutput {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
@@ -4589,7 +4589,7 @@ export interface GetProjectProfileInput {
 export interface GetProjectProfileOutput {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
@@ -4609,7 +4609,7 @@ export interface GetRuleInput {
 export interface GetRuleOutput {
   identifier: string;
   revision: string;
-  name: redacted.Redacted<string>;
+  name: string;
   ruleType: RuleType;
   target: RuleTarget;
   action: RuleAction;
@@ -4692,7 +4692,7 @@ export interface GetSubscriptionTargetOutput {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -4746,7 +4746,7 @@ export type PaginationToken = string;
 export type MaxResults = number;
 export interface ListAccountPoolsInput {
   domainIdentifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   sortBy?: SortFieldAccountPool | undefined;
   sortOrder?: SortOrder | undefined;
   nextToken?: string | undefined;
@@ -4755,7 +4755,7 @@ export interface ListAccountPoolsInput {
 export interface AccountPoolSummary {
   domainId?: string | undefined;
   id?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   domainUnitId?: string | undefined;
   createdBy?: string | undefined;
@@ -4787,7 +4787,7 @@ export interface AssetFilterSummary {
   id: string;
   domainId: string;
   assetId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   effectiveColumnNames?: string[] | undefined;
@@ -4996,11 +4996,11 @@ export interface ListDomainsInput {
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
-export type DomainName = redacted.Redacted<string>;
+export type DomainName = string;
 export type DomainDescription = redacted.Redacted<string>;
 export interface DomainSummary {
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   arn: string;
   managedAccountId: string;
@@ -5124,7 +5124,7 @@ export interface ListEnvironmentProfilesInput {
   awsAccountRegion?: string | undefined;
   environmentBlueprintIdentifier?: string | undefined;
   projectIdentifier?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
 }
@@ -5136,7 +5136,7 @@ export interface EnvironmentProfileSummary {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
@@ -5166,15 +5166,15 @@ export interface EnvironmentSummary {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
   awsAccountRegion?: string | undefined;
   provider: string;
   status?: EnvironmentStatus | undefined;
-  environmentConfigurationId?: redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: string | undefined;
+  environmentConfigurationName?: string | undefined;
 }
 export type EnvironmentSummaries = EnvironmentSummary[];
 export interface ListEnvironmentsOutput {
@@ -5348,7 +5348,7 @@ export interface ListNotebooksInput {
 }
 export interface NotebookSummary {
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectId: string;
   domainId: string;
   status: NotebookStatus;
@@ -5468,7 +5468,7 @@ export interface ListProjectMembershipsOutput {
 }
 export interface ListProjectProfilesInput {
   domainIdentifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   sortBy?: SortFieldProject | undefined;
   sortOrder?: SortOrder | undefined;
   nextToken?: string | undefined;
@@ -5477,7 +5477,7 @@ export interface ListProjectProfilesInput {
 export interface ProjectProfileSummary {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   createdBy: string;
@@ -5494,7 +5494,7 @@ export interface ListProjectsInput {
   domainIdentifier: string;
   userIdentifier?: string | undefined;
   groupIdentifier?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   projectCategory?: string | undefined;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
@@ -5502,7 +5502,7 @@ export interface ListProjectsInput {
 export interface ProjectSummary {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
@@ -5536,7 +5536,7 @@ export interface RuleSummary {
   identifier?: string | undefined;
   revision?: string | undefined;
   ruleType?: RuleType | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   targetType?: RuleTargetType | undefined;
   target?: RuleTarget | undefined;
   action?: RuleAction | undefined;
@@ -5603,7 +5603,7 @@ export interface ListSubscriptionRequestsInput {
 }
 export interface MetadataFormSummary {
   formName?: string | undefined;
-  typeName: redacted.Redacted<string>;
+  typeName: string;
   typeRevision: string;
 }
 export type MetadataFormsSummary = MetadataFormSummary[];
@@ -5678,7 +5678,7 @@ export interface SubscriptionTargetSummary {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -5992,7 +5992,7 @@ export interface GlossaryItemAdditionalAttributes {
 export interface GlossaryItem {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectId: string;
   description?: redacted.Redacted<string> | undefined;
   status: GlossaryStatus;
@@ -6010,7 +6010,7 @@ export interface GlossaryTermItem {
   domainId: string;
   glossaryId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   shortDescription?: redacted.Redacted<string> | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
   longDescription?: redacted.Redacted<string> | undefined;
@@ -6031,7 +6031,7 @@ export interface AssetItemAdditionalAttributes {
 export interface AssetItem {
   domainId: string;
   identifier: string;
-  name: redacted.Redacted<string>;
+  name: string;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
@@ -6051,7 +6051,7 @@ export interface DataProductItemAdditionalAttributes {
 export interface DataProductResultItem {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectId: string;
   description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
@@ -6109,7 +6109,7 @@ export interface GroupProfileSummary {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: redacted.Redacted<string> | undefined;
+  groupName?: string | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -6143,7 +6143,7 @@ export interface AssetListingItemAdditionalAttributes {
 export interface AssetListingItem {
   listingId?: string | undefined;
   listingRevision?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   entityId?: string | undefined;
   entityRevision?: string | undefined;
   entityType?: string | undefined;
@@ -6169,7 +6169,7 @@ export type ListingSummaryItems = ListingSummaryItem[];
 export interface DataProductListingItem {
   listingId?: string | undefined;
   listingRevision?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   entityId?: string | undefined;
   entityRevision?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
@@ -6233,7 +6233,7 @@ export interface AssetTypeItem {
 }
 export interface FormTypeData {
   domainId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   revision: string;
   model?: Model | undefined;
   status?: FormTypeStatus | undefined;
@@ -6352,14 +6352,14 @@ export interface StartNotebookExportOutput {
   createdBy?: string | undefined;
 }
 export type S3SourceLocation = redacted.Redacted<string>;
-export type S3BucketName = redacted.Redacted<string>;
+export type S3BucketName = string;
 export type S3ObjectKey = redacted.Redacted<string>;
 export interface S3File {
   key: redacted.Redacted<string>;
 }
 export type S3FileList = S3File[];
 export interface S3FilesLocation {
-  bucket: redacted.Redacted<string>;
+  bucket: string;
   fileList: S3File[];
 }
 export type SourceLocation =
@@ -6369,7 +6369,7 @@ export interface StartNotebookImportInput {
   domainIdentifier: string;
   owningProjectIdentifier: string;
   sourceLocation: SourceLocation;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
   clientToken?: string | undefined;
@@ -6379,7 +6379,7 @@ export interface StartNotebookImportOutput {
   status?: NotebookStatus | undefined;
   domainId?: string | undefined;
   owningProjectId?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
   sourceLocation?: SourceLocation | undefined;
@@ -6431,7 +6431,7 @@ export interface StartNotebookSyncInput {
   sourceLocation: SourceLocation;
   gitMetadata?: GitMetadata | undefined;
   notebookId?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
@@ -6442,7 +6442,7 @@ export interface StartNotebookSyncOutput {
   owningProjectId?: string | undefined;
   sourceLocation?: SourceLocation | undefined;
   gitMetadata?: GitMetadata | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
@@ -6472,14 +6472,14 @@ export interface UntagResourceResponse {}
 export interface UpdateAccountPoolInput {
   domainIdentifier: string;
   identifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   accountSource?: AccountSource | undefined;
 }
 export interface UpdateAccountPoolOutput {
   domainId?: string | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   id?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
@@ -6502,7 +6502,7 @@ export interface UpdateAssetFilterOutput {
   id: string;
   domainId: string;
   assetId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   configuration: AssetFilterConfiguration;
@@ -6872,12 +6872,12 @@ export interface UpdateDomainUnitInput {
   domainIdentifier: string;
   identifier: string;
   description?: redacted.Redacted<string> | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
 }
 export interface UpdateDomainUnitOutput {
   id: string;
   domainId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owners: DomainUnitOwnerProperties[];
   description?: redacted.Redacted<string> | undefined;
   parentDomainUnitId?: string | undefined;
@@ -6894,7 +6894,7 @@ export interface UpdateEnvironmentInput {
   glossaryTerms?: string[] | undefined;
   blueprintVersion?: string | undefined;
   userParameters?: EnvironmentParameter[] | undefined;
-  environmentConfigurationName?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: string | undefined;
 }
 export interface UpdateEnvironmentOutput {
   projectId: string;
@@ -6903,7 +6903,7 @@ export interface UpdateEnvironmentOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
@@ -6918,8 +6918,8 @@ export interface UpdateEnvironmentOutput {
   provisioningProperties?: ProvisioningProperties | undefined;
   deploymentProperties?: DeploymentProperties | undefined;
   environmentBlueprintId?: string | undefined;
-  environmentConfigurationId?: redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: string | undefined;
+  environmentConfigurationName?: string | undefined;
 }
 export interface UpdateEnvironmentActionInput {
   domainIdentifier: string;
@@ -6961,7 +6961,7 @@ export interface UpdateEnvironmentBlueprintOutput {
 export interface UpdateEnvironmentProfileInput {
   domainIdentifier: string;
   identifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: string | undefined;
   userParameters?: EnvironmentParameter[] | undefined;
   awsAccountId?: string | undefined;
@@ -6975,7 +6975,7 @@ export interface UpdateEnvironmentProfileOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
@@ -6984,7 +6984,7 @@ export interface UpdateEnvironmentProfileOutput {
 export interface UpdateGlossaryInput {
   domainIdentifier: string;
   identifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
   clientToken?: string | undefined;
@@ -6992,7 +6992,7 @@ export interface UpdateGlossaryInput {
 export interface UpdateGlossaryOutput {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectId: string;
   description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
@@ -7002,7 +7002,7 @@ export interface UpdateGlossaryTermInput {
   domainIdentifier: string;
   glossaryIdentifier?: string | undefined;
   identifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   shortDescription?: redacted.Redacted<string> | undefined;
   longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
@@ -7012,7 +7012,7 @@ export interface UpdateGlossaryTermOutput {
   id: string;
   domainId: string;
   glossaryId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   status: GlossaryTermStatus;
   shortDescription?: redacted.Redacted<string> | undefined;
   longDescription?: redacted.Redacted<string> | undefined;
@@ -7028,7 +7028,7 @@ export interface UpdateGroupProfileOutput {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: redacted.Redacted<string> | undefined;
+  groupName?: string | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -7037,7 +7037,7 @@ export interface UpdateNotebookInput {
   identifier: string;
   description?: redacted.Redacted<string> | undefined;
   status?: NotebookStatus | undefined;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   cellOrder?: CellInformation[] | undefined;
   type?: NotebookType | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
@@ -7047,7 +7047,7 @@ export interface UpdateNotebookInput {
 }
 export interface UpdateNotebookOutput {
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   owningProjectId: string;
   domainId: string;
   cellOrder: CellInformation[];
@@ -7072,7 +7072,7 @@ export type ProjectProfileAction = "DISASSOCIATE" | (string & {});
 export interface UpdateProjectInput {
   domainIdentifier: string;
   identifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   resourceTags?: { [key: string]: string | undefined } | undefined;
   glossaryTerms?: string[] | undefined;
@@ -7085,7 +7085,7 @@ export interface UpdateProjectInput {
 export interface UpdateProjectOutput {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
@@ -7103,7 +7103,7 @@ export interface UpdateProjectOutput {
 export interface UpdateProjectProfileInput {
   domainIdentifier: string;
   identifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
@@ -7115,7 +7115,7 @@ export interface UpdateProjectProfileInput {
 export interface UpdateProjectProfileOutput {
   domainId: string;
   id: string;
-  name: redacted.Redacted<string>;
+  name: string;
   description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
@@ -7137,7 +7137,7 @@ export interface UpdateRootDomainUnitOwnerOutput {}
 export interface UpdateRuleInput {
   domainIdentifier: string;
   identifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   scope?: RuleScope | undefined;
   detail?: RuleDetail | undefined;
@@ -7146,7 +7146,7 @@ export interface UpdateRuleInput {
 export interface UpdateRuleOutput {
   identifier: string;
   revision: string;
-  name: redacted.Redacted<string>;
+  name: string;
   ruleType: RuleType;
   target: RuleTarget;
   action: RuleAction;
@@ -7208,7 +7208,7 @@ export interface UpdateSubscriptionTargetInput {
   domainIdentifier: string;
   environmentIdentifier: string;
   identifier: string;
-  name?: redacted.Redacted<string> | undefined;
+  name?: string | undefined;
   authorizedPrincipals?: string[] | undefined;
   applicableAssetTypes?: string[] | undefined;
   subscriptionTargetConfig?: SubscriptionTargetForm[] | undefined;
@@ -7222,7 +7222,7 @@ export interface UpdateSubscriptionTargetOutput {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: redacted.Redacted<string>;
+  name: string;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -14946,7 +14946,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           formName: S.String,
-          typeName: S.optional(SensitiveString),
+          typeName: S.optional(S.String),
           typeRevision: S.optional(S.String),
           content: S.optional(S.String),
         }),
@@ -14993,7 +14993,7 @@ function __c5(j: number): any {
       return S.Union([/*@__PURE__*/ S.Struct({ s3: __S(96, __c3, 0) })]);
     case 1:
       return S.suspend(() =>
-        S.Struct({ id: S.optional(S.String), name: S.optional(SensitiveString) }),
+        S.Struct({ id: S.optional(S.String), name: S.optional(S.String) }),
       ).annotate({ identifier: "SubscribedProject" });
     case 2:
       return S.suspend(() =>
@@ -15030,10 +15030,7 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          name: S.optional(SensitiveString),
-          shortDescription: S.optional(SensitiveString),
-        }),
+        S.Struct({ name: S.optional(S.String), shortDescription: S.optional(SensitiveString) }),
       ).annotate({ identifier: "DetailedGlossaryTerm" });
     case 1:
       return S.Array(__S(192, __c6, 0));
@@ -15168,7 +15165,7 @@ function __c11(j: number): any {
           domainId: S.String,
           id: S.String,
           owningProjectId: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           status: S.String,
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -15207,7 +15204,7 @@ function __c12(j: number): any {
           domainId: S.String,
           glossaryId: S.String,
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           shortDescription: S.optional(SensitiveString),
           longDescription: S.optional(SensitiveString),
           termRelations: S.optional(__S(6112, __c191, 0)),
@@ -15816,7 +15813,7 @@ function __c32(j: number): any {
         S.Struct({
           identifier: S.String,
           revision: S.String,
-          name: SensitiveString,
+          name: S.String,
           ruleType: S.String,
           target: __S(6689, __c209, 1),
           action: S.String,
@@ -16118,7 +16115,7 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: S.optional(SensitiveString).pipe(T.HttpQuery("name")),
+          name: S.optional(S.String).pipe(T.HttpQuery("name")),
           sortBy: S.optional(S.String).pipe(T.HttpQuery("sortBy")),
           sortOrder: S.optional(S.String).pipe(T.HttpQuery("sortOrder")),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
@@ -16139,7 +16136,7 @@ function __c43(j: number): any {
         S.Struct({
           domainId: S.optional(S.String),
           id: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           resolutionStrategy: S.optional(S.String),
           domainUnitId: S.optional(S.String),
           createdBy: S.optional(S.String),
@@ -16213,7 +16210,7 @@ function __c45(j: number): any {
           id: S.String,
           domainId: S.String,
           assetId: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
           effectiveColumnNames: S.optional(__S(32, __c1, 0)),
@@ -16600,7 +16597,7 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           arn: S.String,
           managedAccountId: S.String,
@@ -16796,7 +16793,7 @@ function __c60(j: number): any {
             T.HttpQuery("environmentBlueprintIdentifier"),
           ),
           projectIdentifier: S.optional(S.String).pipe(T.HttpQuery("projectIdentifier")),
-          name: S.optional(SensitiveString).pipe(T.HttpQuery("name")),
+          name: S.optional(S.String).pipe(T.HttpQuery("name")),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
         }).pipe(
@@ -16820,7 +16817,7 @@ function __c60(j: number): any {
           createdBy: S.String,
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           environmentBlueprintId: S.String,
           projectId: S.optional(S.String),
@@ -16874,15 +16871,15 @@ function __c61(j: number): any {
           createdBy: S.String,
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           environmentProfileId: S.optional(S.String),
           awsAccountId: S.optional(S.String),
           awsAccountRegion: S.optional(S.String),
           provider: S.String,
           status: S.optional(S.String),
-          environmentConfigurationId: S.optional(SensitiveString),
-          environmentConfigurationName: S.optional(SensitiveString),
+          environmentConfigurationId: S.optional(S.String),
+          environmentConfigurationName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentSummary" });
     case 2:
@@ -17213,7 +17210,7 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           owningProjectId: S.String,
           domainId: S.String,
           status: S.String,
@@ -17399,7 +17396,7 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: S.optional(SensitiveString).pipe(T.HttpQuery("name")),
+          name: S.optional(S.String).pipe(T.HttpQuery("name")),
           sortBy: S.optional(S.String).pipe(T.HttpQuery("sortBy")),
           sortOrder: S.optional(S.String).pipe(T.HttpQuery("sortOrder")),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
@@ -17420,7 +17417,7 @@ function __c72(j: number): any {
         S.Struct({
           domainId: S.String,
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
           createdBy: S.String,
@@ -17445,7 +17442,7 @@ function __c73(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           userIdentifier: S.optional(S.String).pipe(T.HttpQuery("userIdentifier")),
           groupIdentifier: S.optional(S.String).pipe(T.HttpQuery("groupIdentifier")),
-          name: S.optional(SensitiveString).pipe(T.HttpQuery("name")),
+          name: S.optional(S.String).pipe(T.HttpQuery("name")),
           projectCategory: S.optional(S.String).pipe(T.HttpQuery("projectCategory")),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
@@ -17465,7 +17462,7 @@ function __c73(j: number): any {
         S.Struct({
           domainId: S.String,
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           projectStatus: S.optional(S.String),
           failureReasons: S.optional(__S(6465, __c202, 1)),
@@ -17566,7 +17563,7 @@ function __c76(j: number): any {
           identifier: S.optional(S.String),
           revision: S.optional(S.String),
           ruleType: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           targetType: S.optional(S.String),
           target: S.optional(__S(6689, __c209, 1)),
           action: S.optional(S.String),
@@ -17652,11 +17649,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ListSubscriptionRequestsInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({
-          formName: S.optional(S.String),
-          typeName: SensitiveString,
-          typeRevision: S.String,
-        }),
+        S.Struct({ formName: S.optional(S.String), typeName: S.String, typeRevision: S.String }),
       ).annotate({ identifier: "MetadataFormSummary" });
     case 2:
       return S.Array(__S(2497, __c78, 1));
@@ -18314,7 +18307,7 @@ function __c96(j: number): any {
         S.Struct({
           domainId: S.String,
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           owningProjectId: S.String,
           description: S.optional(SensitiveString),
           status: S.String,
@@ -18332,7 +18325,7 @@ function __c96(j: number): any {
           domainId: S.String,
           glossaryId: S.String,
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           shortDescription: S.optional(SensitiveString),
           usageRestrictions: S.optional(__S(96, __c3, 0)),
           longDescription: S.optional(SensitiveString),
@@ -18359,7 +18352,7 @@ function __c96(j: number): any {
         S.Struct({
           domainId: S.String,
           identifier: S.String,
-          name: SensitiveString,
+          name: S.String,
           typeIdentifier: S.String,
           typeRevision: S.String,
           externalIdentifier: S.optional(S.String),
@@ -18379,7 +18372,7 @@ function __c96(j: number): any {
         S.Struct({
           domainId: S.String,
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           owningProjectId: S.String,
           description: S.optional(SensitiveString),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
@@ -18520,7 +18513,7 @@ function __c100(j: number): any {
         S.Struct({
           listingId: S.optional(S.String),
           listingRevision: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           entityId: S.optional(S.String),
           entityRevision: S.optional(S.String),
           entityType: S.optional(S.String),
@@ -18543,7 +18536,7 @@ function __c100(j: number): any {
         S.Struct({
           listingId: S.optional(S.String),
           listingRevision: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           entityId: S.optional(S.String),
           entityRevision: S.optional(S.String),
           description: S.optional(SensitiveString),
@@ -18646,7 +18639,7 @@ function __c102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainId: S.String,
-          name: SensitiveString,
+          name: S.String,
           revision: S.String,
           model: S.optional(__S(5984, __c187, 0)),
           status: S.optional(S.String),
@@ -18846,7 +18839,7 @@ function __c107(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           owningProjectIdentifier: S.String,
           sourceLocation: __S(3459, __c108, 3),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           type: S.optional(S.String),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -18868,7 +18861,7 @@ function __c107(j: number): any {
           status: S.optional(S.String),
           domainId: S.optional(S.String),
           owningProjectId: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           type: S.optional(S.String),
           sourceLocation: S.optional(__S(3459, __c108, 3)),
@@ -18886,7 +18879,7 @@ function __c108(j: number): any {
       return S.Array(__S(3456, __c108, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ bucket: SensitiveString, fileList: __S(3457, __c108, 1) }),
+        S.Struct({ bucket: S.String, fileList: __S(3457, __c108, 1) }),
       ).annotate({ identifier: "S3FilesLocation" });
     case 3:
       return S.Union([
@@ -18935,7 +18928,7 @@ function __c110(j: number): any {
           sourceLocation: __S(3459, __c108, 3),
           gitMetadata: S.optional(__S(6368, __c199, 0)),
           notebookId: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -18958,7 +18951,7 @@ function __c110(j: number): any {
           owningProjectId: S.optional(S.String),
           sourceLocation: S.optional(__S(3459, __c108, 3)),
           gitMetadata: S.optional(__S(6368, __c199, 0)),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
@@ -19085,7 +19078,7 @@ function __c116(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           resolutionStrategy: S.optional(S.String),
           accountSource: S.optional(__S(4065, __c127, 1)),
@@ -19399,7 +19392,7 @@ function __c123(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           description: S.optional(SensitiveString),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({
@@ -19419,7 +19412,7 @@ function __c123(j: number): any {
         S.Struct({
           id: S.String,
           domainId: S.String,
-          name: SensitiveString,
+          name: S.String,
           owners: __S(5507, __c172, 3),
           description: S.optional(SensitiveString),
           parentDomainUnitId: S.optional(S.String),
@@ -19443,7 +19436,7 @@ function __c124(j: number): any {
           glossaryTerms: S.optional(__S(32, __c1, 0)),
           blueprintVersion: S.optional(S.String),
           userParameters: S.optional(__S(5665, __c177, 1)),
-          environmentConfigurationName: S.optional(SensitiveString),
+          environmentConfigurationName: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({
@@ -19466,7 +19459,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           resolutionStrategy: S.String,
           accountSource: __S(4065, __c127, 1),
@@ -19490,7 +19483,7 @@ function __c126(j: number): any {
         S.Struct({
           awsAccountId: S.String,
           supportedRegions: __S(32, __c1, 0),
-          awsAccountName: S.optional(SensitiveString),
+          awsAccountName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountInfo" });
     case 1:
@@ -19512,7 +19505,7 @@ function __c127(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainId: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           id: S.optional(S.String),
           description: S.optional(SensitiveString),
           resolutionStrategy: S.optional(S.String),
@@ -19587,7 +19580,7 @@ function __c130(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(S.String),
           userParameters: S.optional(__S(5665, __c177, 1)),
           awsAccountId: S.optional(S.String),
@@ -19615,7 +19608,7 @@ function __c131(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -19643,7 +19636,7 @@ function __c132(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           glossaryIdentifier: S.optional(S.String),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           shortDescription: S.optional(SensitiveString),
           longDescription: S.optional(SensitiveString),
           termRelations: S.optional(__S(6112, __c191, 0)),
@@ -19697,7 +19690,7 @@ function __c134(j: number): any {
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           cellOrder: S.optional(__S(6337, __c198, 1)),
           type: S.optional(S.String),
           metadata: S.optional(__S(6336, __c198, 0)),
@@ -19727,7 +19720,7 @@ function __c135(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           resourceTags: S.optional(__S(4960, __c155, 0)),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
@@ -19759,7 +19752,7 @@ function __c136(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
           projectResourceTags: S.optional(__S(6625, __c207, 1)),
@@ -19813,7 +19806,7 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           externalIdentifier: S.optional(S.String),
           typeIdentifier: S.String,
@@ -19851,7 +19844,7 @@ function __c139(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           typeIdentifier: S.String,
           typeRevision: S.String,
           externalIdentifier: S.optional(S.String),
@@ -19906,7 +19899,7 @@ function __c142(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           description: S.optional(SensitiveString),
           scope: S.optional(__S(6692, __c209, 4)),
           detail: S.optional(__S(6724, __c210, 4)),
@@ -19927,7 +19920,7 @@ function __c142(j: number): any {
         S.Struct({
           identifier: S.String,
           revision: S.String,
-          name: SensitiveString,
+          name: S.String,
           ruleType: S.String,
           target: __S(6689, __c209, 1),
           action: S.String,
@@ -20001,7 +19994,7 @@ function __c145(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           environmentIdentifier: S.String.pipe(T.HttpLabel("environmentIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          name: S.optional(SensitiveString),
+          name: S.optional(S.String),
           authorizedPrincipals: S.optional(__S(32, __c1, 0)),
           applicableAssetTypes: S.optional(__S(32, __c1, 0)),
           subscriptionTargetConfig: S.optional(__S(6913, __c216, 1)),
@@ -20057,7 +20050,7 @@ function __c147(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           assetIdentifier: S.String.pipe(T.HttpLabel("assetIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           configuration: __S(4744, __c148, 8),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -20143,7 +20136,7 @@ function __c148(j: number): any {
           id: S.String,
           domainId: S.String,
           assetId: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
           configuration: __S(4744, __c148, 8),
@@ -20160,7 +20153,7 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
+          name: S.String,
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           typeRevision: S.optional(S.String),
@@ -20239,11 +20232,7 @@ function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          typeName: SensitiveString,
-          typeRevision: S.String,
-          required: S.optional(S.Boolean),
-        }),
+        S.Struct({ typeName: S.String, typeRevision: S.String, required: S.optional(S.Boolean) }),
       ).annotate({ identifier: "FormEntryOutput" });
     case 1:
       return S.Record(S.String, /*@__PURE__*/ __S(4832, __c151, 0).pipe(S.optional));
@@ -20766,7 +20755,7 @@ function __c158(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           owningProjectIdentifier: S.String,
           description: S.optional(SensitiveString),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
@@ -20806,7 +20795,7 @@ function __c159(j: number): any {
           id: S.String,
           revision: S.String,
           owningProjectId: S.String,
-          name: SensitiveString,
+          name: S.String,
           status: S.String,
           description: S.optional(SensitiveString),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
@@ -20827,7 +20816,7 @@ function __c160(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
           items: S.optional(__S(5089, __c159, 1)),
@@ -21132,7 +21121,7 @@ function __c171(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           parentDomainUnitIdentifier: S.String,
           description: S.optional(SensitiveString),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -21152,7 +21141,7 @@ function __c171(j: number): any {
         S.Struct({
           id: S.String,
           domainId: S.String,
-          name: SensitiveString,
+          name: S.String,
           parentDomainUnitId: S.optional(S.String),
           description: S.optional(SensitiveString),
           owners: __S(5507, __c172, 3),
@@ -21199,7 +21188,7 @@ function __c173(j: number): any {
           environmentBlueprintIdentifier: S.optional(S.String),
           deploymentOrder: S.optional(S.Number),
           environmentConfigurationId: S.optional(S.String),
-          environmentConfigurationName: S.optional(SensitiveString),
+          environmentConfigurationName: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/domains/{domainIdentifier}/environments" }),
@@ -21318,7 +21307,7 @@ function __c179(j: number): any {
           createdBy: S.String,
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           environmentProfileId: S.optional(S.String),
           awsAccountId: S.optional(S.String),
@@ -21333,8 +21322,8 @@ function __c179(j: number): any {
           provisioningProperties: S.optional(__S(5601, __c175, 1)),
           deploymentProperties: S.optional(__S(5632, __c176, 0)),
           environmentBlueprintId: S.optional(S.String),
-          environmentConfigurationId: S.optional(SensitiveString),
-          environmentConfigurationName: S.optional(SensitiveString),
+          environmentConfigurationId: S.optional(S.String),
+          environmentConfigurationName: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateEnvironmentOutput" });
   }
@@ -21439,7 +21428,7 @@ function __c184(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           environmentBlueprintIdentifier: S.String,
           projectIdentifier: S.String,
@@ -21471,7 +21460,7 @@ function __c185(j: number): any {
           createdBy: S.String,
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           environmentBlueprintId: S.String,
           projectId: S.optional(S.String),
@@ -21486,7 +21475,7 @@ function __c186(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           model: __S(5984, __c187, 0),
           owningProjectIdentifier: S.String,
           status: S.optional(S.String),
@@ -21506,7 +21495,7 @@ function __c186(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainId: S.String,
-          name: SensitiveString,
+          name: S.String,
           revision: S.String,
           description: S.optional(SensitiveString),
           owningProjectId: S.optional(S.String),
@@ -21528,7 +21517,7 @@ function __c188(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           owningProjectIdentifier: S.String,
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
@@ -21554,7 +21543,7 @@ function __c189(j: number): any {
         S.Struct({
           domainId: S.String,
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           owningProjectId: S.String,
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
@@ -21570,7 +21559,7 @@ function __c190(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           glossaryIdentifier: S.String,
-          name: SensitiveString,
+          name: S.String,
           status: S.optional(S.String),
           shortDescription: S.optional(SensitiveString),
           longDescription: S.optional(SensitiveString),
@@ -21605,7 +21594,7 @@ function __c192(j: number): any {
           id: S.String,
           domainId: S.String,
           glossaryId: S.String,
-          name: SensitiveString,
+          name: S.String,
           status: S.String,
           shortDescription: S.optional(SensitiveString),
           longDescription: S.optional(SensitiveString),
@@ -21645,7 +21634,7 @@ function __c194(j: number): any {
           domainId: S.optional(S.String),
           id: S.optional(S.String),
           status: S.optional(S.String),
-          groupName: S.optional(SensitiveString),
+          groupName: S.optional(S.String),
           rolePrincipalArn: S.optional(S.String),
           rolePrincipalId: S.optional(S.String),
         }),
@@ -21687,7 +21676,7 @@ function __c196(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           owningProjectIdentifier: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           type: S.optional(S.String),
           metadata: S.optional(__S(6336, __c198, 0)),
@@ -21755,7 +21744,7 @@ function __c200(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           owningProjectId: S.String,
           domainId: S.String,
           cellOrder: __S(6337, __c198, 1),
@@ -21795,7 +21784,7 @@ function __c201(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           resourceTags: S.optional(__S(4960, __c155, 0)),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
@@ -21844,7 +21833,7 @@ function __c203(j: number): any {
           environmentId: S.optional(S.String),
           environmentBlueprintId: S.optional(S.String),
           environmentResolvedAccount: S.optional(__S(6496, __c203, 0)),
-          environmentConfigurationName: S.optional(SensitiveString),
+          environmentConfigurationName: S.optional(S.String),
           environmentParameters: S.optional(__S(5665, __c177, 1)),
         }),
       ).annotate({ identifier: "EnvironmentConfigurationUserParameter" });
@@ -21872,7 +21861,7 @@ function __c203(j: number): any {
         S.Struct({
           domainId: S.String,
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           projectStatus: S.optional(S.String),
           failureReasons: S.optional(__S(6465, __c202, 1)),
@@ -21931,7 +21920,7 @@ function __c206(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
           projectResourceTags: S.optional(__S(6625, __c207, 1)),
@@ -21986,8 +21975,8 @@ function __c207(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: SensitiveString,
-          id: S.optional(SensitiveString),
+          name: S.String,
+          id: S.optional(S.String),
           environmentBlueprintId: S.String,
           description: S.optional(SensitiveString),
           deploymentMode: S.optional(S.String),
@@ -22005,7 +21994,7 @@ function __c207(j: number): any {
         S.Struct({
           domainId: S.String,
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
           projectResourceTags: S.optional(__S(6625, __c207, 1)),
@@ -22026,7 +22015,7 @@ function __c208(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           target: __S(6689, __c209, 1),
           action: S.String,
           scope: __S(6692, __c209, 4),
@@ -22048,7 +22037,7 @@ function __c208(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identifier: S.String,
-          name: SensitiveString,
+          name: S.String,
           ruleType: S.String,
           target: __S(6689, __c209, 1),
           action: S.String,
@@ -22255,7 +22244,7 @@ function __c215(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           environmentIdentifier: S.String.pipe(T.HttpLabel("environmentIdentifier")),
-          name: SensitiveString,
+          name: S.String,
           type: S.String,
           subscriptionTargetConfig: __S(6913, __c216, 1),
           authorizedPrincipals: __S(32, __c1, 0),
@@ -22296,7 +22285,7 @@ function __c216(j: number): any {
           domainId: S.String,
           projectId: S.String,
           environmentId: S.String,
-          name: SensitiveString,
+          name: S.String,
           type: S.String,
           createdBy: S.String,
           updatedBy: S.optional(S.String),
@@ -23204,7 +23193,7 @@ function __c253(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          name: SensitiveString,
+          name: S.String,
           typeIdentifier: S.String,
           typeRevision: S.String,
           externalIdentifier: S.optional(S.String),
@@ -23700,7 +23689,7 @@ function __c272(j: number): any {
         S.Struct({
           id: S.String,
           domainId: S.String,
-          name: SensitiveString,
+          name: S.String,
           parentDomainUnitId: S.optional(S.String),
           description: S.optional(SensitiveString),
           owners: __S(5507, __c172, 3),
@@ -23927,7 +23916,7 @@ function __c280(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainId: S.String,
-          name: SensitiveString,
+          name: S.String,
           revision: S.String,
           model: __S(5984, __c187, 0),
           owningProjectId: S.optional(S.String),
@@ -23945,7 +23934,7 @@ function __c280(j: number): any {
 function __c281(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ name: SensitiveString, revision: S.String })).annotate({
+      return S.suspend(() => S.Struct({ name: S.String, revision: S.String })).annotate({
         identifier: "Import",
       });
     case 1:

@@ -114,20 +114,20 @@ export class ResourceNotFoundException
     /*@__PURE__*/ T.HttpError(404),
   ).pipe(C.withBadRequestError) {}
 export type StringType = string;
-export type ActionId = redacted.Redacted<string>;
+export type ActionId = string;
 export type UserId = redacted.Redacted<string>;
 export type RecommendationId = string;
-export type ActionImpression = redacted.Redacted<string>[];
+export type ActionImpression = string[];
 export type SynthesizedJsonActionInteractionProperties = redacted.Redacted<string>;
 export interface ActionInteraction {
-  actionId: redacted.Redacted<string>;
+  actionId: string;
   userId?: redacted.Redacted<string> | undefined;
   sessionId: string;
   timestamp: Date;
   eventType: string;
   eventId?: string | undefined;
   recommendationId?: string | undefined;
-  impression?: redacted.Redacted<string>[] | undefined;
+  impression?: string[] | undefined;
   properties?: redacted.Redacted<string> | undefined;
 }
 export type ActionInteractionsList = ActionInteraction[];
@@ -149,9 +149,9 @@ export interface PutActionsRequest {
 }
 export interface PutActionsResponse {}
 export type FloatType = number;
-export type ItemId = redacted.Redacted<string>;
+export type ItemId = string;
 export type SynthesizedJsonEventPropertiesJSON = redacted.Redacted<string>;
-export type Impression = redacted.Redacted<string>[];
+export type Impression = string[];
 export type EventAttributionSource = string;
 export interface MetricAttribution {
   eventAttributionSource: string;
@@ -160,11 +160,11 @@ export interface Event {
   eventId?: string | undefined;
   eventType: string;
   eventValue?: number | undefined;
-  itemId?: redacted.Redacted<string> | undefined;
+  itemId?: string | undefined;
   properties?: redacted.Redacted<string> | undefined;
   sentAt: Date;
   recommendationId?: string | undefined;
-  impression?: redacted.Redacted<string>[] | undefined;
+  impression?: string[] | undefined;
   metricAttribution?: MetricAttribution | undefined;
 }
 export type EventList = Event[];
@@ -333,7 +333,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actionId: SensitiveString,
+          actionId: S.String,
           userId: S.optional(SensitiveString),
           sessionId: S.String,
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
@@ -372,7 +372,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(SensitiveString);
+      return S.Array(S.String);
   }
 }
 function __c3(j: number): any {
@@ -403,7 +403,7 @@ function __c4(j: number): any {
           eventId: S.optional(S.String),
           eventType: S.String,
           eventValue: S.optional(S.Number),
-          itemId: S.optional(SensitiveString),
+          itemId: S.optional(S.String),
           properties: S.optional(SensitiveString),
           sentAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           recommendationId: S.optional(S.String),
