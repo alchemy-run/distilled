@@ -147,24 +147,24 @@ export type DeviceIdentifierDeviceTypeEnum =
   | "DEVICE_TYPE_CHROME_OS";
 /** Encapsulates hardware and product IDs to identify a manufactured device. To understand requirements on identifier sets, read [Identifiers](https://developers.google.com/zero-touch/guides/identifiers). */
 export interface DeviceIdentifier {
-  /** An identifier provided by OEMs, carried through the production and sales process. Only applicable to Chrome OS devices. */
-  chromeOsAttestedDeviceId?: string | undefined;
+  /** The device's MEID number. */
+  meid?: string | undefined;
+  /** The device's second IMEI number. */
+  imei2?: string | undefined;
   /** The device's second MEID number. */
   meid2?: string | undefined;
+  /** The device model's name. Allowed values are listed in [Android models](/zero-touch/resources/manufacturer-names#model-names) and [Chrome OS models](https://support.google.com/chrome/a/answer/10130175#identify_compatible). */
+  model?: string | undefined;
+  /** An identifier provided by OEMs, carried through the production and sales process. Only applicable to Chrome OS devices. */
+  chromeOsAttestedDeviceId?: string | undefined;
+  /** The device's IMEI number. Validated on input. */
+  imei?: string | undefined;
+  /** The type of the device */
+  deviceType?: DeviceIdentifierDeviceTypeEnum | (string & {}) | undefined;
   /** The manufacturer's serial number for the device. This value might not be unique across different device models. */
   serialNumber?: string | undefined;
   /** The device manufacturer's name. Matches the device's built-in value returned from `android.os.Build.MANUFACTURER`. Allowed values are listed in [Android manufacturers](/zero-touch/resources/manufacturer-names#manufacturers-names). */
   manufacturer?: string | undefined;
-  /** The type of the device */
-  deviceType?: DeviceIdentifierDeviceTypeEnum | (string & {}) | undefined;
-  /** The device model's name. Allowed values are listed in [Android models](/zero-touch/resources/manufacturer-names#model-names) and [Chrome OS models](https://support.google.com/chrome/a/answer/10130175#identify_compatible). */
-  model?: string | undefined;
-  /** The device's MEID number. */
-  meid?: string | undefined;
-  /** The device's IMEI number. Validated on input. */
-  imei?: string | undefined;
-  /** The device's second IMEI number. */
-  imei2?: string | undefined;
 }
 /** A `DeviceReference` is an API abstraction that lets you supply a _device_ argument to a method using one of the following identifier types: * A numeric API resource ID. * Real-world hardware IDs, such as IMEI number, belonging to the manufactured device. Methods that operate on devices take a `DeviceReference` as a parameter type because it's more flexible for the caller. To learn more about device identifiers, read [Identifiers](https://developers.google.com/zero-touch/guides/identifiers). */
 export interface DeviceReference {
@@ -200,22 +200,22 @@ export interface DeviceMetadata {
 }
 /** Identifies one claim request. */
 export interface PartnerClaim {
-  /** Required. The section type of the device's provisioning record. */
-  sectionType?: PartnerClaimSectionTypeEnum | (string & {}) | undefined;
   /** The Google Workspace customer ID. */
   googleWorkspaceCustomerId?: string | undefined;
-  /** Optional. Must and can only be set for Chrome OS devices. */
-  preProvisioningToken?: Redacted.Redacted<string> | undefined;
-  /** Optional. The ID of the configuration applied to the device section. */
-  configurationId?: string | undefined;
   /** Required. Required. Device identifier of the device. */
   deviceIdentifier?: DeviceIdentifier | undefined;
+  /** Optional. The ID of the configuration applied to the device section. */
+  configurationId?: string | undefined;
+  /** Required. The section type of the device's provisioning record. */
+  sectionType?: PartnerClaimSectionTypeEnum | (string & {}) | undefined;
   /** The ID of the customer for whom the device is being claimed. */
   customerId?: string | undefined;
-  /** Required. The metadata to attach to the device at claim. */
-  deviceMetadata?: DeviceMetadata | undefined;
   /** Optional. Must and can only be set when DeviceProvisioningSectionType is SECTION_TYPE_SIM_LOCK. The unique identifier of the SimLock profile. */
   simlockProfileId?: string | undefined;
+  /** Optional. Must and can only be set for Chrome OS devices. */
+  preProvisioningToken?: Redacted.Redacted<string> | undefined;
+  /** Required. The metadata to attach to the device at claim. */
+  deviceMetadata?: DeviceMetadata | undefined;
 }
 export type PartnerClaimList = Array<PartnerClaim>;
 /** Request to claim devices asynchronously in batch. Claiming a device adds the device to zero-touch enrollment and shows the device in the customer's view of the portal. */
@@ -233,25 +233,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** This field will always be not set if the operation is created by `claimAsync`, `unclaimAsync`, or `updateMetadataAsync`. In this case, error information for each device is set in `response.perDeviceStatus.result.status`. */
-  error?: Status | undefined;
-  /** This field will contain a `DevicesLongRunningOperationResponse` object if the operation is created by `claimAsync`, `unclaimAsync`, or `updateMetadataAsync`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** This field will always be not set if the operation is created by `claimAsync`, `unclaimAsync`, or `updateMetadataAsync`. In this case, error information for each device is set in `response.perDeviceStatus.result.status`. */
+  error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** This field will contain a `DevicesLongRunningOperationMetadata` object if the operation is created by `claimAsync`, `unclaimAsync`, or `updateMetadataAsync`. */
   metadata?: DocumentMap | undefined;
+  /** This field will contain a `DevicesLongRunningOperationResponse` object if the operation is created by `claimAsync`, `unclaimAsync`, or `updateMetadataAsync`. */
+  response?: DocumentMap | undefined;
 }
 export type ClaimDeviceRequestSectionTypeEnum =
   | "SECTION_TYPE_UNSPECIFIED"
@@ -259,22 +259,22 @@ export type ClaimDeviceRequestSectionTypeEnum =
   | "SECTION_TYPE_ZERO_TOUCH";
 /** Request message to claim a device on behalf of a customer. */
 export interface ClaimDeviceRequest {
+  /** Required. Required. The device identifier of the device to claim. */
+  deviceIdentifier?: DeviceIdentifier | undefined;
+  /** Optional. The ID of the configuration applied to the device section. */
+  configurationId?: string | undefined;
+  /** Required. The section type of the device's provisioning record. */
+  sectionType?: ClaimDeviceRequestSectionTypeEnum | (string & {}) | undefined;
+  /** The ID of the customer for whom the device is being claimed. */
+  customerId?: string | undefined;
   /** The Google Workspace customer ID. */
   googleWorkspaceCustomerId?: string | undefined;
   /** Optional. Must and can only be set for Chrome OS devices. */
   preProvisioningToken?: Redacted.Redacted<string> | undefined;
   /** Optional. Must and can only be set when DeviceProvisioningSectionType is SECTION_TYPE_SIM_LOCK. The unique identifier of the SimLock profile. */
   simlockProfileId?: string | undefined;
-  /** The ID of the customer for whom the device is being claimed. */
-  customerId?: string | undefined;
   /** Optional. The metadata to attach to the device. */
   deviceMetadata?: DeviceMetadata | undefined;
-  /** Optional. The ID of the configuration applied to the device section. */
-  configurationId?: string | undefined;
-  /** Required. The section type of the device's provisioning record. */
-  sectionType?: ClaimDeviceRequestSectionTypeEnum | (string & {}) | undefined;
-  /** Required. Required. The device identifier of the device to claim. */
-  deviceIdentifier?: DeviceIdentifier | undefined;
 }
 export interface ClaimPartnersDevicesRequest extends ClaimDeviceRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -284,35 +284,35 @@ export interface ClaimPartnersDevicesRequest extends ClaimDeviceRequest {
 }
 /** Response message containing device id of the claim. */
 export interface ClaimDeviceResponse {
-  /** The device ID of the claimed device. */
-  deviceId?: string | undefined;
   /** The resource name of the device in the format `partners/[PARTNER_ID]/devices/[DEVICE_ID]`. */
   deviceName?: string | undefined;
+  /** The device ID of the claimed device. */
+  deviceId?: string | undefined;
 }
 /** A configuration collects the provisioning options for Android devices. Each configuration combines the following: * The EMM device policy controller (DPC) installed on the devices. * EMM policies enforced on the devices. * Metadata displayed on the device to help users during setup. Customers can add as many configurations as they need. However, zero-touch enrollment works best when a customer sets a default configuration that's applied to any new devices the organization purchases. */
 export interface Configuration {
-  /** Required. The name of the organization. Zero-touch enrollment shows this organization name to device users during device provisioning. */
-  companyName?: string | undefined;
-  /** Required. The resource name of the selected DPC (device policy controller) in the format `customers/[CUSTOMER_ID]/dpcs/*`. To list the supported DPCs, call `customers.dpcs.list`. */
-  dpcResourcePath?: string | undefined;
-  /** Output only. The ID of the configuration. Assigned by the server. */
-  configurationId?: string | undefined;
+  /** The JSON-formatted EMM provisioning extras that are passed to the DPC. */
+  dpcExtras?: string | undefined;
   /** A message, containing one or two sentences, to help device users get help or give them more details about what's happening to their device. Zero-touch enrollment shows this message before the device is provisioned. */
   customMessage?: string | undefined;
+  /** Output only. The ID of the configuration. Assigned by the server. */
+  configurationId?: string | undefined;
+  /** Required. The resource name of the selected DPC (device policy controller) in the format `customers/[CUSTOMER_ID]/dpcs/*`. To list the supported DPCs, call `customers.dpcs.list`. */
+  dpcResourcePath?: string | undefined;
+  /** Output only. The API resource name in the format `customers/[CUSTOMER_ID]/configurations/[CONFIGURATION_ID]`. Assigned by the server. */
+  name?: string | undefined;
+  /** Required. The telephone number that device users can call, using another device, to get help. Zero-touch enrollment shows this number to device users before device provisioning. Accepts numerals, spaces, the plus sign, hyphens, and parentheses. */
+  contactPhone?: string | undefined;
   /** Required. The email address that device users can contact to get help. Zero-touch enrollment shows this email address to device users before device provisioning. The value is validated on input. */
   contactEmail?: string | undefined;
   /** Optional. The timeout before forcing factory reset the device if the device doesn't go through provisioning in the setup wizard, usually due to lack of network connectivity during setup wizard. Ranges from 0-6 hours, with 2 hours being the default if unset. */
   forcedResetTime?: string | undefined;
-  /** The JSON-formatted EMM provisioning extras that are passed to the DPC. */
-  dpcExtras?: string | undefined;
-  /** Required. A short name that describes the configuration's purpose. For example, _Sales team_ or _Temporary employees_. The zero-touch enrollment portal displays this name to IT admins. */
-  configurationName?: string | undefined;
-  /** Output only. The API resource name in the format `customers/[CUSTOMER_ID]/configurations/[CONFIGURATION_ID]`. Assigned by the server. */
-  name?: string | undefined;
   /** Required. Whether this is the default configuration that zero-touch enrollment applies to any new devices the organization purchases in the future. Only one customer configuration can be the default. Setting this value to `true`, changes the previous default configuration's `isDefault` value to `false`. */
   isDefault?: boolean | undefined;
-  /** Required. The telephone number that device users can call, using another device, to get help. Zero-touch enrollment shows this number to device users before device provisioning. Accepts numerals, spaces, the plus sign, hyphens, and parentheses. */
-  contactPhone?: string | undefined;
+  /** Required. A short name that describes the configuration's purpose. For example, _Sales team_ or _Temporary employees_. The zero-touch enrollment portal displays this name to IT admins. */
+  configurationName?: string | undefined;
+  /** Required. The name of the organization. Zero-touch enrollment shows this organization name to device users during device provisioning. */
+  companyName?: string | undefined;
 }
 export interface CreateCustomersConfigurationsRequest extends Configuration {
   /** Selector specifying which fields to include in a partial response. */
@@ -335,22 +335,22 @@ export type CompanyTermsStatusEnum =
   | "TERMS_STATUS_STALE";
 /** A reseller, vendor, or customer in the zero-touch reseller and customer APIs. */
 export interface Company {
+  /** Input only. Deprecated: This field is no longer supported and is ignored by the server. */
+  skipWelcomeEmail?: boolean | undefined;
+  /** Optional. Email address of customer's users in the admin role. Each email address must be associated with a Google Account. */
+  adminEmails?: StringList | undefined;
   /** Required. The name of the company. For example _XYZ Corp_. Displayed to the company's employees in the zero-touch enrollment portal. */
   companyName?: string | undefined;
+  /** Input only. Deprecated: This field is no longer supported and is ignored by the server. */
+  languageCode?: string | undefined;
+  /** Output only. The ID of the company. Assigned by the server. */
+  companyId?: string | undefined;
   /** Required. Input only. Email address of customer's users in the owner role. At least one `owner_email` is required. Owners share the same access as admins but can also add, delete, and edit your organization's portal users. */
   ownerEmails?: StringList | undefined;
   /** Output only. The API resource name of the company. The resource name is one of the following formats: * `partners/[PARTNER_ID]/customers/[CUSTOMER_ID]` * `partners/[PARTNER_ID]/vendors/[VENDOR_ID]` * `partners/[PARTNER_ID]/vendors/[VENDOR_ID]/customers/[CUSTOMER_ID]` Assigned by the server. */
   name?: string | undefined;
-  /** Input only. Deprecated: This field is no longer supported and is ignored by the server. */
-  languageCode?: string | undefined;
-  /** Optional. Email address of customer's users in the admin role. Each email address must be associated with a Google Account. */
-  adminEmails?: StringList | undefined;
-  /** Output only. The ID of the company. Assigned by the server. */
-  companyId?: string | undefined;
   /** Output only. The Google Workspace account associated with this customer. Only used for customer Companies. */
   googleWorkspaceAccount?: GoogleWorkspaceAccount | undefined;
-  /** Input only. Deprecated: This field is no longer supported and is ignored by the server. */
-  skipWelcomeEmail?: boolean | undefined;
   /** Output only. Whether any user from the company has accepted the latest Terms of Service (ToS). See TermsStatus. */
   termsStatus?: CompanyTermsStatusEnum | (string & {}) | undefined;
 }
@@ -373,12 +373,12 @@ export interface DeleteCustomersConfigurationsRequest {
 }
 /** Request to find devices. */
 export interface FindDevicesByDeviceIdentifierRequest {
-  /** Required. Required. The device identifier to search for. If serial number is provided then case insensitive serial number matches are allowed. */
-  deviceIdentifier?: DeviceIdentifier | undefined;
-  /** Required. The maximum number of devices to show in a page of results. Must be between 1 and 100 inclusive. */
-  limit?: string | undefined;
   /** A token specifying which result page to return. */
   pageToken?: string | undefined;
+  /** Required. The maximum number of devices to show in a page of results. Must be between 1 and 100 inclusive. */
+  limit?: string | undefined;
+  /** Required. Required. The device identifier to search for. If serial number is provided then case insensitive serial number matches are allowed. */
+  deviceIdentifier?: DeviceIdentifier | undefined;
 }
 export interface FindByIdentifierPartnersDevicesRequest extends FindDevicesByDeviceIdentifierRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -395,46 +395,46 @@ export type DeviceClaimSectionTypeEnum =
   | "SECTION_TYPE_ZERO_TOUCH";
 /** A record of a device claimed by a reseller for a customer. Devices claimed for zero-touch enrollment have a claim with the type `SECTION_TYPE_ZERO_TOUCH`. To learn more, read [Claim devices for customers](/zero-touch/guides/how-it-works#claim). */
 export interface DeviceClaim {
+  /** The timestamp when the device was put into 'vacation mode'. This value is present iff the device is in 'vacation mode'. */
+  vacationModeStartTime?: string | undefined;
+  /** The Additional service registered for the device. */
+  additionalService?: DeviceClaimAdditionalServiceEnum | undefined;
+  /** Output only. The type of claim made on the device. */
+  sectionType?: DeviceClaimSectionTypeEnum | undefined;
+  /** The ID of the Customer that purchased the device. */
+  ownerCompanyId?: string | undefined;
   /** The timestamp when the device will exit 'vacation mode'. This value is present iff the device is in 'vacation mode'. */
   vacationModeExpireTime?: string | undefined;
   /** The ID of the Google Workspace account that owns the Chrome OS device. */
   googleWorkspaceCustomerId?: string | undefined;
-  /** The Additional service registered for the device. */
-  additionalService?: DeviceClaimAdditionalServiceEnum | undefined;
-  /** The ID of the Customer that purchased the device. */
-  ownerCompanyId?: string | undefined;
   /** The ID of the reseller that claimed the device. */
   resellerId?: string | undefined;
-  /** The timestamp when the device was put into 'vacation mode'. This value is present iff the device is in 'vacation mode'. */
-  vacationModeStartTime?: string | undefined;
-  /** Output only. The type of claim made on the device. */
-  sectionType?: DeviceClaimSectionTypeEnum | undefined;
 }
 export type DeviceClaimList = Array<DeviceClaim>;
 /** An Android or Chrome OS device registered for zero-touch enrollment. */
 export interface Device {
-  /** The metadata attached to the device. Structured as key-value pairs. To learn more, read [Device metadata](https://developers.google.com/zero-touch/guides/metadata). */
-  deviceMetadata?: DeviceMetadata | undefined;
-  /** Not available to resellers. */
-  configuration?: string | undefined;
-  /** Output only. The provisioning claims for a device. Devices claimed for zero-touch enrollment have a claim with the type `SECTION_TYPE_ZERO_TOUCH`. Call `partners.devices.unclaim` or `partners.devices.unclaimAsync` to remove the device from zero-touch enrollment. */
-  claims?: DeviceClaimList | undefined;
-  /** Output only. The ID of the device. Assigned by the server. */
-  deviceId?: string | undefined;
   /** Output only. The API resource name in the format `partners/[PARTNER_ID]/devices/[DEVICE_ID]`. Assigned by the server. */
   name?: string | undefined;
   /** The hardware IDs that identify a manufactured device. To learn more, read [Identifiers](https://developers.google.com/zero-touch/guides/identifiers). */
   deviceIdentifier?: DeviceIdentifier | undefined;
+  /** The metadata attached to the device. Structured as key-value pairs. To learn more, read [Device metadata](https://developers.google.com/zero-touch/guides/metadata). */
+  deviceMetadata?: DeviceMetadata | undefined;
+  /** Output only. The ID of the device. Assigned by the server. */
+  deviceId?: string | undefined;
+  /** Not available to resellers. */
+  configuration?: string | undefined;
+  /** Output only. The provisioning claims for a device. Devices claimed for zero-touch enrollment have a claim with the type `SECTION_TYPE_ZERO_TOUCH`. Call `partners.devices.unclaim` or `partners.devices.unclaimAsync` to remove the device from zero-touch enrollment. */
+  claims?: DeviceClaimList | undefined;
 }
 export type DeviceList = Array<Device>;
 /** Response containing found devices. */
 export interface FindDevicesByDeviceIdentifierResponse {
-  /** A token used to access the next page of results. Omitted if no further results are available. */
-  nextPageToken?: string | undefined;
   /** The total count of items in the list irrespective of pagination. */
   totalSize?: number | undefined;
   /** Found devices. */
   devices?: DeviceList | undefined;
+  /** A token used to access the next page of results. Omitted if no further results are available. */
+  nextPageToken?: string | undefined;
 }
 export type FindDevicesByOwnerRequestSectionTypeEnum =
   | "SECTION_TYPE_UNSPECIFIED"
@@ -442,16 +442,16 @@ export type FindDevicesByOwnerRequestSectionTypeEnum =
   | "SECTION_TYPE_ZERO_TOUCH";
 /** Request to find devices by customers. */
 export interface FindDevicesByOwnerRequest {
-  /** The list of IDs of Google Workspace accounts to search for. */
-  googleWorkspaceCustomerId?: StringList | undefined;
-  /** The list of customer IDs to search for. */
-  customerId?: StringList | undefined;
-  /** A token specifying which result page to return. */
-  pageToken?: string | undefined;
-  /** Required. The maximum number of devices to show in a page of results. Must be between 1 and 100 inclusive. */
-  limit?: string | undefined;
   /** Required. The section type of the device's provisioning record. */
   sectionType?: FindDevicesByOwnerRequestSectionTypeEnum | (string & {}) | undefined;
+  /** Required. The maximum number of devices to show in a page of results. Must be between 1 and 100 inclusive. */
+  limit?: string | undefined;
+  /** The list of customer IDs to search for. */
+  customerId?: StringList | undefined;
+  /** The list of IDs of Google Workspace accounts to search for. */
+  googleWorkspaceCustomerId?: StringList | undefined;
+  /** A token specifying which result page to return. */
+  pageToken?: string | undefined;
 }
 export interface FindByOwnerPartnersDevicesRequest extends FindDevicesByOwnerRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -461,12 +461,12 @@ export interface FindByOwnerPartnersDevicesRequest extends FindDevicesByOwnerReq
 }
 /** Response containing found devices. */
 export interface FindDevicesByOwnerResponse {
-  /** The customer's devices. */
-  devices?: DeviceList | undefined;
   /** A token used to access the next page of results. Omitted if no further results are available. */
   nextPageToken?: string | undefined;
   /** The total count of items in the list irrespective of pagination. */
   totalSize?: number | undefined;
+  /** The customer's devices. */
+  devices?: DeviceList | undefined;
 }
 export interface GetCustomersConfigurationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -543,10 +543,10 @@ export interface CustomerListConfigurationsResponse {
 export interface ListCustomersDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The customer managing the devices. An API resource name in the format `customers/[CUSTOMER_ID]`. */
-  parent: string;
   /** A token specifying which result page to return. */
   pageToken?: string | undefined;
+  /** Required. The customer managing the devices. An API resource name in the format `customers/[CUSTOMER_ID]`. */
+  parent: string;
   /** Optional. The maximum number of devices to show in a page of results. If unset or `0`, defaults to `5000`. If a value greater than `10000` is specified, it will be coerced to `10000`. */
   pageSize?: string | undefined;
 }
@@ -565,12 +565,12 @@ export interface ListCustomersDpcsRequest {
 }
 /** An EMM's DPC ([device policy controller](http://developer.android.com/work/dpc/build-dpc.html)). Zero-touch enrollment installs a DPC (listed in the `Configuration`) on a device to maintain the customer's mobile policies. All the DPCs listed by the API support zero-touch enrollment and are available in Google Play. */
 export interface Dpc {
-  /** Output only. The API resource name in the format `customers/[CUSTOMER_ID]/dpcs/[DPC_ID]`. Assigned by the server. To maintain a reference to a DPC across customer accounts, persist and match the last path component (`DPC_ID`). */
-  name?: string | undefined;
-  /** Output only. The DPC's Android application ID that looks like a Java package name. Zero-touch enrollment installs the DPC app onto a device using this identifier. */
-  packageName?: string | undefined;
   /** Output only. The title of the DPC app in Google Play. For example, _Google Apps Device Policy_. Useful in an application's user interface. */
   dpcName?: string | undefined;
+  /** Output only. The DPC's Android application ID that looks like a Java package name. Zero-touch enrollment installs the DPC app onto a device using this identifier. */
+  packageName?: string | undefined;
+  /** Output only. The API resource name in the format `customers/[CUSTOMER_ID]/dpcs/[DPC_ID]`. Assigned by the server. To maintain a reference to a DPC across customer accounts, persist and match the last path component (`DPC_ID`). */
+  name?: string | undefined;
 }
 export type DpcList = Array<Dpc>;
 /** Response message of customer's listing DPCs. */
@@ -600,29 +600,29 @@ export interface ListCustomersResponse {
 export interface ListPartnersVendorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name in the format `partners/[PARTNER_ID]`. */
-  parent: string;
   /** A token identifying a page of results returned by the server. */
   pageToken?: string | undefined;
   /** The maximum number of results to be returned. */
   pageSize?: number | undefined;
+  /** Required. The resource name in the format `partners/[PARTNER_ID]`. */
+  parent: string;
 }
 /** Response message to list vendors of the partner. */
 export interface ListVendorsResponse {
-  /** List of vendors of the reseller partner. Fields `name`, `companyId` and `companyName` are populated to the Company object. */
-  vendors?: CompanyList | undefined;
   /** The total count of items in the list irrespective of pagination. */
   totalSize?: number | undefined;
+  /** List of vendors of the reseller partner. Fields `name`, `companyId` and `companyName` are populated to the Company object. */
+  vendors?: CompanyList | undefined;
   /** A token to retrieve the next page of results. Omitted if no further results are available. */
   nextPageToken?: string | undefined;
 }
 export interface ListPartnersVendorsCustomersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to be returned. */
-  pageSize?: number | undefined;
   /** A token identifying a page of results returned by the server. */
   pageToken?: string | undefined;
+  /** The maximum number of results to be returned. */
+  pageSize?: number | undefined;
   /** Required. The resource name in the format `partners/[PARTNER_ID]/vendors/[VENDOR_ID]`. */
   parent: string;
 }
@@ -643,10 +643,10 @@ export interface UpdateDeviceMetadataRequest {
 export interface MetadataPartnersDevicesRequest extends UpdateDeviceMetadataRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The owner of the newly set metadata. Set this to the partner ID. */
-  metadataOwnerId: string;
   /** Required. The ID of the device. */
   deviceId: string;
+  /** Required. The owner of the newly set metadata. Set this to the partner ID. */
+  metadataOwnerId: string;
 }
 export interface PatchCustomersConfigurationsRequest extends Omit<Configuration, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -673,16 +673,16 @@ export type PartnerUnclaimSectionTypeEnum =
   | "SECTION_TYPE_ZERO_TOUCH";
 /** Identifies one unclaim request. */
 export interface PartnerUnclaim {
+  /** Optional. The expiration time of the vacation unlock. */
+  vacationModeExpireTime?: string | undefined;
+  /** Required. Device identifier of the device. */
+  deviceIdentifier?: DeviceIdentifier | undefined;
   /** Required. The section type of the device's provisioning record. */
   sectionType?: PartnerUnclaimSectionTypeEnum | (string & {}) | undefined;
   /** Optional. The duration of the vacation unlock starting from when the request is processed. (1 day is treated as 24 hours) */
   vacationModeDays?: number | undefined;
   /** Required. Device ID of the device. */
   deviceId?: string | undefined;
-  /** Optional. The expiration time of the vacation unlock. */
-  vacationModeExpireTime?: string | undefined;
-  /** Required. Device identifier of the device. */
-  deviceIdentifier?: DeviceIdentifier | undefined;
 }
 export type PartnerUnclaimList = Array<PartnerUnclaim>;
 /** Request to unclaim devices asynchronously in batch. */
@@ -713,16 +713,16 @@ export type UnclaimDeviceRequestSectionTypeEnum =
   | "SECTION_TYPE_ZERO_TOUCH";
 /** Request message to unclaim a device. */
 export interface UnclaimDeviceRequest {
-  /** Required. The device identifier you used when you claimed this device. */
-  deviceIdentifier?: DeviceIdentifier | undefined;
-  /** Required. The device ID returned by `ClaimDevice`. */
-  deviceId?: string | undefined;
-  /** The expiration time of the vacation unlock. */
-  vacationModeExpireTime?: string | undefined;
   /** Required. The section type of the device's provisioning record. */
   sectionType?: UnclaimDeviceRequestSectionTypeEnum | (string & {}) | undefined;
+  /** Required. The device identifier you used when you claimed this device. */
+  deviceIdentifier?: DeviceIdentifier | undefined;
   /** The duration of the vacation unlock starting from when the request is processed. (1 day is treated as 24 hours) */
   vacationModeDays?: number | undefined;
+  /** The expiration time of the vacation unlock. */
+  vacationModeExpireTime?: string | undefined;
+  /** Required. The device ID returned by `ClaimDevice`. */
+  deviceId?: string | undefined;
 }
 export interface UnclaimPartnersDevicesRequest extends UnclaimDeviceRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -732,10 +732,10 @@ export interface UnclaimPartnersDevicesRequest extends UnclaimDeviceRequest {
 }
 /** Identifies metadata updates to one device. */
 export interface UpdateMetadataArguments {
-  /** Required. Device ID of the device. */
-  deviceId?: string | undefined;
   /** Required. The metadata to update. */
   deviceMetadata?: DeviceMetadata | undefined;
+  /** Required. Device ID of the device. */
+  deviceId?: string | undefined;
   /** Required. Device identifier. */
   deviceIdentifier?: DeviceIdentifier | undefined;
 }
@@ -1359,9 +1359,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceIdentifier: S.optional(__S(116, __c29, 0)),
-          limit: S.optional(S.String),
           pageToken: S.optional(S.String),
+          limit: S.optional(S.String),
+          deviceIdentifier: S.optional(__S(116, __c29, 0)),
         }),
       ).annotate({ identifier: "FindDevicesByDeviceIdentifierRequest" });
     case 1:
@@ -1383,9 +1383,9 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           totalSize: S.optional(S.Number),
           devices: S.optional(__S(12, __c3, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindDevicesByDeviceIdentifierResponse" });
   }
@@ -1395,13 +1395,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          vacationModeStartTime: S.optional(S.String),
+          additionalService: S.optional(S.String),
+          sectionType: S.optional(S.String),
+          ownerCompanyId: S.optional(S.String),
           vacationModeExpireTime: S.optional(S.String),
           googleWorkspaceCustomerId: S.optional(S.String),
-          additionalService: S.optional(S.String),
-          ownerCompanyId: S.optional(S.String),
           resellerId: S.optional(S.String),
-          vacationModeStartTime: S.optional(S.String),
-          sectionType: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceClaim" });
     case 1:
@@ -1409,12 +1409,12 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deviceMetadata: S.optional(__S(129, __c32, 1)),
-          configuration: S.optional(S.String),
-          claims: S.optional(__S(9, __c2, 1)),
-          deviceId: S.optional(S.String),
           name: S.optional(S.String),
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
+          deviceMetadata: S.optional(__S(129, __c32, 1)),
+          deviceId: S.optional(S.String),
+          configuration: S.optional(S.String),
+          claims: S.optional(__S(9, __c2, 1)),
         }),
       ).annotate({ identifier: "Device" });
   }
@@ -1430,11 +1430,11 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          googleWorkspaceCustomerId: S.optional(__S(148, __c37, 0)),
-          customerId: S.optional(__S(148, __c37, 0)),
-          pageToken: S.optional(S.String),
-          limit: S.optional(S.String),
           sectionType: S.optional(S.String),
+          limit: S.optional(S.String),
+          customerId: S.optional(__S(148, __c37, 0)),
+          googleWorkspaceCustomerId: S.optional(__S(148, __c37, 0)),
+          pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindDevicesByOwnerRequest" });
     case 1:
@@ -1456,9 +1456,9 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          devices: S.optional(__S(12, __c3, 0)),
           nextPageToken: S.optional(S.String),
           totalSize: S.optional(S.Number),
+          devices: S.optional(__S(12, __c3, 0)),
         }),
       ).annotate({ identifier: "FindDevicesByOwnerResponse" });
   }
@@ -1625,8 +1625,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1663,9 +1663,9 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          packageName: S.optional(S.String),
           dpcName: S.optional(S.String),
+          packageName: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dpc" });
     case 2:
@@ -1711,9 +1711,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1725,8 +1725,8 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          vendors: S.optional(__S(44, __c11, 0)),
           totalSize: S.optional(S.Number),
+          vendors: S.optional(__S(44, __c11, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListVendorsResponse" });
@@ -1738,8 +1738,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1773,8 +1773,8 @@ function __c18(j: number): any {
           __S(72, __c18, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            metadataOwnerId: S.String.pipe(T.Label()),
             deviceId: S.String.pipe(T.Label()),
+            metadataOwnerId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1842,11 +1842,11 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          vacationModeExpireTime: S.optional(S.String),
+          deviceIdentifier: S.optional(__S(116, __c29, 0)),
           sectionType: S.optional(S.String),
           vacationModeDays: S.optional(S.Number),
           deviceId: S.optional(S.String),
-          vacationModeExpireTime: S.optional(S.String),
-          deviceIdentifier: S.optional(__S(116, __c29, 0)),
         }),
       ).annotate({ identifier: "PartnerUnclaim" });
     case 1:
@@ -1900,11 +1900,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceIdentifier: S.optional(__S(116, __c29, 0)),
-          deviceId: S.optional(S.String),
-          vacationModeExpireTime: S.optional(S.String),
           sectionType: S.optional(S.String),
+          deviceIdentifier: S.optional(__S(116, __c29, 0)),
           vacationModeDays: S.optional(S.Number),
+          vacationModeExpireTime: S.optional(S.String),
+          deviceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnclaimDeviceRequest" });
     case 1:
@@ -1930,8 +1930,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.optional(S.String),
           deviceMetadata: S.optional(__S(129, __c32, 1)),
+          deviceId: S.optional(S.String),
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
         }),
       ).annotate({ identifier: "UpdateMetadataArguments" });
@@ -2010,15 +2010,15 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          chromeOsAttestedDeviceId: S.optional(S.String),
+          meid: S.optional(S.String),
+          imei2: S.optional(S.String),
           meid2: S.optional(S.String),
+          model: S.optional(S.String),
+          chromeOsAttestedDeviceId: S.optional(S.String),
+          imei: S.optional(S.String),
+          deviceType: S.optional(S.String),
           serialNumber: S.optional(S.String),
           manufacturer: S.optional(S.String),
-          deviceType: S.optional(S.String),
-          model: S.optional(S.String),
-          meid: S.optional(S.String),
-          imei: S.optional(S.String),
-          imei2: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceIdentifier" });
   }
@@ -2028,14 +2028,14 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sectionType: S.optional(S.String),
           googleWorkspaceCustomerId: S.optional(S.String),
-          preProvisioningToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          configurationId: S.optional(S.String),
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
+          configurationId: S.optional(S.String),
+          sectionType: S.optional(S.String),
           customerId: S.optional(S.String),
-          deviceMetadata: S.optional(__S(129, __c32, 1)),
           simlockProfileId: S.optional(S.String),
+          preProvisioningToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          deviceMetadata: S.optional(__S(129, __c32, 1)),
         }),
       ).annotate({ identifier: "PartnerClaim" });
     case 1:
@@ -2073,19 +2073,19 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           details: S.optional(__S(125, __c31, 1)),
+          code: S.optional(S.Number),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(126, __c31, 2)),
-          response: S.optional(__S(124, __c31, 0)),
-          name: S.optional(S.String),
           done: S.optional(S.Boolean),
+          error: S.optional(__S(126, __c31, 2)),
+          name: S.optional(S.String),
           metadata: S.optional(__S(124, __c31, 0)),
+          response: S.optional(__S(124, __c31, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2107,14 +2107,14 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          deviceIdentifier: S.optional(__S(116, __c29, 0)),
+          configurationId: S.optional(S.String),
+          sectionType: S.optional(S.String),
+          customerId: S.optional(S.String),
           googleWorkspaceCustomerId: S.optional(S.String),
           preProvisioningToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           simlockProfileId: S.optional(S.String),
-          customerId: S.optional(S.String),
           deviceMetadata: S.optional(__S(129, __c32, 1)),
-          configurationId: S.optional(S.String),
-          sectionType: S.optional(S.String),
-          deviceIdentifier: S.optional(__S(116, __c29, 0)),
         }),
       ).annotate({ identifier: "ClaimDeviceRequest" });
     case 1:
@@ -2136,8 +2136,8 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.optional(S.String),
           deviceName: S.optional(S.String),
+          deviceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClaimDeviceResponse" });
   }
@@ -2167,17 +2167,17 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          companyName: S.optional(S.String),
-          dpcResourcePath: S.optional(S.String),
-          configurationId: S.optional(S.String),
+          dpcExtras: S.optional(S.String),
           customMessage: S.optional(S.String),
+          configurationId: S.optional(S.String),
+          dpcResourcePath: S.optional(S.String),
+          name: S.optional(S.String),
+          contactPhone: S.optional(S.String),
           contactEmail: S.optional(S.String),
           forcedResetTime: S.optional(S.String),
-          dpcExtras: S.optional(S.String),
-          configurationName: S.optional(S.String),
-          name: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
-          contactPhone: S.optional(S.String),
+          configurationName: S.optional(S.String),
+          companyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Configuration" });
   }
@@ -2226,14 +2226,14 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          skipWelcomeEmail: S.optional(S.Boolean),
+          adminEmails: S.optional(__S(148, __c37, 0)),
           companyName: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          companyId: S.optional(S.String),
           ownerEmails: S.optional(__S(148, __c37, 0)),
           name: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          adminEmails: S.optional(__S(148, __c37, 0)),
-          companyId: S.optional(S.String),
           googleWorkspaceAccount: S.optional(__S(152, __c38, 0)),
-          skipWelcomeEmail: S.optional(S.Boolean),
           termsStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "Company" });

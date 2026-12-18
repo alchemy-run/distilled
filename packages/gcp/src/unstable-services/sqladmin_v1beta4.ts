@@ -118,10 +118,10 @@ export class NotFound
 
 /** Acquire SSRS lease context. */
 export interface AcquireSsrsLeaseContext {
-  /** The username to be used as the service login to connect to the report database for SSRS setup. */
-  serviceLogin?: string | undefined;
   /** Lease duration needed for the SSRS setup. */
   duration?: string | undefined;
+  /** The username to be used as the service login to connect to the report database for SSRS setup. */
+  serviceLogin?: string | undefined;
   /** The username to be used as the setup login to connect to the database server for SSRS setup. */
   setupLogin?: string | undefined;
   /** The report database to be used for the SSRS setup. */
@@ -135,12 +135,12 @@ export interface InstancesAcquireSsrsLeaseRequest {
 export interface AcquireSsrsLeaseInstancesRequest extends InstancesAcquireSsrsLeaseRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. ID of the project that contains the instance (Example: project-id). */
-  project: string;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Required. Cloud SQL instance ID. This doesn't include the project ID. It's composed of lowercase letters, numbers, and hyphens, and it must start with a letter. The total length must be 98 characters or less (Example: instance-id). */
   instance: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
+  /** Required. ID of the project that contains the instance (Example: project-id). */
+  project: string;
 }
 /** Acquire SSRS lease response. */
 export interface SqlInstancesAcquireSsrsLeaseResponse {
@@ -150,13 +150,29 @@ export interface SqlInstancesAcquireSsrsLeaseResponse {
 export interface AddEntraIdCertificateInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
+export type StringList = Array<string>;
+export type PreCheckResponseMessageTypeEnum =
+  | "MESSAGE_TYPE_UNSPECIFIED"
+  | "INFO"
+  | "WARNING"
+  | "ERROR";
+/** Structured PreCheckResponse containing message, type, and required actions. */
+export interface PreCheckResponse {
+  /** The actions that the user needs to take. Use repeated for multiple actions. */
+  actionsRequired?: StringList | undefined;
+  /** The type of message whether it is an info, warning, or error. */
+  messageType?: PreCheckResponseMessageTypeEnum | (string & {}) | undefined;
+  /** The message to be displayed to the user. */
+  message?: string | undefined;
+}
+export type PreCheckResponseList = Array<PreCheckResponse>;
 export type PreCheckMajorVersionUpgradeContextTargetDatabaseVersionEnum =
   | "SQL_DATABASE_VERSION_UNSPECIFIED"
   | "MYSQL_5_1"
@@ -214,47 +230,218 @@ export type PreCheckMajorVersionUpgradeContextTargetDatabaseVersionEnum =
   | "SQLSERVER_2025_STANDARD"
   | "SQLSERVER_2025_ENTERPRISE"
   | "SQLSERVER_2025_EXPRESS";
-export type StringList = Array<string>;
-export type PreCheckResponseMessageTypeEnum =
-  | "MESSAGE_TYPE_UNSPECIFIED"
-  | "INFO"
-  | "WARNING"
-  | "ERROR";
-/** Structured PreCheckResponse containing message, type, and required actions. */
-export interface PreCheckResponse {
-  /** The actions that the user needs to take. Use repeated for multiple actions. */
-  actionsRequired?: StringList | undefined;
-  /** The message to be displayed to the user. */
-  message?: string | undefined;
-  /** The type of message whether it is an info, warning, or error. */
-  messageType?: PreCheckResponseMessageTypeEnum | (string & {}) | undefined;
-}
-export type PreCheckResponseList = Array<PreCheckResponse>;
 /** Pre-check major version upgrade context. */
 export interface PreCheckMajorVersionUpgradeContext {
+  /** Optional. This is always `sql#preCheckMajorVersionUpgradeContext`. */
+  kind?: string | undefined;
+  /** Output only. The responses from the precheck operation. */
+  preCheckResponse?: PreCheckResponseList | undefined;
+  /** Optional. The maximum allowed runtime for the precheck operation. */
+  maxRuntime?: string | undefined;
   /** Required. The target database version to upgrade to. */
   targetDatabaseVersion?:
     | PreCheckMajorVersionUpgradeContextTargetDatabaseVersionEnum
     | (string & {})
     | undefined;
-  /** Output only. The responses from the precheck operation. */
-  preCheckResponse?: PreCheckResponseList | undefined;
-  /** Optional. The maximum allowed runtime for the precheck operation. */
-  maxRuntime?: string | undefined;
-  /** Optional. This is always `sql#preCheckMajorVersionUpgradeContext`. */
+}
+/** The context for the `StopWorkloadReplay` operation, which represents an operation that stops an active workload replay on a target Cloud SQL replay instance. */
+export interface StopWorkloadReplayContext {}
+/** The context for the `StopWorkloadCapture` operation, which contains details to stop recording the workload (SQL queries) on a Cloud SQL instance. */
+export interface StopWorkloadCaptureContext {
+  /** Optional. If true, immediately aborts the concurrent live replay and discards any un-replayed traffic alongside stopping the capture. If false (the default), the capture stops recording new traffic, but the live replay will continue executing until the entire backlog of captured traffic has been replayed. */
+  abortLiveReplay?: boolean | undefined;
+}
+export interface ExportContextCsvExportOptions {
+  /** Specifies the character that separates columns within each row (line) of the file. */
+  fieldsTerminatedBy?: string | undefined;
+  /** This is used to separate lines. If a line does not contain all fields, the rest of the columns are set to their default values. */
+  linesTerminatedBy?: string | undefined;
+  /** Specifies the quoting character to be used when a data value is quoted. */
+  quoteCharacter?: string | undefined;
+  /** Specifies the character that should appear before a data character that needs to be escaped. */
+  escapeCharacter?: string | undefined;
+  /** The select query used to extract the data. */
+  selectQuery?: string | undefined;
+}
+export type ExportContextFileTypeEnum = "SQL_FILE_TYPE_UNSPECIFIED" | "SQL" | "CSV" | "BAK" | "TDE";
+export type ExportContextBakExportOptionsBakTypeEnum =
+  | "BAK_TYPE_UNSPECIFIED"
+  | "FULL"
+  | "DIFF"
+  | "TLOG";
+export interface ExportContextBakExportOptions {
+  /** Whether or not the export should be striped. */
+  striped?: boolean | undefined;
+  /** Option for specifying how many stripes to use for the export. If blank, and the value of the striped field is true, the number of stripes is automatically chosen. */
+  stripeCount?: number | undefined;
+  /** Optional. The end timestamp when transaction log will be included in the export operation. [RFC 3339](https://tools.ietf.org/html/rfc3339) format (for example, `2023-10-01T16:19:00.094`) in UTC. When omitted, all available logs until current time will be included. Only applied to Cloud SQL for SQL Server. */
+  exportLogEndTime?: string | undefined;
+  /** Optional. The begin timestamp when transaction log will be included in the export operation. [RFC 3339](https://tools.ietf.org/html/rfc3339) format (for example, `2023-10-01T16:19:00.094`) in UTC. When omitted, all available logs from the beginning of retention period will be included. Only applied to Cloud SQL for SQL Server. */
+  exportLogStartTime?: string | undefined;
+  /** Deprecated: copy_only is deprecated. Use differential_base instead */
+  copyOnly?: boolean | undefined;
+  /** Type of this bak file will be export, FULL or DIFF, SQL Server only */
+  bakType?: ExportContextBakExportOptionsBakTypeEnum | (string & {}) | undefined;
+  /** Whether or not the backup can be used as a differential base copy_only backup can not be served as differential base */
+  differentialBase?: boolean | undefined;
+}
+export interface ExportContextTdeExportOptions {
+  /** Required. Certificate name. Applicable only for SQL Server instances. */
+  name?: string | undefined;
+  /** Required. Path to the TDE certificate public key in the form gs://bucketName/fileName. The instance must have write access to the location. Applicable only for SQL Server instances. */
+  certificatePath?: string | undefined;
+  /** Required. Path to the TDE certificate private key in the form gs://bucketName/fileName. The instance must have write access to the location. Applicable only for SQL Server instances. */
+  privateKeyPath?: string | undefined;
+  /** Required. Password that encrypts the private key. */
+  privateKeyPassword?: Redacted.Redacted<string> | undefined;
+}
+export interface ExportContextSqlExportOptionsMysqlExportOptions {
+  /** Option to include SQL statement required to set up replication. If set to `1`, the dump file includes a CHANGE MASTER TO statement with the binary log coordinates, and --set-gtid-purged is set to ON. If set to `2`, the CHANGE MASTER TO statement is written as a SQL comment and has no effect. If set to any value other than `1`, --set-gtid-purged is set to OFF. */
+  masterData?: number | undefined;
+}
+export interface ExportContextSqlExportOptionsPostgresExportOptions {
+  /** Optional. Option to include an IF EXISTS SQL statement with each DROP statement produced by clean. */
+  ifExists?: boolean | undefined;
+  /** Optional. Use this option to include DROP <object> SQL statements. Use these statements to delete database objects before running the import operation. */
+  clean?: boolean | undefined;
+}
+export interface ExportContextSqlExportOptions {
+  /** Options for exporting from MySQL. */
+  mysqlExportOptions?: ExportContextSqlExportOptionsMysqlExportOptions | undefined;
+  /** Options for exporting from a Cloud SQL for PostgreSQL instance. */
+  postgresExportOptions?: ExportContextSqlExportOptionsPostgresExportOptions | undefined;
+  /** Export only schemas. */
+  schemaOnly?: boolean | undefined;
+  /** Tables to export, or that were exported, from the specified database. If you specify tables, specify one and only one database. For PostgreSQL instances, you can specify only one table. */
+  tables?: StringList | undefined;
+  /** Optional. The number of threads to use for parallel export. */
+  threads?: number | undefined;
+  /** Optional. Whether or not the export should be parallel. */
+  parallel?: boolean | undefined;
+}
+/** Database instance export context. */
+export interface ExportContext {
+  /** Options for exporting data as CSV. `MySQL` and `PostgreSQL` instances only. */
+  csvExportOptions?: ExportContextCsvExportOptions | undefined;
+  /** The file type for the specified uri. */
+  fileType?: ExportContextFileTypeEnum | (string & {}) | undefined;
+  /** The path to the file in Google Cloud Storage where the export will be stored. The URI is in the form `gs://bucketName/fileName`. If the file already exists, the request succeeds, but the operation fails. If `fileType` is `SQL` and the filename ends with .gz, the contents are compressed. */
+  uri?: string | undefined;
+  /** Options for exporting BAK files (SQL Server-only) */
+  bakExportOptions?: ExportContextBakExportOptions | undefined;
+  /** This is always `sql#exportContext`. */
   kind?: string | undefined;
+  /** Whether to perform a serverless export. */
+  offload?: boolean | undefined;
+  /** Optional. Export parameters specific to SQL Server TDE certificates */
+  tdeExportOptions?: ExportContextTdeExportOptions | undefined;
+  /** Options for exporting data as SQL statements. */
+  sqlExportOptions?: ExportContextSqlExportOptions | undefined;
+  /** Databases to be exported. `MySQL instances:` If `fileType` is `SQL` and no database is specified, all databases are exported, except for the `mysql` system database. If `fileType` is `CSV`, you can specify one database, either by using this property or by using the `csvExportOptions.selectQuery` property, which takes precedence over this property. `PostgreSQL instances:` If you don't specify a database by name, all user databases in the instance are exported. This excludes system databases and Cloud SQL databases used to manage internal operations. Exporting all user databases is only available for directory-formatted parallel export. If `fileType` is `CSV`, this database must match the one specified in the `csvExportOptions.selectQuery` property. `SQL Server instances:` You must specify one database to be exported, and the `fileType` must be `BAK`. */
+  databases?: StringList | undefined;
 }
-export type SqlSubOperationTypeMaintenanceTypeEnum =
-  | "SQL_MAINTENANCE_TYPE_UNSPECIFIED"
-  | "INSTANCE_MAINTENANCE"
-  | "REPLICA_INCLUDED_MAINTENANCE"
-  | "INSTANCE_SELF_SERVICE_MAINTENANCE"
-  | "REPLICA_INCLUDED_SELF_SERVICE_MAINTENANCE";
-/** The sub operation type based on the operation type. */
-export interface SqlSubOperationType {
-  /** The type of maintenance to be performed on the instance. */
-  maintenanceType?: SqlSubOperationTypeMaintenanceTypeEnum | undefined;
+/** The context for the `StartWorkloadCapture` operation, which contains details to start recording the workload (SQL queries) on a Cloud SQL instance. */
+export interface StartWorkloadCaptureContext {
+  /** Optional. If true, the captured workload is simultaneously executed on a separate, ephemeral Cloud SQL instance. This "live replay" instance is automatically provisioned and is cloned from the source instance. If false (the default), the workload is only stored and no live replay occurs. It can be replayed later using a separate `StartWorkloadReplayRequest`. Note: The workload capture runs continuously until an explicit `StopWorkloadCaptureRequest` is issued. */
+  enableLiveReplay?: boolean | undefined;
+  /** Optional. Required if `enable_live_replay` is true. The name of the Cloud SQL instance where the captured workload (SQL queries) is being executed, excluding the project ID (for example, `my-replay-instance`). The instance name must start with a lowercase letter and contain only lowercase letters, numbers, and hyphens. The combined length of `project-ID:instance-name` must be 98 characters or less. */
+  replayInstance?: string | undefined;
 }
+export interface ImportContextSqlImportOptionsPostgresImportOptions {
+  /** Optional. The --clean flag for the pg_restore utility. This flag applies only if you enabled Cloud SQL to import files in parallel. */
+  clean?: boolean | undefined;
+  /** Optional. The --if-exists flag for the pg_restore utility. This flag applies only if you enabled Cloud SQL to import files in parallel. */
+  ifExists?: boolean | undefined;
+}
+export interface ImportContextSqlImportOptions {
+  /** Optional. Whether or not the import should be parallel. */
+  parallel?: boolean | undefined;
+  /** Optional. The number of threads to use for parallel import. */
+  threads?: number | undefined;
+  /** Optional. Options for importing from a Cloud SQL for PostgreSQL instance. */
+  postgresImportOptions?: ImportContextSqlImportOptionsPostgresImportOptions | undefined;
+}
+export type ImportContextFileTypeEnum = "SQL_FILE_TYPE_UNSPECIFIED" | "SQL" | "CSV" | "BAK" | "TDE";
+export interface ImportContextCsvImportOptions {
+  /** Specifies the quoting character to be used when a data value is quoted. */
+  quoteCharacter?: string | undefined;
+  /** Specifies the character that separates columns within each row (line) of the file. */
+  fieldsTerminatedBy?: string | undefined;
+  /** Specifies the character that should appear before a data character that needs to be escaped. */
+  escapeCharacter?: string | undefined;
+  /** The columns to which CSV data is imported. If not specified, all columns of the database table are loaded with CSV data. */
+  columns?: StringList | undefined;
+  /** The table to which CSV data is imported. */
+  table?: string | undefined;
+  /** This is used to separate lines. If a line does not contain all fields, the rest of the columns are set to their default values. */
+  linesTerminatedBy?: string | undefined;
+}
+export interface ImportContextBakImportOptionsEncryptionOptions {
+  /** Path to the Certificate (.cer) in Cloud Storage, in the form `gs://bucketName/fileName`. The instance must have write permissions to the bucket and read access to the file. */
+  certPath?: string | undefined;
+  /** Password that encrypts the private key */
+  pvkPassword?: Redacted.Redacted<string> | undefined;
+  /** Path to the Certificate Private Key (.pvk) in Cloud Storage, in the form `gs://bucketName/fileName`. The instance must have write permissions to the bucket and read access to the file. */
+  pvkPath?: string | undefined;
+  /** Optional. Whether the imported file remains encrypted. */
+  keepEncrypted?: boolean | undefined;
+}
+export type ImportContextBakImportOptionsBakTypeEnum =
+  | "BAK_TYPE_UNSPECIFIED"
+  | "FULL"
+  | "DIFF"
+  | "TLOG";
+export interface ImportContextBakImportOptions {
+  encryptionOptions?: ImportContextBakImportOptionsEncryptionOptions | undefined;
+  /** Whether or not the backup importing will restore database with NORECOVERY option. Applies only to Cloud SQL for SQL Server. */
+  noRecovery?: boolean | undefined;
+  /** Whether or not the backup importing request will just bring database online without downloading Bak content only one of "no_recovery" and "recovery_only" can be true otherwise error will return. Applies only to Cloud SQL for SQL Server. */
+  recoveryOnly?: boolean | undefined;
+  /** Whether or not the backup set being restored is striped. Applies only to Cloud SQL for SQL Server. */
+  striped?: boolean | undefined;
+  /** Optional. The timestamp when the import should stop. This timestamp is in the [RFC 3339](https://tools.ietf.org/html/rfc3339) format (for example, `2023-10-01T16:19:00.094`). This field is equivalent to the STOPAT keyword and applies to Cloud SQL for SQL Server only. */
+  stopAt?: string | undefined;
+  /** Type of the bak content, FULL or DIFF. */
+  bakType?: ImportContextBakImportOptionsBakTypeEnum | (string & {}) | undefined;
+  /** Optional. The marked transaction where the import should stop. This field is equivalent to the STOPATMARK keyword and applies to Cloud SQL for SQL Server only. */
+  stopAtMark?: string | undefined;
+}
+export interface ImportContextTdeImportOptions {
+  /** Required. Certificate name. Applicable only for SQL Server instances. */
+  name?: string | undefined;
+  /** Required. Password that encrypts the private key. */
+  privateKeyPassword?: Redacted.Redacted<string> | undefined;
+  /** Required. Path to the TDE certificate public key in the form gs://bucketName/fileName. The instance must have read access to the file. Applicable only for SQL Server instances. */
+  certificatePath?: string | undefined;
+  /** Required. Path to the TDE certificate private key in the form gs://bucketName/fileName. The instance must have read access to the file. Applicable only for SQL Server instances. */
+  privateKeyPath?: string | undefined;
+}
+/** Database instance import context. */
+export interface ImportContext {
+  /** Optional. Options for importing data from SQL statements. */
+  sqlImportOptions?: ImportContextSqlImportOptions | undefined;
+  /** The target database for the import. If `fileType` is `SQL`, this field is required only if the import file does not specify a database, and is overridden by any database specification in the import file. For entire instance parallel import operations, the database is overridden by the database name stored in subdirectory name. If `fileType` is `CSV`, one database must be specified. */
+  database?: string | undefined;
+  /** This is always `sql#importContext`. */
+  kind?: string | undefined;
+  /** The PostgreSQL user for this import operation. PostgreSQL instances only. */
+  importUser?: string | undefined;
+  /** The file type for the specified uri. * `SQL`: The file contains SQL statements. * `CSV`: The file contains CSV data. * `BAK`: The file contains backup data for a SQL Server instance. */
+  fileType?: ImportContextFileTypeEnum | (string & {}) | undefined;
+  /** Options for importing data as CSV. */
+  csvImportOptions?: ImportContextCsvImportOptions | undefined;
+  /** Import parameters specific to SQL Server .BAK files */
+  bakImportOptions?: ImportContextBakImportOptions | undefined;
+  /** Path to the import file in Cloud Storage, in the form `gs://bucketName/fileName`. Compressed gzip files (.gz) are supported when `fileType` is `SQL`. The instance must have write permissions to the bucket and read access to the file. */
+  uri?: string | undefined;
+  /** Optional. Import parameters specific to SQL Server .TDE files Import parameters specific to SQL Server TDE certificates */
+  tdeImportOptions?: ImportContextTdeImportOptions | undefined;
+}
+export type OperationStatusEnum =
+  | "SQL_OPERATION_STATUS_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "DONE";
 export type OperationOperationTypeEnum =
   | "SQL_OPERATION_TYPE_UNSPECIFIED"
   | "IMPORT"
@@ -315,6 +502,52 @@ export type OperationOperationTypeEnum =
   | "SETUP_MIGRATION"
   | "AGENT_SEND_MESSAGE"
   | "RECONCILE_NETWORKING";
+export type SqlSubOperationTypeMaintenanceTypeEnum =
+  | "SQL_MAINTENANCE_TYPE_UNSPECIFIED"
+  | "INSTANCE_MAINTENANCE"
+  | "REPLICA_INCLUDED_MAINTENANCE"
+  | "INSTANCE_SELF_SERVICE_MAINTENANCE"
+  | "REPLICA_INCLUDED_SELF_SERVICE_MAINTENANCE";
+/** The sub operation type based on the operation type. */
+export interface SqlSubOperationType {
+  /** The type of maintenance to be performed on the instance. */
+  maintenanceType?: SqlSubOperationTypeMaintenanceTypeEnum | undefined;
+}
+/** Database instance operation error. */
+export interface OperationError {
+  /** This is always `sql#operationError`. */
+  kind?: string | undefined;
+  /** Identifies the specific error that occurred. */
+  code?: string | undefined;
+  /** Additional information about the error encountered. */
+  message?: string | undefined;
+}
+export type OperationErrorList = Array<OperationError>;
+/** Database instance operation errors list wrapper. */
+export interface OperationErrors {
+  /** The list of errors encountered while processing this operation. */
+  errors?: OperationErrorList | undefined;
+  /** This is always `sql#operationErrors`. */
+  kind?: string | undefined;
+}
+/** The context for the `StartWorkloadReplay` operation, which contains details about starting the execution of a captured workload (recorded read and write SQL queries) on a replay instance (the Cloud SQL instance where the recorded SQL queries are executed). */
+export interface StartWorkloadReplayContext {
+  /** Output only. The ID of the workload to start executing on the replay instance. Each workload capture generates a unique ID in the format `workload-` (for example, `workload-1786046400`). Use this ID to start executing the recorded SQL queries. */
+  workloadId?: string | undefined;
+  /** Required. The name of the Cloud SQL instance where the captured workload (SQL queries) is being executed, excluding the project ID (for example, `my-replay-instance`). The instance name must start with a lowercase letter and contain only lowercase letters, numbers, and hyphens. The combined length of `project-ID:instance-name` must be 98 characters or less. */
+  replayInstance?: string | undefined;
+  /** Output only. The name of the source Cloud SQL instance where the workload was captured, excluding the project ID (for example, `my-source-instance`). */
+  sourceInstance?: string | undefined;
+}
+/** Backup context. */
+export interface BackupContext {
+  /** The identifier of the backup. */
+  backupId?: string | undefined;
+  /** The name of the backup. Format: projects/{project}/backups/{backup} */
+  name?: string | undefined;
+  /** This is always `sql#backupContext`. */
+  kind?: string | undefined;
+}
 export type ApiWarningCodeEnum =
   | "SQL_API_WARNING_CODE_UNSPECIFIED"
   | "REGION_UNREACHABLE"
@@ -323,295 +556,62 @@ export type ApiWarningCodeEnum =
   | "INTERNAL_STATE_FAILURE";
 /** An Admin API warning message. */
 export interface ApiWarning {
+  /** Code to uniquely identify the warning type. */
+  code?: ApiWarningCodeEnum | undefined;
   /** The region name for REGION_UNREACHABLE warning. */
   region?: string | undefined;
   /** The warning message. */
   message?: string | undefined;
-  /** Code to uniquely identify the warning type. */
-  code?: ApiWarningCodeEnum | undefined;
-}
-/** The context for the `StartWorkloadReplay` operation, which contains details about starting the execution of a captured workload (recorded read and write SQL queries) on a replay instance (the Cloud SQL instance where the recorded SQL queries are executed). */
-export interface StartWorkloadReplayContext {
-  /** Output only. The name of the source Cloud SQL instance where the workload was captured, excluding the project ID (for example, `my-source-instance`). */
-  sourceInstance?: string | undefined;
-  /** Output only. The ID of the workload to start executing on the replay instance. Each workload capture generates a unique ID in the format `workload-` (for example, `workload-1786046400`). Use this ID to start executing the recorded SQL queries. */
-  workloadId?: string | undefined;
-  /** Required. The name of the Cloud SQL instance where the captured workload (SQL queries) is being executed, excluding the project ID (for example, `my-replay-instance`). The instance name must start with a lowercase letter and contain only lowercase letters, numbers, and hyphens. The combined length of `project-ID:instance-name` must be 98 characters or less. */
-  replayInstance?: string | undefined;
-}
-/** The context for the `StopWorkloadReplay` operation, which represents an operation that stops an active workload replay on a target Cloud SQL replay instance. */
-export interface StopWorkloadReplayContext {}
-/** Backup context. */
-export interface BackupContext {
-  /** This is always `sql#backupContext`. */
-  kind?: string | undefined;
-  /** The identifier of the backup. */
-  backupId?: string | undefined;
-  /** The name of the backup. Format: projects/{project}/backups/{backup} */
-  name?: string | undefined;
-}
-export interface ExportContextSqlExportOptionsMysqlExportOptions {
-  /** Option to include SQL statement required to set up replication. If set to `1`, the dump file includes a CHANGE MASTER TO statement with the binary log coordinates, and --set-gtid-purged is set to ON. If set to `2`, the CHANGE MASTER TO statement is written as a SQL comment and has no effect. If set to any value other than `1`, --set-gtid-purged is set to OFF. */
-  masterData?: number | undefined;
-}
-export interface ExportContextSqlExportOptionsPostgresExportOptions {
-  /** Optional. Option to include an IF EXISTS SQL statement with each DROP statement produced by clean. */
-  ifExists?: boolean | undefined;
-  /** Optional. Use this option to include DROP <object> SQL statements. Use these statements to delete database objects before running the import operation. */
-  clean?: boolean | undefined;
-}
-export interface ExportContextSqlExportOptions {
-  /** Optional. The number of threads to use for parallel export. */
-  threads?: number | undefined;
-  /** Export only schemas. */
-  schemaOnly?: boolean | undefined;
-  /** Optional. Whether or not the export should be parallel. */
-  parallel?: boolean | undefined;
-  /** Options for exporting from MySQL. */
-  mysqlExportOptions?: ExportContextSqlExportOptionsMysqlExportOptions | undefined;
-  /** Tables to export, or that were exported, from the specified database. If you specify tables, specify one and only one database. For PostgreSQL instances, you can specify only one table. */
-  tables?: StringList | undefined;
-  /** Options for exporting from a Cloud SQL for PostgreSQL instance. */
-  postgresExportOptions?: ExportContextSqlExportOptionsPostgresExportOptions | undefined;
-}
-export interface ExportContextTdeExportOptions {
-  /** Required. Path to the TDE certificate public key in the form gs://bucketName/fileName. The instance must have write access to the location. Applicable only for SQL Server instances. */
-  certificatePath?: string | undefined;
-  /** Required. Certificate name. Applicable only for SQL Server instances. */
-  name?: string | undefined;
-  /** Required. Password that encrypts the private key. */
-  privateKeyPassword?: Redacted.Redacted<string> | undefined;
-  /** Required. Path to the TDE certificate private key in the form gs://bucketName/fileName. The instance must have write access to the location. Applicable only for SQL Server instances. */
-  privateKeyPath?: string | undefined;
-}
-export interface ExportContextCsvExportOptions {
-  /** Specifies the character that separates columns within each row (line) of the file. */
-  fieldsTerminatedBy?: string | undefined;
-  /** Specifies the quoting character to be used when a data value is quoted. */
-  quoteCharacter?: string | undefined;
-  /** This is used to separate lines. If a line does not contain all fields, the rest of the columns are set to their default values. */
-  linesTerminatedBy?: string | undefined;
-  /** The select query used to extract the data. */
-  selectQuery?: string | undefined;
-  /** Specifies the character that should appear before a data character that needs to be escaped. */
-  escapeCharacter?: string | undefined;
-}
-export type ExportContextFileTypeEnum = "SQL_FILE_TYPE_UNSPECIFIED" | "SQL" | "CSV" | "BAK" | "TDE";
-export type ExportContextBakExportOptionsBakTypeEnum =
-  | "BAK_TYPE_UNSPECIFIED"
-  | "FULL"
-  | "DIFF"
-  | "TLOG";
-export interface ExportContextBakExportOptions {
-  /** Optional. The end timestamp when transaction log will be included in the export operation. [RFC 3339](https://tools.ietf.org/html/rfc3339) format (for example, `2023-10-01T16:19:00.094`) in UTC. When omitted, all available logs until current time will be included. Only applied to Cloud SQL for SQL Server. */
-  exportLogEndTime?: string | undefined;
-  /** Optional. The begin timestamp when transaction log will be included in the export operation. [RFC 3339](https://tools.ietf.org/html/rfc3339) format (for example, `2023-10-01T16:19:00.094`) in UTC. When omitted, all available logs from the beginning of retention period will be included. Only applied to Cloud SQL for SQL Server. */
-  exportLogStartTime?: string | undefined;
-  /** Type of this bak file will be export, FULL or DIFF, SQL Server only */
-  bakType?: ExportContextBakExportOptionsBakTypeEnum | (string & {}) | undefined;
-  /** Whether or not the backup can be used as a differential base copy_only backup can not be served as differential base */
-  differentialBase?: boolean | undefined;
-  /** Option for specifying how many stripes to use for the export. If blank, and the value of the striped field is true, the number of stripes is automatically chosen. */
-  stripeCount?: number | undefined;
-  /** Deprecated: copy_only is deprecated. Use differential_base instead */
-  copyOnly?: boolean | undefined;
-  /** Whether or not the export should be striped. */
-  striped?: boolean | undefined;
-}
-/** Database instance export context. */
-export interface ExportContext {
-  /** Options for exporting data as SQL statements. */
-  sqlExportOptions?: ExportContextSqlExportOptions | undefined;
-  /** Optional. Export parameters specific to SQL Server TDE certificates */
-  tdeExportOptions?: ExportContextTdeExportOptions | undefined;
-  /** This is always `sql#exportContext`. */
-  kind?: string | undefined;
-  /** The path to the file in Google Cloud Storage where the export will be stored. The URI is in the form `gs://bucketName/fileName`. If the file already exists, the request succeeds, but the operation fails. If `fileType` is `SQL` and the filename ends with .gz, the contents are compressed. */
-  uri?: string | undefined;
-  /** Whether to perform a serverless export. */
-  offload?: boolean | undefined;
-  /** Options for exporting data as CSV. `MySQL` and `PostgreSQL` instances only. */
-  csvExportOptions?: ExportContextCsvExportOptions | undefined;
-  /** The file type for the specified uri. */
-  fileType?: ExportContextFileTypeEnum | (string & {}) | undefined;
-  /** Options for exporting BAK files (SQL Server-only) */
-  bakExportOptions?: ExportContextBakExportOptions | undefined;
-  /** Databases to be exported. `MySQL instances:` If `fileType` is `SQL` and no database is specified, all databases are exported, except for the `mysql` system database. If `fileType` is `CSV`, you can specify one database, either by using this property or by using the `csvExportOptions.selectQuery` property, which takes precedence over this property. `PostgreSQL instances:` If you don't specify a database by name, all user databases in the instance are exported. This excludes system databases and Cloud SQL databases used to manage internal operations. Exporting all user databases is only available for directory-formatted parallel export. If `fileType` is `CSV`, this database must match the one specified in the `csvExportOptions.selectQuery` property. `SQL Server instances:` You must specify one database to be exported, and the `fileType` must be `BAK`. */
-  databases?: StringList | undefined;
-}
-export interface ImportContextSqlImportOptionsPostgresImportOptions {
-  /** Optional. The --if-exists flag for the pg_restore utility. This flag applies only if you enabled Cloud SQL to import files in parallel. */
-  ifExists?: boolean | undefined;
-  /** Optional. The --clean flag for the pg_restore utility. This flag applies only if you enabled Cloud SQL to import files in parallel. */
-  clean?: boolean | undefined;
-}
-export interface ImportContextSqlImportOptions {
-  /** Optional. Options for importing from a Cloud SQL for PostgreSQL instance. */
-  postgresImportOptions?: ImportContextSqlImportOptionsPostgresImportOptions | undefined;
-  /** Optional. Whether or not the import should be parallel. */
-  parallel?: boolean | undefined;
-  /** Optional. The number of threads to use for parallel import. */
-  threads?: number | undefined;
-}
-export interface ImportContextCsvImportOptions {
-  /** Specifies the quoting character to be used when a data value is quoted. */
-  quoteCharacter?: string | undefined;
-  /** Specifies the character that should appear before a data character that needs to be escaped. */
-  escapeCharacter?: string | undefined;
-  /** Specifies the character that separates columns within each row (line) of the file. */
-  fieldsTerminatedBy?: string | undefined;
-  /** This is used to separate lines. If a line does not contain all fields, the rest of the columns are set to their default values. */
-  linesTerminatedBy?: string | undefined;
-  /** The table to which CSV data is imported. */
-  table?: string | undefined;
-  /** The columns to which CSV data is imported. If not specified, all columns of the database table are loaded with CSV data. */
-  columns?: StringList | undefined;
-}
-export type ImportContextFileTypeEnum = "SQL_FILE_TYPE_UNSPECIFIED" | "SQL" | "CSV" | "BAK" | "TDE";
-export type ImportContextBakImportOptionsBakTypeEnum =
-  | "BAK_TYPE_UNSPECIFIED"
-  | "FULL"
-  | "DIFF"
-  | "TLOG";
-export interface ImportContextBakImportOptionsEncryptionOptions {
-  /** Password that encrypts the private key */
-  pvkPassword?: Redacted.Redacted<string> | undefined;
-  /** Path to the Certificate (.cer) in Cloud Storage, in the form `gs://bucketName/fileName`. The instance must have write permissions to the bucket and read access to the file. */
-  certPath?: string | undefined;
-  /** Path to the Certificate Private Key (.pvk) in Cloud Storage, in the form `gs://bucketName/fileName`. The instance must have write permissions to the bucket and read access to the file. */
-  pvkPath?: string | undefined;
-  /** Optional. Whether the imported file remains encrypted. */
-  keepEncrypted?: boolean | undefined;
-}
-export interface ImportContextBakImportOptions {
-  /** Whether or not the backup set being restored is striped. Applies only to Cloud SQL for SQL Server. */
-  striped?: boolean | undefined;
-  /** Type of the bak content, FULL or DIFF. */
-  bakType?: ImportContextBakImportOptionsBakTypeEnum | (string & {}) | undefined;
-  /** Whether or not the backup importing will restore database with NORECOVERY option. Applies only to Cloud SQL for SQL Server. */
-  noRecovery?: boolean | undefined;
-  encryptionOptions?: ImportContextBakImportOptionsEncryptionOptions | undefined;
-  /** Optional. The timestamp when the import should stop. This timestamp is in the [RFC 3339](https://tools.ietf.org/html/rfc3339) format (for example, `2023-10-01T16:19:00.094`). This field is equivalent to the STOPAT keyword and applies to Cloud SQL for SQL Server only. */
-  stopAt?: string | undefined;
-  /** Whether or not the backup importing request will just bring database online without downloading Bak content only one of "no_recovery" and "recovery_only" can be true otherwise error will return. Applies only to Cloud SQL for SQL Server. */
-  recoveryOnly?: boolean | undefined;
-  /** Optional. The marked transaction where the import should stop. This field is equivalent to the STOPATMARK keyword and applies to Cloud SQL for SQL Server only. */
-  stopAtMark?: string | undefined;
-}
-export interface ImportContextTdeImportOptions {
-  /** Required. Path to the TDE certificate public key in the form gs://bucketName/fileName. The instance must have read access to the file. Applicable only for SQL Server instances. */
-  certificatePath?: string | undefined;
-  /** Required. Path to the TDE certificate private key in the form gs://bucketName/fileName. The instance must have read access to the file. Applicable only for SQL Server instances. */
-  privateKeyPath?: string | undefined;
-  /** Required. Password that encrypts the private key. */
-  privateKeyPassword?: Redacted.Redacted<string> | undefined;
-  /** Required. Certificate name. Applicable only for SQL Server instances. */
-  name?: string | undefined;
-}
-/** Database instance import context. */
-export interface ImportContext {
-  /** Path to the import file in Cloud Storage, in the form `gs://bucketName/fileName`. Compressed gzip files (.gz) are supported when `fileType` is `SQL`. The instance must have write permissions to the bucket and read access to the file. */
-  uri?: string | undefined;
-  /** This is always `sql#importContext`. */
-  kind?: string | undefined;
-  /** The PostgreSQL user for this import operation. PostgreSQL instances only. */
-  importUser?: string | undefined;
-  /** Optional. Options for importing data from SQL statements. */
-  sqlImportOptions?: ImportContextSqlImportOptions | undefined;
-  /** Options for importing data as CSV. */
-  csvImportOptions?: ImportContextCsvImportOptions | undefined;
-  /** The file type for the specified uri. * `SQL`: The file contains SQL statements. * `CSV`: The file contains CSV data. * `BAK`: The file contains backup data for a SQL Server instance. */
-  fileType?: ImportContextFileTypeEnum | (string & {}) | undefined;
-  /** Import parameters specific to SQL Server .BAK files */
-  bakImportOptions?: ImportContextBakImportOptions | undefined;
-  /** The target database for the import. If `fileType` is `SQL`, this field is required only if the import file does not specify a database, and is overridden by any database specification in the import file. For entire instance parallel import operations, the database is overridden by the database name stored in subdirectory name. If `fileType` is `CSV`, one database must be specified. */
-  database?: string | undefined;
-  /** Optional. Import parameters specific to SQL Server .TDE files Import parameters specific to SQL Server TDE certificates */
-  tdeImportOptions?: ImportContextTdeImportOptions | undefined;
-}
-export type OperationStatusEnum =
-  | "SQL_OPERATION_STATUS_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "DONE";
-/** The context for the `StopWorkloadCapture` operation, which contains details to stop recording the workload (SQL queries) on a Cloud SQL instance. */
-export interface StopWorkloadCaptureContext {
-  /** Optional. If true, immediately aborts the concurrent live replay and discards any un-replayed traffic alongside stopping the capture. If false (the default), the capture stops recording new traffic, but the live replay will continue executing until the entire backlog of captured traffic has been replayed. */
-  abortLiveReplay?: boolean | undefined;
-}
-/** The context for the `StartWorkloadCapture` operation, which contains details to start recording the workload (SQL queries) on a Cloud SQL instance. */
-export interface StartWorkloadCaptureContext {
-  /** Optional. Required if `enable_live_replay` is true. The name of the Cloud SQL instance where the captured workload (SQL queries) is being executed, excluding the project ID (for example, `my-replay-instance`). The instance name must start with a lowercase letter and contain only lowercase letters, numbers, and hyphens. The combined length of `project-ID:instance-name` must be 98 characters or less. */
-  replayInstance?: string | undefined;
-  /** Optional. If true, the captured workload is simultaneously executed on a separate, ephemeral Cloud SQL instance. This "live replay" instance is automatically provisioned and is cloned from the source instance. If false (the default), the workload is only stored and no live replay occurs. It can be replayed later using a separate `StartWorkloadReplayRequest`. Note: The workload capture runs continuously until an explicit `StopWorkloadCaptureRequest` is issued. */
-  enableLiveReplay?: boolean | undefined;
-}
-/** Database instance operation error. */
-export interface OperationError {
-  /** Additional information about the error encountered. */
-  message?: string | undefined;
-  /** Identifies the specific error that occurred. */
-  code?: string | undefined;
-  /** This is always `sql#operationError`. */
-  kind?: string | undefined;
-}
-export type OperationErrorList = Array<OperationError>;
-/** Database instance operation errors list wrapper. */
-export interface OperationErrors {
-  /** This is always `sql#operationErrors`. */
-  kind?: string | undefined;
-  /** The list of errors encountered while processing this operation. */
-  errors?: OperationErrorList | undefined;
 }
 /** An Operation resource. For successful operations that return an Operation resource, only the fields relevant to the operation are populated in the resource. */
 export interface Operation {
+  /** The email address of the user who initiated this operation. */
+  user?: string | undefined;
   /** The context for pre-check major version upgrade operation, if applicable. This field is only populated when the operation_type is PRE_CHECK_MAJOR_VERSION_UPGRADE. The PreCheckMajorVersionUpgradeContext message itself contains the details for that pre-check, such as the target database version for the upgrade and the results of the check (including any warnings or errors found). */
   preCheckMajorVersionUpgradeContext?: PreCheckMajorVersionUpgradeContext | undefined;
-  /** The time this operation was enqueued in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
-  insertTime?: string | undefined;
-  /** Optional. The sub operation based on the operation type. */
-  subOperationType?: SqlSubOperationType | undefined;
-  /** The type of the operation. Valid values are: * `CREATE` * `DELETE` * `UPDATE` * `RESTART` * `IMPORT` * `EXPORT` * `BACKUP_VOLUME` * `RESTORE_VOLUME` * `CREATE_USER` * `DELETE_USER` * `CREATE_DATABASE` * `DELETE_DATABASE` */
-  operationType?: OperationOperationTypeEnum | undefined;
+  /** The context for the `StopWorkloadReplay` operation, which contains details about stopping the execution of a captured workload (recorded read and write SQL queries) on a replay instance. */
+  stopWorkloadReplayContext?: StopWorkloadReplayContext | undefined;
+  /** The context for the `StopWorkloadCapture` operation, which contains details to stop recording the workload (SQL queries) on a Cloud SQL instance. */
+  stopWorkloadCaptureContext?: StopWorkloadCaptureContext | undefined;
+  /** This is always `sql#operation`. */
+  kind?: string | undefined;
+  /** The context for export operation, if applicable. */
+  exportContext?: ExportContext | undefined;
   /** Name of the resource on which this operation runs. */
   targetId?: string | undefined;
+  /** The context for the `StartWorkloadCapture` operation, which contains details to start recording the workload (SQL queries) on a Cloud SQL instance. */
+  startWorkloadCaptureContext?: StartWorkloadCaptureContext | undefined;
+  /** The URI of this resource. */
+  selfLink?: string | undefined;
+  /** The context for import operation, if applicable. */
+  importContext?: ImportContext | undefined;
+  /** The project ID of the target instance related to this operation. */
+  targetProject?: string | undefined;
+  /** The status of an operation. */
+  status?: OperationStatusEnum | undefined;
+  /** The time this operation was enqueued in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
+  insertTime?: string | undefined;
+  /** The type of the operation. Valid values are: * `CREATE` * `DELETE` * `UPDATE` * `RESTART` * `IMPORT` * `EXPORT` * `BACKUP_VOLUME` * `RESTORE_VOLUME` * `CREATE_USER` * `DELETE_USER` * `CREATE_DATABASE` * `DELETE_DATABASE` */
+  operationType?: OperationOperationTypeEnum | undefined;
+  /** An identifier that uniquely identifies the operation. You can use this identifier to retrieve the Operations resource that has information about the operation. */
+  name?: string | undefined;
+  /** Optional. The sub operation based on the operation type. */
+  subOperationType?: SqlSubOperationType | undefined;
+  /** The time this operation actually started in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
+  startTime?: string | undefined;
+  /** If errors occurred during processing of this operation, this field will be populated. */
+  error?: OperationErrors | undefined;
+  /** The time this operation finished in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
+  endTime?: string | undefined;
+  /** The context for the `StartWorkloadReplay` operation, which contains details about starting the execution of a captured workload (recorded read and write SQL queries) on a replay instance (the Cloud SQL instance where the recorded SQL queries are executed). */
+  startWorkloadReplayContext?: StartWorkloadReplayContext | undefined;
+  /** The context for backup operation, if applicable. */
+  backupContext?: BackupContext | undefined;
+  /** The context for acquire SSRS lease operation, if applicable. */
+  acquireSsrsLeaseContext?: AcquireSsrsLeaseContext | undefined;
   targetLink?: string | undefined;
   /** An Admin API warning message. */
   apiWarning?: ApiWarning | undefined;
-  /** The context for the `StartWorkloadReplay` operation, which contains details about starting the execution of a captured workload (recorded read and write SQL queries) on a replay instance (the Cloud SQL instance where the recorded SQL queries are executed). */
-  startWorkloadReplayContext?: StartWorkloadReplayContext | undefined;
-  /** The context for the `StopWorkloadReplay` operation, which contains details about stopping the execution of a captured workload (recorded read and write SQL queries) on a replay instance. */
-  stopWorkloadReplayContext?: StopWorkloadReplayContext | undefined;
-  /** The context for backup operation, if applicable. */
-  backupContext?: BackupContext | undefined;
-  /** The time this operation actually started in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
-  startTime?: string | undefined;
-  /** The context for export operation, if applicable. */
-  exportContext?: ExportContext | undefined;
-  /** The URI of this resource. */
-  selfLink?: string | undefined;
-  /** This is always `sql#operation`. */
-  kind?: string | undefined;
-  /** The context for acquire SSRS lease operation, if applicable. */
-  acquireSsrsLeaseContext?: AcquireSsrsLeaseContext | undefined;
-  /** The email address of the user who initiated this operation. */
-  user?: string | undefined;
-  /** The context for import operation, if applicable. */
-  importContext?: ImportContext | undefined;
-  /** An identifier that uniquely identifies the operation. You can use this identifier to retrieve the Operations resource that has information about the operation. */
-  name?: string | undefined;
-  /** The status of an operation. */
-  status?: OperationStatusEnum | undefined;
-  /** The context for the `StopWorkloadCapture` operation, which contains details to stop recording the workload (SQL queries) on a Cloud SQL instance. */
-  stopWorkloadCaptureContext?: StopWorkloadCaptureContext | undefined;
-  /** The time this operation finished in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
-  endTime?: string | undefined;
-  /** The context for the `StartWorkloadCapture` operation, which contains details to start recording the workload (SQL queries) on a Cloud SQL instance. */
-  startWorkloadCaptureContext?: StartWorkloadCaptureContext | undefined;
-  /** The project ID of the target instance related to this operation. */
-  targetProject?: string | undefined;
-  /** If errors occurred during processing of this operation, this field will be populated. */
-  error?: OperationErrors | undefined;
 }
 export interface AddServerCaInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -628,56 +628,56 @@ export interface AddServerCertificateInstancesRequest {
   fields?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 export interface CancelOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Project ID of the project that contains the instance. */
+  project: string;
   /** Instance operation ID. */
   operation: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 /** Binary log coordinates. */
 export interface BinLogCoordinates {
-  /** Name of the binary log file for a Cloud SQL instance. */
-  binLogFileName?: string | undefined;
-  /** Position (offset) within the binary log file. */
-  binLogPosition?: string | undefined;
   /** This is always `sql#binLogCoordinates`. */
   kind?: string | undefined;
+  /** Position (offset) within the binary log file. */
+  binLogPosition?: string | undefined;
+  /** Name of the binary log file for a Cloud SQL instance. */
+  binLogFileName?: string | undefined;
 }
 /** Database instance clone context. */
 export interface CloneContext {
-  /** Optional. The project ID of the destination project where the cloned instance will be created. To perform a cross-project clone, this field is required. If not specified, the clone is created in the same project as the source instance. */
-  destinationProject?: string | undefined;
-  /** Name of the Cloud SQL instance to be created as a clone. */
-  destinationInstanceName?: string | undefined;
-  /** Reserved for future use. */
-  pitrTimestampMs?: string | undefined;
-  /** The timestamp used to identify the time when the source instance is deleted. If this instance is deleted, then you must set the timestamp. */
-  sourceInstanceDeletionTime?: string | undefined;
-  /** Optional. Copy clone and point-in-time recovery clone of an instance to the specified zone. If no zone is specified, clone to the same primary zone as the source instance. */
-  preferredZone?: string | undefined;
-  /** (SQL Server only) Clone only the specified databases from the source instance. Clone all databases if empty. */
-  databaseNames?: StringList | undefined;
-  /** The name of the allocated ip range for the private ip Cloud SQL instance. For example: "google-managed-services-default". If set, the cloned instance ip will be created in the allocated range. The range name must comply with [RFC 1035](https://tools.ietf.org/html/rfc1035). Specifically, the name must be 1-63 characters long and match the regular expression [a-z]([-a-z0-9]*[a-z0-9])?. Reserved for future use. */
-  allocatedIpRange?: string | undefined;
   /** This is always `sql#cloneContext`. */
   kind?: string | undefined;
+  /** (SQL Server only) Clone only the specified databases from the source instance. Clone all databases if empty. */
+  databaseNames?: StringList | undefined;
+  /** The timestamp used to identify the time when the source instance is deleted. If this instance is deleted, then you must set the timestamp. */
+  sourceInstanceDeletionTime?: string | undefined;
+  /** Reserved for future use. */
+  pitrTimestampMs?: string | undefined;
+  /** The name of the allocated ip range for the private ip Cloud SQL instance. For example: "google-managed-services-default". If set, the cloned instance ip will be created in the allocated range. The range name must comply with [RFC 1035](https://tools.ietf.org/html/rfc1035). Specifically, the name must be 1-63 characters long and match the regular expression [a-z]([-a-z0-9]*[a-z0-9])?. Reserved for future use. */
+  allocatedIpRange?: string | undefined;
+  /** Timestamp, if specified, identifies the time to which the source instance is cloned. */
+  pointInTime?: string | undefined;
+  /** Optional. The project ID of the destination project where the cloned instance will be created. To perform a cross-project clone, this field is required. If not specified, the clone is created in the same project as the source instance. */
+  destinationProject?: string | undefined;
+  /** Optional. Copy clone and point-in-time recovery clone of an instance to the specified zone. If no zone is specified, clone to the same primary zone as the source instance. */
+  preferredZone?: string | undefined;
+  /** Name of the Cloud SQL instance to be created as a clone. */
+  destinationInstanceName?: string | undefined;
   /** Binary log coordinates, if specified, identify the position up to which the source instance is cloned. If not specified, the source instance is cloned up to the most recent binary log coordinates. */
   binLogCoordinates?: BinLogCoordinates | undefined;
   /** Optional. Copy clone and point-in-time recovery clone of a regional instance in the specified zones. If not specified, clone to the same secondary zone as the source instance. This value cannot be the same as the preferred_zone field. */
   preferredSecondaryZone?: string | undefined;
-  /** Timestamp, if specified, identifies the time to which the source instance is cloned. */
-  pointInTime?: string | undefined;
   /** Optional. The fully qualified URI of the VPC network to which the cloned instance will be connected via private services access for private IP. For example:`projects/my-network-project/global/networks/my-network`. This field is only required for cross-project cloning. */
   destinationNetwork?: string | undefined;
 }
@@ -689,41 +689,20 @@ export interface InstancesCloneRequest {
 export interface CloneInstancesRequest extends InstancesCloneRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the Cloud SQL instance to be cloned (source). This does not include the project ID. */
+  instance: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Project ID of the source Cloud SQL instance. */
   project: string;
-  /** The ID of the Cloud SQL instance to be cloned (source). This does not include the project ID. */
-  instance: string;
 }
 export interface ConnectResolveRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  dnsName: string;
   /** Required. The region of the instance. */
   location: string;
-}
-/** SslCerts Resource */
-export interface SslCert {
-  /** The time when the certificate was created in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
-  createTime?: string | undefined;
-  /** This is always `sql#sslCert`. */
-  kind?: string | undefined;
-  /** PEM representation. */
-  cert?: string | undefined;
-  /** Sha1 Fingerprint. */
-  sha1Fingerprint?: string | undefined;
-  /** The time when the certificate expires in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
-  expirationTime?: string | undefined;
-  /** The URI of this resource. */
-  selfLink?: string | undefined;
-  /** Serial number, as extracted from the certificate. */
-  certSerialNumber?: string | undefined;
-  /** User supplied name. Constrained to [a-zA-Z.-_ ]+. */
-  commonName?: string | undefined;
-  /** Name of the database instance. */
-  instance?: string | undefined;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  dnsName: string;
 }
 export type ConnectSettingsDatabaseVersionEnum =
   | "SQL_DATABASE_VERSION_UNSPECIFIED"
@@ -782,6 +761,43 @@ export type ConnectSettingsDatabaseVersionEnum =
   | "SQLSERVER_2025_STANDARD"
   | "SQLSERVER_2025_ENTERPRISE"
   | "SQLSERVER_2025_EXPRESS";
+export type ConnectSettingsServerCaModeEnum =
+  | "CA_MODE_UNSPECIFIED"
+  | "GOOGLE_MANAGED_INTERNAL_CA"
+  | "GOOGLE_MANAGED_CAS_CA"
+  | "CUSTOMER_MANAGED_CAS_CA";
+export type ConnectSettingsBackendTypeEnum =
+  | "SQL_BACKEND_TYPE_UNSPECIFIED"
+  | "FIRST_GEN"
+  | "SECOND_GEN"
+  | "EXTERNAL";
+export type ConnectSettingsMdxProtocolSupportItemEnum =
+  | "MDX_PROTOCOL_SUPPORT_UNSPECIFIED"
+  | "CLIENT_PROTOCOL_TYPE";
+export type ConnectSettingsMdxProtocolSupportItemEnumList =
+  Array<ConnectSettingsMdxProtocolSupportItemEnum>;
+export type DnsNameMappingRecordManagerEnum =
+  | "RECORD_MANAGER_UNSPECIFIED"
+  | "CUSTOMER"
+  | "CLOUD_SQL_AUTOMATION";
+export type DnsNameMappingConnectionTypeEnum =
+  | "CONNECTION_TYPE_UNSPECIFIED"
+  | "PUBLIC"
+  | "PRIVATE_SERVICES_ACCESS"
+  | "PRIVATE_SERVICE_CONNECT";
+export type DnsNameMappingDnsScopeEnum = "DNS_SCOPE_UNSPECIFIED" | "INSTANCE" | "CLUSTER";
+/** DNS metadata. */
+export interface DnsNameMapping {
+  /** Output only. The manager for this DNS record. */
+  recordManager?: DnsNameMappingRecordManagerEnum | (string & {}) | undefined;
+  /** Output only. The DNS name. */
+  name?: string | undefined;
+  /** Output only. The connection type of the DNS name. */
+  connectionType?: DnsNameMappingConnectionTypeEnum | (string & {}) | undefined;
+  /** Output only. The scope that the DNS name applies to. */
+  dnsScope?: DnsNameMappingDnsScopeEnum | (string & {}) | undefined;
+}
+export type DnsNameMappingList = Array<DnsNameMapping>;
 export type IpMappingTypeEnum =
   | "SQL_IP_ADDRESS_TYPE_UNSPECIFIED"
   | "PRIMARY"
@@ -792,1167 +808,86 @@ export type IpMappingTypeEnum =
 export interface IpMapping {
   /** The type of this IP address. A `PRIMARY` address is a public address that can accept incoming connections. A `PRIVATE` address is a private address that can accept incoming connections. An `OUTGOING` address is the source address of connections originating from the instance, if supported. */
   type?: IpMappingTypeEnum | (string & {}) | undefined;
-  /** The due time for this IP to be retired in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. This field is only available when the IP is scheduled to be retired. */
-  timeToRetire?: string | undefined;
   /** The IP address assigned. */
   ipAddress?: string | undefined;
+  /** The due time for this IP to be retired in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. This field is only available when the IP is scheduled to be retired. */
+  timeToRetire?: string | undefined;
 }
 export type IpMappingList = Array<IpMapping>;
-export type ConnectSettingsMdxProtocolSupportItemEnum =
-  | "MDX_PROTOCOL_SUPPORT_UNSPECIFIED"
-  | "CLIENT_PROTOCOL_TYPE";
-export type ConnectSettingsMdxProtocolSupportItemEnumList =
-  Array<ConnectSettingsMdxProtocolSupportItemEnum>;
-export type ConnectSettingsServerCaModeEnum =
-  | "CA_MODE_UNSPECIFIED"
-  | "GOOGLE_MANAGED_INTERNAL_CA"
-  | "GOOGLE_MANAGED_CAS_CA"
-  | "CUSTOMER_MANAGED_CAS_CA";
-export type DnsNameMappingConnectionTypeEnum =
-  | "CONNECTION_TYPE_UNSPECIFIED"
-  | "PUBLIC"
-  | "PRIVATE_SERVICES_ACCESS"
-  | "PRIVATE_SERVICE_CONNECT";
-export type DnsNameMappingRecordManagerEnum =
-  | "RECORD_MANAGER_UNSPECIFIED"
-  | "CUSTOMER"
-  | "CLOUD_SQL_AUTOMATION";
-export type DnsNameMappingDnsScopeEnum = "DNS_SCOPE_UNSPECIFIED" | "INSTANCE" | "CLUSTER";
-/** DNS metadata. */
-export interface DnsNameMapping {
-  /** Output only. The DNS name. */
-  name?: string | undefined;
-  /** Output only. The connection type of the DNS name. */
-  connectionType?: DnsNameMappingConnectionTypeEnum | (string & {}) | undefined;
-  /** Output only. The manager for this DNS record. */
-  recordManager?: DnsNameMappingRecordManagerEnum | (string & {}) | undefined;
-  /** Output only. The scope that the DNS name applies to. */
-  dnsScope?: DnsNameMappingDnsScopeEnum | (string & {}) | undefined;
-}
-export type DnsNameMappingList = Array<DnsNameMapping>;
 /** Details of a single read pool node of a read pool. */
 export interface ConnectPoolNodeConfig {
-  /** Output only. Mappings containing IP addresses that can be used to connect to the read pool node. */
-  ipAddresses?: IpMappingList | undefined;
   /** Output only. The DNS name of the read pool node. */
   dnsName?: string | undefined;
-  /** Output only. The name of the read pool node. Doesn't include the project ID. */
-  name?: string | undefined;
+  /** Output only. Mappings containing IP addresses that can be used to connect to the read pool node. */
+  ipAddresses?: IpMappingList | undefined;
   /** Output only. The list of DNS names used by this read pool node. */
   dnsNames?: DnsNameMappingList | undefined;
+  /** Output only. The name of the read pool node. Doesn't include the project ID. */
+  name?: string | undefined;
 }
 export type ConnectPoolNodeConfigList = Array<ConnectPoolNodeConfig>;
-export type ConnectSettingsBackendTypeEnum =
-  | "SQL_BACKEND_TYPE_UNSPECIFIED"
-  | "FIRST_GEN"
-  | "SECOND_GEN"
-  | "EXTERNAL";
+/** SslCerts Resource */
+export interface SslCert {
+  /** The time when the certificate expires in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
+  expirationTime?: string | undefined;
+  /** PEM representation. */
+  cert?: string | undefined;
+  /** Name of the database instance. */
+  instance?: string | undefined;
+  /** Serial number, as extracted from the certificate. */
+  certSerialNumber?: string | undefined;
+  /** Sha1 Fingerprint. */
+  sha1Fingerprint?: string | undefined;
+  /** The URI of this resource. */
+  selfLink?: string | undefined;
+  /** User supplied name. Constrained to [a-zA-Z.-_ ]+. */
+  commonName?: string | undefined;
+  /** This is always `sql#sslCert`. */
+  kind?: string | undefined;
+  /** The time when the certificate was created in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
+  createTime?: string | undefined;
+}
 /** Connect settings retrieval response. */
 export interface ConnectSettings {
-  /** SSL configuration. */
-  serverCaCert?: SslCert | undefined;
-  /** The database engine type and version. The `databaseVersion` field cannot be changed after instance creation. MySQL instances: `MYSQL_8_0`, `MYSQL_5_7` (default), or `MYSQL_5_6`. PostgreSQL instances: `POSTGRES_9_6`, `POSTGRES_10`, `POSTGRES_11` or `POSTGRES_12` (default), `POSTGRES_13`, or `POSTGRES_14`. SQL Server instances: `SQLSERVER_2017_STANDARD` (default), `SQLSERVER_2017_ENTERPRISE`, `SQLSERVER_2017_EXPRESS`, `SQLSERVER_2017_WEB`, `SQLSERVER_2019_STANDARD`, `SQLSERVER_2019_ENTERPRISE`, `SQLSERVER_2019_EXPRESS`, or `SQLSERVER_2019_WEB`. */
-  databaseVersion?: ConnectSettingsDatabaseVersionEnum | undefined;
   /** The dns name of the instance. */
   dnsName?: string | undefined;
-  /** The assigned IP addresses for the instance. */
-  ipAddresses?: IpMappingList | undefined;
-  /** The cloud region for the instance. e.g. `us-central1`, `europe-west1`. The region cannot be changed after instance creation. */
-  region?: string | undefined;
-  /** Optional. Output only. Connection name of the Cloud SQL instance used in connection strings, in the format project:region:instance. */
-  connectionName?: string | undefined;
-  /** Whether PSC connectivity is enabled for this instance. */
-  pscEnabled?: boolean | undefined;
-  /** The number of read pool nodes in a read pool. */
-  nodeCount?: number | undefined;
-  /** Custom subject alternative names for the server certificate. */
-  customSubjectAlternativeNames?: StringList | undefined;
-  /** Optional. Output only. mdx_protocol_support controls how the client uses metadata exchange when connecting to the instance. The values in the list representing parts of the MDX protocol that are supported by this instance. When the list is empty, the instance does not support MDX, so the client must not send an MDX request. The default is empty. */
-  mdxProtocolSupport?: ConnectSettingsMdxProtocolSupportItemEnumList | undefined;
-  /** Specify what type of CA is used for the server certificate. */
-  serverCaMode?: ConnectSettingsServerCaModeEnum | undefined;
-  /** Output only. Entries containing information about each read pool node of the read pool. */
-  nodes?: ConnectPoolNodeConfigList | undefined;
-  /** `SECOND_GEN`: Cloud SQL database instance. `EXTERNAL`: A database server that is not managed by Google. This property is read-only; use the `tier` property in the `settings` object to determine the database type. */
-  backendType?: ConnectSettingsBackendTypeEnum | undefined;
+  /** The database engine type and version. The `databaseVersion` field cannot be changed after instance creation. MySQL instances: `MYSQL_8_0`, `MYSQL_5_7` (default), or `MYSQL_5_6`. PostgreSQL instances: `POSTGRES_9_6`, `POSTGRES_10`, `POSTGRES_11` or `POSTGRES_12` (default), `POSTGRES_13`, or `POSTGRES_14`. SQL Server instances: `SQLSERVER_2017_STANDARD` (default), `SQLSERVER_2017_ENTERPRISE`, `SQLSERVER_2017_EXPRESS`, `SQLSERVER_2017_WEB`, `SQLSERVER_2019_STANDARD`, `SQLSERVER_2019_ENTERPRISE`, `SQLSERVER_2019_EXPRESS`, or `SQLSERVER_2019_WEB`. */
+  databaseVersion?: ConnectSettingsDatabaseVersionEnum | undefined;
   /** This is always `sql#connectSettings`. */
   kind?: string | undefined;
+  /** Specify what type of CA is used for the server certificate. */
+  serverCaMode?: ConnectSettingsServerCaModeEnum | undefined;
+  /** `SECOND_GEN`: Cloud SQL database instance. `EXTERNAL`: A database server that is not managed by Google. This property is read-only; use the `tier` property in the `settings` object to determine the database type. */
+  backendType?: ConnectSettingsBackendTypeEnum | undefined;
+  /** The number of read pool nodes in a read pool. */
+  nodeCount?: number | undefined;
+  /** Optional. Output only. mdx_protocol_support controls how the client uses metadata exchange when connecting to the instance. The values in the list representing parts of the MDX protocol that are supported by this instance. When the list is empty, the instance does not support MDX, so the client must not send an MDX request. The default is empty. */
+  mdxProtocolSupport?: ConnectSettingsMdxProtocolSupportItemEnumList | undefined;
+  /** Optional. Output only. Connection name of the Cloud SQL instance used in connection strings, in the format project:region:instance. */
+  connectionName?: string | undefined;
   /** Output only. The list of DNS names used by this instance. */
   dnsNames?: DnsNameMappingList | undefined;
+  /** Output only. Entries containing information about each read pool node of the read pool. */
+  nodes?: ConnectPoolNodeConfigList | undefined;
+  /** The assigned IP addresses for the instance. */
+  ipAddresses?: IpMappingList | undefined;
+  /** Custom subject alternative names for the server certificate. */
+  customSubjectAlternativeNames?: StringList | undefined;
+  /** SSL configuration. */
+  serverCaCert?: SslCert | undefined;
+  /** Whether PSC connectivity is enabled for this instance. */
+  pscEnabled?: boolean | undefined;
+  /** The cloud region for the instance. e.g. `us-central1`, `europe-west1`. The region cannot be changed after instance creation. */
+  region?: string | undefined;
 }
 export type BackupBackupKindEnum = "SQL_BACKUP_KIND_UNSPECIFIED" | "SNAPSHOT" | "PHYSICAL";
 /** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
 export interface Interval {
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
   /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
   endTime?: string | undefined;
-}
-export type SqlOutOfDiskReportSqlOutOfDiskStateEnum =
-  | "SQL_OUT_OF_DISK_STATE_UNSPECIFIED"
-  | "NORMAL"
-  | "SOFT_SHUTDOWN";
-/** This message wraps up the information written by out-of-disk detection job. */
-export interface SqlOutOfDiskReport {
-  /** The minimum recommended increase size in GigaBytes This field is consumed by the frontend * Writers: * the proactive database wellness job for OOD. * Readers: */
-  sqlMinRecommendedIncreaseSizeGb?: number | undefined;
-  /** This field represents the state generated by the proactive database wellness job for OutOfDisk issues. * Writers: * the proactive database wellness job for OOD. * Readers: * the proactive database wellness job */
-  sqlOutOfDiskState?: SqlOutOfDiskReportSqlOutOfDiskStateEnum | (string & {}) | undefined;
-}
-/** Any scheduled maintenance for this instance. */
-export interface SqlScheduledMaintenance {
-  /** The start time of any upcoming scheduled maintenance for this instance. */
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
   startTime?: string | undefined;
-  /** Maintenance cannot be rescheduled to start beyond this deadline. */
-  scheduleDeadlineTime?: string | undefined;
-  /** If the scheduled maintenance can be rescheduled. */
-  canReschedule?: boolean | undefined;
-  canDefer?: boolean | undefined;
 }
-export type DatabaseInstanceDatabaseCenterIntegrationEnum =
-  | "DATABASE_CENTER_INTEGRATION_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED";
-export interface DatabaseInstanceFailoverReplica {
-  /** The availability status of the failover replica. A false status indicates that the failover replica is out of sync. The primary instance can only failover to the failover replica when the status is true. */
-  available?: boolean | undefined;
-  /** The name of the failover replica. If specified at instance creation, a failover replica is created for the instance. The name doesn't include the project ID. */
-  name?: string | undefined;
-}
-export type DatabaseInstanceSqlNetworkArchitectureEnum =
-  | "SQL_NETWORK_ARCHITECTURE_UNSPECIFIED"
-  | "NEW_NETWORK_ARCHITECTURE"
-  | "OLD_NETWORK_ARCHITECTURE";
-export type DatabaseInstanceInstanceTypeEnum =
-  | "SQL_INSTANCE_TYPE_UNSPECIFIED"
-  | "CLOUD_SQL_INSTANCE"
-  | "ON_PREMISES_INSTANCE"
-  | "READ_REPLICA_INSTANCE"
-  | "READ_POOL_INSTANCE"
-  | "GREEN_INSTANCE";
-/** Reference to another Cloud SQL instance. */
-export interface InstanceReference {
-  /** The region of the Cloud SQL instance being referenced. */
-  region?: string | undefined;
-  /** The project ID of the Cloud SQL instance being referenced. The default is the same project ID as the instance references it. */
-  project?: string | undefined;
-  /** The name of the Cloud SQL instance being referenced. This does not include the project ID. */
-  name?: string | undefined;
-}
-/** The source instance for the Blue-Green deployment. */
-export interface SourceRole {
-  /** Output only. The target instance paired with this source instance in a blue-green deployment. */
-  targetId?: InstanceReference | undefined;
-}
-export type BlueGreenDeploymentInfoStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PRE_SWITCHOVER"
-  | "POST_SWITCHOVER";
-/** The target instance for the Blue-Green deployment. */
-export interface TargetRole {
-  /** Output only. The source instance paired with this target instance in a blue-green deployment. */
-  sourceId?: InstanceReference | undefined;
-}
-/** Blue-green deployment metadata for a database instance. In a blue-green deployment, we maintain two environments, one of which is live. This message contains details about the blue-green deployment. */
-export interface BlueGreenDeploymentInfo {
-  /** Output only. The resource ID of the blue-green deployment. */
-  deploymentId?: string | undefined;
-  /** Output only. The source instance for the Blue-Green deployment. */
-  source?: SourceRole | undefined;
-  /** Output only. The current state of blue-green-deployment for UI tags */
-  state?: BlueGreenDeploymentInfoStateEnum | (string & {}) | undefined;
-  /** Output only. The target instance for the Blue-Green deployment. */
-  target?: TargetRole | undefined;
-}
-/** Disk encryption status for an instance. */
-export interface DiskEncryptionStatus {
-  /** KMS key version used to encrypt the Cloud SQL instance resource */
-  kmsKeyVersionName?: string | undefined;
-  /** This is always `sql#diskEncryptionStatus`. */
-  kind?: string | undefined;
-}
-/** Read-replica configuration specific to MySQL databases. */
-export interface MySqlReplicaConfiguration {
-  /** Seconds to wait between connect retries. MySQL's default is 60 seconds. */
-  connectRetryInterval?: number | undefined;
-  /** PEM representation of the replica's x509 certificate. */
-  clientCertificate?: string | undefined;
-  /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. */
-  clientKey?: string | undefined;
-  /** Interval in milliseconds between replication heartbeats. */
-  masterHeartbeatPeriod?: string | undefined;
-  /** Whether or not to check the primary instance's Common Name value in the certificate that it sends during the SSL handshake. */
-  verifyServerCertificate?: boolean | undefined;
-  /** Path to a SQL dump file in Google Cloud Storage from which the replica instance is to be created. The URI is in the form gs://bucketName/fileName. Compressed gzip files (.gz) are also supported. Dumps have the binlog co-ordinates from which replication begins. This can be accomplished by setting --master-data to 1 when using mysqldump. */
-  dumpFilePath?: string | undefined;
-  /** PEM representation of the trusted CA's x509 certificate. */
-  caCertificate?: string | undefined;
-  /** The password for the replication connection. */
-  password?: Redacted.Redacted<string> | undefined;
-  /** A list of permissible ciphers to use for SSL encryption. */
-  sslCipher?: string | undefined;
-  /** This is always `sql#mysqlReplicaConfiguration`. */
-  kind?: string | undefined;
-  /** The username for the replication connection. */
-  username?: string | undefined;
-}
-/** Read-replica configuration for connecting to the primary instance. */
-export interface ReplicaConfiguration {
-  /** This is always `sql#replicaConfiguration`. */
-  kind?: string | undefined;
-  /** MySQL specific configuration when replicating from a MySQL on-premises primary instance. Replication configuration information such as the username, password, certificates, and keys are not stored in the instance metadata. The configuration information is used only to set up the replication connection and is stored by MySQL in a file named `master.info` in the data directory. */
-  mysqlReplicaConfiguration?: MySqlReplicaConfiguration | undefined;
-  /** Optional. Specifies if a SQL Server replica is a cascadable replica. A cascadable replica is a SQL Server cross region replica that supports replica(s) under it. */
-  cascadableReplica?: boolean | undefined;
-  /** Specifies if the replica is the failover target. If the field is set to `true` the replica will be designated as a failover replica. In case the primary instance fails, the replica instance will be promoted as the new primary instance. Only one replica can be specified as failover target, and the replica has to be in different zone with the primary instance. */
-  failoverTarget?: boolean | undefined;
-}
-export type WorkloadCaptureConfigStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "RUNNING"
-  | "COMPLETED"
-  | "FAILED"
-  | "TERMINATED";
-export type WorkloadCaptureConfigCaptureModeEnum =
-  | "CAPTURE_MODE_UNSPECIFIED"
-  | "CAPTURE_ONLY"
-  | "CAPTURE_AND_LIVE_REPLAY";
-/** The workload capture configuration for a Cloud SQL primary instance. */
-export interface WorkloadCaptureConfig {
-  /** Output only. The name of the replay instance, excluding the project ID, if live replay is enabled. */
-  replayInstance?: string | undefined;
-  /** Output only. The state of the workload capture. */
-  state?: WorkloadCaptureConfigStateEnum | (string & {}) | undefined;
-  /** Output only. The ID of the captured workload. */
-  workloadId?: string | undefined;
-  /** Output only. The mode of the workload capture. */
-  captureMode?: WorkloadCaptureConfigCaptureModeEnum | (string & {}) | undefined;
-  /** Output only. The end time of the workload capture. This field is unset while the capture is running. */
-  endTime?: string | undefined;
-  /** Output only. The retention period in days for the captured workload. */
-  retentionDays?: number | undefined;
-  /** Output only. The start time of the workload capture. */
-  startTime?: string | undefined;
-  /** Output only. The maximum duration for this workload capture. */
-  maxCaptureDuration?: string | undefined;
-  /** Output only. The base backup ID associated with the workload capture. */
-  backupId?: string | undefined;
-}
-/** A primary instance and disaster recovery (DR) replica pair. A DR replica is a cross-region replica that you designate for failover in the event that the primary instance has regional failure. Applicable to MySQL and PostgreSQL. */
-export interface ReplicationCluster {
-  /** Output only. Read-only field that indicates whether the replica is a DR replica. This field is not set if the instance is a primary instance. */
-  drReplica?: boolean | undefined;
-  /** Output only. If set, this field indicates this instance has a private service access (PSA) DNS endpoint that is pointing to the primary instance of the cluster. If this instance is the primary, then the DNS endpoint points to this instance. After a switchover or replica failover operation, this DNS endpoint points to the promoted instance. This is a read-only field, returned to the user as information. This field can exist even if a standalone instance doesn't have a DR replica yet or the DR replica is deleted. */
-  psaWriteEndpoint?: string | undefined;
-  /** Optional. If the instance is a primary instance, then this field identifies the disaster recovery (DR) replica. A DR replica is an optional configuration for Enterprise Plus edition instances. If the instance is a read replica, then the field is not set. Set this field to a replica name to designate a DR replica for a primary instance. Remove the replica name to remove the DR replica designation. */
-  failoverDrReplicaName?: string | undefined;
-}
-export type DatabaseInstanceStateEnum =
-  | "SQL_INSTANCE_STATE_UNSPECIFIED"
-  | "RUNNABLE"
-  | "SUSPENDED"
-  | "PENDING_DELETE"
-  | "PENDING_CREATE"
-  | "MAINTENANCE"
-  | "FAILED"
-  | "ONLINE_MAINTENANCE"
-  | "REPAIRING";
-export type DatabaseInstanceSuspensionReasonItemEnum =
-  | "SQL_SUSPENSION_REASON_UNSPECIFIED"
-  | "BILLING_ISSUE"
-  | "LEGAL_ISSUE"
-  | "OPERATIONAL_ISSUE"
-  | "KMS_KEY_ISSUE"
-  | "PROJECT_ABUSE";
-export type DatabaseInstanceSuspensionReasonItemEnumList = Array<
-  DatabaseInstanceSuspensionReasonItemEnum | (string & {})
->;
-export type SqlActiveDirectoryConfigModeEnum =
-  | "ACTIVE_DIRECTORY_MODE_UNSPECIFIED"
-  | "MANAGED_ACTIVE_DIRECTORY"
-  | "SELF_MANAGED_ACTIVE_DIRECTORY"
-  | "CUSTOMER_MANAGED_ACTIVE_DIRECTORY";
-/** Active Directory configuration, relevant only for Cloud SQL for SQL Server. */
-export interface SqlActiveDirectoryConfig {
-  /** Optional. The organizational unit distinguished name. This is the full hierarchical path to the organizational unit. */
-  organizationalUnit?: string | undefined;
-  /** This is always sql#activeDirectoryConfig. */
-  kind?: string | undefined;
-  /** Optional. Domain controller IPv4 addresses used to bootstrap Active Directory. */
-  dnsServers?: StringList | undefined;
-  /** The name of the domain (e.g., mydomain.com). */
-  domain?: string | undefined;
-  /** Optional. The secret manager key storing the administrator credential. (e.g., projects/{project}/secrets/{secret}). */
-  adminCredentialSecretName?: string | undefined;
-  /** Optional. The mode of the Active Directory configuration. */
-  mode?: SqlActiveDirectoryConfigModeEnum | (string & {}) | undefined;
-}
-/** Database flags for Cloud SQL instances. */
-export interface DatabaseFlags {
-  /** The value of the flag. Boolean flags are set to `on` for true and `off` for false. This field must be omitted if the flag doesn't take a value. */
-  value?: string | undefined;
-  /** The name of the flag. These flags are passed at instance startup, so include both server options and system variables. Flags are specified with underscores, not hyphens. For more information, see [Configuring Database Flags](https://cloud.google.com/sql/docs/mysql/flags) in the Cloud SQL documentation. */
-  name?: string | undefined;
-}
-export type DatabaseFlagsList = Array<DatabaseFlags>;
-/** Target metric for read pool auto scaling. */
-export interface TargetMetric {
-  /** The target value for the metric. */
-  targetValue?: number | undefined;
-  /** The metric name to be used for auto scaling. */
-  metric?: string | undefined;
-}
-export type TargetMetricList = Array<TargetMetric>;
-/** The read pool auto-scale configuration. */
-export interface ReadPoolAutoScaleConfig {
-  /** Optional. Target metrics for read pool auto scaling. */
-  targetMetrics?: TargetMetricList | undefined;
-  /** The cooldown period for scale out operations. */
-  scaleOutCooldownSeconds?: number | undefined;
-  /** Indicates whether read pool auto scaling is enabled. */
-  enabled?: boolean | undefined;
-  /** The cooldown period for scale in operations. */
-  scaleInCooldownSeconds?: number | undefined;
-  /** Maximum number of read pool nodes to be maintained. */
-  maxNodeCount?: number | undefined;
-  /** Indicates whether read pool auto scaling supports scale in operations (removing nodes). */
-  disableScaleIn?: boolean | undefined;
-  /** Minimum number of read pool nodes to be maintained. */
-  minNodeCount?: number | undefined;
-}
-export type SettingsConnectorEnforcementEnum =
-  | "CONNECTOR_ENFORCEMENT_UNSPECIFIED"
-  | "NOT_REQUIRED"
-  | "REQUIRED";
-export type SettingsMsdtcRpcAuthModeEnum =
-  | "MSDTC_RPC_AUTH_MODE_UNSPECIFIED"
-  | "ALLOW_ONLY_SECURE_RPC_CALLS"
-  | "FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY"
-  | "TURN_OFF_RPC_SECURITY";
-/** Insights configuration. This specifies when Cloud SQL Insights feature is enabled and optional configuration. */
-export interface InsightsConfig {
-  /** Maximum query length stored in bytes. Default value: 1024 bytes. Range: 256-4500 bytes. Query lengths greater than this field value will be truncated to this value. When unset, query length will be the default value. Changing query length will restart the database. */
-  queryStringLength?: number | undefined;
-  /** Number of query execution plans captured by Insights per minute for all queries combined. Default is 5. */
-  queryPlansPerMinute?: number | undefined;
-  /** Whether Query Insights will record client address when enabled. */
-  recordClientAddress?: boolean | undefined;
-  /** Whether Query Insights will record application tags from query when enabled. */
-  recordApplicationTags?: boolean | undefined;
-  /** Optional. Whether enhanced query insights feature is enabled. */
-  enhancedQueryInsightsEnabled?: boolean | undefined;
-  /** Whether Query Insights feature is enabled. */
-  queryInsightsEnabled?: boolean | undefined;
-}
-/** SQL Server Entra ID configuration. */
-export interface SqlServerEntraIdConfig {
-  /** Output only. This is always sql#sqlServerEntraIdConfig */
-  kind?: string | undefined;
-  /** Optional. The tenant ID for the Entra ID configuration. */
-  tenantId?: string | undefined;
-  /** Optional. The application ID for the Entra ID configuration. */
-  applicationId?: string | undefined;
-}
-export type BackupConfigurationBackupTierEnum =
-  | "BACKUP_TIER_UNSPECIFIED"
-  | "STANDARD"
-  | "ADVANCED"
-  | "ENHANCED";
-export type BackupRetentionSettingsRetentionUnitEnum = "RETENTION_UNIT_UNSPECIFIED" | "COUNT";
-/** We currently only support backup retention by specifying the number of backups we will retain. */
-export interface BackupRetentionSettings {
-  /** Depending on the value of retention_unit, this is used to determine if a backup needs to be deleted. If retention_unit is 'COUNT', we will retain this many backups. */
-  retainedBackups?: number | undefined;
-  /** The unit that 'retained_backups' represents. */
-  retentionUnit?: BackupRetentionSettingsRetentionUnitEnum | (string & {}) | undefined;
-}
-export type BackupConfigurationTransactionalLogStorageStateEnum =
-  | "TRANSACTIONAL_LOG_STORAGE_STATE_UNSPECIFIED"
-  | "DISK"
-  | "SWITCHING_TO_CLOUD_STORAGE"
-  | "SWITCHED_TO_CLOUD_STORAGE"
-  | "CLOUD_STORAGE";
-/** Database instance backup configuration. */
-export interface BackupConfiguration {
-  /** (MySQL only) Whether binary log is enabled. If backup configuration is disabled, binarylog must be disabled as well. */
-  binaryLogEnabled?: boolean | undefined;
-  /** Whether point in time recovery is enabled. */
-  pointInTimeRecoveryEnabled?: boolean | undefined;
-  /** Whether this configuration is enabled. */
-  enabled?: boolean | undefined;
-  /** Location of the backup */
-  location?: string | undefined;
-  /** Output only. Backup tier that manages the backups for the instance. */
-  backupTier?: BackupConfigurationBackupTierEnum | (string & {}) | undefined;
-  /** Start time for the daily backup configuration in UTC timezone in the 24 hour format - `HH:MM`. */
-  startTime?: string | undefined;
-  /** Optional. Deprecated: replication_log_archiving_enabled is deprecated and will be removed from a future version of the API. Use point_in_time_recovery_enabled instead. */
-  replicationLogArchivingEnabled?: boolean | undefined;
-  /** The number of days of transaction logs we retain for point in time restore, from 1-7. */
-  transactionLogRetentionDays?: number | undefined;
-  /** This is always `sql#backupConfiguration`. */
-  kind?: string | undefined;
-  /** Backup retention settings. */
-  backupRetentionSettings?: BackupRetentionSettings | undefined;
-  /** Output only. This value contains the storage location of transactional logs for the database for point-in-time recovery. */
-  transactionalLogStorageState?:
-    | BackupConfigurationTransactionalLogStorageStateEnum
-    | (string & {})
-    | undefined;
-}
-/** Preferred location. This specifies where a Cloud SQL instance is located. Note that if the preferred location is not available, the instance will be located as close as possible within the region. Only one location may be specified. */
-export interface LocationPreference {
-  /** The App Engine application to follow, it must be in the same region as the Cloud SQL instance. WARNING: Changing this might restart the instance. */
-  followGaeApplication?: string | undefined;
-  /** This is always `sql#locationPreference`. */
-  kind?: string | undefined;
-  /** The preferred Compute Engine zone for the secondary/failover (for example: us-central1-a, us-central1-b, etc.). To disable this field, set it to 'no_secondary_zone'. */
-  secondaryZone?: string | undefined;
-  /** The preferred Compute Engine zone (for example: us-central1-a, us-central1-b, etc.). WARNING: Changing this might restart the instance. */
-  zone?: string | undefined;
-}
-export type SettingsConnectTunnelAccessEnum =
-  | "CONNECT_TUNNEL_ACCESS_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-/** Data cache configurations. */
-export interface DataCacheConfig {
-  /** Whether data cache is enabled for the instance. */
-  dataCacheEnabled?: boolean | undefined;
-}
-/** Deny Maintenance Periods. This specifies a date range during when all CSA rollout will be denied. */
-export interface DenyMaintenancePeriod {
-  /** Time in UTC when the "deny maintenance period" starts on start_date and ends on end_date. The time is in format: HH:mm:SS, i.e., 00:00:00 */
-  time?: string | undefined;
-  /** "deny maintenance period" start date. If the year of the start date is empty, the year of the end date also must be empty. In this case, it means the deny maintenance period recurs every year. The date is in format yyyy-mm-dd i.e., 2020-11-01, or mm-dd, i.e., 11-01 */
-  startDate?: string | undefined;
-  /** "deny maintenance period" end date. If the year of the end date is empty, the year of the start date also must be empty. In this case, it means the deny maintenance period recurs every year. The date is in format yyyy-mm-dd i.e., 2020-11-01, or mm-dd, i.e., 11-01 */
-  endDate?: string | undefined;
-}
-export type DenyMaintenancePeriodList = Array<DenyMaintenancePeriod>;
-export type MaintenanceWindowUpdateTrackEnum =
-  | "SQL_UPDATE_TRACK_UNSPECIFIED"
-  | "canary"
-  | "stable"
-  | "week5";
-/** Maintenance window. This specifies when a Cloud SQL instance is restarted for system maintenance purposes. */
-export interface MaintenanceWindow {
-  /** Hour of day - 0 to 23. Specify in the UTC time zone. */
-  hour?: number | undefined;
-  /** Day of week - `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, or `SUNDAY`. Specify in the UTC time zone. Returned in output as an integer, 1 to 7, where `1` equals Monday. */
-  day?: number | undefined;
-  /** This is always `sql#maintenanceWindow`. */
-  kind?: string | undefined;
-  /** Maintenance timing settings: `canary`, `stable`, or `week5`. For more information, see [About maintenance on Cloud SQL instances](https://cloud.google.com/sql/docs/mysql/maintenance). */
-  updateTrack?: MaintenanceWindowUpdateTrackEnum | (string & {}) | undefined;
-}
-export type SettingsAvailabilityTypeEnum =
-  | "SQL_AVAILABILITY_TYPE_UNSPECIFIED"
-  | "ZONAL"
-  | "REGIONAL";
-export type StringMap = { [key: string]: string | undefined };
-export type PasswordValidationPolicyComplexityEnum =
-  | "COMPLEXITY_UNSPECIFIED"
-  | "COMPLEXITY_DEFAULT";
-/** Database instance local user password validation policy. This message defines the password policy for local database users. When enabled, it enforces constraints on password complexity, length, and reuse. Keep this policy enabled to help prevent unauthorized access. */
-export interface PasswordValidationPolicy {
-  /** The complexity of the password. */
-  complexity?: PasswordValidationPolicyComplexityEnum | (string & {}) | undefined;
-  /** Number of previous passwords that cannot be reused. */
-  reuseInterval?: number | undefined;
-  /** Minimum number of characters allowed. */
-  minLength?: number | undefined;
-  /** Minimum interval after which the password can be changed. This flag is only supported for PostgreSQL. */
-  passwordChangeInterval?: string | undefined;
-  /** Disallow username as a part of the password. */
-  disallowUsernameSubstring?: boolean | undefined;
-  /** This field is deprecated and will be removed in a future version of the API. */
-  disallowCompromisedCredentials?: boolean | undefined;
-  /** Whether to enable the password policy or not. When enabled, passwords must meet complexity requirements. Keep this policy enabled to help prevent unauthorized access. Disabling this policy allows weak passwords. */
-  enablePasswordPolicy?: boolean | undefined;
-}
-export type SettingsDataDiskTypeEnum =
-  | "SQL_DATA_DISK_TYPE_UNSPECIFIED"
-  | "PD_SSD"
-  | "PD_HDD"
-  | "OBSOLETE_LOCAL_SSD"
-  | "HYPERDISK_BALANCED";
-/** Connection pool flags for Cloud SQL instances managed connection pool configuration. */
-export interface ConnectionPoolFlags {
-  /** Required. The name of the flag. */
-  name?: string | undefined;
-  /** Required. The value of the flag. Boolean flags are set to `on` for true and `off` for false. This field must be omitted if the flag doesn't take a value. */
-  value?: string | undefined;
-}
-export type ConnectionPoolFlagsList = Array<ConnectionPoolFlags>;
-/** The managed connection pooling configuration. */
-export interface ConnectionPoolConfig {
-  /** Whether managed connection pooling is enabled. */
-  connectionPoolingEnabled?: boolean | undefined;
-  /** Optional. List of connection pool configuration flags. */
-  flags?: ConnectionPoolFlagsList | undefined;
-  /** Output only. Number of connection poolers. */
-  poolerCount?: number | undefined;
-}
-/** Specifies options for controlling advanced machine features. */
-export interface AdvancedMachineFeatures {
-  /** The number of threads per physical core. */
-  threadsPerCore?: number | undefined;
-}
-/** SQL Server specific audit configuration. */
-export interface SqlServerAuditConfig {
-  /** The name of the destination bucket (e.g., gs://mybucket). */
-  bucket?: string | undefined;
-  /** How long to keep generated audit files. */
-  retentionInterval?: string | undefined;
-  /** This is always sql#sqlServerAuditConfig */
-  kind?: string | undefined;
-  /** How often to upload generated audit files. */
-  uploadInterval?: string | undefined;
-}
-export type SettingsPricingPlanEnum = "SQL_PRICING_PLAN_UNSPECIFIED" | "PACKAGE" | "PER_USE";
-export type PerformanceCaptureConfigTransactionKillTypeEnum =
-  | "TRANSACTION_KILL_TYPE_UNSPECIFIED"
-  | "READ_ONLY_TRANSACTIONS"
-  | "ALL_TRANSACTIONS";
-/** Performance capture configuration. */
-export interface PerformanceCaptureConfig {
-  /** Optional. Specifies a customer-defined list of users to exclude from transaction termination. Entries can be in the format 'user@host' or just 'user'. A standalone 'user' implies 'user@%', excluding the user from any host. Wildcard '%' is allowed in the host part of the 'user@host' format. Example: `["app_user", "db_admin@10.1.2.3", "report_user@%"]` */
-  transactionKillExcludedUserHosts?: StringList | undefined;
-  /** Optional. Specifies the minimum percentage of memory usage to trigger the performance capture. Valid integers range from `10` to `99`. Enter `0` to disable the check. */
-  memoryUsageThresholdPercent?: number | undefined;
-  /** Optional. Enables or disables the performance capture feature. */
-  enabled?: boolean | undefined;
-  /** Optional. Specifies the minimum number of MySQL `Threads_running` to trigger the performance capture on the primary instance. */
-  runningThreadsThreshold?: number | undefined;
-  /** Optional. Specifies the amount of time in seconds that a transaction needs to have been open before the watcher starts recording it. */
-  transactionDurationThreshold?: number | undefined;
-  /** Optional. Determines which transactions are allowed to be terminated when they exceed `transaction_kill_threshold_seconds`. This allows protecting write-heavy transactions from auto-termination if desired. Defaults to `READ_ONLY_TRANSACTIONS` if unspecified. */
-  transactionKillType?: PerformanceCaptureConfigTransactionKillTypeEnum | (string & {}) | undefined;
-  /** Optional. Specifies the minimum number of consecutive probe threshold that triggers performance capture. */
-  probeThreshold?: number | undefined;
-  /** Optional. Specifies the minimum percentage of CPU utilization to trigger the performance capture. Valid integers range from `10` to `99`. Enter `0` to disable the check. */
-  cpuUtilizationThresholdPercent?: number | undefined;
-  /** Optional. Specifies the minimum number of seconds replica must be lagging behind primary instance to trigger the performance capture on replica. */
-  secondsBehindSourceThreshold?: number | undefined;
-  /** Optional. Specifies the minimum number of undo log entries in the history list length to trigger the performance capture. Valid integers range from `10000` to `10000000`. Enter `0` to disable the check. */
-  historyListLengthThresholdCount?: number | undefined;
-  /** Optional. Specifies the amount of time in seconds that a transaction needs to have been open before the watcher starts terminating it. Valid integers range from `60` to `604800` (7 days). Enter `0` to disable. If enabled (i.e., > 0), this value must be greater than or equal to `transaction_duration_threshold`. Configurations where `0 < transaction_kill_threshold_seconds < transaction_duration_threshold` will be rejected. */
-  transactionKillThresholdSeconds?: number | undefined;
-  /** Optional. Specifies the minimum allowed number of transactions in lock wait state to trigger the performance capture. Valid integers range from `10` to `10000`. Enter `0` to disable the check. */
-  transactionLockWaitThresholdCount?: number | undefined;
-  /** Optional. Specifies the minimum allowed number of semaphore waits to trigger the performance capture. Valid integers range from `10` to `10000`. Enter `0` to disable the check. */
-  semaphoreWaitThresholdCount?: number | undefined;
-  /** Optional. Specifies the interval in seconds between consecutive probes that check if any trigger condition thresholds have been reached. */
-  probingIntervalSeconds?: number | undefined;
-}
-export type SettingsEditionEnum =
-  | "EDITION_UNSPECIFIED"
-  | "ENTERPRISE"
-  | "ENTERPRISE_PLUS"
-  | "DEVELOPER";
-export type SettingsDataApiAccessEnum =
-  | "DATA_API_ACCESS_UNSPECIFIED"
-  | "DISALLOW_DATA_API"
-  | "ALLOW_DATA_API";
-/** Config used to determine the final backup settings for the instance. */
-export interface FinalBackupConfig {
-  /** The number of days to retain the final backup after the instance deletion. The final backup will be purged at (time_of_instance_deletion + retention_days). */
-  retentionDays?: number | undefined;
-  /** Whether the final backup is enabled for the instance. */
-  enabled?: boolean | undefined;
-}
-/** An entry for an Access Control list. */
-export interface AclEntry {
-  /** This is always `sql#aclEntry`. */
-  kind?: string | undefined;
-  /** The time when this access control entry expires in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
-  expirationTime?: string | undefined;
-  /** Optional. A label to identify this entry. */
-  name?: string | undefined;
-  /** The allowlisted value for the access control list. */
-  value?: string | undefined;
-}
-export type AclEntryList = Array<AclEntry>;
-export type IpConfigurationServerCaModeEnum =
-  | "CA_MODE_UNSPECIFIED"
-  | "GOOGLE_MANAGED_INTERNAL_CA"
-  | "GOOGLE_MANAGED_CAS_CA"
-  | "CUSTOMER_MANAGED_CAS_CA";
-export type IpConfigurationServerCertificateRotationModeEnum =
-  | "SERVER_CERTIFICATE_ROTATION_MODE_UNSPECIFIED"
-  | "NO_AUTOMATIC_ROTATION"
-  | "AUTOMATIC_ROTATION_DURING_MAINTENANCE";
-export type IpConfigurationSslModeEnum =
-  | "SSL_MODE_UNSPECIFIED"
-  | "ALLOW_UNENCRYPTED_AND_ENCRYPTED"
-  | "ENCRYPTED_ONLY"
-  | "TRUSTED_CLIENT_CERTIFICATE_REQUIRED";
-export type PscAutoConnectionConfigInstanceAutoDnsStatusEnum =
-  | "AUTO_DNS_STATUS_UNSPECIFIED"
-  | "AUTO_DNS_OK"
-  | "AUTO_DNS_FAILED"
-  | "AUTO_DNS_UNKNOWN";
-export type PscAutoConnectionConfigWriteEndpointAutoDnsStatusEnum =
-  | "AUTO_DNS_STATUS_UNSPECIFIED"
-  | "AUTO_DNS_OK"
-  | "AUTO_DNS_FAILED"
-  | "AUTO_DNS_UNKNOWN";
-/** Settings for an automatically-setup Private Service Connect consumer endpoint that is used to connect to a Cloud SQL instance. */
-export interface PscAutoConnectionConfig {
-  /** Optional. The consumer network of this consumer endpoint. This must be a resource path that includes both the host project and the network name. For example, `projects/project1/global/networks/network1`. The consumer host project of this network might be different from the consumer service project. */
-  consumerNetwork?: string | undefined;
-  /** Output only. The status of automated DNS provisioning. */
-  instanceAutoDnsStatus?:
-    | PscAutoConnectionConfigInstanceAutoDnsStatusEnum
-    | (string & {})
-    | undefined;
-  /** Optional. This is the project ID of consumer service project of this consumer endpoint. Optional. This is only applicable if consumer_network is a shared vpc network. */
-  consumerProject?: string | undefined;
-  /** The IP address of the consumer endpoint. */
-  ipAddress?: string | undefined;
-  /** Output only. The service connection policy created automatically for the consumer network when `psc_auto_connection_policy_enabled` is true. It is in the format of: `projects/{project}/regions/{region}/serviceConnectionPolicies/{policy_id}` The `policy_id` is in format of `$NETWORK-$RANDOM`. */
-  serviceConnectionPolicy?: string | undefined;
-  /** The connection policy status of the consumer network. */
-  consumerNetworkStatus?: string | undefined;
-  /** Output only. The status of service connection policy creation. */
-  serviceConnectionPolicyCreationResult?: string | undefined;
-  /** The connection status of the consumer endpoint. */
-  status?: string | undefined;
-  /** Output only. The status of automated DNS provisioning for the write endpoint. */
-  writeEndpointAutoDnsStatus?:
-    | PscAutoConnectionConfigWriteEndpointAutoDnsStatusEnum
-    | (string & {})
-    | undefined;
-}
-export type PscAutoConnectionConfigList = Array<PscAutoConnectionConfig>;
-/** PSC settings for a Cloud SQL instance. */
-export interface PscConfig {
-  /** Optional. Indicates whether Private Service Connect DNS automation is enabled for this instance. When enabled, Cloud SQL provisions a universal DNS record across all networks configured with Private Service Connect auto-connections. This will default to true for new instances when Private Service Connect is enabled. */
-  pscAutoDnsEnabled?: boolean | undefined;
-  /** Optional. The network attachment of the consumer network that the Private Service Connect enabled Cloud SQL instance is authorized to connect using the PSC interface. format: projects/PROJECT/regions/REGION/networkAttachments/ID */
-  networkAttachmentUri?: string | undefined;
-  /** Optional. Indicates whether Private Service Connect write endpoint DNS automation is enabled for this instance. When enabled, Cloud SQL provisions a universal global DNS record across all networks configured with Private Service Connect auto-connections that points to the cluster primary instance. This feature is only supported for Enterprise Plus edition. This will default to true for new enterprise plus instances when `psc_auto_dns_enabled` is enabled. */
-  pscWriteEndpointDnsEnabled?: boolean | undefined;
-  /** Optional. The list of consumer projects that are allow-listed for PSC connections to this instance. This instance can be connected to with PSC from any network in these projects. Each consumer project in this list may be represented by a project number (numeric) or by a project id (alphanumeric). */
-  allowedConsumerProjects?: StringList | undefined;
-  /** Optional. The list of settings for requested Private Service Connect consumer endpoints that can be used to connect to this Cloud SQL instance. */
-  pscAutoConnections?: PscAutoConnectionConfigList | undefined;
-  /** Optional. Whether to set up the PSC service connection policy automatically. */
-  pscAutoConnectionPolicyEnabled?: boolean | undefined;
-  /** Whether PSC connectivity is enabled for this instance. */
-  pscEnabled?: boolean | undefined;
-}
-/** IP Management configuration. */
-export interface IpConfiguration {
-  /** The list of external networks that are allowed to connect to the instance using the IP. In 'CIDR' notation, also known as 'slash' notation (for example: `157.197.200.0/24`). */
-  authorizedNetworks?: AclEntryList | undefined;
-  /** Use `ssl_mode` instead. Whether SSL/TLS connections over IP are enforced. If set to false, then allow both non-SSL/non-TLS and SSL/TLS connections. For SSL/TLS connections, the client certificate won't be verified. If set to true, then only allow connections encrypted with SSL/TLS and with valid client certificates. If you want to enforce SSL/TLS without enforcing the requirement for valid client certificates, then use the `ssl_mode` flag instead of the legacy `require_ssl` flag. */
-  requireSsl?: boolean | undefined;
-  /** Whether the instance is assigned a public IP address or not. */
-  ipv4Enabled?: boolean | undefined;
-  /** Optional. The resource name of the server CA pool for an instance with `CUSTOMER_MANAGED_CAS_CA` as the `server_ca_mode`. Format: projects/{PROJECT}/locations/{REGION}/caPools/{CA_POOL_ID} */
-  serverCaPool?: string | undefined;
-  /** The name of the allocated ip range for the private ip Cloud SQL instance. For example: "google-managed-services-default". If set, the instance ip will be created in the allocated range. The range name must comply with [RFC 1035](https://tools.ietf.org/html/rfc1035). Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?.` */
-  allocatedIpRange?: string | undefined;
-  /** Specify what type of CA is used for the server certificate. */
-  serverCaMode?: IpConfigurationServerCaModeEnum | (string & {}) | undefined;
-  /** Optional. Controls the automatic server certificate rotation feature. This feature is disabled by default. When enabled, the server certificate will be automatically rotated during Cloud SQL scheduled maintenance or self-service maintenance updates up to six months before it expires. This setting can only be set if server_ca_mode is either GOOGLE_MANAGED_CAS_CA or CUSTOMER_MANAGED_CAS_CA. */
-  serverCertificateRotationMode?:
-    | IpConfigurationServerCertificateRotationModeEnum
-    | (string & {})
-    | undefined;
-  /** The resource name for the VPC network that your Cloud SQL instance uses for private IP connectivity. For example: `projects/myProject/global/networks/default`. After you set this field, you can update it, but you can't remove it. */
-  privateNetwork?: string | undefined;
-  /** Optional. Custom Subject Alternative Name(SAN)s for a Cloud SQL instance. */
-  customSubjectAlternativeNames?: StringList | undefined;
-  /** Specify how SSL/TLS is enforced in database connections. If you must use the `require_ssl` flag for backward compatibility, then only the following value pairs are valid: For PostgreSQL and MySQL: * `ssl_mode=ALLOW_UNENCRYPTED_AND_ENCRYPTED` and `require_ssl=false` * `ssl_mode=ENCRYPTED_ONLY` and `require_ssl=false` * `ssl_mode=TRUSTED_CLIENT_CERTIFICATE_REQUIRED` and `require_ssl=true` For SQL Server: * `ssl_mode=ALLOW_UNENCRYPTED_AND_ENCRYPTED` and `require_ssl=false` * `ssl_mode=ENCRYPTED_ONLY` and `require_ssl=true` The value of `ssl_mode` has priority over the value of `require_ssl`. For example, for the pair `ssl_mode=ENCRYPTED_ONLY` and `require_ssl=false`, `ssl_mode=ENCRYPTED_ONLY` means accept only SSL connections, while `require_ssl=false` means accept both non-SSL and SSL connections. In this case, MySQL and PostgreSQL databases respect `ssl_mode` and accepts only SSL connections. */
-  sslMode?: IpConfigurationSslModeEnum | (string & {}) | undefined;
-  /** PSC settings for this instance. */
-  pscConfig?: PscConfig | undefined;
-  /** Controls connectivity to private IP instances from Google services, such as BigQuery. */
-  enablePrivatePathForGoogleCloudServices?: boolean | undefined;
-}
-/** Represents instance-level password validation policy configurations for SQL Server local logins. */
-export interface SqlServerPasswordValidationPolicy {
-  /** Optional. Enables password policy enforcement for SQL Server logins created via Cloud SQL APIs. When set to `true`, Cloud SQL enforces default password policy rules when creating or altering logins via the Control Plane: - Minimum length of 8 characters (can be overridden by `password_minimum_length`). - Character complexity (password must contain characters from at least 3 of 4 categories: uppercase, lowercase, numbers, and special characters). - Password must not contain the SQL Server login name. Setting this flag to `true` also allows configuring custom password policy rules on the instance (such as history length, minimum age, and maximum age). Note: Password policies are already enforced by default for logins created directly within SQL Server T-SQL. Setting this flag to `true` will also enable password policy enforcement for logins created via Cloud SQL APIs. */
-  enablePasswordPolicy?: boolean | undefined;
-  /** Optional. Specifies the number of previously used passwords that cannot be reused when creating or updating a password for a local login. Allowed values range from 1 to 24. If set to `null`, password history validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
-  passwordHistoryLength?: number | undefined;
-  /** Optional. Specifies the minimum number of characters required for passwords on local logins. Allowed values range from 8 to 14 for SQL Server 2022, and 8 to 128 for SQL Server 2025. If unspecified, defaults to 8. Requires `enable_password_policy` to be `true`. */
-  passwordMinimumLength?: number | undefined;
-  /** Optional. Specifies the minimum duration that must pass before a password can be changed for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, minimum age validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
-  passwordMinimumAge?: Redacted.Redacted<string> | undefined;
-  /** Optional. Specifies the maximum duration that a password remains valid before it expires for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, password expiration validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
-  passwordMaximumAge?: Redacted.Redacted<string> | undefined;
-}
-export type SettingsActivationPolicyEnum =
-  | "SQL_ACTIVATION_POLICY_UNSPECIFIED"
-  | "ALWAYS"
-  | "NEVER"
-  | "ON_DEMAND";
-export type InitialUserTypeEnum =
-  | "BUILT_IN"
-  | "CLOUD_IAM_USER"
-  | "CLOUD_IAM_SERVICE_ACCOUNT"
-  | "CLOUD_IAM_GROUP"
-  | "CLOUD_IAM_GROUP_USER"
-  | "CLOUD_IAM_GROUP_SERVICE_ACCOUNT"
-  | "CLOUD_IAM_WORKFORCE_IDENTITY"
-  | "ENTRAID_USER"
-  | "ACTIVE_DIRECTORY_USER";
-/** Configuration for an IAM user created during instance creation. */
-export interface InitialUser {
-  /** Required. The user type. Cannot be BUILT_IN. */
-  type?: InitialUserTypeEnum | (string & {}) | undefined;
-  /** Required. The name of the user in the Cloud SQL instance. */
-  name?: string | undefined;
-  /** Optional. The database roles to be assigned to the user. If empty, will grant role `cloudsqlsuperuser`. */
-  roles?: StringList | undefined;
-}
-export type InitialUserList = Array<InitialUser>;
-/** Configuration for users created during instance creation. */
-export interface InitialUsersConfig {
-  /** Optional. List of IAM users to be created during instance creation. A maximum of 5 users are allowed. */
-  initialUsers?: InitialUserList | undefined;
-}
-export type SettingsReplicationTypeEnum =
-  | "SQL_REPLICATION_TYPE_UNSPECIFIED"
-  | "SYNCHRONOUS"
-  | "ASYNCHRONOUS";
-/** Database instance settings. */
-export interface Settings {
-  /** Optional. Cloud SQL for MySQL auto-upgrade configuration. When this parameter is set to true, auto-upgrade is enabled for MySQL 8.0 minor versions. The MySQL version must be 8.0.35 or higher. */
-  autoUpgradeEnabled?: boolean | undefined;
-  /** Optional. Configuration value for recreation of replica after certain replication lag. */
-  replicationLagMaxSeconds?: number | undefined;
-  /** Active Directory configuration, relevant only for Cloud SQL for SQL Server. */
-  activeDirectoryConfig?: SqlActiveDirectoryConfig | undefined;
-  /** The database flags passed to the instance at startup. */
-  databaseFlags?: DatabaseFlagsList | undefined;
-  /** Optional. The read pool auto-scale configuration for the instance. */
-  readPoolAutoScaleConfig?: ReadPoolAutoScaleConfig | undefined;
-  /** Optional. Provisioned throughput measured in MiB per second for the data disk. This field is only used for hyperdisk-balanced disk types. */
-  dataDiskProvisionedThroughput?: string | undefined;
-  /** Configuration to increase storage size automatically. The default value is true. */
-  storageAutoResize?: boolean | undefined;
-  /** The App Engine app IDs that can access this instance. (Deprecated) Applied to First Generation instances only. */
-  authorizedGaeApplications?: StringList | undefined;
-  /** The maximum size to which storage capacity can be automatically increased. The default value is 0, which specifies that there is no limit. */
-  storageAutoResizeLimit?: string | undefined;
-  /** Optional. By default, Cloud SQL instances have schema extraction disabled for Dataplex. When this parameter is set to true, schema extraction for Dataplex on Cloud SQL instances is activated. */
-  enableDataplexIntegration?: boolean | undefined;
-  /** The version of instance settings. This is a required field for update method to make sure concurrent updates are handled properly. During update, use the most recent settingsVersion value for this instance and do not try to update this value. */
-  settingsVersion?: string | undefined;
-  /** Optional. Provisioned number of I/O operations per second for the data disk. This field is only used for hyperdisk-balanced disk types. */
-  dataDiskProvisionedIops?: string | undefined;
-  /** Specifies if connections must use Cloud SQL connectors. Option values include the following: `NOT_REQUIRED` (Cloud SQL instances can be connected without Cloud SQL Connectors) and `REQUIRED` (Only allow connections that use Cloud SQL Connectors) Note that using REQUIRED disables all existing authorized networks. If this field is not specified when creating a new instance, NOT_REQUIRED is used. If this field is not specified when patching or updating an existing instance, it is left unchanged in the instance. */
-  connectorEnforcement?: SettingsConnectorEnforcementEnum | (string & {}) | undefined;
-  /** Optional. The RPC authentication mode for Microsoft Distributed Transaction Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`. */
-  msdtcRpcAuthMode?: SettingsMsdtcRpcAuthModeEnum | (string & {}) | undefined;
-  /** Configuration to protect against accidental instance deletion. */
-  deletionProtectionEnabled?: boolean | undefined;
-  /** Insights configuration, for now relevant only for Postgres. */
-  insightsConfig?: InsightsConfig | undefined;
-  /** Optional. The Microsoft Entra ID configuration for the SQL Server instance. */
-  entraidConfig?: SqlServerEntraIdConfig | undefined;
-  /** The daily backup configuration for the instance. */
-  backupConfiguration?: BackupConfiguration | undefined;
-  /** Optional. When this parameter is set to true, Cloud SQL instances can connect to Vertex AI to pass requests for real-time predictions and insights to the AI. The default value is false. This applies only to Cloud SQL for MySQL and Cloud SQL for PostgreSQL instances. */
-  enableGoogleMlIntegration?: boolean | undefined;
-  /** The location preference settings. This allows the instance to be located as near as possible to either an App Engine app or Compute Engine zone for better performance. App Engine co-location was only applicable to First Generation instances. */
-  locationPreference?: LocationPreference | undefined;
-  /** The size of data disk, in GB. The data disk size minimum is 10GB. */
-  dataDiskSizeGb?: string | undefined;
-  /** Optional. Controls whether to allow connecting to the instance using the managed connect tunnel. When `ENABLED`, authorized users can connect to the instance through the managed connect tunnel. When `DISABLED` (the default), connections through the managed connect tunnel are rejected. */
-  connectTunnelAccess?: SettingsConnectTunnelAccessEnum | (string & {}) | undefined;
-  /** Configuration for data cache. */
-  dataCacheConfig?: DataCacheConfig | undefined;
-  /** Deny maintenance periods */
-  denyMaintenancePeriods?: DenyMaintenancePeriodList | undefined;
-  /** Optional. Configures whether the replica is in accelerated mode. This feature is in private preview and requires allowlisting to take effect. */
-  acceleratedReplicaMode?: boolean | undefined;
-  /** The maintenance window for this instance. This specifies when the instance can be restarted for maintenance purposes. */
-  maintenanceWindow?: MaintenanceWindow | undefined;
-  /** Configuration specific to read replica instances. Indicates whether replication is enabled or not. WARNING: Changing this restarts the instance. */
-  databaseReplicationEnabled?: boolean | undefined;
-  /** Availability type. Potential values: * `ZONAL`: The instance serves data from only one zone. Outages in that zone affect data accessibility. * `REGIONAL`: The instance can serve data from more than one zone in a region (it is highly available)./ For more information, see [Overview of the High Availability Configuration](https://cloud.google.com/sql/docs/mysql/high-availability). */
-  availabilityType?: SettingsAvailabilityTypeEnum | (string & {}) | undefined;
-  /** User-provided labels, represented as a dictionary where each label is a single key value pair. */
-  userLabels?: StringMap | undefined;
-  /** The local user password validation policy of the instance for PostgreSQL and MySQL. For SQL Server, see `sql_server_password_validation_policy`. */
-  passwordValidationPolicy?: PasswordValidationPolicy | undefined;
-  /** The type of data disk: `PD_SSD` (default) or `PD_HDD`. Not used for First Generation instances. */
-  dataDiskType?: SettingsDataDiskTypeEnum | (string & {}) | undefined;
-  /** Optional. The managed connection pooling configuration for the instance. */
-  connectionPoolConfig?: ConnectionPoolConfig | undefined;
-  /** Specifies advanced machine configuration for the instances relevant only for SQL Server. */
-  advancedMachineFeatures?: AdvancedMachineFeatures | undefined;
-  /** SQL Server specific audit configuration. */
-  sqlServerAuditConfig?: SqlServerAuditConfig | undefined;
-  /** Configuration specific to read replica instances. Indicates whether database flags for crash-safe replication are enabled. This property was only applicable to First Generation instances. */
-  crashSafeReplicationEnabled?: boolean | undefined;
-  /** Optional. When this parameter is set to true, Cloud SQL retains backups of the instance even after the instance is deleted. The ON_DEMAND backup will be retained until customer deletes the backup or the project. The AUTOMATED backup will be retained based on the backups retention setting. */
-  retainBackupsOnDelete?: boolean | undefined;
-  /** The pricing plan for this instance. This can be either `PER_USE` or `PACKAGE`. Only `PER_USE` is supported for Second Generation instances. */
-  pricingPlan?: SettingsPricingPlanEnum | (string & {}) | undefined;
-  /** Optional. Configuration for Performance Capture, provides diagnostic metrics during high load situations. */
-  performanceCaptureConfig?: PerformanceCaptureConfig | undefined;
-  /** The name of server Instance collation. */
-  collation?: string | undefined;
-  /** Optional. The edition type of the Cloud SQL instance. */
-  edition?: SettingsEditionEnum | (string & {}) | undefined;
-  /** Server timezone, relevant only for Cloud SQL for SQL Server. */
-  timeZone?: string | undefined;
-  /** This parameter controls whether to allow using ExecuteSql API to connect to the instance. Not allowed by default. */
-  dataApiAccess?: SettingsDataApiAccessEnum | (string & {}) | undefined;
-  /** The tier (or machine type) for this instance, for example `db-custom-1-3840`. WARNING: Changing this restarts the instance. */
-  tier?: string | undefined;
-  /** Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is enabled for the instance. MSDTC is supported only for Cloud SQL for SQL Server instances that use private services access, with public IP and Private Service Connect disabled. */
-  msdtcEnabled?: boolean | undefined;
-  /** Optional. The final backup configuration for the instance. */
-  finalBackupConfig?: FinalBackupConfig | undefined;
-  /** The settings for IP Management. This allows to enable or disable the instance IP and manage which external networks can connect to the instance. The IPv4 address cannot be disabled for Second Generation instances. */
-  ipConfiguration?: IpConfiguration | undefined;
-  /** Optional. Instance-level password validation policy configuration for SQL Server local logins. */
-  sqlServerPasswordValidationPolicy?: SqlServerPasswordValidationPolicy | undefined;
-  /** The activation policy specifies when the instance is activated; it is applicable only when the instance state is RUNNABLE. Valid values: * `ALWAYS`: The instance is on, and remains so even in the absence of connection requests. * `NEVER`: The instance is off; it is not activated, even if a connection request arrives. */
-  activationPolicy?: SettingsActivationPolicyEnum | (string & {}) | undefined;
-  /** This is always `sql#settings`. */
-  kind?: string | undefined;
-  /** Optional. Input only. Users to be created on the instance during instance creation. */
-  initialUsersConfig?: InitialUsersConfig | undefined;
-  /** The type of replication this instance uses. This can be either `ASYNCHRONOUS` or `SYNCHRONOUS`. (Deprecated) This property was only applicable to First Generation instances. */
-  replicationType?: SettingsReplicationTypeEnum | (string & {}) | undefined;
-}
-export type WorkloadReplayConfigReplayModeEnum = "REPLAY_MODE_UNSPECIFIED" | "LIVE" | "OFFLINE";
-export type WorkloadReplayConfigStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "RUNNING"
-  | "COMPLETED"
-  | "FAILED"
-  | "TERMINATED";
-/** The workload replay configuration for a Cloud SQL replay instance. */
-export interface WorkloadReplayConfig {
-  /** Output only. The start time of the workload replay. */
-  startTime?: string | undefined;
-  /** Output only. The mode of the workload replay. */
-  replayMode?: WorkloadReplayConfigReplayModeEnum | (string & {}) | undefined;
-  /** Output only. The state of the workload replay. */
-  state?: WorkloadReplayConfigStateEnum | (string & {}) | undefined;
-  /** Output only. The end time of the workload replay. This field is unset while the replay is running. */
-  endTime?: string | undefined;
-  /** Output only. The name of the source instance, excluding the project ID, where the workload was captured. */
-  sourceInstance?: string | undefined;
-  /** Output only. The ID of the captured workload being replayed. */
-  workloadId?: string | undefined;
-}
-/** A list of objects that the user selects for replication from an external source instance. */
-export interface SelectedObjects {
-  /** Required. The name of the database to migrate. */
-  database?: string | undefined;
-}
-export type SelectedObjectsList = Array<SelectedObjects>;
-export type OnPremisesConfigurationSslOptionEnum =
-  | "SSL_OPTION_UNSPECIFIED"
-  | "DISABLE"
-  | "REQUIRE"
-  | "VERIFY_CA";
-/** On-premises instance configuration. */
-export interface OnPremisesConfiguration {
-  /** This is always `sql#onPremisesConfiguration`. */
-  kind?: string | undefined;
-  /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. */
-  clientKey?: string | undefined;
-  /** Output only. Indicates whether the resource is managed by Database Migration Service. */
-  dmsManaged?: boolean | undefined;
-  /** The reference to Cloud SQL instance if the source is Cloud SQL. */
-  sourceInstance?: InstanceReference | undefined;
-  /** Optional. A list of objects that the user selects for replication from an external source instance. */
-  selectedObjects?: SelectedObjectsList | undefined;
-  /** PEM representation of the replica's x509 certificate. */
-  clientCertificate?: string | undefined;
-  /** Optional. SslOption for replica connection to the on-premises source. */
-  sslOption?: OnPremisesConfigurationSslOptionEnum | (string & {}) | undefined;
-  /** The host and port of the on-premises instance in host:port format */
-  hostPort?: string | undefined;
-  /** PEM representation of the trusted CA's x509 certificate. */
-  caCertificate?: string | undefined;
-  /** The username for connecting to on-premises instance. */
-  username?: string | undefined;
-  /** The dump file to create the Cloud SQL replica. */
-  dumpFilePath?: string | undefined;
-  /** The password for connecting to on-premises instance. */
-  password?: Redacted.Redacted<string> | undefined;
-}
-export type DatabaseInstanceBackendTypeEnum =
-  | "SQL_BACKEND_TYPE_UNSPECIFIED"
-  | "FIRST_GEN"
-  | "SECOND_GEN"
-  | "EXTERNAL";
-export type DatabaseInstanceDatabaseVersionEnum =
-  | "SQL_DATABASE_VERSION_UNSPECIFIED"
-  | "MYSQL_5_1"
-  | "MYSQL_5_5"
-  | "MYSQL_5_6"
-  | "MYSQL_5_7"
-  | "MYSQL_8_0"
-  | "MYSQL_8_0_18"
-  | "MYSQL_8_0_26"
-  | "MYSQL_8_0_27"
-  | "MYSQL_8_0_28"
-  | "MYSQL_8_0_29"
-  | "MYSQL_8_0_30"
-  | "MYSQL_8_0_31"
-  | "MYSQL_8_0_32"
-  | "MYSQL_8_0_33"
-  | "MYSQL_8_0_34"
-  | "MYSQL_8_0_35"
-  | "MYSQL_8_0_36"
-  | "MYSQL_8_0_37"
-  | "MYSQL_8_0_39"
-  | "MYSQL_8_0_40"
-  | "MYSQL_8_0_41"
-  | "MYSQL_8_0_42"
-  | "MYSQL_8_0_43"
-  | "MYSQL_8_0_44"
-  | "MYSQL_8_0_45"
-  | "MYSQL_8_0_46"
-  | "MYSQL_8_4"
-  | "MYSQL_9_7"
-  | "SQLSERVER_2017_STANDARD"
-  | "SQLSERVER_2017_ENTERPRISE"
-  | "SQLSERVER_2017_EXPRESS"
-  | "SQLSERVER_2017_WEB"
-  | "POSTGRES_9_6"
-  | "POSTGRES_10"
-  | "POSTGRES_11"
-  | "POSTGRES_12"
-  | "POSTGRES_13"
-  | "POSTGRES_14"
-  | "POSTGRES_15"
-  | "POSTGRES_16"
-  | "POSTGRES_17"
-  | "POSTGRES_18"
-  | "POSTGRES_19"
-  | "POSTGRES_20"
-  | "SQLSERVER_2019_STANDARD"
-  | "SQLSERVER_2019_ENTERPRISE"
-  | "SQLSERVER_2019_EXPRESS"
-  | "SQLSERVER_2019_WEB"
-  | "SQLSERVER_2022_STANDARD"
-  | "SQLSERVER_2022_ENTERPRISE"
-  | "SQLSERVER_2022_EXPRESS"
-  | "SQLSERVER_2022_WEB"
-  | "SQLSERVER_2025_STANDARD"
-  | "SQLSERVER_2025_ENTERPRISE"
-  | "SQLSERVER_2025_EXPRESS";
-/** An available database version. It can be a major or a minor version. */
-export interface AvailableDatabaseVersion {
-  /** The database version's display name. */
-  displayName?: string | undefined;
-  /** The database version name. For MySQL 8.0, this string provides the database major and minor version. */
-  name?: string | undefined;
-  /** The version's major version name. */
-  majorVersion?: string | undefined;
-}
-export type AvailableDatabaseVersionList = Array<AvailableDatabaseVersion>;
-export type PoolNodeConfigStateEnum =
-  | "SQL_INSTANCE_STATE_UNSPECIFIED"
-  | "RUNNABLE"
-  | "SUSPENDED"
-  | "PENDING_DELETE"
-  | "PENDING_CREATE"
-  | "MAINTENANCE"
-  | "FAILED"
-  | "ONLINE_MAINTENANCE"
-  | "REPAIRING";
-/** Details of a single read pool node of a read pool. */
-export interface PoolNodeConfig {
-  /** Output only. The current state of the read pool node. */
-  state?: PoolNodeConfigStateEnum | (string & {}) | undefined;
-  /** Output only. Mappings containing IP addresses that can be used to connect to the read pool node. */
-  ipAddresses?: IpMappingList | undefined;
-  /** Output only. The DNS name of the read pool node. */
-  dnsName?: string | undefined;
-  /** Output only. The name of the read pool node, to be used for retrieving metrics and logs. */
-  name?: string | undefined;
-  /** Output only. The zone of the read pool node. */
-  gceZone?: string | undefined;
-  /** Output only. The list of settings for requested automatically-setup Private Service Connect (PSC) consumer endpoints that can be used to connect to this read pool node. */
-  pscAutoConnections?: PscAutoConnectionConfigList | undefined;
-  /** Output only. The Private Service Connect (PSC) service attachment of the read pool node. */
-  pscServiceAttachmentLink?: string | undefined;
-  /** Output only. The list of DNS names used by this read pool node. */
-  dnsNames?: DnsNameMappingList | undefined;
-}
-export type PoolNodeConfigList = Array<PoolNodeConfig>;
-export type AutoReencryptConfigResourcesItemEnum = "RESOURCE_UNSPECIFIED" | "INSTANCE";
-export type AutoReencryptConfigResourcesItemEnumList = Array<
-  AutoReencryptConfigResourcesItemEnum | (string & {})
->;
-/** Configuration for automatic CMEK re-encryption when the primary version of the instance's Cloud KMS key rotates. */
-export interface AutoReencryptConfig {
-  /** Optional. The resources to re-encrypt automatically when the key rotates. An empty list disables automatic re-encryption. Duplicates are rejected. Order is not significant. */
-  resources?: AutoReencryptConfigResourcesItemEnumList | undefined;
-}
-/** Disk encryption configuration for an instance. */
-export interface DiskEncryptionConfiguration {
-  /** Optional. Whether to enforce CMEK log encryption at source. When enforced, transaction logs are encrypted prior to being uploaded to Cloud Storage. If not enforced, then CMEK logs are encrypted by the Cloud Storage service. */
-  cmekSourceLogEncryptionEnforced?: boolean | undefined;
-  /** Optional. Automatic CMEK re-encryption configuration. If not set on create, the server applies the default (`[INSTANCE]` for CMEK instances). If not set on update, the current value is kept. Set it with an empty `resources` list to opt out. */
-  autoReencryptConfig?: AutoReencryptConfig | undefined;
-  /** Resource name of KMS key for disk encryption */
-  kmsKeyName?: string | undefined;
-  /** This is always `sql#diskEncryptionConfiguration`. */
-  kind?: string | undefined;
-  /** Optional. If true, enables Confidential Mode for the instance's Hyperdisk Balanced volumes. Only supported for zonal C4A instances currently. */
-  confidentialMode?: boolean | undefined;
-}
-/** Gemini instance configuration. */
-export interface GeminiInstanceConfig {
-  /** Output only. Whether the index advisor is enabled. */
-  indexAdvisorEnabled?: boolean | undefined;
-  /** Output only. Whether Gemini is enabled. */
-  entitled?: boolean | undefined;
-  /** Output only. Whether the flag recommender is enabled. */
-  flagRecommenderEnabled?: boolean | undefined;
-  /** Output only. Whether the active query is enabled. */
-  activeQueryEnabled?: boolean | undefined;
-  /** Output only. Whether the vacuum management is enabled. */
-  googleVacuumMgmtEnabled?: boolean | undefined;
-  /** Output only. Whether canceling the out-of-memory (OOM) session is enabled. */
-  oomSessionCancelEnabled?: boolean | undefined;
-}
-/** A Cloud SQL instance resource. */
-export interface DatabaseInstance {
-  /** Input only. Determines whether an in-place major version upgrade of replicas happens when an in-place major version upgrade of a primary instance is initiated. */
-  includeReplicasForMajorVersionUpgrade?: boolean | undefined;
-  /** The project ID of the project containing the Cloud SQL instance. The Google apps domain is prefixed if applicable. */
-  project?: string | undefined;
-  /** Output only. The dns name of the primary instance in a replication group. */
-  writeEndpoint?: string | undefined;
-  /** Input only. Whether Cloud SQL is enabled to switch storing point-in-time recovery log files from a data disk to Cloud Storage. */
-  switchTransactionLogsToCloudStorageEnabled?: boolean | undefined;
-  /** This field represents the report generated by the proactive database wellness job for OutOfDisk issues. * Writers: * the proactive database wellness job for OOD. * Readers: * the proactive database wellness job */
-  outOfDiskReport?: SqlOutOfDiskReport | undefined;
-  /** The start time of any upcoming scheduled maintenance for this instance. */
-  scheduledMaintenance?: SqlScheduledMaintenance | undefined;
-  /** Output only. Stores the current database version running on the instance including minor version such as `MYSQL_8_0_18`. */
-  databaseInstalledVersion?: string | undefined;
-  /** Connection name of the Cloud SQL instance used in connection strings. */
-  connectionName?: string | undefined;
-  /** Output only. This status indicates whether the instance satisfies PZI. The status is reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Optional. State of the Database Center integration for this instance. When unspecified, Database Center integration is enabled by default. */
-  databaseCenterIntegration?:
-    | DatabaseInstanceDatabaseCenterIntegrationEnum
-    | (string & {})
-    | undefined;
-  /** Name of the Cloud SQL instance. This does not include the project ID. */
-  name?: string | undefined;
-  /** The current disk usage of the instance in bytes. This property has been deprecated. Use the "cloudsql.googleapis.com/database/disk/bytes_used" metric in Cloud Monitoring API instead. Please see [this announcement](https://groups.google.com/d/msg/google-cloud-sql-announce/I_7-F9EBhT0/BtvFtdFeAgAJ) for details. */
-  currentDiskSize?: string | undefined;
-  /** The name and status of the failover replica. */
-  failoverReplica?: DatabaseInstanceFailoverReplica | undefined;
-  /** Output only. The link to service attachment of PSC instance. */
-  pscServiceAttachmentLink?: string | undefined;
-  /** The SQL network architecture for the instance. */
-  sqlNetworkArchitecture?: DatabaseInstanceSqlNetworkArchitectureEnum | (string & {}) | undefined;
-  /** Output only. The list of DNS names used by this instance. */
-  dnsNames?: DnsNameMappingList | undefined;
-  /** The instance type. */
-  instanceType?: DatabaseInstanceInstanceTypeEnum | (string & {}) | undefined;
-  /** This field is deprecated and will be removed from a future version of the API. Use the `settings.settingsVersion` field instead. */
-  etag?: string | undefined;
-  /** Optional. If true, instance metadata is sent to the Database Center. If false, instance metadata is not sent to the Database Center. */
-  databaseCenterIntegrationEnabled?: boolean | undefined;
-  /** Output only. Deployment info for the instance. This is set if the instance is currently part of any blue-green setup. */
-  deploymentInfo?: BlueGreenDeploymentInfo | undefined;
-  /** The number of read pool nodes in a read pool. */
-  nodeCount?: number | undefined;
-  /** The assigned IP addresses for the instance. */
-  ipAddresses?: IpMappingList | undefined;
-  /** The IPv6 address assigned to the instance. (Deprecated) This property was applicable only to First Generation instances. */
-  ipv6Address?: string | undefined;
-  /** Disk encryption status specific to an instance. */
-  diskEncryptionStatus?: DiskEncryptionStatus | undefined;
-  /** Configuration specific to failover replicas and read replicas. */
-  replicaConfiguration?: ReplicaConfiguration | undefined;
-  /** Output only. The workload capture configuration for this instance. This field is set only when an active workload capture is present on the instance. */
-  workloadCaptureConfig?: WorkloadCaptureConfig | undefined;
-  /** The current software version on the instance. */
-  maintenanceVersion?: string | undefined;
-  /** The name of the instance which will act as primary in the replication setup. */
-  masterInstanceName?: string | undefined;
-  /** The maximum disk size of the instance in bytes. */
-  maxDiskSize?: string | undefined;
-  /** A primary instance and disaster recovery (DR) replica pair. A DR replica is a cross-region replica that you designate for failover in the event that the primary instance experiences regional failure. Applicable to MySQL and PostgreSQL. */
-  replicationCluster?: ReplicationCluster | undefined;
-  /** The current serving state of the Cloud SQL instance. */
-  state?: DatabaseInstanceStateEnum | (string & {}) | undefined;
-  /** If the instance state is SUSPENDED, the reason for the suspension. */
-  suspensionReason?: DatabaseInstanceSuspensionReasonItemEnumList | undefined;
-  /** Output only. The dns name of the instance. */
-  dnsName?: string | undefined;
-  /** This is always `sql#instance`. */
-  kind?: string | undefined;
-  /** The user settings. */
-  settings?: Settings | undefined;
-  /** Output only. The workload replay configuration for this instance. This field is set only for workload replay instances. */
-  workloadReplayConfig?: WorkloadReplayConfig | undefined;
-  /** Configuration specific to on-premises instances. */
-  onPremisesConfiguration?: OnPremisesConfiguration | undefined;
-  /** The service account email address assigned to the instance. \This property is read-only. */
-  serviceAccountEmailAddress?: string | undefined;
-  /** The backend type. `SECOND_GEN`: Cloud SQL database instance. `EXTERNAL`: A database server that is not managed by Google. This property is read-only; use the `tier` property in the `settings` object to determine the database type. */
-  backendType?: DatabaseInstanceBackendTypeEnum | (string & {}) | undefined;
-  /** The database engine type and version. The `databaseVersion` field cannot be changed after instance creation. */
-  databaseVersion?: DatabaseInstanceDatabaseVersionEnum | (string & {}) | undefined;
-  /** Output only. List all maintenance versions applicable on the instance */
-  availableMaintenanceVersions?: StringList | undefined;
-  /** The replicas of the instance. */
-  replicaNames?: StringList | undefined;
-  /** The URI of this resource. */
-  selfLink?: string | undefined;
-  /** The geographical region of the Cloud SQL instance. It can be one of the [regions](https://cloud.google.com/sql/docs/mysql/locations#location-r) where Cloud SQL operates: For example, `asia-east1`, `europe-west1`, and `us-central1`. The default value is `us-central1`. */
-  region?: string | undefined;
-  /** Output only. All database versions that are available for upgrade. */
-  upgradableDatabaseVersions?: AvailableDatabaseVersionList | undefined;
-  /** Output only. Entries containing information about each read pool node of the read pool. */
-  nodes?: PoolNodeConfigList | undefined;
-  /** The Compute Engine zone that the failover instance is currently serving from for a regional instance. This value could be different from the zone that was specified when the instance was created if the instance has failed over to its secondary/failover zone. */
-  secondaryGceZone?: string | undefined;
-  /** This status indicates whether the instance satisfies PZS. The status is reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. DEPRECATED: please use write_endpoint instead. */
-  primaryDnsName?: string | undefined;
-  /** Optional. Input only. Immutable. Tag keys and tag values that are bound to this instance. You must represent each item in the map as: `"" : ""`. For example, a single resource can have the following tags: ``` "123/environment": "production", "123/costCenter": "marketing", ``` For more information on tag creation and management, see https://cloud.google.com/resource-manager/docs/tags/tags-overview. */
-  tags?: StringMap | undefined;
-  /** Initial root password. Use only on creation. You must set root passwords before you can connect to PostgreSQL instances. */
-  rootPassword?: Redacted.Redacted<string> | undefined;
-  /** SSL configuration. */
-  serverCaCert?: SslCert | undefined;
-  /** Disk encryption configuration specific to an instance. */
-  diskEncryptionConfiguration?: DiskEncryptionConfiguration | undefined;
-  /** Output only. The time when the instance was created in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
-  createTime?: string | undefined;
-  /** The Compute Engine zone that the instance is currently serving from. This value could be different from the zone that was specified when the instance was created if the instance has failed over to its secondary zone. WARNING: Changing this might restart the instance. */
-  gceZone?: string | undefined;
-  /** Optional. Input only. Determines whether the precheck step is skipped during a major version upgrade. */
-  skipPrecheck?: boolean | undefined;
-  /** Gemini instance configuration. */
-  geminiConfig?: GeminiInstanceConfig | undefined;
-}
-export type BackupStateEnum =
-  | "SQL_BACKUP_STATE_UNSPECIFIED"
-  | "ENQUEUED"
-  | "RUNNING"
-  | "FAILED"
-  | "SUCCESSFUL"
-  | "DELETING"
-  | "DELETION_FAILED";
-export type BackupTypeEnum = "SQL_BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "ON_DEMAND" | "FINAL";
 export type BackupDatabaseVersionEnum =
   | "SQL_DATABASE_VERSION_UNSPECIFIED"
   | "MYSQL_5_1"
@@ -2010,60 +945,1168 @@ export type BackupDatabaseVersionEnum =
   | "SQLSERVER_2025_STANDARD"
   | "SQLSERVER_2025_ENTERPRISE"
   | "SQLSERVER_2025_EXPRESS";
+export type PasswordValidationPolicyComplexityEnum =
+  | "COMPLEXITY_UNSPECIFIED"
+  | "COMPLEXITY_DEFAULT";
+/** Database instance local user password validation policy. This message defines the password policy for local database users. When enabled, it enforces constraints on password complexity, length, and reuse. Keep this policy enabled to help prevent unauthorized access. */
+export interface PasswordValidationPolicy {
+  /** Minimum number of characters allowed. */
+  minLength?: number | undefined;
+  /** The complexity of the password. */
+  complexity?: PasswordValidationPolicyComplexityEnum | (string & {}) | undefined;
+  /** Number of previous passwords that cannot be reused. */
+  reuseInterval?: number | undefined;
+  /** Whether to enable the password policy or not. When enabled, passwords must meet complexity requirements. Keep this policy enabled to help prevent unauthorized access. Disabling this policy allows weak passwords. */
+  enablePasswordPolicy?: boolean | undefined;
+  /** Minimum interval after which the password can be changed. This flag is only supported for PostgreSQL. */
+  passwordChangeInterval?: string | undefined;
+  /** Disallow username as a part of the password. */
+  disallowUsernameSubstring?: boolean | undefined;
+  /** This field is deprecated and will be removed in a future version of the API. */
+  disallowCompromisedCredentials?: boolean | undefined;
+}
+export type PerformanceCaptureConfigTransactionKillTypeEnum =
+  | "TRANSACTION_KILL_TYPE_UNSPECIFIED"
+  | "READ_ONLY_TRANSACTIONS"
+  | "ALL_TRANSACTIONS";
+/** Performance capture configuration. */
+export interface PerformanceCaptureConfig {
+  /** Optional. Specifies the interval in seconds between consecutive probes that check if any trigger condition thresholds have been reached. */
+  probingIntervalSeconds?: number | undefined;
+  /** Optional. Specifies the minimum number of MySQL `Threads_running` to trigger the performance capture on the primary instance. */
+  runningThreadsThreshold?: number | undefined;
+  /** Optional. Determines which transactions are allowed to be terminated when they exceed `transaction_kill_threshold_seconds`. This allows protecting write-heavy transactions from auto-termination if desired. Defaults to `READ_ONLY_TRANSACTIONS` if unspecified. */
+  transactionKillType?: PerformanceCaptureConfigTransactionKillTypeEnum | (string & {}) | undefined;
+  /** Optional. Specifies a customer-defined list of users to exclude from transaction termination. Entries can be in the format 'user@host' or just 'user'. A standalone 'user' implies 'user@%', excluding the user from any host. Wildcard '%' is allowed in the host part of the 'user@host' format. Example: `["app_user", "db_admin@10.1.2.3", "report_user@%"]` */
+  transactionKillExcludedUserHosts?: StringList | undefined;
+  /** Optional. Specifies the minimum number of seconds replica must be lagging behind primary instance to trigger the performance capture on replica. */
+  secondsBehindSourceThreshold?: number | undefined;
+  /** Optional. Specifies the minimum percentage of memory usage to trigger the performance capture. Valid integers range from `10` to `99`. Enter `0` to disable the check. */
+  memoryUsageThresholdPercent?: number | undefined;
+  /** Optional. Specifies the minimum number of consecutive probe threshold that triggers performance capture. */
+  probeThreshold?: number | undefined;
+  /** Optional. Specifies the amount of time in seconds that a transaction needs to have been open before the watcher starts terminating it. Valid integers range from `60` to `604800` (7 days). Enter `0` to disable. If enabled (i.e., > 0), this value must be greater than or equal to `transaction_duration_threshold`. Configurations where `0 < transaction_kill_threshold_seconds < transaction_duration_threshold` will be rejected. */
+  transactionKillThresholdSeconds?: number | undefined;
+  /** Optional. Specifies the amount of time in seconds that a transaction needs to have been open before the watcher starts recording it. */
+  transactionDurationThreshold?: number | undefined;
+  /** Optional. Specifies the minimum number of undo log entries in the history list length to trigger the performance capture. Valid integers range from `10000` to `10000000`. Enter `0` to disable the check. */
+  historyListLengthThresholdCount?: number | undefined;
+  /** Optional. Specifies the minimum percentage of CPU utilization to trigger the performance capture. Valid integers range from `10` to `99`. Enter `0` to disable the check. */
+  cpuUtilizationThresholdPercent?: number | undefined;
+  /** Optional. Specifies the minimum allowed number of semaphore waits to trigger the performance capture. Valid integers range from `10` to `10000`. Enter `0` to disable the check. */
+  semaphoreWaitThresholdCount?: number | undefined;
+  /** Optional. Specifies the minimum allowed number of transactions in lock wait state to trigger the performance capture. Valid integers range from `10` to `10000`. Enter `0` to disable the check. */
+  transactionLockWaitThresholdCount?: number | undefined;
+  /** Optional. Enables or disables the performance capture feature. */
+  enabled?: boolean | undefined;
+}
+/** SQL Server specific audit configuration. */
+export interface SqlServerAuditConfig {
+  /** The name of the destination bucket (e.g., gs://mybucket). */
+  bucket?: string | undefined;
+  /** How long to keep generated audit files. */
+  retentionInterval?: string | undefined;
+  /** This is always sql#sqlServerAuditConfig */
+  kind?: string | undefined;
+  /** How often to upload generated audit files. */
+  uploadInterval?: string | undefined;
+}
+/** Target metric for read pool auto scaling. */
+export interface TargetMetric {
+  /** The target value for the metric. */
+  targetValue?: number | undefined;
+  /** The metric name to be used for auto scaling. */
+  metric?: string | undefined;
+}
+export type TargetMetricList = Array<TargetMetric>;
+/** The read pool auto-scale configuration. */
+export interface ReadPoolAutoScaleConfig {
+  /** Optional. Target metrics for read pool auto scaling. */
+  targetMetrics?: TargetMetricList | undefined;
+  /** Indicates whether read pool auto scaling is enabled. */
+  enabled?: boolean | undefined;
+  /** Minimum number of read pool nodes to be maintained. */
+  minNodeCount?: number | undefined;
+  /** The cooldown period for scale in operations. */
+  scaleInCooldownSeconds?: number | undefined;
+  /** The cooldown period for scale out operations. */
+  scaleOutCooldownSeconds?: number | undefined;
+  /** Maximum number of read pool nodes to be maintained. */
+  maxNodeCount?: number | undefined;
+  /** Indicates whether read pool auto scaling supports scale in operations (removing nodes). */
+  disableScaleIn?: boolean | undefined;
+}
+/** Represents instance-level password validation policy configurations for SQL Server local logins. */
+export interface SqlServerPasswordValidationPolicy {
+  /** Optional. Enables password policy enforcement for SQL Server logins created via Cloud SQL APIs. When set to `true`, Cloud SQL enforces default password policy rules when creating or altering logins via the Control Plane: - Minimum length of 8 characters (can be overridden by `password_minimum_length`). - Character complexity (password must contain characters from at least 3 of 4 categories: uppercase, lowercase, numbers, and special characters). - Password must not contain the SQL Server login name. Setting this flag to `true` also allows configuring custom password policy rules on the instance (such as history length, minimum age, and maximum age). Note: Password policies are already enforced by default for logins created directly within SQL Server T-SQL. Setting this flag to `true` will also enable password policy enforcement for logins created via Cloud SQL APIs. */
+  enablePasswordPolicy?: boolean | undefined;
+  /** Optional. Specifies the minimum number of characters required for passwords on local logins. Allowed values range from 8 to 14 for SQL Server 2022, and 8 to 128 for SQL Server 2025. If unspecified, defaults to 8. Requires `enable_password_policy` to be `true`. */
+  passwordMinimumLength?: number | undefined;
+  /** Optional. Specifies the minimum duration that must pass before a password can be changed for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, minimum age validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
+  passwordMinimumAge?: Redacted.Redacted<string> | undefined;
+  /** Optional. Specifies the number of previously used passwords that cannot be reused when creating or updating a password for a local login. Allowed values range from 1 to 24. If set to `null`, password history validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
+  passwordHistoryLength?: number | undefined;
+  /** Optional. Specifies the maximum duration that a password remains valid before it expires for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, password expiration validation is disabled for the instance. Requires `enable_password_policy` to be `true`. */
+  passwordMaximumAge?: Redacted.Redacted<string> | undefined;
+}
+/** Insights configuration. This specifies when Cloud SQL Insights feature is enabled and optional configuration. */
+export interface InsightsConfig {
+  /** Whether Query Insights will record client address when enabled. */
+  recordClientAddress?: boolean | undefined;
+  /** Maximum query length stored in bytes. Default value: 1024 bytes. Range: 256-4500 bytes. Query lengths greater than this field value will be truncated to this value. When unset, query length will be the default value. Changing query length will restart the database. */
+  queryStringLength?: number | undefined;
+  /** Whether Query Insights feature is enabled. */
+  queryInsightsEnabled?: boolean | undefined;
+  /** Number of query execution plans captured by Insights per minute for all queries combined. Default is 5. */
+  queryPlansPerMinute?: number | undefined;
+  /** Whether Query Insights will record application tags from query when enabled. */
+  recordApplicationTags?: boolean | undefined;
+  /** Optional. Whether enhanced query insights feature is enabled. */
+  enhancedQueryInsightsEnabled?: boolean | undefined;
+}
+export type SettingsAvailabilityTypeEnum =
+  | "SQL_AVAILABILITY_TYPE_UNSPECIFIED"
+  | "ZONAL"
+  | "REGIONAL";
+export type SettingsEditionEnum =
+  | "EDITION_UNSPECIFIED"
+  | "ENTERPRISE"
+  | "ENTERPRISE_PLUS"
+  | "DEVELOPER";
+export type StringMap = { [key: string]: string | undefined };
+/** An entry for an Access Control list. */
+export interface AclEntry {
+  /** The allowlisted value for the access control list. */
+  value?: string | undefined;
+  /** The time when this access control entry expires in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
+  expirationTime?: string | undefined;
+  /** This is always `sql#aclEntry`. */
+  kind?: string | undefined;
+  /** Optional. A label to identify this entry. */
+  name?: string | undefined;
+}
+export type AclEntryList = Array<AclEntry>;
+export type IpConfigurationServerCaModeEnum =
+  | "CA_MODE_UNSPECIFIED"
+  | "GOOGLE_MANAGED_INTERNAL_CA"
+  | "GOOGLE_MANAGED_CAS_CA"
+  | "CUSTOMER_MANAGED_CAS_CA";
+export type PscAutoConnectionConfigWriteEndpointAutoDnsStatusEnum =
+  | "AUTO_DNS_STATUS_UNSPECIFIED"
+  | "AUTO_DNS_OK"
+  | "AUTO_DNS_FAILED"
+  | "AUTO_DNS_UNKNOWN";
+export type PscAutoConnectionConfigInstanceAutoDnsStatusEnum =
+  | "AUTO_DNS_STATUS_UNSPECIFIED"
+  | "AUTO_DNS_OK"
+  | "AUTO_DNS_FAILED"
+  | "AUTO_DNS_UNKNOWN";
+/** Settings for an automatically-setup Private Service Connect consumer endpoint that is used to connect to a Cloud SQL instance. */
+export interface PscAutoConnectionConfig {
+  /** Optional. This is the project ID of consumer service project of this consumer endpoint. Optional. This is only applicable if consumer_network is a shared vpc network. */
+  consumerProject?: string | undefined;
+  /** Optional. The consumer network of this consumer endpoint. This must be a resource path that includes both the host project and the network name. For example, `projects/project1/global/networks/network1`. The consumer host project of this network might be different from the consumer service project. */
+  consumerNetwork?: string | undefined;
+  /** The IP address of the consumer endpoint. */
+  ipAddress?: string | undefined;
+  /** The connection policy status of the consumer network. */
+  consumerNetworkStatus?: string | undefined;
+  /** Output only. The status of automated DNS provisioning for the write endpoint. */
+  writeEndpointAutoDnsStatus?:
+    | PscAutoConnectionConfigWriteEndpointAutoDnsStatusEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The status of service connection policy creation. */
+  serviceConnectionPolicyCreationResult?: string | undefined;
+  /** The connection status of the consumer endpoint. */
+  status?: string | undefined;
+  /** Output only. The service connection policy created automatically for the consumer network when `psc_auto_connection_policy_enabled` is true. It is in the format of: `projects/{project}/regions/{region}/serviceConnectionPolicies/{policy_id}` The `policy_id` is in format of `$NETWORK-$RANDOM`. */
+  serviceConnectionPolicy?: string | undefined;
+  /** Output only. The status of automated DNS provisioning. */
+  instanceAutoDnsStatus?:
+    | PscAutoConnectionConfigInstanceAutoDnsStatusEnum
+    | (string & {})
+    | undefined;
+}
+export type PscAutoConnectionConfigList = Array<PscAutoConnectionConfig>;
+/** PSC settings for a Cloud SQL instance. */
+export interface PscConfig {
+  /** Optional. The network attachment of the consumer network that the Private Service Connect enabled Cloud SQL instance is authorized to connect using the PSC interface. format: projects/PROJECT/regions/REGION/networkAttachments/ID */
+  networkAttachmentUri?: string | undefined;
+  /** Optional. Indicates whether Private Service Connect write endpoint DNS automation is enabled for this instance. When enabled, Cloud SQL provisions a universal global DNS record across all networks configured with Private Service Connect auto-connections that points to the cluster primary instance. This feature is only supported for Enterprise Plus edition. This will default to true for new enterprise plus instances when `psc_auto_dns_enabled` is enabled. */
+  pscWriteEndpointDnsEnabled?: boolean | undefined;
+  /** Optional. Whether to set up the PSC service connection policy automatically. */
+  pscAutoConnectionPolicyEnabled?: boolean | undefined;
+  /** Whether PSC connectivity is enabled for this instance. */
+  pscEnabled?: boolean | undefined;
+  /** Optional. The list of consumer projects that are allow-listed for PSC connections to this instance. This instance can be connected to with PSC from any network in these projects. Each consumer project in this list may be represented by a project number (numeric) or by a project id (alphanumeric). */
+  allowedConsumerProjects?: StringList | undefined;
+  /** Optional. The list of settings for requested Private Service Connect consumer endpoints that can be used to connect to this Cloud SQL instance. */
+  pscAutoConnections?: PscAutoConnectionConfigList | undefined;
+  /** Optional. Indicates whether Private Service Connect DNS automation is enabled for this instance. When enabled, Cloud SQL provisions a universal DNS record across all networks configured with Private Service Connect auto-connections. This will default to true for new instances when Private Service Connect is enabled. */
+  pscAutoDnsEnabled?: boolean | undefined;
+}
+export type IpConfigurationServerCertificateRotationModeEnum =
+  | "SERVER_CERTIFICATE_ROTATION_MODE_UNSPECIFIED"
+  | "NO_AUTOMATIC_ROTATION"
+  | "AUTOMATIC_ROTATION_DURING_MAINTENANCE";
+export type IpConfigurationSslModeEnum =
+  | "SSL_MODE_UNSPECIFIED"
+  | "ALLOW_UNENCRYPTED_AND_ENCRYPTED"
+  | "ENCRYPTED_ONLY"
+  | "TRUSTED_CLIENT_CERTIFICATE_REQUIRED";
+/** IP Management configuration. */
+export interface IpConfiguration {
+  /** The resource name for the VPC network that your Cloud SQL instance uses for private IP connectivity. For example: `projects/myProject/global/networks/default`. After you set this field, you can update it, but you can't remove it. */
+  privateNetwork?: string | undefined;
+  /** Controls connectivity to private IP instances from Google services, such as BigQuery. */
+  enablePrivatePathForGoogleCloudServices?: boolean | undefined;
+  /** The list of external networks that are allowed to connect to the instance using the IP. In 'CIDR' notation, also known as 'slash' notation (for example: `157.197.200.0/24`). */
+  authorizedNetworks?: AclEntryList | undefined;
+  /** Specify what type of CA is used for the server certificate. */
+  serverCaMode?: IpConfigurationServerCaModeEnum | (string & {}) | undefined;
+  /** PSC settings for this instance. */
+  pscConfig?: PscConfig | undefined;
+  /** Optional. Controls the automatic server certificate rotation feature. This feature is disabled by default. When enabled, the server certificate will be automatically rotated during Cloud SQL scheduled maintenance or self-service maintenance updates up to six months before it expires. This setting can only be set if server_ca_mode is either GOOGLE_MANAGED_CAS_CA or CUSTOMER_MANAGED_CAS_CA. */
+  serverCertificateRotationMode?:
+    | IpConfigurationServerCertificateRotationModeEnum
+    | (string & {})
+    | undefined;
+  /** Use `ssl_mode` instead. Whether SSL/TLS connections over IP are enforced. If set to false, then allow both non-SSL/non-TLS and SSL/TLS connections. For SSL/TLS connections, the client certificate won't be verified. If set to true, then only allow connections encrypted with SSL/TLS and with valid client certificates. If you want to enforce SSL/TLS without enforcing the requirement for valid client certificates, then use the `ssl_mode` flag instead of the legacy `require_ssl` flag. */
+  requireSsl?: boolean | undefined;
+  /** Specify how SSL/TLS is enforced in database connections. If you must use the `require_ssl` flag for backward compatibility, then only the following value pairs are valid: For PostgreSQL and MySQL: * `ssl_mode=ALLOW_UNENCRYPTED_AND_ENCRYPTED` and `require_ssl=false` * `ssl_mode=ENCRYPTED_ONLY` and `require_ssl=false` * `ssl_mode=TRUSTED_CLIENT_CERTIFICATE_REQUIRED` and `require_ssl=true` For SQL Server: * `ssl_mode=ALLOW_UNENCRYPTED_AND_ENCRYPTED` and `require_ssl=false` * `ssl_mode=ENCRYPTED_ONLY` and `require_ssl=true` The value of `ssl_mode` has priority over the value of `require_ssl`. For example, for the pair `ssl_mode=ENCRYPTED_ONLY` and `require_ssl=false`, `ssl_mode=ENCRYPTED_ONLY` means accept only SSL connections, while `require_ssl=false` means accept both non-SSL and SSL connections. In this case, MySQL and PostgreSQL databases respect `ssl_mode` and accepts only SSL connections. */
+  sslMode?: IpConfigurationSslModeEnum | (string & {}) | undefined;
+  /** The name of the allocated ip range for the private ip Cloud SQL instance. For example: "google-managed-services-default". If set, the instance ip will be created in the allocated range. The range name must comply with [RFC 1035](https://tools.ietf.org/html/rfc1035). Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?.` */
+  allocatedIpRange?: string | undefined;
+  /** Optional. Custom Subject Alternative Name(SAN)s for a Cloud SQL instance. */
+  customSubjectAlternativeNames?: StringList | undefined;
+  /** Whether the instance is assigned a public IP address or not. */
+  ipv4Enabled?: boolean | undefined;
+  /** Optional. The resource name of the server CA pool for an instance with `CUSTOMER_MANAGED_CAS_CA` as the `server_ca_mode`. Format: projects/{PROJECT}/locations/{REGION}/caPools/{CA_POOL_ID} */
+  serverCaPool?: string | undefined;
+}
+export type SettingsConnectorEnforcementEnum =
+  | "CONNECTOR_ENFORCEMENT_UNSPECIFIED"
+  | "NOT_REQUIRED"
+  | "REQUIRED";
+export type SettingsDataApiAccessEnum =
+  | "DATA_API_ACCESS_UNSPECIFIED"
+  | "DISALLOW_DATA_API"
+  | "ALLOW_DATA_API";
+/** Connection pool flags for Cloud SQL instances managed connection pool configuration. */
+export interface ConnectionPoolFlags {
+  /** Required. The name of the flag. */
+  name?: string | undefined;
+  /** Required. The value of the flag. Boolean flags are set to `on` for true and `off` for false. This field must be omitted if the flag doesn't take a value. */
+  value?: string | undefined;
+}
+export type ConnectionPoolFlagsList = Array<ConnectionPoolFlags>;
+/** The managed connection pooling configuration. */
+export interface ConnectionPoolConfig {
+  /** Output only. Number of connection poolers. */
+  poolerCount?: number | undefined;
+  /** Whether managed connection pooling is enabled. */
+  connectionPoolingEnabled?: boolean | undefined;
+  /** Optional. List of connection pool configuration flags. */
+  flags?: ConnectionPoolFlagsList | undefined;
+}
+export type SettingsActivationPolicyEnum =
+  | "SQL_ACTIVATION_POLICY_UNSPECIFIED"
+  | "ALWAYS"
+  | "NEVER"
+  | "ON_DEMAND";
+export type MaintenanceWindowUpdateTrackEnum =
+  | "SQL_UPDATE_TRACK_UNSPECIFIED"
+  | "canary"
+  | "stable"
+  | "week5";
+/** Maintenance window. This specifies when a Cloud SQL instance is restarted for system maintenance purposes. */
+export interface MaintenanceWindow {
+  /** Maintenance timing settings: `canary`, `stable`, or `week5`. For more information, see [About maintenance on Cloud SQL instances](https://cloud.google.com/sql/docs/mysql/maintenance). */
+  updateTrack?: MaintenanceWindowUpdateTrackEnum | (string & {}) | undefined;
+  /** Day of week - `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, or `SUNDAY`. Specify in the UTC time zone. Returned in output as an integer, 1 to 7, where `1` equals Monday. */
+  day?: number | undefined;
+  /** Hour of day - 0 to 23. Specify in the UTC time zone. */
+  hour?: number | undefined;
+  /** This is always `sql#maintenanceWindow`. */
+  kind?: string | undefined;
+}
+/** Preferred location. This specifies where a Cloud SQL instance is located. Note that if the preferred location is not available, the instance will be located as close as possible within the region. Only one location may be specified. */
+export interface LocationPreference {
+  /** This is always `sql#locationPreference`. */
+  kind?: string | undefined;
+  /** The App Engine application to follow, it must be in the same region as the Cloud SQL instance. WARNING: Changing this might restart the instance. */
+  followGaeApplication?: string | undefined;
+  /** The preferred Compute Engine zone for the secondary/failover (for example: us-central1-a, us-central1-b, etc.). To disable this field, set it to 'no_secondary_zone'. */
+  secondaryZone?: string | undefined;
+  /** The preferred Compute Engine zone (for example: us-central1-a, us-central1-b, etc.). WARNING: Changing this might restart the instance. */
+  zone?: string | undefined;
+}
+export type SettingsMsdtcRpcAuthModeEnum =
+  | "MSDTC_RPC_AUTH_MODE_UNSPECIFIED"
+  | "ALLOW_ONLY_SECURE_RPC_CALLS"
+  | "FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY"
+  | "TURN_OFF_RPC_SECURITY";
+export type InitialUserTypeEnum =
+  | "BUILT_IN"
+  | "CLOUD_IAM_USER"
+  | "CLOUD_IAM_SERVICE_ACCOUNT"
+  | "CLOUD_IAM_GROUP"
+  | "CLOUD_IAM_GROUP_USER"
+  | "CLOUD_IAM_GROUP_SERVICE_ACCOUNT"
+  | "CLOUD_IAM_WORKFORCE_IDENTITY"
+  | "ENTRAID_USER"
+  | "ACTIVE_DIRECTORY_USER";
+/** Configuration for an IAM user created during instance creation. */
+export interface InitialUser {
+  /** Optional. The database roles to be assigned to the user. If empty, will grant role `cloudsqlsuperuser`. */
+  roles?: StringList | undefined;
+  /** Required. The name of the user in the Cloud SQL instance. */
+  name?: string | undefined;
+  /** Required. The user type. Cannot be BUILT_IN. */
+  type?: InitialUserTypeEnum | (string & {}) | undefined;
+}
+export type InitialUserList = Array<InitialUser>;
+/** Configuration for users created during instance creation. */
+export interface InitialUsersConfig {
+  /** Optional. List of IAM users to be created during instance creation. A maximum of 5 users are allowed. */
+  initialUsers?: InitialUserList | undefined;
+}
+export type BackupConfigurationBackupTierEnum =
+  | "BACKUP_TIER_UNSPECIFIED"
+  | "STANDARD"
+  | "ADVANCED"
+  | "ENHANCED";
+export type BackupConfigurationTransactionalLogStorageStateEnum =
+  | "TRANSACTIONAL_LOG_STORAGE_STATE_UNSPECIFIED"
+  | "DISK"
+  | "SWITCHING_TO_CLOUD_STORAGE"
+  | "SWITCHED_TO_CLOUD_STORAGE"
+  | "CLOUD_STORAGE";
+export type BackupRetentionSettingsRetentionUnitEnum = "RETENTION_UNIT_UNSPECIFIED" | "COUNT";
+/** We currently only support backup retention by specifying the number of backups we will retain. */
+export interface BackupRetentionSettings {
+  /** The unit that 'retained_backups' represents. */
+  retentionUnit?: BackupRetentionSettingsRetentionUnitEnum | (string & {}) | undefined;
+  /** Depending on the value of retention_unit, this is used to determine if a backup needs to be deleted. If retention_unit is 'COUNT', we will retain this many backups. */
+  retainedBackups?: number | undefined;
+}
+/** Database instance backup configuration. */
+export interface BackupConfiguration {
+  /** Location of the backup */
+  location?: string | undefined;
+  /** Output only. Backup tier that manages the backups for the instance. */
+  backupTier?: BackupConfigurationBackupTierEnum | (string & {}) | undefined;
+  /** Optional. Deprecated: replication_log_archiving_enabled is deprecated and will be removed from a future version of the API. Use point_in_time_recovery_enabled instead. */
+  replicationLogArchivingEnabled?: boolean | undefined;
+  /** Start time for the daily backup configuration in UTC timezone in the 24 hour format - `HH:MM`. */
+  startTime?: string | undefined;
+  /** Output only. This value contains the storage location of transactional logs for the database for point-in-time recovery. */
+  transactionalLogStorageState?:
+    | BackupConfigurationTransactionalLogStorageStateEnum
+    | (string & {})
+    | undefined;
+  /** Whether point in time recovery is enabled. */
+  pointInTimeRecoveryEnabled?: boolean | undefined;
+  /** The number of days of transaction logs we retain for point in time restore, from 1-7. */
+  transactionLogRetentionDays?: number | undefined;
+  /** Backup retention settings. */
+  backupRetentionSettings?: BackupRetentionSettings | undefined;
+  /** (MySQL only) Whether binary log is enabled. If backup configuration is disabled, binarylog must be disabled as well. */
+  binaryLogEnabled?: boolean | undefined;
+  /** This is always `sql#backupConfiguration`. */
+  kind?: string | undefined;
+  /** Whether this configuration is enabled. */
+  enabled?: boolean | undefined;
+}
+/** Deny Maintenance Periods. This specifies a date range during when all CSA rollout will be denied. */
+export interface DenyMaintenancePeriod {
+  /** Time in UTC when the "deny maintenance period" starts on start_date and ends on end_date. The time is in format: HH:mm:SS, i.e., 00:00:00 */
+  time?: string | undefined;
+  /** "deny maintenance period" start date. If the year of the start date is empty, the year of the end date also must be empty. In this case, it means the deny maintenance period recurs every year. The date is in format yyyy-mm-dd i.e., 2020-11-01, or mm-dd, i.e., 11-01 */
+  startDate?: string | undefined;
+  /** "deny maintenance period" end date. If the year of the end date is empty, the year of the start date also must be empty. In this case, it means the deny maintenance period recurs every year. The date is in format yyyy-mm-dd i.e., 2020-11-01, or mm-dd, i.e., 11-01 */
+  endDate?: string | undefined;
+}
+export type DenyMaintenancePeriodList = Array<DenyMaintenancePeriod>;
+/** Specifies options for controlling advanced machine features. */
+export interface AdvancedMachineFeatures {
+  /** The number of threads per physical core. */
+  threadsPerCore?: number | undefined;
+}
+export type SqlActiveDirectoryConfigModeEnum =
+  | "ACTIVE_DIRECTORY_MODE_UNSPECIFIED"
+  | "MANAGED_ACTIVE_DIRECTORY"
+  | "SELF_MANAGED_ACTIVE_DIRECTORY"
+  | "CUSTOMER_MANAGED_ACTIVE_DIRECTORY";
+/** Active Directory configuration, relevant only for Cloud SQL for SQL Server. */
+export interface SqlActiveDirectoryConfig {
+  /** The name of the domain (e.g., mydomain.com). */
+  domain?: string | undefined;
+  /** Optional. The secret manager key storing the administrator credential. (e.g., projects/{project}/secrets/{secret}). */
+  adminCredentialSecretName?: string | undefined;
+  /** Optional. The organizational unit distinguished name. This is the full hierarchical path to the organizational unit. */
+  organizationalUnit?: string | undefined;
+  /** Optional. Domain controller IPv4 addresses used to bootstrap Active Directory. */
+  dnsServers?: StringList | undefined;
+  /** This is always sql#activeDirectoryConfig. */
+  kind?: string | undefined;
+  /** Optional. The mode of the Active Directory configuration. */
+  mode?: SqlActiveDirectoryConfigModeEnum | (string & {}) | undefined;
+}
+export type SettingsReplicationTypeEnum =
+  | "SQL_REPLICATION_TYPE_UNSPECIFIED"
+  | "SYNCHRONOUS"
+  | "ASYNCHRONOUS";
+export type SettingsConnectTunnelAccessEnum =
+  | "CONNECT_TUNNEL_ACCESS_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
+export type SettingsPricingPlanEnum = "SQL_PRICING_PLAN_UNSPECIFIED" | "PACKAGE" | "PER_USE";
+/** Data cache configurations. */
+export interface DataCacheConfig {
+  /** Whether data cache is enabled for the instance. */
+  dataCacheEnabled?: boolean | undefined;
+}
+/** Config used to determine the final backup settings for the instance. */
+export interface FinalBackupConfig {
+  /** The number of days to retain the final backup after the instance deletion. The final backup will be purged at (time_of_instance_deletion + retention_days). */
+  retentionDays?: number | undefined;
+  /** Whether the final backup is enabled for the instance. */
+  enabled?: boolean | undefined;
+}
+export type SettingsDataDiskTypeEnum =
+  | "SQL_DATA_DISK_TYPE_UNSPECIFIED"
+  | "PD_SSD"
+  | "PD_HDD"
+  | "OBSOLETE_LOCAL_SSD"
+  | "HYPERDISK_BALANCED";
+/** Database flags for Cloud SQL instances. */
+export interface DatabaseFlags {
+  /** The name of the flag. These flags are passed at instance startup, so include both server options and system variables. Flags are specified with underscores, not hyphens. For more information, see [Configuring Database Flags](https://cloud.google.com/sql/docs/mysql/flags) in the Cloud SQL documentation. */
+  name?: string | undefined;
+  /** The value of the flag. Boolean flags are set to `on` for true and `off` for false. This field must be omitted if the flag doesn't take a value. */
+  value?: string | undefined;
+}
+export type DatabaseFlagsList = Array<DatabaseFlags>;
+/** SQL Server Entra ID configuration. */
+export interface SqlServerEntraIdConfig {
+  /** Optional. The tenant ID for the Entra ID configuration. */
+  tenantId?: string | undefined;
+  /** Output only. This is always sql#sqlServerEntraIdConfig */
+  kind?: string | undefined;
+  /** Optional. The application ID for the Entra ID configuration. */
+  applicationId?: string | undefined;
+}
+/** Database instance settings. */
+export interface Settings {
+  /** Configuration to increase storage size automatically. The default value is true. */
+  storageAutoResize?: boolean | undefined;
+  /** The local user password validation policy of the instance for PostgreSQL and MySQL. For SQL Server, see `sql_server_password_validation_policy`. */
+  passwordValidationPolicy?: PasswordValidationPolicy | undefined;
+  /** Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is enabled for the instance. MSDTC is supported only for Cloud SQL for SQL Server instances that use private services access, with public IP and Private Service Connect disabled. */
+  msdtcEnabled?: boolean | undefined;
+  /** The name of server Instance collation. */
+  collation?: string | undefined;
+  /** Optional. Configuration for Performance Capture, provides diagnostic metrics during high load situations. */
+  performanceCaptureConfig?: PerformanceCaptureConfig | undefined;
+  /** SQL Server specific audit configuration. */
+  sqlServerAuditConfig?: SqlServerAuditConfig | undefined;
+  /** The version of instance settings. This is a required field for update method to make sure concurrent updates are handled properly. During update, use the most recent settingsVersion value for this instance and do not try to update this value. */
+  settingsVersion?: string | undefined;
+  /** Optional. The read pool auto-scale configuration for the instance. */
+  readPoolAutoScaleConfig?: ReadPoolAutoScaleConfig | undefined;
+  /** Server timezone, relevant only for Cloud SQL for SQL Server. */
+  timeZone?: string | undefined;
+  /** Optional. Instance-level password validation policy configuration for SQL Server local logins. */
+  sqlServerPasswordValidationPolicy?: SqlServerPasswordValidationPolicy | undefined;
+  /** The tier (or machine type) for this instance, for example `db-custom-1-3840`. WARNING: Changing this restarts the instance. */
+  tier?: string | undefined;
+  /** Insights configuration, for now relevant only for Postgres. */
+  insightsConfig?: InsightsConfig | undefined;
+  /** Availability type. Potential values: * `ZONAL`: The instance serves data from only one zone. Outages in that zone affect data accessibility. * `REGIONAL`: The instance can serve data from more than one zone in a region (it is highly available)./ For more information, see [Overview of the High Availability Configuration](https://cloud.google.com/sql/docs/mysql/high-availability). */
+  availabilityType?: SettingsAvailabilityTypeEnum | (string & {}) | undefined;
+  /** The App Engine app IDs that can access this instance. (Deprecated) Applied to First Generation instances only. */
+  authorizedGaeApplications?: StringList | undefined;
+  /** Optional. The edition type of the Cloud SQL instance. */
+  edition?: SettingsEditionEnum | (string & {}) | undefined;
+  /** Optional. Cloud SQL for MySQL auto-upgrade configuration. When this parameter is set to true, auto-upgrade is enabled for MySQL 8.0 minor versions. The MySQL version must be 8.0.35 or higher. */
+  autoUpgradeEnabled?: boolean | undefined;
+  /** User-provided labels, represented as a dictionary where each label is a single key value pair. */
+  userLabels?: StringMap | undefined;
+  /** This is always `sql#settings`. */
+  kind?: string | undefined;
+  /** The settings for IP Management. This allows to enable or disable the instance IP and manage which external networks can connect to the instance. The IPv4 address cannot be disabled for Second Generation instances. */
+  ipConfiguration?: IpConfiguration | undefined;
+  /** Specifies if connections must use Cloud SQL connectors. Option values include the following: `NOT_REQUIRED` (Cloud SQL instances can be connected without Cloud SQL Connectors) and `REQUIRED` (Only allow connections that use Cloud SQL Connectors) Note that using REQUIRED disables all existing authorized networks. If this field is not specified when creating a new instance, NOT_REQUIRED is used. If this field is not specified when patching or updating an existing instance, it is left unchanged in the instance. */
+  connectorEnforcement?: SettingsConnectorEnforcementEnum | (string & {}) | undefined;
+  /** This parameter controls whether to allow using ExecuteSql API to connect to the instance. Not allowed by default. */
+  dataApiAccess?: SettingsDataApiAccessEnum | (string & {}) | undefined;
+  /** Optional. The managed connection pooling configuration for the instance. */
+  connectionPoolConfig?: ConnectionPoolConfig | undefined;
+  /** Optional. When this parameter is set to true, Cloud SQL retains backups of the instance even after the instance is deleted. The ON_DEMAND backup will be retained until customer deletes the backup or the project. The AUTOMATED backup will be retained based on the backups retention setting. */
+  retainBackupsOnDelete?: boolean | undefined;
+  /** The activation policy specifies when the instance is activated; it is applicable only when the instance state is RUNNABLE. Valid values: * `ALWAYS`: The instance is on, and remains so even in the absence of connection requests. * `NEVER`: The instance is off; it is not activated, even if a connection request arrives. */
+  activationPolicy?: SettingsActivationPolicyEnum | (string & {}) | undefined;
+  /** The maintenance window for this instance. This specifies when the instance can be restarted for maintenance purposes. */
+  maintenanceWindow?: MaintenanceWindow | undefined;
+  /** The location preference settings. This allows the instance to be located as near as possible to either an App Engine app or Compute Engine zone for better performance. App Engine co-location was only applicable to First Generation instances. */
+  locationPreference?: LocationPreference | undefined;
+  /** Optional. Provisioned throughput measured in MiB per second for the data disk. This field is only used for hyperdisk-balanced disk types. */
+  dataDiskProvisionedThroughput?: string | undefined;
+  /** Configuration specific to read replica instances. Indicates whether replication is enabled or not. WARNING: Changing this restarts the instance. */
+  databaseReplicationEnabled?: boolean | undefined;
+  /** Optional. The RPC authentication mode for Microsoft Distributed Transaction Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`. */
+  msdtcRpcAuthMode?: SettingsMsdtcRpcAuthModeEnum | (string & {}) | undefined;
+  /** Optional. Input only. Users to be created on the instance during instance creation. */
+  initialUsersConfig?: InitialUsersConfig | undefined;
+  /** The daily backup configuration for the instance. */
+  backupConfiguration?: BackupConfiguration | undefined;
+  /** Optional. Configures whether the replica is in accelerated mode. This feature is in private preview and requires allowlisting to take effect. */
+  acceleratedReplicaMode?: boolean | undefined;
+  /** Deny maintenance periods */
+  denyMaintenancePeriods?: DenyMaintenancePeriodList | undefined;
+  /** Configuration to protect against accidental instance deletion. */
+  deletionProtectionEnabled?: boolean | undefined;
+  /** Optional. Configuration value for recreation of replica after certain replication lag. */
+  replicationLagMaxSeconds?: number | undefined;
+  /** The maximum size to which storage capacity can be automatically increased. The default value is 0, which specifies that there is no limit. */
+  storageAutoResizeLimit?: string | undefined;
+  /** Optional. By default, Cloud SQL instances have schema extraction disabled for Dataplex. When this parameter is set to true, schema extraction for Dataplex on Cloud SQL instances is activated. */
+  enableDataplexIntegration?: boolean | undefined;
+  /** Optional. When this parameter is set to true, Cloud SQL instances can connect to Vertex AI to pass requests for real-time predictions and insights to the AI. The default value is false. This applies only to Cloud SQL for MySQL and Cloud SQL for PostgreSQL instances. */
+  enableGoogleMlIntegration?: boolean | undefined;
+  /** The size of data disk, in GB. The data disk size minimum is 10GB. */
+  dataDiskSizeGb?: string | undefined;
+  /** Specifies advanced machine configuration for the instances relevant only for SQL Server. */
+  advancedMachineFeatures?: AdvancedMachineFeatures | undefined;
+  /** Active Directory configuration, relevant only for Cloud SQL for SQL Server. */
+  activeDirectoryConfig?: SqlActiveDirectoryConfig | undefined;
+  /** The type of replication this instance uses. This can be either `ASYNCHRONOUS` or `SYNCHRONOUS`. (Deprecated) This property was only applicable to First Generation instances. */
+  replicationType?: SettingsReplicationTypeEnum | (string & {}) | undefined;
+  /** Optional. Controls whether to allow connecting to the instance using the managed connect tunnel. When `ENABLED`, authorized users can connect to the instance through the managed connect tunnel. When `DISABLED` (the default), connections through the managed connect tunnel are rejected. */
+  connectTunnelAccess?: SettingsConnectTunnelAccessEnum | (string & {}) | undefined;
+  /** The pricing plan for this instance. This can be either `PER_USE` or `PACKAGE`. Only `PER_USE` is supported for Second Generation instances. */
+  pricingPlan?: SettingsPricingPlanEnum | (string & {}) | undefined;
+  /** Configuration for data cache. */
+  dataCacheConfig?: DataCacheConfig | undefined;
+  /** Optional. The final backup configuration for the instance. */
+  finalBackupConfig?: FinalBackupConfig | undefined;
+  /** The type of data disk: `PD_SSD` (default) or `PD_HDD`. Not used for First Generation instances. */
+  dataDiskType?: SettingsDataDiskTypeEnum | (string & {}) | undefined;
+  /** The database flags passed to the instance at startup. */
+  databaseFlags?: DatabaseFlagsList | undefined;
+  /** Configuration specific to read replica instances. Indicates whether database flags for crash-safe replication are enabled. This property was only applicable to First Generation instances. */
+  crashSafeReplicationEnabled?: boolean | undefined;
+  /** Optional. The Microsoft Entra ID configuration for the SQL Server instance. */
+  entraidConfig?: SqlServerEntraIdConfig | undefined;
+  /** Optional. Provisioned number of I/O operations per second for the data disk. This field is only used for hyperdisk-balanced disk types. */
+  dataDiskProvisionedIops?: string | undefined;
+}
+/** Disk encryption status for an instance. */
+export interface DiskEncryptionStatus {
+  /** KMS key version used to encrypt the Cloud SQL instance resource */
+  kmsKeyVersionName?: string | undefined;
+  /** This is always `sql#diskEncryptionStatus`. */
+  kind?: string | undefined;
+}
+export type BlueGreenDeploymentInfoStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PRE_SWITCHOVER"
+  | "POST_SWITCHOVER";
+/** Reference to another Cloud SQL instance. */
+export interface InstanceReference {
+  /** The region of the Cloud SQL instance being referenced. */
+  region?: string | undefined;
+  /** The name of the Cloud SQL instance being referenced. This does not include the project ID. */
+  name?: string | undefined;
+  /** The project ID of the Cloud SQL instance being referenced. The default is the same project ID as the instance references it. */
+  project?: string | undefined;
+}
+/** The source instance for the Blue-Green deployment. */
+export interface SourceRole {
+  /** Output only. The target instance paired with this source instance in a blue-green deployment. */
+  targetId?: InstanceReference | undefined;
+}
+/** The target instance for the Blue-Green deployment. */
+export interface TargetRole {
+  /** Output only. The source instance paired with this target instance in a blue-green deployment. */
+  sourceId?: InstanceReference | undefined;
+}
+/** Blue-green deployment metadata for a database instance. In a blue-green deployment, we maintain two environments, one of which is live. This message contains details about the blue-green deployment. */
+export interface BlueGreenDeploymentInfo {
+  /** Output only. The current state of blue-green-deployment for UI tags */
+  state?: BlueGreenDeploymentInfoStateEnum | (string & {}) | undefined;
+  /** Output only. The resource ID of the blue-green deployment. */
+  deploymentId?: string | undefined;
+  /** Output only. The source instance for the Blue-Green deployment. */
+  source?: SourceRole | undefined;
+  /** Output only. The target instance for the Blue-Green deployment. */
+  target?: TargetRole | undefined;
+}
+export type SqlOutOfDiskReportSqlOutOfDiskStateEnum =
+  | "SQL_OUT_OF_DISK_STATE_UNSPECIFIED"
+  | "NORMAL"
+  | "SOFT_SHUTDOWN";
+/** This message wraps up the information written by out-of-disk detection job. */
+export interface SqlOutOfDiskReport {
+  /** The minimum recommended increase size in GigaBytes This field is consumed by the frontend * Writers: * the proactive database wellness job for OOD. * Readers: */
+  sqlMinRecommendedIncreaseSizeGb?: number | undefined;
+  /** This field represents the state generated by the proactive database wellness job for OutOfDisk issues. * Writers: * the proactive database wellness job for OOD. * Readers: * the proactive database wellness job */
+  sqlOutOfDiskState?: SqlOutOfDiskReportSqlOutOfDiskStateEnum | (string & {}) | undefined;
+}
+export type DatabaseInstanceSuspensionReasonItemEnum =
+  | "SQL_SUSPENSION_REASON_UNSPECIFIED"
+  | "BILLING_ISSUE"
+  | "LEGAL_ISSUE"
+  | "OPERATIONAL_ISSUE"
+  | "KMS_KEY_ISSUE"
+  | "PROJECT_ABUSE";
+export type DatabaseInstanceSuspensionReasonItemEnumList = Array<
+  DatabaseInstanceSuspensionReasonItemEnum | (string & {})
+>;
+export type DatabaseInstanceDatabaseCenterIntegrationEnum =
+  | "DATABASE_CENTER_INTEGRATION_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED";
+export type DatabaseInstanceInstanceTypeEnum =
+  | "SQL_INSTANCE_TYPE_UNSPECIFIED"
+  | "CLOUD_SQL_INSTANCE"
+  | "ON_PREMISES_INSTANCE"
+  | "READ_REPLICA_INSTANCE"
+  | "READ_POOL_INSTANCE"
+  | "GREEN_INSTANCE";
+export type DatabaseInstanceDatabaseVersionEnum =
+  | "SQL_DATABASE_VERSION_UNSPECIFIED"
+  | "MYSQL_5_1"
+  | "MYSQL_5_5"
+  | "MYSQL_5_6"
+  | "MYSQL_5_7"
+  | "MYSQL_8_0"
+  | "MYSQL_8_0_18"
+  | "MYSQL_8_0_26"
+  | "MYSQL_8_0_27"
+  | "MYSQL_8_0_28"
+  | "MYSQL_8_0_29"
+  | "MYSQL_8_0_30"
+  | "MYSQL_8_0_31"
+  | "MYSQL_8_0_32"
+  | "MYSQL_8_0_33"
+  | "MYSQL_8_0_34"
+  | "MYSQL_8_0_35"
+  | "MYSQL_8_0_36"
+  | "MYSQL_8_0_37"
+  | "MYSQL_8_0_39"
+  | "MYSQL_8_0_40"
+  | "MYSQL_8_0_41"
+  | "MYSQL_8_0_42"
+  | "MYSQL_8_0_43"
+  | "MYSQL_8_0_44"
+  | "MYSQL_8_0_45"
+  | "MYSQL_8_0_46"
+  | "MYSQL_8_4"
+  | "MYSQL_9_7"
+  | "SQLSERVER_2017_STANDARD"
+  | "SQLSERVER_2017_ENTERPRISE"
+  | "SQLSERVER_2017_EXPRESS"
+  | "SQLSERVER_2017_WEB"
+  | "POSTGRES_9_6"
+  | "POSTGRES_10"
+  | "POSTGRES_11"
+  | "POSTGRES_12"
+  | "POSTGRES_13"
+  | "POSTGRES_14"
+  | "POSTGRES_15"
+  | "POSTGRES_16"
+  | "POSTGRES_17"
+  | "POSTGRES_18"
+  | "POSTGRES_19"
+  | "POSTGRES_20"
+  | "SQLSERVER_2019_STANDARD"
+  | "SQLSERVER_2019_ENTERPRISE"
+  | "SQLSERVER_2019_EXPRESS"
+  | "SQLSERVER_2019_WEB"
+  | "SQLSERVER_2022_STANDARD"
+  | "SQLSERVER_2022_ENTERPRISE"
+  | "SQLSERVER_2022_EXPRESS"
+  | "SQLSERVER_2022_WEB"
+  | "SQLSERVER_2025_STANDARD"
+  | "SQLSERVER_2025_ENTERPRISE"
+  | "SQLSERVER_2025_EXPRESS";
+/** Gemini instance configuration. */
+export interface GeminiInstanceConfig {
+  /** Output only. Whether canceling the out-of-memory (OOM) session is enabled. */
+  oomSessionCancelEnabled?: boolean | undefined;
+  /** Output only. Whether Gemini is enabled. */
+  entitled?: boolean | undefined;
+  /** Output only. Whether the vacuum management is enabled. */
+  googleVacuumMgmtEnabled?: boolean | undefined;
+  /** Output only. Whether the active query is enabled. */
+  activeQueryEnabled?: boolean | undefined;
+  /** Output only. Whether the flag recommender is enabled. */
+  flagRecommenderEnabled?: boolean | undefined;
+  /** Output only. Whether the index advisor is enabled. */
+  indexAdvisorEnabled?: boolean | undefined;
+}
+export type WorkloadReplayConfigStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "TERMINATED";
+export type WorkloadReplayConfigReplayModeEnum = "REPLAY_MODE_UNSPECIFIED" | "LIVE" | "OFFLINE";
+/** The workload replay configuration for a Cloud SQL replay instance. */
+export interface WorkloadReplayConfig {
+  /** Output only. The start time of the workload replay. */
+  startTime?: string | undefined;
+  /** Output only. The state of the workload replay. */
+  state?: WorkloadReplayConfigStateEnum | (string & {}) | undefined;
+  /** Output only. The mode of the workload replay. */
+  replayMode?: WorkloadReplayConfigReplayModeEnum | (string & {}) | undefined;
+  /** Output only. The name of the source instance, excluding the project ID, where the workload was captured. */
+  sourceInstance?: string | undefined;
+  /** Output only. The end time of the workload replay. This field is unset while the replay is running. */
+  endTime?: string | undefined;
+  /** Output only. The ID of the captured workload being replayed. */
+  workloadId?: string | undefined;
+}
+export type DatabaseInstanceStateEnum =
+  | "SQL_INSTANCE_STATE_UNSPECIFIED"
+  | "RUNNABLE"
+  | "SUSPENDED"
+  | "PENDING_DELETE"
+  | "PENDING_CREATE"
+  | "MAINTENANCE"
+  | "FAILED"
+  | "ONLINE_MAINTENANCE"
+  | "REPAIRING";
+export type WorkloadCaptureConfigStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "TERMINATED";
+export type WorkloadCaptureConfigCaptureModeEnum =
+  | "CAPTURE_MODE_UNSPECIFIED"
+  | "CAPTURE_ONLY"
+  | "CAPTURE_AND_LIVE_REPLAY";
+/** The workload capture configuration for a Cloud SQL primary instance. */
+export interface WorkloadCaptureConfig {
+  /** Output only. The end time of the workload capture. This field is unset while the capture is running. */
+  endTime?: string | undefined;
+  /** Output only. The start time of the workload capture. */
+  startTime?: string | undefined;
+  /** Output only. The retention period in days for the captured workload. */
+  retentionDays?: number | undefined;
+  /** Output only. The state of the workload capture. */
+  state?: WorkloadCaptureConfigStateEnum | (string & {}) | undefined;
+  /** Output only. The ID of the captured workload. */
+  workloadId?: string | undefined;
+  /** Output only. The base backup ID associated with the workload capture. */
+  backupId?: string | undefined;
+  /** Output only. The name of the replay instance, excluding the project ID, if live replay is enabled. */
+  replayInstance?: string | undefined;
+  /** Output only. The mode of the workload capture. */
+  captureMode?: WorkloadCaptureConfigCaptureModeEnum | (string & {}) | undefined;
+  /** Output only. The maximum duration for this workload capture. */
+  maxCaptureDuration?: string | undefined;
+}
+export type AutoReencryptConfigResourcesItemEnum = "RESOURCE_UNSPECIFIED" | "INSTANCE";
+export type AutoReencryptConfigResourcesItemEnumList = Array<
+  AutoReencryptConfigResourcesItemEnum | (string & {})
+>;
+/** Configuration for automatic CMEK re-encryption when the primary version of the instance's Cloud KMS key rotates. */
+export interface AutoReencryptConfig {
+  /** Optional. The resources to re-encrypt automatically when the key rotates. An empty list disables automatic re-encryption. Duplicates are rejected. Order is not significant. */
+  resources?: AutoReencryptConfigResourcesItemEnumList | undefined;
+}
+/** Disk encryption configuration for an instance. */
+export interface DiskEncryptionConfiguration {
+  /** Optional. Automatic CMEK re-encryption configuration. If not set on create, the server applies the default (`[INSTANCE]` for CMEK instances). If not set on update, the current value is kept. Set it with an empty `resources` list to opt out. */
+  autoReencryptConfig?: AutoReencryptConfig | undefined;
+  /** This is always `sql#diskEncryptionConfiguration`. */
+  kind?: string | undefined;
+  /** Resource name of KMS key for disk encryption */
+  kmsKeyName?: string | undefined;
+  /** Optional. If true, enables Confidential Mode for the instance's Hyperdisk Balanced volumes. Only supported for zonal C4A instances currently. */
+  confidentialMode?: boolean | undefined;
+  /** Optional. Whether to enforce CMEK log encryption at source. When enforced, transaction logs are encrypted prior to being uploaded to Cloud Storage. If not enforced, then CMEK logs are encrypted by the Cloud Storage service. */
+  cmekSourceLogEncryptionEnforced?: boolean | undefined;
+}
+/** An available database version. It can be a major or a minor version. */
+export interface AvailableDatabaseVersion {
+  /** The version's major version name. */
+  majorVersion?: string | undefined;
+  /** The database version's display name. */
+  displayName?: string | undefined;
+  /** The database version name. For MySQL 8.0, this string provides the database major and minor version. */
+  name?: string | undefined;
+}
+export type AvailableDatabaseVersionList = Array<AvailableDatabaseVersion>;
+/** A primary instance and disaster recovery (DR) replica pair. A DR replica is a cross-region replica that you designate for failover in the event that the primary instance has regional failure. Applicable to MySQL and PostgreSQL. */
+export interface ReplicationCluster {
+  /** Output only. If set, this field indicates this instance has a private service access (PSA) DNS endpoint that is pointing to the primary instance of the cluster. If this instance is the primary, then the DNS endpoint points to this instance. After a switchover or replica failover operation, this DNS endpoint points to the promoted instance. This is a read-only field, returned to the user as information. This field can exist even if a standalone instance doesn't have a DR replica yet or the DR replica is deleted. */
+  psaWriteEndpoint?: string | undefined;
+  /** Output only. Read-only field that indicates whether the replica is a DR replica. This field is not set if the instance is a primary instance. */
+  drReplica?: boolean | undefined;
+  /** Optional. If the instance is a primary instance, then this field identifies the disaster recovery (DR) replica. A DR replica is an optional configuration for Enterprise Plus edition instances. If the instance is a read replica, then the field is not set. Set this field to a replica name to designate a DR replica for a primary instance. Remove the replica name to remove the DR replica designation. */
+  failoverDrReplicaName?: string | undefined;
+}
+export type PoolNodeConfigStateEnum =
+  | "SQL_INSTANCE_STATE_UNSPECIFIED"
+  | "RUNNABLE"
+  | "SUSPENDED"
+  | "PENDING_DELETE"
+  | "PENDING_CREATE"
+  | "MAINTENANCE"
+  | "FAILED"
+  | "ONLINE_MAINTENANCE"
+  | "REPAIRING";
+/** Details of a single read pool node of a read pool. */
+export interface PoolNodeConfig {
+  /** Output only. The DNS name of the read pool node. */
+  dnsName?: string | undefined;
+  /** Output only. The list of settings for requested automatically-setup Private Service Connect (PSC) consumer endpoints that can be used to connect to this read pool node. */
+  pscAutoConnections?: PscAutoConnectionConfigList | undefined;
+  /** Output only. The name of the read pool node, to be used for retrieving metrics and logs. */
+  name?: string | undefined;
+  /** Output only. The list of DNS names used by this read pool node. */
+  dnsNames?: DnsNameMappingList | undefined;
+  /** Output only. The current state of the read pool node. */
+  state?: PoolNodeConfigStateEnum | (string & {}) | undefined;
+  /** Output only. The Private Service Connect (PSC) service attachment of the read pool node. */
+  pscServiceAttachmentLink?: string | undefined;
+  /** Output only. The zone of the read pool node. */
+  gceZone?: string | undefined;
+  /** Output only. Mappings containing IP addresses that can be used to connect to the read pool node. */
+  ipAddresses?: IpMappingList | undefined;
+}
+export type PoolNodeConfigList = Array<PoolNodeConfig>;
+/** Read-replica configuration specific to MySQL databases. */
+export interface MySqlReplicaConfiguration {
+  /** The username for the replication connection. */
+  username?: string | undefined;
+  /** PEM representation of the replica's x509 certificate. */
+  clientCertificate?: string | undefined;
+  /** Path to a SQL dump file in Google Cloud Storage from which the replica instance is to be created. The URI is in the form gs://bucketName/fileName. Compressed gzip files (.gz) are also supported. Dumps have the binlog co-ordinates from which replication begins. This can be accomplished by setting --master-data to 1 when using mysqldump. */
+  dumpFilePath?: string | undefined;
+  /** Seconds to wait between connect retries. MySQL's default is 60 seconds. */
+  connectRetryInterval?: number | undefined;
+  /** Whether or not to check the primary instance's Common Name value in the certificate that it sends during the SSL handshake. */
+  verifyServerCertificate?: boolean | undefined;
+  /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. */
+  clientKey?: string | undefined;
+  /** PEM representation of the trusted CA's x509 certificate. */
+  caCertificate?: string | undefined;
+  /** A list of permissible ciphers to use for SSL encryption. */
+  sslCipher?: string | undefined;
+  /** Interval in milliseconds between replication heartbeats. */
+  masterHeartbeatPeriod?: string | undefined;
+  /** This is always `sql#mysqlReplicaConfiguration`. */
+  kind?: string | undefined;
+  /** The password for the replication connection. */
+  password?: Redacted.Redacted<string> | undefined;
+}
+/** Read-replica configuration for connecting to the primary instance. */
+export interface ReplicaConfiguration {
+  /** This is always `sql#replicaConfiguration`. */
+  kind?: string | undefined;
+  /** Specifies if the replica is the failover target. If the field is set to `true` the replica will be designated as a failover replica. In case the primary instance fails, the replica instance will be promoted as the new primary instance. Only one replica can be specified as failover target, and the replica has to be in different zone with the primary instance. */
+  failoverTarget?: boolean | undefined;
+  /** MySQL specific configuration when replicating from a MySQL on-premises primary instance. Replication configuration information such as the username, password, certificates, and keys are not stored in the instance metadata. The configuration information is used only to set up the replication connection and is stored by MySQL in a file named `master.info` in the data directory. */
+  mysqlReplicaConfiguration?: MySqlReplicaConfiguration | undefined;
+  /** Optional. Specifies if a SQL Server replica is a cascadable replica. A cascadable replica is a SQL Server cross region replica that supports replica(s) under it. */
+  cascadableReplica?: boolean | undefined;
+}
+/** A list of objects that the user selects for replication from an external source instance. */
+export interface SelectedObjects {
+  /** Required. The name of the database to migrate. */
+  database?: string | undefined;
+}
+export type SelectedObjectsList = Array<SelectedObjects>;
+export type OnPremisesConfigurationSslOptionEnum =
+  | "SSL_OPTION_UNSPECIFIED"
+  | "DISABLE"
+  | "REQUIRE"
+  | "VERIFY_CA";
+/** On-premises instance configuration. */
+export interface OnPremisesConfiguration {
+  /** PEM representation of the trusted CA's x509 certificate. */
+  caCertificate?: string | undefined;
+  /** Optional. A list of objects that the user selects for replication from an external source instance. */
+  selectedObjects?: SelectedObjectsList | undefined;
+  /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. */
+  clientKey?: string | undefined;
+  /** The username for connecting to on-premises instance. */
+  username?: string | undefined;
+  /** The host and port of the on-premises instance in host:port format */
+  hostPort?: string | undefined;
+  /** Output only. Indicates whether the resource is managed by Database Migration Service. */
+  dmsManaged?: boolean | undefined;
+  /** PEM representation of the replica's x509 certificate. */
+  clientCertificate?: string | undefined;
+  /** The dump file to create the Cloud SQL replica. */
+  dumpFilePath?: string | undefined;
+  /** The reference to Cloud SQL instance if the source is Cloud SQL. */
+  sourceInstance?: InstanceReference | undefined;
+  /** This is always `sql#onPremisesConfiguration`. */
+  kind?: string | undefined;
+  /** The password for connecting to on-premises instance. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Optional. SslOption for replica connection to the on-premises source. */
+  sslOption?: OnPremisesConfigurationSslOptionEnum | (string & {}) | undefined;
+}
+/** Any scheduled maintenance for this instance. */
+export interface SqlScheduledMaintenance {
+  canDefer?: boolean | undefined;
+  /** If the scheduled maintenance can be rescheduled. */
+  canReschedule?: boolean | undefined;
+  /** The start time of any upcoming scheduled maintenance for this instance. */
+  startTime?: string | undefined;
+  /** Maintenance cannot be rescheduled to start beyond this deadline. */
+  scheduleDeadlineTime?: string | undefined;
+}
+export type DatabaseInstanceSqlNetworkArchitectureEnum =
+  | "SQL_NETWORK_ARCHITECTURE_UNSPECIFIED"
+  | "NEW_NETWORK_ARCHITECTURE"
+  | "OLD_NETWORK_ARCHITECTURE";
+export type DatabaseInstanceBackendTypeEnum =
+  | "SQL_BACKEND_TYPE_UNSPECIFIED"
+  | "FIRST_GEN"
+  | "SECOND_GEN"
+  | "EXTERNAL";
+export interface DatabaseInstanceFailoverReplica {
+  /** The name of the failover replica. If specified at instance creation, a failover replica is created for the instance. The name doesn't include the project ID. */
+  name?: string | undefined;
+  /** The availability status of the failover replica. A false status indicates that the failover replica is out of sync. The primary instance can only failover to the failover replica when the status is true. */
+  available?: boolean | undefined;
+}
+/** A Cloud SQL instance resource. */
+export interface DatabaseInstance {
+  /** Name of the Cloud SQL instance. This does not include the project ID. */
+  name?: string | undefined;
+  /** The user settings. */
+  settings?: Settings | undefined;
+  /** The Compute Engine zone that the failover instance is currently serving from for a regional instance. This value could be different from the zone that was specified when the instance was created if the instance has failed over to its secondary/failover zone. */
+  secondaryGceZone?: string | undefined;
+  /** The current disk usage of the instance in bytes. This property has been deprecated. Use the "cloudsql.googleapis.com/database/disk/bytes_used" metric in Cloud Monitoring API instead. Please see [this announcement](https://groups.google.com/d/msg/google-cloud-sql-announce/I_7-F9EBhT0/BtvFtdFeAgAJ) for details. */
+  currentDiskSize?: string | undefined;
+  /** Output only. DEPRECATED: please use write_endpoint instead. */
+  primaryDnsName?: string | undefined;
+  /** Disk encryption status specific to an instance. */
+  diskEncryptionStatus?: DiskEncryptionStatus | undefined;
+  /** Output only. Deployment info for the instance. This is set if the instance is currently part of any blue-green setup. */
+  deploymentInfo?: BlueGreenDeploymentInfo | undefined;
+  /** Connection name of the Cloud SQL instance used in connection strings. */
+  connectionName?: string | undefined;
+  /** The Compute Engine zone that the instance is currently serving from. This value could be different from the zone that was specified when the instance was created if the instance has failed over to its secondary zone. WARNING: Changing this might restart the instance. */
+  gceZone?: string | undefined;
+  /** This is always `sql#instance`. */
+  kind?: string | undefined;
+  /** This field represents the report generated by the proactive database wellness job for OutOfDisk issues. * Writers: * the proactive database wellness job for OOD. * Readers: * the proactive database wellness job */
+  outOfDiskReport?: SqlOutOfDiskReport | undefined;
+  /** If the instance state is SUSPENDED, the reason for the suspension. */
+  suspensionReason?: DatabaseInstanceSuspensionReasonItemEnumList | undefined;
+  /** Optional. If true, instance metadata is sent to the Database Center. If false, instance metadata is not sent to the Database Center. */
+  databaseCenterIntegrationEnabled?: boolean | undefined;
+  /** Output only. The time when the instance was created in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
+  createTime?: string | undefined;
+  /** Optional. State of the Database Center integration for this instance. When unspecified, Database Center integration is enabled by default. */
+  databaseCenterIntegration?:
+    | DatabaseInstanceDatabaseCenterIntegrationEnum
+    | (string & {})
+    | undefined;
+  /** Initial root password. Use only on creation. You must set root passwords before you can connect to PostgreSQL instances. */
+  rootPassword?: Redacted.Redacted<string> | undefined;
+  /** The service account email address assigned to the instance. \This property is read-only. */
+  serviceAccountEmailAddress?: string | undefined;
+  /** The instance type. */
+  instanceType?: DatabaseInstanceInstanceTypeEnum | (string & {}) | undefined;
+  /** The database engine type and version. The `databaseVersion` field cannot be changed after instance creation. */
+  databaseVersion?: DatabaseInstanceDatabaseVersionEnum | (string & {}) | undefined;
+  /** Output only. Stores the current database version running on the instance including minor version such as `MYSQL_8_0_18`. */
+  databaseInstalledVersion?: string | undefined;
+  /** Gemini instance configuration. */
+  geminiConfig?: GeminiInstanceConfig | undefined;
+  /** Output only. The list of DNS names used by this instance. */
+  dnsNames?: DnsNameMappingList | undefined;
+  /** Output only. The workload replay configuration for this instance. This field is set only for workload replay instances. */
+  workloadReplayConfig?: WorkloadReplayConfig | undefined;
+  /** Optional. Input only. Determines whether the precheck step is skipped during a major version upgrade. */
+  skipPrecheck?: boolean | undefined;
+  /** The current serving state of the Cloud SQL instance. */
+  state?: DatabaseInstanceStateEnum | (string & {}) | undefined;
+  /** The maximum disk size of the instance in bytes. */
+  maxDiskSize?: string | undefined;
+  /** Input only. Determines whether an in-place major version upgrade of replicas happens when an in-place major version upgrade of a primary instance is initiated. */
+  includeReplicasForMajorVersionUpgrade?: boolean | undefined;
+  /** Output only. The workload capture configuration for this instance. This field is set only when an active workload capture is present on the instance. */
+  workloadCaptureConfig?: WorkloadCaptureConfig | undefined;
+  /** Optional. Input only. Immutable. Tag keys and tag values that are bound to this instance. You must represent each item in the map as: `"" : ""`. For example, a single resource can have the following tags: ``` "123/environment": "production", "123/costCenter": "marketing", ``` For more information on tag creation and management, see https://cloud.google.com/resource-manager/docs/tags/tags-overview. */
+  tags?: StringMap | undefined;
+  /** Input only. Whether Cloud SQL is enabled to switch storing point-in-time recovery log files from a data disk to Cloud Storage. */
+  switchTransactionLogsToCloudStorageEnabled?: boolean | undefined;
+  /** Disk encryption configuration specific to an instance. */
+  diskEncryptionConfiguration?: DiskEncryptionConfiguration | undefined;
+  /** Output only. All database versions that are available for upgrade. */
+  upgradableDatabaseVersions?: AvailableDatabaseVersionList | undefined;
+  /** A primary instance and disaster recovery (DR) replica pair. A DR replica is a cross-region replica that you designate for failover in the event that the primary instance experiences regional failure. Applicable to MySQL and PostgreSQL. */
+  replicationCluster?: ReplicationCluster | undefined;
+  /** Output only. The dns name of the primary instance in a replication group. */
+  writeEndpoint?: string | undefined;
+  /** This field is deprecated and will be removed from a future version of the API. Use the `settings.settingsVersion` field instead. */
+  etag?: string | undefined;
+  /** This status indicates whether the instance satisfies PZS. The status is reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. List all maintenance versions applicable on the instance */
+  availableMaintenanceVersions?: StringList | undefined;
+  /** The project ID of the project containing the Cloud SQL instance. The Google apps domain is prefixed if applicable. */
+  project?: string | undefined;
+  /** The replicas of the instance. */
+  replicaNames?: StringList | undefined;
+  /** Output only. Entries containing information about each read pool node of the read pool. */
+  nodes?: PoolNodeConfigList | undefined;
+  /** Configuration specific to failover replicas and read replicas. */
+  replicaConfiguration?: ReplicaConfiguration | undefined;
+  /** The IPv6 address assigned to the instance. (Deprecated) This property was applicable only to First Generation instances. */
+  ipv6Address?: string | undefined;
+  /** The current software version on the instance. */
+  maintenanceVersion?: string | undefined;
+  /** Output only. The link to service attachment of PSC instance. */
+  pscServiceAttachmentLink?: string | undefined;
+  /** Configuration specific to on-premises instances. */
+  onPremisesConfiguration?: OnPremisesConfiguration | undefined;
+  /** SSL configuration. */
+  serverCaCert?: SslCert | undefined;
+  /** The start time of any upcoming scheduled maintenance for this instance. */
+  scheduledMaintenance?: SqlScheduledMaintenance | undefined;
+  /** The assigned IP addresses for the instance. */
+  ipAddresses?: IpMappingList | undefined;
+  /** Output only. This status indicates whether the instance satisfies PZI. The status is reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** The name of the instance which will act as primary in the replication setup. */
+  masterInstanceName?: string | undefined;
+  /** The SQL network architecture for the instance. */
+  sqlNetworkArchitecture?: DatabaseInstanceSqlNetworkArchitectureEnum | (string & {}) | undefined;
+  /** The backend type. `SECOND_GEN`: Cloud SQL database instance. `EXTERNAL`: A database server that is not managed by Google. This property is read-only; use the `tier` property in the `settings` object to determine the database type. */
+  backendType?: DatabaseInstanceBackendTypeEnum | (string & {}) | undefined;
+  /** The number of read pool nodes in a read pool. */
+  nodeCount?: number | undefined;
+  /** The URI of this resource. */
+  selfLink?: string | undefined;
+  /** The name and status of the failover replica. */
+  failoverReplica?: DatabaseInstanceFailoverReplica | undefined;
+  /** The geographical region of the Cloud SQL instance. It can be one of the [regions](https://cloud.google.com/sql/docs/mysql/locations#location-r) where Cloud SQL operates: For example, `asia-east1`, `europe-west1`, and `us-central1`. The default value is `us-central1`. */
+  region?: string | undefined;
+  /** Output only. The dns name of the instance. */
+  dnsName?: string | undefined;
+}
+export type BackupStateEnum =
+  | "SQL_BACKUP_STATE_UNSPECIFIED"
+  | "ENQUEUED"
+  | "RUNNING"
+  | "FAILED"
+  | "SUCCESSFUL"
+  | "DELETING"
+  | "DELETION_FAILED";
+export type BackupTypeEnum = "SQL_BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "ON_DEMAND" | "FINAL";
 /** A backup resource. */
 export interface Backup {
   /** Output only. This is always `sql#backup`. */
   kind?: string | undefined;
-  /** Output only. This output contains the encryption configuration for a backup and the resource name of the KMS key for disk encryption. */
-  kmsKey?: string | undefined;
-  /** Output only. Specifies the kind of backup, PHYSICAL or DEFAULT_SNAPSHOT. */
-  backupKind?: BackupBackupKindEnum | (string & {}) | undefined;
-  /** Output only. This output contains a backup time zone. If a Cloud SQL for SQL Server instance has a different time zone from the backup's time zone, then the restore to the instance doesn't happen. */
-  timeZone?: string | undefined;
-  /** Input only. The time-to-live (TTL) interval for this resource (in days). For example: ttlDays:7, means 7 days from the current time. The expiration time can't exceed 365 days from the time that the backup is created. */
-  ttlDays?: string | undefined;
-  /** Output only. This output contains the following values: start_time: All database writes up to this time are available. end_time: Any database writes after this time aren't available. */
-  backupInterval?: Interval | undefined;
-  /** Output only. The resource name of the backup. Format: projects/{project}/backups/{backup}. */
-  name?: string | undefined;
-  /** Output only. The URI of this resource. */
-  selfLink?: string | undefined;
-  /** Output only. This output contains the encryption status for a backup and the version of the KMS key that's used to encrypt the Cloud SQL instance. */
-  kmsKeyVersion?: string | undefined;
-  /** The name of the database instance. */
-  instance?: string | undefined;
-  /** Output only. The mapping to backup run resource used for IAM validations. */
-  backupRun?: string | undefined;
-  /** Output only. Information about why the backup operation fails (for example, when the backup state fails). */
-  error?: OperationError | undefined;
-  /** Optional. Output only. Instance setting of the source instance that's associated with this backup. */
-  instanceSettings?: DatabaseInstance | undefined;
-  /** Backup expiration time. A UTC timestamp of when this resource expired. */
-  expiryTime?: string | undefined;
-  /** The storage location of the backups. The location can be multi-regional. */
-  location?: string | undefined;
-  /** Output only. The state of this backup. */
-  state?: BackupStateEnum | (string & {}) | undefined;
-  /** Optional. Output only. Timestamp in UTC of when the instance associated with this backup is deleted. */
-  instanceDeletionTime?: string | undefined;
-  /** Output only. The maximum chargeable bytes for the backup. */
-  maxChargeableBytes?: string | undefined;
   /** Output only. This status indicates whether the backup satisfies PZS. The status is reserved for future use. */
   satisfiesPzs?: boolean | undefined;
-  /** Output only. The type of this backup. The type can be "AUTOMATED", "ON_DEMAND", or "FINAL". */
-  type?: BackupTypeEnum | (string & {}) | undefined;
-  /** The description of this backup. */
-  description?: string | undefined;
   /** Output only. This status indicates whether the backup satisfies PZI. The status is reserved for future use. */
   satisfiesPzi?: boolean | undefined;
+  /** Output only. The URI of this resource. */
+  selfLink?: string | undefined;
+  /** Output only. This output contains the encryption configuration for a backup and the resource name of the KMS key for disk encryption. */
+  kmsKey?: string | undefined;
+  /** Output only. This output contains the encryption status for a backup and the version of the KMS key that's used to encrypt the Cloud SQL instance. */
+  kmsKeyVersion?: string | undefined;
+  /** The description of this backup. */
+  description?: string | undefined;
+  /** Output only. This output contains a backup time zone. If a Cloud SQL for SQL Server instance has a different time zone from the backup's time zone, then the restore to the instance doesn't happen. */
+  timeZone?: string | undefined;
+  /** Output only. Specifies the kind of backup, PHYSICAL or DEFAULT_SNAPSHOT. */
+  backupKind?: BackupBackupKindEnum | (string & {}) | undefined;
+  /** Backup expiration time. A UTC timestamp of when this resource expired. */
+  expiryTime?: string | undefined;
+  /** Output only. Information about why the backup operation fails (for example, when the backup state fails). */
+  error?: OperationError | undefined;
+  /** Output only. This output contains the following values: start_time: All database writes up to this time are available. end_time: Any database writes after this time aren't available. */
+  backupInterval?: Interval | undefined;
   /** Output only. The database version of the instance of at the time this backup was made. */
   databaseVersion?: BackupDatabaseVersionEnum | (string & {}) | undefined;
+  /** Output only. The resource name of the backup. Format: projects/{project}/backups/{backup}. */
+  name?: string | undefined;
+  /** Output only. The maximum chargeable bytes for the backup. */
+  maxChargeableBytes?: string | undefined;
+  /** Optional. Output only. Timestamp in UTC of when the instance associated with this backup is deleted. */
+  instanceDeletionTime?: string | undefined;
+  /** Output only. The mapping to backup run resource used for IAM validations. */
+  backupRun?: string | undefined;
+  /** The storage location of the backups. The location can be multi-regional. */
+  location?: string | undefined;
+  /** The name of the database instance. */
+  instance?: string | undefined;
+  /** Input only. The time-to-live (TTL) interval for this resource (in days). For example: ttlDays:7, means 7 days from the current time. The expiration time can't exceed 365 days from the time that the backup is created. */
+  ttlDays?: string | undefined;
+  /** Optional. Output only. Instance setting of the source instance that's associated with this backup. */
+  instanceSettings?: DatabaseInstance | undefined;
+  /** Output only. The state of this backup. */
+  state?: BackupStateEnum | (string & {}) | undefined;
+  /** Output only. The type of this backup. The type can be "AUTOMATED", "ON_DEMAND", or "FINAL". */
+  type?: BackupTypeEnum | (string & {}) | undefined;
 }
 export interface CreateBackupBackupsRequest extends Backup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The parent resource where this backup is created. Format: projects/{project} */
   parent: string;
+}
+export type DeploymentTaskTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "PROVISION"
+  | "UPGRADE"
+  | "SWITCHOVER"
+  | "DELETE"
+  | "POST_SWITCHOVER_OPERATIONS";
+export type DeploymentTaskStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "FAILED";
+/** Represents a task executed as part of the deployment on a target instance. */
+export interface DeploymentTask {
+  /** Output only. Task start time. */
+  startTime?: string | undefined;
+  /** Output only. The type of the task. */
+  type?: DeploymentTaskTypeEnum | (string & {}) | undefined;
+  /** Output only. The current state of the task. */
+  state?: DeploymentTaskStateEnum | (string & {}) | undefined;
+  /** Output only. Task end time (if completed). */
+  endTime?: string | undefined;
+  /** Output only. Optional Error details if the task state is FAILED. */
+  errorMessage?: string | undefined;
+}
+export type DeploymentTaskList = Array<DeploymentTask>;
+/** Combined list of tasks for all paired nodes in the deployment. */
+export interface DeploymentTasks {
+  /** Output only. Tasks performed or being performed on the paired nodes of the deployment at a consolidated level. */
+  task?: DeploymentTaskList | undefined;
+}
+/** Details about an instance within the deployment. */
+export interface NodeInfo {
+  /** Output only. The unique DNS name for this instance. */
+  dns?: string | undefined;
+  /** Output only. The list of IP addresses for this instance. */
+  ipMappings?: IpMappingList | undefined;
+  /** Output only. The full resource name of the instance. Format: projects/{project}/instances/{instance} */
+  instance?: string | undefined;
+  /** Output only. The instance connection name. */
+  connection?: string | undefined;
 }
 export type SourceTargetPairedNodeStateEnum =
   | "STATE_UNSPECIFIED"
@@ -2076,50 +2119,12 @@ export type SourceTargetPairedNodeStateEnum =
   | "SWITCHOVER_FAILED"
   | "SWITCHOVER_SUCCEEDED"
   | "DELETING";
-/** Details about an instance within the deployment. */
-export interface NodeInfo {
-  /** Output only. The list of IP addresses for this instance. */
-  ipMappings?: IpMappingList | undefined;
-  /** Output only. The instance connection name. */
-  connection?: string | undefined;
-  /** Output only. The full resource name of the instance. Format: projects/{project}/instances/{instance} */
-  instance?: string | undefined;
-  /** Output only. The unique DNS name for this instance. */
-  dns?: string | undefined;
-}
-export type DeploymentTaskStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "FAILED";
-export type DeploymentTaskTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "PROVISION"
-  | "UPGRADE"
-  | "SWITCHOVER"
-  | "DELETE"
-  | "POST_SWITCHOVER_OPERATIONS";
-/** Represents a task executed as part of the deployment on a target instance. */
-export interface DeploymentTask {
-  /** Output only. Task end time (if completed). */
-  endTime?: string | undefined;
-  /** Output only. Task start time. */
-  startTime?: string | undefined;
-  /** Output only. Optional Error details if the task state is FAILED. */
-  errorMessage?: string | undefined;
-  /** Output only. The current state of the task. */
-  state?: DeploymentTaskStateEnum | (string & {}) | undefined;
-  /** Output only. The type of the task. */
-  type?: DeploymentTaskTypeEnum | (string & {}) | undefined;
-}
-export type DeploymentTaskList = Array<DeploymentTask>;
 /** Represents a specific configuration difference between Blue and Green instances. */
 export interface ConfigDiff {
-  /** Output only. The name of the field that differs, fully-qualified. Example: settings.tier */
-  field?: string | undefined;
   /** Output only. The value on the source instance. */
   sourceValue?: string | undefined;
+  /** Output only. The name of the field that differs, fully-qualified. Example: settings.tier */
+  field?: string | undefined;
   /** Output only. The value on the target instance. */
   targetValue?: string | undefined;
 }
@@ -2130,14 +2135,14 @@ export type SourceTargetPairedNodeCurrentlyServingTrafficEnum =
   | "TARGET";
 /** Represents a pairing of a source instance node and a target instance node. */
 export interface SourceTargetPairedNode {
-  /** Output only. The current state of this specific source-target pair. */
-  state?: SourceTargetPairedNodeStateEnum | (string & {}) | undefined;
   /** Output only. Details of the corresponding target instance in this pair. */
   target?: NodeInfo | undefined;
-  /** Output only. Resource name of the source instance in this pair. */
-  source?: NodeInfo | undefined;
+  /** Output only. The current state of this specific source-target pair. */
+  state?: SourceTargetPairedNodeStateEnum | (string & {}) | undefined;
   /** Output only. Tasks performed or being performed on the target instance of this pair. */
   tasks?: DeploymentTaskList | undefined;
+  /** Output only. Resource name of the source instance in this pair. */
+  source?: NodeInfo | undefined;
   /** Output only. Describes the list of differences for this pair. */
   diffs?: ConfigDiffList | undefined;
   /** Output only. Deprecated: Indicates which instance (SOURCE or TARGET) in the pair is currently live. Used for internal implementation and deprecated for external use. */
@@ -2147,16 +2152,13 @@ export interface SourceTargetPairedNode {
     | undefined;
 }
 export type SourceTargetPairedNodeList = Array<SourceTargetPairedNode>;
-/** Combined list of tasks for all paired nodes in the deployment. */
-export interface DeploymentTasks {
-  /** Output only. Tasks performed or being performed on the paired nodes of the deployment at a consolidated level. */
-  task?: DeploymentTaskList | undefined;
-}
 /** Configuration specified by the user at creation time for the target (Green) instance. */
 export interface RequestedConfig {
   /** Optional. The target database major version for the upgrade. */
   databaseVersion?: string | undefined;
 }
+/** Deprecated: Use RequestedConfig instead. Configuration specified by the user at creation time for the target (Green) instance. */
+export type TargetConfig = RequestedConfig;
 export type BlueGreenDeploymentStateEnum =
   | "STATE_UNSPECIFIED"
   | "PROVISIONING"
@@ -2165,59 +2167,57 @@ export type BlueGreenDeploymentStateEnum =
   | "SWITCHOVER_IN_PROGRESS"
   | "SWITCHOVER_COMPLETED"
   | "DELETING";
-/** Deprecated: Use RequestedConfig instead. Configuration specified by the user at creation time for the target (Green) instance. */
-export type TargetConfig = RequestedConfig;
 /** A `BlueGreenDeployment` resource represents a Cloud SQL blue-green deployment setup. It orchestrates the lifecycle of creating a synchronized "green" environment from a "blue" production environment, performing updates, and managing the switchover process to minimize downtime. */
 export interface BlueGreenDeployment {
-  /** Output only. Provides an error message with details on why switchover is not possible. */
-  errorDetail?: string | undefined;
-  /** Output only. Deprecated: Use deployment_mappings instead. Output only. A list representing the pairs of source and target instances in the deployment. */
-  pairedNodes?: SourceTargetPairedNodeList | undefined;
   /** Output only. Combined list of tasks for all paired nodes. */
   deploymentTasks?: DeploymentTasks | undefined;
-  /** Output only. The time when the deployment was created. */
-  createTime?: string | undefined;
-  /** Optional. User-provided description for the deployment. */
-  description?: string | undefined;
-  /** Required. Immutable. The instance ID of the source instance (the "blue" instance). The value for this field does not include the project ID, for example, `my-instance-id`. This field is immutable. */
-  sourceInstance?: string | undefined;
-  /** Output only. Identifier. The full resource name of the deployment. Format: projects/{project}/locations/{location}/blueGreenDeployments/{deployment_id} */
-  name?: string | undefined;
-  /** Optional. Immutable. Optional on create, and immutable. The configuration intended for the target instance(s) when the deployment was created. */
-  requestedConfig?: RequestedConfig | undefined;
   /** Output only. A list representing the pairs of source and target instances in the deployment. */
   deploymentMappings?: SourceTargetPairedNodeList | undefined;
-  /** Output only. Details about the primary target instance (the "Green" instance) that will be promoted during switchover. */
-  switchoverTargetInstance?: string | undefined;
-  /** Output only. The current state of the blue-green deployment. */
-  state?: BlueGreenDeploymentStateEnum | (string & {}) | undefined;
+  /** Output only. Identifier. The full resource name of the deployment. Format: projects/{project}/locations/{location}/blueGreenDeployments/{deployment_id} */
+  name?: string | undefined;
+  /** Output only. The time when the deployment was created. */
+  createTime?: string | undefined;
+  /** Output only. Deprecated: Use deployment_mappings instead. Output only. A list representing the pairs of source and target instances in the deployment. */
+  pairedNodes?: SourceTargetPairedNodeList | undefined;
+  /** Output only. Provides an error message with details on why switchover is not possible. */
+  errorDetail?: string | undefined;
+  /** Optional. Immutable. Optional on create, and immutable. The configuration intended for the target instance(s) when the deployment was created. */
+  requestedConfig?: RequestedConfig | undefined;
   /** Optional. Immutable. Deprecated: Use requested_config instead. The configuration intended for the target instance(s) when the deployment was created. This field is immutable. */
   targetConfig?: RequestedConfig | undefined;
+  /** Output only. The current state of the blue-green deployment. */
+  state?: BlueGreenDeploymentStateEnum | (string & {}) | undefined;
+  /** Required. Immutable. The instance ID of the source instance (the "blue" instance). The value for this field does not include the project ID, for example, `my-instance-id`. This field is immutable. */
+  sourceInstance?: string | undefined;
+  /** Optional. User-provided description for the deployment. */
+  description?: string | undefined;
+  /** Output only. Details about the primary target instance (the "Green" instance) that will be promoted during switchover. */
+  switchoverTargetInstance?: string | undefined;
 }
 export interface CreateBlueGreenDeploymentsRequest extends BlueGreenDeployment {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID to use for the blue-green deployment, which will become the final component of the deployment's resource name. */
-  blueGreenDeploymentId?: string | undefined;
   /** Required. The parent resource where this blue-green deployment will be created. Format: projects/{project}/locations/{location} */
   parent: string;
+  /** Required. The ID to use for the blue-green deployment, which will become the final component of the deployment's resource name. */
+  blueGreenDeploymentId?: string | undefined;
 }
 /** SslCerts create ephemeral certificate request. */
 export interface SslCertsCreateEphemeralRequest {
-  /** PEM encoded public key to include in the signed certificate. */
-  public_key?: string | undefined;
   /** Access token to include in the signed certificate. */
   access_token?: Redacted.Redacted<string> | undefined;
+  /** PEM encoded public key to include in the signed certificate. */
+  public_key?: string | undefined;
 }
 export interface CreateEphemeralSslCertsRequest extends SslCertsCreateEphemeralRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Project ID of the Cloud SQL project. */
   project: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 export interface DeleteBackupBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2228,91 +2228,91 @@ export interface DeleteBackupBackupsRequest {
 export interface DeleteBackupRunsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** The ID of the backup run to delete. To find a backup run ID, use the [list](https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1beta4/backupRuns/list) method. */
   id: string;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
 }
 export interface DeleteBlueGreenDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set to true, and the switchover is complete, this deletes the old source instance along with the deployment. */
-  deleteOldSource?: boolean | undefined;
   /** Required. The name of the blue-green deployment to delete. Format: projects/{project}/locations/{location}/blueGreenDeployments/{blue_green_deployment} */
   name: string;
+  /** Optional. If set to true, and the switchover is complete, this deletes the old source instance along with the deployment. */
+  deleteOldSource?: boolean | undefined;
 }
 export interface DeleteCustomerManagedCertificatesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and have a maximum length of 10 characters. */
-  certificateBundle: string;
-  /** Required. Project ID of the project that contains the instance. */
-  project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
+  /** Required. Project ID of the project that contains the instance. */
+  project: string;
+  /** Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and have a maximum length of 10 characters. */
+  certificateBundle: string;
 }
 export interface DeleteDatabasesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Database instance ID. This does not include the project ID. */
   instance: string;
   /** Name of the database to be deleted in the instance. */
   database: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
 }
 export interface DeleteInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Flag to opt-in for final backup. By default, it is turned off. */
+  enableFinalBackup?: boolean | undefined;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Optional. Final Backup expiration time. Timestamp in UTC of when this resource is considered expired. */
+  finalBackupExpiryTime?: string | undefined;
   /** Optional. The description of the final backup. */
   finalBackupDescription?: string | undefined;
   /** Optional. Retention period of the final backup. */
   finalBackupTtlDays?: string | undefined;
   /** Project ID of the project that contains the instance to be deleted. */
   project: string;
-  /** Optional. Final Backup expiration time. Timestamp in UTC of when this resource is considered expired. */
-  finalBackupExpiryTime?: string | undefined;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
-  /** Flag to opt-in for final backup. By default, it is turned off. */
-  enableFinalBackup?: boolean | undefined;
 }
 export interface DeleteSslCertsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Sha1 FingerPrint. */
   sha1Fingerprint: string;
+  /** Project ID of the project that contains the instance. */
+  project: string;
 }
 export interface DeleteUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
-  /** Host of the user in the instance. */
-  host?: string | undefined;
-  /** Name of the user in the instance. */
-  name?: string | undefined;
   /** Database instance ID. This does not include the project ID. */
   instance: string;
   /** Project ID of the project that contains the instance. */
   project: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
+  /** Name of the user in the instance. */
+  name?: string | undefined;
+  /** Host of the user in the instance. */
+  host?: string | undefined;
 }
 /** This context is used to demote an existing standalone instance to be a Cloud SQL read replica for an external database server. */
 export interface DemoteContext {
-  /** This is always `sql#demoteContext`. */
-  kind?: string | undefined;
   /** Required. The name of the instance which acts as an on-premises primary instance in the replication setup. */
   sourceRepresentativeInstanceName?: string | undefined;
+  /** This is always `sql#demoteContext`. */
+  kind?: string | undefined;
 }
 /** This request is used to demote an existing standalone instance to be a Cloud SQL read replica for an external database server. */
 export interface InstancesDemoteRequest {
@@ -2322,47 +2322,47 @@ export interface InstancesDemoteRequest {
 export interface DemoteInstancesRequest extends InstancesDemoteRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
   /** Required. The name of the Cloud SQL instance. */
   instance: string;
   /** Required. The project ID of the project that contains the instance. */
   project: string;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
 }
 /** Read-replica configuration specific to MySQL databases. */
 export interface DemoteMasterMySqlReplicaConfiguration {
-  /** The password for the replication connection. */
-  password?: Redacted.Redacted<string> | undefined;
   /** PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate. The format of the replica's private key can be either PKCS #1 or PKCS #8. */
   clientKey?: string | undefined;
   /** The username for the replication connection. */
   username?: string | undefined;
   /** PEM representation of the replica's x509 certificate. */
   clientCertificate?: string | undefined;
-  /** This is always `sql#demoteMasterMysqlReplicaConfiguration`. */
-  kind?: string | undefined;
+  /** The password for the replication connection. */
+  password?: Redacted.Redacted<string> | undefined;
   /** PEM representation of the trusted CA's x509 certificate. */
   caCertificate?: string | undefined;
+  /** This is always `sql#demoteMasterMysqlReplicaConfiguration`. */
+  kind?: string | undefined;
 }
 /** Read-replica configuration for connecting to the on-premises primary instance. */
 export interface DemoteMasterConfiguration {
-  /** This is always `sql#demoteMasterConfiguration`. */
-  kind?: string | undefined;
   /** MySQL specific configuration when replicating from a MySQL on-premises primary instance. Replication configuration information such as the username, password, certificates, and keys are not stored in the instance metadata. The configuration information is used only to set up the replication connection and is stored by MySQL in a file named `master.info` in the data directory. */
   mysqlReplicaConfiguration?: DemoteMasterMySqlReplicaConfiguration | undefined;
+  /** This is always `sql#demoteMasterConfiguration`. */
+  kind?: string | undefined;
 }
 /** Database instance demote primary instance context. */
 export interface DemoteMasterContext {
-  /** The name of the instance which will act as on-premises primary instance in the replication setup. */
-  masterInstanceName?: string | undefined;
-  /** Flag to skip replication setup on the instance. */
-  skipReplicationSetup?: boolean | undefined;
   /** Configuration specific to read-replicas replicating from the on-premises primary instance. */
   replicaConfiguration?: DemoteMasterConfiguration | undefined;
   /** This is always `sql#demoteMasterContext`. */
   kind?: string | undefined;
+  /** Flag to skip replication setup on the instance. */
+  skipReplicationSetup?: boolean | undefined;
   /** Verify the GTID consistency for demote operation. Default value: `True`. Setting this flag to `false` enables you to bypass the GTID consistency check between on-premises primary instance and Cloud SQL instance during the demotion operation but also exposes you to the risk of future replication failures. Change the value only if you know the reason for the GTID divergence and are confident that doing so will not cause any replication issues. */
   verifyGtidConsistency?: boolean | undefined;
+  /** The name of the instance which will act as on-premises primary instance in the replication setup. */
+  masterInstanceName?: string | undefined;
 }
 /** Database demote primary instance request. */
 export interface InstancesDemoteMasterRequest {
@@ -2374,10 +2374,10 @@ export interface DemoteMasterInstancesRequest extends InstancesDemoteMasterReque
   fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
-  /** Cloud SQL instance name. */
-  instance: string;
   /** ID of the project that contains the instance. */
   project: string;
+  /** Cloud SQL instance name. */
+  instance: string;
 }
 export type ExecuteSqlPayloadPartialResultModeEnum =
   | "PARTIAL_RESULT_MODE_UNSPECIFIED"
@@ -2385,32 +2385,32 @@ export type ExecuteSqlPayloadPartialResultModeEnum =
   | "ALLOW_PARTIAL_RESULT";
 /** The request payload used to execute SQL statements. */
 export interface ExecuteSqlPayload {
-  /** Optional. Controls how the API should respond when the SQL execution result is incomplete due to the size limit or another error. The default mode is to throw an error. */
-  partialResultMode?: ExecuteSqlPayloadPartialResultModeEnum | (string & {}) | undefined;
-  /** Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to true, this field is ignored and the API caller's IAM user is used. */
-  user?: string | undefined;
-  /** Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional. */
-  database?: string | undefined;
-  /** Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used together with the `user` field. The secret resource name will not be stored. */
-  passwordSecretVersion?: string | undefined;
   /** Optional. Specifies the name of the application that is making the request. This field is used for telemetry. Only alphanumeric characters, dashes, and underscores are allowed. The maximum length is 32 characters. */
   application?: string | undefined;
-  /** Optional. When set to true, the API caller identity associated with the request is used for database authentication. The API caller must be an IAM user in the database. */
-  autoIamAuthn?: boolean | undefined;
   /** Required. SQL statements to run on the database. It can be a single statement or a sequence of statements separated by semicolons. */
   sqlStatement?: string | undefined;
   /** Optional. The maximum number of rows returned per SQL statement. */
   rowLimit?: string | undefined;
+  /** Optional. Controls how the API should respond when the SQL execution result is incomplete due to the size limit or another error. The default mode is to throw an error. */
+  partialResultMode?: ExecuteSqlPayloadPartialResultModeEnum | (string & {}) | undefined;
+  /** Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used together with the `user` field. The secret resource name will not be stored. */
+  passwordSecretVersion?: string | undefined;
+  /** Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional. */
+  database?: string | undefined;
+  /** Optional. When set to true, the API caller identity associated with the request is used for database authentication. The API caller must be an IAM user in the database. */
+  autoIamAuthn?: boolean | undefined;
+  /** Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to true, this field is ignored and the API caller's IAM user is used. */
+  user?: string | undefined;
 }
 export interface ExecuteSqlInstancesRequest extends ExecuteSqlPayload {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Database instance ID. This does not include the project ID. */
   instance: string;
-  /** Required. Project ID of the project that contains the instance. */
-  project: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Required. Project ID of the project that contains the instance. */
+  project: string;
 }
 /** Represents a notice or warning message from the database. */
 export interface Message {
@@ -2420,20 +2420,11 @@ export interface Message {
   severity?: string | undefined;
 }
 export type MessageList = Array<Message>;
-/** The cell value of the table. */
-export interface Value {
-  /** If cell value is null, then this flag will be set to true. */
-  nullValue?: boolean | undefined;
-  /** The cell value represented in string format. */
-  value?: string | undefined;
+/** The additional metadata information regarding the execution of the SQL statements. */
+export interface Metadata {
+  /** The time taken to execute the SQL statements. */
+  sqlStatementExecutionTime?: string | undefined;
 }
-export type ValueList = Array<Value>;
-/** Contains the values for a row. */
-export interface Row {
-  /** The values for the row. */
-  values?: ValueList | undefined;
-}
-export type RowList = Array<Row>;
 /** Contains the name and datatype of a column. */
 export interface Column {
   /** Datatype of the column. */
@@ -2442,60 +2433,69 @@ export interface Column {
   name?: string | undefined;
 }
 export type ColumnList = Array<Column>;
+/** The cell value of the table. */
+export interface Value {
+  /** The cell value represented in string format. */
+  value?: string | undefined;
+  /** If cell value is null, then this flag will be set to true. */
+  nullValue?: boolean | undefined;
+}
+export type ValueList = Array<Value>;
+/** Contains the values for a row. */
+export interface Row {
+  /** The values for the row. */
+  values?: ValueList | undefined;
+}
+export type RowList = Array<Row>;
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
 }
 /** QueryResult contains the result of executing a single SQL statement. */
 export interface QueryResult {
-  /** Rows returned by the SQL statement. */
-  rows?: RowList | undefined;
-  /** Set to true if the SQL execution's result is truncated due to size limits or an error retrieving results. */
-  partialResult?: boolean | undefined;
-  /** Message related to the SQL execution result. */
-  message?: string | undefined;
   /** List of columns included in the result. This also includes the data type of the column. */
   columns?: ColumnList | undefined;
+  /** Message related to the SQL execution result. */
+  message?: string | undefined;
+  /** Set to true if the SQL execution's result is truncated due to size limits or an error retrieving results. */
+  partialResult?: boolean | undefined;
+  /** Rows returned by the SQL statement. */
+  rows?: RowList | undefined;
   /** If results were truncated due to an error, details of that error. */
   status?: Status | undefined;
 }
 export type QueryResultList = Array<QueryResult>;
-/** The additional metadata information regarding the execution of the SQL statements. */
-export interface Metadata {
-  /** The time taken to execute the SQL statements. */
-  sqlStatementExecutionTime?: string | undefined;
-}
 export interface SqlInstancesExecuteSqlResponse {
   /** A list of notices and warnings generated during query execution. For PostgreSQL, this includes all notices and warnings. For MySQL, this includes warnings generated by the last executed statement. To retrieve all warnings for a multi-statement query, `SHOW WARNINGS` must be executed after each statement. */
   messages?: MessageList | undefined;
+  /** The additional metadata information regarding the execution of the SQL statements. */
+  metadata?: Metadata | undefined;
   /** The list of results after executing all the SQL statements. */
   results?: QueryResultList | undefined;
   /** Contains the error from the database if the SQL execution failed. */
   status?: Status | undefined;
-  /** The additional metadata information regarding the execution of the SQL statements. */
-  metadata?: Metadata | undefined;
 }
 /** The request payload used to execute SQL statements in read-only mode. */
 export interface ExecuteSqlReadOnlyPayload {
-  /** Required. SQL statements to run on the database. It can be a single statement or a sequence of statements separated by semicolons. */
-  sqlStatement?: string | undefined;
-  /** Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used together with the `user` field. The secret resource name will not be stored. */
-  passwordSecretVersion?: Redacted.Redacted<string> | undefined;
-  /** Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to true, this field is ignored and the API caller's IAM user is used. */
-  user?: string | undefined;
   /** Optional. The maximum number of rows returned per SQL statement. */
   rowLimit?: string | undefined;
-  /** Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional. */
-  database?: string | undefined;
+  /** Required. SQL statements to run on the database. It can be a single statement or a sequence of statements separated by semicolons. */
+  sqlStatement?: string | undefined;
   /** Optional. When set to true, the API caller identity associated with the request is used for database authentication. The API caller must be an IAM user in the database. */
   autoIamAuthn?: boolean | undefined;
+  /** Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional. */
+  database?: string | undefined;
+  /** Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to true, this field is ignored and the API caller's IAM user is used. */
+  user?: string | undefined;
+  /** Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used together with the `user` field. The secret resource name will not be stored. */
+  passwordSecretVersion?: Redacted.Redacted<string> | undefined;
 }
 export interface ExecuteSqlReadOnlyInstancesRequest extends ExecuteSqlReadOnlyPayload {
   /** Selector specifying which fields to include in a partial response. */
@@ -2509,10 +2509,10 @@ export interface ExecuteSqlReadOnlyInstancesRequest extends ExecuteSqlReadOnlyPa
 }
 /** Execute SQL statements response. Execute SQL statements in read-only mode response. */
 export interface SqlInstancesExecuteSqlReadOnlyResponse {
-  /** Contains the error from the database if the SQL execution failed. */
-  status?: Status | undefined;
   /** The list of results after executing all the SQL statements. */
   results?: QueryResultList | undefined;
+  /** Contains the error from the database if the SQL execution failed. */
+  status?: Status | undefined;
   /** A list of notices and warnings generated during query execution. For PostgreSQL, this includes all notices and warnings. For MySQL, this includes warnings generated by the last executed statement. To retrieve all warnings for a multi-statement query, `SHOW WARNINGS` must be executed after each statement. */
   messages?: MessageList | undefined;
   /** The additional metadata information regarding the execution of the SQL statements. */
@@ -2535,10 +2535,10 @@ export interface ExportInstancesRequest extends InstancesExportRequest {
 }
 /** Database instance failover context. */
 export interface FailoverContext {
-  /** This is always `sql#failoverContext`. */
-  kind?: string | undefined;
   /** The current settings version of this instance. Request will be rejected if this version doesn't match the current settings version. */
   settingsVersion?: string | undefined;
+  /** This is always `sql#failoverContext`. */
+  kind?: string | undefined;
 }
 /** Instance failover request. */
 export interface InstancesFailoverRequest {
@@ -2550,29 +2550,29 @@ export interface FailoverInstancesRequest extends InstancesFailoverRequest {
   fields?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
-  /** ID of the project that contains the read replica. */
-  project: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** ID of the project that contains the read replica. */
+  project: string;
 }
 /** Ephemeral certificate creation request. */
 export interface GenerateEphemeralCertRequest {
-  /** Optional. Optional snapshot read timestamp to trade freshness for performance. */
-  readTime?: string | undefined;
   /** PEM encoded public key to include in the signed certificate. */
   public_key?: string | undefined;
   /** Optional. The valid duration of the certificate. The maximum duration is 25 hours. */
   validDuration?: string | undefined;
+  /** Optional. Optional snapshot read timestamp to trade freshness for performance. */
+  readTime?: string | undefined;
   /** Optional. Access token to include in the signed certificate. */
   access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GenerateEphemeralCertConnectRequest extends GenerateEphemeralCertRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
+  /** Project ID of the project that contains the instance. */
+  project: string;
 }
 /** Ephemeral certificate creation request. */
 export interface GenerateEphemeralCertResponse {
@@ -2590,24 +2590,13 @@ export interface GetBackupRunsRequest {
   fields?: string | undefined;
   /** The ID of this backup run. */
   id: string;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Project ID of the project that contains the instance. */
   project: string;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 export type BackupRunBackupKindEnum = "SQL_BACKUP_KIND_UNSPECIFIED" | "SNAPSHOT" | "PHYSICAL";
 export type BackupRunTypeEnum = "SQL_BACKUP_RUN_TYPE_UNSPECIFIED" | "AUTOMATED" | "ON_DEMAND";
-export type BackupRunStatusEnum =
-  | "SQL_BACKUP_RUN_STATUS_UNSPECIFIED"
-  | "ENQUEUED"
-  | "OVERDUE"
-  | "RUNNING"
-  | "FAILED"
-  | "SUCCESSFUL"
-  | "SKIPPED"
-  | "DELETION_PENDING"
-  | "DELETION_FAILED"
-  | "DELETED";
 export type BackupRunDatabaseVersionEnum =
   | "SQL_DATABASE_VERSION_UNSPECIFIED"
   | "MYSQL_5_1"
@@ -2665,46 +2654,57 @@ export type BackupRunDatabaseVersionEnum =
   | "SQLSERVER_2025_STANDARD"
   | "SQLSERVER_2025_ENTERPRISE"
   | "SQLSERVER_2025_EXPRESS";
+export type BackupRunStatusEnum =
+  | "SQL_BACKUP_RUN_STATUS_UNSPECIFIED"
+  | "ENQUEUED"
+  | "OVERDUE"
+  | "RUNNING"
+  | "FAILED"
+  | "SUCCESSFUL"
+  | "SKIPPED"
+  | "DELETION_PENDING"
+  | "DELETION_FAILED"
+  | "DELETED";
 /** A BackupRun resource. */
 export interface BackupRun {
+  /** The identifier for this backup run. Unique only for a specific Cloud SQL instance. */
+  id?: string | undefined;
   /** The start time of the backup window during which this the backup was attempted in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
   windowStartTime?: string | undefined;
-  /** Output only. The maximum chargeable bytes for the backup. */
-  maxChargeableBytes?: string | undefined;
+  /** Information about why the backup operation failed. This is only present if the run has the FAILED status. */
+  error?: OperationError | undefined;
   /** Specifies the kind of backup, PHYSICAL or DEFAULT_SNAPSHOT. */
   backupKind?: BackupRunBackupKindEnum | (string & {}) | undefined;
-  /** Encryption configuration specific to a backup. */
-  diskEncryptionConfiguration?: DiskEncryptionConfiguration | undefined;
+  /** Name of the database instance. */
+  instance?: string | undefined;
   /** Location of the backups. */
   location?: string | undefined;
   /** The type of this run; can be either "AUTOMATED" or "ON_DEMAND" or "FINAL". This field defaults to "ON_DEMAND" and is ignored, when specified for insert requests. */
   type?: BackupRunTypeEnum | (string & {}) | undefined;
+  /** Encryption configuration specific to a backup. */
+  diskEncryptionConfiguration?: DiskEncryptionConfiguration | undefined;
   /** The description of this run, only applicable to on-demand backups. */
   description?: string | undefined;
+  /** Output only. The instance database version at the time this backup was made. */
+  databaseVersion?: BackupRunDatabaseVersionEnum | (string & {}) | undefined;
   /** The time the backup operation completed in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
   endTime?: string | undefined;
   /** The status of this run. */
   status?: BackupRunStatusEnum | (string & {}) | undefined;
-  /** Backup time zone to prevent restores to an instance with a different time zone. Now relevant only for SQL Server. */
-  timeZone?: string | undefined;
-  /** Information about why the backup operation failed. This is only present if the run has the FAILED status. */
-  error?: OperationError | undefined;
-  /** The time the backup operation actually started in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
-  startTime?: string | undefined;
-  /** Output only. The instance database version at the time this backup was made. */
-  databaseVersion?: BackupRunDatabaseVersionEnum | (string & {}) | undefined;
-  /** Name of the database instance. */
-  instance?: string | undefined;
-  /** The identifier for this backup run. Unique only for a specific Cloud SQL instance. */
-  id?: string | undefined;
-  /** The URI of this resource. */
-  selfLink?: string | undefined;
-  /** Encryption status specific to a backup. */
-  diskEncryptionStatus?: DiskEncryptionStatus | undefined;
   /** This is always `sql#backupRun`. */
   kind?: string | undefined;
+  /** The time the backup operation actually started in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
+  startTime?: string | undefined;
+  /** Output only. The maximum chargeable bytes for the backup. */
+  maxChargeableBytes?: string | undefined;
+  /** Backup time zone to prevent restores to an instance with a different time zone. Now relevant only for SQL Server. */
+  timeZone?: string | undefined;
+  /** Encryption status specific to a backup. */
+  diskEncryptionStatus?: DiskEncryptionStatus | undefined;
   /** The time the run was enqueued in UTC timezone in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. */
   enqueuedTime?: string | undefined;
+  /** The URI of this resource. */
+  selfLink?: string | undefined;
 }
 export type GetBlueGreenDeploymentsViewEnum =
   | "BLUE_GREEN_DEPLOYMENT_VIEW_UNSPECIFIED"
@@ -2721,92 +2721,92 @@ export interface GetBlueGreenDeploymentsRequest {
 export interface GetConnectRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Optional snapshot read timestamp to trade freshness for performance. */
   readTime?: string | undefined;
+  /** Project ID of the project that contains the instance. */
+  project: string;
 }
 export interface GetDatabasesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
   /** Database instance ID. This does not include the project ID. */
   instance: string;
+  /** Project ID of the project that contains the instance. */
+  project: string;
   /** Name of the database in the instance. */
   database: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
 }
 /** Represents a Sql Server database on the Cloud SQL instance. */
 export interface SqlServerDatabaseDetails {
-  /** The version of SQL Server with which the database is to be made compatible */
-  compatibilityLevel?: number | undefined;
   /** The recovery model of a SQL Server database */
   recoveryModel?: string | undefined;
+  /** The version of SQL Server with which the database is to be made compatible */
+  compatibilityLevel?: number | undefined;
 }
 /** Represents a SQL database on the Cloud SQL instance. */
 export interface Database {
-  sqlserverDatabaseDetails?: SqlServerDatabaseDetails | undefined;
-  /** The project ID of the project containing the Cloud SQL database. The Google apps domain is prefixed if applicable. */
-  project?: string | undefined;
-  /** This is always `sql#database`. */
-  kind?: string | undefined;
-  /** The URI of this resource. */
-  selfLink?: string | undefined;
-  /** The Cloud SQL charset value. */
-  charset?: string | undefined;
-  /** The name of the database in the Cloud SQL instance. This does not include the project ID or instance name. */
-  name?: string | undefined;
   /** The name of the Cloud SQL instance. This does not include the project ID. */
   instance?: string | undefined;
-  /** This field is deprecated and will be removed from a future version of the API. */
-  etag?: string | undefined;
+  sqlserverDatabaseDetails?: SqlServerDatabaseDetails | undefined;
+  /** This is always `sql#database`. */
+  kind?: string | undefined;
+  /** The name of the database in the Cloud SQL instance. This does not include the project ID or instance name. */
+  name?: string | undefined;
   /** The Cloud SQL collation value. */
   collation?: string | undefined;
+  /** The URI of this resource. */
+  selfLink?: string | undefined;
+  /** This field is deprecated and will be removed from a future version of the API. */
+  etag?: string | undefined;
+  /** The Cloud SQL charset value. */
+  charset?: string | undefined;
+  /** The project ID of the project containing the Cloud SQL database. The Google apps domain is prefixed if applicable. */
+  project?: string | undefined;
 }
 export interface GetDiskShrinkConfigProjectsInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Project ID of the project that contains the instance. */
+  project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
 }
 /** Instance get disk shrink config response. */
 export interface SqlInstancesGetDiskShrinkConfigResponse {
+  /** Additional message to customers. */
+  message?: string | undefined;
   /** The minimum size to which a disk can be shrunk in GigaBytes. */
   minimalTargetSizeGb?: string | undefined;
   /** This is always `sql#getDiskShrinkConfig`. */
   kind?: string | undefined;
-  /** Additional message to customers. */
-  message?: string | undefined;
 }
 export interface GetInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Database instance ID. This does not include the project ID. */
   instance: string;
-  /** Project ID of the project that contains the instance. */
-  project: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Project ID of the project that contains the instance. */
+  project: string;
 }
 export interface GetLatestRecoveryTimeProjectsInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** The timestamp used to identify the time when the source instance is deleted. If this instance is deleted, then you must set the timestamp. */
   sourceInstanceDeletionTime?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Project ID of the project that contains the instance. */
+  project: string;
 }
 /** Instance get latest recovery time response. */
 export interface SqlInstancesGetLatestRecoveryTimeResponse {
@@ -2832,67 +2832,25 @@ export interface GetSslCertsRequest {
   fields?: string | undefined;
   /** Sha1 FingerPrint. */
   sha1Fingerprint: string;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Project ID of the project that contains the instance. */
   project: string;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 export interface GetUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User of the instance. */
   name: string;
-  /** Project ID of the project that contains the instance. */
-  project: string;
-  /** Database instance ID. This does not include the project ID. */
-  instance: string;
   /** Host of a user of the instance. */
   host?: string | undefined;
+  /** Project ID of the project that contains the instance. */
+  project: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Database instance ID. This does not include the project ID. */
+  instance: string;
 }
-/** Read-only password status. */
-export interface PasswordStatus {
-  /** If true, user does not have login privileges. */
-  locked?: boolean | undefined;
-  /** The expiration time of the current password. */
-  passwordExpirationTime?: string | undefined;
-}
-/** User level password validation policy. */
-export interface UserPasswordValidationPolicy {
-  /** If true, failed login attempts check will be enabled. */
-  enableFailedAttemptsCheck?: boolean | undefined;
-  /** If true, the user must specify the current password before changing the password. This flag is supported only for MySQL. */
-  enablePasswordVerification?: boolean | undefined;
-  /** Output only. Read-only password status. */
-  status?: PasswordStatus | undefined;
-  /** Expiration duration after password is updated. */
-  passwordExpirationDuration?: string | undefined;
-  /** Number of failed login attempts allowed before user get locked. */
-  allowedFailedAttempts?: number | undefined;
-}
-export type UserIamStatusEnum = "IAM_STATUS_UNSPECIFIED" | "INACTIVE" | "ACTIVE";
-/** Represents password policy boolean flags for a SQL Server login that control whether instance-level password policy and expiration rules apply to this user. */
-export interface SqlServerUserPasswordPolicy {
-  /** Optional. Indicates whether the SQL Server `CHECK_POLICY` policy is enforced for this login. If set to `true`, the login follows the custom password policy configured on the instance (or the default policy if no custom policy is configured). If set to `false`, password policy rules are ignored for this login. */
-  checkPolicy?: boolean | undefined;
-  /** Optional. Indicates whether the SQL Server `CHECK_EXPIRATION` policy is enforced for this login. If set to `true`, the login follows the password expiration rules configured on the instance, and the password periodically expires, requiring the user to change it to maintain access. If set to `false`, expiration rules are ignored for this login. */
-  checkExpiry?: boolean | undefined;
-}
-/** Represents a Sql Server user on the Cloud SQL instance. */
-export interface SqlServerUserDetails {
-  /** Indicates the server roles for this user. */
-  serverRoles?: StringList | undefined;
-  /** Optional. Lists the password policy boolean flags for this user. This includes flags to enable or disable password policy and password expiration rules configured on the Cloud SQL for SQL Server instance. */
-  passwordPolicy?: SqlServerUserPasswordPolicy | undefined;
-  /** Indicates if the user has been disabled. */
-  disabled?: boolean | undefined;
-}
-export type UserDualPasswordTypeEnum =
-  | "DUAL_PASSWORD_TYPE_UNSPECIFIED"
-  | "NO_MODIFY_DUAL_PASSWORD"
-  | "NO_DUAL_PASSWORD"
-  | "DUAL_PASSWORD";
 export type UserTypeEnum =
   | "BUILT_IN"
   | "CLOUD_IAM_USER"
@@ -2903,37 +2861,79 @@ export type UserTypeEnum =
   | "CLOUD_IAM_WORKFORCE_IDENTITY"
   | "ENTRAID_USER"
   | "ACTIVE_DIRECTORY_USER";
+/** Represents password policy boolean flags for a SQL Server login that control whether instance-level password policy and expiration rules apply to this user. */
+export interface SqlServerUserPasswordPolicy {
+  /** Optional. Indicates whether the SQL Server `CHECK_EXPIRATION` policy is enforced for this login. If set to `true`, the login follows the password expiration rules configured on the instance, and the password periodically expires, requiring the user to change it to maintain access. If set to `false`, expiration rules are ignored for this login. */
+  checkExpiry?: boolean | undefined;
+  /** Optional. Indicates whether the SQL Server `CHECK_POLICY` policy is enforced for this login. If set to `true`, the login follows the custom password policy configured on the instance (or the default policy if no custom policy is configured). If set to `false`, password policy rules are ignored for this login. */
+  checkPolicy?: boolean | undefined;
+}
+/** Represents a Sql Server user on the Cloud SQL instance. */
+export interface SqlServerUserDetails {
+  /** Indicates if the user has been disabled. */
+  disabled?: boolean | undefined;
+  /** Optional. Lists the password policy boolean flags for this user. This includes flags to enable or disable password policy and password expiration rules configured on the Cloud SQL for SQL Server instance. */
+  passwordPolicy?: SqlServerUserPasswordPolicy | undefined;
+  /** Indicates the server roles for this user. */
+  serverRoles?: StringList | undefined;
+}
+export type UserDualPasswordTypeEnum =
+  | "DUAL_PASSWORD_TYPE_UNSPECIFIED"
+  | "NO_MODIFY_DUAL_PASSWORD"
+  | "NO_DUAL_PASSWORD"
+  | "DUAL_PASSWORD";
+/** Read-only password status. */
+export interface PasswordStatus {
+  /** The expiration time of the current password. */
+  passwordExpirationTime?: string | undefined;
+  /** If true, user does not have login privileges. */
+  locked?: boolean | undefined;
+}
+/** User level password validation policy. */
+export interface UserPasswordValidationPolicy {
+  /** Output only. Read-only password status. */
+  status?: PasswordStatus | undefined;
+  /** Number of failed login attempts allowed before user get locked. */
+  allowedFailedAttempts?: number | undefined;
+  /** If true, failed login attempts check will be enabled. */
+  enableFailedAttemptsCheck?: boolean | undefined;
+  /** Expiration duration after password is updated. */
+  passwordExpirationDuration?: string | undefined;
+  /** If true, the user must specify the current password before changing the password. This flag is supported only for MySQL. */
+  enablePasswordVerification?: boolean | undefined;
+}
+export type UserIamStatusEnum = "IAM_STATUS_UNSPECIFIED" | "INACTIVE" | "ACTIVE";
 /** A Cloud SQL user resource. */
 export interface User {
-  /** Optional. The server roles for the SQL Server login. */
-  serverRoles?: StringList | undefined;
-  /** The name of the user in the Cloud SQL instance. Can be omitted for `update` because it is already specified in the URL. */
-  name?: string | undefined;
-  /** User level password validation policy. */
-  passwordPolicy?: UserPasswordValidationPolicy | undefined;
-  /** This is always `sql#user`. */
-  kind?: string | undefined;
-  /** Indicates if a group is active or inactive for IAM database authentication. */
-  iamStatus?: UserIamStatusEnum | (string & {}) | undefined;
-  sqlserverUserDetails?: SqlServerUserDetails | undefined;
-  /** This field is deprecated and will be removed from a future version of the API. */
-  etag?: string | undefined;
-  /** The password for the user. */
-  password?: Redacted.Redacted<string> | undefined;
-  /** The project ID of the project containing the Cloud SQL database. The Google apps domain is prefixed if applicable. Can be omitted for *update* because it is already specified on the URL. */
-  project?: string | undefined;
-  /** The name of the Cloud SQL instance. This does not include the project ID. Can be omitted for *update* because it is already specified on the URL. */
-  instance?: string | undefined;
-  /** Dual password status for the user. */
-  dualPasswordType?: UserDualPasswordTypeEnum | (string & {}) | undefined;
-  /** Optional. Role memberships of the user */
-  databaseRoles?: StringList | undefined;
-  /** Optional. The full email for an IAM user. For normal database users, this will not be filled. Only applicable to MySQL database users. */
-  iamEmail?: string | undefined;
   /** Optional. The host from which the user can connect. For `insert` operations, host defaults to an empty string. For `update` operations, host is specified as part of the request URL. The host name cannot be updated after insertion. For a MySQL instance, it's required; for a PostgreSQL or SQL Server instance, it's optional. */
   host?: string | undefined;
+  /** The name of the user in the Cloud SQL instance. Can be omitted for `update` because it is already specified in the URL. */
+  name?: string | undefined;
+  /** Optional. The server roles for the SQL Server login. */
+  serverRoles?: StringList | undefined;
+  /** This field is deprecated and will be removed from a future version of the API. */
+  etag?: string | undefined;
+  /** Optional. Role memberships of the user */
+  databaseRoles?: StringList | undefined;
   /** The user type. It determines the method to authenticate the user during login. The default is the database's built-in user type. */
   type?: UserTypeEnum | (string & {}) | undefined;
+  /** The password for the user. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Optional. The full email for an IAM user. For normal database users, this will not be filled. Only applicable to MySQL database users. */
+  iamEmail?: string | undefined;
+  /** This is always `sql#user`. */
+  kind?: string | undefined;
+  sqlserverUserDetails?: SqlServerUserDetails | undefined;
+  /** Dual password status for the user. */
+  dualPasswordType?: UserDualPasswordTypeEnum | (string & {}) | undefined;
+  /** User level password validation policy. */
+  passwordPolicy?: UserPasswordValidationPolicy | undefined;
+  /** The project ID of the project containing the Cloud SQL database. The Google apps domain is prefixed if applicable. Can be omitted for *update* because it is already specified on the URL. */
+  project?: string | undefined;
+  /** Indicates if a group is active or inactive for IAM database authentication. */
+  iamStatus?: UserIamStatusEnum | (string & {}) | undefined;
+  /** The name of the Cloud SQL instance. This does not include the project ID. Can be omitted for *update* because it is already specified on the URL. */
+  instance?: string | undefined;
 }
 /** Database instance import request. */
 export interface InstancesImportRequest {
@@ -2943,12 +2943,12 @@ export interface InstancesImportRequest {
 export interface ImportInstancesRequest extends InstancesImportRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 export interface InsertBackupRunsRequest extends Omit<BackupRun, "instance"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -2958,7 +2958,7 @@ export interface InsertBackupRunsRequest extends Omit<BackupRun, "instance"> {
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
 }
-export interface InsertDatabasesRequest extends Omit<Database, "project" | "instance"> {
+export interface InsertDatabasesRequest extends Omit<Database, "instance" | "project"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
@@ -2971,10 +2971,10 @@ export interface InsertDatabasesRequest extends Omit<Database, "project" | "inst
 export interface InsertInstancesRequest extends Omit<DatabaseInstance, "project"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Project ID of the project to which the newly created Cloud SQL instances should belong. */
-  project: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Project ID of the project to which the newly created Cloud SQL instances should belong. */
+  project: string;
 }
 /** SslCerts insert request. */
 export interface SslCertsInsertRequest {
@@ -2998,14 +2998,14 @@ export interface SslCertDetail {
 }
 /** SslCert insert response. */
 export interface SslCertsInsertResponse {
-  /** The server Certificate Authority's certificate. If this is missing you can force a new one to be generated by calling resetSslConfig method on instances resource. */
-  serverCaCert?: SslCert | undefined;
   /** The new client certificate and private key. */
   clientCert?: SslCertDetail | undefined;
-  /** The operation to track the ssl certs insert request. */
-  operation?: Operation | undefined;
+  /** The server Certificate Authority's certificate. If this is missing you can force a new one to be generated by calling resetSslConfig method on instances resource. */
+  serverCaCert?: SslCert | undefined;
   /** This is always `sql#sslCertsInsert`. */
   kind?: string | undefined;
+  /** The operation to track the ssl certs insert request. */
+  operation?: Operation | undefined;
 }
 export interface InsertUsersRequest extends Omit<User, "project" | "instance"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -3020,12 +3020,12 @@ export interface InsertUsersRequest extends Omit<User, "project" | "instance"> {
 export interface ListBackupRunsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Maximum number of backup runs per response. */
-  maxResults?: number | undefined;
-  /** A previously-returned page token representing part of the larger set of results to view. */
-  pageToken?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
+  /** A previously-returned page token representing part of the larger set of results to view. */
+  pageToken?: string | undefined;
+  /** Maximum number of backup runs per response. */
+  maxResults?: number | undefined;
   /** Cloud SQL instance ID, or "-" for all instances. This does not include the project ID. */
   instance: string;
 }
@@ -3034,22 +3034,22 @@ export type BackupRunList = Array<BackupRun>;
 export interface BackupRunsListResponse {
   /** A list of backup runs in reverse chronological order of the enqueued time. */
   items: BackupRunList;
-  /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
-  nextPageToken?: string | undefined;
   /** This is always `sql#backupRunsList`. */
   kind?: string | undefined;
+  /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBackupsBackupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Multiple filter queries are separated by spaces. For example, 'instance:abc AND type:FINAL, 'location:us', 'backupInterval.startTime>=1950-01-01T01:01:25.771Z'. You can filter by type, instance, backupInterval.startTime (creation time), or location. */
-  filter?: string | undefined;
-  /** A page token, received from a previous `ListBackups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListBackups` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent that owns this collection of backups. Format: projects/{project} */
   parent: string;
+  /** Multiple filter queries are separated by spaces. For example, 'instance:abc AND type:FINAL, 'location:us', 'backupInterval.startTime>=1950-01-01T01:01:25.771Z'. You can filter by type, instance, backupInterval.startTime (creation time), or location. */
+  filter?: string | undefined;
   /** The maximum number of backups to return per response. The service might return fewer backups than this value. If a value for this parameter isn't specified, then, at most, 500 backups are returned. The maximum value is 2,000. Any values that you set, which are greater than 2,000, are changed to 2,000. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListBackups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListBackups` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type BackupList = Array<Backup>;
 export type ApiWarningList = Array<ApiWarning>;
@@ -3065,24 +3065,24 @@ export interface ListBackupsResponse {
 export interface ListBlueGreenDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A comma-separated list of fields to order the results by. */
-  orderBy?: string | undefined;
-  /** Optional. A filter expression that filters the results. */
-  filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListBlueGreenDeployments` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of deployments to return. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListBlueGreenDeployments` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. A comma-separated list of fields to order the results by. */
+  orderBy?: string | undefined;
   /** Required. The parent resource whose blue-green deployments are to be listed. Format: projects/{project}/locations/{location} */
   parent: string;
+  /** Optional. A filter expression that filters the results. */
+  filter?: string | undefined;
 }
 export type BlueGreenDeploymentList = Array<BlueGreenDeployment>;
 /** The response message for listing blue-green deployment resources. */
 export interface ListBlueGreenDeploymentsResponse {
-  /** A token to retrieve the next page of results, or empty if there are no more results. */
-  nextPageToken?: string | undefined;
   /** The list of blue-green deployment resources. */
   blueGreenDeployments?: BlueGreenDeploymentList | undefined;
+  /** A token to retrieve the next page of results, or empty if there are no more results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListCustomerManagedCertificatesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3092,10 +3092,6 @@ export interface ListCustomerManagedCertificatesRequest {
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
 }
-export type CustomerManagedCertificateConfigIntentEnum =
-  | "INTENT_UNSPECIFIED"
-  | "PG_LOGICAL"
-  | "NATIVE_REPLICATION";
 export type CustomerManagedCertificateCertificateTypeEnum =
   | "CERTIFICATE_TYPE_UNSPECIFIED"
   | "CERTIFICATE_TYPE_PEER_SERVER_CA"
@@ -3103,10 +3099,10 @@ export type CustomerManagedCertificateCertificateTypeEnum =
   | "CERTIFICATE_TYPE_PEER_CLIENT_CERTIFICATE";
 /** A single certificate or key in a customer managed certificate bundle. */
 export interface CustomerManagedCertificate {
-  /** Output only. File path of the PEM-encoded certificate or key content. */
-  filePath?: string | undefined;
   /** Required. The certificate type. */
   certificateType?: CustomerManagedCertificateCertificateTypeEnum | (string & {}) | undefined;
+  /** Output only. File path of the PEM-encoded certificate or key content. */
+  filePath?: string | undefined;
   /** Required. Input only. The PEM-encoded certificate or key content in base64 format. */
   content?: string | undefined;
 }
@@ -3118,16 +3114,20 @@ export interface DNSEntry {
   /** Required. The IP address. */
   ipv4Address?: string | undefined;
 }
+export type CustomerManagedCertificateConfigIntentEnum =
+  | "INTENT_UNSPECIFIED"
+  | "PG_LOGICAL"
+  | "NATIVE_REPLICATION";
 /** Customer managed certificate SSL configuration. */
 export interface CustomerManagedCertificateConfig {
-  /** Output only. The name of the customer managed certificate configuration. This name will be used to identify a certificate bundle. */
-  bundle?: string | undefined;
-  /** Required. The intent for this customer managed certificate configuration. */
-  intent?: CustomerManagedCertificateConfigIntentEnum | (string & {}) | undefined;
   /** Required. The server CA certificate, client key and client certificate. */
   customerManagedCertificates?: CustomerManagedCertificateList | undefined;
   /** DNS name associated with the primary instance in a replication topology. This is needed to insert a DNS entry in a replica VM. */
   primaryDnsRecord?: DNSEntry | undefined;
+  /** Required. The intent for this customer managed certificate configuration. */
+  intent?: CustomerManagedCertificateConfigIntentEnum | (string & {}) | undefined;
+  /** Output only. The name of the customer managed certificate configuration. This name will be used to identify a certificate bundle. */
+  bundle?: string | undefined;
 }
 export type CustomerManagedCertificateConfigList = Array<CustomerManagedCertificateConfig>;
 /** Response message for SqlSslCertsService.ListCustomerManagedCertificates. */
@@ -3138,30 +3138,30 @@ export interface ListCustomerManagedCertificatesResponse {
 export interface ListDatabasesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 export type DatabaseList = Array<Database>;
 /** Database list response. */
 export interface DatabasesListResponse {
-  /** List of database resources in the instance. */
-  items?: DatabaseList | undefined;
   /** This is always `sql#databasesList`. */
   kind?: string | undefined;
+  /** List of database resources in the instance. */
+  items?: DatabaseList | undefined;
 }
 export interface ListEntraIdCertificatesInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
 }
 export type SslCertList = Array<SslCert>;
 /** Instances ListEntraIdCertificates response. */
@@ -3185,19 +3185,6 @@ export interface ListFlagsRequest {
   /** Optional. Specify the scope of flags to be returned by SqlFlagsListService. Return list of database flags if unspecified. */
   flagScope?: ListFlagsFlagScopeEnum | (string & {}) | undefined;
 }
-export type FlagFlagScopeEnum =
-  | "SQL_FLAG_SCOPE_UNSPECIFIED"
-  | "SQL_FLAG_SCOPE_DATABASE"
-  | "SQL_FLAG_SCOPE_CONNECTION_POOL";
-export type FlagTypeEnum =
-  | "SQL_FLAG_TYPE_UNSPECIFIED"
-  | "BOOLEAN"
-  | "STRING"
-  | "INTEGER"
-  | "NONE"
-  | "MYSQL_TIMEZONE_OFFSET"
-  | "FLOAT"
-  | "REPEATED_STRING";
 export type FlagAppliesToItemEnum =
   | "SQL_DATABASE_VERSION_UNSPECIFIED"
   | "MYSQL_5_1"
@@ -3256,34 +3243,47 @@ export type FlagAppliesToItemEnum =
   | "SQLSERVER_2025_ENTERPRISE"
   | "SQLSERVER_2025_EXPRESS";
 export type FlagAppliesToItemEnumList = Array<FlagAppliesToItemEnum>;
+export type FlagTypeEnum =
+  | "SQL_FLAG_TYPE_UNSPECIFIED"
+  | "BOOLEAN"
+  | "STRING"
+  | "INTEGER"
+  | "NONE"
+  | "MYSQL_TIMEZONE_OFFSET"
+  | "FLOAT"
+  | "REPEATED_STRING";
+export type FlagFlagScopeEnum =
+  | "SQL_FLAG_SCOPE_UNSPECIFIED"
+  | "SQL_FLAG_SCOPE_DATABASE"
+  | "SQL_FLAG_SCOPE_CONNECTION_POOL";
 /** A flag resource. */
 export interface Flag {
-  /** Indicates whether changing this flag will trigger a database restart. Only applicable to Second Generation instances. */
-  requiresRestart?: boolean | undefined;
-  /** For `INTEGER` flags, the minimum allowed value. */
-  minValue?: string | undefined;
-  /** Scope of flag. */
-  flagScope?: FlagFlagScopeEnum | undefined;
-  /** The type of the flag. Flags are typed to being `BOOLEAN`, `STRING`, `INTEGER` or `NONE`. `NONE` is used for flags which do not take a value, such as `skip_grant_tables`. */
-  type?: FlagTypeEnum | undefined;
-  /** For `INTEGER` flags, the maximum allowed value. */
-  maxValue?: string | undefined;
-  /** Whether or not the flag is considered in beta. */
-  inBeta?: boolean | undefined;
   /** The database version this flag applies to. Can be MySQL instances: `MYSQL_8_0`, `MYSQL_8_0_18`, `MYSQL_8_0_26`, `MYSQL_5_7`, or `MYSQL_5_6`. PostgreSQL instances: `POSTGRES_9_6`, `POSTGRES_10`, `POSTGRES_11` or `POSTGRES_12`. SQL Server instances: `SQLSERVER_2017_STANDARD`, `SQLSERVER_2017_ENTERPRISE`, `SQLSERVER_2017_EXPRESS`, `SQLSERVER_2017_WEB`, `SQLSERVER_2019_STANDARD`, `SQLSERVER_2019_ENTERPRISE`, `SQLSERVER_2019_EXPRESS`, or `SQLSERVER_2019_WEB`. See [the complete list](/sql/docs/mysql/admin-api/rest/v1/SqlDatabaseVersion). */
   appliesTo?: FlagAppliesToItemEnumList | undefined;
-  /** Recommended flag value in string format for UI display. */
-  recommendedStringValue?: string | undefined;
+  /** This is the name of the flag. Flag names always use underscores, not hyphens, for example: `max_allowed_packet` */
+  name?: string | undefined;
+  /** Indicates whether changing this flag will trigger a database restart. Only applicable to Second Generation instances. */
+  requiresRestart?: boolean | undefined;
+  /** Whether or not the flag is considered in beta. */
+  inBeta?: boolean | undefined;
+  /** For `INTEGER` flags, the maximum allowed value. */
+  maxValue?: string | undefined;
   /** Recommended flag value in integer format for UI display. */
   recommendedIntValue?: string | undefined;
+  /** The type of the flag. Flags are typed to being `BOOLEAN`, `STRING`, `INTEGER` or `NONE`. `NONE` is used for flags which do not take a value, such as `skip_grant_tables`. */
+  type?: FlagTypeEnum | undefined;
+  /** This is always `sql#flag`. */
+  kind?: string | undefined;
+  /** Recommended flag value in string format for UI display. */
+  recommendedStringValue?: string | undefined;
+  /** Scope of flag. */
+  flagScope?: FlagFlagScopeEnum | undefined;
+  /** For `INTEGER` flags, the minimum allowed value. */
+  minValue?: string | undefined;
   /** Use this field if only certain integers are accepted. Can be combined with min_value and max_value to add additional values. */
   allowedIntValues?: StringList | undefined;
   /** For `STRING` flags, a list of strings that the value can be set to. */
   allowedStringValues?: StringList | undefined;
-  /** This is the name of the flag. Flag names always use underscores, not hyphens, for example: `max_allowed_packet` */
-  name?: string | undefined;
-  /** This is always `sql#flag`. */
-  kind?: string | undefined;
 }
 export type FlagList = Array<Flag>;
 /** Flags list response. */
@@ -3298,10 +3298,10 @@ export interface ListInstancesRequest {
   fields?: string | undefined;
   /** A previously-returned page token representing part of the larger set of results to view. */
   pageToken?: string | undefined;
-  /** A filter expression that filters resources listed in the response. The expression is in the form of field:value. For example, 'instanceType:CLOUD_SQL_INSTANCE'. Fields can be nested as needed as per their JSON representation, such as 'settings.userLabels.auto_start:true'. Multiple filter queries are space-separated. For example. 'state:RUNNABLE instanceType:CLOUD_SQL_INSTANCE'. By default, each expression is an AND expression. However, you can include AND and OR expressions explicitly. */
-  filter?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** A filter expression that filters resources listed in the response. The expression is in the form of field:value. For example, 'instanceType:CLOUD_SQL_INSTANCE'. Fields can be nested as needed as per their JSON representation, such as 'settings.userLabels.auto_start:true'. Multiple filter queries are space-separated. For example. 'state:RUNNABLE instanceType:CLOUD_SQL_INSTANCE'. By default, each expression is an AND expression. However, you can include AND and OR expressions explicitly. */
+  filter?: string | undefined;
   /** Project ID of the project for which to list Cloud SQL instances. */
   project: string;
   /** The maximum number of instances to return. The service may return fewer than this value. If unspecified, at most 500 instances are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
@@ -3312,26 +3312,26 @@ export type DatabaseInstanceList = Array<DatabaseInstance>;
 export interface InstancesListResponse {
   /** List of warnings that occurred while handling the request. */
   warnings?: ApiWarningList | undefined;
-  /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
-  nextPageToken?: string | undefined;
   /** This is always `sql#instancesList`. */
   kind?: string | undefined;
+  /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
+  nextPageToken?: string | undefined;
   /** List of database instance resources. */
   items: DatabaseInstanceList;
 }
 export interface ListOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A previously-returned page token representing part of the larger set of results to view. */
-  pageToken?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Maximum number of operations per response. */
   maxResults?: number | undefined;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance?: string | undefined;
+  /** A previously-returned page token representing part of the larger set of results to view. */
+  pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** Operations list response. */
@@ -3355,32 +3355,32 @@ export interface ListServerCasInstancesRequest {
 }
 /** Instances ListServerCas response. */
 export interface InstancesListServerCasResponse {
-  /** This is always `sql#instancesListServerCas`. */
-  kind?: string | undefined;
   activeVersion?: string | undefined;
   /** List of server CA certificates for the instance. */
   certs?: SslCertList | undefined;
+  /** This is always `sql#instancesListServerCas`. */
+  kind?: string | undefined;
 }
 export interface ListServerCertificatesInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
 }
 /** Instances ListServerCertificatess response. */
 export interface InstancesListServerCertificatesResponse {
   /** List of server certificates for the instance, signed by the corresponding CA from the `ca_certs` list. */
   serverCerts?: SslCertList | undefined;
-  /** The `sha1_fingerprint` of the active certificate from `server_certs`. */
-  activeVersion?: string | undefined;
-  /** List of server CA certificates for the instance. */
-  caCerts?: SslCertList | undefined;
   /** This is always `sql#instancesListServerCertificates`. */
   kind?: string | undefined;
+  /** List of server CA certificates for the instance. */
+  caCerts?: SslCertList | undefined;
+  /** The `sha1_fingerprint` of the active certificate from `server_certs`. */
+  activeVersion?: string | undefined;
 }
 export interface ListSslCertsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3392,10 +3392,10 @@ export interface ListSslCertsRequest {
 }
 /** SslCerts list response. */
 export interface SslCertsListResponse {
-  /** This is always `sql#sslCertsList`. */
-  kind?: string | undefined;
   /** List of client certificates for the instance. */
   items?: SslCertList | undefined;
+  /** This is always `sql#sslCertsList`. */
+  kind?: string | undefined;
 }
 export interface ListTiersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3405,16 +3405,16 @@ export interface ListTiersRequest {
 }
 /** A Google Cloud SQL service tier resource. */
 export interface Tier {
-  /** The maximum RAM usage of this tier in bytes. */
-  RAM?: string | undefined;
-  /** This is always `sql#tier`. */
-  kind?: string | undefined;
   /** The applicable regions for this tier. */
   region?: StringList | undefined;
-  /** The maximum disk size of this tier in bytes. */
-  DiskQuota?: string | undefined;
   /** An identifier for the machine type, for example, `db-custom-1-3840`. For related information, see [Pricing](/sql/pricing). */
   tier?: string | undefined;
+  /** The maximum RAM usage of this tier in bytes. */
+  RAM?: string | undefined;
+  /** The maximum disk size of this tier in bytes. */
+  DiskQuota?: string | undefined;
+  /** This is always `sql#tier`. */
+  kind?: string | undefined;
 }
 export type TierList = Array<Tier>;
 /** Tiers list response. */
@@ -3427,20 +3427,20 @@ export interface TiersListResponse {
 export interface ListUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Database instance ID. This does not include the project ID. */
+  instance: string;
   /** Project ID of the project that contains the instance. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
-  /** Database instance ID. This does not include the project ID. */
-  instance: string;
 }
 export type UserList = Array<User>;
 /** User list response. */
 export interface UsersListResponse {
-  /** This is always *sql#usersList*. */
-  kind?: string | undefined;
   /** Unused. */
   nextPageToken?: string | undefined;
+  /** This is always *sql#usersList*. */
+  kind?: string | undefined;
   /** List of user resources in the instance. */
   items?: UserList | undefined;
 }
@@ -3466,24 +3466,24 @@ export type WorkloadCaptureCaptureModeEnum =
 export interface WorkloadCapture {
   /** Output only. The name of the source instance. */
   sourceInstance?: string | undefined;
-  /** Output only. The retention period in days for the captured workload. */
-  retentionDays?: number | undefined;
-  /** Output only. The ID of the captured workload. */
-  workloadId?: string | undefined;
-  /** Output only. The end time of the workload capture. */
-  endTime?: string | undefined;
-  /** Output only. The state of the workload capture. */
-  workloadCaptureState?: WorkloadCaptureWorkloadCaptureStateEnum | undefined;
-  /** Output only. The maximum duration for this workload capture. */
-  maxCaptureDuration?: string | undefined;
   /** Output only. The base backup ID associated with the workload capture. */
   backupId?: string | undefined;
-  /** Output only. The capture mode of the workload capture. */
-  captureMode?: WorkloadCaptureCaptureModeEnum | undefined;
+  /** Output only. The ID of the captured workload. */
+  workloadId?: string | undefined;
+  /** Output only. The state of the workload capture. */
+  workloadCaptureState?: WorkloadCaptureWorkloadCaptureStateEnum | undefined;
   /** Output only. The name of the replay instance, if live replay was enabled. */
   replayInstance?: string | undefined;
+  /** Output only. The retention period in days for the captured workload. */
+  retentionDays?: number | undefined;
   /** Output only. The start time of the workload capture. */
   startTime?: string | undefined;
+  /** Output only. The capture mode of the workload capture. */
+  captureMode?: WorkloadCaptureCaptureModeEnum | undefined;
+  /** Output only. The maximum duration for this workload capture. */
+  maxCaptureDuration?: string | undefined;
+  /** Output only. The end time of the workload capture. */
+  endTime?: string | undefined;
 }
 export type WorkloadCaptureList = Array<WorkloadCapture>;
 /** Instance list captured workloads response. */
@@ -3493,31 +3493,31 @@ export interface WorkloadCapturesListResponse {
   /** List of captured workloads for the instance. */
   workloadCaptures?: WorkloadCaptureList | undefined;
 }
-export interface PatchDatabasesRequest extends Omit<Database, "project" | "instance"> {
+export interface PatchDatabasesRequest extends Omit<Database, "instance" | "project"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
   /** Database instance ID. This does not include the project ID. */
   instance: string;
+  /** Project ID of the project that contains the instance. */
+  project: string;
   /** Name of the database to be updated in the instance. */
   database: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
 }
 export interface PatchInstancesRequest extends Omit<DatabaseInstance, "project"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Set PSC config to the same value as the existing config to reconcile the PSC networking. */
-  reconcilePscNetworking?: boolean | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
+  /** Optional. Set PSC config to the same value as the existing config to reconcile the PSC networking. */
+  reconcilePscNetworking?: boolean | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
   /** Optional. Set PSC config to the same value as the existing config and force reconcile the PSC networking. */
   reconcilePscNetworkingForce?: boolean | undefined;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
 }
 /** Perform disk shrink context. */
 export interface PerformDiskShrinkContext {
@@ -3527,10 +3527,10 @@ export interface PerformDiskShrinkContext {
 export interface PerformDiskShrinkProjectsInstancesRequest extends PerformDiskShrinkContext {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
   /** Project ID of the project that contains the instance. */
   project: string;
 }
@@ -3540,22 +3540,22 @@ export interface PointInTimeRestoreContext {
   preferredZone?: string | undefined;
   /** Optional. The resource name for the VPC network that your Cloud SQL instance uses for private IP connectivity. For example: `projects/myProject/global/networks/default`. */
   privateNetwork?: string | undefined;
-  /** The Backup and Disaster Recovery (DR) Service Datasource URI. Format: projects/{project}/locations/{region}/backupVaults/{backupvault}/dataSources/{datasource}. */
-  datasource?: string | undefined;
-  /** Target instance name. */
-  targetInstance?: string | undefined;
-  /** Required. The date and time to which you want to restore the instance. */
-  pointInTime?: string | undefined;
   /** Optional. The name of the allocated IP range for the internal IP Cloud SQL instance. For example: "google-managed-services-default". If you set this, then Cloud SQL creates the IP address for the cloned instance in the allocated range. This range must comply with [RFC 1035](https://tools.ietf.org/html/rfc1035) standards. Specifically, the name must be 1-63 characters long and match the regular expression [a-z]([-a-z0-9]*[a-z0-9])?. Reserved for future use. */
   allocatedIpRange?: string | undefined;
-  /** Optional. Specifies the instance settings that will be cleared from the source instance. This field is only applicable for cross project PITRs. */
-  targetInstanceClearSettingsFieldNames?: StringList | undefined;
-  /** Optional. The region of the target instance where the datasource will be restored. For example: "us-central1". */
-  region?: string | undefined;
-  /** Optional. Point-in-time recovery of a regional instance in the specified zones. If not specified, clone to the same secondary zone as the source instance. This value cannot be the same as the preferred_zone field. */
-  preferredSecondaryZone?: string | undefined;
   /** Optional. Specifies the instance settings that will be overridden from the source instance. This field is only applicable for cross project PITRs. */
   targetInstanceSettings?: DatabaseInstance | undefined;
+  /** The Backup and Disaster Recovery (DR) Service Datasource URI. Format: projects/{project}/locations/{region}/backupVaults/{backupvault}/dataSources/{datasource}. */
+  datasource?: string | undefined;
+  /** Required. The date and time to which you want to restore the instance. */
+  pointInTime?: string | undefined;
+  /** Optional. The region of the target instance where the datasource will be restored. For example: "us-central1". */
+  region?: string | undefined;
+  /** Target instance name. */
+  targetInstance?: string | undefined;
+  /** Optional. Specifies the instance settings that will be cleared from the source instance. This field is only applicable for cross project PITRs. */
+  targetInstanceClearSettingsFieldNames?: StringList | undefined;
+  /** Optional. Point-in-time recovery of a regional instance in the specified zones. If not specified, clone to the same secondary zone as the source instance. This value cannot be the same as the preferred_zone field. */
+  preferredSecondaryZone?: string | undefined;
 }
 export interface PointInTimeRestoreInstancesRequest extends PointInTimeRestoreContext {
   /** Selector specifying which fields to include in a partial response. */
@@ -3573,22 +3573,22 @@ export interface PreCheckMajorVersionUpgradeInstancesRequest extends InstancesPr
   fields?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 export interface PromoteReplicaInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Cloud SQL read replica instance name. */
-  instance: string;
-  /** ID of the project that contains the read replica. */
-  project: string;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Set to true to invoke a replica failover to the DR replica. As part of replica failover, the promote operation attempts to add the original primary instance as a replica of the promoted DR replica when the original primary instance comes back online. If set to false or not specified, then the original primary instance becomes an independent Cloud SQL primary instance. */
   failover?: boolean | undefined;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
+  /** ID of the project that contains the read replica. */
+  project: string;
+  /** Cloud SQL read replica instance name. */
+  instance: string;
 }
 /** Request parameters specific to PSC DNS networking reconciliation. */
 export interface PscDnsReconcileNetworkingRequest {
@@ -3607,10 +3607,10 @@ export interface SqlInstancesReconcileNetworkingRequest {
 export interface ReconcileNetworkingProjectsInstancesRequest extends SqlInstancesReconcileNetworkingRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Project ID of the project that contains the instance. */
-  project: string;
   /** Required. Cloud SQL instance ID. */
   instance: string;
+  /** Required. Project ID of the project that contains the instance. */
+  project: string;
 }
 export type BackupReencryptionConfigBackupTypeEnum =
   | "BACKUP_TYPE_UNSPECIFIED"
@@ -3631,10 +3631,10 @@ export interface InstancesReencryptRequest {
 export interface ReencryptInstancesRequest extends InstancesReencryptRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** ID of the project that contains the instance. */
   project: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
 }
@@ -3672,12 +3672,12 @@ export interface SqlInstancesRescheduleMaintenanceRequestBody {
 export interface RescheduleMaintenanceProjectsInstancesRequest extends SqlInstancesRescheduleMaintenanceRequestBody {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** ID of the project that contains the instance. */
   project: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 /** Instance reset replica size request. */
 export interface SqlInstancesResetReplicaSizeRequest {
@@ -3703,63 +3703,63 @@ export interface ResetSslConfigInstancesRequest {
   instance: string;
   /** Optional. Reset SSL mode to use. */
   mode?: ResetSslConfigInstancesModeEnum | (string & {}) | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Project ID of the project that contains the instance. */
+  project: string;
 }
 export interface RestartInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Project ID of the project that contains the instance to be restarted. */
   project: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 /** Database instance restore from backup context. Backup context contains source instance id and project id. */
 export interface RestoreBackupContext {
   /** The ID of the instance that the backup was taken from. */
   instanceId?: string | undefined;
-  /** This is always `sql#restoreBackupContext`. */
-  kind?: string | undefined;
   /** The ID of the backup run to restore from. */
   backupRunId?: string | undefined;
   /** The full project ID of the source instance. */
   project?: string | undefined;
+  /** This is always `sql#restoreBackupContext`. */
+  kind?: string | undefined;
 }
 /** Database instance restore backup request. */
 export interface InstancesRestoreBackupRequest {
-  /** Optional. By using this parameter, Cloud SQL overrides any instance settings stored in the backup you are restoring from. You can't change the instance's major database version and you can only increase the disk size. You can use this field to restore new instances only. This field is not applicable for restore to existing instances. */
-  restoreInstanceSettings?: DatabaseInstance | undefined;
-  /** Optional. This field has the same purpose as restore_instance_settings, changes any instance settings stored in the backup you are restoring from. With the difference that these fields are cleared in the settings. */
-  restoreInstanceClearOverridesFieldNames?: StringList | undefined;
-  /** Optional. If true, the restore operation proceeds even if the target instance's maintenance version is older than the source instance's maintenance version. */
-  ignoreMaintenanceVersion?: boolean | undefined;
-  /** The name of the backup that's used to restore a Cloud SQL instance: Format: projects/{project-id}/backups/{backup-uid}. Only one of restore_backup_context, backup, backupdr_backup can be passed to the input. */
-  backup?: string | undefined;
   /** Parameters required to perform the restore backup operation. */
   restoreBackupContext?: RestoreBackupContext | undefined;
   /** The name of the backup that's used to restore a Cloud SQL instance: Format: "projects/{project-id}/locations/{location}/backupVaults/{backupvault}/dataSources/{datasource}/backups/{backup-uid}". Only one of restore_backup_context, backup, backupdr_backup can be passed to the input. */
   backupdrBackup?: string | undefined;
+  /** Optional. By using this parameter, Cloud SQL overrides any instance settings stored in the backup you are restoring from. You can't change the instance's major database version and you can only increase the disk size. You can use this field to restore new instances only. This field is not applicable for restore to existing instances. */
+  restoreInstanceSettings?: DatabaseInstance | undefined;
+  /** The name of the backup that's used to restore a Cloud SQL instance: Format: projects/{project-id}/backups/{backup-uid}. Only one of restore_backup_context, backup, backupdr_backup can be passed to the input. */
+  backup?: string | undefined;
+  /** Optional. If true, the restore operation proceeds even if the target instance's maintenance version is older than the source instance's maintenance version. */
+  ignoreMaintenanceVersion?: boolean | undefined;
+  /** Optional. This field has the same purpose as restore_instance_settings, changes any instance settings stored in the backup you are restoring from. With the difference that these fields are cleared in the settings. */
+  restoreInstanceClearOverridesFieldNames?: StringList | undefined;
 }
 export interface RestoreBackupInstancesRequest extends InstancesRestoreBackupRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
 }
 /** Instance rotate Entra ID certificate context. */
 export interface RotateEntraIdCertificateContext {
-  /** Optional. This is always `sql#rotateEntraIdCertificateContext`. */
-  kind?: string | undefined;
   /** Optional. The fingerprint of the next version to be rotated to. If left unspecified, will be rotated to the most recently added Entra ID certificate version. */
   nextVersion?: string | undefined;
+  /** Optional. This is always `sql#rotateEntraIdCertificateContext`. */
+  kind?: string | undefined;
 }
 /** Rotate Entra ID Certificate request. */
 export interface InstancesRotateEntraIdCertificateRequest {
@@ -3769,19 +3769,19 @@ export interface InstancesRotateEntraIdCertificateRequest {
 export interface RotateEntraIdCertificateInstancesRequest extends InstancesRotateEntraIdCertificateRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
 }
 /** Instance rotate server CA context. */
 export interface RotateServerCaContext {
-  /** This is always `sql#rotateServerCaContext`. */
-  kind?: string | undefined;
   /** The fingerprint of the next version to be rotated to. If left unspecified, will be rotated to the most recently added server CA version. */
   nextVersion?: string | undefined;
+  /** This is always `sql#rotateServerCaContext`. */
+  kind?: string | undefined;
 }
 /** Rotate Server CA request. */
 export interface InstancesRotateServerCaRequest {
@@ -3800,10 +3800,10 @@ export interface RotateServerCaInstancesRequest extends InstancesRotateServerCaR
 }
 /** Instance rotate server certificate context. */
 export interface RotateServerCertificateContext {
-  /** Optional. This is always `sql#rotateServerCertificateContext`. */
-  kind?: string | undefined;
   /** Optional. The fingerprint of the next version to be rotated to. If left unspecified, will be rotated to the most recently added server certificate version. */
   nextVersion?: string | undefined;
+  /** Optional. This is always `sql#rotateServerCertificateContext`. */
+  kind?: string | undefined;
 }
 /** Rotate Server Certificate request. */
 export interface InstancesRotateServerCertificateRequest {
@@ -3813,32 +3813,23 @@ export interface InstancesRotateServerCertificateRequest {
 export interface RotateServerCertificateInstancesRequest extends InstancesRotateServerCertificateRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
-  /** Required. Project ID of the project that contains the instance. */
-  project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
+  /** Required. Project ID of the project that contains the instance. */
+  project: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
 }
 export type SqlInstancesStartExternalSyncRequestSyncModeEnum =
   | "EXTERNAL_SYNC_MODE_UNSPECIFIED"
   | "ONLINE"
   | "OFFLINE";
-export type SqlInstancesStartExternalSyncRequestSyncParallelLevelEnum =
-  | "EXTERNAL_SYNC_PARALLEL_LEVEL_UNSPECIFIED"
-  | "MIN"
-  | "OPTIMAL"
-  | "MAX";
-export type SqlInstancesStartExternalSyncRequestMigrationTypeEnum =
-  | "MIGRATION_TYPE_UNSPECIFIED"
-  | "LOGICAL"
-  | "PHYSICAL";
 /** Initial sync flags for certain Cloud SQL APIs. Currently used for the MySQL external server initial dump. */
 export interface SyncFlags {
-  /** The value of the flag. This field must be omitted if the flag doesn't take a value. */
-  value?: string | undefined;
   /** The name of the flag. */
   name?: string | undefined;
+  /** The value of the flag. This field must be omitted if the flag doesn't take a value. */
+  value?: string | undefined;
 }
 export type SyncFlagsList = Array<SyncFlags>;
 /** MySQL-specific external server sync settings. */
@@ -3846,42 +3837,51 @@ export interface MySqlSyncConfig {
   /** Flags to use for the initial dump. */
   initialSyncFlags?: SyncFlagsList | undefined;
 }
+export type SqlInstancesStartExternalSyncRequestMigrationTypeEnum =
+  | "MIGRATION_TYPE_UNSPECIFIED"
+  | "LOGICAL"
+  | "PHYSICAL";
+export type SqlInstancesStartExternalSyncRequestSyncParallelLevelEnum =
+  | "EXTERNAL_SYNC_PARALLEL_LEVEL_UNSPECIFIED"
+  | "MIN"
+  | "OPTIMAL"
+  | "MAX";
 export interface SqlInstancesStartExternalSyncRequest {
   /** External sync mode. */
   syncMode?: SqlInstancesStartExternalSyncRequestSyncModeEnum | (string & {}) | undefined;
-  /** Optional. MySQL only. True if end-user has confirmed that this SES call will wipe replica databases overlapping with the proposed selected_objects. If this field is not set and there are both overlapping and additional databases proposed, an error will be returned. */
-  replicaOverwriteEnabled?: boolean | undefined;
+  /** MySQL-specific settings for start external sync. */
+  mysqlSyncConfig?: MySqlSyncConfig | undefined;
+  /** Optional. MigrationType configures the migration to use physical files or logical dump files. If not set, then the logical dump file configuration is used. Valid values are `LOGICAL` or `PHYSICAL`. Only applicable to MySQL. */
+  migrationType?: SqlInstancesStartExternalSyncRequestMigrationTypeEnum | (string & {}) | undefined;
   /** Optional. Parallel level for initial data sync. Currently only applicable for MySQL. */
   syncParallelLevel?:
     | SqlInstancesStartExternalSyncRequestSyncParallelLevelEnum
     | (string & {})
     | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
-  /** Optional. MigrationType configures the migration to use physical files or logical dump files. If not set, then the logical dump file configuration is used. Valid values are `LOGICAL` or `PHYSICAL`. Only applicable to MySQL. */
-  migrationType?: SqlInstancesStartExternalSyncRequestMigrationTypeEnum | (string & {}) | undefined;
-  /** MySQL-specific settings for start external sync. */
-  mysqlSyncConfig?: MySqlSyncConfig | undefined;
   /** Whether to skip the verification step (VESS). */
   skipVerification?: boolean | undefined;
+  /** Optional. MySQL only. True if end-user has confirmed that this SES call will wipe replica databases overlapping with the proposed selected_objects. If this field is not set and there are both overlapping and additional databases proposed, an error will be returned. */
+  replicaOverwriteEnabled?: boolean | undefined;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
 }
 export interface StartExternalSyncProjectsInstancesRequest extends SqlInstancesStartExternalSyncRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** ID of the project that contains the instance. */
-  project: string;
   /** Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
+  /** ID of the project that contains the instance. */
+  project: string;
 }
 export interface StartInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
   /** Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance. */
   location?: string | undefined;
   /** Required. Project ID of the project that contains the instance to be started. */
   project: string;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
 }
 /** Request to start executing a captured workload on a replay instance (the Cloud SQL instance where the recorded SQL queries are executed). */
 export interface WorkloadCapturesStartReplayRequest {
@@ -3891,12 +3891,12 @@ export interface WorkloadCapturesStartReplayRequest {
 export interface StartReplayWorkloadCapturesRequest extends WorkloadCapturesStartReplayRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID of the workload to replay. */
-  workloadId: string;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
+  /** Required. The ID of the workload to replay. */
+  workloadId: string;
 }
 export interface StartReplicaInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3916,20 +3916,20 @@ export interface WorkloadCapturesStartRequest {
 export interface StartWorkloadCapturesRequest extends WorkloadCapturesStartRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Project ID of the project that contains the instance. */
-  project: string;
   /** Required. Cloud SQL instance ID. This does not include the project ID. */
   instance: string;
+  /** Required. Project ID of the project that contains the instance. */
+  project: string;
 }
 export interface StopInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
-  /** Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance. */
-  location?: string | undefined;
   /** Required. Project ID of the project that contains the instance to be stopped. */
   project: string;
+  /** Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance. */
+  location?: string | undefined;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 /** Request to stop an active workload replay on a target Cloud SQL replay instance. */
 export interface WorkloadCapturesStopReplayRequest {
@@ -3939,10 +3939,10 @@ export interface WorkloadCapturesStopReplayRequest {
 export interface StopReplayWorkloadCapturesRequest extends WorkloadCapturesStopReplayRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Cloud SQL instance ID of the target replay instance. This does not include the project ID. */
-  instance: string;
   /** Required. Project ID of the project that contains the target replay instance. */
   project: string;
+  /** Required. Cloud SQL instance ID of the target replay instance. This does not include the project ID. */
+  instance: string;
 }
 export interface StopReplicaInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3962,10 +3962,10 @@ export interface WorkloadCapturesStopRequest {
 export interface StopWorkloadCapturesRequest extends WorkloadCapturesStopRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 /** Request message for switching over a `BlueGreenDeployment` resource. */
 export type SwitchoverBlueGreenDeploymentRequest = StopWorkloadReplayContext;
@@ -3980,12 +3980,12 @@ export interface SwitchoverBlueGreenDeploymentsRequest {
 export interface SwitchoverInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
-  /** Optional. (MySQL and PostgreSQL only) Cloud SQL instance operations timeout, which is a sum of all database operations. Default value is 10 minutes and can be modified to a maximum value of 24 hours. */
-  dbTimeout?: string | undefined;
   /** ID of the project that contains the replica. */
   project: string;
+  /** Optional. (MySQL and PostgreSQL only) Cloud SQL instance operations timeout, which is a sum of all database operations. Default value is 10 minutes and can be modified to a maximum value of 24 hours. */
+  dbTimeout?: string | undefined;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
   /** Cloud SQL read replica instance name. */
   instance: string;
 }
@@ -4021,120 +4021,120 @@ export interface UpdateBackupBackupsRequest extends Omit<Backup, "name"> {
 }
 /** Request message for SqlSslCertsService.UpdateCustomerManagedCertificate. */
 export interface UpdateCustomerManagedCertificateRequest {
+  /** Optional. The list of fields to be updated. */
+  updateMask?: string | undefined;
   /** Optional. If set to true, and the customer managed certificate bundle configuration is not found, a new customer managed certificate bundle configuration will be created. In this situation, `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
   /** Required. The customer managed certificate bundle SSL configuration to update. */
   customerManagedCertificateConfig?: CustomerManagedCertificateConfig | undefined;
-  /** Optional. The list of fields to be updated. */
-  updateMask?: string | undefined;
 }
 export interface UpdateCustomerManagedCertificatesRequest extends UpdateCustomerManagedCertificateRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Required. Name tag of the customer managed certificate bundle to update. It must be alphanumeric and have a maximum length of 10 characters. */
   certificateBundle: string;
+  /** Required. Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
   /** Required. Project ID of the project that contains the instance. */
   project: string;
 }
-export interface UpdateDatabasesRequest extends Omit<Database, "project" | "instance"> {
+export interface UpdateDatabasesRequest extends Omit<Database, "instance" | "project"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Region of the Cloud SQL instance. */
-  location?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
-  /** Database instance ID. This does not include the project ID. */
-  instance: string;
   /** Name of the database to be updated in the instance. */
   database: string;
+  /** Optional. Region of the Cloud SQL instance. */
+  location?: string | undefined;
+  /** Database instance ID. This does not include the project ID. */
+  instance: string;
 }
 export interface UpdateInstancesRequest extends Omit<DatabaseInstance, "project"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Project ID of the project that contains the instance. */
   project: string;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
 }
 export interface UpdateUsersRequest extends Omit<
   User,
-  "serverRoles" | "name" | "project" | "instance" | "databaseRoles" | "host"
+  "host" | "name" | "serverRoles" | "databaseRoles" | "project" | "instance"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. List of database roles to grant to the user. body.database_roles will be ignored for update request. */
+  databaseRoles?: StringList | undefined;
   /** Optional. Specifies whether to revoke existing roles that are not present in the `server_roles` field. If `false` or unset, the server roles specified in `server_roles` are added to the user's existing server roles. */
   revokeExistingServerRoles?: boolean | undefined;
-  /** Optional. Specifies whether to revoke existing roles that are not present in the `database_roles` field. If `false` or unset, the database roles specified in `database_roles` are added to the user's existing roles. */
-  revokeExistingRoles?: boolean | undefined;
-  /** Name of the user in the instance. */
-  name?: string | undefined;
-  /** Database instance ID. This does not include the project ID. */
-  instance: string;
   /** Optional. The server roles to grant to the SQL Server login. Existing server roles will not be revoked if revoke_existing_roles is false. body.server_roles will be ignored for update request. */
   serverRoles?: StringList | undefined;
+  /** Name of the user in the instance. */
+  name?: string | undefined;
+  /** Project ID of the project that contains the instance. */
+  project: string;
+  /** Optional. Specifies whether to revoke existing roles that are not present in the `database_roles` field. If `false` or unset, the database roles specified in `database_roles` are added to the user's existing roles. */
+  revokeExistingRoles?: boolean | undefined;
   /** Optional. Host of the user in the instance. */
   host?: string | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
-  /** Project ID of the project that contains the instance. */
-  project: string;
-  /** Optional. List of database roles to grant to the user. body.database_roles will be ignored for update request. */
-  databaseRoles?: StringList | undefined;
+  /** Database instance ID. This does not include the project ID. */
+  instance: string;
 }
-export type SqlInstancesVerifyExternalSyncSettingsRequestMigrationTypeEnum =
-  | "MIGRATION_TYPE_UNSPECIFIED"
-  | "LOGICAL"
-  | "PHYSICAL";
+export type SqlInstancesVerifyExternalSyncSettingsRequestSyncParallelLevelEnum =
+  | "EXTERNAL_SYNC_PARALLEL_LEVEL_UNSPECIFIED"
+  | "MIN"
+  | "OPTIMAL"
+  | "MAX";
 export type SqlInstancesVerifyExternalSyncSettingsRequestSyncModeEnum =
   | "EXTERNAL_SYNC_MODE_UNSPECIFIED"
   | "ONLINE"
   | "OFFLINE";
+export type SqlInstancesVerifyExternalSyncSettingsRequestMigrationTypeEnum =
+  | "MIGRATION_TYPE_UNSPECIFIED"
+  | "LOGICAL"
+  | "PHYSICAL";
 /** The selected object that Cloud SQL migrates. */
 export interface ExternalSyncSelectedObject {
   /** The name of the database that Cloud SQL migrates. */
   database?: string | undefined;
 }
 export type ExternalSyncSelectedObjectList = Array<ExternalSyncSelectedObject>;
-export type SqlInstancesVerifyExternalSyncSettingsRequestSyncParallelLevelEnum =
-  | "EXTERNAL_SYNC_PARALLEL_LEVEL_UNSPECIFIED"
-  | "MIN"
-  | "OPTIMAL"
-  | "MAX";
 export interface SqlInstancesVerifyExternalSyncSettingsRequest {
   /** Flag to enable verifying connection only */
   verifyConnectionOnly?: boolean | undefined;
-  /** Optional. MigrationType configures the migration to use physical files or logical dump files. If not set, then the logical dump file configuration is used. Valid values are `LOGICAL` or `PHYSICAL`. Only applicable to MySQL. */
-  migrationType?:
-    | SqlInstancesVerifyExternalSyncSettingsRequestMigrationTypeEnum
+  /** Optional. Parallel level for initial data sync. Only applicable for PostgreSQL. */
+  syncParallelLevel?:
+    | SqlInstancesVerifyExternalSyncSettingsRequestSyncParallelLevelEnum
     | (string & {})
     | undefined;
   /** Optional. Region of the Cloud SQL instance. */
   location?: string | undefined;
   /** Optional. MySQL-specific settings for start external sync. */
   mysqlSyncConfig?: MySqlSyncConfig | undefined;
-  /** Optional. Flag to verify settings required by replication setup only */
-  verifyReplicationOnly?: boolean | undefined;
   /** External sync mode */
   syncMode?: SqlInstancesVerifyExternalSyncSettingsRequestSyncModeEnum | (string & {}) | undefined;
-  /** Optional. Migrate only the specified objects from the source instance. If this field is empty, then migrate all objects. */
-  selectedObjects?: ExternalSyncSelectedObjectList | undefined;
-  /** Optional. Parallel level for initial data sync. Only applicable for PostgreSQL. */
-  syncParallelLevel?:
-    | SqlInstancesVerifyExternalSyncSettingsRequestSyncParallelLevelEnum
+  /** Optional. MigrationType configures the migration to use physical files or logical dump files. If not set, then the logical dump file configuration is used. Valid values are `LOGICAL` or `PHYSICAL`. Only applicable to MySQL. */
+  migrationType?:
+    | SqlInstancesVerifyExternalSyncSettingsRequestMigrationTypeEnum
     | (string & {})
     | undefined;
+  /** Optional. Migrate only the specified objects from the source instance. If this field is empty, then migrate all objects. */
+  selectedObjects?: ExternalSyncSelectedObjectList | undefined;
+  /** Optional. Flag to verify settings required by replication setup only */
+  verifyReplicationOnly?: boolean | undefined;
 }
 export interface VerifyExternalSyncSettingsProjectsInstancesRequest extends SqlInstancesVerifyExternalSyncSettingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Cloud SQL instance ID. This does not include the project ID. */
-  instance: string;
   /** Project ID of the project that contains the instance. */
   project: string;
+  /** Cloud SQL instance ID. This does not include the project ID. */
+  instance: string;
 }
 export type SqlExternalSyncSettingErrorTypeEnum =
   | "SQL_EXTERNAL_SYNC_SETTING_ERROR_TYPE_UNSPECIFIED"
@@ -4200,22 +4200,22 @@ export type SqlExternalSyncSettingErrorTypeEnum =
   | "WRITABLE_DESTINATION_STORAGE_AUTO_INCREASE_DISABLED";
 /** External primary instance migration setting error/warning. */
 export interface SqlExternalSyncSettingError {
-  /** Can be `sql#externalSyncSettingError` or `sql#externalSyncSettingWarning`. */
-  kind?: string | undefined;
-  /** Additional information about the error encountered. */
-  detail?: string | undefined;
   /** Identifies the specific error that occurred. */
   type?: SqlExternalSyncSettingErrorTypeEnum | undefined;
+  /** Additional information about the error encountered. */
+  detail?: string | undefined;
+  /** Can be `sql#externalSyncSettingError` or `sql#externalSyncSettingWarning`. */
+  kind?: string | undefined;
 }
 export type SqlExternalSyncSettingErrorList = Array<SqlExternalSyncSettingError>;
 /** Instance verify external sync settings response. */
 export interface SqlInstancesVerifyExternalSyncSettingsResponse {
-  /** List of migration violations. */
-  errors?: SqlExternalSyncSettingErrorList | undefined;
   /** List of migration warnings. */
   warnings?: SqlExternalSyncSettingErrorList | undefined;
   /** This is always `sql#migrationSettingErrorList`. */
   kind?: string | undefined;
+  /** List of migration violations. */
+  errors?: SqlExternalSyncSettingErrorList | undefined;
 }
 export type AcquireSsrsLeaseInstancesError =
   | NotFound
@@ -4254,7 +4254,7 @@ export const addEntraIdCertificateInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<AddEntraIdCertificateInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4272,7 +4272,7 @@ export const addServerCaInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<AddServerCaInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4295,7 +4295,7 @@ export const addServerCertificateInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<AddServerCertificateInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4331,7 +4331,7 @@ export const cloneInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3619, __c113, 3) as any as S.Schema<CloneInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4367,7 +4367,7 @@ export const createBackupBackups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CreateBackupBackupsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4390,7 +4390,7 @@ export const createBlueGreenDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<CreateBlueGreenDeploymentsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4431,7 +4431,7 @@ export const deleteBackupBackups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteBackupBackupsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4449,7 +4449,7 @@ export const deleteBackupRuns: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<DeleteBackupRunsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4472,7 +4472,7 @@ export const deleteBlueGreenDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<DeleteBlueGreenDeploymentsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4495,7 +4495,7 @@ export const deleteCustomerManagedCertificates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<DeleteCustomerManagedCertificatesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4513,7 +4513,7 @@ export const deleteDatabases: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<DeleteDatabasesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4531,7 +4531,7 @@ export const deleteInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<DeleteInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4549,7 +4549,7 @@ export const deleteSslCerts: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<DeleteSslCertsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4567,7 +4567,7 @@ export const deleteUsers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<DeleteUsersRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4585,7 +4585,7 @@ export const demoteInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(770, __c24, 2) as any as S.Schema<DemoteInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4603,7 +4603,7 @@ export const demoteMasterInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(804, __c25, 4) as any as S.Schema<DemoteMasterInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4662,7 +4662,7 @@ export const exportInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(929, __c29, 1) as any as S.Schema<ExportInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4680,7 +4680,7 @@ export const failoverInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(962, __c30, 2) as any as S.Schema<FailoverInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4829,7 +4829,7 @@ export const getInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<GetInstancesRequest>,
-  output: __S(339, __c10, 19) as any as S.Schema<DatabaseInstance>,
+  output: __S(337, __c10, 17) as any as S.Schema<DatabaseInstance>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4865,7 +4865,7 @@ export const getOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<GetOperationsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4915,7 +4915,7 @@ export const importInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1569, __c49, 1) as any as S.Schema<ImportInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4933,7 +4933,7 @@ export const insertBackupRuns: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<InsertBackupRunsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4951,7 +4951,7 @@ export const insertDatabases: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<InsertDatabasesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4969,7 +4969,7 @@ export const insertInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<InsertInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5005,7 +5005,7 @@ export const insertUsers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<InsertUsersRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5303,7 +5303,7 @@ export const patchDatabases: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c80, 0) as any as S.Schema<PatchDatabasesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5321,7 +5321,7 @@ export const patchInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<PatchInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5344,7 +5344,7 @@ export const performDiskShrinkProjectsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2625, __c82, 1) as any as S.Schema<PerformDiskShrinkProjectsInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5367,7 +5367,7 @@ export const pointInTimeRestoreInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2657, __c83, 1) as any as S.Schema<PointInTimeRestoreInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5390,7 +5390,7 @@ export const preCheckMajorVersionUpgradeInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2689, __c84, 1) as any as S.Schema<PreCheckMajorVersionUpgradeInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5413,7 +5413,7 @@ export const promoteReplicaInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2720, __c85, 0) as any as S.Schema<PromoteReplicaInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5436,7 +5436,7 @@ export const reconcileNetworkingProjectsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2754, __c86, 2) as any as S.Schema<ReconcileNetworkingProjectsInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5454,7 +5454,7 @@ export const reencryptInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2786, __c87, 2) as any as S.Schema<ReencryptInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5500,7 +5500,7 @@ export const rescheduleMaintenanceProjectsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2882, __c90, 2) as any as S.Schema<RescheduleMaintenanceProjectsInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5523,7 +5523,7 @@ export const resetReplicaSizeProjectsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2913, __c91, 1) as any as S.Schema<ResetReplicaSizeProjectsInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5546,7 +5546,7 @@ export const resetSslConfigInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2944, __c92, 0) as any as S.Schema<ResetSslConfigInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5564,7 +5564,7 @@ export const restartInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2976, __c93, 0) as any as S.Schema<RestartInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5582,7 +5582,7 @@ export const restoreBackupInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3010, __c94, 2) as any as S.Schema<RestoreBackupInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5605,7 +5605,7 @@ export const rotateEntraIdCertificateInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3041, __c95, 1) as any as S.Schema<RotateEntraIdCertificateInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5628,7 +5628,7 @@ export const rotateServerCaInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3105, __c97, 1) as any as S.Schema<RotateServerCaInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5651,7 +5651,7 @@ export const rotateServerCertificateInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3137, __c98, 1) as any as S.Schema<RotateServerCertificateInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5674,7 +5674,7 @@ export const startExternalSyncProjectsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3169, __c99, 1) as any as S.Schema<StartExternalSyncProjectsInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5692,7 +5692,7 @@ export const startInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3232, __c101, 0) as any as S.Schema<StartInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5715,7 +5715,7 @@ export const startReplayWorkloadCaptures: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3297, __c103, 1) as any as S.Schema<StartReplayWorkloadCapturesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5733,7 +5733,7 @@ export const startReplicaInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3328, __c104, 0) as any as S.Schema<StartReplicaInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5751,7 +5751,7 @@ export const startWorkloadCaptures: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3361, __c105, 1) as any as S.Schema<StartWorkloadCapturesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5769,7 +5769,7 @@ export const stopInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3392, __c106, 0) as any as S.Schema<StopInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5792,7 +5792,7 @@ export const stopReplayWorkloadCaptures: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3425, __c107, 1) as any as S.Schema<StopReplayWorkloadCapturesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5810,7 +5810,7 @@ export const stopReplicaInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3456, __c108, 0) as any as S.Schema<StopReplicaInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5828,7 +5828,7 @@ export const stopWorkloadCaptures: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3489, __c109, 1) as any as S.Schema<StopWorkloadCapturesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5851,7 +5851,7 @@ export const switchoverBlueGreenDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3520, __c110, 0) as any as S.Schema<SwitchoverBlueGreenDeploymentsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5869,7 +5869,7 @@ export const switchoverInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<SwitchoverInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5887,7 +5887,7 @@ export const truncateLogInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3586, __c112, 2) as any as S.Schema<TruncateLogInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5905,7 +5905,7 @@ export const updateBackupBackups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<UpdateBackupBackupsRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5928,7 +5928,7 @@ export const updateCustomerManagedCertificates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3681, __c115, 1) as any as S.Schema<UpdateCustomerManagedCertificatesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5946,7 +5946,7 @@ export const updateDatabases: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3712, __c116, 0) as any as S.Schema<UpdateDatabasesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5964,7 +5964,7 @@ export const updateInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3744, __c117, 0) as any as S.Schema<UpdateInstancesRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5982,7 +5982,7 @@ export const updateUsers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3776, __c118, 0) as any as S.Schema<UpdateUsersRequest>,
-  output: __S(2135, __c66, 23) as any as S.Schema<Operation>,
+  output: __S(2136, __c66, 24) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6025,8 +6025,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          dnsName: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
+          dnsName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6043,8 +6043,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          timeToRetire: S.optional(S.String),
           ipAddress: S.optional(S.String),
+          timeToRetire: S.optional(S.String),
         }),
       ).annotate({ identifier: "IpMapping" });
     case 1:
@@ -6056,15 +6056,15 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          kind: S.optional(S.String),
-          cert: S.optional(S.String),
-          sha1Fingerprint: S.optional(S.String),
           expirationTime: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          certSerialNumber: S.optional(S.String),
-          commonName: S.optional(S.String),
+          cert: S.optional(S.String),
           instance: S.optional(S.String),
+          certSerialNumber: S.optional(S.String),
+          sha1Fingerprint: S.optional(S.String),
+          selfLink: S.optional(S.String),
+          commonName: S.optional(S.String),
+          kind: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "SslCert" });
   }
@@ -6080,9 +6080,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          recordManager: S.optional(S.String),
           name: S.optional(S.String),
           connectionType: S.optional(S.String),
-          recordManager: S.optional(S.String),
           dnsScope: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsNameMapping" });
@@ -6095,10 +6095,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipAddresses: S.optional(__S(33, __c1, 1)),
           dnsName: S.optional(S.String),
-          name: S.optional(S.String),
+          ipAddresses: S.optional(__S(33, __c1, 1)),
           dnsNames: S.optional(__S(129, __c4, 1)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectPoolNodeConfig" });
     case 1:
@@ -6106,21 +6106,21 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          serverCaCert: S.optional(__S(64, __c2, 0)),
-          databaseVersion: S.optional(S.String),
           dnsName: S.optional(S.String),
-          ipAddresses: S.optional(__S(33, __c1, 1)),
-          region: S.optional(S.String),
-          connectionName: S.optional(S.String),
-          pscEnabled: S.optional(S.Boolean),
-          nodeCount: S.optional(S.Number),
-          customSubjectAlternativeNames: S.optional(__S(2016, __c63, 0)),
-          mdxProtocolSupport: S.optional(__S(96, __c3, 0)),
-          serverCaMode: S.optional(S.String),
-          nodes: S.optional(__S(161, __c5, 1)),
-          backendType: S.optional(S.String),
+          databaseVersion: S.optional(S.String),
           kind: S.optional(S.String),
+          serverCaMode: S.optional(S.String),
+          backendType: S.optional(S.String),
+          nodeCount: S.optional(S.Number),
+          mdxProtocolSupport: S.optional(__S(96, __c3, 0)),
+          connectionName: S.optional(S.String),
           dnsNames: S.optional(__S(129, __c4, 1)),
+          nodes: S.optional(__S(161, __c5, 1)),
+          ipAddresses: S.optional(__S(33, __c1, 1)),
+          customSubjectAlternativeNames: S.optional(__S(2016, __c63, 0)),
+          serverCaCert: S.optional(__S(64, __c2, 0)),
+          pscEnabled: S.optional(S.Boolean),
+          region: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectSettings" });
   }
@@ -6163,11 +6163,11 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cmekSourceLogEncryptionEnforced: S.optional(S.Boolean),
           autoReencryptConfig: S.optional(__S(225, __c7, 1)),
-          kmsKeyName: S.optional(S.String),
           kind: S.optional(S.String),
+          kmsKeyName: S.optional(S.String),
           confidentialMode: S.optional(S.Boolean),
+          cmekSourceLogEncryptionEnforced: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DiskEncryptionConfiguration" });
   }
@@ -6177,10 +6177,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
           name: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DatabaseFlags" });
+      ).annotate({ identifier: "ConnectionPoolFlags" });
     case 1:
       return S.Array(__S(256, __c8, 0));
   }
@@ -6190,248 +6190,35 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sqlMinRecommendedIncreaseSizeGb: S.optional(S.Number),
-          sqlOutOfDiskState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SqlOutOfDiskReport" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String),
-          scheduleDeadlineTime: S.optional(S.String),
-          canReschedule: S.optional(S.Boolean),
-          canDefer: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SqlScheduledMaintenance" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          available: S.optional(S.Boolean),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DatabaseInstanceFailoverReplica" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.optional(S.String),
-          project: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstanceReference" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          targetId: S.optional(__S(291, __c9, 3)),
-        }),
-      ).annotate({ identifier: "SourceRole" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          sourceId: S.optional(__S(291, __c9, 3)),
-        }),
-      ).annotate({ identifier: "TargetRole" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentId: S.optional(S.String),
-          source: S.optional(__S(292, __c9, 4)),
-          state: S.optional(S.String),
-          target: S.optional(__S(293, __c9, 5)),
-        }),
-      ).annotate({ identifier: "BlueGreenDeploymentInfo" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          connectRetryInterval: S.optional(S.Number),
-          clientCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String),
-          masterHeartbeatPeriod: S.optional(S.String),
-          verifyServerCertificate: S.optional(S.Boolean),
-          dumpFilePath: S.optional(S.String),
-          caCertificate: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sslCipher: S.optional(S.String),
-          kind: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MySqlReplicaConfiguration" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          mysqlReplicaConfiguration: S.optional(__S(295, __c9, 7)),
-          cascadableReplica: S.optional(S.Boolean),
-          failoverTarget: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ReplicaConfiguration" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          replayInstance: S.optional(S.String),
-          state: S.optional(S.String),
-          workloadId: S.optional(S.String),
-          captureMode: S.optional(S.String),
-          endTime: S.optional(S.String),
-          retentionDays: S.optional(S.Number),
-          startTime: S.optional(S.String),
-          maxCaptureDuration: S.optional(S.String),
-          backupId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkloadCaptureConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          drReplica: S.optional(S.Boolean),
-          psaWriteEndpoint: S.optional(S.String),
-          failoverDrReplicaName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReplicationCluster" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          organizationalUnit: S.optional(S.String),
-          kind: S.optional(S.String),
-          dnsServers: S.optional(__S(2016, __c63, 0)),
-          domain: S.optional(S.String),
-          adminCredentialSecretName: S.optional(S.String),
-          mode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SqlActiveDirectoryConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          targetValue: S.optional(S.Number),
-          metric: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TargetMetric" });
-    case 13:
-      return S.Array(__S(300, __c9, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          targetMetrics: S.optional(__S(301, __c9, 13)),
-          scaleOutCooldownSeconds: S.optional(S.Number),
-          enabled: S.optional(S.Boolean),
-          scaleInCooldownSeconds: S.optional(S.Number),
-          maxNodeCount: S.optional(S.Number),
-          disableScaleIn: S.optional(S.Boolean),
-          minNodeCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ReadPoolAutoScaleConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          queryStringLength: S.optional(S.Number),
-          queryPlansPerMinute: S.optional(S.Number),
-          recordClientAddress: S.optional(S.Boolean),
-          recordApplicationTags: S.optional(S.Boolean),
-          enhancedQueryInsightsEnabled: S.optional(S.Boolean),
-          queryInsightsEnabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "InsightsConfig" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          tenantId: S.optional(S.String),
-          applicationId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SqlServerEntraIdConfig" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          retainedBackups: S.optional(S.Number),
-          retentionUnit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BackupRetentionSettings" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          binaryLogEnabled: S.optional(S.Boolean),
-          pointInTimeRecoveryEnabled: S.optional(S.Boolean),
-          enabled: S.optional(S.Boolean),
-          location: S.optional(S.String),
-          backupTier: S.optional(S.String),
-          startTime: S.optional(S.String),
-          replicationLogArchivingEnabled: S.optional(S.Boolean),
-          transactionLogRetentionDays: S.optional(S.Number),
-          kind: S.optional(S.String),
-          backupRetentionSettings: S.optional(__S(305, __c9, 17)),
-          transactionalLogStorageState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BackupConfiguration" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          followGaeApplication: S.optional(S.String),
-          kind: S.optional(S.String),
-          secondaryZone: S.optional(S.String),
-          zone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LocationPreference" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          dataCacheEnabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DataCacheConfig" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          time: S.optional(S.String),
-          startDate: S.optional(S.String),
-          endDate: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DenyMaintenancePeriod" });
-    case 22:
-      return S.Array(__S(309, __c9, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          hour: S.optional(S.Number),
-          day: S.optional(S.Number),
-          kind: S.optional(S.String),
-          updateTrack: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MaintenanceWindow" });
-    case 24:
-      return S.Record(S.String, S.String);
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
+          minLength: S.optional(S.Number),
           complexity: S.optional(S.String),
           reuseInterval: S.optional(S.Number),
-          minLength: S.optional(S.Number),
+          enablePasswordPolicy: S.optional(S.Boolean),
           passwordChangeInterval: S.optional(S.String),
           disallowUsernameSubstring: S.optional(S.Boolean),
           disallowCompromisedCredentials: S.optional(S.Boolean),
-          enablePasswordPolicy: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PasswordValidationPolicy" });
-    case 26:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          probingIntervalSeconds: S.optional(S.Number),
+          runningThreadsThreshold: S.optional(S.Number),
+          transactionKillType: S.optional(S.String),
+          transactionKillExcludedUserHosts: S.optional(__S(2016, __c63, 0)),
+          secondsBehindSourceThreshold: S.optional(S.Number),
+          memoryUsageThresholdPercent: S.optional(S.Number),
+          probeThreshold: S.optional(S.Number),
+          transactionKillThresholdSeconds: S.optional(S.Number),
+          transactionDurationThreshold: S.optional(S.Number),
+          historyListLengthThresholdCount: S.optional(S.Number),
+          cpuUtilizationThresholdPercent: S.optional(S.Number),
+          semaphoreWaitThresholdCount: S.optional(S.Number),
+          transactionLockWaitThresholdCount: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ConnectionPoolFlags" });
-    case 27:
-      return S.Array(__S(314, __c9, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          connectionPoolingEnabled: S.optional(S.Boolean),
-          flags: S.optional(__S(315, __c9, 27)),
-          poolerCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ConnectionPoolConfig" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          threadsPerCore: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AdvancedMachineFeatures" });
-    case 30:
+      ).annotate({ identifier: "PerformanceCaptureConfig" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           bucket: S.optional(S.String),
@@ -6440,25 +6227,283 @@ function __c9(j: number): any {
           uploadInterval: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlServerAuditConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          targetValue: S.optional(S.Number),
+          metric: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TargetMetric" });
+    case 4:
+      return S.Array(__S(291, __c9, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          targetMetrics: S.optional(__S(292, __c9, 4)),
+          enabled: S.optional(S.Boolean),
+          minNodeCount: S.optional(S.Number),
+          scaleInCooldownSeconds: S.optional(S.Number),
+          scaleOutCooldownSeconds: S.optional(S.Number),
+          maxNodeCount: S.optional(S.Number),
+          disableScaleIn: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ReadPoolAutoScaleConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          enablePasswordPolicy: S.optional(S.Boolean),
+          passwordMinimumLength: S.optional(S.Number),
+          passwordMinimumAge: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordHistoryLength: S.optional(S.Number),
+          passwordMaximumAge: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "SqlServerPasswordValidationPolicy" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          recordClientAddress: S.optional(S.Boolean),
+          queryStringLength: S.optional(S.Number),
+          queryInsightsEnabled: S.optional(S.Boolean),
+          queryPlansPerMinute: S.optional(S.Number),
+          recordApplicationTags: S.optional(S.Boolean),
+          enhancedQueryInsightsEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "InsightsConfig" });
+    case 8:
+      return S.Record(S.String, S.String);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          expirationTime: S.optional(S.String),
+          kind: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AclEntry" });
+    case 10:
+      return S.Array(__S(297, __c9, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          consumerProject: S.optional(S.String),
+          consumerNetwork: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          consumerNetworkStatus: S.optional(S.String),
+          writeEndpointAutoDnsStatus: S.optional(S.String),
+          serviceConnectionPolicyCreationResult: S.optional(S.String),
+          status: S.optional(S.String),
+          serviceConnectionPolicy: S.optional(S.String),
+          instanceAutoDnsStatus: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PscAutoConnectionConfig" });
+    case 12:
+      return S.Array(__S(299, __c9, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          networkAttachmentUri: S.optional(S.String),
+          pscWriteEndpointDnsEnabled: S.optional(S.Boolean),
+          pscAutoConnectionPolicyEnabled: S.optional(S.Boolean),
+          pscEnabled: S.optional(S.Boolean),
+          allowedConsumerProjects: S.optional(__S(2016, __c63, 0)),
+          pscAutoConnections: S.optional(__S(300, __c9, 12)),
+          pscAutoDnsEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PscConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          privateNetwork: S.optional(S.String),
+          enablePrivatePathForGoogleCloudServices: S.optional(S.Boolean),
+          authorizedNetworks: S.optional(__S(298, __c9, 10)),
+          serverCaMode: S.optional(S.String),
+          pscConfig: S.optional(__S(301, __c9, 13)),
+          serverCertificateRotationMode: S.optional(S.String),
+          requireSsl: S.optional(S.Boolean),
+          sslMode: S.optional(S.String),
+          allocatedIpRange: S.optional(S.String),
+          customSubjectAlternativeNames: S.optional(__S(2016, __c63, 0)),
+          ipv4Enabled: S.optional(S.Boolean),
+          serverCaPool: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IpConfiguration" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          poolerCount: S.optional(S.Number),
+          connectionPoolingEnabled: S.optional(S.Boolean),
+          flags: S.optional(__S(257, __c8, 1)),
+        }),
+      ).annotate({ identifier: "ConnectionPoolConfig" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          updateTrack: S.optional(S.String),
+          day: S.optional(S.Number),
+          hour: S.optional(S.Number),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MaintenanceWindow" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          followGaeApplication: S.optional(S.String),
+          secondaryZone: S.optional(S.String),
+          zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LocationPreference" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          roles: S.optional(__S(2016, __c63, 0)),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InitialUser" });
+    case 19:
+      return S.Array(__S(306, __c9, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          initialUsers: S.optional(__S(307, __c9, 19)),
+        }),
+      ).annotate({ identifier: "InitialUsersConfig" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          retentionUnit: S.optional(S.String),
+          retainedBackups: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BackupRetentionSettings" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(S.String),
+          backupTier: S.optional(S.String),
+          replicationLogArchivingEnabled: S.optional(S.Boolean),
+          startTime: S.optional(S.String),
+          transactionalLogStorageState: S.optional(S.String),
+          pointInTimeRecoveryEnabled: S.optional(S.Boolean),
+          transactionLogRetentionDays: S.optional(S.Number),
+          backupRetentionSettings: S.optional(__S(309, __c9, 21)),
+          binaryLogEnabled: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BackupConfiguration" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          time: S.optional(S.String),
+          startDate: S.optional(S.String),
+          endDate: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DenyMaintenancePeriod" });
+    case 24:
+      return S.Array(__S(311, __c9, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          threadsPerCore: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AdvancedMachineFeatures" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+          adminCredentialSecretName: S.optional(S.String),
+          organizationalUnit: S.optional(S.String),
+          dnsServers: S.optional(__S(2016, __c63, 0)),
+          kind: S.optional(S.String),
+          mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SqlActiveDirectoryConfig" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          dataCacheEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DataCacheConfig" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          retentionDays: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "FinalBackupConfig" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          tenantId: S.optional(S.String),
+          kind: S.optional(S.String),
+          applicationId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SqlServerEntraIdConfig" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          storageAutoResize: S.optional(S.Boolean),
+          passwordValidationPolicy: S.optional(__S(288, __c9, 0)),
+          msdtcEnabled: S.optional(S.Boolean),
+          collation: S.optional(S.String),
+          performanceCaptureConfig: S.optional(__S(289, __c9, 1)),
+          sqlServerAuditConfig: S.optional(__S(290, __c9, 2)),
+          settingsVersion: S.optional(S.String),
+          readPoolAutoScaleConfig: S.optional(__S(293, __c9, 5)),
+          timeZone: S.optional(S.String),
+          sqlServerPasswordValidationPolicy: S.optional(__S(294, __c9, 6)),
+          tier: S.optional(S.String),
+          insightsConfig: S.optional(__S(295, __c9, 7)),
+          availabilityType: S.optional(S.String),
+          authorizedGaeApplications: S.optional(__S(2016, __c63, 0)),
+          edition: S.optional(S.String),
+          autoUpgradeEnabled: S.optional(S.Boolean),
+          userLabels: S.optional(__S(296, __c9, 8)),
+          kind: S.optional(S.String),
+          ipConfiguration: S.optional(__S(302, __c9, 14)),
+          connectorEnforcement: S.optional(S.String),
+          dataApiAccess: S.optional(S.String),
+          connectionPoolConfig: S.optional(__S(303, __c9, 15)),
+          retainBackupsOnDelete: S.optional(S.Boolean),
+          activationPolicy: S.optional(S.String),
+          maintenanceWindow: S.optional(__S(304, __c9, 16)),
+          locationPreference: S.optional(__S(305, __c9, 17)),
+          dataDiskProvisionedThroughput: S.optional(S.String),
+          databaseReplicationEnabled: S.optional(S.Boolean),
+          msdtcRpcAuthMode: S.optional(S.String),
+          initialUsersConfig: S.optional(__S(308, __c9, 20)),
+          backupConfiguration: S.optional(__S(310, __c9, 22)),
+          acceleratedReplicaMode: S.optional(S.Boolean),
+          denyMaintenancePeriods: S.optional(__S(312, __c9, 24)),
+          deletionProtectionEnabled: S.optional(S.Boolean),
+          replicationLagMaxSeconds: S.optional(S.Number),
+          storageAutoResizeLimit: S.optional(S.String),
+          enableDataplexIntegration: S.optional(S.Boolean),
+          enableGoogleMlIntegration: S.optional(S.Boolean),
+          dataDiskSizeGb: S.optional(S.String),
+          advancedMachineFeatures: S.optional(__S(313, __c9, 25)),
+          activeDirectoryConfig: S.optional(__S(314, __c9, 26)),
+          replicationType: S.optional(S.String),
+          connectTunnelAccess: S.optional(S.String),
+          pricingPlan: S.optional(S.String),
+          dataCacheConfig: S.optional(__S(315, __c9, 27)),
+          finalBackupConfig: S.optional(__S(316, __c9, 28)),
+          dataDiskType: S.optional(S.String),
+          databaseFlags: S.optional(__S(257, __c8, 1)),
+          crashSafeReplicationEnabled: S.optional(S.Boolean),
+          entraidConfig: S.optional(__S(317, __c9, 29)),
+          dataDiskProvisionedIops: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Settings" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          transactionKillExcludedUserHosts: S.optional(__S(2016, __c63, 0)),
-          memoryUsageThresholdPercent: S.optional(S.Number),
-          enabled: S.optional(S.Boolean),
-          runningThreadsThreshold: S.optional(S.Number),
-          transactionDurationThreshold: S.optional(S.Number),
-          transactionKillType: S.optional(S.String),
-          probeThreshold: S.optional(S.Number),
-          cpuUtilizationThresholdPercent: S.optional(S.Number),
-          secondsBehindSourceThreshold: S.optional(S.Number),
-          historyListLengthThresholdCount: S.optional(S.Number),
-          transactionKillThresholdSeconds: S.optional(S.Number),
-          transactionLockWaitThresholdCount: S.optional(S.Number),
-          semaphoreWaitThresholdCount: S.optional(S.Number),
-          probingIntervalSeconds: S.optional(S.Number),
+          region: S.optional(S.String),
+          name: S.optional(S.String),
+          project: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PerformanceCaptureConfig" });
+      ).annotate({ identifier: "InstanceReference" });
   }
 }
 function __c10(j: number): any {
@@ -6466,272 +6511,218 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          retentionDays: S.optional(S.Number),
-          enabled: S.optional(S.Boolean),
+          targetId: S.optional(__S(319, __c9, 31)),
         }),
-      ).annotate({ identifier: "FinalBackupConfig" });
+      ).annotate({ identifier: "SourceRole" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          expirationTime: S.optional(S.String),
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          sourceId: S.optional(__S(319, __c9, 31)),
         }),
-      ).annotate({ identifier: "AclEntry" });
+      ).annotate({ identifier: "TargetRole" });
     case 2:
-      return S.Array(__S(321, __c10, 1));
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          deploymentId: S.optional(S.String),
+          source: S.optional(__S(320, __c10, 0)),
+          target: S.optional(__S(321, __c10, 1)),
+        }),
+      ).annotate({ identifier: "BlueGreenDeploymentInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          consumerNetwork: S.optional(S.String),
-          instanceAutoDnsStatus: S.optional(S.String),
-          consumerProject: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          serviceConnectionPolicy: S.optional(S.String),
-          consumerNetworkStatus: S.optional(S.String),
-          serviceConnectionPolicyCreationResult: S.optional(S.String),
-          status: S.optional(S.String),
-          writeEndpointAutoDnsStatus: S.optional(S.String),
+          sqlMinRecommendedIncreaseSizeGb: S.optional(S.Number),
+          sqlOutOfDiskState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PscAutoConnectionConfig" });
+      ).annotate({ identifier: "SqlOutOfDiskReport" });
     case 4:
-      return S.Array(__S(323, __c10, 3));
+      return S.suspend(() =>
+        S.Struct({
+          oomSessionCancelEnabled: S.optional(S.Boolean),
+          entitled: S.optional(S.Boolean),
+          googleVacuumMgmtEnabled: S.optional(S.Boolean),
+          activeQueryEnabled: S.optional(S.Boolean),
+          flagRecommenderEnabled: S.optional(S.Boolean),
+          indexAdvisorEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GeminiInstanceConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          pscAutoDnsEnabled: S.optional(S.Boolean),
-          networkAttachmentUri: S.optional(S.String),
-          pscWriteEndpointDnsEnabled: S.optional(S.Boolean),
-          allowedConsumerProjects: S.optional(__S(2016, __c63, 0)),
-          pscAutoConnections: S.optional(__S(324, __c10, 4)),
-          pscAutoConnectionPolicyEnabled: S.optional(S.Boolean),
-          pscEnabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PscConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          authorizedNetworks: S.optional(__S(322, __c10, 2)),
-          requireSsl: S.optional(S.Boolean),
-          ipv4Enabled: S.optional(S.Boolean),
-          serverCaPool: S.optional(S.String),
-          allocatedIpRange: S.optional(S.String),
-          serverCaMode: S.optional(S.String),
-          serverCertificateRotationMode: S.optional(S.String),
-          privateNetwork: S.optional(S.String),
-          customSubjectAlternativeNames: S.optional(__S(2016, __c63, 0)),
-          sslMode: S.optional(S.String),
-          pscConfig: S.optional(__S(325, __c10, 5)),
-          enablePrivatePathForGoogleCloudServices: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "IpConfiguration" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          enablePasswordPolicy: S.optional(S.Boolean),
-          passwordHistoryLength: S.optional(S.Number),
-          passwordMinimumLength: S.optional(S.Number),
-          passwordMinimumAge: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          passwordMaximumAge: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "SqlServerPasswordValidationPolicy" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          name: S.optional(S.String),
-          roles: S.optional(__S(2016, __c63, 0)),
-        }),
-      ).annotate({ identifier: "InitialUser" });
-    case 9:
-      return S.Array(__S(328, __c10, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          initialUsers: S.optional(__S(329, __c10, 9)),
-        }),
-      ).annotate({ identifier: "InitialUsersConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          autoUpgradeEnabled: S.optional(S.Boolean),
-          replicationLagMaxSeconds: S.optional(S.Number),
-          activeDirectoryConfig: S.optional(__S(299, __c9, 11)),
-          databaseFlags: S.optional(__S(257, __c8, 1)),
-          readPoolAutoScaleConfig: S.optional(__S(302, __c9, 14)),
-          dataDiskProvisionedThroughput: S.optional(S.String),
-          storageAutoResize: S.optional(S.Boolean),
-          authorizedGaeApplications: S.optional(__S(2016, __c63, 0)),
-          storageAutoResizeLimit: S.optional(S.String),
-          enableDataplexIntegration: S.optional(S.Boolean),
-          settingsVersion: S.optional(S.String),
-          dataDiskProvisionedIops: S.optional(S.String),
-          connectorEnforcement: S.optional(S.String),
-          msdtcRpcAuthMode: S.optional(S.String),
-          deletionProtectionEnabled: S.optional(S.Boolean),
-          insightsConfig: S.optional(__S(303, __c9, 15)),
-          entraidConfig: S.optional(__S(304, __c9, 16)),
-          backupConfiguration: S.optional(__S(306, __c9, 18)),
-          enableGoogleMlIntegration: S.optional(S.Boolean),
-          locationPreference: S.optional(__S(307, __c9, 19)),
-          dataDiskSizeGb: S.optional(S.String),
-          connectTunnelAccess: S.optional(S.String),
-          dataCacheConfig: S.optional(__S(308, __c9, 20)),
-          denyMaintenancePeriods: S.optional(__S(310, __c9, 22)),
-          acceleratedReplicaMode: S.optional(S.Boolean),
-          maintenanceWindow: S.optional(__S(311, __c9, 23)),
-          databaseReplicationEnabled: S.optional(S.Boolean),
-          availabilityType: S.optional(S.String),
-          userLabels: S.optional(__S(312, __c9, 24)),
-          passwordValidationPolicy: S.optional(__S(313, __c9, 25)),
-          dataDiskType: S.optional(S.String),
-          connectionPoolConfig: S.optional(__S(316, __c9, 28)),
-          advancedMachineFeatures: S.optional(__S(317, __c9, 29)),
-          sqlServerAuditConfig: S.optional(__S(318, __c9, 30)),
-          crashSafeReplicationEnabled: S.optional(S.Boolean),
-          retainBackupsOnDelete: S.optional(S.Boolean),
-          pricingPlan: S.optional(S.String),
-          performanceCaptureConfig: S.optional(__S(319, __c9, 31)),
-          collation: S.optional(S.String),
-          edition: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          dataApiAccess: S.optional(S.String),
-          tier: S.optional(S.String),
-          msdtcEnabled: S.optional(S.Boolean),
-          finalBackupConfig: S.optional(__S(320, __c10, 0)),
-          ipConfiguration: S.optional(__S(326, __c10, 6)),
-          sqlServerPasswordValidationPolicy: S.optional(__S(327, __c10, 7)),
-          activationPolicy: S.optional(S.String),
-          kind: S.optional(S.String),
-          initialUsersConfig: S.optional(__S(330, __c10, 10)),
-          replicationType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Settings" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
           startTime: S.optional(S.String),
-          replayMode: S.optional(S.String),
           state: S.optional(S.String),
-          endTime: S.optional(S.String),
+          replayMode: S.optional(S.String),
           sourceInstance: S.optional(S.String),
+          endTime: S.optional(S.String),
           workloadId: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadReplayConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          retentionDays: S.optional(S.Number),
+          state: S.optional(S.String),
+          workloadId: S.optional(S.String),
+          backupId: S.optional(S.String),
+          replayInstance: S.optional(S.String),
+          captureMode: S.optional(S.String),
+          maxCaptureDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkloadCaptureConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          majorVersion: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AvailableDatabaseVersion" });
+    case 8:
+      return S.Array(__S(327, __c10, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          psaWriteEndpoint: S.optional(S.String),
+          drReplica: S.optional(S.Boolean),
+          failoverDrReplicaName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReplicationCluster" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          dnsName: S.optional(S.String),
+          pscAutoConnections: S.optional(__S(300, __c9, 12)),
+          name: S.optional(S.String),
+          dnsNames: S.optional(__S(129, __c4, 1)),
+          state: S.optional(S.String),
+          pscServiceAttachmentLink: S.optional(S.String),
+          gceZone: S.optional(S.String),
+          ipAddresses: S.optional(__S(33, __c1, 1)),
+        }),
+      ).annotate({ identifier: "PoolNodeConfig" });
+    case 11:
+      return S.Array(__S(330, __c10, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.optional(S.String),
+          clientCertificate: S.optional(S.String),
+          dumpFilePath: S.optional(S.String),
+          connectRetryInterval: S.optional(S.Number),
+          verifyServerCertificate: S.optional(S.Boolean),
+          clientKey: S.optional(S.String),
+          caCertificate: S.optional(S.String),
+          sslCipher: S.optional(S.String),
+          masterHeartbeatPeriod: S.optional(S.String),
+          kind: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "MySqlReplicaConfiguration" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          clientKey: S.optional(S.String),
-          dmsManaged: S.optional(S.Boolean),
-          sourceInstance: S.optional(__S(291, __c9, 3)),
-          selectedObjects: S.optional(__S(353, __c11, 1)),
-          clientCertificate: S.optional(S.String),
-          sslOption: S.optional(S.String),
-          hostPort: S.optional(S.String),
-          caCertificate: S.optional(S.String),
-          username: S.optional(S.String),
-          dumpFilePath: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          failoverTarget: S.optional(S.Boolean),
+          mysqlReplicaConfiguration: S.optional(__S(332, __c10, 12)),
+          cascadableReplica: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "OnPremisesConfiguration" });
+      ).annotate({ identifier: "ReplicaConfiguration" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          majorVersion: S.optional(S.String),
+          caCertificate: S.optional(S.String),
+          selectedObjects: S.optional(__S(353, __c11, 1)),
+          clientKey: S.optional(S.String),
+          username: S.optional(S.String),
+          hostPort: S.optional(S.String),
+          dmsManaged: S.optional(S.Boolean),
+          clientCertificate: S.optional(S.String),
+          dumpFilePath: S.optional(S.String),
+          sourceInstance: S.optional(__S(319, __c9, 31)),
+          kind: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sslOption: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AvailableDatabaseVersion" });
+      ).annotate({ identifier: "OnPremisesConfiguration" });
     case 15:
-      return S.Array(__S(334, __c10, 14));
+      return S.suspend(() =>
+        S.Struct({
+          canDefer: S.optional(S.Boolean),
+          canReschedule: S.optional(S.Boolean),
+          startTime: S.optional(S.String),
+          scheduleDeadlineTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SqlScheduledMaintenance" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          ipAddresses: S.optional(__S(33, __c1, 1)),
-          dnsName: S.optional(S.String),
           name: S.optional(S.String),
-          gceZone: S.optional(S.String),
-          pscAutoConnections: S.optional(__S(324, __c10, 4)),
-          pscServiceAttachmentLink: S.optional(S.String),
-          dnsNames: S.optional(__S(129, __c4, 1)),
+          available: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "PoolNodeConfig" });
+      ).annotate({ identifier: "DatabaseInstanceFailoverReplica" });
     case 17:
-      return S.Array(__S(336, __c10, 16));
-    case 18:
       return S.suspend(() =>
         S.Struct({
-          indexAdvisorEnabled: S.optional(S.Boolean),
-          entitled: S.optional(S.Boolean),
-          flagRecommenderEnabled: S.optional(S.Boolean),
-          activeQueryEnabled: S.optional(S.Boolean),
-          googleVacuumMgmtEnabled: S.optional(S.Boolean),
-          oomSessionCancelEnabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GeminiInstanceConfig" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          includeReplicasForMajorVersionUpgrade: S.optional(S.Boolean),
-          project: S.optional(S.String),
-          writeEndpoint: S.optional(S.String),
-          switchTransactionLogsToCloudStorageEnabled: S.optional(S.Boolean),
-          outOfDiskReport: S.optional(__S(288, __c9, 0)),
-          scheduledMaintenance: S.optional(__S(289, __c9, 1)),
-          databaseInstalledVersion: S.optional(S.String),
-          connectionName: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          databaseCenterIntegration: S.optional(S.String),
           name: S.optional(S.String),
-          currentDiskSize: S.optional(S.String),
-          failoverReplica: S.optional(__S(290, __c9, 2)),
-          pscServiceAttachmentLink: S.optional(S.String),
-          sqlNetworkArchitecture: S.optional(S.String),
-          dnsNames: S.optional(__S(129, __c4, 1)),
-          instanceType: S.optional(S.String),
-          etag: S.optional(S.String),
-          databaseCenterIntegrationEnabled: S.optional(S.Boolean),
-          deploymentInfo: S.optional(__S(294, __c9, 6)),
-          nodeCount: S.optional(S.Number),
-          ipAddresses: S.optional(__S(33, __c1, 1)),
-          ipv6Address: S.optional(S.String),
-          diskEncryptionStatus: S.optional(__S(224, __c7, 0)),
-          replicaConfiguration: S.optional(__S(296, __c9, 8)),
-          workloadCaptureConfig: S.optional(__S(297, __c9, 9)),
-          maintenanceVersion: S.optional(S.String),
-          masterInstanceName: S.optional(S.String),
-          maxDiskSize: S.optional(S.String),
-          replicationCluster: S.optional(__S(298, __c9, 10)),
-          state: S.optional(S.String),
-          suspensionReason: S.optional(__S(96, __c3, 0)),
-          dnsName: S.optional(S.String),
-          kind: S.optional(S.String),
-          settings: S.optional(__S(331, __c10, 11)),
-          workloadReplayConfig: S.optional(__S(332, __c10, 12)),
-          onPremisesConfiguration: S.optional(__S(333, __c10, 13)),
-          serviceAccountEmailAddress: S.optional(S.String),
-          backendType: S.optional(S.String),
-          databaseVersion: S.optional(S.String),
-          availableMaintenanceVersions: S.optional(__S(2016, __c63, 0)),
-          replicaNames: S.optional(__S(2016, __c63, 0)),
-          selfLink: S.optional(S.String),
-          region: S.optional(S.String),
-          upgradableDatabaseVersions: S.optional(__S(335, __c10, 15)),
-          nodes: S.optional(__S(337, __c10, 17)),
+          settings: S.optional(__S(318, __c9, 30)),
           secondaryGceZone: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
+          currentDiskSize: S.optional(S.String),
           primaryDnsName: S.optional(S.String),
-          tags: S.optional(__S(312, __c9, 24)),
-          rootPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          serverCaCert: S.optional(__S(64, __c2, 0)),
-          diskEncryptionConfiguration: S.optional(__S(226, __c7, 2)),
-          createTime: S.optional(S.String),
+          diskEncryptionStatus: S.optional(__S(224, __c7, 0)),
+          deploymentInfo: S.optional(__S(322, __c10, 2)),
+          connectionName: S.optional(S.String),
           gceZone: S.optional(S.String),
+          kind: S.optional(S.String),
+          outOfDiskReport: S.optional(__S(323, __c10, 3)),
+          suspensionReason: S.optional(__S(96, __c3, 0)),
+          databaseCenterIntegrationEnabled: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          databaseCenterIntegration: S.optional(S.String),
+          rootPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          serviceAccountEmailAddress: S.optional(S.String),
+          instanceType: S.optional(S.String),
+          databaseVersion: S.optional(S.String),
+          databaseInstalledVersion: S.optional(S.String),
+          geminiConfig: S.optional(__S(324, __c10, 4)),
+          dnsNames: S.optional(__S(129, __c4, 1)),
+          workloadReplayConfig: S.optional(__S(325, __c10, 5)),
           skipPrecheck: S.optional(S.Boolean),
-          geminiConfig: S.optional(__S(338, __c10, 18)),
+          state: S.optional(S.String),
+          maxDiskSize: S.optional(S.String),
+          includeReplicasForMajorVersionUpgrade: S.optional(S.Boolean),
+          workloadCaptureConfig: S.optional(__S(326, __c10, 6)),
+          tags: S.optional(__S(296, __c9, 8)),
+          switchTransactionLogsToCloudStorageEnabled: S.optional(S.Boolean),
+          diskEncryptionConfiguration: S.optional(__S(226, __c7, 2)),
+          upgradableDatabaseVersions: S.optional(__S(328, __c10, 8)),
+          replicationCluster: S.optional(__S(329, __c10, 9)),
+          writeEndpoint: S.optional(S.String),
+          etag: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          availableMaintenanceVersions: S.optional(__S(2016, __c63, 0)),
+          project: S.optional(S.String),
+          replicaNames: S.optional(__S(2016, __c63, 0)),
+          nodes: S.optional(__S(331, __c10, 11)),
+          replicaConfiguration: S.optional(__S(333, __c10, 13)),
+          ipv6Address: S.optional(S.String),
+          maintenanceVersion: S.optional(S.String),
+          pscServiceAttachmentLink: S.optional(S.String),
+          onPremisesConfiguration: S.optional(__S(334, __c10, 14)),
+          serverCaCert: S.optional(__S(64, __c2, 0)),
+          scheduledMaintenance: S.optional(__S(335, __c10, 15)),
+          ipAddresses: S.optional(__S(33, __c1, 1)),
+          satisfiesPzi: S.optional(S.Boolean),
+          masterInstanceName: S.optional(S.String),
+          sqlNetworkArchitecture: S.optional(S.String),
+          backendType: S.optional(S.String),
+          nodeCount: S.optional(S.Number),
+          selfLink: S.optional(S.String),
+          failoverReplica: S.optional(__S(336, __c10, 16)),
+          region: S.optional(S.String),
+          dnsName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseInstance" });
   }
@@ -6753,36 +6744,36 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
           endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interval" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          kmsKey: S.optional(S.String),
-          backupKind: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          ttlDays: S.optional(S.String),
-          backupInterval: S.optional(__S(384, __c12, 0)),
-          name: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          kmsKeyVersion: S.optional(S.String),
-          instance: S.optional(S.String),
-          backupRun: S.optional(S.String),
-          error: S.optional(__S(2048, __c64, 0)),
-          instanceSettings: S.optional(__S(339, __c10, 19)),
-          expiryTime: S.optional(S.String),
-          location: S.optional(S.String),
-          state: S.optional(S.String),
-          instanceDeletionTime: S.optional(S.String),
-          maxChargeableBytes: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
-          type: S.optional(S.String),
-          description: S.optional(S.String),
           satisfiesPzi: S.optional(S.Boolean),
+          selfLink: S.optional(S.String),
+          kmsKey: S.optional(S.String),
+          kmsKeyVersion: S.optional(S.String),
+          description: S.optional(S.String),
+          timeZone: S.optional(S.String),
+          backupKind: S.optional(S.String),
+          expiryTime: S.optional(S.String),
+          error: S.optional(__S(2048, __c64, 0)),
+          backupInterval: S.optional(__S(384, __c12, 0)),
           databaseVersion: S.optional(S.String),
+          name: S.optional(S.String),
+          maxChargeableBytes: S.optional(S.String),
+          instanceDeletionTime: S.optional(S.String),
+          backupRun: S.optional(S.String),
+          location: S.optional(S.String),
+          instance: S.optional(S.String),
+          ttlDays: S.optional(S.String),
+          instanceSettings: S.optional(__S(337, __c10, 17)),
+          state: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backup" });
   }
@@ -6795,8 +6786,8 @@ function __c13(j: number): any {
           __S(457, __c14, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            blueGreenDeploymentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            blueGreenDeploymentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6813,53 +6804,53 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipMappings: S.optional(__S(33, __c1, 1)),
-          connection: S.optional(S.String),
-          instance: S.optional(S.String),
-          dns: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NodeInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          endTime: S.optional(S.String),
           startTime: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-          state: S.optional(S.String),
           type: S.optional(S.String),
+          state: S.optional(S.String),
+          endTime: S.optional(S.String),
+          errorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeploymentTask" });
+    case 1:
+      return S.Array(__S(448, __c14, 0));
     case 2:
-      return S.Array(__S(449, __c14, 1));
+      return S.suspend(() =>
+        S.Struct({
+          task: S.optional(__S(449, __c14, 1)),
+        }),
+      ).annotate({ identifier: "DeploymentTasks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(S.String),
+          dns: S.optional(S.String),
+          ipMappings: S.optional(__S(33, __c1, 1)),
+          instance: S.optional(S.String),
+          connection: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NodeInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           sourceValue: S.optional(S.String),
+          field: S.optional(S.String),
           targetValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigDiff" });
-    case 4:
-      return S.Array(__S(451, __c14, 3));
     case 5:
+      return S.Array(__S(452, __c14, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
+          target: S.optional(__S(451, __c14, 3)),
           state: S.optional(S.String),
-          target: S.optional(__S(448, __c14, 0)),
-          source: S.optional(__S(448, __c14, 0)),
-          tasks: S.optional(__S(450, __c14, 2)),
-          diffs: S.optional(__S(452, __c14, 4)),
+          tasks: S.optional(__S(449, __c14, 1)),
+          source: S.optional(__S(451, __c14, 3)),
+          diffs: S.optional(__S(453, __c14, 5)),
           currentlyServingTraffic: S.optional(S.String),
         }),
       ).annotate({ identifier: "SourceTargetPairedNode" });
-    case 6:
-      return S.Array(__S(453, __c14, 5));
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          task: S.optional(__S(450, __c14, 2)),
-        }),
-      ).annotate({ identifier: "DeploymentTasks" });
+      return S.Array(__S(454, __c14, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -6869,18 +6860,18 @@ function __c14(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          errorDetail: S.optional(S.String),
-          pairedNodes: S.optional(__S(454, __c14, 6)),
-          deploymentTasks: S.optional(__S(455, __c14, 7)),
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          sourceInstance: S.optional(S.String),
+          deploymentTasks: S.optional(__S(450, __c14, 2)),
+          deploymentMappings: S.optional(__S(455, __c14, 7)),
           name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          pairedNodes: S.optional(__S(455, __c14, 7)),
+          errorDetail: S.optional(S.String),
           requestedConfig: S.optional(__S(456, __c14, 8)),
-          deploymentMappings: S.optional(__S(454, __c14, 6)),
-          switchoverTargetInstance: S.optional(S.String),
-          state: S.optional(S.String),
           targetConfig: S.optional(__S(456, __c14, 8)),
+          state: S.optional(S.String),
+          sourceInstance: S.optional(S.String),
+          description: S.optional(S.String),
+          switchoverTargetInstance: S.optional(S.String),
         }),
       ).annotate({ identifier: "BlueGreenDeployment" });
   }
@@ -6890,8 +6881,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          public_key: S.optional(S.String),
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          public_key: S.optional(S.String),
         }),
       ).annotate({ identifier: "SslCertsCreateEphemeralRequest" });
     case 1:
@@ -6900,9 +6891,9 @@ function __c15(j: number): any {
           __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
-            location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
+            location: S.optional(S.String.pipe(T.Query())),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6937,9 +6928,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6956,8 +6947,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          deleteOldSource: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          deleteOldSource: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6974,9 +6965,9 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          certificateBundle: S.String.pipe(T.Label()),
-          project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          certificateBundle: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6993,9 +6984,9 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
+          location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7013,13 +7004,13 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          enableFinalBackup: S.optional(S.Boolean.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
+          finalBackupExpiryTime: S.optional(S.String.pipe(T.Query())),
           finalBackupDescription: S.optional(S.String.pipe(T.Query())),
           finalBackupTtlDays: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
-          finalBackupExpiryTime: S.optional(S.String.pipe(T.Query())),
-          instance: S.String.pipe(T.Label()),
-          enableFinalBackup: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7036,9 +7027,9 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
           sha1Fingerprint: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7055,11 +7046,11 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
-          host: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
+          location: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          host: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7075,8 +7066,8 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           sourceRepresentativeInstanceName: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "DemoteContext" });
     case 1:
@@ -7091,9 +7082,9 @@ function __c24(j: number): any {
           __S(769, __c24, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
-            location: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7110,29 +7101,29 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientKey: S.optional(S.String),
           username: S.optional(S.String),
           clientCertificate: S.optional(S.String),
-          kind: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           caCertificate: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "DemoteMasterMySqlReplicaConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           mysqlReplicaConfiguration: S.optional(__S(800, __c25, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "DemoteMasterConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          masterInstanceName: S.optional(S.String),
-          skipReplicationSetup: S.optional(S.Boolean),
           replicaConfiguration: S.optional(__S(801, __c25, 1)),
           kind: S.optional(S.String),
+          skipReplicationSetup: S.optional(S.Boolean),
           verifyGtidConsistency: S.optional(S.Boolean),
+          masterInstanceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DemoteMasterContext" });
     case 3:
@@ -7148,8 +7139,8 @@ function __c25(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7166,14 +7157,14 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          partialResultMode: S.optional(S.String),
-          user: S.optional(S.String),
-          database: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String),
           application: S.optional(S.String),
-          autoIamAuthn: S.optional(S.Boolean),
           sqlStatement: S.optional(S.String),
           rowLimit: S.optional(S.String),
+          partialResultMode: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+          database: S.optional(S.String),
+          autoIamAuthn: S.optional(S.Boolean),
+          user: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecuteSqlPayload" });
     case 1:
@@ -7183,8 +7174,8 @@ function __c26(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
-            project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7198,9 +7189,9 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           messages: S.optional(__S(865, __c27, 1)),
-          results: S.optional(__S(876, __c27, 12)),
-          status: S.optional(__S(874, __c27, 10)),
-          metadata: S.optional(__S(877, __c27, 13)),
+          metadata: S.optional(__S(866, __c27, 2)),
+          results: S.optional(__S(877, __c27, 13)),
+          status: S.optional(__S(875, __c27, 11)),
         }),
       ).annotate({ identifier: "SqlInstancesExecuteSqlResponse" });
   }
@@ -7219,59 +7210,59 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nullValue: S.optional(S.Boolean),
-          value: S.optional(S.String),
+          sqlStatementExecutionTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Value" });
+      ).annotate({ identifier: "Metadata" });
     case 3:
-      return S.Array(__S(866, __c27, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(867, __c27, 3)),
-        }),
-      ).annotate({ identifier: "Row" });
-    case 5:
-      return S.Array(__S(868, __c27, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Column" });
-    case 7:
-      return S.Array(__S(870, __c27, 6));
-    case 8:
-      return S.Record(S.String, S.Unknown);
-    case 9:
-      return S.Array(__S(872, __c27, 8));
-    case 10:
+    case 4:
+      return S.Array(__S(867, __c27, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
-          message: S.optional(S.String),
-          details: S.optional(__S(873, __c27, 9)),
+          value: S.optional(S.String),
+          nullValue: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "Status" });
+      ).annotate({ identifier: "Value" });
+    case 6:
+      return S.Array(__S(869, __c27, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(870, __c27, 6)),
+        }),
+      ).annotate({ identifier: "Row" });
+    case 8:
+      return S.Array(__S(871, __c27, 7));
+    case 9:
+      return S.Record(S.String, S.Unknown);
+    case 10:
+      return S.Array(__S(873, __c27, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          rows: S.optional(__S(869, __c27, 5)),
-          partialResult: S.optional(S.Boolean),
           message: S.optional(S.String),
-          columns: S.optional(__S(871, __c27, 7)),
-          status: S.optional(__S(874, __c27, 10)),
+          code: S.optional(S.Number),
+          details: S.optional(__S(874, __c27, 10)),
         }),
-      ).annotate({ identifier: "QueryResult" });
+      ).annotate({ identifier: "Status" });
     case 12:
-      return S.Array(__S(875, __c27, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
-          sqlStatementExecutionTime: S.optional(S.String),
+          columns: S.optional(__S(868, __c27, 4)),
+          message: S.optional(S.String),
+          partialResult: S.optional(S.Boolean),
+          rows: S.optional(__S(872, __c27, 8)),
+          status: S.optional(__S(875, __c27, 11)),
         }),
-      ).annotate({ identifier: "Metadata" });
+      ).annotate({ identifier: "QueryResult" });
+    case 13:
+      return S.Array(__S(876, __c27, 12));
   }
 }
 function __c28(j: number): any {
@@ -7279,12 +7270,12 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sqlStatement: S.optional(S.String),
-          passwordSecretVersion: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user: S.optional(S.String),
           rowLimit: S.optional(S.String),
-          database: S.optional(S.String),
+          sqlStatement: S.optional(S.String),
           autoIamAuthn: S.optional(S.Boolean),
+          database: S.optional(S.String),
+          user: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ExecuteSqlReadOnlyPayload" });
     case 1:
@@ -7308,10 +7299,10 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(874, __c27, 10)),
-          results: S.optional(__S(876, __c27, 12)),
+          results: S.optional(__S(877, __c27, 13)),
+          status: S.optional(__S(875, __c27, 11)),
           messages: S.optional(__S(865, __c27, 1)),
-          metadata: S.optional(__S(877, __c27, 13)),
+          metadata: S.optional(__S(866, __c27, 2)),
         }),
       ).annotate({ identifier: "SqlInstancesExecuteSqlReadOnlyResponse" });
   }
@@ -7321,7 +7312,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exportContext: S.optional(__S(2124, __c66, 12)),
+          exportContext: S.optional(__S(2122, __c66, 10)),
         }),
       ).annotate({ identifier: "InstancesExportRequest" });
     case 1:
@@ -7349,8 +7340,8 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           settingsVersion: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "FailoverContext" });
     case 1:
@@ -7366,8 +7357,8 @@ function __c30(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
-            project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7384,9 +7375,9 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          readTime: S.optional(S.String),
           public_key: S.optional(S.String),
           validDuration: S.optional(S.String),
+          readTime: S.optional(S.String),
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GenerateEphemeralCertRequest" });
@@ -7396,8 +7387,8 @@ function __c31(j: number): any {
           __S(992, __c31, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7439,8 +7430,8 @@ function __c33(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
-          instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
+          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7456,25 +7447,25 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
           windowStartTime: S.optional(S.String),
-          maxChargeableBytes: S.optional(S.String),
+          error: S.optional(__S(2048, __c64, 0)),
           backupKind: S.optional(S.String),
-          diskEncryptionConfiguration: S.optional(__S(226, __c7, 2)),
+          instance: S.optional(S.String),
           location: S.optional(S.String),
           type: S.optional(S.String),
+          diskEncryptionConfiguration: S.optional(__S(226, __c7, 2)),
           description: S.optional(S.String),
+          databaseVersion: S.optional(S.String),
           endTime: S.optional(S.String),
           status: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          error: S.optional(__S(2048, __c64, 0)),
-          startTime: S.optional(S.String),
-          databaseVersion: S.optional(S.String),
-          instance: S.optional(S.String),
-          id: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          diskEncryptionStatus: S.optional(__S(224, __c7, 0)),
           kind: S.optional(S.String),
+          startTime: S.optional(S.String),
+          maxChargeableBytes: S.optional(S.String),
+          timeZone: S.optional(S.String),
+          diskEncryptionStatus: S.optional(__S(224, __c7, 0)),
           enqueuedTime: S.optional(S.String),
+          selfLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupRun" });
   }
@@ -7503,9 +7494,9 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
           readTime: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7522,10 +7513,10 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
+          location: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7541,22 +7532,22 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          compatibilityLevel: S.optional(S.Number),
           recoveryModel: S.optional(S.String),
+          compatibilityLevel: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SqlServerDatabaseDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sqlserverDatabaseDetails: S.optional(__S(1216, __c38, 0)),
-          project: S.optional(S.String),
-          kind: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          charset: S.optional(S.String),
-          name: S.optional(S.String),
           instance: S.optional(S.String),
-          etag: S.optional(S.String),
+          sqlserverDatabaseDetails: S.optional(__S(1216, __c38, 0)),
+          kind: S.optional(S.String),
+          name: S.optional(S.String),
           collation: S.optional(S.String),
+          selfLink: S.optional(S.String),
+          etag: S.optional(S.String),
+          charset: S.optional(S.String),
+          project: S.optional(S.String),
         }),
       ).annotate({ identifier: "Database" });
   }
@@ -7567,8 +7558,8 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7581,9 +7572,9 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          message: S.optional(S.String),
           minimalTargetSizeGb: S.optional(S.String),
           kind: S.optional(S.String),
-          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlInstancesGetDiskShrinkConfigResponse" });
   }
@@ -7595,8 +7586,8 @@ function __c40(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
-          project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7613,10 +7604,10 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
           sourceInstanceDeletionTime: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7661,8 +7652,8 @@ function __c43(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           sha1Fingerprint: S.String.pipe(T.Label()),
-          instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
+          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7680,10 +7671,10 @@ function __c44(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          project: S.String.pipe(T.Label()),
-          instance: S.String.pipe(T.Label()),
           host: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7699,53 +7690,53 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locked: S.optional(S.Boolean),
-          passwordExpirationTime: S.optional(S.String),
+          checkExpiry: S.optional(S.Boolean),
+          checkPolicy: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "PasswordStatus" });
+      ).annotate({ identifier: "SqlServerUserPasswordPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enableFailedAttemptsCheck: S.optional(S.Boolean),
-          enablePasswordVerification: S.optional(S.Boolean),
-          status: S.optional(__S(1440, __c45, 0)),
-          passwordExpirationDuration: S.optional(S.String),
-          allowedFailedAttempts: S.optional(S.Number),
+          disabled: S.optional(S.Boolean),
+          passwordPolicy: S.optional(__S(1440, __c45, 0)),
+          serverRoles: S.optional(__S(2016, __c63, 0)),
         }),
-      ).annotate({ identifier: "UserPasswordValidationPolicy" });
+      ).annotate({ identifier: "SqlServerUserDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          checkPolicy: S.optional(S.Boolean),
-          checkExpiry: S.optional(S.Boolean),
+          passwordExpirationTime: S.optional(S.String),
+          locked: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "SqlServerUserPasswordPolicy" });
+      ).annotate({ identifier: "PasswordStatus" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          serverRoles: S.optional(__S(2016, __c63, 0)),
-          passwordPolicy: S.optional(__S(1442, __c45, 2)),
-          disabled: S.optional(S.Boolean),
+          status: S.optional(__S(1442, __c45, 2)),
+          allowedFailedAttempts: S.optional(S.Number),
+          enableFailedAttemptsCheck: S.optional(S.Boolean),
+          passwordExpirationDuration: S.optional(S.String),
+          enablePasswordVerification: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "SqlServerUserDetails" });
+      ).annotate({ identifier: "UserPasswordValidationPolicy" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          serverRoles: S.optional(__S(2016, __c63, 0)),
-          name: S.optional(S.String),
-          passwordPolicy: S.optional(__S(1441, __c45, 1)),
-          kind: S.optional(S.String),
-          iamStatus: S.optional(S.String),
-          sqlserverUserDetails: S.optional(__S(1443, __c45, 3)),
-          etag: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          project: S.optional(S.String),
-          instance: S.optional(S.String),
-          dualPasswordType: S.optional(S.String),
-          databaseRoles: S.optional(__S(2016, __c63, 0)),
-          iamEmail: S.optional(S.String),
           host: S.optional(S.String),
+          name: S.optional(S.String),
+          serverRoles: S.optional(__S(2016, __c63, 0)),
+          etag: S.optional(S.String),
+          databaseRoles: S.optional(__S(2016, __c63, 0)),
           type: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          iamEmail: S.optional(S.String),
+          kind: S.optional(S.String),
+          sqlserverUserDetails: S.optional(__S(1441, __c45, 1)),
+          dualPasswordType: S.optional(S.String),
+          passwordPolicy: S.optional(__S(1443, __c45, 3)),
+          project: S.optional(S.String),
+          iamStatus: S.optional(S.String),
+          instance: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
   }
@@ -7764,9 +7755,9 @@ function __c46(j: number): any {
           __S(1472, __c46, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
-            location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
+            location: S.optional(S.String.pipe(T.Query())),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7783,8 +7774,8 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceLogin: S.optional(S.String),
           duration: S.optional(S.String),
+          serviceLogin: S.optional(S.String),
           setupLogin: S.optional(S.String),
           reportDatabase: S.optional(S.String),
         }),
@@ -7815,9 +7806,9 @@ function __c49(j: number): any {
           __S(1568, __c49, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7877,11 +7868,11 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(339, __c10, 19),
+          __S(337, __c10, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7928,10 +7919,10 @@ function __c53(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          serverCaCert: S.optional(__S(64, __c2, 0)),
           clientCert: S.optional(__S(1698, __c53, 2)),
-          operation: S.optional(__S(2135, __c66, 23)),
+          serverCaCert: S.optional(__S(64, __c2, 0)),
           kind: S.optional(S.String),
+          operation: S.optional(__S(2136, __c66, 24)),
         }),
       ).annotate({ identifier: "SslCertsInsertResponse" });
   }
@@ -7964,9 +7955,9 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7982,8 +7973,8 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(1761, __c55, 1),
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupRunsListResponse" });
   }
@@ -7994,10 +7985,10 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8030,11 +8021,11 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8048,8 +8039,8 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           blueGreenDeployments: S.optional(__S(1857, __c58, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBlueGreenDeploymentsResponse" });
   }
@@ -8085,8 +8076,8 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filePath: S.optional(S.String),
           certificateType: S.optional(S.String),
+          filePath: S.optional(S.String),
           content: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerManagedCertificate" });
@@ -8102,10 +8093,10 @@ function __c60(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bundle: S.optional(S.String),
-          intent: S.optional(S.String),
           customerManagedCertificates: S.optional(__S(1921, __c60, 1)),
           primaryDnsRecord: S.optional(__S(1922, __c60, 2)),
+          intent: S.optional(S.String),
+          bundle: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerManagedCertificateConfig" });
   }
@@ -8116,9 +8107,9 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          instance: S.String.pipe(T.Label()),
-          location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
+          location: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8146,9 +8137,9 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          code: S.optional(S.String),
           kind: S.optional(S.String),
+          code: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperationError" });
   }
@@ -8158,9 +8149,9 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.String),
           region: S.optional(S.String),
           message: S.optional(S.String),
-          code: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiWarning" });
   }
@@ -8171,8 +8162,8 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           actionsRequired: S.optional(__S(2016, __c63, 0)),
-          message: S.optional(S.String),
           messageType: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "PreCheckResponse" });
     case 1:
@@ -8180,127 +8171,125 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targetDatabaseVersion: S.optional(S.String),
+          kind: S.optional(S.String),
           preCheckResponse: S.optional(__S(2113, __c66, 1)),
           maxRuntime: S.optional(S.String),
-          kind: S.optional(S.String),
+          targetDatabaseVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "PreCheckMajorVersionUpgradeContext" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          maintenanceType: S.optional(S.String),
+          abortLiveReplay: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "SqlSubOperationType" });
+      ).annotate({ identifier: "StopWorkloadCaptureContext" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sourceInstance: S.optional(S.String),
-          workloadId: S.optional(S.String),
-          replayInstance: S.optional(S.String),
+          fieldsTerminatedBy: S.optional(S.String),
+          linesTerminatedBy: S.optional(S.String),
+          quoteCharacter: S.optional(S.String),
+          escapeCharacter: S.optional(S.String),
+          selectQuery: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StartWorkloadReplayContext" });
+      ).annotate({ identifier: "ExportContextCsvExportOptions" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          backupId: S.optional(S.String),
-          name: S.optional(S.String),
+          striped: S.optional(S.Boolean),
+          stripeCount: S.optional(S.Number),
+          exportLogEndTime: S.optional(S.String),
+          exportLogStartTime: S.optional(S.String),
+          copyOnly: S.optional(S.Boolean),
+          bakType: S.optional(S.String),
+          differentialBase: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "BackupContext" });
+      ).annotate({ identifier: "ExportContextBakExportOptions" });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          certificatePath: S.optional(S.String),
+          privateKeyPath: S.optional(S.String),
+          privateKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "ExportContextTdeExportOptions" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           masterData: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ExportContextSqlExportOptionsMysqlExportOptions" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           ifExists: S.optional(S.Boolean),
           clean: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExportContextSqlExportOptionsPostgresExportOptions" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          threads: S.optional(S.Number),
-          schemaOnly: S.optional(S.Boolean),
-          parallel: S.optional(S.Boolean),
-          mysqlExportOptions: S.optional(__S(2118, __c66, 6)),
-          tables: S.optional(__S(2016, __c63, 0)),
-          postgresExportOptions: S.optional(__S(2119, __c66, 7)),
-        }),
-      ).annotate({ identifier: "ExportContextSqlExportOptions" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          certificatePath: S.optional(S.String),
-          name: S.optional(S.String),
-          privateKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          privateKeyPath: S.optional(S.String),
+          mysqlExportOptions: S.optional(__S(2119, __c66, 7)),
+          postgresExportOptions: S.optional(__S(2120, __c66, 8)),
+          schemaOnly: S.optional(S.Boolean),
+          tables: S.optional(__S(2016, __c63, 0)),
+          threads: S.optional(S.Number),
+          parallel: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ExportContextTdeExportOptions" });
+      ).annotate({ identifier: "ExportContextSqlExportOptions" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          fieldsTerminatedBy: S.optional(S.String),
-          quoteCharacter: S.optional(S.String),
-          linesTerminatedBy: S.optional(S.String),
-          selectQuery: S.optional(S.String),
-          escapeCharacter: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExportContextCsvExportOptions" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          exportLogEndTime: S.optional(S.String),
-          exportLogStartTime: S.optional(S.String),
-          bakType: S.optional(S.String),
-          differentialBase: S.optional(S.Boolean),
-          stripeCount: S.optional(S.Number),
-          copyOnly: S.optional(S.Boolean),
-          striped: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ExportContextBakExportOptions" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          sqlExportOptions: S.optional(__S(2120, __c66, 8)),
-          tdeExportOptions: S.optional(__S(2121, __c66, 9)),
-          kind: S.optional(S.String),
-          uri: S.optional(S.String),
-          offload: S.optional(S.Boolean),
-          csvExportOptions: S.optional(__S(2122, __c66, 10)),
+          csvExportOptions: S.optional(__S(2116, __c66, 4)),
           fileType: S.optional(S.String),
-          bakExportOptions: S.optional(__S(2123, __c66, 11)),
+          uri: S.optional(S.String),
+          bakExportOptions: S.optional(__S(2117, __c66, 5)),
+          kind: S.optional(S.String),
+          offload: S.optional(S.Boolean),
+          tdeExportOptions: S.optional(__S(2118, __c66, 6)),
+          sqlExportOptions: S.optional(__S(2121, __c66, 9)),
           databases: S.optional(__S(2016, __c63, 0)),
         }),
       ).annotate({ identifier: "ExportContext" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          enableLiveReplay: S.optional(S.Boolean),
+          replayInstance: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StartWorkloadCaptureContext" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          clean: S.optional(S.Boolean),
+          ifExists: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ImportContextSqlImportOptionsPostgresImportOptions" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          postgresImportOptions: S.optional(__S(2119, __c66, 7)),
           parallel: S.optional(S.Boolean),
           threads: S.optional(S.Number),
+          postgresImportOptions: S.optional(__S(2124, __c66, 12)),
         }),
       ).annotate({ identifier: "ImportContextSqlImportOptions" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           quoteCharacter: S.optional(S.String),
-          escapeCharacter: S.optional(S.String),
           fieldsTerminatedBy: S.optional(S.String),
-          linesTerminatedBy: S.optional(S.String),
-          table: S.optional(S.String),
+          escapeCharacter: S.optional(S.String),
           columns: S.optional(__S(2016, __c63, 0)),
+          table: S.optional(S.String),
+          linesTerminatedBy: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImportContextCsvImportOptions" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          pvkPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           certPath: S.optional(S.String),
+          pvkPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           pvkPath: S.optional(S.String),
           keepEncrypted: S.optional(S.Boolean),
         }),
@@ -8308,87 +8297,96 @@ function __c66(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          striped: S.optional(S.Boolean),
-          bakType: S.optional(S.String),
-          noRecovery: S.optional(S.Boolean),
           encryptionOptions: S.optional(__S(2127, __c66, 15)),
-          stopAt: S.optional(S.String),
+          noRecovery: S.optional(S.Boolean),
           recoveryOnly: S.optional(S.Boolean),
+          striped: S.optional(S.Boolean),
+          stopAt: S.optional(S.String),
+          bakType: S.optional(S.String),
           stopAtMark: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImportContextBakImportOptions" });
     case 17:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          privateKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           certificatePath: S.optional(S.String),
           privateKeyPath: S.optional(S.String),
-          privateKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImportContextTdeImportOptions" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
+          sqlImportOptions: S.optional(__S(2125, __c66, 13)),
+          database: S.optional(S.String),
           kind: S.optional(S.String),
           importUser: S.optional(S.String),
-          sqlImportOptions: S.optional(__S(2125, __c66, 13)),
-          csvImportOptions: S.optional(__S(2126, __c66, 14)),
           fileType: S.optional(S.String),
+          csvImportOptions: S.optional(__S(2126, __c66, 14)),
           bakImportOptions: S.optional(__S(2128, __c66, 16)),
-          database: S.optional(S.String),
+          uri: S.optional(S.String),
           tdeImportOptions: S.optional(__S(2129, __c66, 17)),
         }),
       ).annotate({ identifier: "ImportContext" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          abortLiveReplay: S.optional(S.Boolean),
+          maintenanceType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StopWorkloadCaptureContext" });
+      ).annotate({ identifier: "SqlSubOperationType" });
     case 20:
+      return S.Array(__S(2048, __c64, 0));
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          replayInstance: S.optional(S.String),
-          enableLiveReplay: S.optional(S.Boolean),
+          errors: S.optional(__S(2132, __c66, 20)),
+          kind: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StartWorkloadCaptureContext" });
-    case 21:
-      return S.Array(__S(2048, __c64, 0));
+      ).annotate({ identifier: "OperationErrors" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          errors: S.optional(__S(2133, __c66, 21)),
+          workloadId: S.optional(S.String),
+          replayInstance: S.optional(S.String),
+          sourceInstance: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OperationErrors" });
+      ).annotate({ identifier: "StartWorkloadReplayContext" });
     case 23:
       return S.suspend(() =>
         S.Struct({
+          backupId: S.optional(S.String),
+          name: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupContext" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          user: S.optional(S.String),
           preCheckMajorVersionUpgradeContext: S.optional(__S(2114, __c66, 2)),
-          insertTime: S.optional(S.String),
-          subOperationType: S.optional(__S(2115, __c66, 3)),
-          operationType: S.optional(S.String),
+          stopWorkloadReplayContext: S.optional(__S(1984, __c62, 0)),
+          stopWorkloadCaptureContext: S.optional(__S(2115, __c66, 3)),
+          kind: S.optional(S.String),
+          exportContext: S.optional(__S(2122, __c66, 10)),
           targetId: S.optional(S.String),
+          startWorkloadCaptureContext: S.optional(__S(2123, __c66, 11)),
+          selfLink: S.optional(S.String),
+          importContext: S.optional(__S(2130, __c66, 18)),
+          targetProject: S.optional(S.String),
+          status: S.optional(S.String),
+          insertTime: S.optional(S.String),
+          operationType: S.optional(S.String),
+          name: S.optional(S.String),
+          subOperationType: S.optional(__S(2131, __c66, 19)),
+          startTime: S.optional(S.String),
+          error: S.optional(__S(2133, __c66, 21)),
+          endTime: S.optional(S.String),
+          startWorkloadReplayContext: S.optional(__S(2134, __c66, 22)),
+          backupContext: S.optional(__S(2135, __c66, 23)),
+          acquireSsrsLeaseContext: S.optional(__S(1504, __c47, 0)),
           targetLink: S.optional(S.String),
           apiWarning: S.optional(__S(2080, __c65, 0)),
-          startWorkloadReplayContext: S.optional(__S(2116, __c66, 4)),
-          stopWorkloadReplayContext: S.optional(__S(1984, __c62, 0)),
-          backupContext: S.optional(__S(2117, __c66, 5)),
-          startTime: S.optional(S.String),
-          exportContext: S.optional(__S(2124, __c66, 12)),
-          selfLink: S.optional(S.String),
-          kind: S.optional(S.String),
-          acquireSsrsLeaseContext: S.optional(__S(1504, __c47, 0)),
-          user: S.optional(S.String),
-          importContext: S.optional(__S(2130, __c66, 18)),
-          name: S.optional(S.String),
-          status: S.optional(S.String),
-          stopWorkloadCaptureContext: S.optional(__S(2131, __c66, 19)),
-          endTime: S.optional(S.String),
-          startWorkloadCaptureContext: S.optional(__S(2132, __c66, 20)),
-          targetProject: S.optional(S.String),
-          error: S.optional(__S(2134, __c66, 22)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -8399,9 +8397,9 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          instance: S.String.pipe(T.Label()),
-          location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
+          location: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8415,8 +8413,8 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(2145, __c67, 1)),
           kind: S.optional(S.String),
+          items: S.optional(__S(2145, __c67, 1)),
         }),
       ).annotate({ identifier: "DatabasesListResponse" });
   }
@@ -8427,9 +8425,9 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
-          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8473,19 +8471,19 @@ function __c70(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requiresRestart: S.optional(S.Boolean),
-          minValue: S.optional(S.String),
-          flagScope: S.optional(S.String),
-          type: S.optional(S.String),
-          maxValue: S.optional(S.String),
-          inBeta: S.optional(S.Boolean),
           appliesTo: S.optional(__S(96, __c3, 0)),
-          recommendedStringValue: S.optional(S.String),
+          name: S.optional(S.String),
+          requiresRestart: S.optional(S.Boolean),
+          inBeta: S.optional(S.Boolean),
+          maxValue: S.optional(S.String),
           recommendedIntValue: S.optional(S.String),
+          type: S.optional(S.String),
+          kind: S.optional(S.String),
+          recommendedStringValue: S.optional(S.String),
+          flagScope: S.optional(S.String),
+          minValue: S.optional(S.String),
           allowedIntValues: S.optional(__S(2016, __c63, 0)),
           allowedStringValues: S.optional(__S(2016, __c63, 0)),
-          name: S.optional(S.String),
-          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Flag" });
     case 2:
@@ -8506,8 +8504,8 @@ function __c71(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           location: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -8519,13 +8517,13 @@ function __c71(j: number): any {
         ),
       ).annotate({ identifier: "ListInstancesRequest" });
     case 1:
-      return S.Array(__S(339, __c10, 19));
+      return S.Array(__S(337, __c10, 17));
     case 2:
       return S.suspend(() =>
         S.Struct({
           warnings: S.optional(__S(1824, __c57, 0)),
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
           items: __S(2273, __c71, 1),
         }),
       ).annotate({ identifier: "InstancesListResponse" });
@@ -8537,11 +8535,11 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(S.String.pipe(T.Query())),
           instance: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8551,7 +8549,7 @@ function __c72(j: number): any {
         ),
       ).annotate({ identifier: "ListOperationsRequest" });
     case 1:
-      return S.Array(__S(2135, __c66, 23));
+      return S.Array(__S(2136, __c66, 24));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8582,9 +8580,9 @@ function __c73(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           activeVersion: S.optional(S.String),
           certs: S.optional(__S(2208, __c69, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstancesListServerCasResponse" });
   }
@@ -8595,9 +8593,9 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
           instance: S.String.pipe(T.Label()),
+          location: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8610,9 +8608,9 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serverCerts: S.optional(__S(2208, __c69, 0)),
-          activeVersion: S.optional(S.String),
-          caCerts: S.optional(__S(2208, __c69, 0)),
           kind: S.optional(S.String),
+          caCerts: S.optional(__S(2208, __c69, 0)),
+          activeVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstancesListServerCertificatesResponse" });
   }
@@ -8636,8 +8634,8 @@ function __c75(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           items: S.optional(__S(2208, __c69, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SslCertsListResponse" });
   }
@@ -8660,11 +8658,11 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RAM: S.optional(S.String),
-          kind: S.optional(S.String),
           region: S.optional(__S(2016, __c63, 0)),
-          DiskQuota: S.optional(S.String),
           tier: S.optional(S.String),
+          RAM: S.optional(S.String),
+          DiskQuota: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tier" });
     case 2:
@@ -8684,9 +8682,9 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
-          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8700,8 +8698,8 @@ function __c77(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
           items: S.optional(__S(2465, __c77, 1)),
         }),
       ).annotate({ identifier: "UsersListResponse" });
@@ -8746,15 +8744,15 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sourceInstance: S.optional(S.String),
-          retentionDays: S.optional(S.Number),
-          workloadId: S.optional(S.String),
-          endTime: S.optional(S.String),
-          workloadCaptureState: S.optional(S.String),
-          maxCaptureDuration: S.optional(S.String),
           backupId: S.optional(S.String),
-          captureMode: S.optional(S.String),
+          workloadId: S.optional(S.String),
+          workloadCaptureState: S.optional(S.String),
           replayInstance: S.optional(S.String),
+          retentionDays: S.optional(S.Number),
           startTime: S.optional(S.String),
+          captureMode: S.optional(S.String),
+          maxCaptureDuration: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadCapture" });
     case 2:
@@ -8776,10 +8774,10 @@ function __c80(j: number): any {
           __S(1217, __c38, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            location: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
+            project: S.String.pipe(T.Label()),
             database: S.String.pipe(T.Label()),
+            location: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8796,14 +8794,14 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(339, __c10, 19),
+          __S(337, __c10, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            reconcilePscNetworking: S.optional(S.Boolean.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
-            location: S.optional(S.String.pipe(T.Query())),
+            reconcilePscNetworking: S.optional(S.Boolean.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
             reconcilePscNetworkingForce: S.optional(S.Boolean.pipe(T.Query())),
+            location: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8829,8 +8827,8 @@ function __c82(j: number): any {
           __S(2624, __c82, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
+            instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8850,14 +8848,14 @@ function __c83(j: number): any {
         S.Struct({
           preferredZone: S.optional(S.String),
           privateNetwork: S.optional(S.String),
-          datasource: S.optional(S.String),
-          targetInstance: S.optional(S.String),
-          pointInTime: S.optional(S.String),
           allocatedIpRange: S.optional(S.String),
-          targetInstanceClearSettingsFieldNames: S.optional(__S(2016, __c63, 0)),
+          targetInstanceSettings: S.optional(__S(337, __c10, 17)),
+          datasource: S.optional(S.String),
+          pointInTime: S.optional(S.String),
           region: S.optional(S.String),
+          targetInstance: S.optional(S.String),
+          targetInstanceClearSettingsFieldNames: S.optional(__S(2016, __c63, 0)),
           preferredSecondaryZone: S.optional(S.String),
-          targetInstanceSettings: S.optional(__S(339, __c10, 19)),
         }),
       ).annotate({ identifier: "PointInTimeRestoreContext" });
     case 1:
@@ -8893,8 +8891,8 @@ function __c84(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
-            instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8912,10 +8910,10 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          instance: S.String.pipe(T.Label()),
-          project: S.String.pipe(T.Label()),
-          location: S.optional(S.String.pipe(T.Query())),
           failover: S.optional(S.Boolean.pipe(T.Query())),
+          location: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
+          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8948,8 +8946,8 @@ function __c86(j: number): any {
           __S(2753, __c86, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8982,8 +8980,8 @@ function __c87(j: number): any {
           __S(2785, __c87, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
+            location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9022,8 +9020,8 @@ function __c89(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
-          instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9055,9 +9053,9 @@ function __c90(j: number): any {
           __S(2881, __c90, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
-            location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
+            location: S.optional(S.String.pipe(T.Query())),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9104,8 +9102,8 @@ function __c92(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
           mode: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9122,9 +9120,9 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          instance: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9141,20 +9139,20 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceId: S.optional(S.String),
-          kind: S.optional(S.String),
           backupRunId: S.optional(S.String),
           project: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestoreBackupContext" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          restoreInstanceSettings: S.optional(__S(339, __c10, 19)),
-          restoreInstanceClearOverridesFieldNames: S.optional(__S(2016, __c63, 0)),
-          ignoreMaintenanceVersion: S.optional(S.Boolean),
-          backup: S.optional(S.String),
           restoreBackupContext: S.optional(__S(3008, __c94, 0)),
           backupdrBackup: S.optional(S.String),
+          restoreInstanceSettings: S.optional(__S(337, __c10, 17)),
+          backup: S.optional(S.String),
+          ignoreMaintenanceVersion: S.optional(S.Boolean),
+          restoreInstanceClearOverridesFieldNames: S.optional(__S(2016, __c63, 0)),
         }),
       ).annotate({ identifier: "InstancesRestoreBackupRequest" });
     case 2:
@@ -9163,8 +9161,8 @@ function __c94(j: number): any {
           __S(3009, __c94, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
+            location: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9191,9 +9189,9 @@ function __c95(j: number): any {
           __S(3040, __c95, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
-            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9210,8 +9208,8 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           nextVersion: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "RotateEntraIdCertificateContext" });
   }
@@ -9258,9 +9256,9 @@ function __c98(j: number): any {
           __S(3136, __c98, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            location: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
+            project: S.String.pipe(T.Label()),
+            location: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9278,12 +9276,12 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           syncMode: S.optional(S.String),
-          replicaOverwriteEnabled: S.optional(S.Boolean),
-          syncParallelLevel: S.optional(S.String),
-          location: S.optional(S.String),
-          migrationType: S.optional(S.String),
           mysqlSyncConfig: S.optional(__S(3200, __c100, 0)),
+          migrationType: S.optional(S.String),
+          syncParallelLevel: S.optional(S.String),
           skipVerification: S.optional(S.Boolean),
+          replicaOverwriteEnabled: S.optional(S.Boolean),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlInstancesStartExternalSyncRequest" });
     case 1:
@@ -9292,8 +9290,8 @@ function __c99(j: number): any {
           __S(3168, __c99, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9321,9 +9319,9 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
-          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9340,9 +9338,9 @@ function __c102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          project: S.String.pipe(T.Label()),
           operation: S.String.pipe(T.Label()),
           location: S.optional(S.String.pipe(T.Query())),
-          project: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9358,7 +9356,7 @@ function __c103(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startWorkloadReplayContext: S.optional(__S(2116, __c66, 4)),
+          startWorkloadReplayContext: S.optional(__S(2134, __c66, 22)),
         }),
       ).annotate({ identifier: "WorkloadCapturesStartReplayRequest" });
     case 1:
@@ -9367,9 +9365,9 @@ function __c103(j: number): any {
           __S(3296, __c103, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            workloadId: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
+            workloadId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9405,7 +9403,7 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startWorkloadCaptureContext: S.optional(__S(2132, __c66, 20)),
+          startWorkloadCaptureContext: S.optional(__S(2123, __c66, 11)),
         }),
       ).annotate({ identifier: "WorkloadCapturesStartRequest" });
     case 1:
@@ -9414,8 +9412,8 @@ function __c105(j: number): any {
           __S(3360, __c105, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
             instance: S.String.pipe(T.Label()),
+            project: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9433,9 +9431,9 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          instance: S.String.pipe(T.Label()),
-          location: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
+          location: S.optional(S.String.pipe(T.Query())),
+          instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9460,8 +9458,8 @@ function __c107(j: number): any {
           __S(3424, __c107, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9497,7 +9495,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stopWorkloadCaptureContext: S.optional(__S(2131, __c66, 19)),
+          stopWorkloadCaptureContext: S.optional(__S(2115, __c66, 3)),
         }),
       ).annotate({ identifier: "WorkloadCapturesStopRequest" });
     case 1:
@@ -9506,8 +9504,8 @@ function __c109(j: number): any {
           __S(3488, __c109, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9543,9 +9541,9 @@ function __c111(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
-          dbTimeout: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
+          dbTimeout: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(S.String.pipe(T.Query())),
           instance: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9597,25 +9595,25 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          binLogFileName: S.optional(S.String),
-          binLogPosition: S.optional(S.String),
           kind: S.optional(S.String),
+          binLogPosition: S.optional(S.String),
+          binLogFileName: S.optional(S.String),
         }),
       ).annotate({ identifier: "BinLogCoordinates" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          destinationProject: S.optional(S.String),
-          destinationInstanceName: S.optional(S.String),
-          pitrTimestampMs: S.optional(S.String),
-          sourceInstanceDeletionTime: S.optional(S.String),
-          preferredZone: S.optional(S.String),
-          databaseNames: S.optional(__S(2016, __c63, 0)),
-          allocatedIpRange: S.optional(S.String),
           kind: S.optional(S.String),
+          databaseNames: S.optional(__S(2016, __c63, 0)),
+          sourceInstanceDeletionTime: S.optional(S.String),
+          pitrTimestampMs: S.optional(S.String),
+          allocatedIpRange: S.optional(S.String),
+          pointInTime: S.optional(S.String),
+          destinationProject: S.optional(S.String),
+          preferredZone: S.optional(S.String),
+          destinationInstanceName: S.optional(S.String),
           binLogCoordinates: S.optional(__S(3616, __c113, 0)),
           preferredSecondaryZone: S.optional(S.String),
-          pointInTime: S.optional(S.String),
           destinationNetwork: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloneContext" });
@@ -9631,9 +9629,9 @@ function __c113(j: number): any {
           __S(3618, __c113, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
-            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9671,9 +9669,9 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          updateMask: S.optional(S.String),
           allowMissing: S.optional(S.Boolean),
           customerManagedCertificateConfig: S.optional(__S(1923, __c60, 3)),
-          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateCustomerManagedCertificateRequest" });
     case 1:
@@ -9682,8 +9680,8 @@ function __c115(j: number): any {
           __S(3680, __c115, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
             certificateBundle: S.String.pipe(T.Label()),
+            instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9704,10 +9702,10 @@ function __c116(j: number): any {
           __S(1217, __c38, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
-            instance: S.String.pipe(T.Label()),
             database: S.String.pipe(T.Label()),
+            location: S.optional(S.String.pipe(T.Query())),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9724,12 +9722,12 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(339, __c10, 19),
+          __S(337, __c10, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            instance: S.String.pipe(T.Label()),
             location: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
-            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9749,15 +9747,15 @@ function __c118(j: number): any {
           __S(1444, __c45, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            databaseRoles: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
             revokeExistingServerRoles: S.optional(S.Boolean.pipe(T.Query())),
-            revokeExistingRoles: S.optional(S.Boolean.pipe(T.Query())),
-            name: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
             serverRoles: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
+            name: S.optional(S.String.pipe(T.Query())),
+            project: S.String.pipe(T.Label()),
+            revokeExistingRoles: S.optional(S.Boolean.pipe(T.Query())),
             host: S.optional(S.String.pipe(T.Query())),
             location: S.optional(S.String.pipe(T.Query())),
-            project: S.String.pipe(T.Label()),
-            databaseRoles: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9775,13 +9773,13 @@ function __c119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           verifyConnectionOnly: S.optional(S.Boolean),
-          migrationType: S.optional(S.String),
+          syncParallelLevel: S.optional(S.String),
           location: S.optional(S.String),
           mysqlSyncConfig: S.optional(__S(3200, __c100, 0)),
-          verifyReplicationOnly: S.optional(S.Boolean),
           syncMode: S.optional(S.String),
+          migrationType: S.optional(S.String),
           selectedObjects: S.optional(__S(353, __c11, 1)),
-          syncParallelLevel: S.optional(S.String),
+          verifyReplicationOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SqlInstancesVerifyExternalSyncSettingsRequest" });
     case 1:
@@ -9790,8 +9788,8 @@ function __c119(j: number): any {
           __S(3808, __c119, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            instance: S.String.pipe(T.Label()),
             project: S.String.pipe(T.Label()),
+            instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9804,9 +9802,9 @@ function __c119(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          detail: S.optional(S.String),
           type: S.optional(S.String),
+          detail: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlExternalSyncSettingError" });
     case 3:
@@ -9814,9 +9812,9 @@ function __c119(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(3811, __c119, 3)),
           warnings: S.optional(__S(3811, __c119, 3)),
           kind: S.optional(S.String),
+          errors: S.optional(__S(3811, __c119, 3)),
         }),
       ).annotate({ identifier: "SqlInstancesVerifyExternalSyncSettingsResponse" });
   }
