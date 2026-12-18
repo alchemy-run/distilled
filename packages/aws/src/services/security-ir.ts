@@ -380,12 +380,12 @@ export type ClosureCode =
   | "Duplicate"
   | (string & {});
 export type AttachmentId = string;
-export type FileName = string;
+export type FileName = redacted.Redacted<string>;
 export type CaseAttachmentStatus = "Verified" | "Failed" | "Pending" | (string & {});
 export type PrincipalId = string;
 export interface CaseAttachmentAttributes {
   attachmentId: string;
-  fileName: string;
+  fileName: redacted.Redacted<string>;
   attachmentStatus: CaseAttachmentStatus;
   creator: string;
   createdDate: Date;
@@ -429,7 +429,7 @@ export interface GetCaseAttachmentDownloadUrlResponse {
 export type ContentLength = number;
 export interface GetCaseAttachmentUploadUrlRequest {
   caseId: string;
-  fileName: string;
+  fileName: redacted.Redacted<string>;
   contentLength: number;
   clientToken?: string | undefined;
 }
@@ -1983,7 +1983,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attachmentId: S.String,
-          fileName: S.String,
+          fileName: SensitiveString,
           attachmentStatus: S.String,
           creator: S.String,
           createdDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
@@ -2062,7 +2062,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           caseId: S.String.pipe(T.HttpLabel("caseId")),
-          fileName: S.String,
+          fileName: SensitiveString,
           contentLength: S.Number,
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(

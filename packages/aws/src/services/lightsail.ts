@@ -505,7 +505,7 @@ export interface CreateBucketResult {
 export interface CreateBucketAccessKeyRequest {
   bucketName: string;
 }
-export type IAMAccessKeyId = string;
+export type IAMAccessKeyId = redacted.Redacted<string>;
 export type SensitiveNonEmptyString = redacted.Redacted<string>;
 export type StatusType = "Active" | "Inactive" | (string & {});
 export interface AccessKeyLastUsed {
@@ -514,7 +514,7 @@ export interface AccessKeyLastUsed {
   serviceName?: string | undefined;
 }
 export interface AccessKey {
-  accessKeyId?: string | undefined;
+  accessKeyId?: redacted.Redacted<string> | undefined;
   secretAccessKey?: redacted.Redacted<string> | undefined;
   status?: StatusType | undefined;
   createdAt?: Date | undefined;
@@ -12820,7 +12820,7 @@ function __c98(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.optional(S.String),
+          accessKeyId: S.optional(SensitiveString),
           secretAccessKey: S.optional(SensitiveString),
           status: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),

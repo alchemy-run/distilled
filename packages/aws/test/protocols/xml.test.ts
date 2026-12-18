@@ -763,6 +763,22 @@ describe("@sensitive resource identifiers", () => {
     assert.equal(key, keyArn);
   });
 
+  it("keeps an access key id Redacted beside its secret", async () => {
+    const { output } = await Effect.runPromise(
+      capture(
+        S3Control.getDataAccess({
+          AccountId: "123456789012",
+          Target: "s3://bucket/*",
+          Permission: "READ",
+        }),
+        "<GetDataAccessResult><Credentials><AccessKeyId>AKIAIOSFODNN7EXAMPLE</AccessKeyId><SecretAccessKey>secret</SecretAccessKey><SessionToken>token</SessionToken></Credentials></GetDataAccessResult>",
+      ),
+    );
+    const accessKeyId = output.Credentials?.AccessKeyId;
+    assert.equal(Redacted.isRedacted(accessKeyId), true);
+    assert.equal(accessKeyId && Redacted.value(accessKeyId), "AKIAIOSFODNN7EXAMPLE");
+  });
+
   it("keeps a customer-provided key Redacted", async () => {
     const { request } = await Effect.runPromise(
       capture(

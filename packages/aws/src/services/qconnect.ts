@@ -1288,18 +1288,18 @@ export interface CreateMessageTemplateResponse {
   messageTemplate?: MessageTemplateData | undefined;
 }
 export type ContentDisposition = string;
-export type AttachmentFileName = string;
+export type AttachmentFileName = redacted.Redacted<string>;
 export interface CreateMessageTemplateAttachmentRequest {
   knowledgeBaseId: string;
   messageTemplateId: string;
   contentDisposition: string;
-  name: string;
+  name: redacted.Redacted<string>;
   body: redacted.Redacted<string>;
   clientToken?: string | undefined;
 }
 export interface MessageTemplateAttachment {
   contentDisposition: string;
-  name: string;
+  name: redacted.Redacted<string>;
   uploadedTime: Date;
   url: redacted.Redacted<string>;
   urlExpiry: Date;
@@ -8235,7 +8235,7 @@ function __c57(j: number): any {
           knowledgeBaseId: S.String.pipe(T.HttpLabel("knowledgeBaseId")),
           messageTemplateId: S.String.pipe(T.HttpLabel("messageTemplateId")),
           contentDisposition: S.String,
-          name: S.String,
+          name: SensitiveString,
           body: SensitiveString,
           clientToken: S.optional(S.String),
         }).pipe(
@@ -8264,7 +8264,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contentDisposition: S.String,
-          name: S.String,
+          name: SensitiveString,
           uploadedTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           url: SensitiveString,
           urlExpiry: T.DateFromString.pipe(T.TimestampFormat("date-time")),

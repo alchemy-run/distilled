@@ -259,11 +259,11 @@ export interface BatchDisassociateAssessmentReportEvidenceResponse {
 }
 export type S3Url = string;
 export type ManualEvidenceTextResponse = redacted.Redacted<string>;
-export type ManualEvidenceLocalFileName = string;
+export type ManualEvidenceLocalFileName = redacted.Redacted<string>;
 export interface ManualEvidence {
   s3ResourcePath?: string | undefined;
   textResponse?: redacted.Redacted<string> | undefined;
-  evidenceFileName?: string | undefined;
+  evidenceFileName?: redacted.Redacted<string> | undefined;
 }
 export type ManualEvidenceList = ManualEvidence[];
 export interface BatchImportEvidenceToAssessmentControlRequest {
@@ -731,7 +731,7 @@ export interface GetEvidenceByEvidenceFolderResponse {
   nextToken?: string | undefined;
 }
 export interface GetEvidenceFileUploadUrlRequest {
-  fileName: string;
+  fileName: redacted.Redacted<string>;
 }
 export interface GetEvidenceFileUploadUrlResponse {
   evidenceFileName?: string | undefined;
@@ -3487,7 +3487,7 @@ function __c3(j: number): any {
         S.Struct({
           s3ResourcePath: S.optional(S.String),
           textResponse: S.optional(SensitiveString),
-          evidenceFileName: S.optional(S.String),
+          evidenceFileName: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "ManualEvidence" });
     case 1:
@@ -4326,7 +4326,7 @@ function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ fileName: S.String.pipe(T.HttpQuery("fileName")) }).pipe(
+        S.Struct({ fileName: SensitiveString.pipe(T.HttpQuery("fileName")) }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/evidenceFileUploadUrl" }),
             svc,

@@ -1704,11 +1704,11 @@ export interface GetSpaceCredentialsForOrganizationInput {
   context: SpaceCredentialRequestContext;
   credentialType: OrganizationCredentialType;
 }
-export type AccessKeyId = string;
+export type AccessKeyId = redacted.Redacted<string>;
 export type SecretAccessKey = redacted.Redacted<string>;
 export type SessionToken = redacted.Redacted<string>;
 export interface AwsCredentials {
-  accessKeyId: string;
+  accessKeyId: redacted.Redacted<string>;
   secretAccessKey: redacted.Redacted<string>;
   sessionToken: redacted.Redacted<string>;
   expiration: Date;
@@ -7241,7 +7241,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.String,
+          accessKeyId: SensitiveString,
           secretAccessKey: SensitiveString,
           sessionToken: SensitiveString,
           expiration: S.Date.pipe(T.TimestampFormat("epoch-seconds")),

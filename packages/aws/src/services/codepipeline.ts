@@ -741,11 +741,11 @@ export interface Artifact {
   location?: ArtifactLocation | undefined;
 }
 export type ArtifactList = Artifact[];
-export type AccessKeyId = string;
+export type AccessKeyId = redacted.Redacted<string>;
 export type SecretAccessKey = redacted.Redacted<string>;
 export type SessionToken = redacted.Redacted<string>;
 export interface AWSSessionCredentials {
-  accessKeyId: string;
+  accessKeyId: redacted.Redacted<string>;
   secretAccessKey: redacted.Redacted<string>;
   sessionToken: redacted.Redacted<string>;
 }
@@ -3538,7 +3538,7 @@ function __c26(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.String,
+          accessKeyId: SensitiveString,
           secretAccessKey: SensitiveString,
           sessionToken: SensitiveString,
         }),
